@@ -1,28 +1,26 @@
 
 /* =========================================================
-   ATLANTIC TOURS AND EXPERIENCES
+   ATLANTIS TOURS AND EXPERIENCES
    PREMIUM PAGE TRANSITION SYSTEM
-   Version 1.0
+   Version 1.1
+   Multilingual Navigation Fix
 ========================================================= */
 
 (function () {
     "use strict";
 
     const CONFIG = {
-        logo: "logo.png",
+        logo: "https://travel-egypt.github.io/hurghada-vacations/logo.png",
         transitionDelay: 180,
         fadeDuration: 450,
         background: "#0A1725",
         accent: "#C6A66B"
     };
 
-    // Prevent duplicate initialization
     if (window.__ATLANTIC_TRANSITIONS__) return;
     window.__ATLANTIC_TRANSITIONS__ = true;
 
-    // -----------------------------------------------------
     // 1. PREMIUM LOADER STYLES
-    // -----------------------------------------------------
 
     const styles = document.createElement("style");
 
@@ -122,9 +120,7 @@
 
     document.head.appendChild(styles);
 
-    // -----------------------------------------------------
     // 2. CREATE LOADER
-    // -----------------------------------------------------
 
     function createLoader() {
         if (document.getElementById("atlantic-page-loader")) {
@@ -140,7 +136,7 @@
             <img
                 class="atlantic-loader-logo"
                 src="${CONFIG.logo}"
-                alt="Atlantic Tours and Experiences"
+                alt="Atlantis Tours and Experiences"
             />
 
             <div class="atlantic-loader-line"></div>
@@ -153,9 +149,7 @@
         document.body.appendChild(loader);
     }
 
-    // -----------------------------------------------------
     // 3. SHOW LOADER
-    // -----------------------------------------------------
 
     function showLoader() {
         createLoader();
@@ -170,9 +164,7 @@
         loader.setAttribute("aria-hidden", "false");
     }
 
-    // -----------------------------------------------------
     // 4. HIDE LOADER
-    // -----------------------------------------------------
 
     function hideLoader() {
         const loader = document.getElementById(
@@ -185,11 +177,11 @@
         loader.setAttribute("aria-hidden", "true");
     }
 
-    // -----------------------------------------------------
-    // 5. HANDLE INTERNAL PAGE NAVIGATION
-    // -----------------------------------------------------
+    // 5. MULTILINGUAL PAGE NAVIGATION
 
     function handleNavigation(event) {
+        if (!(event.target instanceof Element)) return;
+
         const link = event.target.closest("a[href]");
 
         if (!link) return;
@@ -223,8 +215,18 @@
         let destination;
 
         try {
-            destination = new URL(rawHref, window.location.href);
+            destination = new URL(
+                rawHref,
+                document.baseURI
+            );
         } catch (error) {
+            return;
+        }
+
+        if (
+            destination.protocol !== "https:" &&
+            destination.protocol !== "http:"
+        ) {
             return;
         }
 
@@ -251,9 +253,7 @@
         }, CONFIG.transitionDelay);
     }
 
-    // -----------------------------------------------------
     // 6. INITIALIZE
-    // -----------------------------------------------------
 
     function initialize() {
         createLoader();
@@ -261,17 +261,11 @@
         document.addEventListener(
             "click",
             handleNavigation,
-            true
+            false
         );
 
-        // Restore page normally when using browser back/forward
         window.addEventListener("pageshow", function () {
             hideLoader();
-        });
-
-        // Hide loader if navigation is cancelled or page remains
-        window.addEventListener("pagehide", function () {
-            // Browser handles the next page transition.
         });
     }
 
@@ -286,4 +280,3 @@
     }
 
 })();
-
