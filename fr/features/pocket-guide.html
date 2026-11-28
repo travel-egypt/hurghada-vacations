@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071c2c">
+<meta name="description" content="Guide de poche pratique d'arabe égyptien par Atlantis Tours and Experiences. Mots utiles, phrases, nombres, prononciation et traductions en français et anglais.">
+<title>Guide de Poche Arabe Égyptien | Atlantis Tours and Experiences</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../pocket-guide-icon.svg" type="image/svg+xml">
+
+<style>
+:root{
+ --navy:#071c2c;--navy2:#0d2b40;--teal:#087e83;--aqua:#43d6c8;
+ --gold:#e9b95e;--cream:#f5f7f5;--white:#fff;--muted:#a9bdc8;
+ --ink:#173244;--line:#dce7e8;--wa:#25D366;--wa-hover:#1ebe5d;
+ --shadow:0 12px 35px rgba(4,25,39,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+button,input{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:white;padding:15px 5%;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:white}
+.brand-mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;
+ display:grid;place-items:center;color:var(--gold);font-weight:bold;font-size:20px}
+.brand-name{font-weight:800;letter-spacing:.5px}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:2px}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{filter:brightness(1.04)}
+.btn-outline{background:transparent;color:white;border:1px solid #527080}
+.btn.active{background:var(--aqua);color:var(--navy);border-color:var(--aqua)}
+.btn-wa{background:var(--wa);color:white}
+.btn-wa:hover{background:var(--wa-hover)}
+
+.hero{background:linear-gradient(125deg,#071c2c,#104b5a);
+ color:white;padding:55px 5% 52px;text-align:center}
+.hero-tag{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.15;margin:12px auto;max-width:850px}
+.hero p{color:#c2d4dc;max-width:760px;margin:0 auto 25px}
+.hero-pills{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.pill{border:1px solid #527080;border-radius:30px;padding:6px 13px;font-size:12px;color:#e0eeee}
+
+main{max-width:1250px;margin:auto;padding:28px 5% 85px}
+.search-panel{background:white;border-radius:16px;padding:20px;box-shadow:var(--shadow);
+ margin-top:-48px;position:relative}
+.search-title{font-weight:800;margin-bottom:10px}
+.search-wrap{display:flex;gap:10px}
+.search-wrap input{width:100%;border:1px solid var(--line);border-radius:10px;
+ padding:14px 16px;outline:none;font-size:16px}
+.search-wrap input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087e831c}
+.search-hint{font-size:12px;color:#6d838e;margin-top:8px}
+
+.atlantis-banner{margin-top:24px;background:linear-gradient(115deg,#071c2c,#0d3847);
+ color:white;border-radius:15px;padding:18px 22px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;flex-wrap:wrap;box-shadow:var(--shadow);border:1px solid #1e5768}
+.atlantis-banner strong{color:var(--gold);font-size:15px;display:block}
+.atlantis-banner p{margin:4px 0 0;color:#cfe0e6;font-size:13px;max-width:740px}
+.atlantis-banner-actions{display:flex;gap:9px;flex-wrap:wrap}
+
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 15px;flex-wrap:wrap}
+.section-heading h2{margin:0;color:var(--navy);font-size:23px}
+.section-heading p{margin:3px 0 0;color:#71848d;font-size:13px}
+.count{color:var(--teal);font-size:13px;font-weight:bold}
+
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px}
+.category{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;
+ text-align:left;color:var(--ink);transition:.2s;min-height:95px}
+.category:hover,.category.selected{border-color:var(--teal);transform:translateY(-2px);
+ box-shadow:0 7px 18px #0b596018}
+.category.selected{background:#e9f7f5}
+.cat-icon{font-size:23px;display:block;margin-bottom:5px}
+.cat-name{font-size:13px;font-weight:800;display:block}
+.cat-count{font-size:11px;color:#82949b;margin-top:2px;display:block}
+
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.subnav button{border:1px solid var(--line);background:white;color:#47616c;
+ border-radius:30px;padding:7px 13px;font-size:12px;font-weight:600}
+.subnav button.active{background:var(--navy2);color:white;border-color:var(--navy2)}
+
+.phrase-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:13px}
+.phrase-card{background:white;border:1px solid var(--line);border-radius:13px;
+ padding:17px;box-shadow:0 4px 13px rgba(9,39,53,.04);display:flex;flex-direction:column;justify-content:space-between}
+.phrase-group{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;
+ color:var(--teal);font-weight:800;margin-bottom:7px}
+.arabic{font-size:24px;font-weight:700;color:var(--navy);direction:rtl;text-align:right;
+ line-height:1.65;margin:3px 0}
+.pron{font-size:13px;color:#a06d16;font-style:italic;margin:4px 0 10px}
+.translation{font-size:13px;margin:4px 0;color:#425b67}
+.translation b{color:var(--navy)}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.small-btn{border:1px solid var(--line);background:#f8fbfa;border-radius:7px;
+ padding:7px 10px;font-size:11px;font-weight:700;color:#315362}
+.small-btn:hover{background:#e8f6f3;border-color:var(--teal)}
+.small-btn.fav-active{background:#fff6df;border-color:var(--gold);color:#8a5a00}
+.load-more-wrap{text-align:center;margin-top:20px}
+.empty{background:white;border:1px dashed #b8cbce;border-radius:12px;padding:30px;
+ text-align:center;color:#70848c;grid-column:1/-1}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.info-card{background:white;border-radius:13px;padding:18px;border:1px solid var(--line)}
+.info-card h3{margin:0 0 8px;color:var(--navy);font-size:16px}
+.info-card p,.info-card li{font-size:13px;color:#526a75}
+.info-card ul{padding-left:19px;margin:7px 0}
+
+.emergency{background:#fff4ef;border:1px solid #f0c9b9;border-radius:13px;padding:18px}
+.emergency h3{color:#a63d27;margin:0 0 10px}
+.emergency-numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
+.emergency-number{background:white;border-radius:9px;padding:12px;text-align:center}
+.emergency-number strong{display:block;font-size:25px;color:#a63d27}
+.emergency-number span{font-size:11px;color:#657780}
+
+.checklist label{display:flex;gap:9px;padding:7px 0;font-size:13px;cursor:pointer}
+.checklist input{accent-color:var(--teal)}
+
+.offline{margin-top:25px;background:var(--navy);color:white;border-radius:14px;
+ padding:20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.offline p{margin:4px 0 0;color:#b9cbd2;font-size:12px}
+
+footer{background:var(--navy);color:#b6c8d0;text-align:center;padding:26px 5%;font-size:12px}
+footer strong{color:var(--gold)}
+
+.wa-float{position:fixed;bottom:22px;right:22px;z-index:30;background:var(--wa);color:white;
+ text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:50px;
+ display:inline-flex;align-items:center;gap:9px;box-shadow:0 10px 25px rgba(13,65,37,.32);transition:.2s}
+.wa-float:hover{background:var(--wa-hover);transform:translateY(-2px)}
+.wa-float svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+ background:#092d3d;color:white;padding:11px 18px;border-radius:9px;
+ box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:25}
+.toast.show{opacity:1}
+
+@media(max-width:600px){
+ header{padding:12px 4%}.hero{padding:40px 5% 55px}
+ .header-actions{width:100%;justify-content:flex-end}
+ main{padding-left:4%;padding-right:4%}
+ .search-wrap{flex-direction:column}.search-wrap .btn{width:100%}
+ .section-heading{align-items:start;flex-direction:column}
+ .wa-float{bottom:16px;right:16px;padding:11px 15px;font-size:13px}
+}
+/* Atlantis visual identity, dark guide variant */
+:root{--navy:#031d30;--navy2:#062c43;--teal:#16c5ce;--aqua:#16c5ce;--gold:#e8b967;--cream:#071f30;--ink:#e6eff2;--line:#284657;--shadow:0 12px 30px #0002}
+body{font-family:'DM Sans',Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:#031d30;position:sticky;top:0;z-index:40;padding:12px 5%}.brand-logo{object-fit:contain;border-radius:8px}.brand-name{font-size:16px;font-weight:700}.brand-sub{color:var(--aqua)}
+.hero{background:linear-gradient(125deg,#031d30,#104554);padding:48px 5% 72px}.hero h1,.section-heading h2{font-family:'Playfair Display',Georgia,serif;font-weight:600}.hero h1{font-size:clamp(28px,4vw,44px)}
+.search-panel,.category,.phrase-card,.info-card,.empty{background:#102d40;color:var(--ink);border:1px solid var(--line);box-shadow:none}.category.selected,.category:hover{background:#174354;border-color:var(--aqua)}
+.search-wrap input,.subnav button,.small-btn{background:#0b2537;color:#e6eff2;border-color:var(--line)}.small-btn:hover,.subnav button.active{background:#185060;color:white}.small-btn.fav-active{background:#514226;color:#ffe1a1}.section-heading h2,.arabic,.translation b,.info-card h3{color:#eaf4f6}.section-heading p,.search-hint,.cat-count,.translation,.info-card p,.info-card li,.empty{color:#b5c9d2}.pron{color:var(--gold)}.btn,.small-btn{font-weight:600}.btn-gold{background:var(--aqua);color:#031d30;border-radius:24px}.btn-outline{border-radius:24px}.cat-name,.phrase-group{font-weight:600}.emergency{background:#392a2d;border-color:#75464a}.emergency h3,.emergency-number strong{color:#ffc1ae}.emergency-number{background:#251e27}.emergency-number span{color:#e1c8c8}.phrase-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.wa-float{z-index:30}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap">
+<link rel="canonical" href="https://travel-egypt.github.io/hurghada-vacations/fr/features/pocket-guide.html">
+</head>
+
+<body>
+<header>
+ <a class="brand" href="../index.html">
+  <img class="brand-logo" src="../../logo.png" width="47" height="47" alt="Atlantis Tours and Experiences">
+  <div>
+   <div class="brand-name">ATLANTIS TOURS</div>
+   <div class="brand-sub">AND EXPERIENCES</div>
+  </div>
+ </a>
+ <div class="header-actions">
+  <a class="btn btn-outline" id="langEN" href="../../features/pocket-guide.html">EN</a>
+  <a class="btn btn-outline" href="../../de/features/pocket-guide.html">DE</a>
+  <a class="btn btn-outline" href="../../ru/features/pocket-guide.html">RU</a>
+  <a class="btn btn-outline active" id="langFR" href="pocket-guide.html" aria-current="page">FR</a>
+  <a id="headerWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+  <button class="btn btn-gold" id="installBtn" hidden>Installer le guide</button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-tag" id="heroTag">ATLANTIS TOURS AND EXPERIENCES · COMPAGNON DE VOYAGE</div>
+ <h1 id="heroTitle">Parlez un peu égyptien. Vivez beaucoup plus.</h1>
+ <p id="heroDesc">Votre guide de poche pratique par Atlantis Tours and Experiences avec 1 402 mots, phrases, nombres et expressions quotidiennes en arabe égyptien (Français et Anglais).</p>
+ <div class="hero-pills">
+  <span class="pill" id="pill1">🇪🇬 1 402 Mots, Phrases & Nombres</span>
+  <span class="pill" id="pill2">🔊 Écouter & Apprendre</span>
+  <span class="pill" id="pill3">🌊 Atlantis Tours & Experiences</span>
+ </div>
+</section>
+
+<main>
+ <section class="search-panel">
+  <div class="search-title" id="searchTitle">Que voulez-vous dire ?</div>
+  <div class="search-wrap">
+   <input id="searchInput" type="search" placeholder="Rechercher en français, anglais, prononciation, nombre ou arabe..." autocomplete="off">
+   <button class="btn btn-gold" onclick="searchPhrases()" id="searchBtn">Rechercher</button>
+   <button class="btn btn-outline" style="background:var(--navy2)" onclick="clearSearch()" id="clearBtn">Effacer</button>
+  </div>
+  <div class="search-hint" id="searchHint">Exemples : Où est l'hôtel ? · J'ai besoin d'un médecin · Snorkeling · Safari · Atlantis · 350</div>
+ </section>
+
+ <div class="atlantis-banner">
+  <div>
+   <strong id="atlantisBannerTitle">ATLANTIS TOURS AND EXPERIENCES · HURGHADA</strong>
+   <p id="atlantisBannerDesc">Besoin d'aide pour vos excursions, transferts, plongée, snorkeling, safaris dans le désert ou questions sur place ? Contactez directement Atlantis sur WhatsApp.</p>
+  </div>
+  <div class="atlantis-banner-actions">
+   <a id="bannerWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp Atlantis</a>
+   <a class="btn btn-gold" href="../index.html" id="bannerSiteBtn">Site Atlantis ↗</a>
+  </div>
+ </div>
+
+ <div class="section-heading">
+  <div>
+   <h2 id="categoriesTitle">Explorer le guide</h2>
+   <p id="categoriesDesc">Choisissez un thème ou une situation pour trouver des mots et phrases utiles.</p>
+  </div>
+  <span class="count" id="categoryCount"></span>
+ </div>
+ <div class="category-grid" id="categoryGrid"></div>
+
+ <div class="section-heading" id="phrasesHeading">
+  <div>
+   <h2 id="phrasesTitle">Mots et phrases égyptiens utiles</h2>
+   <p id="phrasesDesc">Arabe, prononciation et traduction.</p>
+  </div>
+  <span class="count" id="phraseCount"></span>
+ </div>
+ <div class="subnav" id="subnav"></div>
+ <div class="phrase-list" id="phraseList"></div>
+ <div class="load-more-wrap" id="loadMoreWrap"></div>
+
+ <div class="section-heading">
+  <div>
+   <h2 id="emergencyTitle">Numéros d'urgence en Égypte</h2>
+   <p id="emergencyDesc">Gardez ces numéros à portée de main pendant votre voyage.</p>
+  </div>
+ </div>
+ <div class="emergency">
+  <h3 id="emergencyWarning">Contacts d'urgence importants</h3>
+  <div class="emergency-numbers">
+   <div class="emergency-number"><strong>123</strong><span id="ambLabel">Ambulance</span></div>
+   <div class="emergency-number"><strong>122</strong><span id="polLabel">Police</span></div>
+   <div class="emergency-number"><strong>180</strong><span id="fireLabel">Pompiers</span></div>
+   <div class="emergency-number"><strong>126</strong><span id="touristLabel">Police touristique</span></div>
+  </div>
+  <p id="emergencyNote">En cas de danger immédiat, contactez les secours appropriés. Pour toute assistance touristique à Hurghada, écrivez à Atlantis Tours and Experiences sur WhatsApp.</p>
+ </div>
+
+ <div class="section-heading">
+  <div>
+   <h2 id="tipsTitle">Conseils de voyage pratiques</h2>
+   <p id="tipsDesc">Quelques informations utiles avant de sortir.</p>
+  </div>
+ </div>
+ <div class="info-grid">
+  <article class="info-card">
+   <h3 id="simTitle">📱 Cartes SIM & Internet</h3>
+   <ul id="simList">
+    <li>Vérifiez le volume de données et la durée de validité avant l'achat.</li>
+    <li>Gardez votre passeport avec vous pour acheter une carte SIM locale.</li>
+    <li>Enregistrez l'adresse de votre hôtel et le contact Atlantis hors ligne.</li>
+   </ul>
+  </article>
+  <article class="info-card">
+   <h3 id="sunTitle">☀️ Soleil, chaleur & plage</h3>
+   <ul id="sunList">
+    <li>Buvez de l'eau régulièrement, surtout lors des activités en plein air.</li>
+    <li>Utilisez de la crème solaire, des lunettes de soleil et un chapeau.</li>
+    <li>Respectez les consignes de sécurité sur la plage et en mer.</li>
+   </ul>
+  </article>
+  <article class="info-card">
+   <h3 id="moneyTitle">💵 Argent & achats</h3>
+   <ul id="moneyList">
+    <li>Demandez le prix avant d'accepter un achat ou un service.</li>
+    <li>Gardez quelques petites coupures en livres égyptiennes.</li>
+    <li>Vérifiez votre monnaie avant de partir.</li>
+   </ul>
+  </article>
+  <article class="info-card">
+   <h3 id="respectTitle">🤝 Culture locale</h3>
+   <ul id="respectList">
+    <li>Un salut amical et un sourire ouvrent toutes les portes.</li>
+    <li>Demandez la permission avant de photographier des personnes.</li>
+    <li>Habillez-vous convenablement lors de la visite de lieux religieux.</li>
+   </ul>
+  </article>
+ </div>
+
+ <div class="section-heading">
+  <div>
+   <h2 id="checkTitle">Check-list avant le départ</h2>
+   <p id="checkDesc">Un petit rappel pour une journée réussie.</p>
+  </div>
+ </div>
+ <div class="info-card checklist" id="checklist">
+  <label><input type="checkbox" data-check="1"> <span id="check1">Téléphone chargé et batterie externe prête</span></label>
+  <label><input type="checkbox" data-check="2"> <span id="check2">Adresse de l'hôtel enregistrée sur le téléphone</span></label>
+  <label><input type="checkbox" data-check="3"> <span id="check3">Eau, crème solaire et lunettes de soleil</span></label>
+  <label><input type="checkbox" data-check="4"> <span id="check4">Un peu d'espèces et une carte bancaire</span></label>
+  <label><input type="checkbox" data-check="5"> <span id="check5">Documents de voyage et médicaments nécessaires</span></label>
+  <label><input type="checkbox" data-check="6"> <span id="check6">Détails des excursions et transferts Atlantis confirmés</span></label>
+ </div>
+
+ <div class="offline">
+  <div>
+   <strong id="offlineTitle">Atlantis Tours and Experiences · Emportez votre guide</strong>
+   <p id="offlineDesc">Installez le guide de poche pour un accès rapide ou contactez Atlantis sur WhatsApp (+20 155 774 5501).</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <a id="offlineWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+   <button class="btn btn-gold" onclick="window.scrollTo({top:0,behavior:'smooth'})" id="topBtn">Haut de page ↑</button>
+  </div>
+ </div>
+</main>
+
+<footer>
+ <strong>ATLANTIS TOURS AND EXPERIENCES</strong>
+ <div id="footerText">Découvrez l'Égypte. Rencontrez ses habitants. Voyagez en toute confiance avec Atlantis Tours and Experiences.</div>
+ <div style="margin-top:8px">
+  <a href="../index.html" style="color:var(--gold);text-decoration:none">Atlantis Tours & Experiences · Hurghada Vacations</a>
+ </div>
+</footer>
+
+<a id="floatWaBtn" class="wa-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discuter avec Atlantis sur WhatsApp">
+ <svg viewBox="0 0 32 32"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.78L.4 31.6l8.04-2.11A15.43 15.43 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.35c-2.42 0-4.79-.65-6.86-1.88l-.49-.29-4.77 1.25 1.27-4.65-.32-.51A12.82 12.82 0 0 1 3.15 16C3.15 8.91 8.91 3.15 16 3.15S28.85 8.91 28.85 16 23.09 28.85 16 28.85zm7.04-9.61c-.39-.19-2.29-1.13-2.64-1.26-.35-.13-.61-.19-.87.19-.26.39-1 1.26-1.22 1.52-.23.26-.45.29-.84.1-.39-.19-1.64-.6-3.12-1.92-1.15-1.03-1.93-2.3-2.16-2.69-.23-.39-.02-.6.17-.79.17-.17.39-.45.58-.68.19-.23.26-.39.39-.65.13-.26.06-.48-.03-.68-.1-.19-.87-2.09-1.19-2.86-.31-.75-.63-.65-.87-.66h-.74c-.26 0-.68.1-1.03.48-.35.39-1.35 1.32-1.35 3.22s1.38 3.74 1.58 4c.19.26 2.72 4.15 6.59 5.82.92.4 1.64.64 2.2.82.92.29 1.76.25 2.42.15.74-.11 2.29-.94 2.61-1.84.32-.9.32-1.68.23-1.84-.1-.16-.36-.26-.75-.45z"/></svg>
+ <span id="floatWaText">WhatsApp Atlantis</span>
+</a>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WHATSAPP_NUMBER = "201557745501";
+
+const basePhrases = [
+ /* SALUTATIONS & POLITESSE */
+ ["basics","Salutations","صباح الخير","Sabah el-kheer","Bonjour (le matin)","Good morning","bonjour matin"],
+ ["basics","Salutations","مساء الخير","Masa el-kheer","Bonsoir","Good evening","bonsoir"],
+ ["basics","Salutations","أهلاً وسهلاً","Ahlan wa sahlan","Bienvenue","Welcome","bienvenue"],
+ ["basics","Salutations","أهلاً بيكم في أتلانتس","Ahlan beekom fi Atlantis","Bienvenue chez Atlantis","Welcome to Atlantis","Atlantis bienvenue"],
+ ["basics","Salutations","إزيك؟","Ezzayyak?","Comment ça va ? (à un homme)","How are you? (to a man)","comment ca va"],
+ ["basics","Salutations","إزيكِ؟","Ezzayyek?","Comment ça va ? (à une femme)","How are you? (to a woman)","comment ca va"],
+ ["basics","Salutations","الحمد لله، كويس","El hamdulillah, kwayyes","Je vais bien, Dieu merci","I'm fine, thank God","bien"],
+ ["basics","Salutations","الحمد لله تمام","El hamdulillah tamam","Tout va très bien, merci","All good, thank God","tres bien"],
+ ["basics","Salutations","تصبح على خير","Tesbah ala kheer","Bonne nuit","Good night","bonne nuit"],
+ ["basics","Salutations","مع السلامة","Ma'a el salama","Au revoir / Bon voyage","Goodbye / Safe travels","au revoir"],
+ ["basics","Salutations","أشوفك قريب","Ashoofak 'areeb","À bientôt","See you soon","a bientot"],
+ ["basics","Salutations","أشوفك بكرة","Ashoofak bokra","À demain","See you tomorrow","a demain"],
+
+ ["basics","Politesse","شكراً","Shokran","Merci","Thank you","merci"],
+ ["basics","Politesse","شكراً جزيلاً","Shokran gazeelan","Merci beaucoup","Thank you very much","merci beaucoup"],
+ ["basics","Politesse","العفو","El afw","De rien / Je vous en prie","You're welcome","de rien"],
+ ["basics","Politesse","من فضلك","Men fadlak","S'il vous plaît","Please","sil vous plait"],
+ ["basics","Politesse","لو سمحت","Law samaht","Excusez-moi / S'il vous plaît","Excuse me / Please","excusez moi"],
+ ["basics","Politesse","معلش","Maalesh","Ce n'est pas grave / Désolé","Never mind / No worries","pas grave"],
+ ["basics","Politesse","آسف","Asef","Je suis désolé","I'm sorry","desole"],
+ ["basics","Politesse","أيوه","Aywa","Oui","Yes","oui"],
+ ["basics","Politesse","لأ","La'","Non","No","non"],
+ ["basics","Politesse","يمكن / جايز","Yomken / Gayez","Peut-être","Maybe / Perhaps","peut etre"],
+ ["basics","Politesse","أكيد","Akeed","Bien sûr / Certainement","Of course / Definitely","bien sur"],
+ ["basics","Politesse","مش فاهم","Mesh fahem","Je ne comprends pas","I don't understand","comprends pas"],
+ ["basics","Politesse","فاهم","Fahem","Je comprends","I understand","comprends"],
+ ["basics","Politesse","ممكن تتكلم بالراحة؟","Momken tetkallem beraha?","Pouvez-vous parler lentement ?","Can you speak slowly?","lentement"],
+ ["basics","Politesse","ممكن تعيد ده تاني؟","Momken te'eed da tani?","Pouvez-vous répéter cela ?","Can you say that again?","repeter"],
+ ["basics","Politesse","بتتكلم فرنساوي؟","Betetkallem Fransawi?","Parlez-vous français ?","Do you speak French?","parler francais"],
+ ["basics","Politesse","بتتكلم إنجليزي؟","Betetkallem English?","Parlez-vous anglais ?","Do you speak English?","parler anglais"],
+ ["basics","Politesse","أنا بتعلم عربي","Ana bat'allim Arabi","J'apprends l'arabe","I'm learning Arabic","apprendre arabe"],
+ ["basics","Politesse","ممكن تساعدني؟","Momken tesaa'edni?","Pouvez-vous m'aider ?","Can you help me?","aider"],
+ ["basics","Politesse","تمام","Tamam","D'accord / Parfait","Okay / Great","daccord parfait"],
+ ["basics","Politesse","ممكن صورة؟","Momken sora?","Puis-je prendre une photo ?","Can I take a photo?","photo"],
+ ["basics","Politesse","ممكن تصورني هنا؟","Momken tesawwarni hena?","Pouvez-vous me prendre en photo ici ?","Can you take a photo of me here?","prendre photo"],
+
+ ["basics","Expressions & Atlantis","إن شاء الله","En sha' Allah","Si Dieu le veut / Espérons-le","God willing / Hopefully","esperons"],
+ ["basics","Expressions & Atlantis","ما شاء الله","Ma sha' Allah","Magnifique / Quelle merveille","Awesome / How wonderful","magnifique"],
+ ["basics","Expressions & Atlantis","حمد الله على السلامة","Hamdulillah ala el salama","Bon retour / Heureux de vous savoir sain et sauf","Welcome back / Glad you're safe","bon retour"],
+ ["basics","Expressions & Atlantis","رحلة سعيدة مع أتلانتس","Rehla sa'eeda ma'a Atlantis","Bon voyage avec Atlantis","Have a great trip with Atlantis","voyage Atlantis"],
+ ["basics","Expressions & Atlantis","يوم جميل","Yawm gameel","Bonne journée","Have a nice day","bonne journee"],
+ ["basics","Expressions & Atlantis","بالهنا والشفا","Bel hana wel shefa","Bon appétit","Bon appétit / Enjoy your meal","bon appetit"],
+ ["basics","Expressions & Atlantis","تسلم إيدك","Teslam eedak","Bravo / Merci pour votre travail","Thank you for your effort","bravo merci"],
+ ["basics","Expressions & Atlantis","ربنا يخليك","Rabbena yekhalleek","Que Dieu vous bénisse / Merci infiniment","God bless you / Thank you kindly","merci infiniment"],
+ ["basics","Expressions & Atlantis","مفيش مشكلة","Mafeesh moshkela","Aucun problème","No problem","aucun probleme"],
+ ["basics","Expressions & Atlantis","لحظة واحدة","Lahza wahda","Un instant s'il vous plaît","One moment please","un instant"],
+ ["basics","Expressions & Atlantis","اتفضل","Etfaddal","Je vous en prie / Voici","Please go ahead / Here you are","voici"],
+
+ /* RESTAURANT & NOURRITURE */
+ ["restaurant","Trouver une table","عندكم ترابيزة لشخصين؟","Andokom tarabeza le shakhsayn?","Avez-vous une table pour deux ?","Do you have a table for two?","table deux personnes"],
+ ["restaurant","Trouver une table","عندكم ترابيزة لأربعة؟","Andokom tarabeza le arba'a?","Avez-vous une table pour quatre ?","Do you have a table for four?","table quatre personnes"],
+ ["restaurant","Trouver une table","ممكن المنيو؟","Momken el menu?","Puis-je voir la carte ?","Can I see the menu?","carte menu"],
+ ["restaurant","Trouver une table","فيه مكان بره؟","Feh makan barra?","Y a-t-il une table dehors ?","Is there a table outside?","terrasse dehors"],
+ ["restaurant","Trouver une table","فيه مكان جوه في التكييف؟","Feh makan gowa fe el takyeef?","Y a-t-il une place à l'intérieur climatisée ?","Is there a seat inside with AC?","interieur climatisation"],
+ ["restaurant","Commander","أنا عايز أطلب","Ana ayiz atlub","Je voudrais commander","I'd like to order","commander"],
+ ["restaurant","Commander","إيه المشهور عندكم؟","Eh el mashhoor andokom?","Quelle est votre spécialité ?","What is popular / your specialty here?","specialite"],
+ ["restaurant","Commander","ممكن مية من فضلك؟","Momken mayya men fadlak?","De l'eau s'il vous plaît","Can I have some water, please?","eau"],
+ ["restaurant","Commander","مية غازية / فوارة","Mayya ghazeyya","Eau gazeuse","Sparkling water","eau gazeuse"],
+ ["restaurant","Commander","من غير تلج","Men gheer talg","Sans glaçons","Without ice","sans glacons"],
+ ["restaurant","Commander","الأكل ده حار؟","El akl da harr?","Ce plat est-il épicé ?","Is this food spicy?","epice piquant"],
+ ["restaurant","Commander","عايزه من غير شطة","Ayzo men gheer shatta","Je le voudrais sans piment","I'd like it without chilli","sans piment"],
+ ["restaurant","Commander","عايز فطار","Ayiz fetar","Je voudrais le petit-déjeuner","I want breakfast","petit dejeuner"],
+ ["restaurant","Commander","عايز غدا","Ayiz ghada","Je voudrais déjeuner","I want lunch","dejeuner"],
+ ["restaurant","Commander","عايز عشا","Ayiz asha","Je voudrais dîner","I want dinner","diner"],
+ ["restaurant","Régimes & allergies","أنا نباتي","Ana nabati","Je suis végétarien(ne)","I'm vegetarian","vegetarien"],
+ ["restaurant","Régimes & allergies","أنا نباتي صرف","Ana nabati serf","Je suis végan(e)","I'm vegan","vegan"],
+ ["restaurant","Régimes & allergies","عندي حساسية من المكسرات","Andi hassaseya men el mokassarat","Je suis allergique aux noix","I'm allergic to nuts","allergie noix"],
+ ["restaurant","Régimes & allergies","عندي حساسية من السمك والجمبري","Andi hassaseya men el samak wel gambari","Je suis allergique aux fruits de mer","I'm allergic to seafood","allergie fruits de mer"],
+ ["restaurant","Régimes & allergies","عندي حساسية من الجلوتين","Andi hassaseya men el gluten","Je suis intolérant(e) au gluten","I'm gluten intolerant","gluten"],
+ ["restaurant","Régimes & allergies","فيه أكل من غير لحمة؟","Feh akl men gheer lahma?","Avez-vous des plats sans viande ?","Do you have food without meat?","sans viande"],
+ ["restaurant","Régimes & allergies","ده فيه لبن؟","Da feeh laban?","Cela contient-il du lait ?","Does this contain milk?","lait"],
+ ["restaurant","Addition & service","الحساب لو سمحت","El hesab law samaht","L'addition, s'il vous plaît","The bill, please","addition"],
+ ["restaurant","Addition & service","الخدمة included؟","El kheddma included?","Le service est-il compris ?","Is service included?","service compris"],
+ ["restaurant","Addition & service","ممكن أدفع بالكارت؟","Momken adfa' bel card?","Puis-je payer par carte ?","Can I pay by card?","payer carte"],
+ ["restaurant","Addition & service","ممكن أدفع كاش؟","Momken adfa' cash?","Puis-je payer en espèces ?","Can I pay in cash?","payer especes"],
+ ["restaurant","Addition & service","الأكل كان جميل، شكراً","El akl kan gameel, shokran","Le repas était délicieux, merci","The food was lovely, thank you","delicieux"],
+
+ /* HÔTEL & SÉJOUR */
+ ["hotel","Arrivée & départ","عندي حجز باسم ...","Andi hagz besm ...","J'ai une réservation au nom de ...","I have a reservation under the name ...","reservation"],
+ ["hotel","Arrivée & départ","ممكن أعمل check-in؟","Momken aamel check-in?","Puis-je faire l'enregistrement ?","Can I check in?","enregistrement check in"],
+ ["hotel","Arrivée & départ","إمتى ميعاد تسجيل الخروج؟","Emta me'ad tasgeel el khoroug?","À quelle heure est le départ (check-out) ?","What time is check-out?","depart check out"],
+ ["hotel","Arrivée & départ","ممكن نأخر الخروج شوية؟","Momken ne'akhkhar el khoroug shwayya?","Pouvons-nous avoir un départ tardif ?","Can we have a late check-out?","depart tardif"],
+ ["hotel","Demandes chambre","مفتاح الأوضة لو سمحت","Meftah el oda law samaht","La clé de la chambre, s'il vous plaît","The room key, please","cle chambre"],
+ ["hotel","Demandes chambre","الكارت مش شغال","El card mesh shaghal","La carte de chambre ne fonctionne pas","The keycard isn't working","carte chambre"],
+ ["hotel","Demandes chambre","التكييف مش شغال","El takyeef mesh shaghal","La climatisation ne fonctionne pas","The air conditioning isn't working","climatisation"],
+ ["hotel","Demandes chambre","التكييف بارد أوي","El takyeef bared awi","La climatisation est trop froide","The AC is too cold","climatisation froide"],
+ ["hotel","Demandes chambre","مفيش مياه سخنة","Mafeesh mayya sokhna","Il n'y a pas d'eau chaude","There is no hot water","eau chaude"],
+ ["hotel","Demandes chambre","ممكن فوطة زيادة؟","Momken fota zeyada?","Puis-je avoir une serviette supplémentaire ?","Can I have an extra towel?","serviette"],
+ ["hotel","Demandes chambre","ممكن مخدة زيادة؟","Momken mekhadda zeyada?","Puis-je avoir un oreiller supplémentaire ?","Can I have an extra pillow?","oreiller"],
+ ["hotel","Demandes chambre","ممكن تنضف الأوضة؟","Momken tenaddaf el oda?","Pouvez-vous nettoyer la chambre ?","Can you clean the room?","nettoyer chambre"],
+ ["hotel","Demandes chambre","فيها بلكونة؟","Feha balakona?","Y a-t-il un balcon ?","Does it have a balcony?","balcon"],
+ ["hotel","Demandes chambre","فيها منظر على البحر؟","Feha manzar ala el bahr?","Y a-t-il une vue sur la mer ?","Does it have a sea view?","vue mer"],
+ ["hotel","Demandes chambre","ممكن حد يساعدني؟","Momken had yesaa'edni?","Quelqu'un peut-il m'aider ?","Could someone help me?","aide"],
+ ["hotel","Services hôtel","الفطار الساعة كام؟","El fetar el saa'a kam?","À quelle heure est le petit-déjeuner ?","What time is breakfast?","heure petit dejeuner"],
+ ["hotel","Services hôtel","الغدا الساعة كام؟","El ghada el saa'a kam?","À quelle heure est le déjeuner ?","What time is lunch?","heure dejeuner"],
+ ["hotel","Services hôtel","العشا الساعة كام؟","El asha el saa'a kam?","À quelle heure est le dîner ?","What time is dinner?","heure diner"],
+ ["hotel","Services hôtel","الواي فاي رقمه السري إيه؟","El Wi-Fi raqmo el serri eh?","Quel est le mot de passe Wi-Fi ?","What's the Wi-Fi password?","mot de passe wifi"],
+ ["hotel","Services hôtel","فين الأسانسير؟","Fein el asanseer?","Où est l'ascenseur ?","Where is the lift / elevator?","ascenseur"],
+ ["hotel","Services hôtel","فين حمام السباحة؟","Fein hammam el sebaha?","Où est la piscine ?","Where is the swimming pool?","piscine"],
+ ["hotel","Services hôtel","الاستقبال فين؟","El este'bal fein?","Où est la réception ?","Where is reception?","reception"],
+ ["hotel","Services hôtel","ممكن شنطتي تفضل هنا؟","Momken shanteti tefdal hena?","Puis-je laisser mes bagages ici ?","Can I leave my bag here?","bagages"],
+ ["hotel","Services hôtel","ممكن صحيني الساعة ...؟","Momken tesahheeni el saa'a ...?","Pouvez-vous me réveiller à ... ?","Can you give me a wake-up call at ...?","reveil"],
+ ["hotel","Services hôtel","ممكن تاكسي للفندق؟","Momken taxi lel fondok?","Pouvez-vous appeler un taxi ?","Can you arrange a taxi?","taxi hotel"],
+
+ /* AÉROPORT & VOLS */
+ ["airport","Aéroport","فين استلام الشنط؟","Fein estelam el shonat?","Où est la livraison des bagages ?","Where is baggage claim?","bagages"],
+ ["airport","Aéroport","فين الجوازات؟","Fein el gawazat?","Où est le contrôle des passeports ?","Where is passport control?","passeports"],
+ ["airport","Aéroport","فين الجمارك؟","Fein el gamarek?","Où est la douane ?","Where is customs?","douane"],
+ ["airport","Aéroport","دي شنطتي","Di shanteti","C'est ma valise","This is my suitcase","valise"],
+ ["airport","Aéroport","شنطتي ما وصلتش","Shanteti ma wesletsh","Mes bagages ne sont pas arrivés","My luggage hasn't arrived","bagages perdus"],
+ ["airport","Aéroport","رحلتي اتأخرت؟","Rehlti et'akhkharit?","Mon vol a-t-il du retard ?","Is my flight delayed?","vol retard"],
+ ["airport","Aéroport","فين بوابة رقم ...؟","Fein bawabet raqm ...?","Où est la porte numéro ... ?","Where is gate number ...?","porte embarquement"],
+ ["airport","Aéroport","ممكن تساعدني ألاقي السواق؟","Momken tesaa'edni ala'i el saw-wa'?","Pouvez-vous m'aider à trouver mon chauffeur ?","Can you help me find my driver?","chauffeur"],
+
+ /* TAXI & TRANSPORTS */
+ ["transport","Taxi","ممكن توديني العنوان ده؟","Momken tewaddini el onwan da?","Pouvez-vous m'emmener à cette adresse ?","Can you take me to this address?","adresse"],
+ ["transport","Taxi","بكام للمكان ده؟","Bekam lel makan da?","Combien coûte la course jusqu'ici ?","How much to this place?","prix course"],
+ ["transport","Taxi","شغّل العداد لو سمحت","Shaghal el addad law samaht","Mettez le compteur s'il vous plaît","Please turn on the meter","compteur"],
+ ["transport","Taxi","ممكن تشغل التكييف؟","Momken teshaghal el takyeef?","Pouvez-vous mettre la climatisation ?","Can you turn on the AC?","climatisation taxi"],
+ ["transport","Taxi","استنى هنا لو سمحت","Estanna hena law samaht","Attendez ici s'il vous plaît","Please wait here","attendre"],
+ ["transport","Taxi","نزّلني هنا من فضلك","Nezzelni hena men fadlak","Déposez-moi ici s'il vous plaît","Please drop me off here","deposer arreter"],
+ ["transport","Taxi","ممكن تقف هنا؟","Momken te'af hena?","Pouvez-vous vous arrêter ici ?","Can you stop here?","arreter"],
+ ["transport","Taxi","سوق بالراحة لو سمحت","Soo' beraha law samaht","Conduisez doucement s'il vous plaît","Please drive slowly","conduire doucement"],
+ ["transport","Taxi","أنا مستعجل","Ana mosta'gel","Je suis pressé(e)","I'm in a hurry","presse"],
+ ["transport","Directions","يمين","Yemeen","À droite","Right","droite"],
+ ["transport","Directions","شمال","Shemaal","À gauche","Left","gauche"],
+ ["transport","Directions","على طول","Ala tool","Tout droit","Straight ahead","tout droit"],
+ ["transport","Directions","قريب من هنا؟","Areeb men hena?","Est-ce près d'ici ?","Is it near here?","pres"],
+ ["transport","Directions","بعيد عن هنا؟","Ba'eed an hena?","Est-ce loin d'ici ?","Is it far from here?","loin"],
+ ["transport","Directions","ممكن تبعتلي اللوكيشن؟","Momken teb'atli el location?","Pouvez-vous m'envoyer la position GPS ?","Can you send me the location?","position gps"],
+
+ /* SHOPPING & PRIX */
+ ["shopping","Prix","بكام ده؟","Bekam da?","Combien ça coûte ?","How much is this?","prix combien"],
+ ["shopping","Prix","كام بالمصري؟","Kam bel masri?","Combien en livres égyptiennes ?","How much in Egyptian pounds?","livres egyptiennes"],
+ ["shopping","Prix","السعر النهائي كام؟","El se'r el neha'i kam?","Quel est votre dernier prix ?","What's your final price?","dernier prix"],
+ ["shopping","Prix","غالي أوي","Ghali awi","C'est très cher","That's very expensive","cher"],
+ ["shopping","Prix","ممكن سعر أحسن؟","Momken se'r ahsan?","Pouvez-vous faire un meilleur prix ?","Can you give me a better price?","meilleur prix remise"],
+ ["shopping","Prix","السعر ثابت؟","El se'r sabet?","Le prix est-il fixe ?","Is the price fixed?","prix fixe"],
+ ["shopping","Achats","هشتري ده","Hashtari da","Je prends ceci","I'll buy this","acheter prendre"],
+ ["shopping","Achats","أنا بتفرج بس، شكراً","Ana batfarag bass, shokran","Je regarde seulement, merci","I'm just looking, thank you","regarde seulement"],
+ ["shopping","Achats","مش عايز حاجة تانية","Mesh ayiz haga taneya","Je n'ai besoin de rien d'autre","I don't need anything else","rien dautre"],
+ ["shopping","Achats","عندك لون تاني؟","Andak lawn tani?","Avez-vous une autre couleur ?","Do you have another colour?","couleur"],
+ ["shopping","Achats","عندك مقاس أكبر / أصغر؟","Andak ma'as akbar / asghar?","Avez-vous une taille plus grande / plus petite ?","Do you have a bigger / smaller size?","taille"],
+ ["shopping","Achats","ممكن إيصال؟","Momken eesal?","Puis-je avoir un reçu ?","Can I have a receipt?","recu"],
+
+ /* PLAGE, MER, PLONGÉE & SAFARI */
+ ["beach","Plage & Plongée","فين الشاطئ؟","Fein el shate'?","Où est la plage ?","Where is the beach?","plage"],
+ ["beach","Plage & Plongée","البحر آمن للسباحة؟","El bahr amen lel sebaha?","La mer est-elle sûre pour nager ?","Is the sea safe for swimming?","nager mer"],
+ ["beach","Plage & Plongée","فين مكان تغيير الملابس؟","Fein makan taghyeer el malabes?","Où sont les vestiaires ?","Where is the changing room?","vestiaires"],
+ ["beach","Plage & Plongée","ممكن أستأجر شمسية؟","Momken asta'ger shamsiya?","Puis-je louer un parasol ?","Can I rent a beach umbrella?","parasol"],
+ ["beach","Plage & Plongée","معدات السنوركل included؟","Mo'addat el snorkel included?","L'équipement de snorkeling est-il inclus ?","Is snorkelling equipment included?","snorkeling equipement"],
+ ["beach","Plage & Plongée","مش بعرف أعوم","Mesh ba'ref a'oom","Je ne sais pas nager","I can't swim","sais pas nager"],
+ ["beach","Plage & Plongée","عندي شهادة غوص","Andi shahadet ghaws","J'ai un brevet de plongée","I have a diving certification","plongee brevet"],
+ ["beach","Plage & Plongée","الماسك فيه مية","El mask feeh mayya","Il y a de l'eau dans mon masque","There is water in my mask","masque eau"],
+ ["beach","Excursions & Safari","رحلة أتلانتس البحرية","Rehlet Atlantis el bahreyya","Excursion en bateau Atlantis","Atlantis boat trip","bateau Atlantis"],
+ ["beach","Excursions & Safari","الرحلة بتبدأ الساعة كام؟","El rehla betebda el saa'a kam?","À quelle heure commence l'excursion ?","What time does the trip start?","debut excursion"],
+ ["beach","Excursions & Safari","الرحلة بتخلص الساعة كام؟","El rehla betekhlas el saa'a kam?","À quelle heure se termine l'excursion ?","What time does the trip end?","fin excursion"],
+ ["beach","Excursions & Safari","إيه اللي لازم أجيبه معايا؟","Eh elli lazim ageebo ma'aya?","Que dois-je apporter avec moi ?","What should I bring with me?","apporter"],
+ ["beach","Excursions & Safari","مواعيد التحرك إيه؟","Mawa'eed el taharrok eh?","Quels sont les horaires de prise en charge ?","What are the pickup times?","ramassage horaires"],
+ ["beach","Excursions & Safari","جزر الجفتون","Gozer el Giftoun","Îles Giftun","Giftun Islands","Giftun"],
+ ["beach","Excursions & Safari","خليج أبو دباب","Khalig Abu Dabbab","Baie d'Abu Dabbab","Abu Dabbab Bay","Abu Dabbab"],
+
+ /* SANTÉ & PHARMACIE */
+ ["health","Aide médicale","محتاج دكتور","Mehtag doktor","J'ai besoin d'un médecin","I need a doctor","medecin docteur"],
+ ["health","Aide médicale","ممكن تتصل بالإسعاف؟","Momken tettesel bel esa'af?","Pouvez-vous appeler une ambulance ?","Can you call an ambulance?","ambulance"],
+ ["health","Symptômes","أنا تعبان","Ana ta'ban","Je ne me sens pas bien","I feel unwell","malade"],
+ ["health","Symptômes","عندي صداع","Andi soda'a","J'ai mal à la tête","I have a headache","mal tete"],
+ ["health","Symptômes","عندي سخونية","Andi sokhoneyya","J'ai de la fièvre","I have a fever","fievre"],
+ ["health","Symptômes","عندي ألم في بطني","Andi alam fi batni","J'ai mal au ventre","I have stomach pain","mal ventre"],
+ ["health","Symptômes","حاسس بدوخة","Hases bedawkha","J'ai des vertiges","I feel dizzy","vertiges"],
+ ["health","Symptômes","عندي حساسية","Andi hassaseya","J'ai une allergie","I have an allergy","allergie"],
+ ["health","Symptômes","عندي برد أو كحة","Andi bard aw kohha","J'ai un rhume ou de la toux","I have a cold or cough","rhume toux"],
+ ["health","Symptômes","عندي برد في معدتي","Andi bard fi me'dati","J'ai mal à l'estomac","I have a stomach upset","estomac"],
+ ["health","Symptômes","عندي جفاف","Andi gafaf","Je suis déshydraté(e)","I'm dehydrated","deshydrate"],
+ ["health","Médecin","الألم بدأ إمتى؟","El alam bede emta?","Quand la douleur a-t-elle commencé ?","When did the pain start?","douleur"],
+ ["health","Médecin","محتاج أروح المستشفى","Mehtag arooh el mostashfa","Je dois aller à l'hôpital","I need to go to the hospital","hopital"],
+ ["health","Médecin","أنا باخد الدوا ده","Ana bakhod el dawa da","Je prends ce médicament","I take this medicine","medicament"],
+ ["health","Médecin","أنا عندي سكر","Ana andi sokkar","Je suis diabétique","I have diabetes","diabete"],
+ ["health","Médecin","عندي ضغط","Andi daght","J'ai des problèmes de tension","I have blood pressure issues","tension"],
+
+ ["pharmacy","À la pharmacie","فين أقرب صيدلية؟","Fein a'rab saydaliyya?","Où est la pharmacie la plus proche ?","Where is the nearest pharmacy?","pharmacie"],
+ ["pharmacy","À la pharmacie","محتاج حاجة للصداع","Mehtag haga lel soda'a","Il me faut quelque chose contre le mal de tête","I need something for a headache","mal de tete"],
+ ["pharmacy","À la pharmacie","محتاج حاجة للمعدة","Mehtag haga lel me'da","Il me faut quelque chose pour l'estomac","I need something for my stomach","estomac"],
+ ["pharmacy","À la pharmacie","محتاج كريم للحروق أو الشمس","Mehtag cream lel horoo' aw el shams","Il me faut une crème contre les coups de soleil","I need burn or sun cream","coup de soleil"],
+ ["pharmacy","À la pharmacie","محتاج بلاستر / شاش","Mehtag plaster / shash","Il me faut des pansements / bandages","I need plasters / bandages","pansements"],
+ ["pharmacy","À la pharmacie","ممكن تشرحلي طريقة الاستخدام؟","Momken teshr ahli taree'et el estekhdam?","Pouvez-vous m'expliquer comment l'utiliser ?","Can you explain how to use it?","mode emploi"],
+ ["pharmacy","À la pharmacie","هل محتاج روشتة؟","Hal mehtag rosh teta?","Ai-je besoin d'une ordonnance ?","Do I need a prescription?","ordonnance"],
+
+ /* SOLEIL & BIEN-ÊTRE */
+ ["sun","Soleil & chaleur","الشمس قوية أوي النهارده","El shams aweya awi ennaharda","Le soleil est très fort aujourd'hui","The sun is very strong today","soleil fort"],
+ ["sun","Soleil & chaleur","محتاج أشرب مية","Mehtag ashrab mayya","J'ai besoin de boire de l'eau","I need to drink water","boire eau"],
+ ["sun","Soleil & chaleur","ممكن نقعد في مكان ضل؟","Momken ne'od fi makan dell?","Pouvons-nous nous asseoir à l'ombre ?","Can we sit somewhere in the shade?","ombre"],
+ ["sun","Soleil & chaleur","حاسس إني سخنت من الشمس","Hases enni sekhent men el shams","Je pense avoir pris un coup de chaud","I think I've overheated in the sun","coup de chaud"],
+
+ /* LIEUX & VIE QUOTIDIENNE */
+ ["places","Trouver un lieu","فين الحمام؟","Fein el hammam?","Où sont les toilettes ?","Where is the toilet?","toilettes"],
+ ["places","Trouver un lieu","فين أقرب ماكينة ATM؟","Fein a'rab ATM?","Où est le distributeur (ATM) le plus proche ?","Where is the nearest ATM?","distributeur atm"],
+ ["places","Trouver un lieu","فين السوبر ماركت؟","Fein el supermarket?","Où est le supermarché ?","Where is the supermarket?","supermarche"],
+ ["places","Trouver un lieu","فين الصرافة؟","Fein el sarrafa?","Où est le bureau de change ?","Where is currency exchange?","bureau de change"],
+ ["places","Trouver un lieu","فين البازار؟","Fein el bazaar?","Où est le bazar ?","Where is the bazaar?","bazar"],
+ ["places","Trouver un lieu","فين محطة الأتوبيس؟","Fein mahattet el otobees?","Où est l'arrêt de bus ?","Where is the bus stop?","arret bus"],
+ ["places","Trouver un lieu","فين المرسى؟","Fein el marsa?","Où est la marina / l'embarcadère ?","Where is the marina / jetty?","marina port"],
+ ["places","Trouver un lieu","ممكن توريني على الخريطة؟","Momken tewarreeni ala el khareeta?","Pouvez-vous me montrer sur la carte ?","Can you show me on the map?","carte plan"],
+ ["places","Trouver un lieu","المكان ده مفتوح؟","El makan da maftooh?","Cet endroit est-il ouvert ?","Is this place open?","ouvert"],
+ ["places","Trouver un lieu","بيقفل الساعة كام؟","Bey'efel el saa'a kam?","À quelle heure cela ferme-t-il ?","What time does it close?","fermeture"],
+
+ /* RENCONTRES & SOCIAL */
+ ["social","Rencontres","اسمك إيه؟","Esmak eh?","Comment t'appelles-tu ?","What's your name?","nom prenom"],
+ ["social","Rencontres","اسمي ...","Esmi ...","Je m'appelle ...","My name is ...","je mappelle"],
+ ["social","Rencontres","إنت منين؟","Enta men fein?","D'où viens-tu ?","Where are you from?","dou viens tu"],
+ ["social","Rencontres","أنا من فرنسا","Ana men Faransa","Je viens de France","I'm from France","France"],
+ ["social","Rencontres","أنا من بلجيكا","Ana men Belgika","Je viens de Belgique","I'm from Belgium","Belgique"],
+ ["social","Rencontres","أنا من سويسرا","Ana men Sewisra","Je viens de Suisse","I'm from Switzerland","Suisse"],
+ ["social","Rencontres","أنا من كندا","Ana men Kanada","Je viens du Canada","I'm from Canada","Canada"],
+ ["social","Rencontres","مصر جميلة","Masr gameela","L'Égypte est magnifique","Egypt is beautiful","Egypte belle"],
+ ["social","Rencontres","تشرفت بمعرفتك","Tasharraft bema'refetak","Enchanté(e)","Nice to meet you","enchante"],
+ ["social","Rencontres","أهلاً بيك","Ahlan beek","Soyez le bienvenu","Welcome / Glad to have you","bienvenu"],
+ ["social","Rencontres","كل سنة وأنت طيب","Kol sana w enta tayyeb","Meilleurs vœux / Bonne fête","Happy holiday / Best wishes","meilleurs voeux"],
+
+ /* PROBLÈMES & URGENCES */
+ ["problems","Demander de l'aide","أنا تايه","Ana tayeh","Je suis perdu(e)","I'm lost","perdu"],
+ ["problems","Demander de l'aide","ممكن تساعدني ألاقي الفندق؟","Momken tesaa'edni ala'i el fondok?","Pouvez-vous m'aider à trouver l'hôtel ?","Can you help me find the hotel?","trouver hotel"],
+ ["problems","Demander de l'aide","موبايلي ضاع","Mobayli da'a","J'ai perdu mon téléphone","I've lost my phone","telephone perdu"],
+ ["problems","Demander de l'aide","محفظتي اتسرقت","Mahfazti etsara'et","On m'a volé mon portefeuille","My wallet has been stolen","portefeuille vole"],
+ ["problems","Demander de l'aide","عايز أكلم الشرطة","Ayiz akallem el shorta","Je veux parler à la police","I want to speak to the police","police"],
+ ["problems","Demander de l'aide","ممكن تتكلم معايا بالإنجليزي؟","Momken tetkallem ma'aya bel English?","Pouvez-vous me parler en anglais ?","Can you speak with me in English?","parler anglais"],
+ ["problems","Demander de l'aide","استنى، في مشكلة","Estanna, fe moshkela","Attendez, il y a un problème","Wait, there's a problem","probleme"],
+ ["problems","Demander de l'aide","محتاج مساعدة فورية","Mehtag mosa'ada fawreyya","J'ai besoin d'une aide immédiate","I need immediate help","aide urgente"],
+ ["problems","Demander de l'aide","فين السفارة؟","Fein el safara?","Où est l'ambassade ?","Where is the embassy?","ambassade"],
+
+ /* TEMPS, JOURS & MONNAIE */
+ ["numbers","Temps & Dates","الساعة كام؟","El saa'a kam?","Quelle heure est-il ?","What time is it?","heure"],
+ ["numbers","Temps & Dates","النهارده","Ennaharda","Aujourd'hui","Today","aujourdhui"],
+ ["numbers","Temps & Dates","بكرة","Bokra","Demain","Tomorrow","demain"],
+ ["numbers","Temps & Dates","امبارح","Embarih","Hier","Yesterday","hier"],
+ ["numbers","Temps & Dates","دلوقتي","Delwa'ti","Maintenant","Now","maintenant"],
+ ["numbers","Temps & Dates","بسرعة لو سمحت","Besor'a law samaht","Vite, s'il vous plaît","Quickly, please","vite"],
+ ["numbers","Temps & Dates","جنيه مصري","Geneh masri","Livre égyptienne","Egyptian pound","livre egyptienne"]
+];
+
+const vocabItems = [
+ /* Jours & Mois */
+ ["numbers","Jours & Mois","السبت","El Sabt","Samedi","Saturday","jour semaine"],
+ ["numbers","Jours & Mois","الأحد","El Had","Dimanche","Sunday","jour semaine"],
+ ["numbers","Jours & Mois","الاتنين","El Etnein","Lundi","Monday","jour semaine"],
+ ["numbers","Jours & Mois","التلات","El Talat","Mardi","Tuesday","jour semaine"],
+ ["numbers","Jours & Mois","الأربع","El Arba","Mercredi","Wednesday","jour semaine"],
+ ["numbers","Jours & Mois","الخميس","El Khamees","Jeudi","Thursday","jour semaine"],
+ ["numbers","Jours & Mois","الجمعة","El Gom'a","Vendredi","Friday","jour semaine"],
+ ["numbers","Jours & Mois","يناير","Yanayer","Janvier","January","mois"],
+ ["numbers","Jours & Mois","فبراير","Febrayer","Février","February","mois"],
+ ["numbers","Jours & Mois","مارس","Mares","Mars","March","mois"],
+ ["numbers","Jours & Mois","أبريل","Abreel","Avril","April","mois"],
+ ["numbers","Jours & Mois","مايو","Mayo","Mai","May","mois"],
+ ["numbers","Jours & Mois","يونيو","Yonyo","Juin","June","mois"],
+ ["numbers","Jours & Mois","يوليو","Yolyo","Juillet","July","mois"],
+ ["numbers","Jours & Mois","أغسطس","Aghostos","Août","August","mois"],
+ ["numbers","Jours & Mois","سبتمبر","September","Septembre","September","mois"],
+ ["numbers","Jours & Mois","أكتوبر","October","Octobre","October","mois"],
+ ["numbers","Jours & Mois","نوفمبر","November","Novembre","November","mois"],
+ ["numbers","Jours & Mois","ديسمبر","December","Décembre","December","mois"],
+
+ /* Couleurs & Tailles */
+ ["shopping","Couleurs & Tailles","أبيض","Abyad","Blanc","White","couleur"],
+ ["shopping","Couleurs & Tailles","أسود","Eswed","Noir","Black","couleur"],
+ ["shopping","Couleurs & Tailles","أحمر","Ahmar","Rouge","Red","couleur"],
+ ["shopping","Couleurs & Tailles","أزرق","Azra'","Bleu","Blue","couleur"],
+ ["shopping","Couleurs & Tailles","أخضر","Akhdar","Vert","Green","couleur"],
+ ["shopping","Couleurs & Tailles","أصفر","Asfar","Jaune","Yellow","couleur"],
+ ["shopping","Couleurs & Tailles","برتقاني","Bortoqani","Orange","Orange","couleur"],
+ ["shopping","Couleurs & Tailles","بني","Bonni","Marron","Brown","couleur"],
+ ["shopping","Couleurs & Tailles","رمادي","Ramadi","Gris","Grey","couleur"],
+ ["shopping","Couleurs & Tailles","وردي / بمبي","Wardi / Bamby","Rose","Pink","couleur"],
+ ["shopping","Couleurs & Tailles","بنفسجي","Banafsagee","Violet","Purple","couleur"],
+ ["shopping","Couleurs & Tailles","دهبي","Dahabi","Doré / Or","Gold","couleur"],
+ ["shopping","Couleurs & Tailles","فضي","Faddi","Argenté / Argent","Silver","couleur"],
+ ["shopping","Couleurs & Tailles","كبير","Kebeer","Grand","Large / Big","taille"],
+ ["shopping","Couleurs & Tailles","متوسط","Motawasset","Moyen","Medium","taille"],
+ ["shopping","Couleurs & Tailles","صغير","Soghayyar","Petit","Small","taille"],
+
+ /* Plats, Boissons, Fruits & Légumes */
+ ["restaurant","Plats & Boissons","مية","Mayya","Eau","Water","boisson"],
+ ["restaurant","Plats & Boissons","مية معدنية","Mayya ma'daneyya","Eau minérale","Mineral water","boisson"],
+ ["restaurant","Plats & Boissons","عصير","Aseer","Jus","Juice","boisson"],
+ ["restaurant","Plats & Boissons","عصير فريش","Aseer fresh","Jus frais","Fresh juice","jus frais"],
+ ["restaurant","Plats & Boissons","عصير مانجا","Aseer manga","Jus de mangue","Mango juice","mangue"],
+ ["restaurant","Plats & Boissons","عصير ليمون بالنعناع","Aseer lamoon bel na'na'","Citronnade à la menthe","Mint lemonade","citron menthe"],
+ ["restaurant","Plats & Boissons","شاي","Shay","Thé","Tea","the"],
+ ["restaurant","Plats & Boissons","شاي بالنعناع","Shay bel na'na'","Thé à la menthe","Mint tea","the menthe"],
+ ["restaurant","Plats & Boissons","شاي من غير سكر","Shay men gheer sokkar","Thé sans sucre","Tea without sugar","the sans sucre"],
+ ["restaurant","Plats & Boissons","قهوة","Ahwa","Café","Coffee","cafe"],
+ ["restaurant","Plats & Boissons","قهوة تركي","Ahwa torki","Café turc","Turkish coffee","cafe turc"],
+ ["restaurant","Plats & Boissons","قهوة ساده","Ahwa sada","Café nature (sans sucre)","Plain coffee","cafe nature"],
+ ["restaurant","Plats & Boissons","قهوة مظبوط","Ahwa madboot","Café moyennement sucré","Medium-sweet coffee","cafe sucre"],
+ ["restaurant","Plats & Boissons","كركديه","Karkadeh","Infusion d'hibiscus","Hibiscus tea","hibiscus"],
+ ["restaurant","Plats & Boissons","حليب / لبن","Haleeb / Laban","Lait","Milk","lait"],
+ ["restaurant","Plats & Boissons","عيش","Eysh","Pain","Bread","pain"],
+ ["restaurant","Plats & Boissons","رز","Rozz","Riz","Rice","riz"],
+ ["restaurant","Plats & Boissons","لحمة","Lahma","Viande","Meat","viande"],
+ ["restaurant","Plats & Boissons","لحمة مشوية","Lahma mashweyya","Viande grillée","Grilled meat","viande grillee"],
+ ["restaurant","Plats & Boissons","فراخ","Ferakh","Poulet","Chicken","poulet"],
+ ["restaurant","Plats & Boissons","فراخ مشوية","Ferakh mashweyya","Poulet grillé","Grilled chicken","poulet grille"],
+ ["restaurant","Plats & Boissons","سمك","Samak","Poisson","Fish","poisson"],
+ ["restaurant","Plats & Boissons","سمك مشوي","Samak mashwi","Poisson grillé","Grilled fish","poisson grille"],
+ ["restaurant","Plats & Boissons","جمبري","Gambari","Crevettes","Shrimp / Prawns","crevettes"],
+ ["restaurant","Plats & Boissons","كباب وكفتة","Kabab w kofta","Kebab et kofta","Kebab and kofta","kebab kofta"],
+ ["restaurant","Plats & Boissons","طحينة","Teheena","Sauce tahini (sésame)","Tahini sauce","tahini"],
+ ["restaurant","Plats & Boissons","محشي","Mahshi","Légumes farcis","Stuffed vegetables","legumes farcis"],
+ ["restaurant","Plats & Boissons","حمام محشي","Hamam mahshi","Pigeon farci","Stuffed pigeon","pigeon"],
+ ["restaurant","Plats & Boissons","أم علي","Om Ali","Dessert Om Ali","Om Ali dessert","dessert"],
+ ["restaurant","Plats & Boissons","بقلاوة","Baqlawa","Baklava","Baklava","baklava"],
+ ["restaurant","Plats & Boissons","شوربة","Shorba","Soupe","Soup","soupe"],
+ ["restaurant","Plats & Boissons","سلطة","Salata","Salade","Salad","salade"],
+ ["restaurant","Plats & Boissons","بطاطس","Batates","Pommes de terre / Frites","Potatoes / Fries","frites"],
+ ["restaurant","Plats & Boissons","فول","Fool","Fèves (plat traditionnel)","Fava beans","feves"],
+ ["restaurant","Plats & Boissons","طعمية","Ta'meyya","Falafel","Falafel","falafel"],
+ ["restaurant","Plats & Boissons","كشري","Koshary","Koshary","Koshary","koshary"],
+ ["restaurant","Plats & Boissons","جبنة","Gebna","Fromage","Cheese","fromage"],
+ ["restaurant","Plats & Boissons","بيض","Beed","Œufs","Eggs","oeufs"],
+ ["restaurant","Plats & Boissons","فاكهة","Fakha","Fruits","Fruit","fruits"],
+ ["restaurant","Plats & Boissons","مانجا","Manga","Mangue","Mango","mangue"],
+ ["restaurant","Plats & Boissons","بلح / تمر","Balah / Tamr","Dattes","Dates","dattes"],
+ ["restaurant","Plats & Boissons","موز","Moz","Banane","Banana","banane"],
+ ["restaurant","Plats & Boissons","تفاح","Toffah","Pomme","Apple","pomme"],
+ ["restaurant","Plats & Boissons","برتقال","Bortoqan","Orange","Orange fruit","orange"],
+ ["restaurant","Plats & Boissons","طماطم","Tamatem","Tomate","Tomato","tomate"],
+ ["restaurant","Plats & Boissons","خيار","Kheyar","Concombre","Cucumber","concombre"],
+ ["restaurant","Plats & Boissons","بصل","Basal","Oignon","Onion","oignon"],
+ ["restaurant","Plats & Boissons","توم","Tom","Ail","Garlic","ail"],
+ ["restaurant","Plats & Boissons","ليمون","Lamoon","Citron","Lemon","citron"],
+ ["restaurant","Plats & Boissons","ملح","Malh","Sel","Salt","sel"],
+ ["restaurant","Plats & Boissons","فلفل أسود","Felfel eswed","Poivre noir","Black pepper","poivre"],
+ ["restaurant","Plats & Boissons","سكر","Sokkar","Sucre","Sugar","sucre"],
+ ["restaurant","Plats & Boissons","معلقة","Ma'la'a","Cuillère","Spoon","cuillere"],
+ ["restaurant","Plats & Boissons","شوكة","Shoka","Fourchette","Fork","fourchette"],
+ ["restaurant","Plats & Boissons","سكينة","Sakkina","Couteau","Knife","couteau"],
+ ["restaurant","Plats & Boissons","طبق","Taba'","Assiette","Plate","assiette"],
+ ["restaurant","Plats & Boissons","كوباية","Kobaya","Verre / Tasse","Glass / Cup","verre tasse"],
+
+ /* Mer, Plage, Plongée & Safari */
+ ["beach","Mer & Safari","بحر","Bahr","Mer","Sea","mer"],
+ ["beach","Mer & Safari","شاطئ","Shate'","Plage","Beach","plage"],
+ ["beach","Mer & Safari","مركب / قارب","Markeb / Qareb","Bateau","Boat","bateau"],
+ ["beach","Mer & Safari","رحلة مركب","Rehlet markeb","Excursion en bateau","Boat trip","excursion bateau"],
+ ["beach","Mer & Safari","سنوركل","Snorkel","Snorkeling","Snorkelling","snorkel"],
+ ["beach","Mer & Safari","رحلة غطس / سنوركل","Rehlet snorkel","Excursion snorkeling","Snorkelling trip","excursion snorkel"],
+ ["beach","Mer & Safari","غوص","Ghaws","Plongée","Diving","plongee"],
+ ["beach","Mer & Safari","نظارة غوص","Naddaret ghaws","Masque de plongée","Diving mask / goggles","masque"],
+ ["beach","Mer & Safari","زعانف","Za'anef","Palmes","Fins","palmes"],
+ ["beach","Mer & Safari","لايف جاكيت","Life jacket","Gilet de sauvetage","Life jacket","gilet sauvetage"],
+ ["beach","Mer & Safari","شعب مرجانية","Sho'ab morganeyya","Récif corallien","Coral reef","corail"],
+ ["beach","Mer & Safari","سمك ملون","Samak molawwan","Poissons colorés","Colorful fish","poissons"],
+ ["beach","Mer & Safari","دلفين","Dolfeen","Dauphin","Dolphin","dauphin"],
+ ["beach","Mer & Safari","سلحفاة بحرية","Solhofa bahreyya","Tortue marine","Sea turtle","tortue"],
+ ["beach","Mer & Safari","صحراء","Sahra","Désert","Desert","desert"],
+ ["beach","Mer & Safari","سفاري","Safari","Safari","Safari","safari"],
+ ["beach","Mer & Safari","رحلة سفاري صحراء","Rehlet safari sahra","Excursion safari désert","Desert safari tour","safari desert"],
+ ["beach","Mer & Safari","جمل","Gamal","Chameau / Dromadaire","Camel","chameau"],
+ ["beach","Mer & Safari","بيتش باجي","Beach buggy","Quad / Buggy","Quad / Beach buggy","quad buggy"],
+ ["beach","Mer & Safari","غروب الشمس","Ghoroob el shams","Coucher de soleil","Sunset","coucher soleil"],
+ ["beach","Mer & Safari","شروق الشمس","Shorooq el shams","Lever de soleil","Sunrise","lever soleil"],
+ ["beach","Mer & Safari","منشفة / فوطة","Manshafa / Fota","Serviette","Towel","serviette"],
+ ["beach","Mer & Safari","واقي شمس","Waqi shams","Crème solaire","Sunscreen","creme solaire"],
+ ["beach","Mer & Safari","واقي شمس مقاوم للمية","Waqi shams moqawem lel mayya","Crème solaire résistante à l'eau","Waterproof sunscreen","creme solaire eau"],
+
+ /* Lieux & Villes d'Égypte */
+ ["places","Lieux & Villes","فندق","Fondo'","Hôtel","Hotel","hotel"],
+ ["places","Lieux & Villes","مطار","Matar","Aéroport","Airport","aeroport"],
+ ["places","Lieux & Villes","شارع","Share'","Rue","Street","rue"],
+ ["places","Lieux & Villes","ميدان","Maydan","Place","Square","place"],
+ ["places","Lieux & Villes","سوق","Soo'","Marché / Souk","Market","marche souk"],
+ ["places","Lieux & Villes","صيدلية","Saydaleyya","Pharmacie","Pharmacy","pharmacie"],
+ ["places","Lieux & Villes","مستشفى","Mostashfa","Hôpital","Hospital","hopital"],
+ ["places","Lieux & Villes","بنك","Bank","Banque","Bank","banque"],
+ ["places","Lieux & Villes","محطة","Mahatta","Gare / Station","Station","gare station"],
+ ["places","Lieux & Villes","ميناء","Mina","Port / Marina","Port / Marina","port marina"],
+ ["places","Lieux & Villes","متحف","Mathaf","Musée","Museum","musee"],
+ ["places","Lieux & Villes","معبد","Ma'bad","Temple","Temple","temple"],
+ ["places","Lieux & Villes","أهرامات","Ahramat","Pyramides","Pyramids","pyramides"],
+ ["places","Lieux & Villes","نيل","Neel","Nil","Nile","nil"],
+ ["places","Lieux & Villes","الغردقة","El Ghardaqa","Hurghada","Hurghada","Hurghada"],
+ ["places","Lieux & Villes","الأقصر","El Oqsor","Louxor","Luxor","Louxor Luxor"],
+ ["places","Lieux & Villes","أسوان","Aswan","Assouan","Aswan","Assouan Aswan"],
+ ["places","Lieux & Villes","القاهرة","El Qahera","Le Caire","Cairo","Le Caire Cairo"],
+ ["places","Lieux & Villes","البحر الأحمر","El Bahr el Ahmar","Mer Rouge","Red Sea","Mer Rouge"],
+ ["places","Lieux & Villes","مفتوح","Maftooh","Ouvert","Open","ouvert"],
+ ["places","Lieux & Villes","مقفول","Ma'fool","Fermé","Closed","ferme"],
+ ["places","Lieux & Villes","هنا","Hena","Ici","Here","ici"],
+ ["places","Lieux & Villes","هناك","Henak","Là-bas","There","la bas"],
+
+ /* Famille, États, Météo & Vêtements */
+ ["social","Famille & Personnes","عيلة / أسرة","Eila / Osra","Famille","Family","famille"],
+ ["social","Famille & Personnes","أب / بابا","Ab / Baba","Père / Papa","Father / Dad","pere papa"],
+ ["social","Famille & Personnes","أم / ماما","Om / Mama","Mère / Maman","Mother / Mom","mere maman"],
+ ["social","Famille & Personnes","أخ","Akh","Frère","Brother","frere"],
+ ["social","Famille & Personnes","أخت","Okht","Sœur","Sister","soeur"],
+ ["social","Famille & Personnes","ابن","Ebn","Fils","Son","fils"],
+ ["social","Famille & Personnes","بنت","Bent","Fille","Daughter / Girl","fille"],
+ ["social","Famille & Personnes","زوج","Goz","Mari","Husband","mari"],
+ ["social","Famille & Personnes","زوجة","Zowga","Femme / Épouse","Wife","epouse"],
+ ["social","Famille & Personnes","صديق / صاحب","Sadeeq / Saheb","Ami(e)","Friend","ami"],
+ ["social","Famille & Personnes","طفل","Tefl","Enfant","Child","enfant"],
+ ["social","Famille & Personnes","راجل","Ragel","Homme","Man","homme"],
+ ["social","Famille & Personnes","ست","Sett","Femme / Dame","Woman / Lady","femme dame"],
+
+ ["basics","Sentiments & États","مبسوط / فرحان","Mabsoot / Farhan","Heureux / Content","Happy / Glad","heureux content"],
+ ["basics","Sentiments & États","تعبان / مرهق","Ta'ban / Morhaq","Fatigué","Tired / Exhausted","fatigue"],
+ ["basics","Sentiments & États","جعان","Ga'an","Affamé (avoir faim)","Hungry","faim"],
+ ["basics","Sentiments & États","عطشان","Atshan","Assoiffé (avoir soif)","Thirsty","soif"],
+ ["basics","Sentiments & États","حرّان","Harran","Avoir chaud","Hot (feeling warm)","chaud"],
+ ["basics","Sentiments & États","سقعان / بردان","Sa'an / Bardaan","Avoir froid","Cold (feeling cold)","froid"],
+ ["basics","Sentiments & États","مستعد / جاهز","Mosta'edd / Gahez","Prêt(e)","Ready","pret"],
+ ["basics","Sentiments & États","مشغول","Mashghool","Occupé(e)","Busy","occupe"],
+ ["basics","Sentiments & États","مرتاح / هادي","Mortah / Hady","Détendu / Calme","Relaxed / Calm","detendu calme"],
+ ["basics","Sentiments & États","قلقان","Qal'an","Inquiet","Worried / Anxious","inquiet"],
+
+ ["sun","Météo & Nature","الجو","El gaw","Le temps / La météo","Weather","meteo temps"],
+ ["sun","Météo & Nature","حر","Harr","Chaud","Hot","chaud"],
+ ["sun","Météo & Nature","دافي","Dafi","Doux / Tiède","Warm","doux"],
+ ["sun","Météo & Nature","هوا","Hawa","Vent / Air","Wind / Air","vent air"],
+ ["sun","Météo & Nature","سما","Sama","Ciel","Sky","ciel"],
+ ["sun","Météo & Nature","قمر","Amar","Lune","Moon","lune"],
+ ["sun","Météo & Nature","نجمة","Negma","Étoile","Star","etoile"],
+ ["sun","Météo & Nature","جبل","Gabal","Montagne","Mountain","montagne"],
+ ["sun","Météo & Nature","جزيرة","Gazeera","Île","Island","ile"],
+ ["sun","Météo & Nature","شجرة","Shagara","Arbre","Tree","arbre"],
+ ["sun","Météo & Nature","وردة / زهرة","Warda / Zahra","Fleur","Flower","fleur"],
+ ["sun","Météo & Nature","مركب شراعي","Markeb shera'i","Felouque / Voilier","Felucca / Sailboat","felouque voilier"],
+
+ ["shopping","Vêtements & Objets","هدوم / ملابس","Hdoom / Malabes","Vêtements","Clothes","vetements"],
+ ["shopping","Vêtements & Objets","تيشيرت","T-shirt","T-shirt","T-shirt","tshirt"],
+ ["shopping","Vêtements & Objets","بنطلون","Bantalon","Pantalon","Trousers / Pants","pantalon"],
+ ["shopping","Vêtements & Objets","فستان","Fostan","Robe","Dress","robe"],
+ ["shopping","Vêtements & Objets","جزمة / حذاء","Gazma / Heza'","Chaussures","Shoes","chaussures"],
+ ["shopping","Vêtements & Objets","شبشب / صندل","Shebsheb / Sandal","Tongs / Sandales","Flip-flops / Sandals","sandales"],
+ ["shopping","Vêtements & Objets","قبعة / طاقية","Qobba'a / Ta'eyya","Chapeau / Casquette","Hat / Cap","chapeau"],
+ ["shopping","Vêtements & Objets","نظارة شمس","Naddaret shams","Lunettes de soleil","Sunglasses","lunettes soleil"],
+ ["shopping","Vêtements & Objets","شنطة","Shanta","Sac","Bag","sac"],
+ ["shopping","Vêtements & Objets","موبايل / تليفون","Mobayl / Telephone","Téléphone portable","Mobile phone","telephone"],
+ ["shopping","Vêtements & Objets","شاحن","Shahen","Chargeur","Charger","chargeur"],
+ ["shopping","Vêtements & Objets","كاميرا","Camera","Appareil photo / Caméra","Camera","camera"],
+ ["shopping","Vêtements & Objets","جواز سفر","Gawaz safar","Passeport","Passport","passeport"],
+ ["shopping","Vêtements & Objets","تذكرة","Tazkara","Billet / Ticket","Ticket","billet ticket"],
+ ["shopping","Vêtements & Objets","مفتاح","Moftah","Clé","Key","cle"],
+ ["shopping","Vêtements & Objets","فلوس / نقود","Floos / Noqood","Argent","Money","argent"]
+];
+
+const arOnes = ["","واحد","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة"];
+const prOnes = ["","wahed","etnein","talata","arba'a","khamsa","setta","sab'a","tamanya","tes'a"];
+const frOnes = ["","un","deux","trois","quatre","cinq","six","sept","huit","neuf"];
+const enOnes = ["","one","two","three","four","five","six","seven","eight","nine"];
+
+const arTeens = ["عشرة","حداشر","اتناشر","تلتاشر","أربعتاشر","خمسطاشر","ستاشر","سبعتاشر","تمنتاشر","تسعتاشر"];
+const prTeens = ["ashara","hedashar","etnashar","taltashar","arba'tashar","khamastashar","settasar","saba'tashar","tamantashar","tesa'tashar"];
+const frTeens = ["dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"];
+const enTeens = ["ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+
+const arTens = ["","","عشرين","تلاتين","أربعين","خمسين","ستين","سبعين","تمنين","تسعين"];
+const prTens = ["","","eshreen","talateen","arba'een","khamseen","setteen","sab'een","tamaneen","tes'een"];
+const frTens = ["","","vingt","trente","quarante","cinquante","soixante","soixante-dix","quatre-vingts","quatre-vingt-dix"];
+const enTens = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+
+function frenchUnder100(n) {
+ if (n === 0) return "zéro";
+ if (n < 10) return frOnes[n];
+ if (n < 20) return frTeens[n - 10];
+ const t = Math.floor(n / 10), o = n % 10;
+ if (t === 7) return o === 1 ? "soixante et onze" : `soixante-${frTeens[o]}`;
+ if (t === 8) return o === 0 ? "quatre-vingts" : `quatre-vingt-${frOnes[o]}`;
+ if (t === 9) return `quatre-vingt-${frTeens[o]}`;
+ if (o === 0) return frTens[t];
+ if (o === 1) return `${frTens[t]} et un`;
+ return `${frTens[t]}-${frOnes[o]}`;
+}
+
+function numberToEntry(n) {
+ let ar = "", pr = "", fr = "", en = "";
+ if (n === 0) { ar = "صفر"; pr = "sefr"; fr = "zéro"; en = "zero"; }
+ else if (n < 10) { ar = arOnes[n]; pr = prOnes[n]; fr = frOnes[n]; en = enOnes[n]; }
+ else if (n < 20) { ar = arTeens[n - 10]; pr = prTeens[n - 10]; fr = frTeens[n - 10]; en = enTeens[n - 10]; }
+ else if (n < 100) {
+  const t = Math.floor(n / 10), o = n % 10;
+  fr = frenchUnder100(n);
+  if (o === 0) { ar = arTens[t]; pr = prTens[t]; en = enTens[t]; }
+  else { ar = `${arOnes[o]} و${arTens[t]}`; pr = `${prOnes[o]} wa ${prTens[t]}`; en = `${enTens[t]}-${enOnes[o]}`; }
+ } else if (n < 1000) {
+  const h = Math.floor(n / 100), rem = n % 100;
+  const arH = h === 1 ? "مية" : h === 2 ? "متين" : `${arOnes[h]} مية`;
+  const prH = h === 1 ? "meyya" : h === 2 ? "meteen" : `${prOnes[h]} meyya`;
+  const frH = h === 1 ? "cent" : (rem === 0 ? `${frOnes[h]} cents` : `${frOnes[h]} cent`);
+  const enH = `${enOnes[h]} hundred`;
+  if (rem === 0) { ar = arH; pr = prH; fr = frH; en = enH; }
+  else {
+   const sub = numberToEntry(rem);
+   ar = `${arH} و${sub.ar}`; pr = `${prH} wa ${sub.pr}`; fr = `${frH} ${sub.fr}`; en = `${enH} ${sub.en}`;
+  }
+ } else if (n === 1000) { ar = "ألف"; pr = "alf"; fr = "mille"; en = "one thousand"; }
+ return { ar, pr, fr, en };
+}
+
+function buildExpandedDataset() {
+ const list = [...basePhrases, ...vocabItems];
+ for (let n = 0; n <= 1000; n++) {
+  const info = numberToEntry(n);
+  const sub = n < 100 ? "Nombres 0–99" : n < 500 ? "Nombres 100–499" : "Nombres 500–1 000";
+  list.push([
+   "numbers",
+   sub,
+   info.ar,
+   `${info.pr} (${n})`,
+   `Nombre ${n} (${info.fr})`,
+   `Number ${n} (${info.en})`,
+   `nombre number ${n} ${info.fr} ${info.en}`
+  ]);
+ }
+ return list.map((item, idx) => ({
+  id: idx + 1,
+  cat: item[0],
+  sub: item[1],
+  ar: item[2],
+  pron: item[3],
+  fr: item[4],
+  en: item[5],
+  tags: item[6] || ""
+ }));
+}
+
+const allEntries = buildExpandedDataset();
+
+const categoryData = [
+ {id:"all",icon:"📚",fr:"Tous les éléments",en:"All items"},
+ {id:"favorites",icon:"⭐",fr:"Favoris enregistrés",en:"Saved favorites"},
+ {id:"basics",icon:"👋",fr:"Bases, émotions & Atlantis",en:"Basics, feelings & Atlantis"},
+ {id:"restaurant",icon:"🍽️",fr:"Plats, boissons & restaurant",en:"Food, drinks & dining"},
+ {id:"hotel",icon:"🏨",fr:"Hôtel & hébergement",en:"Hotel & accommodation"},
+ {id:"airport",icon:"✈️",fr:"Aéroport & vols",en:"Airport & flights"},
+ {id:"transport",icon:"🚕",fr:"Taxi & transports",en:"Taxi & transportation"},
+ {id:"shopping",icon:"🛍️",fr:"Achats, couleurs & objets",en:"Shopping, colors & items"},
+ {id:"beach",icon:"🏖️",fr:"Plage, mer, plongée & safari",en:"Beach, sea, diving & safari"},
+ {id:"health",icon:"🩺",fr:"Santé & médecin",en:"Health & doctor"},
+ {id:"pharmacy",icon:"💊",fr:"Pharmacie",en:"Pharmacy"},
+ {id:"sun",icon:"☀️",fr:"Soleil, météo & nature",en:"Sun, weather & nature"},
+ {id:"places",icon:"📍",fr:"Lieux, villes & directions",en:"Places, cities & directions"},
+ {id:"social",icon:"💬",fr:"Famille, rencontres & discussion",en:"People, family & chat"},
+ {id:"problems",icon:"🆘",fr:"Problèmes & urgences",en:"Problems & emergencies"},
+ {id:"numbers",icon:"🔢",fr:"Nombres (0–1000), temps & jours",en:"Numbers (0–1000), time & days"}
+];
+
+const ui = {
+ fr: {
+  heroTag: "ATLANTIS TOURS AND EXPERIENCES · COMPAGNON DE VOYAGE",
+  heroTitle: "Parlez un peu égyptien. Vivez beaucoup plus.",
+  heroDesc: "Votre guide de poche pratique par Atlantis Tours and Experiences avec 1 402 mots, phrases, nombres et expressions quotidiennes en arabe égyptien (Français et Anglais).",
+  pill1: "🇪🇬 1 402 Mots, Phrases & Nombres",
+  pill2: "🔊 Écouter & Apprendre",
+  pill3: "🌊 Atlantis Tours & Experiences",
+  searchTitle: "Que voulez-vous dire ?",
+  searchPlaceholder: "Rechercher en français, anglais, prononciation, nombre ou arabe...",
+  searchHint: "Exemples : Où est l'hôtel ? · J'ai besoin d'un médecin · Snorkeling · Safari · Atlantis · 350",
+  searchBtn: "Rechercher",
+  clearBtn: "Effacer",
+  atlantisBannerTitle: "ATLANTIS TOURS AND EXPERIENCES · HURGHADA",
+  atlantisBannerDesc: "Besoin d'aide pour vos excursions, transferts, plongée, snorkeling, safaris dans le désert ou questions sur place ? Contactez directement Atlantis sur WhatsApp.",
+  bannerWaBtn: "💬 WhatsApp Atlantis",
+  bannerSiteBtn: "Site Atlantis ↗",
+  categoriesTitle: "Explorer le guide",
+  categoriesDesc: "Choisissez un thème ou une situation pour trouver des mots et phrases utiles.",
+  phrasesTitle: "Mots et phrases égyptiens utiles",
+  phrasesDesc: "Arabe, prononciation et traduction.",
+  allSub: "Tous les thèmes",
+  listen: "🔊 Écouter",
+  copy: "Copier l'arabe",
+  saveFav: "☆ Sauvegarder",
+  savedFav: "★ Enregistré",
+  copied: "Texte arabe copié !",
+  savedToast: "Ajouté aux favoris",
+  removedToast: "Retiré des favoris",
+  noAudio: "La synthèse vocale arabe n'est pas disponible sur cet appareil.",
+  noResults: "Aucun résultat trouvé. Essayez un autre mot-clé.",
+  itemsLabel: "éléments",
+  loadMore: "Afficher plus d'éléments",
+  emergencyTitle: "Numéros d'urgence en Égypte",
+  emergencyDesc: "Gardez ces numéros à portée de main pendant votre voyage.",
+  emergencyWarning: "Contacts d'urgence importants",
+  ambLabel: "Ambulance",
+  polLabel: "Police",
+  fireLabel: "Pompiers",
+  touristLabel: "Police touristique",
+  emergencyNote: "En cas de danger immédiat, contactez les secours appropriés. Pour toute assistance touristique à Hurghada, écrivez à Atlantis Tours and Experiences sur WhatsApp.",
+  tipsTitle: "Conseils de voyage pratiques",
+  tipsDesc: "Quelques informations utiles avant de sortir.",
+  simTitle: "📱 Cartes SIM & Internet",
+  simList: [
+   "Vérifiez le volume de données et la durée de validité avant l'achat.",
+   "Gardez votre passeport avec vous pour acheter une carte SIM locale.",
+   "Enregistrez l'adresse de votre hôtel et le contact Atlantis hors ligne."
+  ],
+  sunTitle: "☀️ Soleil, chaleur & plage",
+  sunList: [
+   "Buvez de l'eau régulièrement, surtout lors des activités en plein air.",
+   "Utilisez de la crème solaire, des lunettes de soleil et un chapeau.",
+   "Respectez les consignes de sécurité sur la plage et en mer."
+  ],
+  moneyTitle: "💵 Argent & achats",
+  moneyList: [
+   "Demandez le prix avant d'accepter un achat ou un service.",
+   "Gardez quelques petites coupures en livres égyptiennes.",
+   "Vérifiez votre monnaie avant de partir."
+  ],
+  respectTitle: "🤝 Culture locale",
+  respectList: [
+   "Un salut amical et un sourire ouvrent toutes les portes.",
+   "Demandez la permission avant de photographier des personnes.",
+   "Habillez-vous convenablement lors de la visite de lieux religieux."
+  ],
+  checkTitle: "Check-list avant le départ",
+  checkDesc: "Un petit rappel pour une journée réussie.",
+  checks: [
+   "Téléphone chargé et batterie externe prête",
+   "Adresse de l'hôtel enregistrée sur le téléphone",
+   "Eau, crème solaire et lunettes de soleil",
+   "Un peu d'espèces et une carte bancaire",
+   "Documents de voyage et médicaments nécessaires",
+   "Détails des excursions et transferts Atlantis confirmés"
+  ],
+  offlineTitle: "Atlantis Tours and Experiences · Emportez votre guide",
+  offlineDesc: "Installez le guide de poche pour un accès rapide ou contactez Atlantis sur WhatsApp (+20 155 774 5501).",
+  topBtn: "Haut de page ↑",
+  footerText: "Découvrez l'Égypte. Rencontrez ses habitants. Voyagez en toute confiance avec Atlantis Tours and Experiences.",
+  installBtn: "Installer le guide",
+  floatWaText: "WhatsApp Atlantis",
+  waMsg: "Bonjour Atlantis Tours and Experiences ! J'utilise votre guide de poche d'arabe égyptien et j'ai besoin d'aide."
+ },
+ en: {
+  heroTag: "ATLANTIS TOURS AND EXPERIENCES · TRAVEL COMPANION",
+  heroTitle: "Speak a Little Egyptian. Experience a Lot More.",
+  heroDesc: "Your practical pocket guide by Atlantis Tours and Experiences to 1,402 everyday Egyptian Arabic words, phrases, numbers and life expressions in French and English.",
+  pill1: "🇪🇬 1,402 Words, Phrases & Numbers",
+  pill2: "🔊 Listen & Learn",
+  pill3: "🌊 Atlantis Tours & Experiences",
+  searchTitle: "What do you want to say?",
+  searchPlaceholder: "Search in French, English, pronunciation, number, or Arabic...",
+  searchHint: "Try: Where is the hotel? · Où est l'hôtel ? · Snorkel · Safari · Atlantis · 350",
+  searchBtn: "Search",
+  clearBtn: "Clear",
+  atlantisBannerTitle: "ATLANTIS TOURS AND EXPERIENCES · HURGHADA",
+  atlantisBannerDesc: "Need help with trips, transfers, diving, snorkeling, desert safaris, or local questions in Egypt? Reach Atlantis directly on WhatsApp.",
+  bannerWaBtn: "💬 WhatsApp Atlantis",
+  bannerSiteBtn: "Site Atlantis ↗",
+  categoriesTitle: "Explore the guide",
+  categoriesDesc: "Choose a topic or life situation to find useful words and phrases.",
+  phrasesTitle: "Useful Egyptian words & phrases",
+  phrasesDesc: "Arabic, pronunciation and translation.",
+  allSub: "All topics",
+  listen: "🔊 Listen",
+  copy: "Copy Arabic",
+  saveFav: "☆ Save",
+  savedFav: "★ Saved",
+  copied: "Arabic text copied!",
+  savedToast: "Saved to favorites",
+  removedToast: "Removed from favorites",
+  noAudio: "Arabic voice is not available on this device.",
+  noResults: "No matching words or phrases found. Try another search term.",
+  itemsLabel: "items",
+  loadMore: "Show more items",
+  emergencyTitle: "Emergency numbers in Egypt",
+  emergencyDesc: "Keep these numbers available during your trip.",
+  emergencyWarning: "Important emergency contacts",
+  ambLabel: "Ambulance",
+  polLabel: "Police",
+  fireLabel: "Fire Department",
+  touristLabel: "Tourist Police",
+  emergencyNote: "If you are in immediate danger, contact the appropriate emergency service. For tour support or local assistance in Hurghada, message Atlantis Tours and Experiences on WhatsApp.",
+  tipsTitle: "Smart travel tips",
+  tipsDesc: "A few useful things to know before you head out.",
+  simTitle: "📱 SIM cards & Internet",
+  simList: [
+   "Ask about the data allowance and validity period before purchasing.",
+   "Keep your passport available when buying a local SIM.",
+   "Save your hotel address and Atlantis contact info offline."
+  ],
+  sunTitle: "☀️ Sun, heat & beach",
+  sunList: [
+   "Drink water regularly, especially during outdoor activities.",
+   "Use sunscreen, sunglasses and a hat.",
+   "Follow local beach and sea safety instructions."
+  ],
+  moneyTitle: "💵 Money & shopping",
+  moneyList: [
+   "Ask for the price before agreeing to buy or use a service.",
+   "Carry some small Egyptian pound notes.",
+   "Check your change before leaving."
+  ],
+  respectTitle: "🤝 Local culture",
+  respectList: [
+   "A friendly greeting and a smile go a long way.",
+   "Ask permission before photographing people.",
+   "Dress appropriately when visiting religious places."
+  ],
+  checkTitle: "Before you go checklist",
+  checkDesc: "A quick reminder for a smoother day.",
+  checks: [
+   "Phone charged and power bank ready",
+   "Hotel address saved on your phone",
+   "Water, sunscreen and sunglasses",
+   "Some cash and a payment card",
+   "Travel documents and necessary medication",
+   "Atlantis tour and transfer details confirmed"
+  ],
+  offlineTitle: "Atlantis Tours and Experiences · Take your guide with you",
+  offlineDesc: "Install the Pocket Guide for quick access or message Atlantis on WhatsApp (+20 155 774 5501).",
+  topBtn: "Back to top ↑",
+  footerText: "Discover Egypt. Connect with its people. Travel with confidence with Atlantis Tours and Experiences.",
+  installBtn: "Install Guide",
+  floatWaText: "WhatsApp Atlantis",
+  waMsg: "Hello Atlantis Tours and Experiences! I am using your Egyptian Arabic Pocket Guide and need help."
+ }
+};
+
+let currentLang = "fr";
+let selectedCategory = "all";
+let selectedSub = "ALL";
+let searchQuery = "";
+let visibleLimit = 120;
+let favorites = new Set(JSON.parse(localStorage.getItem("atlantis_ar_fr_favs") || "[]"));
+
+function showToast(msg) {
+ const toast = document.getElementById("toast");
+ toast.textContent = msg;
+ toast.classList.add("show");
+ clearTimeout(showToast._t);
+ showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function updateWhatsAppLinks(lang) {
+ const t = ui[lang] || ui.fr;
+ const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.waMsg)}`;
+ ["headerWaBtn","bannerWaBtn","offlineWaBtn","floatWaBtn"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.href = url;
+ });
+ const floatText = document.getElementById("floatWaText");
+ if (floatText) floatText.textContent = t.floatWaText;
+ const bannerWa = document.getElementById("bannerWaBtn");
+ if (bannerWa) bannerWa.textContent = t.bannerWaBtn;
+ const headerWa = document.getElementById("headerWaBtn");
+ if (headerWa) headerWa.textContent = t.bannerWaBtn;
+ const offlineWa = document.getElementById("offlineWaBtn");
+ if (offlineWa) offlineWa.textContent = t.bannerWaBtn;
+}
+
+function setLanguage(lang) {
+ currentLang = lang;
+ document.documentElement.lang = lang;
+ document.getElementById("langFR").classList.toggle("active", lang === "fr");
+ document.getElementById("langEN").classList.toggle("active", lang === "en");
+
+ const t = ui[lang];
+ document.getElementById("heroTag").textContent = t.heroTag;
+ document.getElementById("heroTitle").textContent = t.heroTitle;
+ document.getElementById("heroDesc").textContent = t.heroDesc;
+ document.getElementById("pill1").textContent = t.pill1;
+ document.getElementById("pill2").textContent = t.pill2;
+ document.getElementById("pill3").textContent = t.pill3;
+ document.getElementById("searchTitle").textContent = t.searchTitle;
+ document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+ document.getElementById("searchHint").textContent = t.searchHint;
+ document.getElementById("searchBtn").textContent = t.searchBtn;
+ document.getElementById("clearBtn").textContent = t.clearBtn;
+ document.getElementById("atlantisBannerTitle").textContent = t.atlantisBannerTitle;
+ document.getElementById("atlantisBannerDesc").textContent = t.atlantisBannerDesc;
+ document.getElementById("bannerSiteBtn").textContent = t.bannerSiteBtn;
+ document.getElementById("categoriesTitle").textContent = t.categoriesTitle;
+ document.getElementById("categoriesDesc").textContent = t.categoriesDesc;
+ document.getElementById("phrasesTitle").textContent = t.phrasesTitle;
+ document.getElementById("phrasesDesc").textContent = t.phrasesDesc;
+ document.getElementById("emergencyTitle").textContent = t.emergencyTitle;
+ document.getElementById("emergencyDesc").textContent = t.emergencyDesc;
+ document.getElementById("emergencyWarning").textContent = t.emergencyWarning;
+ document.getElementById("ambLabel").textContent = t.ambLabel;
+ document.getElementById("polLabel").textContent = t.polLabel;
+ document.getElementById("fireLabel").textContent = t.fireLabel;
+ document.getElementById("touristLabel").textContent = t.touristLabel;
+ document.getElementById("emergencyNote").textContent = t.emergencyNote;
+ document.getElementById("tipsTitle").textContent = t.tipsTitle;
+ document.getElementById("tipsDesc").textContent = t.tipsDesc;
+ document.getElementById("simTitle").textContent = t.simTitle;
+ document.getElementById("sunTitle").textContent = t.sunTitle;
+ document.getElementById("moneyTitle").textContent = t.moneyTitle;
+ document.getElementById("respectTitle").textContent = t.respectTitle;
+ document.getElementById("checkTitle").textContent = t.checkTitle;
+ document.getElementById("checkDesc").textContent = t.checkDesc;
+ document.getElementById("offlineTitle").textContent = t.offlineTitle;
+ document.getElementById("offlineDesc").textContent = t.offlineDesc;
+ document.getElementById("topBtn").textContent = t.topBtn;
+ document.getElementById("footerText").textContent = t.footerText;
+ document.getElementById("installBtn").textContent = t.installBtn;
+
+ renderList("simList", t.simList);
+ renderList("sunList", t.sunList);
+ renderList("moneyList", t.moneyList);
+ renderList("respectList", t.respectList);
+
+ t.checks.forEach((txt, i) => {
+  const el = document.getElementById(`check${i + 1}`);
+  if (el) el.textContent = txt;
+ });
+
+ updateWhatsAppLinks(lang);
+ renderCategories();
+ renderSubnav();
+ renderPhrases();
+}
+
+function renderList(id, items) {
+ const ul = document.getElementById(id);
+ ul.innerHTML = items.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+}
+
+function getCategoryCount(catId) {
+ if (catId === "all") return allEntries.length;
+ if (catId === "favorites") return favorites.size;
+ return allEntries.filter(e => e.cat === catId).length;
+}
+
+function renderCategories() {
+ const grid = document.getElementById("categoryGrid");
+ document.getElementById("categoryCount").textContent = `${allEntries.length.toLocaleString()} ${ui[currentLang].itemsLabel}`;
+
+ grid.innerHTML = categoryData.map(c => {
+  const cnt = getCategoryCount(c.id);
+  const active = selectedCategory === c.id ? "selected" : "";
+  return `
+   <button class="category ${active}" onclick="selectCategory('${c.id}')">
+    <span class="cat-icon">${c.icon}</span>
+    <span class="cat-name">${escapeHtml(c[currentLang])}</span>
+    <span class="cat-count">${cnt} ${ui[currentLang].itemsLabel}</span>
+   </button>
+  `;
+ }).join("");
+}
+
+function selectCategory(catId) {
+ selectedCategory = catId;
+ selectedSub = "ALL";
+ visibleLimit = 120;
+ renderCategories();
+ renderSubnav();
+ renderPhrases();
+}
+
+function getFilteredByCategoryAndSearch(ignoreSub = false) {
+ const q = searchQuery.trim().toLowerCase();
+ return allEntries.filter(item => {
+  if (selectedCategory === "favorites" && !favorites.has(item.id)) return false;
+  if (selectedCategory !== "all" && selectedCategory !== "favorites" && item.cat !== selectedCategory) return false;
+  if (!ignoreSub && selectedSub !== "ALL" && item.sub !== selectedSub) return false;
+  if (!q) return true;
+  return (
+   item.ar.toLowerCase().includes(q) ||
+   item.pron.toLowerCase().includes(q) ||
+   item.fr.toLowerCase().includes(q) ||
+   item.en.toLowerCase().includes(q) ||
+   item.sub.toLowerCase().includes(q) ||
+   item.tags.toLowerCase().includes(q)
+  );
+ });
+}
+
+function renderSubnav() {
+ const subnav = document.getElementById("subnav");
+ const pool = getFilteredByCategoryAndSearch(true);
+ const subs = [...new Set(pool.map(item => item.sub))];
+
+ if (subs.length <= 1) {
+  subnav.innerHTML = "";
+  return;
+ }
+
+ const allBtn = `<button class="${selectedSub === "ALL" ? "active" : ""}" onclick="selectSub('ALL')">${escapeHtml(ui[currentLang].allSub)} (${pool.length})</button>`;
+ const subBtns = subs.map(s => {
+  const c = pool.filter(x => x.sub === s).length;
+  return `<button class="${selectedSub === s ? "active" : ""}" onclick="selectSub('${escapeHtml(escapeJs(s))}')">${escapeHtml(s)} (${c})</button>`;
+ }).join("");
+
+ subnav.innerHTML = allBtn + subBtns;
+}
+
+function selectSub(sub) {
+ selectedSub = sub;
+ visibleLimit = 120;
+ renderSubnav();
+ renderPhrases();
+}
+
+function loadMoreItems() {
+ visibleLimit += 120;
+ renderPhrases();
+}
+
+function renderPhrases() {
+ const listEl = document.getElementById("phraseList");
+ const countEl = document.getElementById("phraseCount");
+ const loadMoreWrap = document.getElementById("loadMoreWrap");
+ const filtered = getFilteredByCategoryAndSearch(false);
+ const t = ui[currentLang];
+
+ countEl.textContent = `${filtered.length.toLocaleString()} ${t.itemsLabel}`;
+
+ if (!filtered.length) {
+  listEl.innerHTML = `<div class="empty">${escapeHtml(t.noResults)}</div>`;
+  loadMoreWrap.innerHTML = "";
+  return;
+ }
+
+ const visible = filtered.slice(0, visibleLimit);
+
+ listEl.innerHTML = visible.map(item => {
+  const isFav = favorites.has(item.id);
+  const primaryTrans = currentLang === "en" ? item.en : item.fr;
+  const secondaryTrans = currentLang === "en" ? item.fr : item.en;
+  const primaryLabel = currentLang === "en" ? "EN" : "FR";
+  const secondaryLabel = currentLang === "en" ? "FR" : "EN";
+
+  return `
+   <article class="phrase-card">
+    <div>
+     <div class="phrase-group">${escapeHtml(item.sub)}</div>
+     <div class="arabic">${escapeHtml(item.ar)}</div>
+     <div class="pron">${escapeHtml(item.pron)}</div>
+     <div class="translation"><b>${primaryLabel}:</b> ${escapeHtml(primaryTrans)}</div>
+     <div class="translation"><b>${secondaryLabel}:</b> ${escapeHtml(secondaryTrans)}</div>
+    </div>
+    <div class="card-actions">
+     <button class="small-btn" onclick="speakArabic('${escapeHtml(escapeJs(item.ar))}')">${escapeHtml(t.listen)}</button>
+     <button class="small-btn" onclick="copyArabic('${escapeHtml(escapeJs(item.ar))}')">${escapeHtml(t.copy)}</button>
+     <button class="small-btn ${isFav ? "fav-active" : ""}" onclick="toggleFav(${item.id})">${isFav ? escapeHtml(t.savedFav) : escapeHtml(t.saveFav)}</button>
+    </div>
+   </article>
+  `;
+ }).join("");
+
+ if (filtered.length > visibleLimit) {
+  const remaining = filtered.length - visibleLimit;
+  loadMoreWrap.innerHTML = `<button class="btn btn-gold" onclick="loadMoreItems()">${escapeHtml(t.loadMore)} (${remaining.toLocaleString()})</button>`;
+ } else {
+  loadMoreWrap.innerHTML = "";
+ }
+}
+
+function searchPhrases() {
+ searchQuery = document.getElementById("searchInput").value;
+ selectedSub = "ALL";
+ visibleLimit = 120;
+ renderSubnav();
+ renderPhrases();
+}
+
+function clearSearch() {
+ document.getElementById("searchInput").value = "";
+ searchQuery = "";
+ selectedSub = "ALL";
+ visibleLimit = 120;
+ renderSubnav();
+ renderPhrases();
+}
+
+function speakArabic(text) {
+ if (!("speechSynthesis" in window)) {
+  showToast(ui[currentLang].noAudio);
+  return;
+ }
+ window.speechSynthesis.cancel();
+ const utter = new SpeechSynthesisUtterance(text);
+ const voices = window.speechSynthesis.getVoices();
+ const arVoice = voices.find(v => /ar(-|_|$)/i.test(v.lang));
+ if (arVoice) {
+  utter.voice = arVoice;
+  utter.lang = arVoice.lang;
+ } else {
+  utter.lang = "ar-EG";
+ }
+ utter.rate = 0.92;
+ window.speechSynthesis.speak(utter);
+}
+
+function copyArabic(text) {
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+  navigator.clipboard.writeText(text).then(() => showToast(ui[currentLang].copied)).catch(() => fallbackCopy(text));
+ } else {
+  fallbackCopy(text);
+ }
+}
+
+function fallbackCopy(text) {
+ const ta = document.createElement("textarea");
+ ta.value = text;
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand("copy");
+ document.body.removeChild(ta);
+ showToast(ui[currentLang].copied);
+}
+
+function toggleFav(id) {
+ if (favorites.has(id)) {
+  favorites.delete(id);
+  showToast(ui[currentLang].removedToast);
+ } else {
+  favorites.add(id);
+  showToast(ui[currentLang].savedToast);
+ }
+ localStorage.setItem("atlantis_ar_fr_favs", JSON.stringify([...favorites]));
+ renderCategories();
+ renderPhrases();
+}
+
+function escapeHtml(str) {
+ return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function escapeJs(str) {
+ return String(str)
+  .replace(/\\/g, "\\\\")
+  .replace(/'/g, "\\'")
+  .replace(/\n/g, " ");
+}
+
+const savedChecks = JSON.parse(localStorage.getItem("atlantis_ar_fr_checks") || "{}");
+document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
+ const key = cb.dataset.check;
+ if (savedChecks[key]) cb.checked = true;
+ cb.addEventListener("change", () => {
+  savedChecks[key] = cb.checked;
+  localStorage.setItem("atlantis_ar_fr_checks", JSON.stringify(savedChecks));
+ });
+});
+
+document.getElementById("searchInput").addEventListener("input", () => {
+ searchQuery = document.getElementById("searchInput").value;
+ selectedSub = "ALL";
+ visibleLimit = 120;
+ renderSubnav();
+ renderPhrases();
+});
+
+let deferredPrompt = null;
+const installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", e => {
+ e.preventDefault();
+ deferredPrompt = e;
+ installBtn.hidden = false;
+});
+installBtn.addEventListener("click", async () => {
+ if (!deferredPrompt) return;
+ deferredPrompt.prompt();
+ await deferredPrompt.userChoice;
+ deferredPrompt = null;
+ installBtn.hidden = true;
+});
+
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("../../service-worker.js").catch(console.warn));
+setLanguage("fr");
+</script>
+</body>
+</html>
