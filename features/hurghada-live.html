@@ -1,16 +1,15 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071c2c">
-  <meta name="description" content="Discover live weather in Hurghada, compare it with your city and explore Red Sea marine conditions with Atlantis Tours and Experiences.">
-  <title>Hurghada Live | Atlantis Tours and Experiences</title>
+  <meta name="description" content="Before you pack your bags, discover what's happening in Hurghada. Compare your local weather with the sunshine of the Red Sea.">
+  <title>Hurghada, Hour by Hour | Atlantis Tours and Experiences</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -124,7 +123,7 @@
       background: rgba(255,255,255,.07);
     }
 
-    .lang-switch button {
+    .lang-switch a {
       cursor: pointer;
       border: 0;
       border-radius: 22px;
@@ -135,7 +134,7 @@
       font-weight: 800;
     }
 
-    .lang-switch button.active {
+    .lang-switch a.active {
       color: var(--navy);
       background: var(--aqua);
     }
@@ -638,7 +637,7 @@
     @media (max-width: 420px) {
       .topbar { gap: 7px; }
       .nav-right { gap: 5px; }
-      .lang-switch button { padding: 7px 9px; }
+      .lang-switch a { padding: 7px 9px; }
       .brand { gap: 7px; }
       .brand-name { font-size: 10px; }
       .weather-card { padding: 22px; }
@@ -652,18 +651,43 @@
       .comparison-result { padding: 16px; }
       .difference { font-size: 21px; }
     }
-  </style>
 
-<!-- ATLANTIS SEO BEGIN -->
-<link rel="canonical" href="https://travel-egypt.github.io/hurghada-vacations/features/hurghada-live.html">
-<!-- ATLANTIS SEO END -->
-</head>
+.topbar,.nav-right,.lang-switch{flex-wrap:wrap}
+.nav-right{max-width:100%}
+.lang-switch{border-radius:16px;max-width:100%;direction:ltr}
+.lang-switch a{display:inline-flex;min-height:36px;align-items:center;justify-content:center}
+.brand-mark{object-fit:contain;background:#0d2b40}
+.wa-button{display:inline-flex;align-items:center;gap:5px;padding:10px 15px;background:#13854b;color:#fff;font-weight:800;border-radius:30px;font-size:13px}
+.wa-button:hover{background:#0b6f3d}
+.wa-button:focus-visible,.lang-switch a:focus-visible,.city-search button:focus-visible,.city-search input:focus-visible{outline:3px solid #e9bd76;outline-offset:3px}
+.cta-section .wa-button{margin:12px 8px 0;font-size:15px}
+.city-search{padding:16px 0 20px}
+.city-search label{font-size:14px;font-weight:800;display:block;margin-bottom:7px}
+.city-search .search-row{display:flex;flex-wrap:wrap;gap:8px;max-width:620px}
+.city-search input{min-width:0;flex:1 1 170px;border:1px solid #b4ccd7;border-radius:10px;padding:10px 12px;font:inherit;color:var(--navy);background:white}
+.city-search button,.marine-link{border:0;border-radius:10px;background:#0d7892;color:white;font-weight:700;cursor:pointer;padding:10px 15px;font-size:13px}
+.city-search button:disabled{opacity:.65;cursor:wait}
+.city-search button:hover,.marine-link:hover{background:#0a576b}
+.city-search .city-note,.city-status{font-size:12px;color:#506674;margin:7px 0}
+#cityResults{display:flex;gap:7px;flex-wrap:wrap}
+#cityResults button{background:#e1f0f4;color:#071c2c;text-align:start}
+.marine-link{display:inline-block;margin:13px 0 0}
+.data-credit{font-size:12px;margin:10px 0;line-height:1.7}
+.data-credit a{color:inherit;text-decoration:underline}
+.weather-card:not(.home) .error{color:#a34b37}
+[dir=rtl] .location-name,[dir=rtl] .weather-description{overflow-wrap:anywhere}
+.temperature,.hour-temp,.stat-value,.sea-card-value,.difference span{unicode-bidi:isolate;direction:ltr}
+@media(max-width:760px){.nav-right{width:100%;justify-content:space-between}.topbar{gap:10px}.lang-switch a{padding:6px 9px}.temperature{font-size:clamp(32px,9vw,58px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<meta property="og:title" content="Hurghada, Hour by Hour | Atlantis Tours and Experiences"><meta property="og:description" content="Before you pack your bags, discover what's happening in Hurghada. Compare your local weather with the sunshine of the Red Sea."><meta property="og:url" content="https://travel-egypt.github.io/hurghada-vacations/features/hurghada-live.html"><meta property="og:type" content="website"><link rel="icon" type="image/png" href="/hurghada-vacations/logo.png"><!-- ATLANTIS SEO BEGIN --><link rel="canonical" href="https://travel-egypt.github.io/hurghada-vacations/features/hurghada-live.html"><link rel="alternate" hreflang="en" href="https://travel-egypt.github.io/hurghada-vacations/features/hurghada-live.html"><link rel="alternate" hreflang="de" href="https://travel-egypt.github.io/hurghada-vacations/de/features/hurghada-live.html"><link rel="alternate" hreflang="ru" href="https://travel-egypt.github.io/hurghada-vacations/ru/features/hurghada-live.html"><link rel="alternate" hreflang="fr" href="https://travel-egypt.github.io/hurghada-vacations/fr/features/hurghada-live.html"><link rel="alternate" hreflang="pl" href="https://travel-egypt.github.io/hurghada-vacations/pl/features/hurghada-live.html"><link rel="alternate" hreflang="it" href="https://travel-egypt.github.io/hurghada-vacations/it/features/hurghada-live.html"><link rel="alternate" hreflang="es" href="https://travel-egypt.github.io/hurghada-vacations/es/features/hurghada-live.html"><link rel="alternate" hreflang="ar" href="https://travel-egypt.github.io/hurghada-vacations/ar/features/hurghada-live.html"><link rel="alternate" hreflang="cs" href="https://travel-egypt.github.io/hurghada-vacations/cs/features/hurghada-live.html"><link rel="alternate" hreflang="tr" href="https://travel-egypt.github.io/hurghada-vacations/tr/features/hurghada-live.html"><link rel="alternate" hreflang="x-default" href="https://travel-egypt.github.io/hurghada-vacations/features/hurghada-live.html"><!-- ATLANTIS SEO END --></head>
 
 <body>
 
   <header class="topbar">
-    <a class="brand" href="../index.html">
-      <span class="brand-mark">✦</span>
+    <a class="brand" href="/hurghada-vacations/index.html">
+      <img class="brand-mark" src="/hurghada-vacations/logo.png" alt="Atlantis Tours and Experiences" width="42" height="42">
       <span>
         <span class="brand-name">ATLANTIS TOURS AND EXPERIENCES</span>
         <span class="brand-sub">Discover the extraordinary</span>
@@ -676,30 +700,22 @@
         <span data-i18n="live">LIVE CONDITIONS</span>
       </div>
 
-      <div class="lang-switch" aria-label="Language">
-        <button class="active" id="enBtn" type="button" onclick="setLanguage('en')">EN</button>
-        <button id="deBtn" type="button" onclick="setLanguage('de')">DE</button>
-      </div>
-    </div>
+      <nav class="lang-switch" aria-label="Choose language"><a href="/hurghada-vacations/features/hurghada-live.html" hreflang="en" lang="en" class="active" aria-current="page">EN</a><a href="/hurghada-vacations/de/features/hurghada-live.html" hreflang="de" lang="de">DE</a><a href="/hurghada-vacations/ru/features/hurghada-live.html" hreflang="ru" lang="ru">RU</a><a href="/hurghada-vacations/fr/features/hurghada-live.html" hreflang="fr" lang="fr">FR</a><a href="/hurghada-vacations/pl/features/hurghada-live.html" hreflang="pl" lang="pl">PL</a><a href="/hurghada-vacations/it/features/hurghada-live.html" hreflang="it" lang="it">IT</a><a href="/hurghada-vacations/es/features/hurghada-live.html" hreflang="es" lang="es">ES</a><a href="/hurghada-vacations/ar/features/hurghada-live.html" hreflang="ar" lang="ar">AR</a><a href="/hurghada-vacations/cs/features/hurghada-live.html" hreflang="cs" lang="cs">CS</a><a href="/hurghada-vacations/tr/features/hurghada-live.html" hreflang="tr" lang="tr">TR</a></nav>
+    <a href="https://wa.me/201557745501?text=Hello%20Atlantis%21%20I%20would%20like%20information%20about%20your%20tours%20in%20Hurghada." class="wa-button" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a></div>
   </header>
 
   <section class="hero">
     <div class="hero-content">
       <div class="eyebrow" data-i18n="eyebrow">YOUR WINDOW TO THE RED SEA</div>
 
-      <h1 data-i18n="heroTitle">
-        Hurghada, <span>Right Now.</span>
-      </h1>
+      <h1 data-i18n="heroTitle">Hurghada, <span>Right Now.</span></h1>
 
-      <p class="hero-description" data-i18n="heroDesc">
-        Before you pack your bags, discover what's happening in Hurghada.
-        Compare your local weather with the sunshine of the Red Sea.
-      </p>
+      <p class="hero-description" data-i18n="heroDesc">Before you pack your bags, discover what's happening in Hurghada. Compare your local weather with the sunshine of the Red Sea.</p>
 
       <div class="hero-meta">
         <span>☀️ <span data-i18n="weatherLive">Live weather</span></span>
         <span>🌊 <span data-i18n="seaLive">Red Sea conditions</span></span>
-        <span>📍 Hurghada, Egypt</span>
+        <span>📍 Hurghada · EGYPT</span>
       </div>
     </div>
   </section>
@@ -711,28 +727,26 @@
         <div class="section-heading">
           <div class="section-kicker" data-i18n="compareKicker">THE WEATHER BATTLE</div>
           <h2 data-i18n="compareTitle">Your City vs. Hurghada</h2>
-          <p class="section-description" data-i18n="compareDesc">
-            A live comparison between your approximate location and Egypt's Red Sea coast.
-          </p>
+          <p class="section-description" data-i18n="compareDesc">Compare the current weather in your selected city with the Red Sea coast.</p>
         </div>
 
-        <div class="comparison-grid">
+        <form id="cityForm" class="city-search"><label for="cityInput">Choose your city</label><div class="search-row"><input id="cityInput" name="city" type="search" placeholder="City name" required="required" minlength="2" maxlength="100" autocomplete="off"><button id="citySearchBtn" type="submit">Search</button></div><p class="city-note">Approximate location via IP, or choose a city manually.</p><div id="cityStatus" role="status" class="city-status"></div><div id="cityResults"></div></form><div class="comparison-grid">
 
           <article class="weather-card home">
             <div class="card-top">
               <div>
                 <div class="location-label" data-i18n="yourLocation">YOUR LOCATION</div>
-                <div class="location-name" id="visitorCity">Finding your city...</div>
+                <div class="location-name" id="visitorCity">Finding your city…</div>
               </div>
               <div class="weather-icon" id="visitorIcon">🌍</div>
             </div>
 
             <div class="temperature-row">
-              <div class="temperature" id="visitorTemp">--°</div>
-              <div class="weather-description" id="visitorDescription">Loading weather...</div>
+              <div class="temperature" id="visitorTemp">--°C</div>
+              <div class="weather-description" id="visitorDescription">Loading…</div>
             </div>
 
-            <div class="feels" id="visitorFeels">Feels like --°</div>
+            <div class="feels" id="visitorFeels">Feels like --°C</div>
 
             <div class="weather-stats">
               <div>
@@ -749,7 +763,7 @@
               </div>
             </div>
 
-            <div class="error" id="visitorError"></div>
+            <div class="error" id="visitorError" role="status"></div>
           </article>
 
           <article class="weather-card">
@@ -762,11 +776,11 @@
             </div>
 
             <div class="temperature-row">
-              <div class="temperature" id="hurghadaTemp">--°</div>
-              <div class="weather-description" id="hurghadaDescription">Loading weather...</div>
+              <div class="temperature" id="hurghadaTemp">--°C</div>
+              <div class="weather-description" id="hurghadaDescription">Loading…</div>
             </div>
 
-            <div class="feels" id="hurghadaFeels">Feels like --°</div>
+            <div class="feels" id="hurghadaFeels">Feels like --°C</div>
 
             <div class="weather-stats">
               <div>
@@ -783,7 +797,7 @@
               </div>
             </div>
 
-            <div class="error" id="hurghadaError"></div>
+            <div class="error" id="hurghadaError" role="status"></div>
           </article>
 
         </div>
@@ -791,10 +805,10 @@
         <div class="comparison-result">
           <div>
             <div class="result-title" data-i18n="differenceTitle">The temperature difference</div>
-            <div class="result-subtitle" id="differenceText">Waiting for weather data...</div>
+            <div class="result-subtitle" id="differenceText">Waiting for weather data…</div>
           </div>
           <div class="difference">
-            <span id="differenceValue">--°</span>
+            <span id="differenceValue">--°C</span>
             <small data-i18n="differenceLabel">TEMPERATURE GAP</small>
           </div>
         </div>
@@ -808,9 +822,7 @@
         <div class="section-heading">
           <div class="section-kicker" data-i18n="hourlyKicker">COMING UP</div>
           <h2 data-i18n="hourlyTitle">Hurghada, Hour by Hour</h2>
-          <p class="section-description" data-i18n="hourlyDesc">
-            Take a look at the upcoming hours and plan your day by the sea.
-          </p>
+          <p class="section-description" data-i18n="hourlyDesc">Explore the next hours in Hurghada local time.</p>
         </div>
 
         <div class="hourly-grid" id="hourlyGrid">
@@ -824,9 +836,7 @@
         <div class="section-heading">
           <div class="section-kicker" data-i18n="marineKicker">THE RED SEA REPORT</div>
           <h2 data-i18n="marineTitle">How's the Sea Today?</h2>
-          <p class="section-description" data-i18n="marineDesc">
-            Explore estimated sea surface temperature, waves and coastal wind conditions.
-          </p>
+          <p class="section-description" data-i18n="marineDesc">Estimated sea surface temperature, wave height, period and direction.</p>
         </div>
 
         <div class="sea-banner">
@@ -867,33 +877,25 @@
           </article>
         </div>
 
-        <div class="info-note" data-i18n="marineNote">
-          Marine information is based on forecast model data and is intended as a general guide.
-          Actual sea conditions can change. Always follow your captain's advice and local marine safety instructions.
-        </div>
+        <div class="info-note" data-i18n="marineNote">Marine information is based on forecast model data and is intended as a general guide. Actual sea conditions can change. Always follow your captain's advice and local marine safety instructions.</div>
 
-        <div class="error" id="marineError" style="color:#a34b37;"></div>
-      </div>
+        <div class="error" id="marineError" style="color:#a34b37;" role="status"></div>
+      <a href="/hurghada-vacations/features/red-sea-live.html" class="marine-link">Detailed Red Sea forecast →</a></div>
     </section>
 
     <section class="cta-section">
       <div class="container">
-        <div class="section-kicker" style="color:#a1edf0;" data-i18n="ctaKicker">
-          YOUR RED SEA EXPERIENCE STARTS HERE
-        </div>
+        <div class="section-kicker" style="color:#a1edf0;" data-i18n="ctaKicker">YOUR RED SEA EXPERIENCE STARTS HERE</div>
 
         <h2 data-i18n="ctaTitle">The weather looks interesting. What about the adventure?</h2>
 
-        <p data-i18n="ctaDesc">
-          Discover unforgettable experiences in Hurghada, from crystal-clear waters
-          to extraordinary Red Sea adventures.
-        </p>
+        <p data-i18n="ctaDesc">Discover unforgettable experiences in Hurghada, from crystal-clear waters to extraordinary Red Sea adventures.</p>
 
-        <a class="cta-button" href="../index.html#tours">
+        <a class="cta-button" href="/hurghada-vacations/all-tours.html">
           <span data-i18n="ctaButton">EXPLORE OUR EXPERIENCES</span>
           <span>→</span>
         </a>
-      </div>
+      <a href="https://wa.me/201557745501?text=Hello%20Atlantis%21%20I%20would%20like%20information%20about%20your%20tours%20in%20Hurghada." class="wa-button" target="_blank" rel="noopener noreferrer">💬 WhatsApp · Atlantis</a></div>
     </section>
 
   </main>
@@ -902,461 +904,181 @@
     <strong>ATLANTIS TOURS AND EXPERIENCES</strong><br>
     <span data-i18n="footerText">Discover the extraordinary · Hurghada, Egypt</span>
     <br>© <span id="year"></span> Atlantis Tours and Experiences
-  </footer>
+  <div class="data-credit">Marine and weather forecast data: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div></footer>
 
   <script>
-    const HURGHADA = {
-      latitude: 27.2579,
-      longitude: 33.8116,
-      timezone: "Africa/Cairo"
-    };
-
-    let currentLanguage = "en";
-    let visitorWeather = null;
-    let hurghadaWeather = null;
-
-    const translations = {
-      en: {
-        live: "LIVE CONDITIONS",
-        eyebrow: "YOUR WINDOW TO THE RED SEA",
-        heroTitle: 'Hurghada, <span>Right Now.</span>',
-        heroDesc: "Before you pack your bags, discover what's happening in Hurghada. Compare your local weather with the sunshine of the Red Sea.",
-        weatherLive: "Live weather",
-        seaLive: "Red Sea conditions",
-        compareKicker: "THE WEATHER BATTLE",
-        compareTitle: "Your City vs. Hurghada",
-        compareDesc: "A live comparison between your approximate location and Egypt's Red Sea coast.",
-        yourLocation: "YOUR LOCATION",
-        humidity: "Humidity",
-        wind: "Wind",
-        localTime: "Local time",
-        differenceTitle: "The temperature difference",
-        differenceLabel: "TEMPERATURE GAP",
-        warmer: "Hurghada is warmer than your city.",
-        cooler: "Hurghada is cooler than your city.",
-        same: "Both locations have almost the same temperature.",
-        hourlyKicker: "COMING UP",
-        hourlyTitle: "Hurghada, Hour by Hour",
-        hourlyDesc: "Take a look at the upcoming hours and plan your day by the sea.",
-        loadingForecast: "Loading hourly forecast...",
-        marineKicker: "THE RED SEA REPORT",
-        marineTitle: "How's the Sea Today?",
-        marineDesc: "Explore estimated sea surface temperature, waves and coastal wind conditions.",
-        seaBannerTitle: "The Red Sea is calling.",
-        seaBannerDesc: "A little insight before your next adventure.",
-        seaTemp: "Sea temperature",
-        seaTempNote: "Surface water",
-        waveHeight: "Wave height",
-        waveHeightNote: "Estimated wave height",
-        wavePeriod: "Wave period",
-        wavePeriodNote: "Time between waves",
-        waveDirection: "Wave direction",
-        waveDirectionNote: "Direction in degrees",
-        marineNote: "Marine information is based on forecast model data and is intended as a general guide. Actual sea conditions can change. Always follow your captain's advice and local marine safety instructions.",
-        ctaKicker: "YOUR RED SEA EXPERIENCE STARTS HERE",
-        ctaTitle: "The weather looks interesting. What about the adventure?",
-        ctaDesc: "Discover unforgettable experiences in Hurghada, from crystal-clear waters to extraordinary Red Sea adventures.",
-        ctaButton: "EXPLORE OUR EXPERIENCES",
-        footerText: "Discover the extraordinary · Hurghada, Egypt",
-        feels: "Feels like",
-        clear: "Clear sky",
-        mainlyClear: "Mainly clear",
-        partlyCloudy: "Partly cloudy",
-        cloudy: "Cloudy",
-        fog: "Fog",
-        drizzle: "Drizzle",
-        rain: "Rain",
-        snow: "Snow",
-        showers: "Rain showers",
-        storm: "Thunderstorm",
-        rainChance: "Rain",
-        loading: "Loading...",
-        weatherUnavailable: "Weather data unavailable",
-        cityUnavailable: "Your city could not be identified",
-        timeUnavailable: "--:--",
-        updated: "Weather information updated:",
-        noHourly: "Hourly forecast is currently unavailable.",
-        marineUnavailable: "Marine forecast is temporarily unavailable.",
-        locationError: "Could not determine your approximate location. Showing Hurghada weather only."
-      },
-
-      de: {
-        live: "AKTUELLE BEDINGUNGEN",
-        eyebrow: "IHR FENSTER ZUM ROTEN MEER",
-        heroTitle: 'Hurghada, <span>genau jetzt.</span>',
-        heroDesc: "Bevor Sie Ihre Koffer packen, entdecken Sie das aktuelle Wetter in Hurghada. Vergleichen Sie Ihr lokales Wetter mit der Sonne am Roten Meer.",
-        weatherLive: "Aktuelles Wetter",
-        seaLive: "Bedingungen am Roten Meer",
-        compareKicker: "DER WETTERVERGLEICH",
-        compareTitle: "Ihre Stadt vs. Hurghada",
-        compareDesc: "Ein aktueller Vergleich zwischen Ihrem ungefähren Standort und der Küste des Roten Meeres.",
-        yourLocation: "IHR STANDORT",
-        humidity: "Luftfeuchtigkeit",
-        wind: "Wind",
-        localTime: "Ortszeit",
-        differenceTitle: "Der Temperaturunterschied",
-        differenceLabel: "TEMPERATURUNTERSCHIED",
-        warmer: "Hurghada ist wärmer als Ihre Stadt.",
-        cooler: "Hurghada ist kühler als Ihre Stadt.",
-        same: "Beide Orte haben fast die gleiche Temperatur.",
-        hourlyKicker: "DIE NÄCHSTEN STUNDEN",
-        hourlyTitle: "Hurghada, Stunde für Stunde",
-        hourlyDesc: "Sehen Sie sich die kommenden Stunden an und planen Sie Ihren Tag am Meer.",
-        loadingForecast: "Stündliche Vorhersage wird geladen...",
-        marineKicker: "DER BERICHT VOM ROTEN MEER",
-        marineTitle: "Wie ist das Meer heute?",
-        marineDesc: "Entdecken Sie die geschätzte Meerestemperatur, Wellen und Windbedingungen an der Küste.",
-        seaBannerTitle: "Das Rote Meer ruft.",
-        seaBannerDesc: "Ein kleiner Einblick vor Ihrem nächsten Abenteuer.",
-        seaTemp: "Wassertemperatur",
-        seaTempNote: "Oberflächenwasser",
-        waveHeight: "Wellenhöhe",
-        waveHeightNote: "Geschätzte Wellenhöhe",
-        wavePeriod: "Wellenperiode",
-        wavePeriodNote: "Zeit zwischen den Wellen",
-        waveDirection: "Wellenrichtung",
-        waveDirectionNote: "Richtung in Grad",
-        marineNote: "Die Meeresinformationen basieren auf Vorhersagemodellen und dienen nur als allgemeine Orientierung. Die tatsächlichen Bedingungen können sich ändern. Befolgen Sie immer die Hinweise Ihres Kapitäns und die örtlichen Sicherheitsanweisungen.",
-        ctaKicker: "IHR ERLEBNIS AM ROTEN MEER BEGINNT HIER",
-        ctaTitle: "Das Wetter sieht interessant aus. Und das Abenteuer?",
-        ctaDesc: "Entdecken Sie unvergessliche Erlebnisse in Hurghada – von kristallklarem Wasser bis zu außergewöhnlichen Abenteuern am Roten Meer.",
-        ctaButton: "UNSERE ERLEBNISSE ENTDECKEN",
-        footerText: "Entdecken Sie das Außergewöhnliche · Hurghada, Ägypten",
-        feels: "Gefühlt wie",
-        clear: "Klarer Himmel",
-        mainlyClear: "Überwiegend klar",
-        partlyCloudy: "Teilweise bewölkt",
-        cloudy: "Bewölkt",
-        fog: "Nebel",
-        drizzle: "Nieselregen",
-        rain: "Regen",
-        snow: "Schnee",
-        showers: "Regenschauer",
-        storm: "Gewitter",
-        rainChance: "Regen",
-        loading: "Wird geladen...",
-        weatherUnavailable: "Wetterdaten nicht verfügbar",
-        cityUnavailable: "Ihr Standort konnte nicht erkannt werden",
-        timeUnavailable: "--:--",
-        updated: "Wetterdaten aktualisiert:",
-        noHourly: "Die stündliche Vorhersage ist derzeit nicht verfügbar.",
-        marineUnavailable: "Die Meeresvorhersage ist vorübergehend nicht verfügbar.",
-        locationError: "Ihr ungefährer Standort konnte nicht ermittelt werden. Es wird nur das Wetter in Hurghada angezeigt."
-      }
-    };
-
-    function t(key) {
-      return translations[currentLanguage][key] || translations.en[key] || key;
+const LANG="en";
+const LOCALE="en-GB";
+const TEXT={"live":"LIVE CONDITIONS","eyebrow":"YOUR WINDOW TO THE RED SEA","heroTitle":"Hurghada, <span>Right Now.<\/span>","heroDesc":"Before you pack your bags, discover what's happening in Hurghada. Compare your local weather with the sunshine of the Red Sea.","weatherLive":"Live weather","seaLive":"Red Sea conditions","compareKicker":"THE WEATHER BATTLE","compareTitle":"Your City vs. Hurghada","compareDesc":"Compare the current weather in your selected city with the Red Sea coast.","yourLocation":"YOUR LOCATION","humidity":"Humidity","wind":"Wind","localTime":"Local time","differenceTitle":"The temperature difference","differenceLabel":"TEMPERATURE GAP","warmer":"Hurghada is warmer than your city.","cooler":"Hurghada is cooler than your city.","same":"Both locations have almost the same temperature.","hourlyKicker":"COMING UP","hourlyTitle":"Hurghada, Hour by Hour","hourlyDesc":"Explore the next hours in Hurghada local time.","loadingForecast":"Loading hourly forecast...","marineKicker":"THE RED SEA REPORT","marineTitle":"How's the Sea Today?","marineDesc":"Estimated sea surface temperature, wave height, period and direction.","seaBannerTitle":"The Red Sea is calling.","seaBannerDesc":"A little insight before your next adventure.","seaTemp":"Sea temperature","seaTempNote":"Surface water","waveHeight":"Wave height","waveHeightNote":"Estimated wave height","wavePeriod":"Wave period","wavePeriodNote":"Time between waves","waveDirection":"Wave direction","waveDirectionNote":"Direction in degrees","marineNote":"Marine information is based on forecast model data and is intended as a general guide. Actual sea conditions can change. Always follow your captain's advice and local marine safety instructions.","ctaKicker":"YOUR RED SEA EXPERIENCE STARTS HERE","ctaTitle":"The weather looks interesting. What about the adventure?","ctaDesc":"Discover unforgettable experiences in Hurghada, from crystal-clear waters to extraordinary Red Sea adventures.","ctaButton":"EXPLORE OUR EXPERIENCES","footerText":"Discover the extraordinary · Hurghada, Egypt","feels":"Feels like","clear":"Clear sky","mainlyClear":"Mainly clear","partlyCloudy":"Partly cloudy","cloudy":"Cloudy","fog":"Fog","drizzle":"Drizzle","rain":"Rain","snow":"Snow","showers":"Rain showers","storm":"Thunderstorm","rainChance":"Rain","loading":"Loading…","weatherUnavailable":"Weather data unavailable","cityUnavailable":"Your city could not be identified","timeUnavailable":"--:--","updated":"Weather information updated:","noHourly":"Hourly forecast is currently unavailable.","marineUnavailable":"Marine forecast is temporarily unavailable.","locationError":"Could not determine your approximate location. Choose your city manually.","city":"Hurghada","country":"EGYPT · RED SEA","citySearch":"Choose your city","cityPlaceholder":"City name","searchButton":"Search","cityResults":"Select a result","noCity":"No cities found.","searchError":"City search is temporarily unavailable.","finding":"Finding your city…","waiting":"Waiting for weather data…","privacy":"Approximate location via IP, or choose a city manually.","redSeaLink":"Detailed Red Sea forecast","waMsg":"Hello Atlantis! I would like information about your tours in Hurghada.","dataCredit":"Marine and weather forecast data:","brandSub":"Discover the extraordinary","language":"Choose language","location":"Hurghada · EGYPT"};
+"use strict";
+const HURGHADA = {latitude:27.2579,longitude:33.8116,timezone:"Africa/Cairo"};
+const el=id=>document.getElementById(id);
+const put=(id,value)=>{el(id).textContent=value;};
+const t=key=>TEXT[key];
+let visitorWeather=null,hurghadaWeather=null,visitorRequest=0,searchRequest=0;
+const valid=value=>value!==null && value!==undefined && value!=="" && Number.isFinite(Number(value));
+const n=(value,digits=0)=>valid(value)?new Intl.NumberFormat(LOCALE,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Number(value)):"--";
+function localTime(date,timezone){
+  try{return new Intl.DateTimeFormat(LOCALE,{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:timezone}).format(date);}
+  catch{return "--:--";}
+}
+function weatherDescription(code){
+  const groups=[[["0"],"☀️","clear"],[["1"],"🌤️","mainlyClear"],[["2"],"⛅","partlyCloudy"],[["3"],"☁️","cloudy"],[["45","48"],"🌫️","fog"],[["51","53","55","56","57"],"🌦️","drizzle"],[["61","63","65","66","67"],"🌧️","rain"],[["71","73","75","77","85","86"],"❄️","snow"],[["80","81","82"],"🌧️","showers"],[["95","96","99"],"⛈️","storm"]];
+  const found=groups.find(([codes])=>valid(code)&&codes.includes(String(code)));
+  return found?{icon:found[1],text:t(found[2])}:{icon:"—",text:t("weatherUnavailable")};
+}
+function url(base,params){const u=new URL(base);u.search=new URLSearchParams(params).toString();return u.href;}
+async function getJson(address){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  try{
+    const response=await fetch(address,{signal:controller.signal,cache:"no-store"});
+    if(!response.ok)throw Error("HTTP "+response.status);
+    const data=await response.json();
+    if(!data||typeof data!=="object"||data.error)throw Error("Invalid data");
+    return data;
+  }finally{clearTimeout(timer);}
+}
+async function loadWeather(latitude,longitude,timezone="auto"){
+  const data=await getJson(url("https://api.open-meteo.com/v1/forecast",{
+    latitude,longitude,timezone,timeformat:"unixtime",temperature_unit:"celsius",wind_speed_unit:"kmh",
+    current:"temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
+    hourly:"temperature_2m,precipitation_probability,weather_code",forecast_days:2
+  }));
+  if(!data.current||!valid(data.current.temperature_2m))throw Error("Weather unavailable");
+  return data;
+}
+function renderWeather(data,prefix){
+  const c=data.current,desc=weatherDescription(c.weather_code);
+  put(prefix+"Temp",n(c.temperature_2m)+"°C");
+  put(prefix+"Icon",desc.icon);
+  put(prefix+"Description",desc.text);
+  put(prefix+"Feels",t("feels")+" "+n(c.apparent_temperature)+"°C");
+  put(prefix+"Humidity",n(c.relative_humidity_2m)+"%");
+  put(prefix+"Wind",n(c.wind_speed_10m)+" km/h");
+  put(prefix+"Time",localTime(new Date(),data.timezone));
+  put(prefix+"Error","");
+}
+function clearWeather(prefix,message){
+  put(prefix+"Temp","--°C");put(prefix+"Icon","—");
+  put(prefix+"Description",message);put(prefix+"Feels",t("feels")+" --°C");
+  put(prefix+"Humidity","--%");put(prefix+"Wind","-- km/h");put(prefix+"Time","--:--");
+}
+function renderDifference(){
+  const a=visitorWeather?.current?.temperature_2m,b=hurghadaWeather?.current?.temperature_2m;
+  if(!valid(a)||!valid(b)){put("differenceValue","--°C");put("differenceText",t("waiting"));return;}
+  const diff=Math.round((Number(b)-Number(a))*10)/10;
+  put("differenceValue",(diff>0?"+":diff<0?"−":"")+n(Math.abs(diff),1)+"°C");
+  put("differenceText",t(diff>1?"warmer":diff< -1?"cooler":"same"));
+}
+function renderHourly(data){
+  const grid=el("hourlyGrid"),hourly=data.hourly;
+  grid.replaceChildren();
+  if(!Array.isArray(hourly?.time)){grid.textContent=t("noHourly");return;}
+  const start=Math.floor(Date.now()/1000/3600)*3600;
+  const indexes=hourly.time.map((time,index)=>({time,index})).filter(x=>valid(x.time)&&Number(x.time)>=start).slice(0,6);
+  if(!indexes.length){grid.textContent=t("noHourly");return;}
+  for(const {time,index} of indexes){
+    const card=document.createElement("div");card.className="hour-card";
+    const desc=weatherDescription(hourly.weather_code?.[index]);
+    for(const [cls,value] of [["hour-time",localTime(new Date(Number(time)*1000),data.timezone||HURGHADA.timezone)],["hour-icon",desc.icon],["hour-temp",n(hourly.temperature_2m?.[index])+"°C"],["hour-rain",t("rainChance")+" "+n(hourly.precipitation_probability?.[index])+"%"]]){
+      const item=document.createElement("div");item.className=cls;item.textContent=value;
+      if(cls==="hour-icon")item.setAttribute("aria-label",desc.text);
+      card.appendChild(item);
     }
-
-    function setLanguage(lang) {
-      currentLanguage = lang;
-      document.documentElement.lang = lang;
-
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.dataset.i18n;
-        if (translations[lang][key]) {
-          el.innerHTML = translations[lang][key];
-        }
+    grid.appendChild(card);
+  }
+}
+async function loadMarine(){
+  try{
+    const data=await getJson(url("https://marine-api.open-meteo.com/v1/marine",{
+      latitude:HURGHADA.latitude,longitude:HURGHADA.longitude,timezone:HURGHADA.timezone,
+      current:"wave_height,wave_period,wave_direction,sea_surface_temperature",timeformat:"unixtime"
+    }));
+    const c=data.current||{};
+    put("seaTemp",n(c.sea_surface_temperature,1)+"°C");
+    put("waveHeight",n(c.wave_height,1)+" m");
+    put("wavePeriod",n(c.wave_period,1)+" s");
+    put("waveDirection",n(c.wave_direction)+"°");
+    if(![c.sea_surface_temperature,c.wave_height,c.wave_period,c.wave_direction].some(valid))throw Error("No marine data");
+    put("marineError","");
+  }catch{put("marineError",t("marineUnavailable"));}
+}
+function stamp(data){
+  const seconds=data?.current?.time;
+  if(valid(seconds)){
+    const date=new Date(Number(seconds)*1000);
+    const label=new Intl.DateTimeFormat(LOCALE,{dateStyle:"medium",timeStyle:"short",timeZone:HURGHADA.timezone}).format(date);
+    put("lastUpdated",t("updated")+" "+label+" · "+t("city"));
+  }
+}
+async function loadHurghada(){
+  try{
+    hurghadaWeather=await loadWeather(HURGHADA.latitude,HURGHADA.longitude,HURGHADA.timezone);
+    renderWeather(hurghadaWeather,"hurghada");renderHourly(hurghadaWeather);stamp(hurghadaWeather);
+  }catch{
+    hurghadaWeather=null;clearWeather("hurghada",t("weatherUnavailable"));put("hurghadaError",t("weatherUnavailable"));put("hourlyGrid",t("noHourly"));
+  }
+  renderDifference();
+}
+async function selectCity(city,lat,lon,timezone="auto"){
+  const request=++visitorRequest;
+  visitorWeather=null;clearWeather("visitor",t("loading"));put("visitorCity",city);put("visitorError","");renderDifference();
+  try{
+    const data=await loadWeather(lat,lon,timezone);
+    if(request!==visitorRequest)return;
+    visitorWeather=data;renderWeather(data,"visitor");renderDifference();
+  }catch{
+    if(request!==visitorRequest)return;
+    clearWeather("visitor",t("weatherUnavailable"));put("visitorError",t("weatherUnavailable"));renderDifference();
+  }
+}
+async function findVisitor(){
+  const request=visitorRequest;
+  try{
+    const loc=await getJson("https://ipwho.is/");
+    if(request!==visitorRequest)return;
+    if(loc.success===false||!valid(loc.latitude)||!valid(loc.longitude))throw Error("Location unavailable");
+    await selectCity(loc.city||loc.region||loc.country||t("yourLocation"),Number(loc.latitude),Number(loc.longitude));
+  }catch{
+    if(request!==visitorRequest)return;
+    put("visitorCity",t("cityUnavailable"));clearWeather("visitor",t("weatherUnavailable"));put("visitorError",t("locationError"));
+  }
+}
+async function searchCity(event){
+  event.preventDefault();
+  const query=el("cityInput").value.trim();
+  if(query.length<2)return;
+  const request=++searchRequest;
+  const results=el("cityResults");results.replaceChildren();put("cityStatus",t("loading"));el("citySearchBtn").disabled=true;
+  try{
+    const data=await getJson(url("https://geocoding-api.open-meteo.com/v1/search",{name:query,count:5,language:LANG,format:"json"}));
+    if(request!==searchRequest)return;
+    const matches=(data.results||[]).filter(c=>c.name&&valid(c.latitude)&&valid(c.longitude));
+    if(!matches.length){put("cityStatus",t("noCity"));return;}
+    put("cityStatus",t("cityResults"));
+    for(const city of matches){
+      const label=[city.name,city.admin1,city.country].filter(Boolean).join(", ");
+      const button=document.createElement("button");button.type="button";button.textContent=label;
+      button.addEventListener("click",()=>{
+        results.replaceChildren();put("cityStatus","");el("cityInput").value=city.name;
+        selectCity(label,city.latitude,city.longitude,city.timezone||"auto");
       });
-
-      document.getElementById("enBtn").classList.toggle("active", lang === "en");
-      document.getElementById("deBtn").classList.toggle("active", lang === "de");
-
-      if (visitorWeather) {
-        renderWeather(visitorWeather, "visitor");
-      }
-
-      if (hurghadaWeather) {
-        renderWeather(hurghadaWeather, "hurghada");
-      }
-
-      renderDifference();
-
-      if (hurghadaWeather) {
-        renderHourly(hurghadaWeather);
-      }
+      results.appendChild(button);
     }
+  }catch{
+    if(request===searchRequest)put("cityStatus",t("searchError"));
+  }finally{
+    if(request===searchRequest)el("citySearchBtn").disabled=false;
+  }
+}
+async function init(){
+  put("year",new Date().getFullYear());
+  el("cityForm").addEventListener("submit",searchCity);
+  await Promise.allSettled([loadHurghada(),loadMarine(),findVisitor()]);
+}
+init();
 
-    function weatherDescription(code) {
-      if (code === 0) return { icon: "☀️", text: t("clear") };
-      if (code === 1) return { icon: "🌤️", text: t("mainlyClear") };
-      if (code === 2) return { icon: "⛅", text: t("partlyCloudy") };
-      if (code === 3) return { icon: "☁️", text: t("cloudy") };
-      if ([45, 48].includes(code)) return { icon: "🌫️", text: t("fog") };
-      if ([51, 53, 55, 56, 57].includes(code)) return { icon: "🌦️", text: t("drizzle") };
-      if ([61, 63, 65, 66, 67].includes(code)) return { icon: "🌧️", text: t("rain") };
-      if ([71, 73, 75, 77].includes(code)) return { icon: "❄️", text: t("snow") };
-      if ([80, 81, 82].includes(code)) return { icon: "🌧️", text: t("showers") };
-      if ([95, 96, 99].includes(code)) return { icon: "⛈️", text: t("storm") };
-      return { icon: "🌤️", text: t("loading") };
-    }
-
-    function safeNumber(value, digits = 0) {
-      if (value === null || value === undefined || !Number.isFinite(Number(value))) {
-        return "--";
-      }
-      return Number(value).toFixed(digits);
-    }
-
-    function getTime(timezone) {
-      try {
-        return new Intl.DateTimeFormat(currentLanguage === "de" ? "de-DE" : "en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          timeZone: timezone
-        }).format(new Date());
-      } catch {
-        return "--:--";
-      }
-    }
-
-    function renderWeather(data, prefix) {
-      const current = data.current;
-      const description = weatherDescription(current.weather_code);
-
-      document.getElementById(prefix + "Temp").textContent =
-        safeNumber(current.temperature_2m) + "°";
-
-      document.getElementById(prefix + "Icon").textContent = description.icon;
-      document.getElementById(prefix + "Description").textContent = description.text;
-
-      document.getElementById(prefix + "Feels").textContent =
-        t("feels") + " " + safeNumber(current.apparent_temperature) + "°";
-
-      document.getElementById(prefix + "Humidity").textContent =
-        safeNumber(current.relative_humidity_2m) + "%";
-
-      document.getElementById(prefix + "Wind").textContent =
-        safeNumber(current.wind_speed_10m) + " km/h";
-
-      document.getElementById(prefix + "Time").textContent =
-        getTime(data.timezone || "Africa/Cairo");
-    }
-
-    function renderDifference() {
-      if (!visitorWeather || !hurghadaWeather) return;
-
-      const a = Number(visitorWeather.current.temperature_2m);
-      const b = Number(hurghadaWeather.current.temperature_2m);
-
-      if (!Number.isFinite(a) || !Number.isFinite(b)) return;
-
-      const diff = b - a;
-      const rounded = Math.round(Math.abs(diff));
-
-      document.getElementById("differenceValue").textContent =
-        (diff > 0 ? "+" : diff < 0 ? "−" : "") + rounded + "°";
-
-      document.getElementById("differenceText").textContent =
-        diff > 1 ? t("warmer") :
-        diff < -1 ? t("cooler") :
-        t("same");
-    }
-
-    function renderHourly(data) {
-      const grid = document.getElementById("hourlyGrid");
-      const hourly = data.hourly;
-
-      if (!hourly || !Array.isArray(hourly.time)) {
-        grid.textContent = t("noHourly");
-        return;
-      }
-
-      const now = Date.now();
-      const indexes = [];
-
-      hourly.time.forEach((time, index) => {
-        const timestamp = new Date(time).getTime();
-        if (Number.isFinite(timestamp) && timestamp >= now - 60 * 60 * 1000 && indexes.length < 6) {
-          indexes.push(index);
-        }
-      });
-
-      if (!indexes.length) {
-        grid.textContent = t("noHourly");
-        return;
-      }
-
-      grid.replaceChildren();
-
-      indexes.forEach(index => {
-        const time = hourly.time[index];
-        const description = weatherDescription(hourly.weather_code[index]);
-
-        const card = document.createElement("div");
-        card.className = "hour-card";
-
-        const timeEl = document.createElement("div");
-        timeEl.className = "hour-time";
-
-        try {
-          timeEl.textContent = new Intl.DateTimeFormat(
-            currentLanguage === "de" ? "de-DE" : "en-GB",
-            {
-              hour: "2-digit",
-              minute: "2-digit",
-              timeZone: data.timezone
-            }
-          ).format(new Date(time));
-        } catch {
-          timeEl.textContent = time.slice(11, 16);
-        }
-
-        const iconEl = document.createElement("div");
-        iconEl.className = "hour-icon";
-        iconEl.textContent = description.icon;
-
-        const tempEl = document.createElement("div");
-        tempEl.className = "hour-temp";
-        tempEl.textContent = safeNumber(hourly.temperature_2m[index]) + "°";
-
-        const rainEl = document.createElement("div");
-        rainEl.className = "hour-rain";
-        rainEl.textContent = t("rainChance") + " " +
-          safeNumber(hourly.precipitation_probability[index]) + "%";
-
-        card.append(timeEl, iconEl, tempEl, rainEl);
-        grid.appendChild(card);
-      });
-    }
-
-    async function getJson(url) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 12000);
-
-      try {
-        const response = await fetch(url, {
-          signal: controller.signal,
-          cache: "no-store"
-        });
-
-        if (!response.ok) {
-          throw new Error("Request failed: " + response.status);
-        }
-
-        return await response.json();
-      } finally {
-        clearTimeout(timeout);
-      }
-    }
-
-    async function loadWeather(latitude, longitude, timezone = "auto") {
-      const url = new URL("https://api.open-meteo.com/v1/forecast");
-
-      url.search = new URLSearchParams({
-        latitude,
-        longitude,
-        current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
-        hourly: "temperature_2m,precipitation_probability,weather_code",
-        forecast_days: "2",
-        timezone
-      }).toString();
-
-      return getJson(url.toString());
-    }
-
-    async function loadMarine() {
-      const url = new URL("https://marine-api.open-meteo.com/v1/marine");
-
-      url.search = new URLSearchParams({
-        latitude: HURGHADA.latitude,
-        longitude: HURGHADA.longitude,
-        current: "wave_height,wave_period,wave_direction,sea_surface_temperature",
-        timezone: HURGHADA.timezone
-      }).toString();
-
-      try {
-        const data = await getJson(url.toString());
-        const current = data.current || {};
-
-        document.getElementById("seaTemp").textContent =
-          safeNumber(current.sea_surface_temperature, 1) + "°C";
-
-        document.getElementById("waveHeight").textContent =
-          safeNumber(current.wave_height, 1) + " m";
-
-        document.getElementById("wavePeriod").textContent =
-          safeNumber(current.wave_period, 1) + " s";
-
-        document.getElementById("waveDirection").textContent =
-          safeNumber(current.wave_direction, 0) + "°";
-
-        const values = [
-          current.sea_surface_temperature,
-          current.wave_height,
-          current.wave_period,
-          current.wave_direction
-        ];
-
-        if (values.every(value => value === null || value === undefined)) {
-          throw new Error("Marine values unavailable");
-        }
-      } catch (error) {
-        document.getElementById("marineError").textContent = t("marineUnavailable");
-      }
-    }
-
-    async function init() {
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      const hurghadaPromise = loadWeather(
-        HURGHADA.latitude,
-        HURGHADA.longitude,
-        HURGHADA.timezone
-      );
-
-      const marinePromise = loadMarine();
-
-      try {
-        hurghadaWeather = await hurghadaPromise;
-        renderWeather(hurghadaWeather, "hurghada");
-        renderHourly(hurghadaWeather);
-      } catch (error) {
-        document.getElementById("hurghadaError").textContent = t("weatherUnavailable");
-        document.getElementById("hourlyGrid").textContent = t("noHourly");
-      }
-
-      try {
-        const location = await getJson("https://ipwho.is/");
-
-        if (location.success === false ||
-            !Number.isFinite(Number(location.latitude)) ||
-            !Number.isFinite(Number(location.longitude))) {
-          throw new Error("Location unavailable");
-        }
-
-        const city = location.city || location.region || location.country || "Your location";
-
-        document.getElementById("visitorCity").textContent = city;
-
-        visitorWeather = await loadWeather(
-          Number(location.latitude),
-          Number(location.longitude),
-          "auto"
-        );
-
-        renderWeather(visitorWeather, "visitor");
-        renderDifference();
-
-      } catch (error) {
-        document.getElementById("visitorCity").textContent = t("cityUnavailable");
-        document.getElementById("visitorError").textContent = t("locationError");
-        document.getElementById("visitorTemp").textContent = "--°";
-      }
-
-      await marinePromise;
-
-      document.getElementById("lastUpdated").textContent =
-        t("updated") + " " +
-        new Intl.DateTimeFormat(currentLanguage === "de" ? "de-DE" : "en-GB", {
-          hour: "2-digit",
-          minute: "2-digit"
-        }).format(new Date());
-    }
-
-    init();
-  </script>
+</script>
 
 </body>
 </html>
