@@ -1,17 +1,21 @@
 /* ATLANTIS INTELLIGENCE V5 — Offline & versioned updates */
 'use strict';
-const APP_CACHE = 'atlantis-concierge-v5';
+const APP_CACHE = 'atlantis-concierge-v5-10lang-20261129';
 const LIB_CACHE = 'atlantis-ai-libraries-v1';
 const SCOPE = self.registration.scope;
-const FILES = ['assistant.html','assistant-knowledge.js','assistant-ai.js','assistant.webmanifest','assistant-192.png','assistant-512.png'].map(f => new URL(f,SCOPE).href);
+const CORE = ['assistant.html','assistant-knowledge.js','assistant-ai.js','assistant.webmanifest','assistant-192.png','assistant-512.png'].map(f => new URL(f,SCOPE).href);
+const LANGUAGE_FILES = ['ar','de','fr','it','es','pl','ru','cs','tr'].map(code => new URL('assistant-'+code+'.html',SCOPE).href);
+const FILES = [...CORE,...LANGUAGE_FILES];
 const LIBRARY_HOSTS = new Set(['esm.run','cdn.jsdelivr.net']);
 
 // Install a complete application snapshot before activating it.
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(APP_CACHE);
-    await cache.addAll(FILES.map(url => new Request(url,{cache:'reload'})));
-    // Let existing tabs finish before switching versions.
+    await cache.addAll(CORE.map(url => new Request(url,{cache:'reload'})));
+    // Keep installation working even if a new language has not deployed yet.
+    await Promise.allSettled(LANGUAGE_FILES.map(url => cache.add(new Request(url,{cache:'reload'}))));
+    await self.skipWaiting();
   })());
 });
 
@@ -37,15 +41,21 @@ self.addEventListener('activate', event => {
 
 async function appSnapshot(request, canonicalURL) {
   const cache = await caches.open(APP_CACHE);
-  const cached = await cache.match(canonicalURL);
-  if (cached) return cached;
   try {
-    const response = await fetch(request);
+    const response = await fetch(request,{cache:'no-cache'});
     if (response.ok) {
       try { await cache.put(canonicalURL,response.clone()); } catch (_) {}
     }
     return response;
   } catch (_) {
+    const cached = await cache.match(canonicalURL);
+    if (cached) return cached;
+    for (const key of await caches.keys()) {
+      if (!key.startsWith('atlantis-concierge-') || key === APP_CACHE) continue;
+      const old = await caches.open(key);
+      const previous = await old.match(canonicalURL);
+      if (previous) return previous;
+    }
     return new Response('Atlantis offline file unavailable.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
   }
 }
