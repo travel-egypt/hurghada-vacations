@@ -619,7 +619,7 @@ header .brand-name .brand-tagline{display:none!important}
 <li><a data-i18n="navGuide" href="/hurghada-vacations/de/hurghada.html">Hurghada-Guide</a></li>
 <li><a data-i18n="navPrices" href="/hurghada-vacations/de/hurghada-price-guide.html">Preisübersicht</a></li>
 <li><a data-i18n="navTools" href="https://travel-egypt.github.io/hurghada-vacations/de/index.html#digital-tools">Digitale Tools</a></li>
-<li><a data-i18n="navCompanion" href="atlantis-companion.html">Companion (EN/DE)</a></li>
+<li><a data-i18n="navCompanion" href="/hurghada-vacations/de/atlantis-companion.html">Begleiter</a></li>
 <li><a data-i18n="navContact" href="/hurghada-vacations/de/contact.html">Kontakt</a></li>
 <li><a href="https://atlantis-admin.m47199563.workers.dev/" rel="noopener noreferrer" target="_blank">Verwaltung</a></li>
 <li><a class="nav-book" data-i18n="navBookNow" href="/hurghada-vacations/de/booking.html">Jetzt Buchen</a></li>
@@ -634,7 +634,7 @@ header .brand-name .brand-tagline{display:none!important}
 <p data-i18n="heroDesc">Inseln · Schnorcheln &amp; Tauchen · Wüstensafari · Ägypten-Ausflüge</p>
 <div class="hero-actions">
 <a class="main-button" data-i18n="heroCtaPrimary" href="/hurghada-vacations/de/all-tours.html">Alle Touren Entdecken</a>
-<a class="ghost-button" data-i18n="heroCtaSecondary" href="/hurghada-vacations/de/stories.html">Unsere Geschichten</a>
+<a class="ghost-button" data-i18n="heroCtaSecondary" href="/hurghada-vacations/de/stories.html">Begleiter</a>
 </div>
 </div>
 </div>
@@ -682,10 +682,10 @@ header .brand-name .brand-tagline{display:none!important}
 </div>
 <div class="tools-grid">
 <article class="tool-card">
-<span class="tool-badge" data-i18n="tool1Badge">EN / DE · Spiel &amp; Planer</span>
+<span class="tool-badge" data-i18n="tool1Badge">Spiel &amp; Tagesplaner</span>
 <h3 data-i18n="tool1Title">Atlantis Companion</h3>
-<p data-i18n="tool1Desc">Spielen Sie Red Sea Reef &amp; Treasure Run, schalten Sie Spot-Fakten frei und planen Sie Morgen, Nachmittag &amp; Abend auf Englisch oder Deutsch.</p>
-<a class="tool-btn highlight" data-i18n="tool1Btn" href="atlantis-companion.html">Companion Starten</a>
+<p data-i18n="tool1Desc">Spiele das Riff-Spiel, entdecke Orte am Roten Meer und plane Vormittag, Nachmittag und Abend in deiner Sprache.</p>
+<a class="tool-btn highlight" data-i18n="tool1Btn" href="/hurghada-vacations/de/atlantis-companion.html">Companion Starten</a>
 </article>
 <article class="tool-card">
 <span class="tool-badge" data-i18n="tool2Badge">Für offline speichern*</span>
@@ -782,7 +782,7 @@ header .brand-name .brand-tagline{display:none!important}
 <li><a data-i18n="tool3Title" href="/hurghada-vacations/de/features/hurghada-live.html">Hurghada Live</a></li>
 <li><a data-i18n="tool4Title" href="/hurghada-vacations/de/features/red-sea-live.html">Red Sea Live</a></li>
 <li><a data-i18n="tool5Title" href="/hurghada-vacations/de/features/pocket-guide.html">Pocket Guide</a></li>
-<li><a data-i18n="footerCompanionDE" href="atlantis-companion.html">Hurghada Companion (EN/DE)</a></li>
+<li><a data-i18n="footerCompanionDE" href="/hurghada-vacations/de/atlantis-companion.html">Begleiter</a></li>
 </ul>
 </div>
 </div>
@@ -1549,6 +1549,8 @@ Object.assign(ATLANTIS_TRANSLATIONS["es"], {"aboutLabel": "Sobre Atlantis", "abo
 Object.assign(ATLANTIS_TRANSLATIONS["ru"], {"aboutLabel": "Об Atlantis", "aboutTitle": "Ваш местный помощник на Красном море", "aboutText": "Откройте для себя острова, сноркелинг, дайвинг и экскурсии по Египту. Наша команда поможет сравнить программы и уточнить трансфер, цены и наличие мест до бронирования.", "aboutContact": "Связаться с командой"});
 Object.assign(ATLANTIS_TRANSLATIONS["pl"], {"aboutLabel": "O Atlantis", "aboutTitle": "Twój lokalny punkt startowy nad Morzem Czerwonym", "aboutText": "Odkryj wyspy, snorkeling, nurkowanie i wycieczki po Egipcie. Nasz zespół pomoże porównać programy i potwierdzić transfer, ceny oraz dostępność przed rezerwacją.", "aboutContact": "Skontaktuj się z nami"});
 Object.assign(ATLANTIS_TRANSLATIONS["ar"], {"aboutLabel": "عن أتلانتس", "aboutTitle": "نقطة انطلاقك المحلية لاكتشاف البحر الأحمر", "aboutText": "اكتشف رحلات الجزر والسنوركلينج والغوص والرحلات في مصر. يساعدك فريقنا في مقارنة البرامج وتأكيد ترتيبات الانتقال والأسعار والتوافر قبل الحجز.", "aboutContact": "تواصل مع فريقنا"});
+  /* ATLANTIS_COMPANION_V2 homepage copy */
+  for (const [code,copy] of Object.entries({"en":{"navCompanion":"Companion","footerCompanionDE":"Companion","heroCtaSecondary":"Companion","tool1Badge":"Game & Planner","tool1Desc":"Play the reef game, discover Red Sea spots and plan your morning, afternoon and evening in your own language."},"de":{"navCompanion":"Begleiter","footerCompanionDE":"Begleiter","heroCtaSecondary":"Begleiter","tool1Badge":"Spiel & Tagesplaner","tool1Desc":"Spiele das Riff-Spiel, entdecke Orte am Roten Meer und plane Vormittag, Nachmittag und Abend in deiner Sprache."},"ru":{"navCompanion":"Помощник","footerCompanionDE":"Помощник","heroCtaSecondary":"Помощник","tool1Badge":"Игра и планировщик","tool1Desc":"Играйте, открывайте места Красного моря и планируйте утро, день и вечер на своём языке."},"fr":{"navCompanion":"Compagnon","footerCompanionDE":"Compagnon","heroCtaSecondary":"Compagnon","tool1Badge":"Jeu et planificateur","tool1Desc":"Jouez, découvrez les sites de la mer Rouge et planifiez matin, après-midi et soir dans votre langue."},"pl":{"navCompanion":"Asystent","footerCompanionDE":"Asystent","heroCtaSecondary":"Asystent","tool1Badge":"Gra i planer","tool1Desc":"Graj, odkrywaj miejsca Morza Czerwonego i planuj poranek, popołudnie oraz wieczór w swoim języku."},"it":{"navCompanion":"Compagno","footerCompanionDE":"Compagno","heroCtaSecondary":"Compagno","tool1Badge":"Gioco e pianificatore","tool1Desc":"Gioca, scopri i luoghi del Mar Rosso e pianifica mattina, pomeriggio e sera nella tua lingua."},"es":{"navCompanion":"Acompañante","footerCompanionDE":"Acompañante","heroCtaSecondary":"Acompañante","tool1Badge":"Juego y planificador","tool1Desc":"Juega, descubre lugares del mar Rojo y planifica mañana, tarde y noche en tu idioma."},"ar":{"navCompanion":"المساعد","footerCompanionDE":"المساعد","heroCtaSecondary":"المساعد","tool1Badge":"لعبة ومخطط","tool1Desc":"العب واكتشف أماكن البحر الأحمر وخطط لصباحك وظهرك ومساءك بلغتك."},"cs":{"navCompanion":"Průvodce","footerCompanionDE":"Průvodce","heroCtaSecondary":"Průvodce","tool1Badge":"Hra a plánovač","tool1Desc":"Hrajte, objevujte místa Rudého moře a plánujte ráno, odpoledne a večer ve svém jazyce."},"tr":{"navCompanion":"Gezi yardımcısı","footerCompanionDE":"Gezi yardımcısı","heroCtaSecondary":"Gezi yardımcısı","tool1Badge":"Oyun ve planlayıcı","tool1Desc":"Oynayın, Kızıldeniz'in yerlerini keşfedin ve sabah, öğleden sonra ve akşamınızı kendi dilinizde planlayın."}})) { if (ATLANTIS_TRANSLATIONS[code]) Object.assign(ATLANTIS_TRANSLATIONS[code],copy); }
   let currentLang = "en";
 
   function applyLanguage(lang) {

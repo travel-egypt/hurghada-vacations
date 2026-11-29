@@ -2,13 +2,15 @@
    Price Guide and Pocket Guide: 10 languages.
    Atlantis Assistant maintains its own service worker and model cache. */
 "use strict";
-const CACHE = "atlantis-site-v20261129-unified";
+const CACHE = "atlantis-site-v20261129-companion-v2";
 const scope = new URL(self.registration.scope);
 const LANGS = ["en","de","ru","fr","pl","it","es","ar","cs","tr"];
 const withLanguage = (lang,path) => (lang === "en" ? "" : lang + "/") + path;
 const offline = [...new Set([
   "css/atlantis-unified.css",
   "js/atlantis-unified.js",
+  "js/atlantis-companion-locales.js",
+  "js/atlantis-companion.js",
   "index.html",
   "hurghada.html",
   "atlantis-price-guide.webmanifest",
