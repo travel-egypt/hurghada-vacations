@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061d2b">
+<meta name="description" content="Consulta el último pronóstico marino de Hurgada: olas, temperatura del agua y viento antes de tu próxima aventura en el mar Rojo.">
+<title>Condiciones del mar en Hurgada | Red Sea Live · Atlantis Tours and Experiences</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#061d2b;
+  --navy2:#0b3044;
+  --blue:#087f9b;
+  --cyan:#53d5df;
+  --aqua:#b1f2ed;
+  --gold:#e6bd7d;
+  --white:#fff;
+  --muted:#78909d;
+  --bg:#f3f8fa;
+  --line:#e3edf0;
+  --green:#168b70;
+  --orange:#c27b26;
+  --red:#bd594c;
+  --radius:23px;
+  --shadow:0 16px 48px rgba(6,29,43,.09);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--navy);
+  font-family:"DM Sans",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,a{font:inherit}
+a{text-decoration:none}
+button{cursor:pointer}
+
+.topbar{
+  background:var(--navy);
+  color:white;
+  padding:15px 5.5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:relative;
+  z-index:5;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:white;
+}
+.brand-icon{
+  width:43px;height:43px;
+  border:1px solid rgba(177,242,237,.45);
+  border-radius:14px;
+  display:grid;place-items:center;
+  color:var(--aqua);
+  font-size:23px;
+}
+.brand-name{
+  display:block;
+  font-family:Manrope,sans-serif;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.035em;
+}
+.brand-sub{
+  display:block;
+  margin-top:3px;
+  color:#9ab5c2;
+  font-size:9px;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.live-indicator{
+  display:flex;align-items:center;gap:8px;
+  color:#c3d7df;font-size:11px;
+}
+.live-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#56dfaa;
+  box-shadow:0 0 0 5px rgba(86,223,170,.12);
+}
+.language{
+  display:flex;gap:4px;padding:4px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:30px;
+  background:rgba(255,255,255,.06);
+}
+.language button{
+  border:0;border-radius:22px;
+  background:transparent;color:#b8cbd4;
+  padding:7px 11px;font-size:10px;font-weight:800;
+}
+.language button.active{
+  background:var(--aqua);color:var(--navy);
+}
+
+.hero{
+  min-height:440px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(3,22,34,.94),rgba(4,35,51,.74) 53%,rgba(4,35,51,.12)),
+    url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=90")
+    center 52%/cover;
+}
+.hero-content{
+  width:min(1150px,89%);
+  margin:auto;
+  padding:75px 0 85px;
+  position:relative;z-index:1;
+}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  color:var(--aqua);
+  font-size:10px;font-weight:800;
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.eyebrow:before{
+  content:"";width:27px;height:1px;background:var(--gold);
+}
+.hero h1{
+  max-width:780px;
+  margin:0;
+  font-family:Manrope,sans-serif;
+  font-size:clamp(39px,6vw,70px);
+  line-height:1.06;
+  letter-spacing:-.055em;
+  font-weight:800;
+}
+.hero h1 span{color:var(--aqua)}
+.hero-copy{
+  max-width:570px;
+  color:#d1e3e9;
+  font-size:14px;
+  line-height:1.85;
+  margin:22px 0 27px;
+}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px}
+.hero-pills span{
+  padding:9px 13px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:30px;
+  background:rgba(255,255,255,.08);
+  color:#e2eff2;font-size:11px;
+  backdrop-filter:blur(8px);
+}
+
+.container{width:min(1150px,89%);margin:auto}
+.section{padding:62px 0}
+.section-head{margin-bottom:25px}
+.kicker{
+  color:var(--blue);
+  font-size:10px;font-weight:800;
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.section h2{
+  margin:0;
+  font-family:Manrope,sans-serif;
+  font-size:clamp(26px,3.5vw,39px);
+  letter-spacing:-.045em;
+}
+.section-intro{
+  margin:10px 0 0;
+  color:var(--muted);
+  font-size:13px;line-height:1.75;
+  max-width:680px;
+}
+
+.status-panel{
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:25px;
+  padding:29px;
+  color:white;
+  border-radius:var(--radius);
+  background:linear-gradient(125deg,#082b40,#08758a);
+  box-shadow:var(--shadow);
+}
+.status-panel:after{
+  content:"";
+  position:absolute;
+  width:290px;height:290px;
+  right:-105px;top:-145px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 28px rgba(255,255,255,.025),
+             0 0 0 60px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+.status-left,.status-right{position:relative;z-index:1}
+.status-small{
+  color:#b7e5e8;font-size:10px;
+  font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.status-main{
+  display:flex;align-items:center;gap:15px;
+  margin:18px 0 8px;
+}
+.status-emoji{font-size:45px}
+.status-name{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(25px,3vw,36px);
+  font-weight:800;letter-spacing:-.04em;
+}
+.status-description{
+  color:#d2e8ec;font-size:12px;line-height:1.7;
+  max-width:450px;
+}
+.status-time{
+  color:#b9d6df;font-size:10px;margin-top:18px;
+}
+.status-right{
+  display:grid;align-content:center;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.metric{
+  min-height:103px;
+  padding:17px;
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:17px;
+  background:rgba(255,255,255,.075);
+  backdrop-filter:blur(7px);
+}
+.metric-label{color:#c3dce3;font-size:10px}
+.metric-value{
+  margin-top:8px;
+  font-family:Manrope,sans-serif;
+  font-size:27px;font-weight:800;
+  letter-spacing:-.04em;
+}
+.metric-unit{font-size:11px;font-weight:600;color:#c4e3e7}
+.metric-note{color:#b4d2da;font-size:9px;margin-top:4px}
+
+.toolbar{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
+  margin:17px 0 0;
+}
+.refresh-button{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:11px 16px;
+  color:white;background:var(--navy2);
+  border:0;border-radius:30px;
+  font-size:11px;font-weight:800;
+  transition:.2s;
+}
+.refresh-button:hover{background:var(--blue);transform:translateY(-2px)}
+.refresh-button:disabled{opacity:.6;cursor:wait;transform:none}
+.data-stamp{color:var(--muted);font-size:10px}
+
+.activities{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.activity{
+  padding:22px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:19px;
+  box-shadow:0 8px 25px rgba(6,29,43,.035);
+}
+.activity-icon{font-size:27px;margin-bottom:15px}
+.activity h3{
+  margin:0;font-family:Manrope,sans-serif;
+  font-size:16px;font-weight:800;
+}
+.activity p{
+  margin:8px 0 14px;
+  color:var(--muted);font-size:11px;line-height:1.7;
+}
+.activity-status{
+  display:inline-flex;align-items:center;gap:7px;
+  border-radius:30px;padding:7px 10px;
+  background:#eaf6f2;color:#167a61;
+  font-size:10px;font-weight:800;
+}
+.activity-status.moderate{background:#fff4e5;color:#a56a1d}
+.activity-status.rough{background:#fceeed;color:#a84e43}
+
+.wind-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;margin-top:19px;
+}
+.wind-card{
+  padding:21px;background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+.wind-icon{font-size:22px;margin-bottom:12px}
+.wind-label{color:var(--muted);font-size:11px}
+.wind-value{
+  margin-top:7px;
+  font-family:Manrope,sans-serif;
+  font-size:25px;font-weight:800;
+}
+.wind-note{color:#8a9da7;font-size:10px;margin-top:5px}
+
+.forecast-section{background:white}
+.forecast-grid{
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:10px;
+}
+.forecast-card{
+  padding:16px 7px;
+  text-align:center;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fbfdfe;
+}
+.forecast-time{color:var(--muted);font-size:10px;font-weight:700}
+.forecast-icon{font-size:23px;margin:12px 0}
+.forecast-wave{
+  font-family:Manrope,sans-serif;
+  font-size:17px;font-weight:800;
+}
+.forecast-label{color:var(--muted);font-size:9px;margin-top:4px}
+.forecast-wind{
+  margin-top:10px;padding-top:9px;
+  border-top:1px solid var(--line);
+  color:#287d91;font-size:10px;
+}
+.loading-message{
+  grid-column:1/-1;
+  padding:25px;text-align:center;
+  color:var(--muted);font-size:12px;
+  background:white;border-radius:16px;
+}
+
+.info-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:17px;
+}
+.info-card{
+  padding:23px;
+  border:1px solid var(--line);
+  border-radius:19px;background:white;
+}
+.info-card h3{
+  margin:0 0 10px;
+  font-family:Manrope,sans-serif;font-size:15px;
+}
+.info-card p{
+  margin:0;color:var(--muted);
+  font-size:11px;line-height:1.8;
+}
+.direction-compass{
+  display:flex;align-items:center;gap:15px;
+  margin-top:15px;
+}
+.compass{
+  width:52px;height:52px;
+  display:grid;place-items:center;
+  border:1px solid #d8e9ec;border-radius:50%;
+  background:#f3fafb;font-size:25px;
+}
+.direction-text{font-size:12px;font-weight:800}
+.direction-sub{font-size:10px;color:var(--muted);margin-top:4px}
+
+.disclaimer{
+  margin-top:20px;
+  padding:17px 19px;
+  border-left:3px solid var(--gold);
+  border-radius:10px;
+  background:#fffaf1;
+  color:#75664e;
+  font-size:10px;line-height:1.8;
+}
+
+.error-box{
+  display:none;
+  margin-top:15px;padding:13px 15px;
+  color:#99493e;background:#fff0ed;
+  border-radius:12px;font-size:11px;
+}
+.error-box.show{display:block}
+
+.cta{
+  padding:68px 0;text-align:center;
+  color:white;background:var(--navy);
+}
+.cta .kicker{color:var(--aqua)}
+.cta h2{
+  max-width:700px;margin:0 auto;
+  font-family:Manrope,sans-serif;
+  font-size:clamp(27px,4vw,43px);
+  letter-spacing:-.045em;
+}
+.cta p{
+  max-width:570px;margin:15px auto 24px;
+  color:#b8cbd4;font-size:13px;line-height:1.8;
+}
+.cta-button{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 23px;border-radius:30px;
+  background:var(--aqua);color:var(--navy);
+  font-size:11px;font-weight:800;
+  transition:.2s;
+}
+.cta-button:hover{
+  background:white;transform:translateY(-3px);
+}
+footer{
+  padding:24px 5%;
+  background:#04131e;color:#9db4bf;
+  text-align:center;font-size:10px;line-height:1.9;
+}
+footer strong{color:white}
+.source-link{color:#9ee5e6;text-decoration:underline}
+
+@media(max-width:850px){
+  .forecast-grid{grid-template-columns:repeat(4,1fr)}
+  .status-panel{grid-template-columns:1fr}
+  .activities{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .topbar{padding:12px 4%}
+  .brand{gap:7px}
+  .brand-name{font-size:10px}
+  .brand-sub{font-size:8px}
+  .brand-icon{width:36px;height:36px}
+  .live-indicator{display:none}
+  .hero{min-height:410px}
+  .hero-content{padding:60px 0}
+  .section{padding:48px 0}
+  .status-panel{padding:21px}
+  .status-right{gap:8px}
+  .metric{padding:14px;min-height:93px}
+  .metric-value{font-size:23px}
+  .activities{grid-template-columns:1fr}
+  .wind-grid{grid-template-columns:1fr 1fr}
+  .forecast-grid{grid-template-columns:repeat(4,1fr)}
+  .info-grid{grid-template-columns:1fr}
+}
+@media(max-width:370px){
+  .brand-name{font-size:9px}
+  .language button{padding:7px 8px}
+  .forecast-grid{gap:6px}
+  .forecast-card{padding:13px 4px}
+  .wind-grid{grid-template-columns:1fr}
+}
+
+/* Shared Atlantis dark palette and stable locale navigation */
+:root{--bg:#071f30;--line:#284657;--muted:#b5c9d2;--blue:#43d6c8;--shadow:0 12px 30px #0002}
+body{color:#e6eff2;background:var(--bg)}
+.topbar,.header-actions{flex-wrap:wrap}
+.language{flex-wrap:wrap;border-radius:18px;max-width:100%}
+.language a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;border:0;border-radius:22px;background:transparent;color:#c6dae3;padding:7px 10px;font-size:10px;font-weight:700}
+.language a.active{background:var(--aqua);color:#061d2b}
+.language a:focus-visible,button:focus-visible,.cta-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.brand-icon{flex-shrink:0;object-fit:contain;background:#0b2537}
+.hero-pills>span{display:inline-flex;align-items:center;gap:6px}
+.hero-pills>span>span{padding:0;border:0;background:none;backdrop-filter:none}
+.activity,.wind-card,.info-card,.forecast-card,.loading-message{background:#102d40;border-color:var(--line);color:#e6eff2;box-shadow:none}
+.forecast-section,.wind-section{background:#0b2537}
+.wind-note,.forecast-label{color:#b5c9d2}
+.forecast-wind{color:#86dbe0}
+.compass{background:#17394b;border-color:var(--line)}
+.disclaimer{background:#282c33;color:#f0daba;border-inline-start:3px solid var(--gold);border-left:none}
+.activity-status.unknown{background:#3c4954;color:#e2ecf2}
+.error-box{background:#4a2a2c;color:#ffe2d9}
+.brand-name{font-weight:700}
+.forecast-card,.metric,.info-card{overflow-wrap:anywhere}
+html[dir=rtl] .hero{background-position:center right}
+html[dir=rtl] .language,html[dir=rtl] .brand{direction:ltr}
+html[dir=rtl] .hero h1,html[dir=rtl] .section h2{letter-spacing:0}
+@media(max-width:760px){.topbar{gap:8px}.header-actions{width:100%;justify-content:center}.language{justify-content:center}.live-indicator{display:none}}
+@media(max-width:480px){.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.language a{padding:6px 9px}.status-panel{padding:17px}.metric{padding:12px}.metric-value{font-size:20px}.brand-name{font-size:10px}}
+</style>
+<link rel="canonical" href="https://travel-egypt.github.io/hurghada-vacations/es/features/red-sea-live.html"><link rel="alternate" hreflang="en" href="https://travel-egypt.github.io/hurghada-vacations/features/red-sea-live.html"><link rel="alternate" hreflang="de" href="https://travel-egypt.github.io/hurghada-vacations/de/features/red-sea-live.html"><link rel="alternate" hreflang="ru" href="https://travel-egypt.github.io/hurghada-vacations/ru/features/red-sea-live.html"><link rel="alternate" hreflang="fr" href="https://travel-egypt.github.io/hurghada-vacations/fr/features/red-sea-live.html"><link rel="alternate" hreflang="pl" href="https://travel-egypt.github.io/hurghada-vacations/pl/features/red-sea-live.html"><link rel="alternate" hreflang="it" href="https://travel-egypt.github.io/hurghada-vacations/it/features/red-sea-live.html"><link rel="alternate" hreflang="es" href="https://travel-egypt.github.io/hurghada-vacations/es/features/red-sea-live.html"><link rel="alternate" hreflang="ar" href="https://travel-egypt.github.io/hurghada-vacations/ar/features/red-sea-live.html"><link rel="alternate" hreflang="cs" href="https://travel-egypt.github.io/hurghada-vacations/cs/features/red-sea-live.html"><link rel="alternate" hreflang="tr" href="https://travel-egypt.github.io/hurghada-vacations/tr/features/red-sea-live.html"><link rel="alternate" hreflang="x-default" href="https://travel-egypt.github.io/hurghada-vacations/features/red-sea-live.html"><meta property="og:title" content="Condiciones del mar en Hurgada | Red Sea Live · Atlantis Tours and Experiences"><meta property="og:description" content="Consulta el último pronóstico marino de Hurgada: olas, temperatura del agua y viento antes de tu próxima aventura en el mar Rojo."><meta property="og:url" content="https://travel-egypt.github.io/hurghada-vacations/es/features/red-sea-live.html"><meta property="og:type" content="website"><link rel="icon" type="image/png" href="/hurghada-vacations/logo.png"></head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/hurghada-vacations/es/index.html">
+    <img src="/hurghada-vacations/logo.png" width="43" height="43" alt="Atlantis Tours and Experiences" class="brand-icon"><span>
+      <span class="brand-name">ATLANTIS TOURS AND EXPERIENCES</span>
+      <span class="brand-sub">DESCUBRE LO EXTRAORDINARIO</span>
+    </span>
+  </a>
+
+  <div class="header-actions">
+    <div class="live-indicator">
+      <span class="live-dot"></span>
+      <span data-i18n="liveLabel">BOLETÍN MARÍTIMO</span>
+    </div>
+    <nav class="language" aria-label="Seleccionar idioma"><a href="https://travel-egypt.github.io/hurghada-vacations/features/red-sea-live.html" hreflang="en">EN</a><a href="https://travel-egypt.github.io/hurghada-vacations/de/features/red-sea-live.html" hreflang="de">DE</a><a href="https://travel-egypt.github.io/hurghada-vacations/ru/features/red-sea-live.html" hreflang="ru">RU</a><a href="https://travel-egypt.github.io/hurghada-vacations/fr/features/red-sea-live.html" hreflang="fr">FR</a><a href="https://travel-egypt.github.io/hurghada-vacations/pl/features/red-sea-live.html" hreflang="pl">PL</a><a href="https://travel-egypt.github.io/hurghada-vacations/it/features/red-sea-live.html" hreflang="it">IT</a><a href="https://travel-egypt.github.io/hurghada-vacations/es/features/red-sea-live.html" hreflang="es" class="active" aria-current="page">ES</a><a href="https://travel-egypt.github.io/hurghada-vacations/ar/features/red-sea-live.html" hreflang="ar">AR</a><a href="https://travel-egypt.github.io/hurghada-vacations/cs/features/red-sea-live.html" hreflang="cs">CS</a><a href="https://travel-egypt.github.io/hurghada-vacations/tr/features/red-sea-live.html" hreflang="tr">TR</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow" data-i18n="eyebrow">MAR ROJO · PRONÓSTICO ACTUAL</div>
+    <h1 data-i18n="heroTitle">Descubre el estado del mar <span>antes de salir.</span></h1>
+    <p class="hero-copy" data-i18n="heroCopy">Consulta el último pronóstico marino de Hurgada: olas, temperatura del agua y viento antes de tu próxima aventura en el mar Rojo.</p>
+    <div class="hero-pills">
+      <span>🌊 <span data-i18n="pillWaves">Pronóstico de olas</span></span>
+      <span>🌡️ <span data-i18n="pillWater">Temperatura del agua</span></span>
+      <span>🧭 <span data-i18n="pillWind">Condiciones del viento</span></span>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker" data-i18n="overviewKicker">RESUMEN MARINO DE HOY</div>
+      <h2 data-i18n="overviewTitle">Condiciones del mar en Hurgada</h2>
+      <p class="section-intro" data-i18n="overviewCopy">Consulta el último pronóstico disponible del mar Rojo cerca de Hurgada.</p>
+    </div>
+
+    <div class="status-panel">
+      <div class="status-left">
+        <div class="status-small" data-i18n="seaOutlook">PERSPECTIVA ACTUAL DEL MAR</div>
+        <div class="status-main">
+          <div class="status-emoji" id="statusEmoji">🌊</div>
+          <div class="status-name" id="statusName" aria-live="polite">Actualizando…</div>
+        </div>
+        <div class="status-description" id="statusDescription">Cargando el último pronóstico marino…</div>
+        <div class="status-time" id="conditionTime">Hurgada · mar Rojo</div>
+      </div>
+
+      <div class="status-right">
+        <div class="metric">
+          <div class="metric-label" data-i18n="waveHeight">Altura de las olas</div>
+          <div class="metric-value"><span id="waveHeight">--</span> <span class="metric-unit">m</span></div>
+          <div class="metric-note" data-i18n="significantWaves">Altura significativa</div>
+        <div id="waveDirectionValue" class="metric-note"></div></div>
+
+        <div class="metric">
+          <div class="metric-label" data-i18n="waterTemp">Temperatura del agua</div>
+          <div class="metric-value"><span id="waterTemp">--</span><span class="metric-unit"> °C</span></div>
+          <div class="metric-note" data-i18n="surfaceWater">Superficie del mar</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label" data-i18n="windSpeed">Velocidad del viento</div>
+          <div class="metric-value"><span id="windSpeed">--</span> <span class="metric-unit">km/h</span></div>
+          <div class="metric-note" data-i18n="currentWind">Pronóstico costero actual</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label" data-i18n="wavePeriod">Período de las olas</div>
+          <div class="metric-value"><span id="wavePeriod">--</span> <span class="metric-unit">s</span></div>
+          <div class="metric-note" data-i18n="timeBetweenWaves">Tiempo entre olas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="refresh-button" id="refreshBtn" type="button" onclick="refreshData()">
+        ↻ <span data-i18n="refresh">ACTUALIZAR PRONÓSTICO</span>
+      </button>
+      <div class="data-stamp" id="updatedAt" data-i18n="waitingUpdate" aria-live="polite">Esperando los últimos datos…</div>
+    </div>
+
+    <div class="error-box" id="mainError" role="status"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:5px">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker" data-i18n="activitiesKicker">PLANIFICA TU EXPERIENCIA</div>
+      <h2 data-i18n="activitiesTitle">¿Qué sugieren las condiciones?</h2>
+      <p class="section-intro" data-i18n="activitiesCopy">Una guía basada en el pronóstico para comprender las condiciones generales de las actividades marítimas.</p>
+    </div>
+
+    <div class="activities">
+      <article class="activity">
+        <div class="activity-icon">🤿</div>
+        <h3 data-i18n="snorkelTitle">Esnórquel</h3>
+        <p data-i18n="snorkelCopy">Las condiciones de superficie pueden afectar a la comodidad y la visibilidad. Consulta siempre a la tripulación.</p>
+        <span class="activity-status" id="snorkelStatus">● <span data-i18n="checking">Comprobando pronóstico</span></span>
+      </article>
+
+      <article class="activity">
+        <div class="activity-icon">⛵</div>
+        <h3 data-i18n="boatTitle">Excursiones en barco</h3>
+        <p data-i18n="boatCopy">Las olas y el viento son indicadores útiles al planificar un día en el mar.</p>
+        <span class="activity-status" id="boatStatus">● <span data-i18n="checking">Comprobando pronóstico</span></span>
+      </article>
+
+      <article class="activity">
+        <div class="activity-icon">🐠</div>
+        <h3 data-i18n="divingTitle">Buceo</h3>
+        <p data-i18n="divingCopy">Un pronóstico no autoriza a bucear. Consulta a un centro de buceo cualificado sobre el lugar y las condiciones.</p>
+        <span class="activity-status" id="divingStatus">● <span data-i18n="checking">Comprobando pronóstico</span></span>
+      </article>
+    </div>
+
+    <div class="disclaimer" data-i18n="activityDisclaimer">Los indicadores son orientativos y no determinan la seguridad. Las condiciones reales varían según arrecife, isla, puerto y hora. Las decisiones finales corresponden al capitán, al centro de buceo autorizado y a las autoridades locales.</div>
+  </div>
+</section>
+
+<section class="section wind-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker" data-i18n="windKicker">INFORME DE VIENTO</div>
+      <h2 data-i18n="windTitle">Viento en los alrededores de Hurgada</h2>
+      <p class="section-intro" data-i18n="windCopy">Velocidad, rachas y dirección del viento según el pronóstico de Hurgada.</p>
+    </div>
+
+    <div class="wind-grid">
+      <div class="wind-card">
+        <div class="wind-icon">💨</div>
+        <div class="wind-label" data-i18n="windSpeed">Velocidad del viento</div>
+        <div class="wind-value"><span id="windSpeed2">--</span> km/h</div>
+        <div class="wind-note" data-i18n="windAverage">Velocidad prevista del viento</div>
+      </div>
+
+      <div class="wind-card">
+        <div class="wind-icon">🌬️</div>
+        <div class="wind-label" data-i18n="windGusts">Rachas de viento</div>
+        <div class="wind-value"><span id="windGusts">--</span> km/h</div>
+        <div class="wind-note" data-i18n="windGustsNote">Estimación de rachas máximas</div>
+      </div>
+
+      <div class="wind-card">
+        <div class="wind-icon">🧭</div>
+        <div class="wind-label" data-i18n="windDirection">Dirección del viento</div>
+        <div class="wind-value" id="windDirection">--</div>
+        <div class="wind-note" id="windDegrees">--°</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section forecast-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker" data-i18n="forecastKicker">PRÓXIMAS HORAS</div>
+      <h2 data-i18n="forecastTitle">Las próximas 24 horas</h2>
+      <p class="section-intro" data-i18n="forecastCopy">Sigue los cambios previstos de las olas y el viento cada tres horas.</p>
+    </div>
+
+    <div class="forecast-grid" id="forecastGrid">
+      <div class="loading-message" data-i18n="loadingForecast">Cargando pronóstico marino…</div>
+    </div>
+    <div class="disclaimer" data-i18n="forecastDisclaimer">Los valores son estimaciones de modelos, no mediciones directas de tu playa o arrecife.</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker" data-i18n="understandKicker">ANTES DE SALIR</div>
+      <h2 data-i18n="understandTitle">Entender el informe marino</h2>
+      <p class="section-intro" data-i18n="understandCopy">Algunos datos útiles para interpretar el pronóstico marino.</p>
+    </div>
+
+    <div class="info-grid">
+      <article class="info-card">
+        <h3 data-i18n="waveMeaningTitle">🌊 ¿Qué significa la altura de las olas?</h3>
+        <p data-i18n="waveMeaningCopy">La altura significativa prevista es la media del tercio de olas más altas, no la altura máxima de una ola individual.</p>
+      </article>
+
+      <article class="info-card">
+        <h3 data-i18n="windMeaningTitle">💨 ¿Por qué importa el viento?</h3>
+        <p data-i18n="windMeaningCopy">El viento influye en la superficie, la comodidad a bordo y los cambios del mar. Las rachas pueden ser más fuertes que la velocidad media.</p>
+      </article>
+
+      <article class="info-card">
+        <h3 data-i18n="waterMeaningTitle">🌡️ ¿Qué es la temperatura del mar?</h3>
+        <p data-i18n="waterMeaningCopy">La temperatura superficial es una estimación del modelo cerca de la superficie. Puede variar respecto a tu zona de baño o buceo.</p>
+      </article>
+
+      <article class="info-card">
+        <h3 data-i18n="directionMeaningTitle">🧭 ¿Qué significa la dirección de las olas?</h3>
+        <p data-i18n="directionMeaningCopy">La dirección en grados indica de dónde vienen las olas. Los arrecifes y las costas pueden modificar las condiciones locales.</p>
+        <div class="direction-compass">
+          <div class="compass">🧭</div>
+          <div>
+            <div class="direction-text" data-i18n="compassTitle">Referencia de la brújula</div>
+            <div class="direction-sub" data-i18n="compassCopy">0° norte · 90° este · 180° sur · 270° oeste</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="disclaimer" data-i18n="safetyNote">IMPORTANTE: esta herramienta es informativa, no un servicio de navegación ni un sistema de alertas. No la uses como único criterio para navegar, nadar, hacer esnórquel o bucear. Sigue los avisos oficiales y las indicaciones del capitán o profesional de buceo.</div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="kicker" data-i18n="ctaKicker">TU AVENTURA EN EL MAR ROJO</div>
+    <h2 data-i18n="ctaTitle">¿Listo para vivir el mar Rojo?</h2>
+    <p data-i18n="ctaCopy">Descubre las islas, arrecifes y experiencias inolvidables que te esperan en Hurgada.</p>
+    <a href="/hurghada-vacations/es/all-tours.html" class="cta-button">
+      <span data-i18n="ctaButton">DESCUBRE NUESTRAS EXPERIENCIAS</span> →
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>ATLANTIS TOURS AND EXPERIENCES</strong><br>
+  <span data-i18n="footerCopy">Descubre lo extraordinario · Hurgada, Egipto</span><br>
+  <span data-i18n="dataCredit">Datos de pronóstico marino y meteorológico:</span>
+  <a class="source-link" href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Météo-France / Copernicus Marine · ECMWF · NOAA/NCEP · DWD<br>© <span id="year"></span> Atlantis Tours and Experiences
+</footer>
+
+<script>
+const LOCALE = "es-ES";
+const TEXT = {"liveLabel": "BOLETÍN MARÍTIMO", "eyebrow": "MAR ROJO · PRONÓSTICO ACTUAL", "heroTitle": "Descubre el estado del mar|antes de salir.", "heroCopy": "Consulta el último pronóstico marino de Hurgada: olas, temperatura del agua y viento antes de tu próxima aventura en el mar Rojo.", "pillWaves": "Pronóstico de olas", "pillWater": "Temperatura del agua", "pillWind": "Condiciones del viento", "overviewKicker": "RESUMEN MARINO DE HOY", "overviewTitle": "Condiciones del mar en Hurgada", "overviewCopy": "Consulta el último pronóstico disponible del mar Rojo cerca de Hurgada.", "seaOutlook": "PERSPECTIVA ACTUAL DEL MAR", "waveHeight": "Altura de las olas", "waterTemp": "Temperatura del agua", "significantWaves": "Altura significativa", "surfaceWater": "Superficie del mar", "windSpeed": "Velocidad del viento", "currentWind": "Pronóstico costero actual", "wavePeriod": "Período de las olas", "timeBetweenWaves": "Tiempo entre olas", "refresh": "ACTUALIZAR PRONÓSTICO", "waitingUpdate": "Esperando los últimos datos…", "updated": "Última actualización", "loading": "Actualizando…", "activitiesKicker": "PLANIFICA TU EXPERIENCIA", "activitiesTitle": "¿Qué sugieren las condiciones?", "activitiesCopy": "Una guía basada en el pronóstico para comprender las condiciones generales de las actividades marítimas.", "snorkelTitle": "Esnórquel", "snorkelCopy": "Las condiciones de superficie pueden afectar a la comodidad y la visibilidad. Consulta siempre a la tripulación.", "boatTitle": "Excursiones en barco", "boatCopy": "Las olas y el viento son indicadores útiles al planificar un día en el mar.", "divingTitle": "Buceo", "divingCopy": "Un pronóstico no autoriza a bucear. Consulta a un centro de buceo cualificado sobre el lugar y las condiciones.", "checking": "Comprobando pronóstico", "calm": "Perspectiva más tranquila", "moderate": "Condiciones variables", "rough": "Mar más agitado", "activityDisclaimer": "Los indicadores son orientativos y no determinan la seguridad. Las condiciones reales varían según arrecife, isla, puerto y hora. Las decisiones finales corresponden al capitán, al centro de buceo autorizado y a las autoridades locales.", "windKicker": "INFORME DE VIENTO", "windTitle": "Viento en los alrededores de Hurgada", "windCopy": "Velocidad, rachas y dirección del viento según el pronóstico de Hurgada.", "windGusts": "Rachas de viento", "windGustsNote": "Estimación de rachas máximas", "windDirection": "Dirección del viento", "windAverage": "Velocidad prevista del viento", "forecastKicker": "PRÓXIMAS HORAS", "forecastTitle": "Las próximas 24 horas", "forecastCopy": "Sigue los cambios previstos de las olas y el viento cada tres horas.", "loadingForecast": "Cargando pronóstico marino…", "forecastDisclaimer": "Los valores son estimaciones de modelos, no mediciones directas de tu playa o arrecife.", "understandKicker": "ANTES DE SALIR", "understandTitle": "Entender el informe marino", "understandCopy": "Algunos datos útiles para interpretar el pronóstico marino.", "waveMeaningTitle": "🌊 ¿Qué significa la altura de las olas?", "waveMeaningCopy": "La altura significativa prevista es la media del tercio de olas más altas, no la altura máxima de una ola individual.", "windMeaningTitle": "💨 ¿Por qué importa el viento?", "windMeaningCopy": "El viento influye en la superficie, la comodidad a bordo y los cambios del mar. Las rachas pueden ser más fuertes que la velocidad media.", "waterMeaningTitle": "🌡️ ¿Qué es la temperatura del mar?", "waterMeaningCopy": "La temperatura superficial es una estimación del modelo cerca de la superficie. Puede variar respecto a tu zona de baño o buceo.", "directionMeaningTitle": "🧭 ¿Qué significa la dirección de las olas?", "directionMeaningCopy": "La dirección en grados indica de dónde vienen las olas. Los arrecifes y las costas pueden modificar las condiciones locales.", "compassTitle": "Referencia de la brújula", "compassCopy": "0° norte · 90° este · 180° sur · 270° oeste", "safetyNote": "IMPORTANTE: esta herramienta es informativa, no un servicio de navegación ni un sistema de alertas. No la uses como único criterio para navegar, nadar, hacer esnórquel o bucear. Sigue los avisos oficiales y las indicaciones del capitán o profesional de buceo.", "ctaKicker": "TU AVENTURA EN EL MAR ROJO", "ctaTitle": "¿Listo para vivir el mar Rojo?", "ctaCopy": "Descubre las islas, arrecifes y experiencias inolvidables que te esperan en Hurgada.", "ctaButton": "DESCUBRE NUESTRAS EXPERIENCIAS", "footerCopy": "Descubre lo extraordinario · Hurgada, Egipto", "dataCredit": "Datos de pronóstico marino y meteorológico:", "calmTitle": "Condiciones más tranquilas", "calmDescription": "El pronóstico sugiere condiciones relativamente tranquilas. Consulta el lugar exacto y los avisos recientes antes de salir.", "moderateTitle": "Condiciones moderadas", "moderateDescription": "El pronóstico muestra cierta actividad de olas o viento. Las condiciones varían según arrecifes y rutas.", "roughTitle": "Mar más agitado", "roughDescription": "El pronóstico indica viento más fuerte u olas mayores. Consulta al capitán o centro de buceo antes de cualquier actividad.", "noData": "Datos temporalmente no disponibles", "apiError": "No se pudo cargar el último pronóstico. Inténtalo de nuevo más tarde.", "windDirections": ["N", "NE", "E", "SE", "S", "SO", "O", "NO"], "hour": "hora", "notAvailable": "N/D", "brandSub": "DESCUBRE LO EXTRAORDINARIO", "localTime": "hora local de Hurgada", "locationLabel": "Hurgada · mar Rojo", "loadingStatus": "Cargando el último pronóstico marino…", "waveDirectionLabel": "Dirección de las olas", "languageLabel": "Seleccionar idioma"};
+"use strict";
+const CONFIG = {
+ latitude: 27.2579,
+ longitude: 33.8116,
+ timezone: "Africa/Cairo",
+ refreshMinutes: 15
+};
+let marineData = null;
+let weatherData = null;
+let busy = false;
+let refreshTimer = null;
+const el = id => document.getElementById(id);
+const tr = key => TEXT[key] ?? key;
+const put = (id,value) => { const n=el(id); if(n)n.textContent=value; };
+function validNumber(value){
+ return value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
+}
+function number(value,digits=1){
+ if(!validNumber(value)) return "--";
+ return new Intl.NumberFormat(LOCALE,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Number(value));
+}
+function getDirection(degrees){
+ if(!validNumber(degrees))return "--";
+ const angle=((Number(degrees)%360)+360)%360;
+ return TEXT.windDirections[Math.round(angle/45)%8];
+}
+function toDate(unix){
+ if(!validNumber(unix)) return null;
+ const date=new Date(Number(unix)*1000);
+ return Number.isFinite(date.getTime())?date:null;
+}
+function localTime(unix){
+ const date=toDate(unix);
+ if(!date)return "--";
+ return new Intl.DateTimeFormat(LOCALE,{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:CONFIG.timezone}).format(date);
+}
+function getOutlook(wave,wind){
+ if(!validNumber(wave)||!validNumber(wind)||Number(wave)<0||Number(wind)<0)return "unknown";
+ if(Number(wave)<=0.5 && Number(wind)<=15)return "calm";
+ if(Number(wave)<=1.0 && Number(wind)<=25)return "moderate";
+ return "rough";
+}
+function buildURL(base,params){
+ const url=new URL(base);
+ Object.entries(params).forEach(([key,value])=>url.searchParams.set(key,value));
+ return url.toString();
+}
+async function fetchJSON(url){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+  const response=await fetch(url,{signal:controller.signal,cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const json=await response.json();
+  if(!json||typeof json!=="object"||json.error||!json.current)throw new Error(json?.reason||"Invalid forecast response");
+  return json;
+ }finally{clearTimeout(timeout);}
+}
+function fetchMarine(){
+ return fetchJSON(buildURL("https://marine-api.open-meteo.com/v1/marine",{
+  latitude:CONFIG.latitude,longitude:CONFIG.longitude,
+  current:"wave_height,wave_period,wave_direction,sea_surface_temperature",
+  hourly:"wave_height,wave_period,wave_direction,sea_surface_temperature",
+  forecast_days:2,timezone:"GMT",timeformat:"unixtime"
+ }));
+}
+function fetchWeather(){
+ return fetchJSON(buildURL("https://api.open-meteo.com/v1/forecast",{
+  latitude:CONFIG.latitude,longitude:CONFIG.longitude,
+  current:"wind_speed_10m,wind_direction_10m,wind_gusts_10m",
+  hourly:"wind_speed_10m,wind_direction_10m,wind_gusts_10m",
+  forecast_days:2,timezone:"GMT",timeformat:"unixtime",wind_speed_unit:"kmh"
+ }));
+}
+function renderActivity(id,outlook){
+ const node=el(id);
+ node.className="activity-status";
+ if(outlook==="moderate"||outlook==="rough"||outlook==="unknown")node.classList.add(outlook);
+ const label=outlook==="unknown"?tr("noData"):tr(outlook);
+ node.textContent="● "+label;
+}
+function renderStatus(){
+ const c=marineData?.current||{};
+ const w=weatherData?.current||{};
+ const outlook=getOutlook(c.wave_height,w.wind_speed_10m);
+ const status={
+  calm:["🌤️","calmTitle","calmDescription"],
+  moderate:["🌊","moderateTitle","moderateDescription"],
+  rough:["🌬️","roughTitle","roughDescription"],
+  unknown:["🌊","noData","apiError"]
+ }[outlook];
+ put("statusEmoji",status[0]);
+ put("statusName",tr(status[1]));
+ put("statusDescription",tr(status[2]));
+ put("waveHeight",number(c.wave_height));
+ put("waterTemp",number(c.sea_surface_temperature));
+ put("windSpeed",number(w.wind_speed_10m,0));
+ put("wavePeriod",number(c.wave_period));
+ put("waveDirectionValue",validNumber(c.wave_direction)?tr("waveDirectionLabel")+": "+getDirection(c.wave_direction)+" ("+number(c.wave_direction,0)+"°)":"");
+ put("conditionTime",validNumber(c.time)?localTime(c.time)+" · "+tr("localTime"):tr("locationLabel"));
+ ["snorkelStatus","boatStatus","divingStatus"].forEach(id=>renderActivity(id,outlook));
+}
+function renderWind(){
+ const w=weatherData?.current||{};
+ put("windSpeed2",number(w.wind_speed_10m,0));
+ put("windGusts",number(w.wind_gusts_10m,0));
+ put("windDirection",getDirection(w.wind_direction_10m));
+ put("windDegrees",validNumber(w.wind_direction_10m)?number(w.wind_direction_10m,0)+"°":"--");
+}
+function noForecast(grid){
+ const message=document.createElement("div");
+ message.className="loading-message";
+ message.textContent=tr("noData");
+ grid.replaceChildren(message);
+}
+function renderForecast(){
+ const grid=el("forecastGrid");
+ const m=marineData?.hourly||{};
+ const w=weatherData?.hourly||{};
+ if(!Array.isArray(m.time)||!Array.isArray(w.time)){noForecast(grid);return;}
+ const now=Date.now()/1000;
+ const end=now+24*3600;
+ const winds=new Map(w.time.map((t,i)=>[Number(t),w.wind_speed_10m?.[i]]));
+ const items=[];
+ let last=-Infinity;
+ for(let i=0;i<m.time.length;i++){
+  const t=Number(m.time[i]);
+  if(!validNumber(m.time[i])||t<now||t>=end||t-last<3*3600||!winds.has(t))continue;
+  items.push({time:t,wave:m.wave_height?.[i],wind:winds.get(t)});
+  last=t;
+  if(items.length===8)break;
+ }
+ if(!items.length){noForecast(grid);return;}
+ grid.replaceChildren();
+ for(const item of items){
+  const outlook=getOutlook(item.wave,item.wind);
+  const card=document.createElement("article");card.className="forecast-card";
+  function child(cls,value){
+   const div=document.createElement("div");
+   div.className=cls;div.textContent=value;card.appendChild(div);
+  }
+  child("forecast-time",localTime(item.time));
+  child("forecast-icon",outlook==="calm"?"🌤️":outlook==="moderate"?"🌊":outlook==="rough"?"🌬️":"—");
+  child("forecast-wave",number(item.wave)+" m");
+  child("forecast-label",tr("waveHeight"));
+  child("forecast-wind","💨 "+number(item.wind,0)+" km/h");
+  grid.appendChild(card);
+ }
+}
+function renderAll(){renderStatus();renderWind();renderForecast();}
+async function refreshData(){
+ if(busy)return;
+ busy=true;
+ const button=el("refreshBtn"),errorBox=el("mainError");
+ button.disabled=true;
+ errorBox.classList.remove("show");
+ put("updatedAt",tr("loading"));
+ try{
+  const results=await Promise.allSettled([fetchMarine(),fetchWeather()]);
+  marineData=results[0].status==="fulfilled"?results[0].value:null;
+  weatherData=results[1].status==="fulfilled"?results[1].value:null;
+  renderAll();
+  if(results.some(x=>x.status==="rejected")){
+   errorBox.textContent=tr("apiError");
+   errorBox.classList.add("show");
+  }
+  if(marineData||weatherData){
+   const stamp=new Intl.DateTimeFormat(LOCALE,{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZone:CONFIG.timezone}).format(new Date());
+   put("updatedAt",tr("updated")+": "+stamp+" · "+tr("localTime"));
+  }else put("updatedAt",tr("noData"));
+ }catch(err){
+  console.error("Red Sea Live:",err);
+  marineData=null;weatherData=null;renderAll();
+  errorBox.textContent=tr("apiError");errorBox.classList.add("show");
+  put("updatedAt",tr("noData"));
+ }finally{button.disabled=false;busy=false;}
+}
+put("year",new Date().getFullYear());
+refreshData();
+refreshTimer=setInterval(()=>{
+ if(!document.hidden)refreshData();
+},CONFIG.refreshMinutes*60*1000);
+</script>
+</body>
+</html>
