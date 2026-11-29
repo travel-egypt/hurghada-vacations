@@ -153,17 +153,30 @@ jobs:
               source=BLOCK.sub("",source)
               scan=Scan(source)
               if scan.head is None or scan.head_end is None:return source
-              edits=[]
+              # Merge adjoining metadata tags before removing them; otherwise multiple
+              # tags on one line can leave a line containing only indentation.
+              ranges=[]
               for tag,attrs,a,b,raw in scan.tags:
                   if tag!="link" or not scan.head<=a<scan.head_end:continue
                   rel=(attrs.get("rel") or "").lower().split()
                   if "canonical" in rel or ("alternate" in rel and attrs.get("hreflang")):
+                      if ranges and not source[ranges[-1][1]:a].strip():
+                          ranges[-1]=(ranges[-1][0],b)
+                      else:
+                          ranges.append((a,b))
+              edits=[]
+              for a,b in ranges:
+                  next_line=source.find("\n",b)
+                  if next_line>=0 and not source[b:next_line].strip():
                       line_start=source.rfind("\n",0,a)+1
-                      next_line=source.find("\n",b)
-                      if next_line>=0 and not source[line_start:a].strip() and not source[b:next_line].strip():
+                      if not source[line_start:a].strip():
                           edits.append((line_start,next_line+1,""))
                       else:
-                          edits.append((a,b,""))
+                          # A tag removed at the end of a line must not leave spaces.
+                          while a>line_start and source[a-1] in " \t":a-=1
+                          edits.append((a,next_line,""))
+                  else:
+                      edits.append((a,b,""))
               # Do not change title, description, structured data, script or style.
               lines=[BEGIN,f'<link rel="canonical" href="{html.escape(page_url(path),quote=True)}">']
               if len(group)>1:
@@ -172,7 +185,12 @@ jobs:
                   if "en" in group:
                       lines.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(group["en"])}">')
               lines.append(END)
-              edits.append((scan.head_end,scan.head_end,"\n"+"\n".join(lines)+"\n"))
+              # Insert before the indentation of </head>, not after it. Inserting
+              # after the indentation creates a trailing-whitespace-only line.
+              pos=scan.head_end
+              while pos>scan.head and source[pos-1] in " \t":pos-=1
+              prefix="\n"
+              edits.append((pos,pos,prefix+"\n".join(lines)+"\n"))
               return apply_edits(source,edits)
 
           HREF=re.compile(r'''(?i)(?<![\w:-])href\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)''')
@@ -199,11 +217,17 @@ jobs:
               return None
           def patch_links(source,path,lang,groups,paths):
               scan=Scan(source);edits=[]
+              doc_base=page_url(path)
+              for tag,a,start,end,raw in scan.tags:
+                  if tag=="base" and a.get("href") and scan.head is not None and scan.head<=start<(scan.head_end or -1):
+                      try:doc_base=urljoin(doc_base,a["href"])
+                      except ValueError:pass
+                      break
               for tag,a,start,end,raw in scan.tags:
                   if tag!="a" or a.get("download") is not None:continue
                   href=a.get("href")
                   if not href or href.startswith(("#","mailto:","tel:","javascript:","data:")):continue
-                  try:target=urlsplit(urljoin(page_url(path),href))
+                  try:target=urlsplit(urljoin(doc_base,href))
                   except ValueError:continue
                   dest=to_site_path(target)
                   if dest is None:continue
