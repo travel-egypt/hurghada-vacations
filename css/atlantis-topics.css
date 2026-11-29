@@ -1,0 +1,48 @@
+/* Atlantis travel-topic pages — shared, responsive and accessible. */
+.atl-topic-directory{max-width:1150px;margin:14px auto 20px;padding:0 6px;color:#f0ece2}
+.atl-topic-directory summary{cursor:pointer;border:1px solid #365e69;background:#0d2e3b;border-radius:12px;padding:13px 16px;color:#dfb35e;font:600 15px/1.5 Manrope,Arial,sans-serif}
+.atl-topic-directory nav,.atl-topic-related nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;padding:10px 0}
+.atl-topic-directory nav a,.atl-topic-related nav a{display:flex;align-items:center;padding:10px 12px;min-height:44px;border:1px solid #36515b;border-radius:9px;text-decoration:none;color:#e8e2d9;background:#103746;font:500 13px/1.5 Manrope,Arial,sans-serif;overflow-wrap:anywhere}
+.atl-topic-directory a:hover,.atl-topic-related a:hover{border-color:#16c5ce;color:#16c5ce}
+.atl-topic main{max-width:1150px;margin:auto;padding:26px clamp(12px,4vw,38px) 42px;line-height:1.7;box-sizing:border-box}
+.atl-topic .atl-breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:#bcd0d4}
+.atl-topic .atl-breadcrumbs a,.atl-topic main a{color:#dfb35e}
+.atl-topic .topic-kicker{color:#16c5ce;font-size:11px;letter-spacing:.12em;margin:30px 0 6px}
+.atl-topic h1{font-size:clamp(29px,4.4vw,50px);font-weight:400;line-height:1.15;max-width:950px;margin:6px 0 16px;color:#f0ece2;overflow-wrap:anywhere}
+.atl-topic h2{font-size:clamp(21px,3vw,30px);font-weight:400;line-height:1.25;color:#dfb35e}
+.atl-topic .topic-intro{color:#bcd0d4;max-width:830px}
+.atl-topic .topic-search{background:#0d2e3b;border:1px solid #284955;border-radius:12px;padding:15px;margin:24px 0}
+.atl-topic .topic-search label{display:block;font-size:13px;color:#e1e6df;margin-bottom:7px}
+.atl-topic .topic-search input{box-sizing:border-box;display:block;max-width:100%;width:100%;padding:11px 12px;border:1px solid #3d626e;border-radius:8px;background:#092431;color:#f0ece2;font:16px Manrope,Arial,sans-serif}
+.atl-topic .topic-search input:focus{outline:2px solid #16c5ce}
+.atl-topic .topic-section{margin:22px 0;border:1px solid #284955;background:#0d2e3b;border-radius:14px;padding:15px}
+.atl-topic .topic-section h2{margin:4px 0 14px}
+.atl-topic .topic-section p{color:#bcd0d4}
+.atl-topic .table-wrap{overflow-x:auto;max-width:100%}
+.atl-topic table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;text-align:start}
+.atl-topic th,.atl-topic td{border-bottom:1px solid #284955;padding:11px 9px;vertical-align:top;text-align:start;overflow-wrap:anywhere}
+.atl-topic thead th{font-weight:650;color:#dfb35e;background:#103746}
+.atl-topic tbody tr:nth-child(even){background:#10313e}
+.atl-topic td[lang=ar]{font-size:18px;font-weight:500;direction:rtl}
+.atl-topic .price-value{font-variant-numeric:tabular-nums;color:#dfb35e;white-space:normal}
+.atl-topic .brand-detail,.atl-topic .source small{display:block;font-size:11px;color:#bcd0d4}
+.atl-topic .status{font-size:11px;color:#bcd0d4}
+.atl-topic .topic-rates{background:#103746;padding:12px 14px;border:1px solid #36515b;border-radius:12px;font-size:13px;color:#bcd0d4}
+.atl-topic .topic-rates bdi{color:#dfb35e;font-weight:600}
+.atl-topic .topic-rate-status{display:block;margin:4px 0}
+.atl-topic .topic-cta{display:inline-flex;align-items:center;margin:8px 8px 8px 0;min-height:44px;padding:6px 13px;border-radius:10px;background:#dfb35e;color:#061c29!important;text-decoration:none;font-weight:600}
+.atl-topic .topic-wa{background:#13854b;color:white!important}
+.atl-topic .atl-topic-related{padding-top:16px;border-top:1px solid #284955}
+.atl-topic .topic-section[hidden],.atl-topic tr[hidden],.atl-topic [hidden]{display:none!important}
+@media(max-width:720px){
+ .atl-topic main{padding:14px 12px 32px}.atl-topic .topic-section{padding:10px}.atl-topic .table-wrap{overflow:visible}
+ .atl-topic table,.atl-topic tbody{display:block;min-width:0;width:100%}
+ .atl-topic thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .atl-topic tbody tr{display:block;padding:4px 8px;border:1px solid #284955;border-radius:9px;margin:9px 0}
+ .atl-topic tbody th{display:block;color:#f0ece2;font-size:15px}
+ .atl-topic tbody td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;align-items:start;border:0;padding:8px 2px}
+ .atl-topic tbody td[data-label]::before{content:attr(data-label);color:#bcd0d4;font-size:11px;font-weight:600;text-align:start}
+ .atl-topic tbody td.source{display:block}
+ .atl-topic .table-wrap .source::before{display:block}
+ .atl-topic .topic-cta{max-width:100%;box-sizing:border-box}
+}
