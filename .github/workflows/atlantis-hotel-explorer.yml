@@ -1,0 +1,875 @@
+name: Atlantis Hotel Explorer
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  hotels:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Prepare HTML tools
+        run: python3 -m pip install lxml
+      - name: Build and validate all multilingual hotel pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/atlantis-hotels"
+          mkdir -p "$WORK"
+          cat > "$WORK/hotels.tsv" <<'ATL_HOTELS_0_EOF'
+          id|name|area|district|stars|features|rooms|airport|source
+          pickalbatros-palace|Pickalbatros Palace Resort Hurghada|hurghada|Safaga Road|5|beach,waterpark|0|0|https://www.pickalbatros.com/palace-resort-hurghada/
+          pickalbatros-blu-spa|Pickalbatros Blu Spa Resort|hurghada|El Corniche / Villages Road|0|adult,spa|0|0|https://www.pickalbatros.com/blu-spa-resort-hurghada
+          pickalbatros-white-beach|Pickalbatros White Beach Resort|hurghada|El Corniche Road|0|beach|0|0|https://www.pickalbatros.com/white-beach-resort-hurghada
+          pickalbatros-aqua-park|Pickalbatros Aqua Park Resort|hurghada|Villages Road|0|waterpark,family|0|0|https://www.pickalbatros.com/destinations/hurghada
+          pickalbatros-alf-leila|Pickalbatros Alf Leila Wa Leila Resort|hurghada|Safaga Road / Neverland|4|allinclusive,entertainment|0|0|https://www.pickalbatros.com/destinations/hurghada
+          beach-albatros|Beach Albatros Resort|hurghada|Hurghada–Safaga Road|0|beach,allinclusive|0|0|https://www.pickalbatros.com/beach-albatros-resort-hurghada/
+          pickalbatros-aqua-vista|Pickalbatros Aqua Vista Resort|hurghada|Safaga Road|4|sport,allinclusive|0|0|https://www.pickalbatros.com/destinations/hurghada
+          pickalbatros-aqua-blu|Pickalbatros Aqua Blu Resort|hurghada|Safaga Road|0|waterpark,pool|0|0|https://www.pickalbatros.com/destinations/hurghada
+          pickalbatros-dana-beach|Pickalbatros Dana Beach Resort|hurghada|Villages Road|0|seaview|0|0|https://www.pickalbatros.com/destinations/hurghada
+          pickalbatros-jungle-aqua-park|Pickalbatros Jungle Aqua Park Resort – Neverland|hurghada|Safaga Road / Neverland|0|family,waterpark,pool|0|0|https://www.pickalbatros.com/destinations/hurghada
+          sunrise-crystal-bay|SUNRISE Crystal Bay Resort|hurghada|Hurghada–Safaga Road|0|beach,lagoon,waterpark,spa,kidsclub|0|15|https://www.sunrise-resorts.com/crystal-bay-resort
+          sunrise-garden-beach|SUNRISE Garden Beach Resort|hurghada|Near SUNRISE Mall|0|beach,waterpark,kidsclub,spa|0|15|https://www.sunrise-resorts.com/garden-beach-resort
+          sunrise-mamlouk-palace|SUNRISE Mamlouk Palace Resort|hurghada|Hurghada–Safaga Road|5|family,beach,waterpark,kidsclub|0|15|https://www.sunrise-resorts.com/mamlouk-palace-resort
+          sunrise-holidays|SUNRISE Holidays Resort|hurghada|Corniche Road|0|adult,lagoon,beach,spa|0|9|https://www.sunrise-resorts.com/holidays-resort
+          sunrise-aqua-joy|SUNRISE Aqua Joy Resort|hurghada|El Mamsha|0|family,beach,waterpark,diving,kidsclub|0|5|https://www.sunrise-resorts.com/aqua-joy-resort
+          meraki-hurghada|Meraki Resort Hurghada|hurghada||0|adult|0|0|https://meraki-resort.com/hrg/
+          sunrise-alma-bay|SUNRISE Alma Bay Resort|hurghada|14 km Safaga Road|0|family,beach,waterpark,kidsclub|0|0|https://www.sunrise-resorts.com/alma-bay-resort
+          jaz-aquamarine|JAZ Aquamarine|hurghada|Southern Hurghada|5|family,beach,waterpark,diving|1001|17|https://www.jazhotels.com/hoteldetail/25/overview
+          jaz-bluemarine|JAZ Bluemarine|hurghada||5|family,waterpark,allinclusive|0|0|https://www.jazhotels.com/destinations/hurghada
+          jaz-casa-del-mar-resort|JAZ Casa Del Mar Resort|hurghada|El Mamsha|4|waterpark,family,allinclusive,beachaccess|0|5|https://www.jazhotels.com/hoteldetail/60-egypt-hurghada-iberotel-casa-del-mar-resort/overview
+          jaz-elite-casa-del-mar-beach|JAZ Elite Casa Del Mar Beach|hurghada|El Mamsha|5|beach,allinclusive|0|0|https://www.jazhotels.com/hoteldetail/57/overview
+          jaz-neo-ivory|JAZ Neo Ivory|hurghada||3|apartment,breakfast|0|0|https://www.jazhotels.com/hoteldetail/27-egypt-hurghada-jaz-neo-ivory
+          steigenberger-aldau-beach|Steigenberger ALDAU Beach Hotel|hurghada|Youssef Afifi Road|5|beach,golf|0|0|https://hrewards.com/en/steigenberger-aldau-beach-hotel-hurghada
+          steigenberger-pure-lifestyle|Steigenberger Pure Lifestyle|hurghada|El Mamsha|0|adult,suites|0|0|https://hrewards.com/en/steigenberger-pure-lifestyle-hurghada
+          grand-hotel-hurghada|The Grand Hotel Hurghada|hurghada||4|allinclusive|0|0|https://redseahotels.com/resorts/hurghada/the-grand-hotel-hurghada
+          grand-resort-hurghada|The Grand Resort Hurghada|hurghada|Tourist promenade|4|allinclusive,entertainment|0|0|https://redseahotels.com/resorts/hurghada/the-grand-resort/
+          siva-grand-beach|Siva Grand Beach|hurghada||0|allinclusive|0|0|https://redseahotels.com/resorts/hurghada
+          grand-palace|The Grand Palace|hurghada||0|allinclusive|0|0|https://redseahotels.com/resorts/hurghada
+          sunrise-tucana|SUNRISE Tucana Resort|makadi||0|beach,spa,kidsclub,waterpark,suites|0|0|https://www.sunrise-resorts.com/tucana-resort
+          sunrise-royal-makadi|SUNRISE Royal Makadi Resort|makadi||0|family,beach,waterpark,kidsclub,spa|0|32|https://www.sunrise-resorts.com/royal-makadi-resort
+          sunrise-makadi-boutique|SUNRISE Makadi Boutique Resort|makadi||0|boutique|0|32|https://www.sunrise-resorts.com/makadi-boutique
+          jaz-elite-makadi|JAZ Elite Makadi|makadi|Madinat Makadi|5|family,beach,allinclusive,kidsclub,spa|505|35|https://partner.jazhotels.com/factsheets
+          jaz-makadi-saraya|JAZ Makadi Saraya Resort|makadi|Madinat Makadi|0|allinclusive|0|0|https://partner.jazhotels.com/factsheets
+          jaz-makadina|JAZ Makadina|makadi|Madinat Makadi|0|beach|270|30|https://partner.jazhotels.com/Images/uploads/gallery/Downloads/new/221221Jaz%20Makadina%20Fact%20Sheet%202023.pdf
+          jaz-aquaviva|JAZ Aquaviva|makadi|Madinat Makadi|0|allinclusive|0|0|https://www.jazhotels.com/destinations/makadi-bay
+          jaz-makadi-star-spa|JAZ Makadi Star & Spa|makadi|Madinat Makadi|0|adult16,allinclusive,spa|0|0|https://partner.jazhotels.com/Images/uploads/gallery/downloads/JazMakadiStarSpa/JAZ%20MAKADI%20STAR%20AND%20SPA%20ALL%20INCLUSIVE%20.pdf
+          jaz-makadi-oasis|JAZ Makadi Oasis Resort|makadi|Madinat Makadi|0|pool,suites|521|0|https://www.jazhotels.com/hoteldetail/18/rooms
+          iberotel-makadi-beach|Iberotel Makadi Beach by JAZ|makadi|Madinat Makadi|0|allinclusive|0|0|https://partner.jazhotels.com/factsheets
+          jaz-saraya-palms|JAZ Makadi Saraya Palms|makadi|Madinat Makadi|4|golf|0|30|https://partner.jazhotels.com/Images/uploads/gallery/Downloads/new/221208Jaz%20Palms%20Fact%20Sheet%202023.pdf
+          steigenberger-makadi|Steigenberger Makadi|makadi|Madinat Makadi|5|adult,golf,spa,beachaccess|0|0|https://hrewards.com/en/steigenberger-makadi-safaga
+          fort-arabesque|Fort Arabesque Resort, Spa & Villas|makadi|Hurghada–Safaga Road|0|beach,spa,villas,pool|0|32|https://www.fortarabesque.com/
+          the-makadi-spa|The Makadi Spa|makadi||5|adult,spa,allinclusive|0|0|https://redseahotels.com/resorts/makadi-bay/the-makadi-spa/
+          grand-waterworld-makadi|Grand Waterworld Makadi|makadi||4|family,waterpark,allinclusive|0|0|https://redseahotels.com/resorts/makadi-bay/grand-waterworld-makadi/
+          family-star-makadi|Family Star Makadi|makadi||5|family,waterparkaccess,allinclusive|0|0|https://redseahotels.com/resorts/makadi-bay/family-star-makadi/
+          makadi-palace|The Makadi Palace|makadi||5|allinclusive,kidsclubaccess|0|0|https://redseahotels.com/resorts/makadi-bay/the-makadi-palace/
+          grand-makadi|The Grand Makadi|makadi||5|family,allinclusive|0|0|https://redseahotels.com/resorts/makadi-bay/the-grand-makadi/
+          siva-golden-bay-makadi|Siva Golden Bay Makadi|makadi||4|allinclusive|0|0|https://redseahotels.com/resorts/makadi-bay/siva-golden-bay-makadi/
+          ali-pasha|Ali Pasha Hotel El Gouna|gouna|Abu Tig Marina|0|boutique,marina|0|0|https://www.elgouna.com/hotels
+          ancient-sands|Ancient Sands Golf Resort|gouna||5|family,golf,accessible|0|0|https://www.elgouna.com/hotels
+          captains-inn|Captain's Inn|gouna|Abu Tig Marina|3|family,marina,central|0|0|https://www.elgouna.com/hotels
+          casa-cook-el-gouna|Casa Cook El Gouna|gouna|Downtown|5|adult,spa|0|0|https://www.elgouna.com/hotels
+          club-paradisio|Club Paradisio El Gouna Red Sea|gouna||4|beach,family,watersport|0|0|https://www.elgouna.com/hotels
+          cooks-club-el-gouna|Cook's Club El Gouna|gouna|Downtown|0|adult,boutique,entertainment|0|0|https://www.elgouna.com/hotels
+          fanadir|Fanadir Hotel|gouna|New Marina|0|family,marina,accessible|0|0|https://www.elgouna.com/hotels
+          la-maison-bleue|La Maison Bleue|gouna||0|adult,spa,boutique,beach|0|0|https://www.elgouna.com/hotels
+          mosaique|Mosaique Hotel|gouna|New Marina|0|family,marina,kitesurf|0|0|https://www.elgouna.com/hotels
+          movenpick-el-gouna|Mövenpick Resort & Spa El Gouna|gouna||5|family,beach,kitesurf|0|0|https://www.elgouna.com/hotels
+          sheraton-miramar|Sheraton Miramar Resort El Gouna|gouna||0|family,beach,golf|0|0|https://www.elgouna.com/hotels
+          steigenberger-golf-el-gouna|Steigenberger Golf Resort El Gouna|gouna||0|golf,spa|0|0|https://www.elgouna.com/hotels
+          sultan-bey|Sultan Bey Hotel|gouna|Downtown|0|family,central,lagoon|0|0|https://www.elgouna.com/hotels
+          the-chedi-el-gouna|The Chedi El Gouna|gouna|Downtown|0|spa,beach|0|0|https://www.elgouna.com/hotels
+          three-corners-ocean-view|Three Corners Ocean View|gouna|Abu Tig Marina|4|adult,marina,allinclusive,accessible|0|0|https://www.elgouna.com/hotels
+          three-corners-rihana|Three Corners Rihana Resort|gouna|Downtown|0|family,watersport,waterpark|0|0|https://www.elgouna.com/hotels
+          turtles-inn|Turtle's Inn|gouna|Abu Tig Marina|0|family,marina,watersport|0|0|https://www.elgouna.com/hotels
+          sunrise-juman-beach|SUNRISE Juman Beach Resort|sahl||0|allinclusive,beach|0|0|https://www.sunrise-resorts.com/juman-beach-resort
+          jaz-elite-asteria|JAZ Elite Asteria|sahl||5|allinclusive|0|0|https://www.jazhotels.com/destinations/hurghada
+          baron-palace-sahl-hasheesh|Baron Palace Sahl Hasheesh|sahl||0|beach,suites|0|0|https://baronhotelsegypt.com/Baron_Palace_Resort_Sahl_Hasheesh.asp
+          kempinski-soma-bay|Kempinski Hotel Soma Bay|soma||5|beach,pool,family,kidsclub,spa|0|0|https://www.kempinski.com/en/hotel-soma-bay
+          cascades-soma-bay|The Cascades Golf Resort, Spa & Thalasso|soma||0|golf,spa|0|0|https://somabay.com/hotels/
+          robinson-soma-bay|ROBINSON Soma Bay|soma||0|entertainment|0|0|https://somabay.com/hotels/
+          sheraton-soma-bay|Sheraton Soma Bay Resort|soma||0|beach,pool,suites|0|0|https://www.marriott.com/en-us/hotels/hrgss-sheraton-soma-bay-resort/overview/
+          the-breakers|The Breakers Diving & Surfing Lodge|soma||0|diving,watersport|0|0|https://somabay.com/hotels/
+          jaz-soma-beach|JAZ Soma Beach|soma||4|allinclusive|0|0|https://www.jazhotels.com/destinations/hurghada
+          steigenberger-ras-soma|Steigenberger Resort Ras Soma|safaga||5|beach,allinclusive|0|0|https://hrewards.com/en/destinations/egypt/safaga-hotels
+          imperial-shams|Imperial Shams Abu Soma|safaga|Abu Soma|0|beach|0|0|https://shamshotels.com/imperial-shams/
+          shams-safaga|Shams Safaga Resort|safaga|Abu Soma|4|beach,family,pool,allinclusive|0|0|https://shamshotels.com/shams-safaga/
+          shams-lodge|Shams Lodge|safaga|Abu Soma Bay|0|boutique,sport,spa|0|0|https://shamshotels.com/resorts/
+          sunrise-solara|SUNRISE Solara Aqua Park Resort|ahyaa|KM 11 Ahia Road|0|family,beach,waterpark,kidsclub,spa|0|18|https://www.sunrise-resorts.com/solara-aqua-park-resort
+          golden-beach-resort|Golden Beach Resort|ahyaa|KM 12 El Ahyaa–El Gouna Road|0|pool,entertainment,sport|0|0|https://www.goldenbeachresort.net/agents-files/2024%20FACT%20SHEET%20-%20ENG%20-%20GOLDEN%20BEACH%20-%20Hurghada.pdf
+          three-corners-sunny-beach|Three Corners Sunny Beach Resort|ahyaa||4|family,beach,allinclusive,waterpark,diving|522|0|https://threecorners.com/red-sea/sunny-beach-resort/
+          ATL_HOTELS_0_EOF
+          cat > "$WORK/ui.tsv" <<'ATL_HOTELS_1_EOF'
+          key|en|de|ru|fr|pl|it|es|ar|cs|tr
+          home|Home|Startseite|Главная|Accueil|Strona główna|Home|Inicio|الرئيسية|Domů|Ana sayfa
+          hotels|Hotels|Hotels|Отели|Hôtels|Hotele|Hotel|Hoteles|الفنادق|Hotely|Oteller
+          title|Atlantis Hotel Explorer|Atlantis Hotel Explorer|Atlantis Hotel Explorer|Atlantis Hotel Explorer|Atlantis Hotel Explorer|Atlantis Hotel Explorer|Atlantis Hotel Explorer|دليل فنادق أتلانتس|Atlantis Hotel Explorer|Atlantis Hotel Explorer
+          intro|Find your Red Sea stay by location, hotel features and travel style. Compare verified hotel information, save your choices and plan your holiday with Atlantis.|Finden Sie Ihren Aufenthalt am Roten Meer nach Lage, Ausstattung und Reisestil. Vergleichen Sie geprüfte Hotelinformationen, speichern Sie Ihre Auswahl und planen Sie Ihren Urlaub mit Atlantis.|Выберите отель на Красном море по району, удобствам и стилю отдыха. Сравнивайте проверенные сведения, сохраняйте варианты и планируйте отпуск с Atlantis.|Choisissez votre séjour en mer Rouge selon la région, les services et votre style de voyage. Comparez les informations vérifiées, enregistrez vos choix et préparez vos vacances avec Atlantis.|Znajdź pobyt nad Morzem Czerwonym według lokalizacji, udogodnień i stylu podróży. Porównuj sprawdzone dane, zapisuj wybory i planuj urlop z Atlantis.|Trova il tuo soggiorno sul Mar Rosso per zona, servizi e stile di viaggio. Confronta informazioni verificate, salva le tue scelte e pianifica la vacanza con Atlantis.|Encuentra tu estancia en el mar Rojo por zona, servicios y estilo de viaje. Compara datos contrastados, guarda tus opciones y organiza tus vacaciones con Atlantis.|اختر إقامتك على البحر الأحمر حسب المنطقة والخدمات وأسلوب السفر. قارن المعلومات الموثقة واحفظ اختياراتك وخطط لإجازتك مع أتلانتس.|Najděte pobyt u Rudého moře podle oblasti, vybavení a stylu cestování. Porovnejte ověřené informace, uložte výběr a plánujte dovolenou s Atlantis.|Kızıldeniz'deki konaklamanızı bölge, olanaklar ve seyahat tarzına göre bulun. Doğrulanmış bilgileri karşılaştırın, seçimlerinizi kaydedin ve Atlantis ile tatilinizi planlayın.
+          directory|Hotel directory|Hotelverzeichnis|Каталог отелей|Annuaire des hôtels|Katalog hoteli|Elenco hotel|Directorio de hoteles|دليل الفنادق|Katalog hotelů|Otel rehberi
+          filter|Find a hotel|Hotel finden|Найти отель|Trouver un hôtel|Znajdź hotel|Trova un hotel|Buscar hotel|ابحث عن فندق|Najít hotel|Otel bul
+          search|Hotel name or district|Hotelname oder Stadtteil|Название отеля или район|Nom ou quartier de l’hôtel|Nazwa hotelu lub dzielnica|Nome hotel o zona|Nombre o barrio del hotel|اسم الفندق أو الحي|Název hotelu nebo čtvrť|Otel adı veya semt
+          area|Area|Region|Район|Région|Region|Zona|Zona|المنطقة|Oblast|Bölge
+          all|All|Alle|Все|Tous|Wszystkie|Tutti|Todos|الكل|Vše|Tümü
+          features|Features|Ausstattung|Особенности|Équipements|Udogodnienia|Servizi|Servicios|الخدمات|Vybavení|Olanaklar
+          stars|Published category|Veröffentlichte Kategorie|Заявленная категория|Catégorie publiée|Podana kategoria|Categoria dichiarata|Categoría publicada|التصنيف المنشور|Uváděná kategorie|Yayımlanan kategori
+          unknown|Not confirmed|Nicht bestätigt|Не подтверждено|Non confirmé|Niepotwierdzone|Non confermato|Sin confirmar|غير مؤكد|Nepotvrzeno|Doğrulanmadı
+          results|Hotels found|Hotels gefunden|Найдено отелей|Hôtels trouvés|Znalezione hotele|Hotel trovati|Hoteles encontrados|الفنادق المطابقة|Nalezené hotely|Bulunan oteller
+          more|Show more|Mehr anzeigen|Показать ещё|Afficher plus|Pokaż więcej|Mostra altri|Mostrar más|عرض المزيد|Zobrazit další|Daha fazla göster
+          detail|Hotel details|Hoteldetails|Об отеле|Détails de l’hôtel|Szczegóły hotelu|Dettagli hotel|Detalles del hotel|تفاصيل الفندق|Podrobnosti hotelu|Otel detayları
+          compare|Compare|Vergleichen|Сравнить|Comparer|Porównaj|Confronta|Comparar|مقارنة|Porovnat|Karşılaştır
+          favorites|Saved hotels|Gespeicherte Hotels|Сохранённые отели|Hôtels enregistrés|Zapisane hotele|Hotel salvati|Hoteles guardados|الفنادق المحفوظة|Uložené hotely|Kaydedilen oteller
+          save|Save|Speichern|Сохранить|Enregistrer|Zapisz|Salva|Guardar|حفظ|Uložit|Kaydet
+          saved|Saved|Gespeichert|Сохранено|Enregistré|Zapisano|Salvato|Guardado|تم الحفظ|Uloženo|Kaydedildi
+          remove|Remove|Entfernen|Удалить|Retirer|Usuń|Rimuovi|Quitar|إزالة|Odebrat|Kaldır
+          clear|Clear|Leeren|Очистить|Effacer|Wyczyść|Cancella|Limpiar|مسح|Vymazat|Temizle
+          comparehelp|Choose up to 3 hotels to compare their published features. Missing data does not mean a service is absent.|Wählen Sie bis zu 3 Hotels zum Vergleich der veröffentlichten Merkmale. Fehlende Daten bedeuten nicht, dass ein Service fehlt.|Выберите до 3 отелей для сравнения заявленных услуг. Отсутствие данных не означает отсутствия услуги.|Choisissez jusqu’à 3 hôtels pour comparer les services publiés. Une donnée manquante ne signifie pas que le service est absent.|Wybierz do 3 hoteli, aby porównać opublikowane udogodnienia. Brak danych nie oznacza braku usługi.|Scegli fino a 3 hotel per confrontare i servizi dichiarati. Un dato mancante non significa che il servizio non esista.|Elige hasta 3 hoteles para comparar sus servicios publicados. La falta de datos no significa que no exista un servicio.|اختر حتى 3 فنادق لمقارنة الخدمات المنشورة. عدم توفر معلومة لا يعني عدم وجود الخدمة.|Vyberte až 3 hotely k porovnání uvedených služeb. Chybějící údaj neznamená, že služba neexistuje.|Yayımlanan olanakları karşılaştırmak için en fazla 3 otel seçin. Eksik bilgi hizmetin olmadığı anlamına gelmez.
+          comparelimit|Maximum 3 hotels. Remove one to add another.|Maximal 3 Hotels. Entfernen Sie eines.|Не более 3 отелей. Удалите один.|3 hôtels maximum. Retirez-en un.|Maksymalnie 3 hotele. Usuń jeden.|Massimo 3 hotel. Rimuovine uno.|Máximo 3 hoteles. Quita uno.|الحد الأقصى 3 فنادق. أزل واحداً للإضافة.|Nejvýše 3 hotely. Jeden odeberte.|En fazla 3 otel. Önce birini kaldırın.
+          empty|No matching hotels. Try another filter.|Keine passenden Hotels. Ändern Sie die Filter.|Нет подходящих отелей. Измените фильтры.|Aucun hôtel correspondant. Changez les filtres.|Brak wyników. Zmień filtry.|Nessun hotel trovato. Cambia i filtri.|No hay hoteles que coincidan. Cambia los filtros.|لا توجد نتائج. جرّب فلترة أخرى.|Žádné odpovídající hotely. Změňte filtr.|Eşleşen otel yok. Filtreyi değiştirin.
+          plan|My Atlantis Holiday|Mein Atlantis Urlaub|Мой отпуск Atlantis|Mes vacances Atlantis|Mój urlop Atlantis|La mia vacanza Atlantis|Mis vacaciones Atlantis|إجازتي مع أتلانتس|Moje dovolená Atlantis|Atlantis Tatilim
+          planhelp|Save a hotel and stay dates here. Your choices stay on this device; no reservation is made.|Speichern Sie Hotel und Reisedaten hier. Die Auswahl bleibt auf diesem Gerät; es erfolgt keine Buchung.|Сохраните отель и даты. Выбор хранится на этом устройстве; бронирование не создаётся.|Enregistrez un hôtel et vos dates. Les choix restent sur cet appareil ; aucune réservation n’est effectuée.|Zapisz hotel i terminy. Wybory pozostają na tym urządzeniu; nie jest tworzona rezerwacja.|Salva hotel e date qui. Le scelte restano su questo dispositivo; non viene effettuata alcuna prenotazione.|Guarda un hotel y las fechas. Tu selección queda en este dispositivo; no se realiza una reserva.|احفظ الفندق ومواعيد الإقامة هنا. اختياراتك تبقى على هذا الجهاز؛ لا يتم إجراء أي حجز.|Uložte hotel a termín. Výběr zůstává v zařízení; rezervace nevzniká.|Otel ve tarihleri kaydedin. Seçimler cihazınızda kalır; rezervasyon yapılmaz.
+          selecthotel|Choose this hotel|Dieses Hotel wählen|Выбрать этот отель|Choisir cet hôtel|Wybierz ten hotel|Scegli questo hotel|Elegir este hotel|اختيار هذا الفندق|Vybrat tento hotel|Bu oteli seç
+          chosen|Selected hotel|Ausgewähltes Hotel|Выбранный отель|Hôtel sélectionné|Wybrany hotel|Hotel selezionato|Hotel seleccionado|الفندق المختار|Vybraný hotel|Seçilen otel
+          none|None selected|Keine Auswahl|Не выбран|Aucun choix|Nie wybrano|Nessuna scelta|Sin selección|لم يتم الاختيار|Nevybráno|Seçilmedi
+          arrival|Check-in|Anreise|Заезд|Arrivée|Zameldowanie|Arrivo|Entrada|الوصول|Příjezd|Giriş
+          departure|Check-out|Abreise|Выезд|Départ|Wymeldowanie|Partenza|Salida|المغادرة|Odjezd|Çıkış
+          adults|Adults|Erwachsene|Взрослые|Adultes|Dorośli|Adulti|Adultos|البالغون|Dospělí|Yetişkinler
+          children|Children|Kinder|Дети|Enfants|Dzieci|Bambini|Niños|الأطفال|Děti|Çocuklar
+          age|Child age|Alter des Kindes|Возраст ребёнка|Âge de l’enfant|Wiek dziecka|Età del bambino|Edad del niño|عمر الطفل|Věk dítěte|Çocuğun yaşı
+          rooms|Rooms|Zimmer|Номера|Chambres|Pokoje|Camere|Habitaciones|الغرف|Pokoje|Odalar
+          currency|Currency|Währung|Валюта|Devise|Waluta|Valuta|Moneda|العملة|Měna|Para birimi
+          nights|Nights|Nächte|Ночей|Nuits|Noce|Notti|Noches|الليالي|Nocí|Gece
+          invalid|Check dates and guest details. Departure must be after arrival.|Prüfen Sie Daten und Gäste. Abreise muss nach Anreise liegen.|Проверьте даты и гостей. Выезд должен быть позже заезда.|Vérifiez dates et voyageurs. Le départ doit suivre l’arrivée.|Sprawdź daty i gości. Wyjazd musi być po przyjeździe.|Controlla date e ospiti. La partenza deve essere dopo l’arrivo.|Revisa fechas y huéspedes. La salida debe ser posterior a la entrada.|راجع المواعيد والأشخاص. يجب أن تكون المغادرة بعد الوصول.|Zkontrolujte termíny a hosty. Odjezd musí být po příjezdu.|Tarihleri ve konukları kontrol edin. Çıkış girişten sonra olmalıdır.
+          price|Prices and availability|Preise und Verfügbarkeit|Цены и наличие|Tarifs et disponibilités|Ceny i dostępność|Prezzi e disponibilità|Precios y disponibilidad|الأسعار والتوافر|Ceny a dostupnost|Fiyat ve müsaitlik
+          pricehelp|Live rates are not connected yet. Check the current room, meal plan, taxes and cancellation terms directly with your chosen provider. No price or availability is implied here.|Live-Preise sind noch nicht angebunden. Prüfen Sie Zimmer, Verpflegung, Steuern und Stornierung beim Anbieter. Hier wird kein Preis und keine Verfügbarkeit zugesagt.|Цены в реальном времени ещё не подключены. Уточняйте номер, питание, налоги и отмену у поставщика. Цена и наличие здесь не подтверждаются.|Les tarifs en direct ne sont pas encore connectés. Vérifiez chambre, repas, taxes et annulation auprès du fournisseur. Aucun prix ni disponibilité n’est garanti ici.|Ceny na żywo nie są jeszcze podłączone. Sprawdź pokój, wyżywienie, podatki i anulowanie u dostawcy. Cena ani dostępność nie są tu potwierdzone.|Le tariffe live non sono ancora collegate. Verifica camera, pasti, tasse e cancellazione presso il fornitore. Nessun prezzo o disponibilità è garantito qui.|Las tarifas en directo aún no están conectadas. Consulta habitación, comidas, impuestos y cancelación con el proveedor. Aquí no se confirma ningún precio ni disponibilidad.|الأسعار اللحظية غير متصلة بعد. تحقّق من الغرفة والوجبات والضرائب والإلغاء لدى المزود. لا نؤكد هنا أي سعر أو توافر.|Živé ceny zatím nejsou připojeny. Ověřte pokoj, stravu, daně a storno u poskytovatele. Cena ani dostupnost zde nejsou potvrzeny.|Canlı fiyat bağlantısı henüz yok. Oda, yemek planı, vergiler ve iptal koşullarını sağlayıcıdan doğrulayın. Burada fiyat ya da müsaitlik taahhüdü yoktur.
+          checkbooking|Search Booking.com (new tab)|Booking.com suchen (neuer Tab)|Поиск на Booking.com (новая вкладка)|Rechercher sur Booking.com (nouvel onglet)|Szukaj w Booking.com (nowa karta)|Cerca su Booking.com (nuova scheda)|Buscar en Booking.com (nueva pestaña)|البحث في Booking.com (تبويب جديد)|Hledat na Booking.com (nová karta)|Booking.com'da ara (yeni sekme)
+          official|Official hotel or group source (new tab)|Offizielle Hotel- oder Gruppenquelle (neuer Tab)|Официальный источник отеля или сети (новая вкладка)|Source officielle de l’hôtel ou du groupe (nouvel onglet)|Oficjalne źródło hotelu lub sieci (nowa karta)|Fonte ufficiale hotel o gruppo (nuova scheda)|Fuente oficial del hotel o grupo (nueva pestaña)|المصدر الرسمي للفندق أو المجموعة (تبويب جديد)|Oficiální zdroj hotelu nebo skupiny (nová karta)|Resmî otel veya grup kaynağı (yeni sekme)
+          map|Find on map (new tab)|Auf Karte suchen (neuer Tab)|Найти на карте (новая вкладка)|Sur la carte (nouvel onglet)|Znajdź na mapie (nowa karta)|Trova sulla mappa (nuova scheda)|Buscar en el mapa (nueva pestaña)|الموقع على الخريطة (تبويب جديد)|Najít na mapě (nová karta)|Haritada bul (yeni sekme)
+          review|Source checked|Quelle geprüft|Источник проверен|Source vérifiée|Źródło sprawdzone|Fonte verificata|Fuente revisada|تاريخ مراجعة المصدر|Zdroj ověřen|Kaynak kontrolü
+          facts|Published hotel information|Veröffentlichte Hotelinformationen|Сведения об отеле|Informations publiées|Opublikowane informacje|Informazioni pubblicate|Información publicada|بيانات الفندق المنشورة|Uváděné informace|Yayımlanan otel bilgileri
+          district|District|Stadtteil|Местоположение|Quartier|Dzielnica|Quartiere|Barrio|الحي|Čtvrť|Semt
+          roomcount|Published room count|Veröffentlichte Zimmerzahl|Заявленное число номеров|Nombre de chambres publié|Podana liczba pokoi|Numero camere dichiarato|Número de habitaciones publicado|عدد الغرف المنشور|Uváděný počet pokojů|Yayımlanan oda sayısı
+          airport|Airport distance reported by hotel|Entfernung zum Flughafen laut Hotel|Расстояние до аэропорта по данным отеля|Distance aéroport indiquée par l’hôtel|Odległość od lotniska według hotelu|Distanza aeroporto dichiarata dall’hotel|Distancia al aeropuerto según hotel|المسافة من المطار حسب الفندق|Vzdálenost od letiště dle hotelu|Otelin bildirdiği havalimanı mesafesi
+          confirm|Confirm facility access, age restrictions, meal inclusions and any extra costs with the hotel for your dates. These are published facts, not guest reviews or guarantees.|Klären Sie Zugang, Altersgrenzen, Verpflegung und Zusatzkosten für Ihre Daten mit dem Hotel. Dies sind veröffentlichte Angaben, keine Gästebewertungen oder Garantien.|Уточняйте доступ к услугам, возрастные ограничения, питание и доплаты на свои даты. Это опубликованные сведения, не отзывы и не гарантии.|Vérifiez accès, restrictions d’âge, repas et frais supplémentaires auprès de l’hôtel pour vos dates. Ce sont des données publiées, pas des avis ni des garanties.|Potwierdź dostęp do usług, ograniczenia wiekowe, posiłki i opłaty dla swoich dat. To dane opublikowane, a nie opinie ani gwarancje.|Verifica accesso, limiti di età, pasti e supplementi per le tue date. Sono dati pubblicati, non recensioni o garanzie.|Confirma acceso, restricciones de edad, comidas y costes adicionales para tus fechas. Son datos publicados, no reseñas ni garantías.|أكد مع الفندق الوصول للخدمات والقيود العمرية والوجبات والتكاليف الإضافية لمواعيدك. هذه بيانات منشورة وليست تقييمات أو ضمانات.|Ověřte přístup ke službám, věkové limity, stravu a poplatky pro svůj termín. Jde o zveřejněné údaje, ne recenze či záruky.|Tarihleriniz için hizmet erişimi, yaş kısıtlamaları, yemek kapsamı ve ek ücretleri otelden doğrulayın. Bunlar yayımlanmış bilgilerdir; yorum ya da garanti değildir.
+          trip|Explore with Atlantis|Mit Atlantis entdecken|Путешествуйте с Atlantis|Explorez avec Atlantis|Odkrywaj z Atlantis|Esplora con Atlantis|Explora con Atlantis|اكتشف مع أتلانتس|Objevujte s Atlantis|Atlantis ile keşfet
+          transfer|Airport and private transfers|Flughafen- und Privattransfers|Трансферы из аэропорта|Transferts aéroport et privés|Transfery lotniskowe i prywatne|Transfer aeroportuali e privati|Traslados de aeropuerto y privados|ترانسفير المطار والمواصلات الخاصة|Letištní a soukromé transfery|Havalimanı ve özel transfer
+          tours|All experiences|Alle Erlebnisse|Все экскурсии|Toutes les excursions|Wszystkie wycieczki|Tutte le esperienze|Todas las experiencias|جميع الرحلات|Všechny výlety|Tüm turlar
+          contact|Ask Atlantis on WhatsApp|Atlantis per WhatsApp fragen|Спросить Atlantis в WhatsApp|Contacter Atlantis sur WhatsApp|Zapytaj Atlantis na WhatsApp|Chiedi ad Atlantis su WhatsApp|Consulta a Atlantis por WhatsApp|تواصل مع أتلانتس عبر واتساب|Zeptat se Atlantis přes WhatsApp|WhatsApp ile Atlantis'e sor
+          nearby|Other hotels in this area|Weitere Hotels in der Region|Другие отели района|Autres hôtels de la région|Inne hotele w regionie|Altri hotel nella zona|Otros hoteles de la zona|فنادق أخرى في المنطقة|Další hotely v oblasti|Bölgedeki diğer oteller
+          regionintro|Explore hotels in|Hotels entdecken in|Отели в районе|Découvrez les hôtels à|Poznaj hotele w|Scopri gli hotel a|Descubre hoteles en|اكتشف الفنادق في|Objevte hotely v|Bölgedeki oteller:
+          coverage|Growing independent directory. Only published, source-checked facts are included. It does not represent every hotel or every available room yet.|Wachsendes unabhängiges Verzeichnis. Nur veröffentlichte, geprüfte Fakten. Noch nicht alle Hotels oder verfügbaren Zimmer erfasst.|Независимый растущий каталог. Только опубликованные проверенные данные. Пока не охватывает все отели или доступные номера.|Annuaire indépendant en développement. Seules les données publiées et vérifiées sont incluses. Tous les hôtels et chambres disponibles ne sont pas encore recensés.|Rozwijany niezależny katalog. Zawiera tylko opublikowane, sprawdzone dane. Nie obejmuje jeszcze wszystkich hoteli ani wolnych pokoi.|Elenco indipendente in crescita. Solo dati pubblicati e verificati. Non comprende ancora tutti gli hotel o le camere disponibili.|Directorio independiente en crecimiento. Solo datos publicados y contrastados. Aún no incluye todos los hoteles ni habitaciones disponibles.|دليل مستقل يتوسع باستمرار، يضم فقط البيانات المنشورة التي تمت مراجعة مصادرها. لا يشمل كل الفنادق أو الغرف المتاحة بعد.|Rozšiřující se nezávislý katalog. Pouze zveřejněná a ověřená fakta. Zatím nepokrývá všechny hotely ani volné pokoje.|Büyüyen bağımsız rehber. Yalnızca yayımlanmış, kaynağı kontrol edilmiş bilgiler. Henüz her oteli veya müsait odayı kapsamaz.
+          storage|Could not save on this device. Your changes may be lost after reload.|Speichern nicht möglich. Änderungen können beim Neuladen verloren gehen.|Не удалось сохранить. Изменения могут потеряться после обновления.|Enregistrement impossible. Les modifications peuvent être perdues.|Nie można zapisać. Zmiany mogą zostać utracone.|Impossibile salvare. Le modifiche potrebbero andare perse.|No se pudo guardar. Los cambios podrían perderse.|تعذر الحفظ على الجهاز. قد تُفقد التغييرات عند إعادة التحميل.|Nelze uložit. Změny mohou po obnovení zmizet.|Kaydedilemedi. Yenilemede değişiklikler kaybolabilir.
+          guide|Travel guide|Reiseführer|Путеводитель|Guide de voyage|Przewodnik|Guida di viaggio|Guía de viaje|دليل السفر|Průvodce|Gezi rehberi
+          tips|Before booking|Vor der Buchung|Перед бронированием|Avant de réserver|Przed rezerwacją|Prima di prenotare|Antes de reservar|قبل الحجز|Před rezervací|Rezervasyondan önce
+          filterall|Reset filters|Filter zurücksetzen|Сбросить фильтры|Réinitialiser les filtres|Wyczyść filtry|Azzera filtri|Restablecer filtros|إعادة ضبط الفلاتر|Obnovit filtry|Filtreleri sıfırla
+          openplan|Open my plan|Meinen Plan öffnen|Открыть план|Ouvrir mon programme|Otwórz mój plan|Apri il mio piano|Abrir mi plan|افتح برنامج إجازتي|Otevřít můj plán|Planımı aç
+          localnote|Transport prices and pickup arrangements depend on the exact hotel and route. Ask Atlantis to confirm before booking a tour.|Transferpreise und Abholung hängen vom genauen Hotel und der Strecke ab. Lassen Sie dies vor einer Tourbuchung von Atlantis bestätigen.|Цена трансфера и место встречи зависят от отеля и маршрута. Уточните у Atlantis до заказа экскурсии.|Les tarifs et la prise en charge dépendent de l’hôtel et du trajet. Confirmez avec Atlantis avant de réserver une excursion.|Ceny transferu i odbiór zależą od hotelu i trasy. Potwierdź z Atlantis przed rezerwacją wycieczki.|Prezzi transfer e ritiro dipendono da hotel e percorso. Chiedi conferma ad Atlantis prima di prenotare un’escursione.|Los precios de traslado y recogida dependen del hotel y trayecto. Confirma con Atlantis antes de reservar una excursión.|سعر الترانسفير وترتيبات الاستقبال تختلف حسب الفندق والمسار. راجع أتلانتس قبل حجز الرحلة.|Cena transferu a vyzvednutí závisí na hotelu a trase. Před rezervací výletu potvrďte s Atlantis.|Transfer bedeli ve buluşma otel ve rotaya göre değişir. Tur rezervasyonundan önce Atlantis'e doğrulatın.
+          ATL_HOTELS_1_EOF
+          cat > "$WORK/areas.tsv" <<'ATL_HOTELS_2_EOF'
+          key|en|de|ru|fr|pl|it|es|ar|cs|tr
+          hurghada|Hurghada|Hurghada|Хургада|Hurghada|Hurghada|Hurghada|Hurghada|الغردقة|Hurghada|Hurgada
+          ahyaa|Al Ahyaa (North Hurghada)|Al Ahyaa (Nord-Hurghada)|Аль-Ахья (север Хургады)|Al Ahyaa (nord de Hurghada)|Al Ahyaa (północ Hurghady)|Al Ahyaa (nord di Hurghada)|Al Ahyaa (norte de Hurghada)|الأحياء (شمال الغردقة)|Al Ahyaa (sever Hurghady)|Al Ahyaa (Kuzey Hurgada)
+          gouna|El Gouna|El Gouna|Эль-Гуна|El Gouna|El Gouna|El Gouna|El Gouna|الجونة|El Gouna|El Gouna
+          sahl|Sahl Hasheesh|Sahl Hasheesh|Сахль-Хашиш|Sahl Hasheesh|Sahl Hasheesh|Sahl Hasheesh|Sahl Hasheesh|سهل حشيش|Sahl Hasheesh|Sahl Hasheesh
+          makadi|Makadi Bay|Makadi Bay|Макади-Бей|Baie de Makadi|Makadi Bay|Makadi Bay|Bahía de Makadi|مكادي باي|Makadi Bay|Makadi Körfezi
+          soma|Soma Bay|Soma Bay|Сома-Бей|Soma Bay|Soma Bay|Soma Bay|Bahía de Soma|سوما باي|Soma Bay|Soma Bay
+          safaga|Safaga / Abu Soma|Safaga / Abu Soma|Сафага / Абу-Сома|Safaga / Abu Soma|Safaga / Abu Soma|Safaga / Abu Soma|Safaga / Abu Soma|سفاجا / أبو سوما|Safaga / Abu Soma|Safaga / Abu Soma
+          hurghada_note|Compare city hotels near the promenade or marina with larger resorts on the south coast. Check actual distances to restaurants, your transfer pickup point and beach access. A hotel advertised as Hurghada may not be in the city centre.|Vergleichen Sie Stadthotels an Promenade oder Marina mit großen Resorts im Süden. Prüfen Sie Entfernungen zu Restaurants, Abholpunkt und Strand. Ein Hotel in Hurghada liegt nicht unbedingt im Zentrum.|Сравните городские отели у променада и марины с крупными курортами на юге. Уточните расстояния до ресторанов, место трансфера и доступ к пляжу. Адрес «Хургада» не всегда означает центр.|Comparez les hôtels près de la promenade ou de la marina aux grands complexes du sud. Vérifiez distances, lieu de prise en charge et accès à la plage. Un hôtel annoncé à Hurghada n’est pas forcément au centre.|Porównaj hotele przy promenadzie i marinie z dużymi resortami na południu. Sprawdź odległości, punkt odbioru i dostęp do plaży. Adres Hurghada nie zawsze oznacza centrum.|Confronta gli hotel vicino alla passeggiata o al porto con i resort a sud. Verifica distanze, punto di prelievo e accesso alla spiaggia. Un hotel a Hurghada non è necessariamente in centro.|Compara los hoteles de paseo marítimo o marina con los grandes complejos del sur. Comprueba distancias, punto de recogida y acceso a la playa. Hurghada no siempre significa centro urbano.|قارن فنادق المدينة قرب الممشى والمارينا بالمنتجعات الكبيرة جنوب الغردقة. تحقق من المسافة إلى المطاعم ونقطة استقبال الترانسفير والوصول للشاطئ. عنوان الغردقة لا يعني دائماً وسط المدينة.|Porovnejte městské hotely u promenády či mariny s velkými resorty na jihu. Ověřte vzdálenost, místo vyzvednutí a přístup na pláž. Hurghada nemusí znamenat centrum.|Marina ve yürüyüş yolundaki şehir otellerini güneydeki büyük tesislerle karşılaştırın. Mesafeleri, transfer noktasını ve plaj erişimini kontrol edin. Hurgada adresi her zaman merkez anlamına gelmez.
+          ahyaa_note|North of central Hurghada, Al Ahyaa has coastal resorts along the route towards El Gouna. For excursions, confirm the exact hotel entrance and pickup surcharge if any. Check beach entry and wind conditions rather than assuming every resort has the same shore.|Al Ahyaa liegt nördlich des Zentrums an der Strecke nach El Gouna. Klären Sie Hoteleingang und mögliche Abholzuschläge. Prüfen Sie Strandeinstieg und Windbedingungen, da die Küste je nach Resort variiert.|Аль-Ахья находится к северу от центра по дороге в Эль-Гуну. Уточните вход в отель и возможную доплату за трансфер. Проверьте вход в море и ветер: пляжи различаются.|Au nord du centre, Al Ahyaa longe la route vers El Gouna. Confirmez l’entrée de l’hôtel et tout supplément de transfert. Vérifiez l’accès à l’eau et le vent : les plages diffèrent.|Al Ahyaa leży na północ od centrum, w kierunku El Gouny. Potwierdź wejście do hotelu i ewentualną dopłatę za transfer. Sprawdź wejście do morza i wiatr, bo plaże się różnią.|Al Ahyaa si trova a nord del centro, verso El Gouna. Verifica ingresso dell’hotel e supplementi transfer. Controlla ingresso in mare e vento: le spiagge sono diverse.|Al Ahyaa está al norte del centro, camino de El Gouna. Confirma entrada del hotel y posibles suplementos de traslado. Revisa acceso al agua y viento: las playas son distintas.|تقع الأحياء شمال وسط الغردقة باتجاه الجونة. أكد مدخل الفندق وأي رسوم إضافية للترانسفير. راجع طبيعة مدخل البحر والرياح لأن الشواطئ تختلف بين المنتجعات.|Al Ahyaa leží severně od centra směrem na El Gounu. Ověřte vstup do hotelu a případný příplatek za transfer. Zkontrolujte vstup do moře a vítr, pláže se liší.|Al Ahyaa merkezin kuzeyinde El Gouna yolu üzerindedir. Otel girişini ve varsa transfer ek ücretini doğrulayın. Plaj girişini ve rüzgârı kontrol edin; kıyılar farklıdır.
+          gouna_note|Choose between Abu Tig Marina, Downtown and the wider lagoon or golf resorts. Marina hotels suit waterfront dining; families should compare actual beach access, pool rules and transport within El Gouna. Confirm pickup from your specific address.|Wählen Sie Abu Tig Marina, Downtown oder Lagunen- und Golfresorts. Marina-Hotels eignen sich für Restaurants am Wasser; Familien sollten Strandzugang, Poolregeln und Ortsverkehr vergleichen. Abholung genau bestätigen.|Выбирайте Абу-Тиг-Марину, Даунтаун или курорты у лагун и гольф-полей. У марины удобно посещать рестораны; семьям стоит проверить пляж, бассейн и транспорт. Уточните адрес посадки.|Choisissez Abu Tig Marina, Downtown ou les resorts des lagunes et du golf. La marina facilite les sorties au bord de l’eau ; comparez plage, règles des piscines et transports. Confirmez l’adresse de prise en charge.|Wybierz Abu Tig Marina, Downtown lub resort przy lagunie czy polu golfowym. Marina sprzyja wyjściom do restauracji; rodziny powinny sprawdzić plażę, zasady basenu i transport. Potwierdź adres odbioru.|Scegli Abu Tig Marina, Downtown o un resort tra lagune e golf. La marina è comoda per cenare sul mare; le famiglie confrontino spiaggia, regole delle piscine e trasporti. Conferma l’indirizzo di prelievo.|Elige Abu Tig Marina, Downtown o complejos junto a lagunas y golf. La marina facilita salir a comer; las familias deben comprobar playa, normas de piscina y transporte. Confirma dirección de recogida.|اختر بين أبو تيج مارينا ووسط الجونة والمنتجعات المحيطة باللاجونات والجولف. منطقة المارينا مناسبة للمطاعم؛ للعائلات تحقق من الشاطئ وقواعد حمامات السباحة والتنقل الداخلي. أكد عنوان الاستقبال.|Vybírejte mezi Abu Tig Marina, Downtown a resorty u lagun či golfu. Marina je praktická pro restaurace; rodiny by měly porovnat pláž, pravidla bazénu a dopravu. Ověřte adresu vyzvednutí.|Abu Tig Marina, Downtown veya lagün ve golf tesislerini seçin. Marina yemek için elverişlidir; aileler plaj erişimi, havuz kuralları ve ulaşımı karşılaştırmalıdır. Alınacağınız adresi doğrulayın.
+          sahl_note|Sahl Hasheesh is a resort area south of Hurghada. Check whether the hotel is directly on the beach or has a shuttle. Compare room views, meal options and transfer costs to Hurghada before booking.|Sahl Hasheesh liegt südlich von Hurghada. Prüfen Sie direkte Strandlage oder Shuttle. Vergleichen Sie Zimmeraussicht, Verpflegung und Transferkosten nach Hurghada.|Сахль-Хашиш — курорт к югу от Хургады. Проверьте выход на пляж или шаттл. Сравните вид из номера, питание и стоимость трансфера в Хургаду.|Sahl Hasheesh est une zone balnéaire au sud de Hurghada. Vérifiez plage directe ou navette. Comparez vue, repas et prix des transferts vers Hurghada.|Sahl Hasheesh to kurort na południe od Hurghady. Sprawdź bezpośredni dostęp do plaży lub transfer. Porównaj widok, wyżywienie i koszty dojazdu do Hurghady.|Sahl Hasheesh è una zona a sud di Hurghada. Verifica spiaggia diretta o navetta. Confronta vista, pasti e costi di transfer per Hurghada.|Sahl Hasheesh está al sur de Hurghada. Comprueba acceso directo a la playa o transporte, vistas, comidas y coste de traslado a Hurghada.|سهل حشيش منطقة منتجعات جنوب الغردقة. تحقق من وجود شاطئ مباشر أو وسيلة انتقال للشاطئ. قارن إطلالة الغرفة والوجبات وتكلفة الانتقال للغردقة قبل الحجز.|Sahl Hasheesh je jižně od Hurghady. Ověřte přímou pláž nebo kyvadlovou dopravu. Porovnejte výhled, stravu a náklady na transfer do Hurghady.|Sahl Hasheesh Hurgada'nın güneyindeki bir tatil bölgesidir. Doğrudan plajı veya servisi kontrol edin. Oda manzarası, yemek ve Hurgada transfer ücretlerini karşılaştırın.
+          makadi_note|Makadi Bay has both beach resorts and inland hotels within resort complexes. Compare actual shore access, shuttle schedules, water park entry, meal plans and age restrictions. Publicized facilities may be shared across neighboring hotels.|In Makadi Bay gibt es Strandresorts und Hotels im Hinterland von Ferienanlagen. Vergleichen Sie Strandzugang, Shuttle, Wasserpark, Verpflegung und Altersgrenzen. Anlagen können von Nachbarhotels gemeinsam genutzt werden.|В Макади есть отели на берегу и внутри курортных комплексов. Сравните доступ к морю, шаттл, аквапарк, питание и возрастные ограничения. Услуги могут быть общими для соседних отелей.|Makadi Bay comprend des resorts en bord de mer et à l’intérieur des complexes. Comparez plage, navette, parc aquatique, repas et limites d’âge. Certains équipements peuvent être partagés.|Makadi Bay obejmuje resorty przy plaży i w głębi kompleksów. Porównaj plażę, transport, aquapark, wyżywienie i ograniczenia wiekowe. Udogodnienia mogą być wspólne dla sąsiednich hoteli.|Makadi Bay include resort sul mare e strutture interne. Confronta spiaggia, navetta, parco acquatico, pasti e limiti di età. Alcuni servizi possono essere condivisi con altri hotel.|Makadi Bay tiene complejos de playa y hoteles interiores. Compara playa, transporte, parque acuático, comidas y edades. Algunas instalaciones pueden compartirse con otros hoteles.|مكادي باي تضم منتجعات على الشاطئ وفنادق داخل المجمعات. قارن الوصول الفعلي للبحر ومواعيد النقل ودخول الأكوا بارك والوجبات والقيود العمرية. قد تكون المرافق مشتركة بين الفنادق المجاورة.|Makadi Bay má plážové resorty i vnitrozemské hotely v komplexech. Porovnejte pláž, dopravu, aquapark, stravu a věkové limity. Některá zařízení mohou být sdílená.|Makadi Bay sahil tesisleri ve kompleks içindeki otelleri içerir. Plaj erişimi, servis, su parkı, yemek ve yaş sınırlarını karşılaştırın. Olanaklar komşu otellerle ortak olabilir.
+          soma_note|Soma Bay is a resort peninsula with hotels oriented towards different activities, including golf, wellness and water sports. Check which facilities are at your hotel or elsewhere in the destination, and confirm transport to and from excursions.|Soma Bay ist eine Ferienhalbinsel mit Golf, Wellness und Wassersport. Prüfen Sie, welche Angebote im Hotel oder an anderer Stelle liegen, und bestätigen Sie Transfers zu Ausflügen.|Сома-Бей — курортный полуостров с гольфом, велнесом и водным спортом. Уточните, какие услуги находятся в отеле, а какие в других частях курорта, а также трансферы.|Soma Bay est une péninsule avec golf, bien-être et sports nautiques. Vérifiez quels services se trouvent dans votre hôtel ou ailleurs et confirmez les transferts pour les excursions.|Soma Bay to półwysep z golfem, wellness i sportami wodnymi. Sprawdź, które usługi są w hotelu, a które poza nim, oraz potwierdź transfery na wycieczki.|Soma Bay è una penisola con golf, benessere e sport acquatici. Verifica quali servizi sono nel tuo hotel o altrove e conferma i trasferimenti per le escursioni.|Soma Bay es una península con golf, bienestar y deportes acuáticos. Averigua qué servicios están en el hotel o en otras zonas y confirma los traslados para excursiones.|سوما باي شبه جزيرة سياحية تضم خيارات الجولف والعناية والرياضات المائية. تحقق من المرافق داخل فندقك أو في أماكن أخرى بالمنطقة وأكد انتقالات الرحلات.|Soma Bay je rekreační poloostrov s golfem, wellness a vodními sporty. Ověřte, co je v hotelu a co mimo něj, a potvrďte dopravu na výlety.|Soma Bay golf, wellness ve su sporları sunan tatil yarımadasıdır. Olanakların otelde mi başka yerde mi olduğunu ve tur transferlerini doğrulayın.
+          safaga_note|Safaga and Abu Soma are further south than central Hurghada. Compare the exact location rather than relying on the resort name. Plan the longer transfer separately and check the beach or water-sports access you prefer.|Safaga und Abu Soma liegen weiter südlich als das Zentrum von Hurghada. Prüfen Sie die genaue Lage statt nur des Namens. Planen Sie längere Transfers und gewünschten Strand- oder Wassersportzugang separat.|Сафага и Абу-Сома расположены южнее центра Хургады. Сравните точный адрес, а не только название. Отдельно планируйте более дальний трансфер и доступ к пляжу или водным видам спорта.|Safaga et Abu Soma sont au sud de Hurghada. Vérifiez la localisation exacte, pas seulement le nom. Prévoyez séparément un transfert plus long et l’accès plage ou sports nautiques.|Safaga i Abu Soma leżą dalej na południe. Sprawdź dokładną lokalizację, nie tylko nazwę. Zaplanuj osobno dłuższy transfer i dostęp do plaży lub sportów wodnych.|Safaga e Abu Soma sono più a sud. Verifica l’ubicazione esatta, non solo il nome. Pianifica il transfer più lungo e controlla l’accesso a spiaggia o sport acquatici.|Safaga y Abu Soma están más al sur. Comprueba ubicación exacta, no solo nombre. Planifica el traslado más largo y el acceso a playa o deportes acuáticos.|سفاجا وأبو سوما تقعان جنوب وسط الغردقة بمسافة أكبر. تحقق من الموقع الدقيق وليس اسم المنتجع فقط. خطط للترانسفير الأطول وتأكد من الوصول للشاطئ أو الرياضات المائية المطلوبة.|Safaga a Abu Soma leží jižněji než centrum Hurghady. Ověřte přesnou polohu, nejen název. Naplánujte delší transfer i přístup na pláž nebo vodní sporty.|Safaga ve Abu Soma merkezden daha güneydedir. Yalnızca isme değil kesin konuma bakın. Daha uzun transferi ve plaj veya su sporu erişimini ayrıca planlayın.
+          ATL_HOTELS_2_EOF
+          cat > "$WORK/features.tsv" <<'ATL_HOTELS_3_EOF'
+          key|en|de|ru|fr|pl|it|es|ar|cs|tr
+          beach|Beachfront / private beach|Am Strand / Privatstrand|На пляже / частный пляж|Bord de mer / plage privée|Przy plaży / prywatna plaża|Fronte mare / spiaggia privata|Frente al mar / playa privada|شاطئ أو واجهة بحرية|U pláže / soukromá pláž|Sahil / özel plaj
+          beachaccess|Beach access|Strandzugang|Доступ к пляжу|Accès à la plage|Dostęp do plaży|Accesso alla spiaggia|Acceso a la playa|إتاحة الوصول للشاطئ|Přístup na pláž|Plaja erişim
+          waterpark|Water park|Wasserpark|Аквапарк|Parc aquatique|Aquapark|Parco acquatico|Parque acuático|أكوا بارك|Aquapark|Su parkı
+          waterparkaccess|Water park access|Wasserparkzugang|Доступ в аквапарк|Accès au parc aquatique|Dostęp do aquaparku|Accesso al parco acquatico|Acceso al parque acuático|إتاحة دخول الأكوا بارك|Přístup do aquaparku|Su parkına erişim
+          family|Family-friendly|Familienfreundlich|Для семей|Adapté aux familles|Dla rodzin|Per famiglie|Para familias|مناسب للعائلات|Pro rodiny|Aile dostu
+          adult|Adults-only (confirm age)|Nur Erwachsene (Alter prüfen)|Только взрослые (уточнить возраст)|Adultes uniquement (âge à vérifier)|Tylko dla dorosłych (sprawdź wiek)|Solo adulti (verificare età)|Solo adultos (confirmar edad)|للبالغين فقط (أكد العمر)|Pouze dospělí (ověřte věk)|Sadece yetişkin (yaşı doğrulayın)
+          adult16|Adults-only 16+|Nur Erwachsene 16+|Только 16+|Adultes 16+|Tylko 16+|Solo 16+|Solo 16+|للبالغين من 16+|Pouze 16+|Sadece 16+
+          spa|Spa / wellness|Spa / Wellness|СПА / велнес|Spa / bien-être|Spa / wellness|Spa / benessere|Spa / bienestar|سبا وعناية|Spa / wellness|Spa / wellness
+          allinclusive|All-inclusive option|All-inclusive-Option|Вариант «всё включено»|Option tout compris|Opcja all inclusive|Opzione all inclusive|Opción todo incluido|خيار الإقامة الشاملة|Možnost all inclusive|Her şey dahil seçeneği
+          breakfast|Breakfast option|Frühstücksoption|Вариант с завтраком|Option petit-déjeuner|Opcja śniadania|Opzione colazione|Opción desayuno|خيار الإفطار|Možnost snídaně|Kahvaltı seçeneği
+          kidsclub|Kids club|Kinderclub|Детский клуб|Club enfants|Klub dziecięcy|Miniclub|Club infantil|نادي أطفال|Dětský klub|Çocuk kulübü
+          kidsclubaccess|Kids club access|Zugang zum Kinderclub|Доступ в детский клуб|Accès club enfants|Dostęp do klubu dziecięcego|Accesso miniclub|Acceso club infantil|إتاحة نادي الأطفال|Přístup do dětského klubu|Çocuk kulübüne erişim
+          sport|Sport facilities|Sportanlagen|Спортивные услуги|Équipements sportifs|Udogodnienia sportowe|Strutture sportive|Instalaciones deportivas|مرافق رياضية|Sportovní vybavení|Spor olanakları
+          pool|Pool|Pool|Бассейн|Piscine|Basen|Piscina|Piscina|حمام سباحة|Bazén|Havuz
+          entertainment|Entertainment|Unterhaltung|Развлечения|Animations|Rozrywka|Intrattenimento|Entretenimiento|ترفيه|Zábava|Eğlence
+          seaview|Sea-view options|Meerblickoptionen|Варианты с видом на море|Options vue mer|Opcje z widokiem na morze|Opzioni vista mare|Opciones con vistas al mar|خيارات إطلالة بحرية|Možnosti výhledu na moře|Deniz manzarası seçenekleri
+          lagoon|Lagoon setting|Lagunenlage|У лагуны|Au bord d’une lagune|Przy lagunie|Sulla laguna|Junto a laguna|موقع على لاجون|U laguny|Lagün konumu
+          diving|Diving facilities|Tauchmöglichkeiten|Дайвинг|Plongée|Nurkowanie|Immersioni|Buceo|خدمات الغوص|Potápění|Dalış
+          watersport|Water sports|Wassersport|Водный спорт|Sports nautiques|Sporty wodne|Sport acquatici|Deportes acuáticos|رياضات مائية|Vodní sporty|Su sporları
+          kitesurf|Kitesurfing-oriented|Kitesurf-orientiert|Кайтсёрфинг|Kitesurf|Kitesurfing|Kitesurf|Kitesurf|كايت سيرف|Kitesurfing|Kitesurf
+          golf|Golf|Golf|Гольф|Golf|Golf|Golf|Golf|جولف|Golf|Golf
+          boutique|Boutique hotel|Boutique-Hotel|Бутик-отель|Hôtel-boutique|Hotel butikowy|Boutique hotel|Hotel boutique|فندق بوتيك|Butikový hotel|Butik otel
+          central|Central location|Zentrale Lage|Центральное расположение|Situation centrale|Centralna lokalizacja|Posizione centrale|Ubicación céntrica|موقع مركزي|Centrální poloha|Merkezi konum
+          marina|Marina|Marina|Марина|Marina|Marina|Marina|Marina|مارينا|Marina|Marina
+          accessible|Accessible room options|Barrierefreie Zimmeroptionen|Доступные номера|Chambres accessibles|Pokoje dostępne|Camere accessibili|Habitaciones accesibles|خيارات غرف مهيأة|Bezbariérové pokoje|Erişilebilir oda seçenekleri
+          suites|Suites|Suiten|Люксы|Suites|Apartamenty|Suite|Suites|أجنحة|Apartmá|Süitler
+          villas|Villas|Villen|Виллы|Villas|Wille|Ville|Villas|فيلات|Vily|Villalar
+          apartment|Apartment accommodation|Apartment-Unterkunft|Апартаменты|Appartements|Apartamenty|Appartamenti|Apartamentos|شقق فندقية|Apartmány|Daire konaklaması
+          ATL_HOTELS_3_EOF
+          cat > "$WORK/generate.py" <<'ATL_HOTELS_4_EOF'
+          from pathlib import Path
+          from lxml import html
+          from html import escape
+          from urllib.parse import urlencode,urlsplit
+          from xml.etree import ElementTree as ET
+          import csv,json,re,copy,hashlib
+          HERE=Path(__file__).resolve().parent
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          AREAS="hurghada ahyaa gouna sahl makadi soma safaga".split()
+          INDEX="hotels/index.html"
+          REVIEW="2026-11-29"
+          NS="http://www.sitemaps.org/schemas/sitemap/0.9";XH="http://www.w3.org/1999/xhtml"
+          def read(p):return Path(p).read_text(encoding="utf-8")
+          def save(p,s):
+           p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s.rstrip()+"\n",encoding="utf-8")
+          def require(ok,msg):
+           if not ok:raise SystemExit(msg)
+          def table(name):
+           rows=list(csv.DictReader(read(HERE/name).splitlines(),delimiter="|"))
+           assert all(set(r)=={"key",*LANGS} and all(r.values()) for r in rows)
+           return {l:{r["key"]:r[l] for r in rows} for l in LANGS}
+          UI,F,A=map(table,["ui.tsv","features.tsv","areas.tsv"])
+          HOTELS=list(csv.DictReader(read(HERE/"hotels.tsv").splitlines(),delimiter="|"))
+          for h in HOTELS:
+           for k in ("stars","rooms","airport"):h[k]=int(h[k])
+           h["features"]=h["features"].split(",") if h["features"] else []
+           require(re.fullmatch("[a-z0-9-]+",h["id"]) and h["area"] in AREAS and all(x in F["en"] for x in h["features"]) and urlsplit(h["source"]).scheme=="https","Invalid hotel "+h["name"])
+           require(h["stars"] in (0,3,4,5) and h["rooms"]>=0 and h["airport"]>=0,"Invalid factual data")
+           require(not ("adult" in h["features"] and "family" in h["features"]),"Contradictory audience")
+          HOTELS.sort(key=lambda h:h["name"].casefold())
+          require(len({h["id"] for h in HOTELS})==len(HOTELS)==len({h["name"] for h in HOTELS}),"Duplicate hotels")
+          BYID={h["id"]:h for h in HOTELS}
+          def key(h):return "hotels/"+h["id"]+".html"
+          def area_key(a):return "hotels/area-"+a+".html"
+          KEYS=[INDEX]+[area_key(a) for a in AREAS]+[key(h) for h in HOTELS]
+          def route(l,k):return ("" if l=="en" else l+"/")+k
+          def link(l,k):return PREFIX+route(l,k)
+          def e(x):return escape(str(x),quote=True)
+          def txt(l,k):return e(UI[l][k])
+          def a(l,k):return e(A[l][k])
+          def f(l,k):return e(F[l][k])
+          def j(x):return json.dumps(x,ensure_ascii=False,separators=(",",":")).replace("<",chr(92)+"u003c")
+          def serial(d):return html.tostring(d,encoding="unicode",method="html")
+          def btn(l,label,k,cl="ht-btn"):
+           return f'<a class="{cl}" href="{link(l,k)}">{txt(l,label)}</a>'
+          def external(url,label,cl="ht-btn"):
+           return f'<a class="{cl}" href="{e(url)}" target="_blank" rel="noopener noreferrer">{label}</a>'
+          def whatsapp(h=None):
+           q="Hello Atlantis, I would like to ask about experiences and transfers"+(" from "+h["name"] if h else "")+"."
+           return "https://wa.me/201557745501?"+urlencode({"text":q})
+          def summary(l,h):
+           items=[A[l][h["area"]]]
+           if h["district"]:items.append(h["district"])
+           if h["stars"]:items.append(str(h["stars"])+" ★")
+           items += [F[l][k] for k in h["features"]]
+           if h["rooms"]:items.append(UI[l]["roomcount"]+": "+str(h["rooms"]))
+           if h["airport"]:items.append(UI[l]["airport"]+": "+str(h["airport"])+" km")
+           return " · ".join(items)
+          def metadata(l,k,title,desc,h=None):
+           canonical=BASE+route(l,k)
+           schema={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":UI[l]["home"],"item":BASE+route(l,"index.html")},{"@type":"ListItem","position":2,"name":UI[l]["hotels"],"item":BASE+route(l,INDEX)}]}
+           if k!=INDEX:schema["itemListElement"].append({"@type":"ListItem","position":3,"name":title,"item":canonical})
+           content={"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":canonical,"inLanguage":l}
+           if h:
+            # Facts only; no rating, review, offer, or unverified address schema.
+            content["mainEntity"]={"@type":"Hotel","name":h["name"],"url":canonical,"sameAs":h["source"],"address":{"@type":"PostalAddress","addressLocality":A["en"][h["area"]],"addressCountry":"EG"}}
+            # Group directories do not identify one property; never claim sameAs.
+            content["mainEntity"].pop("sameAs")
+           alt="\n".join(f'<link rel="alternate" hreflang="{lg}" href="{BASE+route(lg,k)}">' for lg in LANGS)
+           return f'''<title>{e(title)} | Atlantis</title>
+          <meta name="description" content="{e(desc)}">
+          <meta name="robots" content="index,follow,max-image-preview:large">
+          <meta name="atlantis-hotel-revision" content="hotels-v1">
+          <link rel="canonical" href="{canonical}">
+          {alt}
+          <link rel="alternate" hreflang="x-default" href="{BASE+k}">
+          <meta property="og:type" content="website">
+          <meta property="og:title" content="{e(title)}">
+          <meta property="og:description" content="{e(desc)}">
+          <meta property="og:url" content="{canonical}">
+          <meta property="og:image" content="{BASE}assets/images/atlantis-logo-card-720-v1.webp">
+          <script type="application/ld+json">{j(schema)}</script>
+          <script type="application/ld+json">{j(content)}</script>'''
+          SHELL={}
+          def shell(l,k):
+           if l not in SHELL:
+            d=html.fromstring(Path(route(l,"all-tours.html")).read_bytes())
+            SHELL[l]=(d.xpath('//*[@data-atl-shell]')[0],d.xpath('//*[@data-atl-footer]')[0])
+           top,foot=map(copy.deepcopy,SHELL[l])
+           for x in top.xpath('.//a[@data-atl-lang]'):
+            lg=x.get("data-atl-lang");x.set("href",link(lg,k))
+            if lg==l:x.set("aria-current","page")
+            else:x.attrib.pop("aria-current",None)
+           for x in top.xpath('.//a[@aria-current and not(@data-atl-lang)]'):x.attrib.pop("aria-current",None)
+           menu=top.xpath('.//*[@class="atl-menu"]')[0]
+           el=html.fragment_fromstring(f'<a href="{link(l,INDEX)}" aria-current="page">{txt(l,"hotels")}</a>')
+           menu.insert(2,el)
+           return serial(top),serial(foot)
+          def frame(l,k,title,desc,body,h=None):
+           top,foot=shell(l,k)
+           conf={"lang":l,"labels":UI[l],"features":F[l],"areas":{k:A[l][k] for k in AREAS},"prefix":link(l,""),"hotel":h["id"] if h else "", "dataPath":PREFIX+"data/atlantis-hotels.json"}
+           return f'''<!doctype html>
+          <html lang="{l}" dir="{"rtl" if l=="ar" else "ltr"}" class="atl-unified">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="theme-color" content="#061c29">
+          {metadata(l,k,title,desc,h)}
+          <link rel="icon" href="{PREFIX}assets/images/atlantis-logo-icon-96-v1.png">
+          <link rel="stylesheet" href="{PREFIX}css/atlantis-unified.css">
+          <link rel="stylesheet" href="{PREFIX}css/atlantis-hotels.css">
+          </head>
+          <body>
+          {top}
+          <main class="ht" id="hotel-explorer">
+          <nav class="ht-crumb"><a href="{link(l,"index.html")}">{txt(l,"home")}</a> › <a href="{link(l,INDEX)}">{txt(l,"hotels")}</a></nav>
+          {body}
+          <p class="ht-muted">{txt(l,"coverage")}</p>
+          </main>
+          {foot}
+          <script type="application/json" id="ht-config">{j(conf)}</script>
+          <script src="{PREFIX}js/main.js" defer></script>
+          <script src="{PREFIX}js/atlantis-unified.js" defer></script>
+          <script src="{PREFIX}js/atlantis-hotels.js" defer></script>
+          </body>
+          </html>'''
+          def card(l,h):
+           stars=str(h["stars"])+" ★" if h["stars"] else ""
+           labels="".join(f'<span>{f(l,x)}</span>' for x in h["features"])
+           return f'''<article class="ht-card" data-hotel="{h["id"]}" data-area="{h["area"]}" data-stars="{h["stars"]}" data-features="{",".join(h["features"])}" data-search="{e(h["name"]+" "+h["district"]+" "+A[l][h["area"]])}">
+          <div class="ht-card-top"><span>{a(l,h["area"])}</span><span dir="ltr">{stars}</span></div>
+          <h3><a href="{link(l,key(h))}">{e(h["name"])}</a></h3>
+          {"<p>"+e(h["district"])+"</p>" if h["district"] else ""}
+          <div class="ht-tags">{labels}</div>
+          <div class="ht-actions"><a class="ht-btn ht-primary" href="{link(l,key(h))}">{txt(l,"detail")}</a><button class="ht-btn" type="button" data-save="{h["id"]}" aria-pressed="false" aria-label="{txt(l,"save")}: {e(h["name"])}">{txt(l,"save")}</button><button class="ht-btn" type="button" data-compare="{h["id"]}" aria-pressed="false" aria-label="{txt(l,"compare")}: {e(h["name"])}">{txt(l,"compare")}</button></div>
+          </article>'''
+          def areas(l,selected=None):
+           return '<div class="ht-area-grid">'+''.join(f'<a class="ht-area" href="{link(l,area_key(x))}"'+(' aria-current="page"' if selected==x else '')+f'><span>{a(l,x)}</span><b dir="ltr">{sum(h["area"]==x for h in HOTELS)}</b></a>' for x in AREAS)+'</div>'
+          def filterbox(l,selected):
+           option=lambda value,label:f'<option value="{e(value)}">{label}</option>'
+           af=option(selected,a(l,selected)) if selected else option("",txt(l,"all"))+"".join(option(x,a(l,x)) for x in AREAS)
+           sf=option("",txt(l,"all"))+"".join(option(str(x),str(x)+" ★") for x in [3,4,5,0]).replace('>0 ★','>'+txt(l,"unknown"))
+           ff=option("",txt(l,"all"))+"".join(option(x,f(l,x)) for x in F[l])
+           return f'''<section class="ht-panel" id="ht-filter"><h2>{txt(l,"filter")}</h2>
+          <div class="ht-fields">
+          <label>{txt(l,"search")}<input type="search" id="ht-search" autocomplete="off"></label>
+          <label>{txt(l,"area")}<select id="ht-area" {"disabled" if selected else ""}>{af}</select></label>
+          <label>{txt(l,"stars")}<select id="ht-stars">{sf}</select></label>
+          <label>{txt(l,"features")}<select id="ht-feature">{ff}</select></label>
+          </div><div class="ht-actions"><button type="button" class="ht-btn" id="ht-reset">{txt(l,"filterall")}</button><button type="button" class="ht-btn" id="ht-saved-only" aria-pressed="false">{txt(l,"favorites")}</button></div></section>'''
+          def planner(l):
+           return f'''<section class="ht-panel" id="ht-plan">
+          <h2>{txt(l,"plan")}</h2><p>{txt(l,"planhelp")}</p>
+          <p>{txt(l,"chosen")}: <strong id="ht-chosen">{txt(l,"none")}</strong></p>
+          <form id="ht-form" autocomplete="off"><div class="ht-fields">
+          <label>{txt(l,"arrival")}<input type="date" id="ht-in" required></label>
+          <label>{txt(l,"departure")}<input type="date" id="ht-out" required></label>
+          <label>{txt(l,"adults")}<input type="number" id="ht-adults" min="1" max="20" value="2" required inputmode="numeric"></label>
+          <label>{txt(l,"children")}<input type="number" id="ht-children" min="0" max="8" value="0" required inputmode="numeric"></label>
+          <label>{txt(l,"rooms")}<input type="number" id="ht-rooms" min="1" max="10" value="1" required inputmode="numeric"></label>
+          <label>{txt(l,"currency")}<select id="ht-currency"><option>EUR</option><option>USD</option><option>EGP</option><option>GBP</option><option>PLN</option><option>CZK</option><option>TRY</option></select></label>
+          </div><div id="ht-ages" class="ht-fields"></div>
+          <div class="ht-actions"><button class="ht-btn ht-primary" type="submit">{txt(l,"save")}</button><button class="ht-btn" type="button" id="ht-clear-plan">{txt(l,"clear")}</button></div>
+          </form><p id="ht-plan-status" role="status"></p>
+          <p id="ht-nights" dir="auto"></p><div class="ht-actions"><a class="ht-btn ht-primary" id="ht-plan-search" hidden target="_blank" rel="noopener noreferrer">{txt(l,"checkbooking")}</a>{btn(l,"transfer","tours/airport-and-private-transfers.html")}{btn(l,"tours","all-tours.html")}</div>
+          </section>'''
+          def related(l,h=None):
+           return f'''<section class="ht-panel"><h2>{txt(l,"trip")}</h2><p>{txt(l,"localnote")}</p><div class="ht-actions">{btn(l,"transfer","tours/airport-and-private-transfers.html")}{btn(l,"tours","all-tours.html")}{btn(l,"guide","hurghada.html")}{external(whatsapp(h),txt(l,"contact"),"ht-btn ht-wa")}</div></section>'''
+          def directory(l,area=None):
+           subset=[h for h in HOTELS if area is None or h["area"]==area]
+           title=UI[l]["title"] if area is None else UI[l]["regionintro"]+" "+A[l][area]
+           desc=UI[l]["intro"] if area is None else A[l][area+"_note"]
+           key_=INDEX if area is None else area_key(area)
+           body=f'''<header class="ht-hero"><span class="ht-kicker">ATLANTIS · RED SEA</span><h1>{e(title)}</h1><p>{e(desc)}</p><div class="ht-metrics"><strong dir="ltr">{len(subset)}</strong> {txt(l,"directory")} <span>·</span> <strong dir="ltr">{len(AREAS)}</strong> {txt(l,"area")}</div><div class="ht-actions"><a class="ht-btn ht-primary" href="#ht-filter">{txt(l,"filter")}</a><a class="ht-btn" href="#ht-plan">{txt(l,"openplan")}</a><a class="ht-btn" href="#ht-comparison">{txt(l,"compare")}</a></div></header>
+          {areas(l,area)}
+          {btn(l,"directory",INDEX) if area else ""}
+          {filterbox(l,area)}
+          <section class="ht-panel ht-comparison" id="ht-comparison"><h2>{txt(l,"compare")}</h2><p>{txt(l,"comparehelp")}</p><div id="ht-compare-content"></div><button type="button" class="ht-btn" id="ht-clear-compare">{txt(l,"clear")}</button></section>
+          <div class="ht-count" role="status"><span id="ht-count" dir="ltr">{len(subset)}</span> {txt(l,"results")}</div>
+          <p id="ht-empty" hidden>{txt(l,"empty")}</p><div class="ht-grid" id="ht-grid">{"".join(card(l,h) for h in subset)}</div>
+          <button class="ht-btn ht-more" type="button" id="ht-more" hidden>{txt(l,"more")}</button>
+          {planner(l)}
+          {related(l)}
+          '''
+           return frame(l,key_,title,desc,body)
+          def detail(l,h):
+           name=e(h["name"]);title=h["name"]+" · "+A[l][h["area"]]
+           desc=summary(l,h)
+           details=[(txt(l,"area"),a(l,h["area"])),(txt(l,"district"),e(h["district"]) if h["district"] else txt(l,"unknown")),(txt(l,"stars"),str(h["stars"])+" ★" if h["stars"] else txt(l,"unknown"))]
+           if h["rooms"]:details.append((txt(l,"roomcount"),str(h["rooms"])))
+           if h["airport"]:details.append((txt(l,"airport"),str(h["airport"])+" km"))
+           facts="".join(f'<div><dt>{label}</dt><dd>{v}</dd></div>' for label,v in details)
+           features="".join(f'<span>{f(l,k)}</span>' for k in h["features"]) or txt(l,"unknown")
+           booking="https://www.booking.com/searchresults.html?"+urlencode({"ss":h["name"]+" "+A["en"][h["area"]]+" Egypt"})
+           maps="https://www.google.com/maps/search/?"+urlencode({"api":1,"query":h["name"]+" "+A["en"][h["area"]]+" Egypt"})
+           others=[x for x in HOTELS if x["area"]==h["area"] and x["id"]!=h["id"]][:4]
+           body=f'''<header class="ht-hero ht-hotel"><span class="ht-kicker">{a(l,h["area"])} · ATLANTIS</span><h1>{name}</h1><p>{e(desc)}</p><div class="ht-actions"><button type="button" class="ht-btn ht-primary" data-choose="{h["id"]}">{txt(l,"selecthotel")}</button><button type="button" class="ht-btn" data-save="{h["id"]}" aria-pressed="false">{txt(l,"save")}</button><button type="button" class="ht-btn" data-compare="{h["id"]}" aria-pressed="false">{txt(l,"compare")}</button>{btn(l,"openplan",INDEX+"#ht-plan")}</div><p>{btn(l,"compare",INDEX+"#ht-comparison")}</p></header>
+          <div class="ht-detail-grid">
+          <section class="ht-panel"><h2>{txt(l,"facts")}</h2><dl class="ht-facts">{facts}</dl><h3>{txt(l,"features")}</h3><div class="ht-tags">{features}</div><p>{txt(l,"confirm")}</p><p class="ht-muted">{txt(l,"review")}: <time datetime="{REVIEW}" dir="ltr">{REVIEW}</time></p><div class="ht-actions">{external(h["source"],txt(l,"official"))}{external(maps,txt(l,"map"))}</div></section>
+          <section class="ht-panel" id="ht-rates"><h2>{txt(l,"price")}</h2><p>{txt(l,"pricehelp")}</p><a class="ht-btn ht-primary" id="ht-booking" href="{e(booking)}" data-booking="{e(h["name"]+" "+A["en"][h["area"]]+" Egypt")}" target="_blank" rel="noopener noreferrer">{txt(l,"checkbooking")}</a><p><strong>{txt(l,"plan")}</strong></p><p>{txt(l,"planhelp")}</p><p id="ht-detail-dates"></p>{btn(l,"openplan",INDEX+"#ht-plan")}</section></div>
+          <section class="ht-panel"><h2>{txt(l,"tips")}</h2><p>{a(l,h["area"]+"_note")}</p>{btn(l,"nearby",area_key(h["area"]))}</section>
+          {related(l,h)}
+          <section class="ht-panel"><h2>{txt(l,"nearby")}</h2><div class="ht-grid">{"".join(card(l,x) for x in others)}</div>{btn(l,"directory",INDEX)}</section>
+          '''
+           return frame(l,key(h),title,desc,body,h)
+          def home(l):
+           p=Path(route(l,"index.html"));s=read(p);start="<!-- ATLANTIS_HOTEL_CARD_BEGIN -->";end="<!-- ATLANTIS_HOTEL_CARD_END -->"
+           card=f'''{start}
+          <article class="tool-card">
+          <h3>{txt(l,"title")}</h3>
+          <p>{txt(l,"intro")}</p>
+          <a class="tool-btn highlight" href="{link(l,INDEX)}">{txt(l,"directory")}</a>
+          </article>
+          {end}'''
+           if start in s:
+            require(s.count(start)==s.count(end)==1,"Duplicate hotel card")
+            s=re.sub(re.escape(start)+r".*?"+re.escape(end),lambda _:card,s,count=1,flags=re.S)
+           else:
+            pattern=r'(<div\b[^>]*\bclass=["\'][^"\']*\btools-grid\b[^"\']*["\'][^>]*>)'
+            require(len(re.findall(pattern,s))==1,"Ambiguous homepage tools grid "+str(p))
+            s=re.sub(pattern,lambda m:m.group(0)+"\n"+card,s,count=1)
+           # Place one concise Hotels item after Tours, no restyling or hero edit.
+           marker='data-atl-hotel-nav="1"'
+           if marker not in s:
+            pat=r'(<li>\s*<a\b[^>]*\bdata-i18n=["\']navTours["\'][^>]*>.*?</a>\s*</li>)'
+            require(len(re.findall(pat,s,re.S))==1,"Missing homepage nav "+str(p))
+            s=re.sub(pat,lambda m:m.group(0)+f'<li><a {marker} href="{link(l,INDEX)}">{txt(l,"hotels")}</a></li>',s,count=1,flags=re.S)
+           save(p,s)
+          def routes():
+           p=Path("js/main.js");s=read(p)
+           marker1="/* ATLANTIS_HOTEL_ROUTES_BEGIN */";marker2="/* ATLANTIS_HOTEL_ROUTES_END */"
+           block=marker1+"\n    for (const key of "+j(KEYS)+") ROUTES[key]=Object.fromEntries("+j(LANGS)+'.map(lang=>[lang,(lang==="en"?"":lang+"/")+key]));\n    '+marker2
+           if marker1 in s:
+            require(s.count(marker1)==s.count(marker2)==1,"Duplicate route block")
+            s=re.sub(re.escape(marker1)+r".*?"+re.escape(marker2),lambda _:block,s,count=1,flags=re.S)
+           else:
+            require(s.count("const byPath = new Map();")==1,"Unknown main navigation script")
+            s=s.replace("const byPath = new Map();",block+"\n    const byPath = new Map();")
+           save(p,s)
+          def sitemap():
+           p=Path("sitemap.xml");s=read(p);old={x.findtext("{"+NS+"}loc") for x in ET.fromstring(s)}
+           blocks=[]
+           for k in KEYS:
+            for l in LANGS:
+             url=BASE+route(l,k)
+             if url in old:continue
+             blocks.append("\n".join([f'  <url>\n    <loc>{url}</loc>',f'    <lastmod>{REVIEW}</lastmod>']+[f'    <xhtml:link rel="alternate" hreflang="{lg}" href="{BASE+route(lg,k)}" />' for lg in LANGS]+[f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE+k}" />\n  </url>']))
+           if blocks:save(p,s.replace("</urlset>","\n".join(blocks)+"\n</urlset>"))
+          def validate():
+           xml=ET.parse("sitemap.xml");entries=xml.findall("{"+NS+"}url");locs={x.findtext("{"+NS+"}loc"):x for x in entries};require(len(entries)==len(locs),"Duplicate sitemap")
+           for l in LANGS:
+            doc=html.fromstring(Path(route(l,INDEX)).read_bytes());require(len(doc.xpath('//*[@data-hotel]'))==len(HOTELS),"Catalog hotels missing "+l)
+            home=html.fromstring(Path(route(l,"index.html")).read_bytes());require(len(home.xpath('//*[@data-atl-hotel-nav]'))==1,"Hotel navigation missing "+l)
+            for k in KEYS:
+             p=route(l,k);d=html.fromstring(Path(p).read_bytes());canonical=BASE+p;expected={lg:BASE+route(lg,k) for lg in LANGS};expected["x-default"]=BASE+k
+             require(d.get("lang")==l and d.get("dir")==("rtl" if l=="ar" else "ltr"),"Locale "+p)
+             require(len(d.xpath("//h1"))==1 and d.xpath('//link[@rel="canonical"]/@href')==[canonical],"Canonical / H1 "+p)
+             require({x.get("hreflang"):x.get("href") for x in d.xpath('//link[@rel="alternate"]')}==expected,"Hreflang "+p)
+             require(len(d.xpath('//a[@data-atl-lang]'))==10 and all(x.get("href")==link(x.get("data-atl-lang"),k) for x in d.xpath('//a[@data-atl-lang]')),"Switcher "+p)
+             require(canonical in locs and {x.get("hreflang"):x.get("href") for x in locs[canonical].findall("{"+XH+"}link")}==expected,"Sitemap "+p)
+             require(all(len(i)==1 for i in [d.xpath('//*[@data-atl-shell]'),d.xpath('//*[@data-atl-footer]')]),"Shell "+p)
+             require(len(set(d.xpath('//*[@id]/@id')))==len(d.xpath('//*[@id]/@id')),"Duplicate ID "+p)
+             for ref in d.xpath('//a/@href | //script/@src | //link[@rel="stylesheet" or @rel="icon"]/@href | //img/@src'):
+              if ref.startswith(PREFIX):require(Path(urlsplit(ref).path[len(PREFIX):]).exists(),"Broken link "+p+" -> "+ref)
+           print("PASS:",len(HOTELS),"hotel records,",len(KEYS)*len(LANGS),"new localized pages,",len(locs),"sitemap URLs")
+          def main():
+           protected=["service-worker.js","js/tours-data.js","assets/images/atlantis-hero-fast-v1.webp","assets/images/atlantis-hero.webp","logo.png"]
+           initial={x:hashlib.sha256(Path(x).read_bytes()).hexdigest() for x in protected}
+           for l in LANGS:
+            save(route(l,INDEX),directory(l))
+            for area in AREAS:save(route(l,area_key(area)),directory(l,area))
+            for h in HOTELS:save(route(l,key(h)),detail(l,h))
+            home(l)
+           save("data/atlantis-hotels.json",j({"version":1,"reviewed":REVIEW,"hotels":HOTELS,"pricing":{"connected":False,"providers":[]}}))
+           save("css/atlantis-hotels.css",read(HERE/"style.css"));save("js/atlantis-hotels.js",read(HERE/"hotels.js"))
+           routes();sitemap();validate()
+           require(all(hashlib.sha256(Path(x).read_bytes()).hexdigest()==v for x,v in initial.items()),"Protected media, tours, or service worker changed")
+          if __name__=="__main__":main()
+          ATL_HOTELS_4_EOF
+          cat > "$WORK/style.css" <<'ATL_HOTELS_5_EOF'
+          .ht{--ht-gold:#e0b66f;--ht-bg:#061c29;--ht-panel:#0c2b39;--ht-text:#f3f0e6;--ht-muted:#c1d2d9;--ht-border:#34515d;width:min(1320px,100%);margin:0 auto;padding:18px clamp(12px,3vw,36px) 48px;color:var(--ht-text);line-height:1.6;box-sizing:border-box}
+          .ht *{box-sizing:border-box}
+          .ht [hidden]{display:none!important}
+          .ht a{color:var(--ht-gold)}
+          .ht-crumb{margin-bottom:15px;color:var(--ht-muted);font-size:.87rem}
+          .ht-hero{background:radial-gradient(ellipse at 100% 0%,rgba(21,198,194,.18),transparent 48%),linear-gradient(135deg,#082330,#153d48);border:1px solid #796846;border-radius:24px;padding:clamp(26px,5vw,60px);margin:0 0 22px;overflow:hidden}
+          .ht-kicker{font-size:.78rem;letter-spacing:.12em;font-weight:600;color:var(--ht-gold)}
+          .ht h1,.ht h2,.ht h3{line-height:1.25;margin:0 0 13px;color:var(--ht-text);font-weight:650;overflow-wrap:anywhere}
+          .ht h1{font-size:clamp(2.1rem,5vw,3.6rem);margin-top:12px;max-width:1000px}
+          .ht h2{font-size:clamp(1.24rem,2vw,1.65rem)}
+          .ht h3{font-size:1.12rem}
+          .ht p{color:var(--ht-muted);font-size:.97rem;margin:0 0 13px}
+          .ht-hero p{max-width:840px;font-size:clamp(1rem,1.5vw,1.12rem)}
+          .ht-metrics{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--ht-muted);margin:18px 0}
+          .ht-metrics strong{font-size:1.4rem;color:var(--ht-gold)}
+          .ht-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+          .ht-btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:9px 14px;border-radius:10px;border:1px solid #6e674e;background:#163744;color:var(--ht-gold)!important;font:inherit;font-size:.88rem;font-weight:650;line-height:1.3;cursor:pointer;text-decoration:none!important;text-align:center}
+          .ht-btn:hover{background:#284c56}
+          .ht-primary{background:var(--ht-gold);color:#13252e!important;border-color:var(--ht-gold)}
+          .ht-primary:hover{background:#f3d195}
+          .ht-wa{background:#16633f;color:white!important;border-color:#357e57}
+          .ht-btn[aria-pressed="true"]{background:#226b65;color:#fff!important;border-color:#54cfc0}
+          .ht :focus-visible{outline:3px solid #e4bf7a;outline-offset:3px}
+          .ht-area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:0 0 20px}
+          .ht-area{background:#103342;border:1px solid var(--ht-border);border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:9px;text-decoration:none!important;font-size:.92rem}
+          .ht-area b{background:#081d29;border-radius:20px;padding:3px 9px;color:#e4c28a}
+          .ht-area[aria-current="page"]{border-color:var(--ht-gold)}
+          .ht-panel{background:var(--ht-panel);border:1px solid var(--ht-border);border-radius:18px;padding:clamp(17px,3vw,28px);margin:0 0 20px;scroll-margin-top:100px}
+          .ht-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:10px}
+          .ht-fields label{display:flex;flex-direction:column;gap:7px;font-size:.88rem;color:var(--ht-muted)}
+          .ht-fields input,.ht-fields select{color:var(--ht-text);color-scheme:dark;background:#071e2b;border:1px solid #42606a;min-height:44px;border-radius:9px;padding:9px;font:inherit;min-width:0;width:100%}
+          .ht-count{color:var(--ht-muted);margin:18px 0 12px;font-size:.91rem}
+          .ht-count span{color:var(--ht-gold);font-weight:700}
+          .ht-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:14px;align-items:stretch;margin-bottom:20px}
+          .ht-card{display:flex;flex-direction:column;min-width:0;background:linear-gradient(150deg,#123b49,#0c2836 65%);border:1px solid #344e58;border-radius:16px;padding:18px;position:relative;overflow:hidden}
+          .ht-card-top{display:flex;justify-content:space-between;gap:8px;color:var(--ht-gold);font-size:.82rem;margin-bottom:12px}
+          .ht-card h3 a{color:var(--ht-text);text-decoration:none}
+          .ht-card h3 a:hover{text-decoration:underline}
+          .ht-card p{font-size:.88rem}
+          .ht-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 13px;font-size:.8rem}
+          .ht-tags span{display:inline-block;padding:4px 9px;border:1px solid #3a5f68;background:#0a2431;border-radius:20px;color:#d2e5e8}
+          .ht-card .ht-actions{margin-top:auto}
+          .ht-card .ht-btn{font-size:.81rem;padding:8px 10px}
+          .ht-more{display:flex;margin:0 auto 24px}
+          .ht-table-wrap{overflow:auto;border:1px solid #31515d;border-radius:12px;margin:12px 0}
+          .ht-table{border-collapse:collapse;width:100%;min-width:560px;table-layout:fixed}
+          .ht-table th,.ht-table td{padding:10px;border:1px solid #31515d;text-align:start;vertical-align:top;font-size:.89rem;overflow-wrap:anywhere}
+          .ht-table th{background:#102e3d;color:var(--ht-gold)}
+          .ht-detail-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+          .ht-facts{display:grid;gap:0;margin:0 0 18px}
+          .ht-facts div{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #31515d}
+          .ht-facts dt{color:var(--ht-muted)}.ht-facts dd{margin:0;color:var(--ht-text);font-weight:600}
+          .ht-muted{font-size:.82rem!important;color:var(--ht-muted)}
+          .ht-notice{position:sticky;top:12px;z-index:20;padding:11px 14px;background:#1e4d4e;border:1px solid #c0aa70;border-radius:10px;color:#fff!important}
+          @media(max-width:740px){.ht-detail-grid{grid-template-columns:1fr;gap:0}.ht-hero{border-radius:18px}.ht-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ht-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.ht-grid{grid-template-columns:1fr}.ht-card .ht-actions{gap:7px}.ht-card .ht-btn{flex:1 1 auto}.ht h1{font-size:clamp(1.75rem,7vw,2.5rem)}}
+          @media(max-width:360px){.ht-fields{grid-template-columns:1fr}.ht-area-grid{grid-template-columns:1fr}}
+          ATL_HOTELS_5_EOF
+          cat > "$WORK/hotels.js" <<'ATL_HOTELS_6_EOF'
+          (function(){
+          "use strict";
+          const KEY="atlantis-hotel-explorer-v1",LIMIT=3,CURRENCIES=["EUR","USD","EGP","GBP","PLN","CZK","TRY"];
+          function normalize(s){return String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
+          function matches(h,filters){return (!filters.query||normalize(h.search).includes(normalize(filters.query)))&&(!filters.area||h.area===filters.area)&&(!filters.stars||String(h.stars)===filters.stars)&&(!filters.feature||h.features.includes(filters.feature))&&(!filters.savedOnly||filters.saved.includes(h.id));}
+          function list(x,max){return Array.isArray(x)?[...new Set(x.filter(v=>typeof v==="string"&&/^[a-z0-9-]+$/.test(v)))].slice(0,max):[];}
+          function dates(a,b){if(!/^\d{4}-\d{2}-\d{2}$/.test(a)||!/^\d{4}-\d{2}-\d{2}$/.test(b))return 0;const x=new Date(a+"T00:00:00Z"),y=new Date(b+"T00:00:00Z");if(!Number.isFinite(+x)||!Number.isFinite(+y)||x.toISOString().slice(0,10)!==a||y.toISOString().slice(0,10)!==b)return 0;return Math.max(0,(y-x)/86400000);}
+          function valid(p){return !!p&&dates(p.arrival,p.departure)>0&&Number.isInteger(p.adults)&&p.adults>=1&&p.adults<=20&&Number.isInteger(p.children)&&p.children>=0&&p.children<=8&&Number.isInteger(p.rooms)&&p.rooms>=1&&p.rooms<=10&&Array.isArray(p.ages)&&p.ages.length===p.children&&p.ages.every(n=>Number.isInteger(n)&&n>=0&&n<=17)&&CURRENCIES.includes(p.currency);}
+          function sanitize(o){o=o&&typeof o==="object"?o:{};const hotel=typeof o.hotel==="string"&&/^[a-z0-9-]+$/.test(o.hotel)?o.hotel:"";return {saved:list(o.saved,500),compare:list(o.compare,LIMIT),hotel,plan:valid(o.plan)?o.plan:null};}
+          function bookingURL(query,p){const u=new URL("https://www.booking.com/searchresults.html");u.searchParams.set("ss",query);if(valid(p)){for(const [k,v] of Object.entries({checkin:p.arrival,checkout:p.departure,group_adults:p.adults,group_children:p.children,no_rooms:p.rooms,selected_currency:p.currency}))u.searchParams.set(k,String(v));p.ages.forEach(age=>u.searchParams.append("age",String(age)));}return u.href;}
+          function boot(doc,store,fetcher){
+           const root=doc.getElementById("hotel-explorer"),config=doc.getElementById("ht-config");if(!root||!config)return;
+           const c=JSON.parse(config.textContent),t=c.labels,$=id=>doc.getElementById(id);
+           let state=sanitize(null),db=new Map(),visible=24,savedOnly=false,storageError=false;
+           const notice=doc.createElement("p");notice.className="ht-notice";notice.setAttribute("role","status");notice.hidden=true;root.prepend(notice);
+           function message(str){notice.hidden=false;notice.textContent=str;}
+           try{state=sanitize(JSON.parse(store.getItem(KEY)||"{}"));}catch(_){storageError=true;message(t.storage);}
+           function persist(){try{store.setItem(KEY,JSON.stringify(state));}catch(_){storageError=true;message(t.storage);}}
+           const cards=Array.from(root.querySelectorAll("[data-hotel]"));
+           function fromCard(card){return {id:card.dataset.hotel,area:card.dataset.area,stars:+card.dataset.stars,features:card.dataset.features.split(",").filter(Boolean),search:card.dataset.search,name:card.querySelector("h3").textContent.trim()};}
+           cards.forEach(card=>{let h=fromCard(card);db.set(h.id,h);});
+           if(c.hotel){const h=root.querySelector("h1");if(h)db.set(c.hotel,{id:c.hotel,name:h.textContent.trim(),area:"",stars:0,features:[]});}
+           const href=id=>c.prefix+"hotels/"+id+".html";
+           function make(tag,s,cls){const el=doc.createElement(tag);if(s!==undefined)el.textContent=s;if(cls)el.className=cls;return el;}
+           function anchor(id,label){const a=make("a",label,"ht-btn");a.href=href(id);return a;}
+           function refreshCards(reset){if(reset)visible=24;const list=cards.filter(card=>matches(fromCard(card),{query:$("ht-search")?.value||"",area:$("ht-area")?.value||"",stars:$("ht-stars")?.value||"",feature:$("ht-feature")?.value||"",savedOnly,saved:state.saved}));
+            if($("ht-grid")){const show=new Set(list.slice(0,visible));cards.forEach(card=>card.hidden=!show.has(card));$("ht-count").textContent=String(list.length);$("ht-empty").hidden=list.length!==0;$("ht-more").hidden=list.length<=visible;}
+           }
+           function renderCompare(){const box=$("ht-compare-content");if(!box)return;box.replaceChildren();if(!state.compare.length)return;
+           const wrap=make("div",undefined,"ht-table-wrap"),table=make("table",undefined,"ht-table"),thead=make("thead"),header=make("tr");header.append(make("th",t.facts));
+           state.compare.forEach(id=>{const h=db.get(id);const th=make("th");th.append(anchor(id,h?.name||id));header.append(th);});thead.append(header);table.append(thead);
+           const tbody=make("tbody");const rows=[[t.area,h=>c.areas[h.area]||t.unknown],[t.stars,h=>h.stars?String(h.stars)+" ★":t.unknown],[t.features,h=>h.features?.map(x=>c.features[x]).filter(Boolean).join(" · ")||t.unknown],[t.roomcount,h=>h.rooms?String(h.rooms):t.unknown],[t.airport,h=>h.airport?String(h.airport)+" km":t.unknown]];
+           for(const [label,fn] of rows){const tr=make("tr");const th=make("th",label);th.scope="row";tr.append(th);state.compare.forEach(id=>tr.append(make("td",fn(db.get(id)||{}))));tbody.append(tr);}
+           const tr=make("tr");tr.append(make("th",t.remove));state.compare.forEach(id=>{const td=make("td"),b=make("button",t.remove,"ht-btn");b.type="button";b.dataset.compare=id;td.append(b);tr.append(td);});tbody.append(tr);table.append(tbody);wrap.append(table);box.append(wrap);
+           }
+           function refresh(){root.querySelectorAll("[data-save]").forEach(b=>{const on=state.saved.includes(b.dataset.save);b.textContent=on?t.saved:t.save;b.setAttribute("aria-pressed",String(on));});
+           root.querySelectorAll("[data-compare]").forEach(b=>{const on=state.compare.includes(b.dataset.compare);b.setAttribute("aria-pressed",String(on));});
+           root.querySelectorAll("[data-choose]").forEach(b=>{const on=state.hotel===b.dataset.choose;b.textContent=on?t.saved:t.selecthotel;b.setAttribute("aria-pressed",String(on));});
+           const selected=$("ht-chosen");if(selected){selected.replaceChildren();if(state.hotel)selected.append(anchor(state.hotel,db.get(state.hotel)?.name||state.hotel));else selected.textContent=t.none;}
+           const search=$("ht-plan-search");if(search){const h=db.get(state.hotel);search.hidden=!(h&&state.plan);if(!search.hidden)search.href=bookingURL(h.name+" "+(c.areas[h.area]||"")+" Egypt",state.plan);else search.removeAttribute("href");}
+           if($("ht-detail-dates"))$("ht-detail-dates").textContent=state.plan?state.plan.arrival+" – "+state.plan.departure+" · "+String(dates(state.plan.arrival,state.plan.departure))+" "+t.nights:"";
+           if($("ht-booking"))$("ht-booking").href=bookingURL($("ht-booking").dataset.booking,state.plan);
+           renderCompare();refreshCards(false);
+           }
+           function ageInputs(values){const target=$("ht-ages");if(!target)return;const amount=Math.min(8,Math.max(0,Math.floor(Number($("ht-children").value)||0)));const old=values||Array.from(target.querySelectorAll("input")).map(x=>x.value);
+           target.replaceChildren();for(let i=0;i<amount;i++){const label=make("label",t.age+" "+String(i+1));const inp=make("input");inp.type="number";inp.min="0";inp.max="17";inp.required=true;inp.inputMode="numeric";inp.value=old[i]??"";label.append(inp);target.append(label);}
+           }
+           function restorePlan(){if(!$("ht-form"))return;const p=state.plan;$("ht-in").value=p?.arrival||"";$("ht-out").value=p?.departure||"";$("ht-adults").value=p?.adults??2;$("ht-children").value=p?.children??0;$("ht-rooms").value=p?.rooms??1;$("ht-currency").value=p?.currency||"EUR";ageInputs(p?.ages||[]);$("ht-nights").textContent=p?String(dates(p.arrival,p.departure))+" "+t.nights:"";}
+           root.addEventListener("click",event=>{const b=event.target.closest("button");if(!b)return;const id=b.dataset.save||b.dataset.compare||b.dataset.choose;if(id&&!db.has(id)&&!state.compare.includes(id)&&!state.saved.includes(id))return;
+            if(b.dataset.save){state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id].slice(0,500);persist();refresh();}
+            if(b.dataset.compare){if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);else if(state.compare.length<LIMIT)state.compare.push(id);else{message(t.comparelimit);return;}persist();refresh();if(c.hotel&&!storageError)message(t.saved+" · "+t.compare);}
+            if(b.dataset.choose){state.hotel=id;persist();refresh();if(!storageError)message(t.saved+" · "+t.plan);}
+           });
+           for(const id of ["ht-search","ht-area","ht-stars","ht-feature"])$(id)?.addEventListener(id==="ht-search"?"input":"change",()=>refreshCards(true));
+           $("ht-more")?.addEventListener("click",()=>{visible+=24;refreshCards(false);});
+           $("ht-saved-only")?.addEventListener("click",()=>{savedOnly=!savedOnly;$("ht-saved-only").setAttribute("aria-pressed",String(savedOnly));refreshCards(true);});
+           $("ht-reset")?.addEventListener("click",()=>{for(const id of ["ht-search","ht-area","ht-stars","ht-feature"])if($(id)&&!$(id).disabled)$(id).value="";savedOnly=false;$("ht-saved-only").setAttribute("aria-pressed","false");refreshCards(true);});
+           $("ht-clear-compare")?.addEventListener("click",()=>{state.compare=[];persist();refresh();});
+           $("ht-children")?.addEventListener("change",()=>ageInputs());
+           $("ht-clear-plan")?.addEventListener("click",()=>{state.plan=null;state.hotel="";persist();restorePlan();refresh();$("ht-plan-status").textContent=t.clear;});
+           $("ht-form")?.addEventListener("submit",event=>{event.preventDefault();const p={arrival:$("ht-in").value,departure:$("ht-out").value,adults:+$("ht-adults").value,children:+$("ht-children").value,rooms:+$("ht-rooms").value,currency:$("ht-currency").value,ages:Array.from($("ht-ages").querySelectorAll("input")).map(x=>x.value===""?NaN:+x.value)};
+           if(!valid(p)){$("ht-plan-status").textContent=t.invalid;return;}state.plan=p;persist();refresh();$("ht-plan-status").textContent=storageError?t.storage:t.saved;$("ht-nights").textContent=String(dates(p.arrival,p.departure))+" "+t.nights;});
+           restorePlan();refresh();
+           // Only hotel pages fetch the compact directory; no API credentials or rate requests are made.
+           if(fetcher)fetcher(c.dataPath).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1||!Array.isArray(data.hotels))throw Error();for(const h of data.hotels)if(h&&typeof h.id==="string"&&typeof h.name==="string")db.set(h.id,h);state.saved=state.saved.filter(id=>db.has(id));state.compare=state.compare.filter(id=>db.has(id));if(state.hotel&&!db.has(state.hotel))state.hotel="";refresh();}).catch(()=>{});
+          }
+          if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL};
+          if(typeof document!=="undefined"){let storage;try{storage=window.localStorage;}catch(_){}boot(document,storage,window.fetch?.bind(window));}
+          })();
+          ATL_HOTELS_6_EOF
+          cat > "$WORK/test.cjs" <<'ATL_HOTELS_7_EOF'
+          const assert=require("node:assert/strict");
+          const path=require("node:path");
+          const {normalize,matches,dates,valid,sanitize,bookingURL}=require(path.resolve("js/atlantis-hotels.js"));
+          assert.equal(normalize("  ŠALÁM "), "salam");
+          const h={id:"resort",search:"Sahl Hasheesh · Hôtel",area:"sahl",stars:5,features:["beach","pool"]};
+          assert(matches(h,{query:"hotel",area:"sahl",stars:"5",feature:"pool",savedOnly:true,saved:["resort"]}));
+          assert(!matches(h,{area:"makadi"}));
+          assert(!matches(h,{feature:"spa"}));
+          assert(!matches(h,{stars:"0"}));
+          assert(!matches(h,{savedOnly:true,saved:[]}));
+          assert.equal(dates("2026-12-05","2026-12-10"),5);
+          assert.equal(dates("2026-02-30","2026-03-05"),0);
+          assert.equal(dates("2026-12-10","2026-12-05"),0);
+          const plan={arrival:"2026-12-05",departure:"2026-12-10",adults:2,children:2,ages:[0,12],rooms:1,currency:"EUR"};
+          assert(valid(plan));
+          for(const patch of [{children:3},{ages:[0,18]},{rooms:0},{currency:"BAD"},{adults:0},{arrival:"2026-12-10"}])assert(!valid({...plan,...patch}));
+          assert.deepEqual(sanitize({saved:["a","a","<img>","b"],compare:["a","b","c","d"],hotel:"../bad",plan}),{saved:["a","b"],compare:["a","b","c"],hotel:"",plan});
+          const url=new URL(bookingURL("Hotel & Spa",plan));
+          assert.equal(url.host,"www.booking.com");assert.equal(url.searchParams.get("ss"),"Hotel & Spa");assert.equal(url.searchParams.get("checkin"),plan.arrival);assert.equal(url.searchParams.get("selected_currency"),"EUR");assert.deepEqual(url.searchParams.getAll("age"),["0","12"]);
+          assert(!new URL(bookingURL("Hotel",null)).searchParams.has("checkin"));
+          console.log("PASS: filters, normalization, dates, compare limit, local storage sanitization and booking URL");
+          ATL_HOTELS_7_EOF
+          cat > "$WORK/notify.py" <<'ATL_HOTELS_8_EOF'
+          import json,time
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.request import Request,urlopen
+          from urllib.error import HTTPError
+          from xml.etree import ElementTree as ET
+          from generate import BASE,KEYS,LANGS,NS,route,INDEX,area_key,HOTELS,key
+          HOST="travel-egypt.github.io"
+          INDEX_KEY="c4e82ca6be164b6f8cddb73bbb17fa04"
+          KEY_LOCATION=BASE+INDEX_KEY+".txt"
+          URLS=[BASE+route(l,k) for l in LANGS for k in KEYS]
+          SAMPLE=[BASE+route(l,k) for l in LANGS for k in (INDEX,area_key("makadi"),key(HOTELS[0]))]
+          def payload():
+              return {"host":HOST,"key":INDEX_KEY,"keyLocation":KEY_LOCATION,"urlList":URLS}
+          def fetch(url):
+              with urlopen(Request(url,headers={"User-Agent":"Atlantis-Site-Discovery/1.0","Cache-Control":"no-cache"}),timeout=10) as response:
+                  if response.status!=200 or response.geturl()!=url:return None
+                  return response.read(20*1024*1024).decode("utf-8",errors="replace")
+          def live(url):
+              try:
+                  text=fetch(url)
+                  if text is None:return False
+                  if url==KEY_LOCATION:return text.strip()==INDEX_KEY
+                  if url==BASE+"sitemap.xml":
+                      found={v.text for v in ET.fromstring(text).iter("{"+NS+"}loc")}
+                      return set(URLS).issubset(found)
+                  return '<meta name="atlantis-hotel-revision" content="hotels-v1">' in text and ('<link rel="canonical" href="'+url+'">') in text
+              except Exception:return False
+          def verify_live(attempts=8):
+              for attempt in range(attempts):
+                  with ThreadPoolExecutor(max_workers=10) as pool:
+                      checks=list(pool.map(live,[KEY_LOCATION,BASE+"sitemap.xml"]+SAMPLE))
+                  print(f"Published sample checked: {sum(checks[2:])}/{len(SAMPLE)}; full hotel sitemap: {checks[1]}; key: {checks[0]}",flush=True)
+                  if all(checks):return True
+                  if attempt<attempts-1:time.sleep(10)
+              return False
+          def main():
+              if not verify_live():
+                  print("::warning::Deployment or discovery key is not confirmed yet. Rerun after Pages is green. No URLs sent to IndexNow.")
+                  return
+              request=Request("https://api.indexnow.org/indexnow",data=json.dumps(payload()).encode("utf-8"),headers={"Content-Type":"application/json; charset=utf-8","User-Agent":"Atlantis-Site-Discovery/1.0"},method="POST")
+              try:
+                  with urlopen(request,timeout=20) as r:
+                      if r.status in [200,202]:print(f"IndexNow accepted {len(URLS)} URLs (HTTP {r.status}); this is not confirmation of indexing.")
+                      else:print(f"::warning::IndexNow returned HTTP {r.status}.")
+              except HTTPError as e:
+                  print(f"::warning::IndexNow returned HTTP {e.code}; no automatic retries.")
+              except Exception as e:
+                  print(f"::warning::IndexNow request could not be confirmed: {type(e).__name__}")
+          if __name__=="__main__":main()
+          ATL_HOTELS_8_EOF
+          cat > "$WORK/test_notify.py" <<'ATL_HOTELS_9_EOF'
+          import notify as n
+          from urllib.parse import urlsplit
+          p=n.payload()
+          assert len(p["urlList"])==len(set(p["urlList"]))==880
+          assert all(urlsplit(u).netloc==p["host"] and u.startswith(n.BASE) for u in p["urlList"])
+          assert p["keyLocation"]==n.BASE+p["key"]+".txt"
+          assert len(set(n.SAMPLE))==30 and set(n.SAMPLE)<set(n.URLS)
+          orig=n.fetch
+          def mock(url):
+              if url==n.KEY_LOCATION:return n.INDEX_KEY+"\n"
+              if url==n.BASE+"sitemap.xml":return '<urlset xmlns="'+n.NS+'">'+''.join('<url><loc>'+u+'</loc></url>' for u in n.URLS)+'</urlset>'
+              return '<meta name="atlantis-hotel-revision" content="hotels-v1"><link rel="canonical" href="'+url+'">'
+          n.fetch=mock
+          assert n.verify_live(1)
+          n.fetch=lambda url:"custom 404"
+          assert not n.live(n.URLS[0]) and not n.live(n.KEY_LOCATION) and not n.live(n.BASE+"sitemap.xml")
+          n.fetch=orig
+          print("PASS: IndexNow payload and publish verification mock")
+          ATL_HOTELS_9_EOF
+          cat > "$WORK/site-validation.py" <<'ATL_FULL_VALIDATION_EOF'
+          from pathlib import Path
+          from lxml import html
+          from urllib.parse import urljoin, urlsplit, unquote
+          import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          def path(l,key):return ("" if l=="en" else l+"/")+key
+          def parse(p):return html.fromstring(Path(p).read_bytes())
+          def require(ok,message):
+              if not ok:raise SystemExit(message)
+          def db_json(text):return json.loads(re.search(r"\[.*\]",text,re.S).group())
+          db=db_json(Path("js/tours-data.js").read_text())
+          actual={"tours/"+p.name for p in Path("tours").glob("*.html")}
+          require(len(db)==len(actual)==len({x["id"] for x in db})==len({x["href"] for x in db}),"Tour database is not unique or does not match actual pages")
+          require({x["href"] for x in db}==actual,"Tour database hrefs differ from actual tour pages")
+          # Compare against original committed numeric prices and price qualifiers where available.
+          original=subprocess.run(["git","show","HEAD:js/tours-data.js"],capture_output=True,text=True)
+          if original.returncode==0:
+              before={x["id"]:x for x in db_json(original.stdout)}
+              for x in db:
+                  if x["id"] in before:
+                      for k in ("price","from","fromPrice"):
+                          require(x.get(k)==before[x["id"]].get(k),f"Existing price changed: {x['id']} {k}")
+          for l in LANGS:
+              for key in FAMILIES:
+                  p=path(l,key);d=parse(p)
+                  require(d.get("lang")==l,"Wrong language: "+p)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Bad canonical: "+p)
+                  alternates=set(d.xpath('//link[@rel="alternate"]/@hreflang'))
+                  require(set(LANGS).issubset(alternates),"Missing language alternates: "+p)
+                  if key!="index.html":
+                      require(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Duplicate or missing unified navigation: "+p)
+              d=parse(path(l,"all-tours.html"))
+              require(len(d.xpath('//*[@id="tourGrid"]/article'))==len(db),"Catalog cards missing: "+l)
+              d=parse(path(l,"booking.html"))
+              opts=d.xpath('//*[@id="tour"]/option[@data-atl-tour]')
+              require(len(opts)==len(db) and {o.get('data-atl-tour') for o in opts}=={x["id"] for x in db},"Booking tour options missing: "+l)
+              require(all(json.loads(o.get("data-aliases")) for o in opts),"Missing booking aliases: "+l)
+              d=parse(path(l,"price-list.html"))
+              require(len(d.xpath('//section[contains(@class,"menu-section")]//li'))==len(db),"Price list items missing: "+l)
+              require({a.get("data-tour-id") for a in d.xpath('//a[@data-tour-id]')}=={x["id"] for x in db},"Price List has wrong items: "+l)
+              d=parse(path(l,"offers.html"))
+              script=next((e.text for e in d.xpath('//script[not(@src)]') if "const ATL_PACKAGES=" in (e.text or "")),None)
+              require(script and len(json.loads(re.search(r'const ATL_PACKAGES=(.*?);\n',script).group(1)))==8,"Offer package list invalid: "+l)
+          require("const PAGE_LANG =" in Path("hurghada-price-guide.html").read_text(),"English Price Guide still legacy")
+          require(not re.search(r'getElementById\("lang(?:FR|EN)"\)\.classList',Path("fr/features/pocket-guide.html").read_text()),"French Pocket Guide missing null check")
+          # Companion pages: static metadata, complete switcher, correct locale links, assets.
+          locale_source=Path("js/atlantis-companion-locales.js").read_text()
+          companion=json.loads(re.search(r"const ATL_COMPANION_I18N=(.*);",locale_source).group(1))
+          require(set(companion)==set(LANGS),"Missing companion locale")
+          for l in LANGS:
+              p=path(l,"atlantis-companion.html");d=parse(p);data=companion[l]
+              require(set(data)==set(companion["en"]),"Incomplete companion dictionary: "+l)
+              require([q["ans"] for q in data["quiz"]]==[1,0,1,0],"Quiz answers changed: "+l)
+              require(len(data["spots"])==5 and len(data["packItems"])==5 and [len(data["options"][s]) for s in ["morning","afternoon","evening"]]==[6,6,5],"Companion data incomplete: "+l)
+              require(d.get("dir")==("rtl" if l=="ar" else "ltr"),"Wrong companion direction: "+l)
+              require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
+              require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
+              for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
+                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+              h=parse(path(l,"index.html"))
+              require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
+              require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
+          
+          # Validate the published sitemap, all internal file references, unique IDs and syntax.
+          xml=ET.parse("sitemap.xml");urls={e.text for e in xml.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          require(all(BASE+path(l,f) in urls for l in LANGS for f in FAMILIES),"Sitemap missing translated pages")
+          checked=0;js_count=0;errors=[]
+          with tempfile.TemporaryDirectory() as td:
+              scriptfile=Path(td)/"check.js"
+              for p in sorted(ROOT.rglob("*.html")):
+                  if ".git" in p.parts:continue
+                  name=p.relative_to(ROOT).as_posix()
+                  # Search Console verification is plain text, not a web page.
+                  if re.fullmatch(r"google[0-9a-f]+\.html",name):continue
+                  d=parse(p);checked+=1
+                  ids=d.xpath('//*[@id]/@id')
+                  if len(ids)!=len(set(ids)):errors.append(f"Duplicate ID in {name}")
+                  base=BASE+name
+                  if d.xpath('//base/@href'):base=urljoin(base,d.xpath('//base/@href')[0])
+                  for e in d.xpath('//*[@href or @src]'):
+                      v=e.get("src") if e.get("src") is not None else e.get("href")
+                      if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
+                      u=urlsplit(urljoin(base,v))
+                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
+                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if not target or target.endswith("/"):target+="index.html"
+                      if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
+                  for i,e in enumerate(d.xpath('//script[not(@src)]')):
+                      typ=e.get("type")
+                      if typ and typ.lower() not in ("text/javascript","application/javascript","module"):continue
+                      scriptfile.write_text(e.text or "",encoding="utf-8")
+                      res=subprocess.run(["node","--check",str(scriptfile)],capture_output=True,text=True)
+                      if res.returncode:errors.append(f"JavaScript syntax: {name}, script {i}: {res.stderr[-200:]}")
+                      js_count+=1
+              for f in ["js/main.js","js/tours-data.js","js/atlantis-catalog-locales.js","js/atlantis-unified.js","service-worker.js","js/atlantis-companion-locales.js","js/atlantis-companion.js"]:
+                  res=subprocess.run(["node","--check",f],capture_output=True,text=True)
+                  if res.returncode:errors.append("JavaScript syntax: "+f)
+                  js_count+=1
+          require(not errors,"\n".join(errors[:30]))
+          print(f"PASS: {checked} HTML files, {len(urls)} sitemap URLs, {js_count} JavaScript syntax checks, 10 languages, {len(db)} real tours, booking/catalog/price-list agreement. No broken static file links or duplicate IDs.")
+          ATL_FULL_VALIDATION_EOF
+          python3 "$WORK/generate.py"
+          node --check js/main.js
+          node --check js/atlantis-hotels.js
+          node "$WORK/test.cjs"
+          python3 "$WORK/test_notify.py"
+          python3 "$WORK/site-validation.py"
+          git diff --check
+      - name: Commit only the validated hotel directory and navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          paths=(js/main.js js/atlantis-hotels.js css/atlantis-hotels.css data/atlantis-hotels.json sitemap.xml)
+          for lang in en de ru fr pl it es ar cs tr; do
+            prefix=""
+            if [[ "$lang" != "en" ]]; then prefix="$lang/"; fi
+            paths+=("${prefix}hotels/" "${prefix}index.html")
+          done
+          git add -- "${paths[@]}"
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "The hotel directory is already installed."
+          else
+            git config user.name "Atlantis Tours"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish Atlantis Hotel Explorer in ten languages"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Check GitHub Pages build and deployment. The next step verifies the published sitemap and sample before IndexNow."
+          fi
+      - name: Notify IndexNow after publication check
+        shell: bash
+        run: python3 "$RUNNER_TEMP/atlantis-hotels/notify.py"
