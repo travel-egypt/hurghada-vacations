@@ -1,7 +1,7 @@
 const ATL_OFFLINE_LABELS={"en":["Download both guides in 10 languages","Preparing guides in this language…","Both guides in this language are ready offline.","Downloading all languages…","Both guides are ready offline in all 10 languages.","Could not save every file. Reconnect and try again.","Offline guides are unavailable in this browser.","You are offline.","Open the saved Pocket Guide","Open the saved Price Guide","Return online to open this page.","Pocket Guide","Price Guide"],"de":["Beide Reiseführer in 10 Sprachen herunterladen","Reiseführer in dieser Sprache werden vorbereitet…","Beide Reiseführer sind in dieser Sprache offline verfügbar.","Alle Sprachen werden heruntergeladen…","Beide Reiseführer sind in allen 10 Sprachen offline verfügbar.","Nicht alle Dateien konnten gespeichert werden. Verbinden und erneut versuchen.","Offline-Reiseführer sind in diesem Browser nicht verfügbar.","Sie sind offline.","Gespeicherten Sprachführer öffnen","Gespeicherten Preisführer öffnen","Stellen Sie eine Internetverbindung her, um diese Seite zu öffnen.","Sprachführer","Preisführer"],"ru":["Скачать оба путеводителя на 10 языках","Подготовка путеводителей на этом языке…","Оба путеводителя на этом языке доступны офлайн.","Загрузка всех языков…","Оба путеводителя доступны офлайн на всех 10 языках.","Не удалось сохранить все файлы. Подключитесь к интернету и повторите попытку.","В этом браузере офлайн-путеводители недоступны.","Вы не в сети.","Открыть сохранённый разговорник","Открыть сохранённый справочник цен","Подключитесь к интернету, чтобы открыть эту страницу.","Разговорник","Цены в Хургаде"],"fr":["Télécharger les deux guides en 10 langues","Préparation des guides dans cette langue…","Les deux guides dans cette langue sont disponibles hors ligne.","Téléchargement de toutes les langues…","Les deux guides sont disponibles hors ligne dans les 10 langues.","Certains fichiers n’ont pas été enregistrés. Reconnectez-vous et réessayez.","Les guides hors ligne ne sont pas disponibles dans ce navigateur.","Vous êtes hors ligne.","Ouvrir le guide de poche enregistré","Ouvrir le guide des prix enregistré","Reconnectez-vous pour ouvrir cette page.","Guide de poche","Guide des prix"],"pl":["Pobierz oba poradniki w 10 językach","Przygotowywanie poradników w tym języku…","Oba poradniki w tym języku są dostępne offline.","Pobieranie wszystkich języków…","Oba poradniki są dostępne offline we wszystkich 10 językach.","Nie udało się zapisać wszystkich plików. Połącz się z internetem i spróbuj ponownie.","Poradniki offline są niedostępne w tej przeglądarce.","Jesteś offline.","Otwórz zapisany przewodnik językowy","Otwórz zapisany przewodnik cenowy","Połącz się z internetem, aby otworzyć tę stronę.","Rozmówki","Ceny w Hurghadzie"],"it":["Scarica entrambe le guide in 10 lingue","Preparazione delle guide in questa lingua…","Entrambe le guide in questa lingua sono disponibili offline.","Download di tutte le lingue…","Entrambe le guide sono disponibili offline in tutte le 10 lingue.","Non è stato possibile salvare tutti i file. Riconnettiti e riprova.","Le guide offline non sono disponibili in questo browser.","Sei offline.","Apri il frasario salvato","Apri la guida prezzi salvata","Riconnettiti per aprire questa pagina.","Frasario","Guida prezzi"],"es":["Descargar ambas guías en 10 idiomas","Preparando las guías en este idioma…","Ambas guías en este idioma están disponibles sin conexión.","Descargando todos los idiomas…","Ambas guías están disponibles sin conexión en los 10 idiomas.","No se pudieron guardar todos los archivos. Conéctate y vuelve a intentarlo.","Las guías sin conexión no están disponibles en este navegador.","No tienes conexión.","Abrir la guía de bolsillo guardada","Abrir la guía de precios guardada","Conéctate a internet para abrir esta página.","Guía de bolsillo","Guía de precios"],"ar":["تحميل الدليلين بالعشر لغات","جاري تجهيز الدليلين بهذه اللغة…","الدليلان بهذه اللغة متاحان بدون إنترنت.","جاري تحميل جميع اللغات…","الدليلان متاحان بدون إنترنت بالعشر لغات.","تعذر حفظ بعض الملفات. اتصل بالإنترنت وحاول مرة أخرى.","الأدلة بدون إنترنت غير متاحة في هذا المتصفح.","أنت غير متصل بالإنترنت.","افتح دليل المحادثات المحفوظ","افتح دليل الأسعار المحفوظ","اتصل بالإنترنت لفتح هذه الصفحة.","دليل المحادثات","دليل الأسعار"],"cs":["Stáhnout oba průvodce v 10 jazycích","Připravuji průvodce v tomto jazyce…","Oba průvodci v tomto jazyce jsou dostupní offline.","Stahování všech jazyků…","Oba průvodci jsou dostupní offline ve všech 10 jazycích.","Některé soubory se nepodařilo uložit. Připojte se a zkuste to znovu.","Offline průvodci nejsou v tomto prohlížeči k dispozici.","Jste offline.","Otevřít uloženou konverzační příručku","Otevřít uložený průvodce cenami","Připojte se k internetu a otevřete tuto stránku.","Konverzace","Průvodce cenami"],"tr":["Her iki rehberi 10 dilde indir","Bu dildeki rehberler hazırlanıyor…","Her iki rehber bu dilde çevrimdışı kullanılabilir.","Tüm diller indiriliyor…","Her iki rehber 10 dilde çevrimdışı kullanılabilir.","Bazı dosyalar kaydedilemedi. Bağlanıp yeniden deneyin.","Çevrimdışı rehberler bu tarayıcıda kullanılamıyor.","Çevrimdışısınız.","Kaydedilen konuşma rehberini aç","Kaydedilen fiyat rehberini aç","Bu sayfayı açmak için internete bağlanın.","Konuşma rehberi","Fiyat rehberi"]};
 /* Atlantis: offline guide packs, bounded runtime cache and language-aware fallback. */
 "use strict";
-const VERSION="atlantis-site-quality-v2-fx-media-v1";
+const VERSION="atlantis-site-quality-v2-fx-media-v1-wallet-v2";
 const CACHE=VERSION+"-guides", RUNTIME=VERSION+"-runtime";
 const SCOPE=new URL(self.registration.scope);
 const LANGS=["en","de","ru","fr","pl","it","es","ar","cs","tr"];
@@ -9,9 +9,15 @@ const prefix=(l)=>l==="en"?"":l+"/";
 const url=(p)=>new URL(p,SCOPE).href;
 const guidePages=(l)=>[prefix(l)+"features/pocket-guide.html",prefix(l)+"hurghada-price-guide.html"];
 const manifests=(l)=>[prefix(l)+"manifest.webmanifest",prefix(l)+"atlantis-price-guide.webmanifest"];
-const CORE=["js/atlantis-exchange-rates.js","css/atlantis-unified.css","js/atlantis-unified.js","js/atlantis-offline.js","assets/images/atlantis-logo-ui-144-v1.webp","assets/images/atlantis-logo-card-720-v1.webp","assets/images/atlantis-logo-icon-96-v1.png","features/atlantis-guide-icon.svg","pocket-guide-icon.svg","assets/pwa/pocket-192.png","assets/pwa/pocket-512.png","assets/pwa/price-192.png","assets/pwa/price-512.png"];
+const CORE=["js/atlantis-exchange-rates.js","css/atlantis-unified.css","js/atlantis-unified.js","js/atlantis-offline.js","assets/images/atlantis-logo-ui-144-v1.webp","assets/images/atlantis-logo-card-720-v1.webp","assets/images/atlantis-logo-icon-96-v1.png","features/atlantis-guide-icon.svg","pocket-guide-icon.svg","assets/pwa/pocket-192.png","assets/pwa/pocket-512.png","assets/pwa/price-192.png","assets/pwa/price-512.png","js/main.js"];
 const ALL=[...CORE,...LANGS.flatMap(l=>[...guidePages(l),...manifests(l)])];
-const essential=new Set([...ALL,"logo.png"].map(url));
+/* ATL_WALLET_OFFLINE_V2 */
+const walletPages=l=>[prefix(l)+"features/travel-wallet.html",prefix(l)+"features/travel-wallet.webmanifest"];
+const WALLET_SPECIFIC=["js/atlantis-wallet.js","js/atlantis-wallet-pwa.js","css/atlantis-wallet.css","assets/pwa/wallet-192.png","assets/pwa/wallet-512.png",...LANGS.flatMap(walletPages)];
+const WALLET_ALL=[...WALLET_SPECIFIC,"js/atlantis-exchange-rates.js","js/main.js","css/atlantis-unified.css","js/atlantis-unified.js","assets/images/atlantis-logo-ui-144-v1.webp","assets/images/atlantis-logo-icon-96-v1.png"];
+const walletOnly=new Set(WALLET_SPECIFIC.map(url)),walletURLs=new Set(WALLET_ALL.map(url));
+const walletMarker=url("__atlantis_wallet_offline_v2_ready__");
+const essential=new Set([...ALL,...WALLET_ALL,"logo.png"].map(url));
 const previous=k=>k==="atlantis-price-guide-v1"||(k.startsWith("atlantis-site-")&&k!==CACHE&&k!==RUNTIME);
 const valid=u=>u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)&&!u.pathname.includes("/atlantis-assistant/")&&!/\.(mp4|webm|mov|m4v)$/i.test(u.pathname);
 const isOK=r=>r&&r.ok&&r.status===200&&r.type!=="opaque"&&!r.redirected;
@@ -51,7 +57,7 @@ self.addEventListener("activate",e=>e.waitUntil((async()=>{
      const old=await caches.open(k);
      for(const request of await old.keys()){
        const key=canonical(request.url);
-       if(!essential.has(key)||await c.match(key))continue;
+       if(!essential.has(key)||walletOnly.has(key)||await c.match(key))continue;
        const saved=await old.match(request);
        if(saved&&isOK(saved))await c.put(key,saved);
      }
@@ -83,6 +89,25 @@ self.addEventListener("message",e=>{
  };
  queued=queued.catch(()=>{}).then(job);
  e.waitUntil(queued);
+});
+async function walletReady(){
+ const c=await caches.open(CACHE);
+ return Boolean(await c.match(walletMarker))&&await ready(WALLET_ALL);
+}
+self.addEventListener("message",e=>{
+ if(!["ATL_WALLET_SAVE","ATL_WALLET_STATUS"].includes(e.data?.type)||!e.ports?.[0])return;
+ const port=e.ports[0],job=async()=>{
+  try{
+   if(e.data.type==="ATL_WALLET_SAVE"){
+    await saveFiles(WALLET_ALL,true);
+    const c=await caches.open(CACHE);
+    if(await ready(WALLET_ALL))await c.put(walletMarker,new Response("wallet-v2",{status:200}));
+    else await c.delete(walletMarker);
+   }
+   port.postMessage({type:"ATL_WALLET_RESULT",ready:await walletReady()});
+  }catch(_){port.postMessage({type:"ATL_WALLET_RESULT",ready:false})}
+ };
+ queued=queued.catch(()=>{}).then(job);e.waitUntil(queued);
 });
 async function cached(request,key){
  const permanent=await caches.open(CACHE);
@@ -130,6 +155,7 @@ self.addEventListener("fetch",e=>{
  const key=canonical(r.url);
  e.respondWith((async()=>{
    const old=await cached(r,key);
+   if(old&&walletURLs.has(key)&&self.navigator?.onLine===false)return old;
    try{
      const response=await fetchTimed(r,old?4500:18000,isNav||isCode?"no-store":"no-cache");
      if(response.status>=500&&old)return old;
