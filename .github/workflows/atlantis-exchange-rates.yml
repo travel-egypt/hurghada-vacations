@@ -1,0 +1,311 @@
+name: Atlantis Daily Exchange Rates
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: '17 8,16 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  exchange:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Prepare HTML parser
+        run: python3 -m pip install lxml
+      - name: Fetch current EUR and USD reference rates from Frankfurter
+        shell: bash
+        run: |
+          cat > /tmp/atlantis-refresh-rates.py <<'ATL_RATE_PY'
+          from pathlib import Path
+          from datetime import date,datetime,timezone,timedelta
+          import json,math,re,time,urllib.request
+          PATH=Path("js/atlantis-exchange-rates.js")
+          PREFIX="window.ATLANTIS_FX = "
+          SUFFIX=";\n"
+          CURRENCIES=("EUR","USD")
+          def valid(doc):
+              if doc.get("source")!="Frankfurter":return False
+              for c in CURRENCIES:
+                  n=doc.get("rates",{}).get(c)
+                  if type(n) not in (int,float) or not math.isfinite(n) or not 0<n<100000:return False
+                  try:
+                      d=date.fromisoformat(doc["dates"][c])
+                      if d>datetime.now(timezone.utc).date()+timedelta(days=1):return False
+                  except (ValueError,TypeError,KeyError):return False
+              return True
+          def read_previous():
+              try:
+                  s=PATH.read_text()
+                  d=json.loads(s.removeprefix(PREFIX).removesuffix(SUFFIX))
+                  return d if valid(d) else None
+              except (OSError,ValueError,AttributeError,TypeError):return None
+          def retrieve():
+              current={"source":"Frankfurter","rates":{},"dates":{}}
+              for currency in CURRENCIES:
+                  endpoint=f"https://api.frankfurter.dev/v2/rate/{currency.lower()}/egp"
+                  request=urllib.request.Request(endpoint,headers={"Accept":"application/json","User-Agent":"Atlantis-Hurghada-Price-Guide/1.0"})
+                  with urllib.request.urlopen(request,timeout=20) as response:
+                      item=json.load(response)
+                  if item.get("base","").upper()!=currency or item.get("quote","").upper()!="EGP":
+                      raise ValueError("Unexpected currency pair response")
+                  current["rates"][currency]=item["rate"]
+                  current["dates"][currency]=item["date"]
+              if not valid(current):raise ValueError("Invalid reference rate response")
+              return current
+          def run():
+              previous=read_previous()
+              newest=None
+              for i in range(2):
+                  try:newest=retrieve();break
+                  except Exception as exc:
+                      print("Rate source attempt",i+1,"failed:",type(exc).__name__,str(exc)[:120])
+                      if i==0:time.sleep(3)
+              if newest and previous:
+                  if any(newest["dates"][c]<previous["dates"][c] for c in CURRENCIES):
+                      print("::warning::Provider returned older dates; retaining the last published rate pack.")
+                      newest=previous
+              if newest is None:
+                  print("::warning::Reference-rate provider unavailable. Retaining last verified rates; if none exist, conversions will show unavailable.")
+                  newest=previous or {"source":"Frankfurter","rates":{},"dates":{}}
+              # No fetch timestamp: unchanged published values and dates produce no commit.
+              content=PREFIX+json.dumps(newest,ensure_ascii=False,separators=(",",":"))+SUFFIX
+              PATH.parent.mkdir(parents=True,exist_ok=True)
+              if not PATH.is_file() or PATH.read_text()!=content:PATH.write_text(content)
+              print("Published source dates:",newest["dates"])
+          if __name__=="__main__":run()
+          ATL_RATE_PY
+          python3 /tmp/atlantis-refresh-rates.py
+      - name: Upgrade prices to non-editable rates and international digits in all languages
+        shell: bash
+        run: |
+          python3 - <<'ATL_FX_PY'
+          LABEL_PSV='en|Currency reference rates|Automatically updated daily reference rates. Conversions are approximate; the original price remains unchanged. Banks and exchange offices may use different rates.|Rate date|Last available rates; the source may be delayed.|Exchange rates unavailable. Original prices are still shown.|Search and current reference rates\nde|Währungsreferenzkurse|Automatisch aktualisierte Tagesreferenzkurse. Umrechnungen sind Richtwerte; der Originalpreis bleibt unverändert. Banken und Wechselstuben können andere Kurse verwenden.|Kursdatum|Zuletzt verfügbare Kurse; die Quelle kann verzögert sein.|Wechselkurse nicht verfügbar. Originalpreise werden weiterhin angezeigt.|Suche und aktuelle Referenzkurse\nru|Справочные курсы валют|Ежедневно обновляемые справочные курсы. Пересчёт ориентировочный; исходная цена не меняется. Курсы банков и обменных пунктов могут отличаться.|Дата курса|Последние доступные курсы; данные могут обновляться с задержкой.|Курсы валют недоступны. Исходные цены по-прежнему отображаются.|Поиск и актуальные справочные курсы\nfr|Cours de change de référence|Cours de référence quotidiens actualisés automatiquement. Les conversions sont indicatives ; le prix d’origine reste inchangé. Les banques et bureaux de change peuvent appliquer d’autres cours.|Date du cours|Derniers cours disponibles ; la source peut être en retard.|Cours de change indisponibles. Les prix d’origine restent affichés.|Recherche et cours de référence actuels\npl|Kursy referencyjne walut|Automatycznie aktualizowane dzienne kursy referencyjne. Przeliczenia są orientacyjne; cena źródłowa pozostaje bez zmian. Kursy banków i kantorów mogą się różnić.|Data kursu|Ostatnie dostępne kursy; źródło może mieć opóźnienie.|Kursy walut niedostępne. Ceny źródłowe są nadal widoczne.|Wyszukiwanie i bieżące kursy referencyjne\nit|Tassi di cambio di riferimento|Tassi di riferimento giornalieri aggiornati automaticamente. Le conversioni sono indicative; il prezzo originale resta invariato. Banche e cambiavalute possono applicare tassi diversi.|Data del tasso|Ultimi tassi disponibili; la fonte potrebbe essere in ritardo.|Tassi di cambio non disponibili. I prezzi originali restano visibili.|Ricerca e tassi di riferimento attuali\nes|Tipos de cambio de referencia|Tipos de referencia diarios actualizados automáticamente. Las conversiones son orientativas; el precio original no cambia. Los bancos y casas de cambio pueden aplicar otros tipos.|Fecha del tipo|Últimos tipos disponibles; la fuente puede estar retrasada.|Tipos de cambio no disponibles. Los precios originales siguen visibles.|Búsqueda y tipos de referencia actuales\nar|أسعار الصرف المرجعية|أسعار مرجعية يومية تتحدث تلقائيًا. التحويلات تقريبية والسعر الأصلي لا يتغير. قد تختلف أسعار البنوك وشركات الصرافة.|تاريخ السعر|آخر أسعار متاحة، وقد يتأخر تحديث المصدر.|أسعار الصرف غير متاحة حاليًا. الأسعار الأصلية ما زالت ظاهرة.|البحث وأسعار الصرف المرجعية\ncs|Referenční směnné kurzy|Denní referenční kurzy se aktualizují automaticky. Přepočty jsou orientační; původní cena se nemění. Banky a směnárny mohou používat jiné kurzy.|Datum kurzu|Poslední dostupné kurzy; zdroj může mít zpoždění.|Směnné kurzy nejsou dostupné. Původní ceny se stále zobrazují.|Vyhledávání a aktuální referenční kurzy\ntr|Referans döviz kurları|Günlük referans kurları otomatik güncellenir. Çevrimler yaklaşık olup kaynak fiyat değişmez. Banka ve döviz bürolarının kurları farklı olabilir.|Kur tarihi|Son mevcut kurlar; kaynak gecikmiş olabilir.|Döviz kurları kullanılamıyor. Orijinal fiyatlar gösterilmeye devam eder.|Arama ve güncel referans kurları\n'
+          RUNTIME='const FX_TEXT = __ATL_FX_TEXT__;\nconst snapshot=window.ATLANTIS_FX;\nconst rates={EGP:1};\nlet selected="all";\nconst formatter=new Intl.NumberFormat(PAGE_LANG,{numberingSystem:"latn",maximumFractionDigits:2});\nconst topFormatter=new Intl.NumberFormat("en-GB",{numberingSystem:"latn",minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});\nconst currencySymbols={EUR:"€",USD:"$",EGP:""};\nconst maxAge=3*86400000;\nfunction validDate(s){\n  if(typeof s!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(s))return false;\n  const d=new Date(s+"T00:00:00Z");\n  return Number.isFinite(d.valueOf())&&d.toISOString().slice(0,10)===s&&d.valueOf()<=Date.now()+86400000;\n}\nfunction validRate(n){return typeof n==="number"&&Number.isFinite(n)&&n>0&&n<100000;}\nconst freshData=snapshot?.source==="Frankfurter"&&["EUR","USD"].every(c=>validRate(snapshot.rates?.[c])&&validDate(snapshot.dates?.[c]));\nconst status=document.getElementById("atlFxStatus");\nif(freshData){\n  let stale=false;\n  for(const code of ["EUR","USD"]){\n    rates[code]=snapshot.rates[code];\n    const date=snapshot.dates[code];\n    const prefix=code.toLowerCase();\n    document.getElementById(prefix+"RateValue").textContent=topFormatter.format(rates[code])+" EGP";\n    const dateEl=document.getElementById(prefix+"RateDate");\n    dateEl.textContent=date;dateEl.dateTime=date;\n    if(Date.now()-Date.parse(date+"T00:00:00Z")>maxAge)stale=true;\n  }\n  status.textContent=stale?FX_TEXT[3]:"";\n  status.hidden=!stale;\n}else{\n  status.textContent=FX_TEXT[4];status.hidden=false;\n}\nfunction formatRange(lo,hi,currency,approx){\n  const symbol=currencySymbols[currency],a=formatter.format(lo),b=formatter.format(hi);\n  const span=lo===hi||a===b?symbol+a:symbol+a+"–"+symbol+b;\n  return (approx?"≈ ":"")+span+(currency==="EGP"?" EGP":"");\n}\nfunction updatePrices(){\n  for(const cell of priceCells){\n    const {base,target,min,max,approx}=cell.dataset;\n    const factor=base===target?1:(validRate(rates[base])&&validRate(rates[target])?rates[base]/rates[target]:null);\n    cell.querySelector(".price-value").textContent=factor===null?"—":formatRange(Number(min)*factor,Number(max)*factor,target,approx==="1");\n  }\n}\n'
+          from pathlib import Path
+          from lxml import html
+          from html import escape
+          import re,json
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          PREFIX="/hurghada-vacations/"
+          LABELS={row.split("|")[0]:row.split("|")[1:] for row in LABEL_PSV.splitlines() if row.strip()}
+          assert set(LABELS)==set(LANGS) and all(len(v)==6 for v in LABELS.values())
+          def req(ok,msg):
+              if not ok:raise SystemExit(msg)
+          def read(p):return Path(p).read_text(encoding="utf-8-sig")
+          def write(p,s):
+              p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
+              if p.exists() and p.read_text(encoding="utf-8")==s:return
+              p.write_text(s,encoding="utf-8")
+          def rel(l,p):return ("" if l=="en" else l+"/")+p
+          DIGITS=str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹","01234567890123456789")
+          CSS="""/* ATLANTIS FX V1 */
+          .atl-fx-rate{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;background:#092431;border:1px solid #284955;border-radius:12px;padding:12px 14px}
+          .atl-fx-rate .atl-fx-label{font-size:12px;color:#bcd0d4;font-weight:600}
+          .atl-fx-rate output{display:block;color:#e8b967;font-size:clamp(19px,3.5vw,27px);font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+          .atl-fx-rate small{font-size:11px;color:#bcd0d4}
+          .atl-fx-rate time{display:inline-block;direction:ltr;unicode-bidi:isolate}
+          #atlFxStatus{display:block;color:#e8b967;margin-top:5px;font-size:12px}
+          #atlFxStatus[hidden]{display:none}
+          #atlFxStatus:empty{display:none}
+          """
+          for l in LANGS:
+              p=rel(l,"hurghada-price-guide.html");s=read(p)
+              if 'id="atlFxStatus"' in s:continue
+              doc=html.fromstring(s)
+              req(doc.get("lang")==l,"Wrong price guide language: "+p)
+              req(len(doc.xpath('//*[@id="eurRateInput"]'))==len(doc.xpath('//*[@id="usdRateInput"]'))==1,"Manual rate controls changed unexpectedly: "+p)
+              note=doc.xpath('//*[@class="rate-note"]/span')[0].text_content()
+              req(s.count(note)==2,"Old rate wording not recognized: "+p)
+              labels=LABELS[l];source='<a href="https://frankfurter.dev/currencies/egp/" target="_blank" rel="noopener noreferrer">Frankfurter</a>'
+              # Replace the old CBE reference note in both the visible source section and the controls.
+              old_link=re.compile(r'<a\b[^>]*href="https://www\.cbe\.org\.eg/en/search-results\?query=USD\+EGP\+Exchange\+Rates"[^>]*>CBE</a>')
+              s,n=old_link.subn(source,s,count=1);req(n==1,"Old source attribution missing: "+p)
+              s=s.replace(note,escape(labels[1]),2)
+              # Make the two rate cards output-only rather than even readonly input fields.
+              for code,symbol in (("EUR","€"),("USD","$")):
+                  low=code.lower()
+                  block=re.compile(r'<div class="field"><label for="'+low+r'RateInput">.*?</label><input\b[^>]*id="'+low+r'RateInput"[^>]*></div>',re.S)
+                  markup='<div class="field atl-fx-rate"><span class="atl-fx-label" id="'+low+'RateLabel" dir="ltr">1 '+code+' ('+symbol+') → EGP</span><output id="'+low+'RateValue" aria-labelledby="'+low+'RateLabel" dir="ltr">—</output><small>'+escape(labels[2])+': <time id="'+low+'RateDate" dir="ltr">—</time></small></div>'
+                  s,n=block.subn(lambda _:markup,s,count=1);req(n==1,"Rate block missing: "+p)
+              s,n=re.subn(r'(<div class="rate-note"><span>)(.*?)(</span>)(<button class="btn" id="resetFiltersBtn")',lambda z:z[1]+z[2]+" "+source+'<span id="atlFxStatus" role="status" aria-live="polite" hidden></span>'+z[3]+z[4],s,count=1,flags=re.S)
+              req(n==1,"Rate note missing: "+p)
+              s,n=re.subn(r'(<section class="controls-bar" aria-label=")[^"]*(">)',lambda m:m[1]+escape(labels[5],quote=True)+m[2],s,count=1);req(n==1,"Controls section missing")
+              # Remove all stale precomputed conversion numbers, retaining the original price
+              # cells, currency attributes, source dates and every product/experience.
+              s,n=re.subn(r'(<td\b[^>]*class="price converted"[^>]*>\s*<bdi\b[^>]*class="price-value"[^>]*>)[^<]*(</bdi>)',lambda z:z[1]+"—"+z[2],s)
+              req(n==248,"Converted-price inventory changed: "+p+" "+str(n))
+              # Patch only the currency portion of existing script; search/WhatsApp/PWA intact.
+              s,n=re.subn(r'const eurInput=document\.getElementById\("eurRateInput"\);\s*const usdInput=document\.getElementById\("usdRateInput"\);\s*','',s,count=1);req(n==1,"Rate input bindings changed: "+p)
+              s,n=re.subn(r'const RATE_KEY="atlantis_price_guide_manual_rates_20261126";[\s\S]*?(?=function normalize\(value\))',lambda _:RUNTIME.replace("__ATL_FX_TEXT__",json.dumps(labels,ensure_ascii=False))+"\n",s,count=1)
+              req(n==1,"Currency runtime not found: "+p)
+              s,n=re.subn(r'<script>\s*const PAGE_LANG\s*=',lambda _:'<script src="'+PREFIX+'js/atlantis-exchange-rates.js"></script>\n<script>\nconst PAGE_LANG =',s,count=1)
+              req(n==1,"Price script not found: "+p)
+              s,n=re.subn(r'</style>',lambda _:"\n"+CSS+"</style>",s,count=1,flags=re.I);req(n==1,"Guide style not found")
+              s=s.translate(DIGITS)
+              write(p,s)
+          # Keep all previously installed guide packs, add the shared rates file to the
+          # permanent cache, and let the existing network-first JS policy update it.
+          p="service-worker.js";s=read(p)
+          if '"js/atlantis-exchange-rates.js"' not in s:
+              req('const VERSION="atlantis-site-quality-v1";' in s,"Run the Mobile and Offline workflow first")
+              s=s.replace('const VERSION="atlantis-site-quality-v1";','const VERSION="atlantis-site-quality-v2-fx";',1)
+              s=s.replace('const CORE=[','const CORE=["js/atlantis-exchange-rates.js",',1)
+              write(p,s)
+          print("PASS: all ten Price Guides use read-only reference rates and international digits; offline cache includes the shared daily data file.")
+          ATL_FX_PY
+      - name: Validate all original price cells and unchanged site files
+        shell: bash
+        run: |
+          python3 - <<'ATL_VALID_PY'
+          from pathlib import Path
+          from lxml import html
+          import json,re,subprocess
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          def req(ok,msg):
+              if not ok:raise SystemExit(msg)
+          def old(p):
+              r=subprocess.run(["git","show","HEAD:"+p],capture_output=True)
+              return r.stdout if r.returncode==0 else b""
+          def parse(raw):return html.fromstring(raw)
+          for l in LANGS:
+              p=("" if l=="en" else l+"/")+"hurghada-price-guide.html"
+              raw=Path(p).read_bytes();doc=parse(raw);before=parse(old(p))
+              req(doc.get("lang")==l,"Language changed: "+p)
+              req(not doc.xpath('//*[@id="eurRateInput" or @id="usdRateInput"]'),"Rates still editable: "+p)
+              req(len(doc.xpath('//output[@id="eurRateValue" or @id="usdRateValue"]'))==2,"Read-only rates missing: "+p)
+              req(len(doc.xpath('//time[@id="eurRateDate" or @id="usdRateDate"]'))==2,"Rate dates missing: "+p)
+              req(len(doc.xpath('//*[@id="atlFxStatus"]'))==1,"Rate status missing")
+              req(len(doc.xpath('//script[@src="/hurghada-vacations/js/atlantis-exchange-rates.js"]'))==1,"Central currency script missing: "+p)
+              req(not re.search("[٠-٩۰-۹]",raw.decode("utf-8")),"Arabic digits remain: "+p)
+              req("numberingSystem:\"latn\"" in raw.decode("utf-8"),"International digit formatter missing")
+              req("atlantis_price_guide_manual_rates" not in raw.decode("utf-8"),"Manual overrides still active")
+              old_cells=before.xpath('//td[@data-base]')
+              new_cells=doc.xpath('//td[@data-base]')
+              req(len(old_cells)==len(new_cells)==372,"Price inventory changed: "+p)
+              for x,y in zip(old_cells,new_cells):
+                  req(dict(x.attrib)==dict(y.attrib),"Original price attributes changed: "+p)
+                  if x.get("data-base")==x.get("data-target"):
+                      req(x.text_content()==y.text_content(),"Original published price changed: "+p)
+                  else:req(y.text_content()=="—","Stale hardcoded conversion remains: "+p)
+              def rows(d):
+                  return [(dict(r.attrib),[html.tostring(n,encoding="unicode") for n in r if not n.get("data-base")]) for r in d.xpath('//tr[@data-row]')]
+              req(rows(before)==rows(doc),"Item, source, or quantity changed: "+p)
+              req(before.xpath('//link[@rel="canonical"]/@href')==doc.xpath('//link[@rel="canonical"]/@href'),"SEO canonical changed: "+p)
+              req(before.xpath('//link[@rel="manifest"]/@href')==doc.xpath('//link[@rel="manifest"]/@href'),"Manifest changed: "+p)
+              req(before.xpath('//*[@id="atlOfflineSave"]/@id')==doc.xpath('//*[@id="atlOfflineSave"]/@id'),"Offline controls changed: "+p)
+              req(before.xpath('//*[@data-atlantis-whatsapp]/@href')==doc.xpath('//*[@data-atlantis-whatsapp]/@href'),"WhatsApp changed: "+p)
+          for p in ["js/tours-data.js","sitemap.xml","js/tour-master.js","js/atlantis-offline.js","index.html"]:
+              req(old(p)==Path(p).read_bytes(),"Unrelated file changed: "+p)
+          req('"js/atlantis-exchange-rates.js"' in Path("service-worker.js").read_text(),"Offline rate file not cached")
+          rate_file=Path("js/atlantis-exchange-rates.js")
+          req(rate_file.exists(),"Central data file missing")
+          data=json.loads(rate_file.read_text().removeprefix("window.ATLANTIS_FX = ").removesuffix(";\n"))
+          req(data.get("source")=="Frankfurter","Wrong exchange rate source")
+          subprocess.run(["node","--check",str(rate_file)],check=True)
+          subprocess.run(["node","--check","service-worker.js"],check=True)
+          print("PASS: 10 language pages, 3,720 price cells, all original prices, quantities, sources, WhatsApp, manifests and SEO preserved.")
+          ATL_VALID_PY
+      - name: Test conversion, missing data and stale dates in every language
+        shell: bash
+        run: |
+          node - <<'ATL_RUNTIME_JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert');
+          const LANGS="en de ru fr pl it es ar cs tr".split(" ");
+          const today=new Date().toISOString().slice(0,10);
+          const yesterday=new Date(Date.now()-864e5).toISOString().slice(0,10);
+          const stale=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+          const data=(d=today)=>({source:"Frankfurter",rates:{EUR:60,USD:50},dates:{EUR:d,USD:yesterday}});
+          function run(lang,snapshot){
+           const source=fs.readFileSync((lang==="en"?"":lang+"/")+"hurghada-price-guide.html","utf8");
+           const code=source.match(/<script>\s*const PAGE_LANG\s*=[\s\S]*?<\/script>/)[0].replace(/^<script>|<\/script>$/g,"");
+           const obj=()=>({textContent:"",hidden:false,addEventListener(){},classList:{toggle(){}},setAttribute(){},value:""});
+           const elements={};
+           const cells=[["EGP","EGP",100,100,"0"],["EGP","EUR",120,120,"1"],["EGP","USD",100,150,"1"],["EUR","EGP",20,20,"1"],["EUR","EUR",20,20,"0"],["EUR","USD",20,20,"1"]].map(([base,target,min,max,approx])=>{const val=obj();return {dataset:{base,target,min,max,approx},querySelector(){return val},valueNode:val}});
+           const document={getElementById:id=>elements[id]??=obj(),querySelectorAll:s=>s==="td[data-base][data-target]"?cells:[]};
+           const window={ATLANTIS_FX:snapshot,addEventListener(){}};
+           vm.runInNewContext(code,{document,window,navigator:{},Date,Intl,Number,Math,JSON,URL,encodeURIComponent,console});
+           return {elements,cells:cells.map(x=>x.valueNode.textContent)};
+          }
+          for(const l of LANGS){
+           let r=run(l,data());
+           assert.equal(r.elements.eurRateValue.textContent,"60.00 EGP");assert.equal(r.elements.usdRateValue.textContent,"50.00 EGP");
+           assert.equal(r.elements.eurRateDate.textContent,today);assert.equal(r.elements.usdRateDate.textContent,yesterday);
+           assert.equal(r.elements.atlFxStatus.hidden,true);
+           const nf=new Intl.NumberFormat(l,{numberingSystem:"latn",maximumFractionDigits:2});
+           assert.equal(r.cells[0],nf.format(100)+" EGP");
+           assert.equal(r.cells[1],"≈ €"+nf.format(2));assert.equal(r.cells[2],"≈ $"+nf.format(2)+"–$"+nf.format(3));
+           assert.equal(r.cells[3],"≈ "+nf.format(1200)+" EGP");assert.equal(r.cells[4],"€"+nf.format(20));assert.equal(r.cells[5],"≈ $"+nf.format(24));
+           assert(!/[٠-٩۰-۹]/.test(r.cells.join("")));
+           r=run(l,data(stale));assert.equal(r.elements.atlFxStatus.hidden,false);assert(r.elements.atlFxStatus.textContent);
+           r=run(l,undefined);assert.equal(r.elements.atlFxStatus.hidden,false);assert.equal(r.cells[1],"—");assert.equal(r.cells[3],"—");assert.equal(r.cells[4],"€"+nf.format(20));
+           r=run(l,{...data(),rates:{EUR:0,USD:50}});assert.equal(r.cells[1],"—");
+           console.log("PASS",l,"readonly rate display, correct 0–9 digits, EGP/EUR/USD calculations, missing and stale data");
+          }
+          ATL_RUNTIME_JS
+      - name: Test provider fallback without publishing mock rates
+        shell: bash
+        run: |
+          python3 - /tmp/atlantis-refresh-rates.py <<'ATL_TEST_PY'
+          import sys,importlib.util,json,tempfile,os
+          from datetime import date
+          from pathlib import Path
+          from unittest.mock import patch
+          # Exercise the actual refresh script supplied in the workflow, without publishing mock values.
+          path=Path(sys.argv[1]).resolve()
+          spec=importlib.util.spec_from_file_location("rates",path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          today=date.today().isoformat()
+          class Dummy:
+              def __init__(self,body):self.body=body
+              def __enter__(self):return self
+              def __exit__(self,*args):pass
+              def read(self):return json.dumps(self.body).encode()
+          def good(req,timeout):
+              c="EUR" if "/eur/" in req.full_url else "USD"
+              return Dummy({"base":c,"quote":"EGP","rate":60 if c=="EUR" else 50,"date":today})
+          with tempfile.TemporaryDirectory() as td:
+              m.PATH=Path(td)/"rates.js"
+              with patch.object(m.urllib.request,"urlopen",good):
+                  m.run();result=m.PATH.read_bytes()
+                  assert m.read_previous()["rates"]=={"EUR":60,"USD":50}
+                  m.run();assert m.PATH.read_bytes()==result
+              with patch.object(m.urllib.request,"urlopen",side_effect=OSError("offline")),patch.object(m.time,"sleep"):
+                  m.run();assert m.PATH.read_bytes()==result
+                  m.PATH.unlink();m.run();assert m.read_previous() is None
+          print("PASS: provider integration schema, no repeat commit, previous-date fallback, no fabricated first-run rates.")
+          ATL_TEST_PY
+      - name: Commit only the validated currency changes
+        id: publish
+        shell: bash
+        run: |
+          git diff --check
+          git add -- '*.html' service-worker.js js/atlantis-exchange-rates.js
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "The published source rates have not changed."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "Atlantis Exchange Rates"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update daily EUR and USD reference rates for Atlantis Price Guide"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Request GitHub Pages rebuild when the rates change
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Changes committed, but the Pages rebuild request was not accepted. Check Pages deployment."
+          fi
