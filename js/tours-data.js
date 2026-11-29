@@ -3,13 +3,13 @@ window.ATLANTIS_TOURS = [
     "id": "orange-bay",
     "title": "Orange Bay Island Boat Trip",
     "desc": "A full-day Red Sea escape combining island beach time, coral reef exploration and a relaxing boat journey.",
-    "image": "assets/images/IMG-20261117-WA0011.jpg",
+    "image": "assets/images/IMG-20261117-WA0013(1).jpg",
     "category": "islands",
     "href": "tours/orange-bay.html",
     "detail": "Pickup from your hotel to the boat; two snorkeling stops; shuttle boat to the island; lunch on board and unlimited drinks; return to your hotel around 16:00. Order and timing depend on sea conditions.",
     "gallery": [
+      "assets/images/IMG-20261117-WA0011.jpg",
       "assets/images/IMG-20261117-WA0012.jpg",
-      "assets/images/IMG-20261117-WA0013(1).jpg",
       "assets/images/IMG-20261117-WA0013.jpg",
       "assets/images/IMG-20261117-WA0014.jpg",
       "assets/images/IMG-20261117-WA0015(1).jpg",
@@ -23,7 +23,7 @@ window.ATLANTIS_TOURS = [
       "assets/videos/Orange.mp4",
       "assets/videos/orange-bay/13f4d064-d446-44e7-8ee4-6e960a34d10d.mp4"
     ],
-    "coverVideo": "assets/videos/Orange.mp4"
+    "coverVideo": ""
   },
   {
     "id": "mahmya-island",
