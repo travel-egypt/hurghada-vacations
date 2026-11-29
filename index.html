@@ -1642,7 +1642,7 @@ Object.assign(ATLANTIS_TRANSLATIONS["ar"], {"aboutLabel": "عن أتلانتس",
   try {
     savedLang = localStorage.getItem("atlantis_lang") || "en";
   } catch (e) {}
-  applyLanguage(savedLang);
+  applyLanguage("en");
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./service-worker.js").catch(function () {});
