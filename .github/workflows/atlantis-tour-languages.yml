@@ -1,0 +1,992 @@
+name: Atlantis Tours 10 Languages
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Prepare HTML parser
+        run: python3 -m pip install lxml
+      - name: Create real translated tour pages and keep original prices and media
+        shell: bash
+        run: |
+          python3 - <<'ATL_TOUR_PY'
+          CAIRO_PSV="# lang|title|summary|p0|p1|p2|p3|p4|p5|p6|p7\nen|Cairo Day Trip|A full-day excursion from Hurghada to Cairo and the Giza Pyramids, with museum or city stops according to the confirmed itinerary and transport.|Depart early from your hotel in Hurghada; the exact pickup time and transport option are confirmed before booking.|Visit the Giza Plateau and the museum or Cairo landmarks agreed in your itinerary.|Take scheduled rest or lunch breaks according to the selected package.|Return to Hurghada and your hotel later in the day or at night; road and traffic conditions affect timing.|Confirm transport by coach, private transfer or flight if available, the exact stops, tickets, guide services and lunch.|There is no guaranteed fixed itinerary or entrance fee; confirm any optional extras in advance.|Bring comfortable shoes, sun protection, water and identification if required.|Are all Cairo sites and meals included? The final stops, duration, tickets and meals depend on the agreed programme.\nde|Tagesausflug nach Kairo|Ganztägiger Ausflug von Hurghada nach Kairo und zu den Pyramiden von Gizeh mit Museums- oder Stadtbesuchen nach bestätigtem Reiseplan und Transport.|Frühe Abholung im Hotel in Hurghada; genaue Uhrzeit und Transportart vor Buchung bestätigen.|Besichtigen Sie das Plateau von Gizeh und das im Reiseplan vereinbarte Museum oder weitere Sehenswürdigkeiten Kairos.|Geplante Ruhe- oder Mittagspausen nach dem gewählten Paket.|Rückfahrt nach Hurghada und ins Hotel am späteren Tag oder nachts; Verkehr und Straßenbedingungen beeinflussen die Dauer.|Bus, privater Transfer oder Flug, sofern verfügbar, die genauen Stationen, Eintritte, Reiseleitung und Mittagessen bestätigen.|Ein fester Reiseplan oder Eintrittspreis ist nicht garantiert; mögliche Extras vorher klären.|Bequeme Schuhe, Sonnenschutz, Wasser und gegebenenfalls Ausweis mitbringen.|Sind alle Sehenswürdigkeiten und Mahlzeiten enthalten? Stationen, Dauer, Eintritt und Mahlzeiten hängen vom vereinbarten Programm ab.\nru|Однодневная поездка в Каир|Поездка на целый день из Хургады в Каир и к пирамидам Гизы с посещением музея или городских достопримечательностей по согласованному маршруту.|Ранний выезд из отеля в Хургаде; время подачи и вид транспорта подтверждаются перед бронированием.|Посетите плато Гиза и музей или городские достопримечательности, согласованные в программе.|Остановки для отдыха или обеда по выбранному пакету.|Возвращение в Хургаду и отель позднее в тот же день или ночью; время зависит от дороги и пробок.|Уточните автобус, частный трансфер или перелёт при наличии, места посещения, билеты, гида и обед.|Фиксированный маршрут и стоимость входа не гарантированы; заранее уточните доплаты.|Возьмите удобную обувь, защиту от солнца, воду и удостоверение личности при необходимости.|Включены ли все достопримечательности и питание? Места, длительность, билеты и питание зависят от согласованной программы.\nfr|Excursion d'une journée au Caire|Une journée de Hurghada au Caire et aux pyramides de Gizeh, avec musée ou visites en ville selon l'itinéraire et le transport confirmés.|Départ matinal de votre hôtel à Hurghada ; confirmer l'heure de prise en charge et le transport avant réservation.|Visite du plateau de Gizeh et du musée ou des sites du Caire convenus dans le programme.|Pauses de repos ou déjeuner selon le forfait choisi.|Retour à Hurghada et à votre hôtel en fin de journée ou dans la nuit ; la circulation et la route influencent les horaires.|Confirmer autocar, transfert privé ou vol si disponible, les visites exactes, les billets, le guide et le déjeuner.|Le programme fixe et les tarifs d'entrée ne sont pas garantis ; confirmer les suppléments à l'avance.|Prévoir chaussures confortables, protection solaire, eau et pièce d'identité si nécessaire.|Tous les sites et les repas sont-ils inclus ? Les visites, la durée, les billets et les repas dépendent du programme convenu.\npl|Jednodniowa wycieczka do Kairu|Całodzienny wyjazd z Hurghady do Kairu i piramid w Gizie z muzeum lub wizytami miejskimi zgodnie z potwierdzonym planem i transportem.|Wczesny odbiór z hotelu w Hurghadzie; godzina i rodzaj transportu do potwierdzenia przed rezerwacją.|Zwiedzanie płaskowyżu Giza oraz muzeum lub atrakcji Kairu uzgodnionych w programie.|Przerwy na odpoczynek lub obiad zgodnie z wybranym pakietem.|Powrót do Hurghady i hotelu później tego dnia lub w nocy; czas zależy od dróg i ruchu.|Potwierdź autokar, prywatny transfer lub lot, jeśli dostępny, dokładne przystanki, bilety, przewodnika i obiad.|Stały plan i opłaty za wstęp nie są gwarantowane; potwierdź dodatkowe koszty wcześniej.|Zabierz wygodne buty, ochronę przeciwsłoneczną, wodę i dokument tożsamości, jeśli wymagany.|Czy wszystkie atrakcje i posiłki są w cenie? Przystanki, czas, bilety i posiłki zależą od uzgodnionego programu.\nit|Escursione di un giorno al Cairo|Una giornata da Hurghada al Cairo e alle piramidi di Giza, con museo o visite in città secondo l'itinerario e il trasporto confermati.|Partenza al mattino presto dall'hotel a Hurghada; confermare orario di ritiro e trasporto prima della prenotazione.|Visita dell'altopiano di Giza e del museo o dei luoghi del Cairo concordati nel programma.|Pause di riposo o pranzo in base al pacchetto scelto.|Rientro a Hurghada e in hotel nel tardo giorno o di notte; orario influenzato da traffico e condizioni stradali.|Confermare pullman, transfer privato o volo se disponibile, tappe, biglietti, guida e pranzo.|Itinerario fisso e costi d'ingresso non garantiti; confermare eventuali extra.|Portare scarpe comode, protezione solare, acqua e documento se necessario.|Tutte le visite e i pasti sono inclusi? Tappe, durata, biglietti e pasti dipendono dal programma concordato.\nes|Excursión de un día a El Cairo|Excursión de día completo desde Hurghada a El Cairo y las pirámides de Guiza, con museo o visitas urbanas según el itinerario y transporte confirmados.|Recogida temprano en el hotel de Hurghada; confirmar hora y transporte antes de reservar.|Visita a la meseta de Guiza y al museo o lugares de El Cairo acordados en el programa.|Pausas de descanso o almuerzo según el paquete elegido.|Regreso a Hurghada y al hotel más tarde o de noche; el tráfico y las carreteras afectan al horario.|Confirmar autocar, traslado privado o vuelo si está disponible, paradas, entradas, guía y almuerzo.|No se garantizan itinerario fijo ni entradas; confirmar suplementos antes de reservar.|Llevar calzado cómodo, protección solar, agua y documento de identidad si es necesario.|¿Están incluidas todas las visitas y comidas? Las paradas, duración, entradas y comidas dependen del programa acordado.\nar|رحلة يوم كامل إلى القاهرة|رحلة يوم كامل من الغردقة إلى القاهرة وأهرامات الجيزة، مع زيارة متحف أو معالم المدينة وفق البرنامج ووسيلة الانتقال المؤكدين.|الاستلام مبكرًا من فندقك في الغردقة؛ يتم تأكيد الموعد ووسيلة الانتقال قبل الحجز.|زيارة هضبة الجيزة والمتحف أو معالم القاهرة المتفق عليها في البرنامج.|استراحات أو غداء حسب الباقة المختارة.|العودة إلى الغردقة والفندق في وقت متأخر من اليوم أو ليلًا؛ يختلف الوقت حسب الطريق وحركة المرور.|أكد وسيلة الانتقال بالحافلة أو سيارة خاصة أو الطائرة عند توفرها، والمعالم والتذاكر والمرشد والغداء.|لا يوجد ضمان لبرنامج ثابت أو رسوم دخول محددة؛ أكد الإضافات مسبقًا.|أحضر حذاءً مريحًا وواقي الشمس وماءً وإثبات هوية عند الحاجة.|هل جميع المعالم والوجبات مشمولة؟ تتحدد الزيارات والمدة والتذاكر والوجبات حسب البرنامج المتفق عليه.\ncs|Jednodenní výlet do Káhiry|Celodenní výlet z Hurghady do Káhiry a k pyramidám v Gíze s muzeem nebo městskými památkami podle potvrzeného itineráře a dopravy.|Brzké vyzvednutí v hotelu v Hurghadě; čas a způsob dopravy potvrďte před rezervací.|Navštivte plošinu v Gíze a muzeum či památky Káhiry dohodnuté v programu.|Přestávky na odpočinek či oběd podle zvoleného balíčku.|Návrat do Hurghady a hotelu později během dne nebo v noci; čas ovlivňují silnice a provoz.|Potvrďte autobus, soukromý transfer nebo let, je-li dostupný, přesné zastávky, vstupné, průvodce a oběd.|Pevný itinerář a vstupné nejsou zaručeny; příplatky potvrďte předem.|Vezměte pohodlnou obuv, ochranu před sluncem, vodu a doklad totožnosti, je-li potřeba.|Jsou všechny památky a jídla zahrnuty? Zastávky, délka, vstupné a strava závisí na dohodnutém programu.\ntr|Günübirlik Kahire Turu|Hurgada'dan Kahire ve Gize piramitlerine tam günlük gezi; müze veya şehir durakları onaylanan programa ve ulaşıma bağlıdır.|Hurgada'daki otelinizden erken alınış; saat ve ulaşım türü rezervasyondan önce doğrulanır.|Gize platosunu ve programda belirlenen müze veya Kahire'nin diğer yerlerini ziyaret edin.|Seçilen pakete göre dinlenme veya öğle yemeği molası.|Hurgada'ya ve otelinize günün ilerleyen saatlerinde veya gece dönüş; süre yol ve trafik koşullarına bağlıdır.|Otobüs, özel transfer veya varsa uçuşu, kesin durakları, biletleri, rehberi ve öğle yemeğini doğrulayın.|Sabit rota ve giriş ücretleri garanti değildir; ek masrafları önceden doğrulayın.|Rahat ayakkabı, güneş koruması, su ve gerekiyorsa kimlik getirin.|Tüm yerler ve yemekler dahil mi? Duraklar, süre, biletler ve yemekler kararlaştırılan programa bağlıdır.\n"
+          PRICE_PSV="# key|en|de|ru|fr|pl|it|es|ar|cs|tr\nprices|Published rates and packages|Veröffentlichte Preise und Pakete|Опубликованные цены и пакеты|Tarifs et forfaits publiés|Opublikowane ceny i pakiety|Tariffe e pacchetti pubblicati|Tarifas y paquetes publicados|الأسعار والباقات المعلنة|Zveřejněné ceny a balíčky|Yayımlanan fiyatlar ve paketler\ncourse|Published course fee|Veröffentlichte Kursgebühr|Опубликованная стоимость курса|Tarif de cours publié|Opublikowana opłata za kurs|Tariffa del corso pubblicata|Tarifa del curso publicada|رسوم الدورة المعلنة|Zveřejněná cena kurzu|Yayımlanan kurs ücreti\nsurcharge|Published materials and certification surcharge|Veröffentlichter Aufpreis für Materialien und Zertifizierung|Опубликованная доплата за материалы и сертификацию|Supplément publié pour supports et certification|Opublikowana dopłata za materiały i certyfikat|Supplemento pubblicato per materiali e certificazione|Suplemento publicado de materiales y certificación|الرسوم الإضافية المعلنة للمواد والشهادة|Zveřejněný příplatek za materiály a certifikaci|Yayımlanan eğitim materyali ve sertifika ek ücreti\nconfirm|Confirm applicability before booking.|Gültigkeit vor Buchung bestätigen.|Уточняйте применимость до бронирования.|Confirmer l'applicabilité avant réservation.|Potwierdź zastosowanie przed rezerwacją.|Confermare l'applicabilità prima di prenotare.|Confirmar su aplicación antes de reservar.|تأكد من انطباق الرسوم قبل الحجز.|Potvrďte platnost před rezervací.|Rezervasyondan önce geçerliliğini doğrulayın.\ndays|Days|Tage|Дни|Jours|Dni|Giorni|Días|الأيام|Dny|Gün\ndives|Dives|Tauchgänge|Погружения|Plongées|Nurkowania|Immersioni|Inmersiones|الغوصات|Ponory|Dalış\nadult|Adult|Erwachsener|Взрослый|Adulte|Dorosły|Adulto|Adulto|بالغ|Dospělý|Yetişkin\nchild10|Child under 10|Kind unter 10|Ребёнок до 10 лет|Enfant de moins de 10 ans|Dziecko poniżej 10 lat|Bambino sotto i 10 anni|Niño menor de 10 años|طفل أقل من 10 سنوات|Dítě do 10 let|10 yaş altı çocuk\nchild6|Child under 6|Kind unter 6|Ребёнок до 6 лет|Enfant de moins de 6 ans|Dziecko poniżej 6 lat|Bambino sotto i 6 anni|Niño menor de 6 años|طفل أقل من 6 سنوات|Dítě do 6 let|6 yaş altı çocuk\nnonAdult|Non-diving passenger adult|Erwachsener Begleitgast ohne Tauchen|Взрослый пассажир без погружения|Passager adulte non-plongeur|Dorosły pasażer bez nurkowania|Passeggero adulto non subacqueo|Pasajero adulto sin buceo|مرافق بالغ لا يغوص|Dospělý cestující bez potápění|Dalış yapmayan yetişkin yolcu\nnonChild|Non-diving passenger child under 10|Begleitkind unter 10 ohne Tauchen|Пассажир до 10 лет без погружения|Passager non-plongeur de moins de 10 ans|Pasażer poniżej 10 lat bez nurkowania|Passeggero non subacqueo sotto i 10 anni|Pasajero menor de 10 años sin buceo|مرافق أقل من 10 سنوات لا يغوص|Cestující do 10 let bez potápění|Dalış yapmayan 10 yaş altı yolcu\nfree|Free|Kostenlos|Бесплатно|Gratuit|Bezpłatnie|Gratuito|Gratis|مجانًا|Zdarma|Ücretsiz\ncheck|Check dive|Checktauchgang|Проверочное погружение|Plongée de contrôle|Nurkowanie kontrolne|Immersione di controllo|Buceo de comprobación|غوصة تقييمية|Kontrolní ponor|Kontrol dalışı\nhalf|Half-day boat|Halbtages-Boot|Полдня на лодке|Bateau demi-journée|Pół dnia na łodzi|Barca mezza giornata|Barco medio día|قارب لنصف يوم|Půldenní loď|Yarım günlük tekne\nnight|Night dive|Nachttauchgang|Ночное погружение|Plongée de nuit|Nurkowanie nocne|Immersione notturna|Buceo nocturno|غوص ليلي|Noční ponor|Gece dalışı\nearly|Early morning dive|Früher Morgentauchgang|Раннее утреннее погружение|Plongée matinale|Nurkowanie wczesnym rankiem|Immersione di primo mattino|Buceo temprano|غوص في الصباح الباكر|Brzký ranní ponor|Sabah erken dalış\nreview|Scuba Review|Scuba Review|Повторение навыков дайвинга|Remise à niveau plongée|Odświeżenie umiejętności nurkowania|Ripasso subacqueo|Repaso de buceo|مراجعة مهارات الغوص|Obnovení potápěčských dovedností|Dalış becerilerini tazeleme\n"
+          from pathlib import Path
+          from lxml import html, etree
+          from urllib.parse import urljoin,urlsplit,urlunsplit,parse_qsl,urlencode,unquote
+          from html.parser import HTMLParser
+          from html import escape
+          from copy import deepcopy
+          import re,json,hashlib
+          
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          MARK=Path("js/atlantis-tour-localized-v2.json")
+          def require(ok,msg):
+              if not ok:raise SystemExit(msg)
+          def read(p):return Path(p).read_text(encoding="utf-8-sig")
+          def write(p,s):
+              p=Path(p); p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_text("\n".join(x.rstrip() for x in s.splitlines())+"\n",encoding="utf-8")
+          def j(v):return json.dumps(v,ensure_ascii=False,separators=(",",":"))
+          def rel(l,p):return ("" if l=="en" else l+"/")+p
+          def route(l,p):return PREFIX+rel(l,p)
+          def one(s,old,new):
+              require(s.count(old)==1,"Expected unique source pattern: "+old[:120])
+              return s.replace(old,new,1)
+          def parse(p):return html.fromstring(read(p))
+          def element(parent,tag,text=None,**attrs):
+              el=etree.SubElement(parent,tag,attrib={k.replace("_","-"):str(v) for k,v in attrs.items()})
+              el.text=text
+              return el
+          def serialize(d):return html.tostring(d,encoding="unicode",method="html",doctype="<!DOCTYPE html>")
+          dbfile=Path("js/tours-data.js")
+          db=json.loads(re.search(r"\[.*\]",read(dbfile),re.S).group())
+          by_path={t["href"]:t for t in db}
+          require(len(db)==len(by_path)==49 and set(by_path)=={p.as_posix() for p in Path("tours").glob("*.html")},"Expected the 49 existing tours, without changing the database")
+          if MARK.exists():
+              print("Tour localization already generated; validating instead of overwriting it.")
+              raise SystemExit(0)
+          m=read("js/tour-master.js")
+          translations=json.loads(re.search(r'const translations = (.*?);\n',m).group(1))
+          a=json.loads(re.search(r'const seaContent = (.*?);\n',m).group(1))
+          for z in re.finditer(r'(?m)^\s*seaContent\["([^"]+)"\] = (.*?);\s*$',m): a[z[1]]=json.loads(z[2])
+          for z in re.finditer(r'Object.assign\(seaContent,\s*(.*?)\);',m):a.update(json.loads(z[1]))
+          require(set(a)=={t["id"] for t in db}-{"cairo-day-trip"},"Source translations have changed; check before replacing")
+          cairo={}
+          for row in CAIRO_PSV.splitlines():
+              if not row or row.startswith("#"):continue
+              l,title,summary,*parts=row.split("|")
+              require(len(parts)==8,"Cairo programme row incomplete: "+l)
+              cairo[l]={"title":title,"summary":summary,"parts":parts,"heads":a["giza-pyramids"][l]["heads"]}
+          a["cairo-day-trip"]=cairo
+          require(set(cairo)==set(LANGS),"Missing Cairo language")
+          for id,loc in a.items():
+              require(set(loc)==set(LANGS) and all(len(v["heads"])==5 and len(v["parts"])>=5 and v["title"] and v["summary"] for v in loc.values()),"Incomplete translations: "+id)
+          # Preserve the published age restriction and depth confirmation for Bubble Maker.
+          bubble_summary = dict(zip(LANGS, [
+              "Introductory supervised diving for children aged 8–9. Confirm depth and eligibility before booking.",
+              "Betreutes Schnuppertauchen für Kinder von 8–9 Jahren. Tiefe und Teilnahmevoraussetzungen vor Buchung bestätigen.",
+              "Ознакомительное погружение под присмотром для детей 8–9 лет. Уточните глубину и условия участия до бронирования.",
+              "Initiation à la plongée encadrée pour les enfants de 8 à 9 ans. Confirmez la profondeur et les conditions de participation avant réservation.",
+              "Wstępne nurkowanie pod nadzorem dla dzieci w wieku 8–9 lat. Przed rezerwacją potwierdź głębokość i warunki udziału.",
+              "Prima immersione sotto supervisione per bambini di 8–9 anni. Confermare profondità e requisiti prima della prenotazione.",
+              "Bautismo de buceo supervisado para niños de 8 a 9 años. Confirma profundidad y requisitos antes de reservar.",
+              "غوص تمهيدي تحت الإشراف للأطفال من 8 إلى 9 سنوات. تأكد من العمق وشروط المشاركة قبل الحجز.",
+              "Úvodní potápění pod dohledem pro děti ve věku 8–9 let. Před rezervací potvrďte hloubku a podmínky účasti.",
+              "8–9 yaşındaki çocuklar için gözetimli başlangıç dalışı. Rezervasyondan önce derinliği ve katılım koşullarını doğrulayın."
+          ]))
+          for l in LANGS:a["bubble-maker"][l]["summary"]=bubble_summary[l]
+          labels={}
+          for row in PRICE_PSV.splitlines():
+              if not row or row.startswith("#"):continue
+              k,*vals=row.split("|")
+              require(len(vals)==len(LANGS),"Wrong fee translation row: "+k)
+              labels[k]=dict(zip(LANGS,vals))
+          def tr(l,k): return translations.get(l,{}).get(k,k)
+          ui=json.loads(re.search(r'const ATL_SHELL_UI=(.*?);\n',read("js/atlantis-unified.js")).group(1))
+          category_keys={"islands":"islands","snorkeling":"sea","sea":"sea","diving":"sea","courses":"sea","desert":"desert","water":"water","culture":"culture","city":"culture","private":"private","transfers":"private"}
+          def category(l,t):return ui[l][category_keys[t["category"]]]
+          def title(l,t):
+              v=a[t["id"]][l]["title"]
+              return t["title"] if l=="en" else (t["title"]+" · "+v if t["category"]=="courses" and t["title"].casefold()!=v.casefold() else v)
+          def price(l,t):
+              p=t.get("price")
+              return (tr(l,"From ") if t.get("from") or t.get("fromPrice") else "")+"€"+str(p) if isinstance(p,(int,float)) else tr(l,"Request a quote")
+          def fee_label(l,raw):
+              simple={"Published course fee":"course","Published materials and certification surcharge":"surcharge","Adult":"adult","Child under 10":"child10","Child under 6":"child6","Non-diving passenger adult":"nonAdult","Non-diving passenger child under 10":"nonChild","Check dive":"check","Night dive":"night","Early morning dive":"early"}
+              if raw in simple:return labels[simple[raw]][l]
+              if raw in ("Salem Express","Abu Nuhas","Thistlegorm"):return raw
+              z=re.fullmatch(r"(\d+) days? / (\d+) dives?",raw)
+              if z:return f'{labels["days"][l]}: {z[1]} / {labels["dives"][l]}: {z[2]}'
+              z=re.fullmatch(r"(?:(Half-day boat|Scuba Review), )?(\d+) dives?",raw)
+              if z:return (labels["half" if z[1]=="Half-day boat" else "review"][l]+" · " if z[1] else "")+labels["dives"][l]+": "+z[2]
+              raise SystemExit("Unrecognized published package: "+raw)
+          fee_ids={t["id"] for t in db if t["category"]=="courses"}|{"daily-diving","reef-snorkeling","intro-diving","wreck-trips","special-dives"}
+          # Preserve exactly the fees in the source English pages. No numeric price is invented.
+          fees={}
+          source_media={}
+          roots={}
+          def media_url(v,page):
+              if not v:return None
+              u=urlsplit(urljoin(BASE if v.startswith("assets/") or v=="logo.png" else BASE+page,v))
+              require(u.scheme in ("http","https") and not u.username and not u.password,"Unexpected media: "+v)
+              if u.netloc=="travel-egypt.github.io" and u.path.startswith(PREFIX):
+                  require(Path(unquote(u.path[len(PREFIX):])).is_file(),"Missing media: "+u.path)
+                  return urlunsplit(("","",u.path,u.query,u.fragment))
+              return u.geturl()
+          def unique(values,page):return list(dict.fromkeys(x for v in values if (x:=media_url(v,page))))
+          for page,t in by_path.items():
+              d=parse(page);roots[page]=d
+              old=d.xpath("//main")
+              require(len(old)==1,"Source main not unique: "+page)
+              old=old[0]
+              source_media[t["id"]]=[unique([t.get("image")]+(t["gallery"] if isinstance(t.get("gallery"),list) else old.xpath('.//img/@src')),page),unique([t.get("coverVideo")]+(t["videos"] if isinstance(t.get("videos"),list) else old.xpath('.//video/@src|.//video/source/@src')),page)]
+              if t["id"] not in fee_ids:continue
+              rows=[x.text_content().strip() for x in old.xpath(".//li") if "€" in x.text_content() or x.text_content().strip().endswith(": free")]
+              require(rows,"Missing published fees: "+page)
+              fees[t["id"]]={l:[] for l in LANGS}
+              for raw in rows:
+                  lhs,rhs=raw.split(": ",1)
+                  require(re.fullmatch(r"€\d+(?:; confirm applicability before booking\.)?|free",rhs),"Unexpected fee value: "+raw)
+                  for l in LANGS:
+                      val=labels["free"][l] if rhs=="free" else rhs.replace("; confirm applicability before booking.","; "+labels["confirm"][l])
+                      fees[t["id"]][l].append(raw if l=="en" else fee_label(l,lhs)+": "+val)
+                  if lhs=="Published course fee":require(rhs=="€"+str(t["price"]),"Course fee conflicts with database: "+page)
+          require(len(fees)==22 and sum(len(x["en"]) for x in fees.values())==57,"Published fee inventory changed")
+          # Read the established ten-language common navigation, not a second design.
+          shells={}
+          for l in LANGS:
+              doc=parse(rel(l,"all-tours.html"))
+              sh=doc.xpath('//*[@data-atl-shell]');ft=doc.xpath('//*[@data-atl-footer]')
+              require(len(sh)==len(ft)==1,"Shared layout missing: "+l)
+              shells[l]=(sh[0],ft[0])
+          def shell(l,page):
+              sh,ft=map(deepcopy,shells[l])
+              for x in sh.xpath('.//*[@data-atl-lang]'):
+                  l2=x.get("data-atl-lang");x.set("href",route(l2,page))
+                  if l2==l:x.set("aria-current","page")
+                  else:x.attrib.pop("aria-current",None)
+              for x in sh.xpath('.//*[@aria-current="page" and not(@data-atl-lang)]'):x.attrib.pop("aria-current",None)
+              return sh,ft
+          def metadata(d,l,t):
+              h=d.xpath("//head")[0]
+              for x in h.xpath('./title|./meta[@name="description" or @property="og:title" or @property="og:description" or @property="og:url"]'):
+                  h.remove(x)
+              element(h,"title",title(l,t)+" | Atlantis Tours and Experiences")
+              element(h,"meta",name="description",content=a[t["id"]][l]["summary"])
+              for key,val in {"og:title":title(l,t),"og:description":a[t["id"]][l]["summary"],"og:url":BASE+rel(l,t["href"])}.items():
+                  element(h,"meta",property=key,content=val)
+              element(h,"meta",name="atlantis-tour-localization",content="v2")
+          def static_page(l,t):
+              page=t["href"];loc=a[t["id"]][l];pics,vids=source_media[t["id"]]
+              d=html.Element("html",lang=l,dir="rtl" if l=="ar" else "ltr",attrib={"class":"atl-unified atl-tour"})
+              h=element(d,"head");element(h,"meta",charset="utf-8");element(h,"meta",name="viewport",content="width=device-width,initial-scale=1")
+              for href in (PREFIX+"css/tour-master.css","https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap",PREFIX+"css/atlantis-unified.css"):
+                  element(h,"link",rel="stylesheet",href=href)
+              element(h,"style",".at-static-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.at-static-media img,.at-static-media video{max-width:100%;width:100%;border-radius:12px;object-fit:contain}.at-static-cover{max-width:100%;max-height:420px;width:100%;object-fit:cover;border-radius:16px}.at-static-book{display:block;margin:14px 0;padding:12px;background:#075064;color:white;border-radius:12px;text-align:center}")
+              for src in ("atlantis-unified.js","tours-data.js","tour-master.js"):element(h,"script",src=PREFIX+"js/"+src,defer="defer")
+              b=element(d,"body");sh,ft=shell(l,page);b.append(sh)
+              main=element(b,"main",**{"class":"at-master","data-atl-static":"1"})
+              element(main,"a",tr(l,"← All experiences"),href=route(l,"all-tours.html"))
+              element(main,"div",category(l,t),**{"class":"at-kicker"})
+              element(main,"h1",title(l,t));element(main,"p",loc["summary"])
+              if pics:element(main,"img",src=pics[0],alt=title(l,t),**{"class":"at-static-cover"})
+              layout=element(main,"div",**{"class":"at-layout"})
+              article=element(layout,"article")
+              element(article,"h2",tr(l,"Experience overview"))
+              prog=element(article,"section",**{"class":"at-program"})
+              element(prog,"h2",loc["heads"][0])
+              ol=element(prog,"ol",**{"class":"at-steps"})
+              for step in loc["parts"][:-4]:element(ol,"li",step)
+              for head,part in zip(loc["heads"][1:],loc["parts"][-4:]):
+                  element(prog,"h2",head);element(prog,"p",part)
+              if t["id"] in fees:
+                  fee=element(article,"section",**{"class":"at-program","data-atl-fees":"1"})
+                  element(fee,"h2",labels["prices"][l]);ul=element(fee,"ul",**{"class":"at-steps"})
+                  for row in fees[t["id"]][l]:element(ul,"li",row)
+              for values,kind,key in ((pics[1:],"img","Experience Gallery"),(vids,"video","Experience Videos")):
+                  if values:
+                      element(article,"h2",tr(l,key));grid=element(article,"div",**{"class":"at-static-media"})
+                      for v in values:
+                          if kind=="img":element(grid,"img",src=v,alt=title(l,t),loading="lazy")
+                          else:element(grid,"video",src=v,controls="controls",preload="none",playsinline="playsinline",**({"poster":pics[0]} if pics else {}))
+              booking=element(layout,"aside",**{"class":"at-book"})
+              element(booking,"h2",tr(l,"Your booking"));element(booking,"div",price(l,t),**{"class":"at-price"})
+              element(booking,"small",tr(l,"Price and availability confirmed before booking."))
+              element(booking,"a",ui[l]["book"],href=route(l,"booking.html")+"?"+urlencode({"tour":t["title"]}),**{"class":"at-static-book"})
+              element(booking,"a","WhatsApp",href="https://wa.me/201557745501",**{"class":"at-static-book"})
+              b.append(ft);metadata(d,l,t)
+              return serialize(d)
+          # Prepare all new documents before changing existing files.
+          new_pages={}
+          for page,t in by_path.items():
+              d=roots[page]
+              sh,ft=shell("en",page)
+              old_shell=d.xpath('//*[@data-atl-shell]');old_footer=d.xpath('//*[@data-atl-footer]')
+              require(len(old_shell)==len(old_footer)==1,"Root shell/footer missing: "+page)
+              old_shell[0].getparent().replace(old_shell[0],sh)
+              old_footer[0].getparent().replace(old_footer[0],ft)
+              metadata(d,"en",t)
+              new_pages[page]=serialize(d)
+              for l in LANGS[1:]:
+                  p=rel(l,page)
+                  require(not Path(p).exists(),"Refusing to overwrite an existing translated tour: "+p)
+                  new_pages[p]=static_page(l,t)
+          # URL is the source of language, including backwards-compatible ?lang= links.
+          m=one(m,'  let lang = "en";\n  try { lang = localStorage.getItem("atlantis_lang") || "en"; } catch {}\n  if (lang !== "en" && !translations[lang]) lang = "en";',r'''  const prefix = "/hurghada-vacations/";
+            const current = new URL(location.href);
+            const match = current.pathname.match(/^\/hurghada-vacations\/(?:(de|ru|fr|pl|it|es|ar|cs|tr)\/)?tours\/([^/]+\.html)$/);
+            const lang = match?.[1] || "en";
+            const localeURL = (code,page) => new URL(prefix+(code==="en"?"":code+"/")+page,location.origin);
+            function tourURL(code) {
+              const u=localeURL(code,"tours/"+location.pathname.split("/").pop());
+              const q=new URL(location.href); q.searchParams.delete("lang");
+              u.search=q.search; u.hash=q.hash; return u;
+            }
+            const legacyLang=current.searchParams.get("lang");
+            if(match && (legacyLang==="en" || translations[legacyLang])) {
+              const u=tourURL(legacyLang);
+              if(u.href!==location.href){location.replace(u.href);return;}
+            }
+            try { localStorage.setItem("atlantis_lang",lang);localStorage.setItem("atlantis:lang",JSON.stringify(lang)); } catch {}''')
+          m=one(m,'  const localized = seaContent[t?.id]?.[lang];','  seaContent["cairo-day-trip"] = '+j(cairo)+';\n  for (const [code,summary] of Object.entries('+j(bubble_summary)+')) seaContent["bubble-maker"][code].summary=summary;\n  const feeDetails = '+j(fees)+';\n  const feeHeads = '+j(labels["prices"])+';\n  const categoryLabels = '+j({l:{k:ui[l][v] for k,v in category_keys.items()} for l in LANGS})+';\n  const displayTitle = x => {const v=seaContent[x.id]?.[lang]?.title || x.title;return lang==="en"?x.title:(x.category==="courses" && x.title.toLowerCase()!==v.toLowerCase()?x.title+" · "+v:v);};\n  const localized = seaContent[t?.id]?.[lang];')
+          m=one(m,'document.querySelector(".at-master")','document.querySelector(".at-master:not([data-atl-static])")')
+          m=one(m,'const root = new URL("../", location.href);','const root = new URL(prefix, location.origin);')
+          # Relative legacy media paths refer to the original English tour directory.
+          m=one(m,'          : location.href\n      );','          : new URL("tours/"+filename,root).href\n      );')
+          m=one(m,"new URL('index.html', root).href","localeURL(lang,'index.html').href")
+          m=one(m,"location.reload()}); master.append(language);","location.assign(tourURL(language.value).href)}); master.append(language);")
+          m=one(m,'crumb.href = new URL(\n    "all-tours.html",\n    root\n  ).href;','crumb.href = localeURL(lang,"all-tours.html").href;')
+          m=one(m,'String(t.category || "Experience")\n      .replaceAll("-", " ") +\n      " / Atlantis experiences"','categoryLabels[lang]?.[t.category] || "Atlantis"')
+          m=one(m,'localized?.title || t.title','displayTitle(t)')
+          m=one(m,'big.alt = t.title || "Atlantis experience";','big.alt = displayTitle(t);')
+          m=one(m,'(t.title || "Atlantis") +\n      " — Photo " + (i + 1)','displayTitle(t) + " — " + tr("Open photo ") + (i + 1)')
+          m=one(m,'t.title + " video"','displayTitle(t) + " · " + tr("Experience Videos")')
+          m=one(m,'  // =====================================\n  // FULL PHOTO GALLERY','''  if (lang !== "en" && feeDetails[t.id]?.[lang]) {
+              const section=add(left,"section","at-program");
+              section.setAttribute("data-atl-fees","1");
+              add(section,"h2",null,feeHeads[lang]);
+              const list=add(section,"ul","at-steps");
+              feeDetails[t.id][lang].forEach(row=>add(list,"li",null,row));
+            }
+            if (lang === "en" && t.id === "reef-snorkeling") {
+              const section=add(left,"section","at-program");
+              add(section,"h2",null,feeHeads.en);
+              const list=add(section,"ul","at-steps");
+              feeDetails[t.id].en.forEach(row=>add(list,"li",null,row));
+            }
+          
+            // =====================================
+            // FULL PHOTO GALLERY''')
+          m=one(m,'["bubble-maker", "discover-scuba",','["cairo-day-trip", "bubble-maker", "discover-scuba",')
+          m=one(m,'  old.remove();','  legacy.querySelectorAll("h1").forEach(h=>{const sub=e("h2",h.className,h.textContent);h.replaceWith(sub);});\n  old.remove();')
+          m=one(m,'        x.title\n      );','        displayTitle(x)\n      );')
+          m=one(m,'      a.href = target.href;','      a.href = localeURL(lang,x.href).href;')
+          u=read("js/atlantis-unified.js")
+          u=one(u,' const isTour=currentPath.startsWith("tours/");\n if(isTour){\n  let lang=new URL(location.href).searchParams.get("lang");\n  if(langCodes.includes(lang)){\n   try{localStorage.setItem("atlantis_lang",lang);localStorage.setItem("atlantis:lang",JSON.stringify(lang));}catch{}\n  }\n }',' const isTour=/^(?:(?:de|ru|fr|pl|it|es|ar|cs|tr)\\/)?tours\\//.test(currentPath);')
+          u=one(u,'   const tourSelector=document.querySelector(".at-language");\n   if(tourSelector){tourSelector.addEventListener("change",e=>{const u=new URL(location.href);u.searchParams.set("lang",e.target.value);history.replaceState(null,"",u.href)},true);}','')
+          # Patch real anchors without touching JS or HTML stored in strings.
+          class Scan(HTMLParser):
+              def __init__(self,s):
+                  super().__init__(convert_charrefs=True);self.s=s;self.offsets=[0]+[x.end() for x in re.finditer("\n",s)];self.anchors=[];self.base=None;self.lang=None;self.feed(s);self.close()
+              def handle_starttag(self,tag,attrs):
+                  attrs=dict(attrs)
+                  if tag=="html":self.lang=attrs.get("lang")
+                  if tag=="base" and self.base is None:self.base=attrs.get("href")
+                  if tag=="a" and attrs.get("href"):
+                      line,col=self.getpos();start=self.offsets[line-1]+col;raw=self.get_starttag_text();self.anchors.append((attrs,start,start+len(raw),raw))
+              handle_startendtag=handle_starttag
+          def local_tour_link(href,base,l,explicit=None):
+              x=urlsplit(urljoin(base,href))
+              if x.netloc!="travel-egypt.github.io" or not x.path.startswith(PREFIX):return None
+              p=unquote(x.path[len(PREFIX):])
+              parts=p.split("/")
+              pathlang=parts.pop(0) if parts[0] in LANGS else "en"
+              key="/".join(parts)
+              if key not in by_path:return None
+              q=parse_qsl(x.query,keep_blank_values=True)
+              qlang=next((v for k,v in q if k=="lang" and v in LANGS),None)
+              chosen=explicit if explicit in LANGS else qlang or (pathlang if pathlang!="en" else l)
+              return urlunsplit(("","",route(chosen,key),urlencode([(k,v) for k,v in q if k!="lang"]),x.fragment))
+          def patch_links(src,path):
+              scan=Scan(src);l=scan.lang if scan.lang in LANGS else "en"
+              base=urljoin(BASE+path,scan.base) if scan.base else BASE+path
+              for attrs,start,end,raw in reversed(scan.anchors):
+                  href=local_tour_link(attrs["href"],base,l,attrs.get("hreflang") or attrs.get("data-atl-lang"))
+                  if href is None:continue
+                  new=re.sub(r'''(?is)(\bhref\s*=\s*)(?:"[^"]*"|'[^']*'|[^\s>]+)''',lambda x:x[1]+'"'+escape(href,quote=True)+'"',raw,count=1)
+                  src=src[:start]+new+src[end:]
+              return src
+          all_html={p.as_posix():read(p) for p in Path(".").rglob("*.html") if ".git" not in p.parts and not re.fullmatch(r"google[0-9a-f]+\.html",p.name)}
+          all_html.update(new_pages)
+          for l in LANGS:
+              p=rel(l,"all-tours.html")
+              all_html[p]=one(all_html[p],"const catalogTourHref=x=>x.href+(lang==='en'?'':'?lang='+lang);","const catalogTourHref=x=>'/hurghada-vacations/'+(lang==='en'?'':lang+'/')+x.href;")
+              p=rel(l,"offers.html")
+              all_html[p]=one(all_html[p],'a.href="/hurghada-vacations/"+t.href+(ATL_OFFER_LANG==="en"?"":"?lang="+ATL_OFFER_LANG);','a.href="/hurghada-vacations/"+(ATL_OFFER_LANG==="en"?"":ATL_OFFER_LANG+"/")+t.href;')
+          cs=read("js/atlantis-companion-locales.js")
+          comp=re.search(r"const ATL_COMPANION_I18N=(.*);",cs)
+          co=json.loads(comp[1])
+          for l,v in co.items():
+              for spot in v["spots"]:
+                  next_link=local_tour_link(spot["tourUrl"],BASE,l)
+                  require(next_link,"Unknown Companion tour link")
+                  spot["tourUrl"]=next_link
+          cs=cs[:comp.start(1)]+j(co)+cs[comp.end(1):]
+          sw=read("service-worker.js")
+          sw,count=re.subn(r'(?m)^(const CACHE\s*=\s*)[\'"][^\'"]+[\'"]',r"\1'atlantis-site-tours-v2'",sw,count=1)
+          require(count==1,"Service worker cache name not found")
+          for p,src in all_html.items():
+              updated=patch_links(src,p)
+              if not Path(p).exists() or updated!=read(p):write(p,updated)
+          write("js/tour-master.js",m);write("js/atlantis-unified.js",u)
+          write("js/atlantis-companion-locales.js",cs);write("service-worker.js",sw)
+          write(MARK,j({"version":2,"languages":LANGS,"tours":len(db),"localizedPages":441,"databaseSha256":hashlib.sha256(dbfile.read_bytes()).hexdigest(),"fees":fees,"media":source_media}))
+          print("Generated 441 localized tour pages, preserved 49 English source pages, 57 published fee rows, and all existing database prices.")
+          ATL_TOUR_PY
+      - name: Synchronize multilingual routes, canonicals and sitemap
+        shell: bash
+        run: |
+          python3 - <<'ATL_SEO_PY'
+          """Atlantis — synchronize actual public pages, multilingual metadata and sitemap.
+          Writes only HTML metadata/navigation, sitemap.xml and the marked route data in js/main.js.
+          No prices, tour content, JavaScript application logic, media or credentials are edited.
+          Run from the repository root. Python standard library only.
+          """
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin,urlsplit,unquote,quote
+          import re,json,html,sys
+          import xml.etree.ElementTree as ET
+          
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS=["en","de","ru","fr","pl","it","es","ar","cs","tr"]
+          NAMES=["English","Deutsch","Русский","Français","Polski","Italiano","Español","العربية","Čeština","Türkçe"]
+          LANG_LABELS={s.lower():l for l,s in zip(LANGS,NAMES)}|{l:l for l in LANGS}
+          COMMON=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html",
+                  "hurghada-price-guide.html","features/hurghada-live.html","features/pocket-guide.html",
+                  "features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          INTERNAL=["404.html","admin.html","management-studio.html","studio.html","hurghada (1).html"]
+          NS="http://www.sitemaps.org/schemas/sitemap/0.9"
+          XHTML="http://www.w3.org/1999/xhtml"
+          ET.register_namespace("",NS); ET.register_namespace("xhtml",XHTML)
+          BEGIN="<!-- ATLANTIS SEO BEGIN -->"
+          END="<!-- ATLANTIS SEO END -->"
+          BLOCK=re.compile(r"\n?"+re.escape(BEGIN)+r"[\s\S]*?"+re.escape(END)+r"\n?")
+          ROUTE_RE=re.compile(r"(/\* ATLANTIS_ROUTES_BEGIN \*/)[\s\S]*?(/\* ATLANTIS_ROUTES_END \*/)")
+          warnings=[]
+          changed=[]
+          def read(p):
+              return (ROOT/p).read_bytes().decode("utf-8-sig")
+          def write(p,content):
+              old=ROOT/p
+              data=('\n'.join(line.rstrip() for line in content.splitlines())+'\n').encode('utf-8')
+              if old.is_file() and old.read_bytes()==data:return
+              old.parent.mkdir(parents=True,exist_ok=True)
+              old.write_bytes(data)
+              changed.append(str(p))
+          def page_url(p):
+              return BASE+quote(p,safe="/-._~")
+          def path_for(key,lang):
+              if key=="atlantis-assistant/assistant.html":
+                  return "atlantis-assistant/assistant"+("" if lang=="en" else "-"+lang)+".html"
+              return ("" if lang=="en" else lang+"/")+key
+          
+          class Scan(HTMLParser):
+              def __init__(self,source):
+                  super().__init__(convert_charrefs=True)
+                  self.src=source
+                  self.offsets=[0]+[m.end() for m in re.finditer('\n',source)]
+                  self.tags=[]
+                  self.head=None; self.head_end=None
+                  self.html_attrs={}
+                  self.feed(source);self.close()
+              def position(self):
+                  line,col=self.getpos()
+                  return self.offsets[line-1]+col
+              def handle_starttag(self,tag,attrs):
+                  start=self.position()
+                  raw=self.get_starttag_text() or ""
+                  attrs=dict(attrs)
+                  self.tags.append((tag,attrs,start,start+len(raw),raw))
+                  if tag=="html":self.html_attrs=attrs
+                  if tag=="head" and self.head is None:self.head=start
+              def handle_startendtag(self,tag,attrs):
+                  self.handle_starttag(tag,attrs)
+              def handle_endtag(self,tag):
+                  if tag=="head" and self.head_end is None:self.head_end=self.position()
+              def meta_robots(self):
+                  return [t for t in self.tags if t[0]=="meta" and (t[1].get("name") or "").lower() in {"robots","googlebot"} and self.head is not None and self.head<=t[2]<(self.head_end or -1)]
+              def noindex(self):
+                  return any("noindex" in (t[1].get("content") or "").lower() for t in self.meta_robots())
+          
+          def group_scan():
+              keys=list(COMMON)+["atlantis-assistant/assistant.html"]
+              for l in LANGS:
+                  root=ROOT/("" if l=="en" else l)/"tours"
+                  if root.is_dir():
+                      for p in sorted(root.glob("*.html")):
+                          if p.is_file():
+                              key="tours/"+p.name
+                              if key not in keys:keys.append(key)
+              groups={}
+              for key in keys:
+                  variants={}
+                  for l in LANGS:
+                      p=path_for(key,l)
+                      if not (ROOT/p).is_file():continue
+                      try:
+                          doc=Scan(read(p))
+                          if doc.head is None or doc.head_end is None or doc.noindex():
+                              warnings.append(f"Excluded (missing head or noindex): {p}");continue
+                          declared=(doc.html_attrs.get("lang") or "").lower().split("-")[0]
+                          if declared and declared!=l:
+                              warnings.append(f"Language label differs from URL; inspect the page content: {p} ({declared})")
+                              # Keep out of the language cluster until the page has been checked.
+                              continue
+                          variants[l]=p
+                      except (UnicodeError,ValueError) as e:
+                          warnings.append(f"Unreadable page: {p}: {e}")
+                  if variants:groups[key]=variants
+              return groups
+          
+          def variants_for_sitemap(groups):
+              root=ET.Element(f"{{{NS}}}urlset")
+              for group in groups.values():
+                  for path in group.values():
+                      row=ET.SubElement(root,f"{{{NS}}}url")
+                      ET.SubElement(row,f"{{{NS}}}loc").text=page_url(path)
+                      if len(group)>1:
+                          for l,p in group.items():
+                              ET.SubElement(row,f"{{{XHTML}}}link",{"rel":"alternate","hreflang":l,"href":page_url(p)})
+                          if "en" in group:
+                              ET.SubElement(row,f"{{{XHTML}}}link",{"rel":"alternate","hreflang":"x-default","href":page_url(group["en"])})
+              ET.indent(root,space="  ")
+              return '<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(root,encoding="unicode",short_empty_elements=True)+"\n"
+          
+          def apply_edits(source,edits):
+              for a,b,value in sorted(edits,key=lambda t:t[0],reverse=True):
+                  source=source[:a]+value+source[b:]
+              return source
+          
+          def patch_head(source,path,lang,group):
+              source=BLOCK.sub("",source)
+              scan=Scan(source)
+              if scan.head is None or scan.head_end is None:return source
+              # Merge adjoining metadata tags before removing them; otherwise multiple
+              # tags on one line can leave a line containing only indentation.
+              ranges=[]
+              for tag,attrs,a,b,raw in scan.tags:
+                  if tag!="link" or not scan.head<=a<scan.head_end:continue
+                  rel=(attrs.get("rel") or "").lower().split()
+                  if "canonical" in rel or ("alternate" in rel and attrs.get("hreflang")):
+                      if ranges and not source[ranges[-1][1]:a].strip():
+                          ranges[-1]=(ranges[-1][0],b)
+                      else:
+                          ranges.append((a,b))
+              edits=[]
+              for a,b in ranges:
+                  next_line=source.find("\n",b)
+                  if next_line>=0 and not source[b:next_line].strip():
+                      line_start=source.rfind("\n",0,a)+1
+                      if not source[line_start:a].strip():
+                          edits.append((line_start,next_line+1,""))
+                      else:
+                          # A tag removed at the end of a line must not leave spaces.
+                          while a>line_start and source[a-1] in " \t":a-=1
+                          edits.append((a,next_line,""))
+                  else:
+                      edits.append((a,b,""))
+              # Do not change title, description, structured data, script or style.
+              lines=[BEGIN,f'<link rel="canonical" href="{html.escape(page_url(path),quote=True)}">']
+              if len(group)>1:
+                  for l,p in group.items():
+                      lines.append(f'<link rel="alternate" hreflang="{l}" href="{html.escape(page_url(p),quote=True)}">')
+                  if "en" in group:
+                      lines.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(group["en"])}">')
+              lines.append(END)
+              # Insert before the indentation of </head>, not after it. Inserting
+              # after the indentation creates a trailing-whitespace-only line.
+              pos=scan.head_end
+              while pos>scan.head and source[pos-1] in " \t":pos-=1
+              prefix="\n"
+              edits.append((pos,pos,prefix+"\n".join(lines)+"\n"))
+              return apply_edits(source,edits)
+          
+          HREF=re.compile(r'''(?i)(?<![\w:-])href\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)''')
+          TAG_RE=re.compile(r"<[^>]*>")
+          def to_site_path(url):
+              if url.netloc!="travel-egypt.github.io" or not url.path.startswith(PREFIX):return None
+              path=unquote(url.path[len(PREFIX):])
+              if not path:return "index.html"
+              if path.endswith("/"):path+="index.html"
+              return path
+          def target_info(path,groups,paths):
+              if path in paths:return paths[path]
+              if not path:return None
+              parts=path.split("/")
+              lang="en"
+              while parts and parts[0] in LANGS:
+                  lang=parts.pop(0)
+              key="/".join(parts) or "index.html"
+              if key in groups:return key,lang
+              if len(parts)>1 and parts[-1] in groups:return parts[-1],lang
+              if "features" in parts:
+                  k="/".join(parts[parts.index("features"):])
+                  if k in groups:return k,lang
+              return None
+          def patch_links(source,path,lang,groups,paths):
+              scan=Scan(source);edits=[]
+              doc_base=page_url(path)
+              for tag,a,start,end,raw in scan.tags:
+                  if tag=="base" and a.get("href") and scan.head is not None and scan.head<=start<(scan.head_end or -1):
+                      try:doc_base=urljoin(doc_base,a["href"])
+                      except ValueError:pass
+                      break
+              for tag,a,start,end,raw in scan.tags:
+                  if tag!="a" or a.get("download") is not None:continue
+                  href=a.get("href")
+                  if not href:continue
+                  # A <base href> pointing at the site root makes fragment-only anchors
+                  # (e.g. #islands) navigate away from localized documents. Use the
+                  # current page path for real, existing fragment targets only.
+                  if href.startswith("#"):
+                      if len(href)>1 and urlsplit(doc_base).path!=urlsplit(page_url(path)).path:
+                          fragment=unquote(href[1:])
+                          has_target=any(attrs.get("id")==fragment or (t=="a" and attrs.get("name")==fragment) for t,attrs,_,_,_ in scan.tags)
+                          if has_target:
+                              local_url=PREFIX+quote(path,safe="/-._~")+href
+                              newraw=HREF.sub(lambda _: 'href="'+html.escape(local_url,quote=True)+'"',raw,count=1)
+                              if newraw!=raw:edits.append((start,end,newraw))
+                      continue
+                  if href.startswith(("mailto:","tel:","javascript:","data:")):continue
+                  try:target=urlsplit(urljoin(doc_base,href))
+                  except ValueError:continue
+                  dest=to_site_path(target)
+                  if dest is not None and dest.startswith("tours/") and a.get("data-atl-lang") and target.query.startswith("lang="):
+                      continue  # one real URL with the tour runtime language switch
+                  if dest is None:continue
+                  info=target_info(dest,groups,paths)
+                  if not info:
+                      if dest.lower().endswith(".html") and not (ROOT/dest).is_file():
+                          warnings.append(f"Unresolved link: {path} -> {dest}")
+                      continue
+                  key,original_lang=info
+                  explicit=(a.get("hreflang") or a.get("data-lang") or "").lower()
+                  if explicit not in LANGS:
+                      # A compact language switch anchor must retain its chosen language.
+                      close=source.lower().find("</a",end,min(len(source),end+500))
+                      label=html.unescape(TAG_RE.sub("",source[end:close])).strip().lower() if close>=0 else ""
+                      explicit=LANG_LABELS.get(label,"")
+                  group=groups[key]
+                  if explicit and explicit not in group:
+                      warnings.append(f"Missing language switch file: {path} -> {dest}")
+                      continue
+                  chosen=explicit or (original_lang if original_lang!="en" and original_lang!=lang and dest in paths else lang)
+                  newpath=group.get(chosen) or group.get("en") or next(iter(group.values()))
+                  if dest==newpath:continue
+                  newurl=PREFIX+quote(newpath,safe="/-._~")+("?" + target.query if target.query else "")+("#"+target.fragment if target.fragment else "")
+                  newraw=HREF.sub(lambda _: 'href="'+html.escape(newurl,quote=True)+'"',raw,count=1)
+                  if newraw!=raw:edits.append((start,end,newraw))
+              return apply_edits(source,edits)
+          
+          def patch_internal(path):
+              if not (ROOT/path).is_file():return
+              src=read(path);sc=Scan(src)
+              if sc.head_end is None or sc.noindex():return
+              # Keep internal utilities out of search without restricting their use.
+              write(path,src[:sc.head_end]+'\n<meta name="robots" content="noindex,follow">\n'+src[sc.head_end:])
+          
+          def run():
+              groups=group_scan()
+              if len(groups.get("index.html",{}))<2:
+                  raise SystemExit("Not running: multiple localized homepages must exist.")
+              paths={p:(key,l) for key,vs in groups.items() for l,p in vs.items()}
+              for key,variants in groups.items():
+                  if key in COMMON and key not in ["price-list.html","offers.html","atlantis-companion.html"]:
+                      missing=[l for l in LANGS if l not in variants]
+                      if missing:warnings.append(f"{key} missing locales: {', '.join(missing)}")
+                  for lang,path in variants.items():
+                      src=read(path)
+                      src=patch_head(src,path,lang,variants)
+                      src=patch_links(src,path,lang,groups,paths)
+                      write(path,src)
+              for p in INTERNAL:patch_internal(p)
+              write("sitemap.xml",variants_for_sitemap(groups))
+              main=ROOT/"js/main.js"
+              if main.is_file():
+                  old=read("js/main.js")
+                  if ROUTE_RE.search(old):
+                      data=json.dumps(groups,ensure_ascii=False,separators=(",",":"))
+                      new=ROUTE_RE.sub(lambda m:m[1]+data+m[2],old,count=1)
+                      write("js/main.js",new)
+                  else:warnings.append("Navigation V2 not installed: paste the supplied js/main.js first.")
+              print(f"Indexable files in sitemap: {len(paths)}")
+              print(f"Changed files: {len(changed)}")
+              for line in sorted(set(warnings)):print("NOTICE:",line)
+              for p in changed:print("UPDATED:",p)
+              return groups
+          
+          if __name__=="__main__":run()
+          ATL_SEO_PY
+      - name: Validate all 490 tour URLs, fees, media and booking links
+        shell: bash
+        run: |
+          python3 - <<'ATL_TOUR_VALIDATE'
+          from pathlib import Path
+          from lxml import html
+          from urllib.parse import urlsplit,urljoin
+          import json,re,hashlib,subprocess,xml.etree.ElementTree as ET
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          def req(ok,msg):
+              if not ok:raise SystemExit(msg)
+          def read(p):return Path(p).read_text(encoding="utf-8")
+          def rel(l,p):return ("" if l=="en" else l+"/")+p
+          db=json.loads(re.search(r"\[.*\]",read("js/tours-data.js"),re.S).group())
+          mark=json.loads(read("js/atlantis-tour-localized-v2.json"))
+          req(hashlib.sha256(Path("js/tours-data.js").read_bytes()).hexdigest()==mark["databaseSha256"],"Database unexpectedly changed")
+          req(len(db)==49 and len(mark["fees"])==22,"Tour/fee inventory changed")
+          req(sum(len(z["en"]) for z in mark["fees"].values())==57,"Wrong package count")
+          m=read("js/tour-master.js")
+          tr=json.loads(re.search(r'const translations = (.*?);\n',m).group(1))
+          def label(l,k):return tr.get(l,{}).get(k,k)
+          routes=json.loads(re.search(r'/\* ATLANTIS_ROUTES_BEGIN \*/(.*?)/\* ATLANTIS_ROUTES_END \*/',read("js/main.js")).group(1))
+          urls={x.text for x in ET.parse("sitemap.xml").findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          req(len(urls)==630,"Expected 630 indexable URLs")
+          for l in LANGS:
+              folder=Path(rel(l,"tours"))
+              req({p.name for p in folder.glob("*.html")}=={Path(t["href"]).name for t in db},"Missing/extra pages: "+l)
+              for t in db:
+                  p=rel(l,t["href"]);d=html.fromstring(read(p));root=d.xpath("//main")[0]
+                  req(d.get("lang")==l and d.get("dir")==("rtl" if l=="ar" else "ltr"),"Wrong language: "+p)
+                  req(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Wrong canonical: "+p)
+                  expected={l2:BASE+rel(l2,t["href"]) for l2 in LANGS}
+                  expected["x-default"]=BASE+t["href"]
+                  req({e.get("hreflang"):e.get("href") for e in d.xpath('//link[@rel="alternate" and @hreflang]')}==expected,"Incomplete alternate cluster: "+p)
+                  req(BASE+p in urls and routes[t["href"]][l]==p,"Sitemap/routes missing: "+p)
+                  req(len(d.xpath('//*[@data-atl-shell]'))==len(d.xpath('//*[@data-atl-footer]'))==1,"Shell mismatch: "+p)
+                  links=d.xpath('//*[@data-atl-shell]//*[@data-atl-lang]')
+                  req(len(links)==10 and {e.get("data-atl-lang"):e.get("href") for e in links}=={l2:PREFIX+rel(l2,t["href"]) for l2 in LANGS},"Invalid language switch: "+p)
+                  req([e.get("data-atl-lang") for e in links if e.get("aria-current")=="page"]==[l],"Active language incorrect: "+p)
+                  req(bool(d.xpath('//meta[@name="description"]/@content')),"Description missing: "+p)
+                  if l=="en":
+                      original=subprocess.run(["git","show","HEAD:"+p],capture_output=True,text=True)
+                      if original.returncode==0:
+                          old=html.fromstring(original.stdout).xpath("//main")[0]
+                          req(" ".join(old.text_content().split())==" ".join(root.text_content().split()),"Original English content lost: "+p)
+                      continue
+                  req(root.get("data-atl-static")=="1" and len(root.xpath(".//h1"))==1,"Static content missing: "+p)
+                  req(len(root.xpath('.//section[contains(@class,"at-program")][not(@data-atl-fees)]/h2'))==5 and bool(root.xpath(".//ol/li")),"Programme incomplete: "+p)
+                  value=t.get("price")
+                  expected=(label(l,"From ") if t.get("from") or t.get("fromPrice") else "")+"€"+str(value) if isinstance(value,(int,float)) else label(l,"Request a quote")
+                  req(root.xpath('.//*[@class="at-price"]')[0].text_content()==expected,"Customer price mismatch: "+p)
+                  req(root.xpath(".//img/@src")==mark["media"][t["id"]][0] and root.xpath(".//video/@src")==mark["media"][t["id"]][1],"Media list mismatch: "+p)
+                  fee=mark["fees"].get(t["id"],{})
+                  if fee:
+                      rows=[e.text_content() for e in root.xpath('.//*[@data-atl-fees]//li')]
+                      req(rows==fee[l],"Fee row mismatch: "+p)
+                      req([re.findall(r"€\d+",x) for x in rows]==[re.findall(r"€\d+",x) for x in fee["en"]],"Published numbers changed: "+p)
+                  req(any(x.startswith(PREFIX+rel(l,"booking.html")+"?tour=") for x in root.xpath(".//a/@href")),"Booking link missing: "+p)
+                  req("https://wa.me/201557745501" in root.xpath(".//a/@href"),"WhatsApp missing: "+p)
+              c=html.fromstring(read(rel(l,"all-tours.html")))
+              card_links=c.xpath('//*[@id="tourGrid"]/article//a/@href')
+              actual={urlsplit(urljoin(BASE+rel(l,"all-tours.html"),href)).path for href in card_links}
+              req({PREFIX+rel(l,t["href"]) for t in db}.issubset(actual),"Static catalog destinations incomplete: "+l)
+              req("const catalogTourHref=x=>'/hurghada-vacations/'+(lang==='en'?'':lang+'/')+x.href;" in read(rel(l,"all-tours.html")),"Catalog runtime route not upgraded: "+l)
+              prices=html.fromstring(read(rel(l,"price-list.html")))
+              req({urlsplit(urljoin(BASE+rel(l,"price-list.html"),a.get("href"))).path for a in prices.xpath('//a[@data-tour-id]')}=={PREFIX+rel(l,t["href"]) for t in db},"Price list links mismatch: "+l)
+              req('a.href="/hurghada-vacations/"+(ATL_OFFER_LANG==="en"?"":ATL_OFFER_LANG+"/")+t.href;' in read(rel(l,"offers.html")),"Offer links stale: "+l)
+          comp=json.loads(re.search(r"const ATL_COMPANION_I18N=(.*);",read("js/atlantis-companion-locales.js")).group(1))
+          for l in LANGS:
+              for s in comp[l]["spots"]:
+                  req(s["tourUrl"].startswith(PREFIX+rel(l,"tours/")) and "lang=" not in s["tourUrl"],"Companion route stale: "+l)
+          subprocess.run(["node","--check","js/tour-master.js"],check=True)
+          print("PASS: 49 tours × 10 languages = 490 independent tour URLs; 441 static translations, 57 fee lines, 630 sitemap URLs, original English text, exact media, correct localized links and booking.")
+          ATL_TOUR_VALIDATE
+      - name: Validate entire site, existing tools and JavaScript
+        shell: bash
+        run: |
+          python3 - <<'ATL_SITE_VALIDATE'
+          from pathlib import Path
+          from lxml import html
+          from urllib.parse import urljoin, urlsplit, unquote
+          import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          def path(l,key):return ("" if l=="en" else l+"/")+key
+          def parse(p):return html.fromstring(Path(p).read_bytes())
+          def require(ok,message):
+              if not ok:raise SystemExit(message)
+          def db_json(text):return json.loads(re.search(r"\[.*\]",text,re.S).group())
+          db=db_json(Path("js/tours-data.js").read_text())
+          actual={"tours/"+p.name for p in Path("tours").glob("*.html")}
+          require(len(db)==len(actual)==len({x["id"] for x in db})==len({x["href"] for x in db}),"Tour database is not unique or does not match actual pages")
+          require({x["href"] for x in db}==actual,"Tour database hrefs differ from actual tour pages")
+          # Compare against original committed numeric prices and price qualifiers where available.
+          original=subprocess.run(["git","show","HEAD:js/tours-data.js"],capture_output=True,text=True)
+          if original.returncode==0:
+              before={x["id"]:x for x in db_json(original.stdout)}
+              for x in db:
+                  if x["id"] in before:
+                      for k in ("price","from","fromPrice"):
+                          require(x.get(k)==before[x["id"]].get(k),f"Existing price changed: {x['id']} {k}")
+          for l in LANGS:
+              for key in FAMILIES:
+                  p=path(l,key);d=parse(p)
+                  require(d.get("lang")==l,"Wrong language: "+p)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Bad canonical: "+p)
+                  alternates=set(d.xpath('//link[@rel="alternate"]/@hreflang'))
+                  require(set(LANGS).issubset(alternates),"Missing language alternates: "+p)
+                  if key!="index.html":
+                      require(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Duplicate or missing unified navigation: "+p)
+              d=parse(path(l,"all-tours.html"))
+              require(len(d.xpath('//*[@id="tourGrid"]/article'))==len(db),"Catalog cards missing: "+l)
+              d=parse(path(l,"booking.html"))
+              opts=d.xpath('//*[@id="tour"]/option[@data-atl-tour]')
+              require(len(opts)==len(db) and {o.get('data-atl-tour') for o in opts}=={x["id"] for x in db},"Booking tour options missing: "+l)
+              require(all(json.loads(o.get("data-aliases")) for o in opts),"Missing booking aliases: "+l)
+              d=parse(path(l,"price-list.html"))
+              require(len(d.xpath('//section[contains(@class,"menu-section")]//li'))==len(db),"Price list items missing: "+l)
+              require({a.get("data-tour-id") for a in d.xpath('//a[@data-tour-id]')}=={x["id"] for x in db},"Price List has wrong items: "+l)
+              d=parse(path(l,"offers.html"))
+              script=next((e.text for e in d.xpath('//script[not(@src)]') if "const ATL_PACKAGES=" in (e.text or "")),None)
+              require(script and len(json.loads(re.search(r'const ATL_PACKAGES=(.*?);\n',script).group(1)))==8,"Offer package list invalid: "+l)
+          require("const PAGE_LANG =" in Path("hurghada-price-guide.html").read_text(),"English Price Guide still legacy")
+          require(not re.search(r'getElementById\("lang(?:FR|EN)"\)\.classList',Path("fr/features/pocket-guide.html").read_text()),"French Pocket Guide missing null check")
+          # Companion pages: static metadata, complete switcher, correct locale links, assets.
+          locale_source=Path("js/atlantis-companion-locales.js").read_text()
+          companion=json.loads(re.search(r"const ATL_COMPANION_I18N=(.*);",locale_source).group(1))
+          require(set(companion)==set(LANGS),"Missing companion locale")
+          for l in LANGS:
+              p=path(l,"atlantis-companion.html");d=parse(p);data=companion[l]
+              require(set(data)==set(companion["en"]),"Incomplete companion dictionary: "+l)
+              require([q["ans"] for q in data["quiz"]]==[1,0,1,0],"Quiz answers changed: "+l)
+              require(len(data["spots"])==5 and len(data["packItems"])==5 and [len(data["options"][s]) for s in ["morning","afternoon","evening"]]==[6,6,5],"Companion data incomplete: "+l)
+              require(d.get("dir")==("rtl" if l=="ar" else "ltr"),"Wrong companion direction: "+l)
+              require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
+              require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
+              for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
+                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+              h=parse(path(l,"index.html"))
+              require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
+              require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
+          
+          # Validate the published sitemap, all internal file references, unique IDs and syntax.
+          xml=ET.parse("sitemap.xml");urls={e.text for e in xml.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          require(all(BASE+path(l,f) in urls for l in LANGS for f in FAMILIES),"Sitemap missing translated pages")
+          checked=0;js_count=0;errors=[]
+          with tempfile.TemporaryDirectory() as td:
+              scriptfile=Path(td)/"check.js"
+              for p in sorted(ROOT.rglob("*.html")):
+                  if ".git" in p.parts:continue
+                  name=p.relative_to(ROOT).as_posix()
+                  # Search Console verification is plain text, not a web page.
+                  if re.fullmatch(r"google[0-9a-f]+\.html",name):continue
+                  d=parse(p);checked+=1
+                  ids=d.xpath('//*[@id]/@id')
+                  if len(ids)!=len(set(ids)):errors.append(f"Duplicate ID in {name}")
+                  base=BASE+name
+                  if d.xpath('//base/@href'):base=urljoin(base,d.xpath('//base/@href')[0])
+                  for e in d.xpath('//*[@href or @src]'):
+                      v=e.get("src") if e.get("src") is not None else e.get("href")
+                      if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
+                      u=urlsplit(urljoin(base,v))
+                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
+                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if not target or target.endswith("/"):target+="index.html"
+                      if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
+                  for i,e in enumerate(d.xpath('//script[not(@src)]')):
+                      typ=e.get("type")
+                      if typ and typ.lower() not in ("text/javascript","application/javascript","module"):continue
+                      scriptfile.write_text(e.text or "",encoding="utf-8")
+                      res=subprocess.run(["node","--check",str(scriptfile)],capture_output=True,text=True)
+                      if res.returncode:errors.append(f"JavaScript syntax: {name}, script {i}: {res.stderr[-200:]}")
+                      js_count+=1
+              for f in ["js/main.js","js/tours-data.js","js/atlantis-catalog-locales.js","js/atlantis-unified.js","service-worker.js","js/atlantis-companion-locales.js","js/atlantis-companion.js"]:
+                  res=subprocess.run(["node","--check",f],capture_output=True,text=True)
+                  if res.returncode:errors.append("JavaScript syntax: "+f)
+                  js_count+=1
+          require(not errors,"\n".join(errors[:30]))
+          print(f"PASS: {checked} HTML files, {len(urls)} sitemap URLs, {js_count} JavaScript syntax checks, 10 languages, {len(db)} real tours, booking/catalog/price-list agreement. No broken static file links or duplicate IDs.")
+          ATL_SITE_VALIDATE
+      - name: Test real tour language switching, booking and old links
+        shell: bash
+        run: |
+          node - <<'ATL_TOUR_RUNTIME'
+          const fs=require("fs"),vm=require("vm"),assert=require("assert");
+          const masterSource=fs.readFileSync("js/tour-master.js","utf8");
+          const dbSource=fs.readFileSync("js/tours-data.js","utf8");
+          const marker=JSON.parse(fs.readFileSync("js/atlantis-tour-localized-v2.json","utf8"));
+          const database={window:{}};vm.runInNewContext(dbSource,database);
+          const db=database.window.ATLANTIS_TOURS;
+          const script=new vm.Script(masterSource);
+          const prefix="/hurghada-vacations/";
+          const base="https://travel-egypt.github.io";
+          const localePath=(lang,path)=>prefix+(lang==="en"?"":lang+"/")+path;
+          const flat=n=>[n,...n.children.flatMap(flat)];
+          let current;
+          function node(tag="div",text=""){
+           const ev={};let cls="",val="",parent=null;
+           const n={tagName:tag.toUpperCase(),children:[],attrs:{},textContent:text,hidden:false,style:{setProperty(){}},parent:null,
+           get className(){return cls},set className(x){cls=x},
+           get firstChild(){return n.children[0]||null},
+           get options(){return n.children},
+           get selectedOptions(){return n.children.filter(x=>x.value===n.value)},
+           get value(){return val},set value(x){val=String(x)},
+           classList:{add(x){if(!this.contains(x))cls=(cls+" "+x).trim()},remove(x){cls=cls.split(" ").filter(k=>k!==x).join(" ")},contains(x){return cls.split(" ").includes(x)},toggle(x){this.contains(x)?this.remove(x):this.add(x)}},
+           setAttribute(k,v){n.attrs[k]=String(v)},getAttribute(k){return n.attrs[k]??n[k]??null},removeAttribute(k){delete n.attrs[k]},
+           addEventListener(k,f){(ev[k]??=[]).push(f)},emit(k){for(const f of ev[k]||[])f({target:n,preventDefault(){}})},
+           add(x){n.append(x);if(!val)val=x.value},
+           append(...xs){for(const x of xs){x.remove();x.parent=n;n.children.push(x)}},
+           prepend(x){x.remove();x.parent=n;n.children.unshift(x)},
+           replaceChildren(){for(const x of n.children)x.parent=null;n.children=[];if(tag==="select")val=""},
+           before(x){if(n.parent){x.remove();x.parent=n.parent;n.parent.children.splice(n.parent.children.indexOf(n),0,x)}},
+           remove(){if(n.parent){const pp=n.parent;pp.children=pp.children.filter(x=>x!==n);n.parent=null}},
+           replaceWith(x){n.before(x);n.remove()},
+           querySelectorAll(sel){const nodes=flat(n).slice(1);return nodes.filter(x=>{const name=x.tagName.toLowerCase();if(sel==="img[src]")return name==="img"&&x.src;if(sel==="video[src], video source[src]")return name==="video"&&x.src;if(sel==="img"||sel==="video"||sel==="h1")return name===sel;return false})},
+           pause(){},setCustomValidity(x){n.validity=x},reportValidity(){return true}
+           };
+           return n;
+          }
+          function Option(text,value){const x=node("option",text);x.value=value;return x}
+          function run(lang,id,query=""){
+           const t=db.find(x=>x.id===id);assert(t);
+           const body=node("body"),head=node("head"),old=node("main");body.append(old);
+           if(lang!=="en"){old.className="at-master";old.setAttribute("data-atl-static","1")}
+           for(const src of marker.media[id][0]){const x=node("img");x.src=src;old.append(x)}
+           for(const src of marker.media[id][1]){const x=node("video");x.src=src;old.append(x)}
+           const doc={body,head,documentElement:{lang,dir:lang==="ar"?"rtl":"ltr"},createElement:node,
+           querySelector(sel){if(sel==="main")return body.children.find(x=>x.tagName==="MAIN")||null;if(sel===".at-master:not([data-atl-static])")return null;throw new Error("Unexpected selector "+sel)}};
+           const loc=new URL(base+localePath(lang,t.href)+query);let navigated=null;
+           loc.assign=x=>{navigated=x};loc.replace=x=>{navigated=x};
+           const store={"atlantis_lang":lang==="en"?"ru":"en"};
+           const ctx={document:doc,window:{ATLANTIS_TOURS:JSON.parse(JSON.stringify(db))},localStorage:{getItem:k=>store[k],setItem:(k,v)=>{store[k]=v}},location:loc,URL,URLSearchParams,Intl,Option,console:{info(){}},Date};
+           script.runInNewContext(ctx);
+           return {body,doc,loc,store,t,navigated:()=>navigated};
+          }
+          for(const lang of marker.languages){
+           for(const id of ["orange-bay","cairo-day-trip","bubble-maker","daily-diving","reef-snorkeling"]){
+            const r=run(lang,id,"?guests=4");
+            assert.equal(r.doc.documentElement.lang,lang);
+            assert.equal(r.doc.documentElement.dir,lang==="ar"?"rtl":"ltr");
+            assert.equal(r.store.atlantis_lang,lang);
+            const main=r.body.children[0];assert.equal(main.className,"at-master");
+            assert.equal(r.body.children.length,1);
+            const ns=flat(main);
+            const h1=ns.filter(x=>x.tagName==="H1");assert.equal(h1.length,1);
+            assert(h1[0].textContent.length>0);
+            assert(ns.some(x=>x.tagName==="A"&&x.href===base+localePath(lang,"all-tours.html")));
+            assert(ns.some(x=>x.tagName==="A"&&x.href===base+localePath(lang,"index.html")));
+            if(typeof r.t.price==="number")assert(ns.find(x=>x.className==="at-price").textContent.includes("€"+r.t.price));
+            else assert(!ns.find(x=>x.className==="at-price").textContent.includes("€"));
+            if(lang!=="en"&&marker.fees[id]){
+              const f=ns.find(x=>x.attrs["data-atl-fees"]==="1");assert(f);
+              assert.deepStrictEqual(flat(f).filter(x=>x.tagName==="LI").map(x=>x.textContent),marker.fees[id][lang]);
+            }
+            for(const a of ns.filter(x=>x.tagName==="A"&&x.href?.includes("/tours/")))assert(a.href.startsWith(base+localePath(lang,"tours/")));
+            const select=ns.find(x=>x.className==="at-language");
+            assert.equal(select.children.length,10);assert.equal(select.value,lang);
+            select.value=lang==="fr"?"pl":"fr";select.emit("change");assert.equal(r.navigated(),base+localePath(select.value,r.t.href)+"?guests=4");
+            const form=ns.find(x=>x.tagName==="FORM");
+            assert.equal(ns.find(x=>x.name==="adults").value,"4");
+            form.onsubmit({preventDefault(){}});
+            // No actual message is sent by this local mock.
+            assert(r.loc.href.startsWith("https://wa.me/201557745501?text="));
+            assert(decodeURIComponent(r.loc.href).includes(r.t.title));
+           }
+           console.log("PASS",lang,"tour rendering, pricing, route selector and booking URL");
+          }
+          const legacy=run("en","orange-bay","?lang=ru&guests=5#programme");
+          assert.equal(legacy.navigated(),base+localePath("ru",legacy.t.href)+"?guests=5#programme");
+          const legacy2=run("ru","cairo-day-trip","?lang=en&guests=2");
+          assert.equal(legacy2.navigated(),base+localePath("en",legacy2.t.href)+"?guests=2");
+          console.log("PASS 50 representative tour runtime cases, 10 languages, legacy URLs and simulated WhatsApp booking.");
+          ATL_TOUR_RUNTIME
+      - name: Regression test the existing Companion
+        shell: bash
+        run: |
+          node - <<'ATL_COMPANION_RUNTIME'
+          const fs=require('fs'), vm=require('vm'), assert=require('assert');
+          const locales=fs.readFileSync('js/atlantis-companion-locales.js','utf8');
+          const app=fs.readFileSync('js/atlantis-companion.js','utf8');
+          const data=vm.runInNewContext(locales+'\nATL_COMPANION_I18N;');
+          const state={};
+          function node(tag='div'){
+           const events={}; const classes=new Set();
+           const n={tagName:tag.toUpperCase(),children:[],style:{},dataset:{},attrs:{},value:'',textContent:'',selected:false,checked:false,disabled:false,
+           classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x),toggle:(x,v)=>{if(v===undefined)v=!classes.has(x);v?classes.add(x):classes.delete(x);return v}},
+           addEventListener(type,fn){(events[type]??=[]).push(fn)}, emit(type){for(const f of events[type]||[])f({target:this,preventDefault(){}})},
+           appendChild(x){this.children.push(x);return x},querySelectorAll(sel){return sel==='.quiz-opt'?this.children.filter(c=>c.className==='quiz-opt'):sel==='a'?[]:[]},
+           setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]}, scrollIntoView(){},
+           get innerHTML(){return ''},set innerHTML(_){this.children=[]},getContext(){return new Proxy({},{get:()=>()=>{},set:()=>true})},height:350,width:760
+           };return n;
+          }
+          let l;
+          for(l of Object.keys(data)){
+           let nodes={};let vibes=['relax','adventure','desert'].map(v=>{const n=node('button');n.dataset.vibe=v;return n});
+           const doc={documentElement:{lang:l,dir:l==='ar'?'rtl':'ltr'},getElementById:id=>nodes[id]??=node(id==='reefCanvas'?'canvas':'div'),querySelectorAll:sel=>sel==='.vibe-btn'?vibes:[],createElement:node,createTextNode:text=>({textContent:text}),addEventListener:(e,f)=>{if(e==='DOMContentLoaded')f()}};
+           const win={addEventListener(){}};
+           const localStorage={getItem:k=>state[k]??null,setItem:(k,v)=>{state[k]=v}};
+           const ctx={document:doc,window:win,localStorage,console,requestAnimationFrame(){},Date,Math,JSON,Number,Object,encodeURIComponent};
+           vm.runInNewContext(locales+'\n'+app,ctx);
+           let g=id=>doc.getElementById(id);
+           const d=data[l];
+           assert.equal(doc.documentElement.lang,l);
+           assert.equal(doc.documentElement.dir,l==='ar'?'rtl':'ltr');
+           assert.equal(g('spotAtlasGrid').children.length,5);
+           assert.equal(g('quizQuestion').textContent,d.quiz[0].q);
+           assert.equal(g('quizOptions').children.length,3);
+           assert.equal(g('packList').children.length,5);
+           assert.equal(g('morningSelect').children.length,6);
+           assert.equal(g('afternoonSelect').children.length,6);
+           assert.equal(g('eveningSelect').children.length,5);
+           assert(g('activeSpotTourBtn').href.includes('orange-bay.html'));
+           assert.equal(g('quizCounter').textContent,d.question+' 1 / 4');
+           g('quizOptions').children[1].emit('click');
+           assert.equal(g('quizFeedback').textContent,d.quizCorrect);
+           g('nextQuizBtn').emit('click');assert.equal(g('quizQuestion').textContent,d.quiz[1].q);
+           g('nextQuizBtn').emit('click');assert.equal(g('quizQuestion').textContent,d.quiz[2].q);
+           g('nextQuizBtn').emit('click');assert.equal(g('quizQuestion').textContent,d.quiz[3].q);
+           g('startGameBtn').emit('click');g('pauseGameBtn').emit('click');
+           assert.equal(g('pauseGameBtn').textContent,d.resumeBtn);
+           g('pauseGameBtn').emit('click');assert.equal(g('pauseGameBtn').textContent,d.pauseBtn);
+           if(l!=='en'){assert.equal(g('morningSelect').value,'4');assert.equal(g('afternoonSelect').value,'3');assert.equal(g('eveningSelect').value,'2');assert(g('packList').children[1].children[0].checked)}
+           vibes[2].emit('click');assert.equal(g('morningSelect').value,'5');
+           g('morningSelect').value='4';g('morningSelect').emit('change');
+           g('afternoonSelect').value='3';g('afternoonSelect').emit('change');
+           g('eveningSelect').value='2';g('eveningSelect').emit('change');
+           g('savePlanBtn').emit('click');assert.equal(g('planStatusMsg').textContent,d.planSaved);
+           let plan=JSON.parse(state.atlantis_daily_plan_v1);assert.equal(plan.morning,4);assert.equal(plan.afternoon,3);assert.equal(plan.evening,2);
+           assert(g('bookPlanLink').href.startsWith('/hurghada-vacations/'+(l==='en'?'':l+'/')+'booking.html?tours='));
+           assert(decodeURIComponent(g('bookPlanLink').href).includes('Dolphin House Snorkeling, Jeep Desert Safari, Desert Sunset & Stargazing'));
+           const cb=g('packList').children[1].children[0];cb.checked=true;cb.emit('change');
+           console.log('PASS',l,'game controls, quiz, atlas, planner, checklist, persistent selection');
+          }
+          console.log('PASS 10 runtime dictionaries; preserved choices and progress across locales.');
+          ATL_COMPANION_RUNTIME
+      - name: Commit validated changes
+        shell: bash
+        run: |
+          git diff --check
+          git add -- '*.html' sitemap.xml js/main.js js/tour-master.js js/atlantis-unified.js js/atlantis-companion-locales.js js/atlantis-tour-localized-v2.json service-worker.js
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "All tour translations and routes are already synchronized."
+          else
+            git config user.name "Atlantis Tours"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish 49 experiences in all ten languages with original prices and SEO URLs"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Changes were committed but the Pages rebuild request was declined. Check deployment status before verifying the live site."
+          fi
