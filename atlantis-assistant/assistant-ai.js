@@ -1,7 +1,7 @@
 
 /* =====================================================
    ATLANTIS INTELLIGENCE V5
-   Local AI • 8 Languages • No API Key
+   Local AI • 10 Languages • No API Key
    ===================================================== */
 
 (() => {
@@ -30,7 +30,7 @@
     let ready = false;
     let history = [];
     let stopped = false;
-    const stopLabels = {en:"Stop",ar:"إيقاف",de:"Stopp",fr:"Arrêter",it:"Interrompi",es:"Detener",pl:"Zatrzymaj",ru:"Стоп"};
+    const stopLabels = {en:"Stop",ar:"إيقاف",de:"Stopp",fr:"Arrêter",it:"Interrompi",es:"Detener",pl:"Zatrzymaj",ru:"Стоп",cs:"Zastavit",tr:"Durdur"};
     const stop = document.createElement("button");
     stop.type = "button";
     stop.hidden = true;
@@ -52,7 +52,9 @@
         it: "Italian",
         es: "Spanish",
         pl: "Polish",
-        ru: "Russian"
+        ru: "Russian",
+        cs: "Czech",
+        tr: "Turkish"
     };
 
     const translations = {
@@ -135,6 +137,26 @@
             inactive: "ИИ не активен. Используется офлайн-библиотека.",
             error: "Ошибка ИИ",
             unsupported: "WebGPU недоступен."
+        },
+        cs: {
+            start: "Spustit Atlantis AI",
+            loading: "Příprava místní AI",
+            testing: "Testování modelu AI...",
+            ready: "Atlantis AI je připravena",
+            thinking: "Atlantis AI přemýšlí...",
+            inactive: "AI není aktivní. Používá se offline knihovna znalostí.",
+            error: "Chyba AI",
+            unsupported: "WebGPU není v tomto prohlížeči dostupné."
+        },
+        tr: {
+            start: "Atlantis AI’ı başlat",
+            loading: "Yerel yapay zekâ hazırlanıyor",
+            testing: "Yapay zekâ modeli test ediliyor...",
+            ready: "Atlantis AI hazır",
+            thinking: "Atlantis AI düşünüyor...",
+            inactive: "Yapay zekâ etkin değil. Çevrimdışı bilgi kitaplığı kullanılıyor.",
+            error: "Yapay zekâ hatası",
+            unsupported: "Bu tarayıcıda WebGPU kullanılamıyor."
         }
     };
 
@@ -180,12 +202,14 @@
 
     function normalize(text) {
         return String(text || "")
-            .toLowerCase()
+            .toLocaleLowerCase(currentLanguage())
             .normalize("NFD")
             .replace(/\p{M}/gu, "")
             .replace(/[أإآ]/g, "ا")
             .replace(/ى/g, "ي")
             .replace(/ة/g, "ه")
+            .replace(/ł/g, "l")
+            .replace(/ı/g, "i")
             .replace(/[^\p{L}\p{N}]+/gu, " ")
             .trim();
     }
@@ -195,7 +219,7 @@
             return "";
         }
 
-        const codes = ["en", "ar", "de", "fr", "it", "es", "pl", "ru"];
+        const codes = ["en", "ar", "de", "fr", "it", "es", "pl", "ru", "cs", "tr"];
         const index = codes.indexOf(currentLanguage());
         const normalized = " " + normalize(question) + " ";
 
@@ -408,7 +432,11 @@
             console.error("[Atlantis V5] Generation failed:", error);
 
             if (!answer.trim()) bubble.remove();
-            add(t("error") + ": " + detail);
+            if (typeof offlineAnswer === "function") {
+                add(offlineAnswer(question));
+            } else {
+                add(t("inactive"));
+            }
 
             ready = false;
 
