@@ -1,183 +1,112 @@
-const CACHE = 'atlantis-site-v20261129-10';
+/* Atlantis Tours and Experiences — network-first site cache.
+   Price Guide and Pocket Guide: 10 languages.
+   Atlantis Assistant maintains its own service worker and model cache. */
+"use strict";
+const CACHE = "atlantis-site-v20261129-10lang-price";
 const scope = new URL(self.registration.scope);
+const LANGS = ["en","de","ru","fr","pl","it","es","ar","cs","tr"];
+const withLanguage = (lang,path) => (lang === "en" ? "" : lang + "/") + path;
+const offline = [...new Set([
+  "index.html",
+  "hurghada.html",
+  "atlantis-price-guide.webmanifest",
+  "features/atlantis-guide-icon.svg",
+  "pocket-guide-icon.svg",
+  "logo.png",
+  ...LANGS.flatMap(lang => [
+    withLanguage(lang,"hurghada-price-guide.html"),
+    withLanguage(lang,"features/pocket-guide.html")
+  ])
+])];
+const isLegacy = key => key === "atlantis-price-guide-v1" ||
+  (key.startsWith("atlantis-site-") && key !== CACHE);
+function allowedURL(url) {
+  return url.origin === scope.origin &&
+    url.pathname.startsWith(scope.pathname) &&
+    !url.pathname.includes("/atlantis-assistant/") &&
+    !/\.(mp4|webm|mov)$/i.test(url.pathname);
+}
 
-const offline = [
-  'index.html',
-  'hurghada.html',
-  'hurghada-price-guide.html',
-
-  // Atlantis Pocket Guide — Languages
-  'features/pocket-guide.html',
-  'de/features/pocket-guide.html',
-  'ru/features/pocket-guide.html',
-
-  // Language homepages
-  'de/index.html',
-  'ru/index.html',
-
-  // PWA resources
-  'manifest.webmanifest',
-  'atlantis-price-guide.webmanifest',
-  'features/atlantis-guide-icon.svg',
-  'pocket-guide-icon.svg',
-  'logo.png'
-];
-
-self.addEventListener('install', event => {
+self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-
-    await Promise.allSettled(
-      offline.map(async path => {
-        const url = new URL(path, scope);
-
-        const response = await fetch(url.href, {
-          cache: 'no-store'
-        });
-
-        if (response.ok && response.status === 200) {
-          await cache.put(url.href, response);
-        }
-      })
-    );
-
+    // Missing pages must not prevent the worker from installing.
+    // Bounded batches keep the first visit lighter on mobile devices.
+    for (let i = 0; i < offline.length; i += 6) {
+      await Promise.allSettled(offline.slice(i,i+6).map(async path => {
+        const url = new URL(path,scope);
+        const response = await fetch(url.href,{cache:"no-store"});
+        if (response.ok && response.status === 200) await cache.put(url.href,response);
+      }));
+    }
     await self.skipWaiting();
   })());
 });
 
-self.addEventListener('activate', event => {
+self.addEventListener("activate", event => {
   event.waitUntil((async () => {
-    const keys = await caches.keys();
-
-    await Promise.all(
-      keys
-        .filter(key =>
-          key === 'atlantis-price-guide-v1' ||
-          (
-            key.startsWith('atlantis-site-') &&
-            key !== CACHE
-          )
-        )
-        .map(key => caches.delete(key))
-    );
-
+    const cache = await caches.open(CACHE);
+    // Preserve already available offline files while preferring newly fetched files.
+    // Never touch Assistant AI, library caches, or model storage.
+    for (const key of (await caches.keys()).filter(isLegacy)) {
+      try {
+        const previous = await caches.open(key);
+        const requests = await previous.keys();
+        for (const request of requests) {
+          if (!allowedURL(new URL(request.url))) continue;
+          if (await cache.match(request)) continue;
+          const saved = await previous.match(request);
+          if (saved) await cache.put(request,saved);
+        }
+        await caches.delete(key);
+      } catch (error) {
+        // Leave the old cache intact if recovery is incomplete.
+        console.warn("Atlantis: kept previous offline cache",error);
+      }
+    }
     await self.clients.claim();
   })());
 });
 
-self.addEventListener('message', event => {
-  if (event.data?.type === 'SKIP_WAITING') {
-    event.waitUntil(self.skipWaiting());
+async function findOffline(cache,request) {
+  const options = request.mode === "navigate" ? {ignoreSearch:true} : {};
+  const saved = await cache.match(request,options);
+  if (saved) return saved;
+  for (const key of (await caches.keys()).filter(isLegacy)) {
+    const previous = await caches.open(key);
+    const found = await previous.match(request,options);
+    if (found) return found;
   }
-});
+  return null;
+}
 
-self.addEventListener('fetch', event => {
+self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
+  if (request.method !== "GET" || !allowedURL(url) || request.headers.has("Range")) return;
 
-  if (
-    request.method !== 'GET' ||
-    url.origin !== scope.origin ||
-    !url.pathname.startsWith(scope.pathname) ||
-    request.headers.has('Range') ||
-    /\.(mp4|webm|mov)$/i.test(url.pathname) ||
-    url.pathname.includes('/atlantis-assistant/') ||
-    url.pathname.endsWith('/service-worker.js') ||
-    request.headers.has('Authorization')
-  ) {
-    return;
-  }
-
-  const isNavigation = request.mode === 'navigate';
-
-  const isPage =
-    isNavigation ||
+  const isPage = request.mode === "navigate" ||
     /\.(html|js|css|webmanifest)$/i.test(url.pathname);
-
-  const isAsset = [
-    'document',
-    'script',
-    'style',
-    'image',
-    'manifest',
-    'font'
-  ].includes(request.destination);
-
+  const isAsset = ["document","script","style","image","manifest","font"].includes(request.destination);
   if (!isPage && !isAsset) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-
     try {
-      const response = await fetch(request, {
-        cache: isPage ? 'no-store' : 'no-cache'
-      });
-
-      if (
-        response.ok &&
-        response.status === 200 &&
-        !response.redirected &&
-        !/no-store|private/i.test(
-          response.headers.get('Cache-Control') || ''
-        )
-      ) {
-        try {
-          await cache.put(request, response.clone());
-        } catch (_) {}
+      const response = await fetch(request,{cache:isPage?"no-store":"no-cache"});
+      if (response.ok && response.status === 200) {
+        try { await cache.put(request,response.clone()); } catch (_) {}
       }
-
-      if (response.status >= 500) {
-        const cached = await cache.match(request);
-        if (cached) return cached;
-      }
-
       return response;
-
     } catch (_) {
-      let cached = await cache.match(request);
-
-      if (cached) return cached;
-
-      if (isNavigation) {
-        const cleanURL = new URL(request.url);
-
-        cleanURL.search = '';
-        cleanURL.hash = '';
-
-        if (cleanURL.pathname.endsWith('/')) {
-          cleanURL.pathname += 'index.html';
-        }
-
-        cached = await cache.match(cleanURL.href);
-
-        if (cached) return cached;
-
-        const relativePath = url.pathname.slice(
-          scope.pathname.length
-        );
-
-        const lang = relativePath.startsWith('ru/')
-          ? 'ru'
-          : relativePath.startsWith('de/')
-            ? 'de'
-            : 'en';
-
-        const messages = {
-          en: 'Atlantis: Please reconnect to the internet.',
-          de: 'Atlantis: Bitte stellen Sie die Internetverbindung wieder her.',
-          ru: 'Atlantis: Пожалуйста, подключитесь к интернету.'
-        };
-
-        return new Response(messages[lang], {
-          status: 503,
-          headers: {
-            'Content-Type': 'text/plain; charset=utf-8',
-            'Content-Language': lang,
-            'Cache-Control': 'no-store'
-          }
+      const saved = await findOffline(cache,request);
+      if (saved) return saved;
+      if (request.mode === "navigate") {
+        return new Response("Atlantis: Please reconnect to the internet.",{
+          status:503,
+          headers:{"Content-Type":"text/plain; charset=utf-8"}
         });
       }
-
       return Response.error();
     }
   })());
