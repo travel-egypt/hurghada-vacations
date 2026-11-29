@@ -76,6 +76,7 @@
   const root = new URL(prefix, location.origin);
 
   function url(value) {
+    if (value === "logo.png") value = "assets/images/atlantis-logo-card-720-v1.webp";
     if (typeof value !== "string" || !value.trim()) {
       return "";
     }
@@ -292,7 +293,7 @@
 
   old.before(master);
   const home = document.createElement('a'); home.href = localeURL(lang,'index.html').href;
-  const logo = document.createElement('img'); logo.src = new URL('logo.png', root).href; logo.alt = 'Atlantis Tours and Experiences'; logo.width = 76; logo.style.height = 'auto'; home.append(logo); master.append(home);
+  const logo = document.createElement('img'); logo.src = new URL('assets/images/atlantis-logo-ui-144-v1.webp', root).href; logo.alt = 'Atlantis Tours and Experiences'; logo.width = 76; logo.style.height = 'auto'; home.append(logo); master.append(home);
   const language = document.createElement('select'); language.className = 'at-language'; language.setAttribute('aria-label','Language / Sprache');
   Object.entries({en:'English',de:'Deutsch',ru:'Русский',fr:'Français',it:'Italiano',es:'Español',pl:'Polski',ar:'العربية',cs:'Čeština',tr:'Türkçe'}).forEach(([k,v])=>language.add(new Option(v,k)));
   language.value=lang; language.addEventListener('change',()=>{try{localStorage.setItem('atlantis_lang',language.value);localStorage.setItem('atlantis:lang',JSON.stringify(language.value))}catch{} location.assign(tourURL(language.value).href)}); master.append(language);

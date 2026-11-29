@@ -118,7 +118,7 @@
         syncSelector();
         normalizeLinks();
     }
-    const CONFIG = {logo:BASE+"logo.png",transitionDelay:180,fadeDuration:450,background:"#0A1725",accent:"#C6A66B"};
+    const CONFIG = {logo:BASE+"assets/images/atlantis-logo-ui-144-v1.webp",transitionDelay:180,fadeDuration:450,background:"#0A1725",accent:"#C6A66B"};
     const styles=document.createElement("style");
     styles.textContent=`
       #atlantic-page-loader{position:fixed;inset:0;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at center,#19344A 0%,#0A1725 55%,#07111C 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity ${CONFIG.fadeDuration}ms ease,visibility ${CONFIG.fadeDuration}ms ease}
