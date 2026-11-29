@@ -1,0 +1,295 @@
+name: Atlantis SEO Sync
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Rebuild actual page metadata, routes and sitemap
+        shell: bash
+        run: |
+          python3 - <<'ATLANTIS_PY'
+          """Atlantis — synchronize actual public pages, multilingual metadata and sitemap.
+          Writes only HTML metadata/navigation, sitemap.xml and the marked route data in js/main.js.
+          No prices, tour content, JavaScript application logic, media or credentials are edited.
+          Run from the repository root. Python standard library only.
+          """
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin,urlsplit,unquote,quote
+          import re,json,html,sys
+          import xml.etree.ElementTree as ET
+
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS=["en","de","ru","fr","pl","it","es","ar","cs","tr"]
+          NAMES=["English","Deutsch","Русский","Français","Polski","Italiano","Español","العربية","Čeština","Türkçe"]
+          LANG_LABELS={s.lower():l for l,s in zip(LANGS,NAMES)}|{l:l for l in LANGS}
+          COMMON=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html",
+                  "hurghada-price-guide.html","features/hurghada-live.html","features/pocket-guide.html",
+                  "features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          INTERNAL=["404.html","admin.html","management-studio.html","studio.html","hurghada (1).html"]
+          NS="http://www.sitemaps.org/schemas/sitemap/0.9"
+          XHTML="http://www.w3.org/1999/xhtml"
+          ET.register_namespace("",NS); ET.register_namespace("xhtml",XHTML)
+          BEGIN="<!-- ATLANTIS SEO BEGIN -->"
+          END="<!-- ATLANTIS SEO END -->"
+          BLOCK=re.compile(r"\n?"+re.escape(BEGIN)+r"[\s\S]*?"+re.escape(END)+r"\n?")
+          ROUTE_RE=re.compile(r"(/\* ATLANTIS_ROUTES_BEGIN \*/)[\s\S]*?(/\* ATLANTIS_ROUTES_END \*/)")
+          warnings=[]
+          changed=[]
+          def read(p):
+              return (ROOT/p).read_bytes().decode("utf-8-sig")
+          def write(p,content):
+              old=ROOT/p
+              data=content.encode('utf-8')
+              if old.is_file() and old.read_bytes()==data:return
+              old.parent.mkdir(parents=True,exist_ok=True)
+              old.write_bytes(data)
+              changed.append(str(p))
+          def page_url(p):
+              return BASE+quote(p,safe="/-._~")
+          def path_for(key,lang):
+              if key=="atlantis-assistant/assistant.html":
+                  return "atlantis-assistant/assistant"+("" if lang=="en" else "-"+lang)+".html"
+              return ("" if lang=="en" else lang+"/")+key
+
+          class Scan(HTMLParser):
+              def __init__(self,source):
+                  super().__init__(convert_charrefs=True)
+                  self.src=source
+                  self.offsets=[0]+[m.end() for m in re.finditer('\n',source)]
+                  self.tags=[]
+                  self.head=None; self.head_end=None
+                  self.html_attrs={}
+                  self.feed(source);self.close()
+              def position(self):
+                  line,col=self.getpos()
+                  return self.offsets[line-1]+col
+              def handle_starttag(self,tag,attrs):
+                  start=self.position()
+                  raw=self.get_starttag_text() or ""
+                  attrs=dict(attrs)
+                  self.tags.append((tag,attrs,start,start+len(raw),raw))
+                  if tag=="html":self.html_attrs=attrs
+                  if tag=="head" and self.head is None:self.head=start
+              def handle_startendtag(self,tag,attrs):
+                  self.handle_starttag(tag,attrs)
+              def handle_endtag(self,tag):
+                  if tag=="head" and self.head_end is None:self.head_end=self.position()
+              def meta_robots(self):
+                  return [t for t in self.tags if t[0]=="meta" and (t[1].get("name") or "").lower() in {"robots","googlebot"} and self.head is not None and self.head<=t[2]<(self.head_end or -1)]
+              def noindex(self):
+                  return any("noindex" in (t[1].get("content") or "").lower() for t in self.meta_robots())
+
+          def group_scan():
+              keys=list(COMMON)+["atlantis-assistant/assistant.html"]
+              for l in LANGS:
+                  root=ROOT/("" if l=="en" else l)/"tours"
+                  if root.is_dir():
+                      for p in sorted(root.glob("*.html")):
+                          if p.is_file():
+                              key="tours/"+p.name
+                              if key not in keys:keys.append(key)
+              groups={}
+              for key in keys:
+                  variants={}
+                  for l in LANGS:
+                      p=path_for(key,l)
+                      if not (ROOT/p).is_file():continue
+                      try:
+                          doc=Scan(read(p))
+                          if doc.head is None or doc.head_end is None or doc.noindex():
+                              warnings.append(f"Excluded (missing head or noindex): {p}");continue
+                          declared=(doc.html_attrs.get("lang") or "").lower().split("-")[0]
+                          if declared and declared!=l:
+                              warnings.append(f"Language label differs from URL; inspect the page content: {p} ({declared})")
+                              # Keep out of the language cluster until the page has been checked.
+                              continue
+                          variants[l]=p
+                      except (UnicodeError,ValueError) as e:
+                          warnings.append(f"Unreadable page: {p}: {e}")
+                  if variants:groups[key]=variants
+              return groups
+
+          def variants_for_sitemap(groups):
+              root=ET.Element(f"{{{NS}}}urlset")
+              for group in groups.values():
+                  for path in group.values():
+                      row=ET.SubElement(root,f"{{{NS}}}url")
+                      ET.SubElement(row,f"{{{NS}}}loc").text=page_url(path)
+                      if len(group)>1:
+                          for l,p in group.items():
+                              ET.SubElement(row,f"{{{XHTML}}}link",{"rel":"alternate","hreflang":l,"href":page_url(p)})
+                          if "en" in group:
+                              ET.SubElement(row,f"{{{XHTML}}}link",{"rel":"alternate","hreflang":"x-default","href":page_url(group["en"])})
+              ET.indent(root,space="  ")
+              return '<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(root,encoding="unicode",short_empty_elements=True)+"\n"
+
+          def apply_edits(source,edits):
+              for a,b,value in sorted(edits,key=lambda t:t[0],reverse=True):
+                  source=source[:a]+value+source[b:]
+              return source
+
+          def patch_head(source,path,lang,group):
+              source=BLOCK.sub("",source)
+              scan=Scan(source)
+              if scan.head is None or scan.head_end is None:return source
+              edits=[]
+              for tag,attrs,a,b,raw in scan.tags:
+                  if tag!="link" or not scan.head<=a<scan.head_end:continue
+                  rel=(attrs.get("rel") or "").lower().split()
+                  if "canonical" in rel or ("alternate" in rel and attrs.get("hreflang")):
+                      line_start=source.rfind("\n",0,a)+1
+                      next_line=source.find("\n",b)
+                      if next_line>=0 and not source[line_start:a].strip() and not source[b:next_line].strip():
+                          edits.append((line_start,next_line+1,""))
+                      else:
+                          edits.append((a,b,""))
+              # Do not change title, description, structured data, script or style.
+              lines=[BEGIN,f'<link rel="canonical" href="{html.escape(page_url(path),quote=True)}">']
+              if len(group)>1:
+                  for l,p in group.items():
+                      lines.append(f'<link rel="alternate" hreflang="{l}" href="{html.escape(page_url(p),quote=True)}">')
+                  if "en" in group:
+                      lines.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(group["en"])}">')
+              lines.append(END)
+              edits.append((scan.head_end,scan.head_end,"\n"+"\n".join(lines)+"\n"))
+              return apply_edits(source,edits)
+
+          HREF=re.compile(r'''(?i)(?<![\w:-])href\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)''')
+          TAG_RE=re.compile(r"<[^>]*>")
+          def to_site_path(url):
+              if url.netloc!="travel-egypt.github.io" or not url.path.startswith(PREFIX):return None
+              path=unquote(url.path[len(PREFIX):])
+              if not path:return "index.html"
+              if path.endswith("/"):path+="index.html"
+              return path
+          def target_info(path,groups,paths):
+              if path in paths:return paths[path]
+              if not path:return None
+              parts=path.split("/")
+              lang="en"
+              while parts and parts[0] in LANGS:
+                  lang=parts.pop(0)
+              key="/".join(parts) or "index.html"
+              if key in groups:return key,lang
+              if len(parts)>1 and parts[-1] in groups:return parts[-1],lang
+              if "features" in parts:
+                  k="/".join(parts[parts.index("features"):])
+                  if k in groups:return k,lang
+              return None
+          def patch_links(source,path,lang,groups,paths):
+              scan=Scan(source);edits=[]
+              for tag,a,start,end,raw in scan.tags:
+                  if tag!="a" or a.get("download") is not None:continue
+                  href=a.get("href")
+                  if not href or href.startswith(("#","mailto:","tel:","javascript:","data:")):continue
+                  try:target=urlsplit(urljoin(page_url(path),href))
+                  except ValueError:continue
+                  dest=to_site_path(target)
+                  if dest is None:continue
+                  info=target_info(dest,groups,paths)
+                  if not info:
+                      if dest.lower().endswith(".html") and not (ROOT/dest).is_file():
+                          warnings.append(f"Unresolved link: {path} -> {dest}")
+                      continue
+                  key,original_lang=info
+                  explicit=(a.get("hreflang") or a.get("data-lang") or "").lower()
+                  if explicit not in LANGS:
+                      # A compact language switch anchor must retain its chosen language.
+                      close=source.lower().find("</a",end,min(len(source),end+500))
+                      label=html.unescape(TAG_RE.sub("",source[end:close])).strip().lower() if close>=0 else ""
+                      explicit=LANG_LABELS.get(label,"")
+                  group=groups[key]
+                  if explicit and explicit not in group:
+                      warnings.append(f"Missing language switch file: {path} -> {dest}")
+                      continue
+                  chosen=explicit or (original_lang if original_lang!="en" and original_lang!=lang and dest in paths else lang)
+                  newpath=group.get(chosen) or group.get("en") or next(iter(group.values()))
+                  if dest==newpath:continue
+                  newurl=PREFIX+quote(newpath,safe="/-._~")+("?" + target.query if target.query else "")+("#"+target.fragment if target.fragment else "")
+                  newraw=HREF.sub(lambda _: 'href="'+html.escape(newurl,quote=True)+'"',raw,count=1)
+                  if newraw!=raw:edits.append((start,end,newraw))
+              return apply_edits(source,edits)
+
+          def patch_internal(path):
+              if not (ROOT/path).is_file():return
+              src=read(path);sc=Scan(src)
+              if sc.head_end is None or sc.noindex():return
+              # Keep internal utilities out of search without restricting their use.
+              write(path,src[:sc.head_end]+'\n<meta name="robots" content="noindex,follow">\n'+src[sc.head_end:])
+
+          def run():
+              groups=group_scan()
+              if len(groups.get("index.html",{}))<2:
+                  raise SystemExit("Not running: multiple localized homepages must exist.")
+              paths={p:(key,l) for key,vs in groups.items() for l,p in vs.items()}
+              for key,variants in groups.items():
+                  if key in COMMON and key not in ["price-list.html","offers.html","atlantis-companion.html"]:
+                      missing=[l for l in LANGS if l not in variants]
+                      if missing:warnings.append(f"{key} missing locales: {', '.join(missing)}")
+                  for lang,path in variants.items():
+                      src=read(path)
+                      src=patch_head(src,path,lang,variants)
+                      src=patch_links(src,path,lang,groups,paths)
+                      write(path,src)
+              for p in INTERNAL:patch_internal(p)
+              write("sitemap.xml",variants_for_sitemap(groups))
+              main=ROOT/"js/main.js"
+              if main.is_file():
+                  old=read("js/main.js")
+                  if ROUTE_RE.search(old):
+                      data=json.dumps(groups,ensure_ascii=False,separators=(",",":"))
+                      new=ROUTE_RE.sub(lambda m:m[1]+data+m[2],old,count=1)
+                      write("js/main.js",new)
+                  else:warnings.append("Navigation V2 not installed: paste the supplied js/main.js first.")
+              print(f"Indexable files in sitemap: {len(paths)}")
+              print(f"Changed files: {len(changed)}")
+              for line in sorted(set(warnings)):print("NOTICE:",line)
+              for p in changed:print("UPDATED:",p)
+              return groups
+
+          if __name__=="__main__":run()
+          ATLANTIS_PY
+
+      - name: Check and commit SEO files
+        shell: bash
+        run: |
+          git diff --check
+          git add -- '*.html' sitemap.xml js/main.js
+          if git diff --staged --quiet; then
+            echo "Metadata and sitemap already synchronized."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Sync Atlantis multilingual SEO and sitemap"
+            git push origin HEAD:main
+          fi
+
+      - name: Request GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::SEO files are committed, but the Pages build request was not accepted. Make one manual commit to main to trigger Pages publishing."
+          fi
