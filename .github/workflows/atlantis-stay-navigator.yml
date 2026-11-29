@@ -1,0 +1,614 @@
+name: Atlantis Stay Navigator
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  wallet:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Prepare HTML validation
+        run: python3 -m pip install lxml
+      - name: Build and validate ten Stay Navigator pages and Latin digits
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$(mktemp -d)"
+          trap 'rm -rf "$WORK"' EXIT
+          cat > "$WORK/locales.tsv" <<'ATL_WALLET_0_EOF'
+          lang|title|tag|intro|card|open|hotel|hotelHelp|name|address|landmark|saveHotel|clearHotel|locate|removePin|locating|locError|accuracy|saved|storageError|invalid|privacy|map|drive|walk|verifyMap|places|placesHelp|category|add|update|edit|delete|cancel|empty|food|beach|shops|pharmacy|meeting|other|hotelCard|showCard|driverHelp|fare|copy|copied|copyFail|download|quick|quickHelp|atm|supermarket|restaurant|home|nav|prices|phrases|wallet|contact|confirmDelete|choose|notSaved|pinSaved|pinHelp
+          en|Stay Navigator|MOVE AROUND WITH CONFIDENCE|Save your hotel and favorite places in Hurghada, show drivers an Arabic destination card and find your way back.|Save your hotel, Arabic taxi cards, favorite places and directions back to your accommodation.|Open Stay Navigator|My hotel|Save your hotel name, address or a GPS pin once. Use it throughout your stay.|Place name|Address and city (optional)|Nearby landmark (optional)|Save hotel|Remove hotel|Use current location|Remove GPS pin|Finding location…|Location unavailable. Enter the address instead.|Approximate accuracy|Saved on this device|Storage unavailable; changes may be lost.|Enter a place name and valid details.|Your places stay in this browser. Atlantis does not receive them. Opening Google Maps sends the selected destination to Google; maps need connectivity. Do not enter room numbers or private information.|Open map|Driving route|Walking route|Check the destination pin and local conditions before starting a route.|My saved places|Save restaurants, beaches, shops and meeting points for later.|Category|Add place|Save changes|Edit|Delete|Cancel|No places saved yet.|Food and drinks|Beach|Shopping|Pharmacy|Meeting point|Other|Hotel taxi card|Show Arabic card|Show the Arabic card to a driver. Names and addresses stay exactly as entered; they are not automatically translated.|Agreed total fare in EGP (optional)|Copy Arabic card|Card copied|Copy unavailable; select the text manually or download it.|Download offline text card|Find practical places|Open a Google Maps search for local services in Hurghada.|ATM|Supermarket|Restaurant|Home|Digital tools|Price Guide|Pocket Guide|Travel Wallet|WhatsApp Atlantis|Remove this saved item?|Choose a destination|Save your hotel or a place first.|GPS pin added; save the hotel to keep it.|Only use the current location button when you are at your hotel.
+          de|Urlaubsnavigator|SICHER UNTERWEGS IM URLAUB|Speichere dein Hotel und Lieblingsorte in Hurghada, zeige Fahrern eine arabische Zielkarte und finde den Rückweg.|Hotel, arabische Taxikarte, Lieblingsorte und Wege zur Unterkunft speichern.|Navigator öffnen|Mein Hotel|Speichere Hotelname, Adresse oder GPS-Punkt einmal für den gesamten Aufenthalt.|Ortsname|Adresse und Stadt (optional)|Orientierungspunkt (optional)|Hotel speichern|Hotel entfernen|Aktuellen Standort nutzen|GPS-Punkt entfernen|Standort wird ermittelt…|Standort nicht verfügbar. Gib die Adresse ein.|Ungefähre Genauigkeit|Auf diesem Gerät gespeichert|Speicher nicht verfügbar; Änderungen können verloren gehen.|Gib einen Ortsnamen und gültige Daten ein.|Deine Orte bleiben in diesem Browser. Atlantis erhält sie nicht. Beim Öffnen von Google Maps wird das gewählte Ziel an Google gesendet; Karten benötigen Internet. Keine Zimmernummern oder privaten Angaben eingeben.|Karte öffnen|Autoroute|Fußweg|Prüfe den Zielpunkt und die örtlichen Bedingungen vor dem Start.|Meine gespeicherten Orte|Speichere Restaurants, Strände, Geschäfte und Treffpunkte für später.|Kategorie|Ort hinzufügen|Änderungen speichern|Bearbeiten|Löschen|Abbrechen|Noch keine Orte gespeichert.|Essen und Getränke|Strand|Einkaufen|Apotheke|Treffpunkt|Sonstiges|Hotel-Taxikarte|Arabische Karte anzeigen|Zeige dem Fahrer die arabische Karte. Namen und Adressen bleiben wie eingegeben und werden nicht automatisch übersetzt.|Vereinbarter Gesamtpreis in EGP (optional)|Arabische Karte kopieren|Karte kopiert|Kopieren nicht möglich; Text manuell markieren oder herunterladen.|Offline-Textkarte herunterladen|Praktische Orte finden|Öffne eine Google-Maps-Suche nach Angeboten in Hurghada.|Geldautomat|Supermarkt|Restaurant|Startseite|Digitale Reisehelfer|Preisführer|Sprachführer|Reisekasse|WhatsApp Atlantis|Diesen Eintrag entfernen?|Ziel wählen|Speichere zuerst dein Hotel oder einen Ort.|GPS-Punkt hinzugefügt; speichere das Hotel, um ihn zu behalten.|Nutze den aktuellen Standort nur, wenn du gerade am Hotel bist.
+          ru|Навигатор для туриста|УВЕРЕННО В ПУТЕШЕСТВИИ|Сохраните отель и любимые места в Хургаде, показывайте водителям арабскую карточку адреса и находите обратную дорогу.|Ваш отель, арабские карточки такси, любимые места и маршрут обратно.|Открыть навигатор|Мой отель|Сохраните название отеля, адрес или GPS-точку один раз на весь отпуск.|Название места|Адрес и город (необязательно)|Ориентир (необязательно)|Сохранить отель|Удалить отель|Использовать текущее местоположение|Удалить GPS-точку|Определение местоположения…|Местоположение недоступно. Введите адрес.|Примерная точность|Сохранено на этом устройстве|Хранилище недоступно; изменения могут исчезнуть.|Введите название места и корректные данные.|Ваши места остаются в браузере и не передаются Atlantis. При открытии Google Maps выбранное место отправляется Google; картам нужен интернет. Не вводите номер комнаты или личные данные.|Открыть карту|На автомобиле|Пешком|Перед поездкой проверьте точку назначения и местные условия.|Мои сохранённые места|Сохраняйте рестораны, пляжи, магазины и места встреч.|Категория|Добавить место|Сохранить изменения|Изменить|Удалить|Отмена|Пока нет сохранённых мест.|Еда и напитки|Пляж|Покупки|Аптека|Место встречи|Другое|Карточка отеля для такси|Показать арабскую карточку|Покажите арабскую карточку водителю. Названия и адреса сохраняются как введены, без автоматического перевода.|Согласованная общая цена в EGP (необязательно)|Копировать арабскую карточку|Карточка скопирована|Копирование недоступно; выделите текст или скачайте его.|Скачать текстовую карточку офлайн|Найти полезные места|Откройте поиск Google Maps по услугам в Хургаде.|Банкомат|Супермаркет|Ресторан|Главная|Цифровые инструменты|Справочник цен|Разговорник|Кошелёк путешественника|WhatsApp Atlantis|Удалить эту запись?|Выбрать место назначения|Сначала сохраните отель или место.|GPS-точка добавлена; сохраните отель, чтобы оставить её.|Используйте текущую геопозицию только когда находитесь в отеле.
+          fr|Navigateur de séjour|DÉPLACEZ-VOUS EN CONFIANCE|Enregistrez votre hôtel et vos lieux préférés à Hurghada, montrez une carte de destination en arabe et retrouvez votre chemin.|Hôtel, carte taxi en arabe, lieux favoris et itinéraire de retour à votre hébergement.|Ouvrir le navigateur|Mon hôtel|Enregistrez le nom, l’adresse ou un point GPS de votre hôtel pour tout votre séjour.|Nom du lieu|Adresse et ville (facultatif)|Point de repère (facultatif)|Enregistrer l’hôtel|Supprimer l’hôtel|Utiliser ma position actuelle|Retirer le point GPS|Recherche de position…|Position indisponible. Saisissez l’adresse.|Précision approximative|Enregistré sur cet appareil|Stockage indisponible ; les modifications peuvent être perdues.|Saisissez un nom de lieu et des informations valides.|Vos lieux restent dans ce navigateur et ne sont pas transmis à Atlantis. Ouvrir Google Maps transmet la destination choisie à Google ; les cartes nécessitent internet. Ne saisissez pas de numéro de chambre ni de données privées.|Ouvrir la carte|Itinéraire en voiture|Itinéraire à pied|Vérifiez le point de destination et les conditions locales avant de partir.|Mes lieux enregistrés|Gardez vos restaurants, plages, commerces et points de rendez-vous.|Catégorie|Ajouter un lieu|Enregistrer les modifications|Modifier|Supprimer|Annuler|Aucun lieu enregistré.|Repas et boissons|Plage|Shopping|Pharmacie|Rendez-vous|Autre|Carte taxi de l’hôtel|Afficher la carte en arabe|Montrez la carte en arabe au chauffeur. Les noms et adresses restent tels que saisis et ne sont pas traduits automatiquement.|Prix total convenu en EGP (facultatif)|Copier la carte en arabe|Carte copiée|Copie indisponible ; sélectionnez le texte ou téléchargez-le.|Télécharger la carte texte hors ligne|Trouver des lieux utiles|Ouvrez une recherche Google Maps pour les services à Hurghada.|Distributeur|Supermarché|Restaurant|Accueil|Outils numériques|Guide des prix|Guide de poche|Portefeuille de voyage|WhatsApp Atlantis|Supprimer cet élément ?|Choisir une destination|Enregistrez d’abord votre hôtel ou un lieu.|Point GPS ajouté ; enregistrez l’hôtel pour le conserver.|Utilisez la position actuelle uniquement lorsque vous êtes à votre hôtel.
+          pl|Nawigator pobytu|PODRÓŻUJ Z PEWNOŚCIĄ|Zapisz hotel i ulubione miejsca w Hurghadzie, pokaż kierowcy arabską kartę celu i znajdź drogę powrotną.|Hotel, arabska karta taksówki, ulubione miejsca oraz droga do miejsca zakwaterowania.|Otwórz nawigator|Mój hotel|Zapisz nazwę hotelu, adres lub punkt GPS na cały pobyt.|Nazwa miejsca|Adres i miasto (opcjonalnie)|Punkt orientacyjny (opcjonalnie)|Zapisz hotel|Usuń hotel|Użyj bieżącej lokalizacji|Usuń punkt GPS|Ustalanie lokalizacji…|Lokalizacja niedostępna. Wpisz adres.|Przybliżona dokładność|Zapisano na tym urządzeniu|Pamięć niedostępna; zmiany mogą zniknąć.|Wpisz nazwę miejsca i poprawne dane.|Twoje miejsca pozostają w przeglądarce i nie są przesyłane do Atlantis. Otwarcie Google Maps przekazuje wybrany cel do Google; mapy wymagają internetu. Nie wpisuj numeru pokoju ani danych prywatnych.|Otwórz mapę|Trasa samochodem|Trasa piesza|Przed wyjazdem sprawdź punkt docelowy i lokalne warunki.|Moje zapisane miejsca|Zapisuj restauracje, plaże, sklepy i punkty spotkań.|Kategoria|Dodaj miejsce|Zapisz zmiany|Edytuj|Usuń|Anuluj|Brak zapisanych miejsc.|Jedzenie i napoje|Plaża|Zakupy|Apteka|Punkt spotkania|Inne|Karta hotelu dla taksówki|Pokaż kartę arabską|Pokaż kierowcy arabską kartę. Nazwy i adresy pozostają takie, jak wpisano; bez automatycznego tłumaczenia.|Uzgodniona łączna cena w EGP (opcjonalnie)|Kopiuj kartę arabską|Karta skopiowana|Kopiowanie niedostępne; zaznacz tekst lub pobierz go.|Pobierz kartę tekstową offline|Znajdź przydatne miejsca|Otwórz wyszukiwanie usług w Hurghadzie w Google Maps.|Bankomat|Supermarket|Restauracja|Strona główna|Narzędzia cyfrowe|Przewodnik cenowy|Rozmówki|Portfel podróżnika|WhatsApp Atlantis|Usunąć ten wpis?|Wybierz cel|Najpierw zapisz hotel lub miejsce.|Dodano punkt GPS; zapisz hotel, aby go zachować.|Używaj bieżącej lokalizacji tylko wtedy, gdy jesteś przy hotelu.
+          it|Navigatore del soggiorno|MUOVITI CON TRANQUILLITÀ|Salva il tuo hotel e i luoghi preferiti a Hurghada, mostra una scheda in arabo al conducente e trova la strada del ritorno.|Hotel, scheda taxi in arabo, luoghi preferiti e percorso verso l’alloggio.|Apri il navigatore|Il mio hotel|Salva nome, indirizzo o punto GPS dell’hotel per tutto il soggiorno.|Nome del luogo|Indirizzo e città (facoltativo)|Punto di riferimento (facoltativo)|Salva hotel|Rimuovi hotel|Usa la posizione attuale|Rimuovi punto GPS|Ricerca posizione…|Posizione non disponibile. Inserisci l’indirizzo.|Precisione approssimativa|Salvato su questo dispositivo|Memoria non disponibile; le modifiche potrebbero andare perse.|Inserisci un nome e dati validi.|I tuoi luoghi restano in questo browser e non vengono inviati ad Atlantis. Aprendo Google Maps invii la destinazione scelta a Google; le mappe richiedono internet. Non inserire numeri di camera o dati privati.|Apri mappa|Percorso in auto|Percorso a piedi|Verifica il punto di destinazione e le condizioni locali prima di partire.|I miei luoghi salvati|Salva ristoranti, spiagge, negozi e punti d’incontro.|Categoria|Aggiungi luogo|Salva modifiche|Modifica|Elimina|Annulla|Nessun luogo salvato.|Cibo e bevande|Spiaggia|Shopping|Farmacia|Punto d’incontro|Altro|Scheda taxi dell’hotel|Mostra scheda in arabo|Mostra la scheda araba al conducente. Nomi e indirizzi restano come inseriti, senza traduzione automatica.|Prezzo totale concordato in EGP (facoltativo)|Copia scheda in arabo|Scheda copiata|Copia non disponibile; seleziona il testo o scaricalo.|Scarica scheda di testo offline|Trova luoghi utili|Apri una ricerca Google Maps per i servizi a Hurghada.|Bancomat|Supermercato|Ristorante|Pagina iniziale|Strumenti digitali|Guida ai prezzi|Frasario|Portafoglio di viaggio|WhatsApp Atlantis|Rimuovere questo elemento?|Scegli destinazione|Salva prima il tuo hotel o un luogo.|Punto GPS aggiunto; salva l’hotel per conservarlo.|Usa la posizione attuale solo quando sei presso il tuo hotel.
+          es|Navegador de estancia|MUÉVETE CON CONFIANZA|Guarda tu hotel y lugares favoritos en Hurghada, muestra una tarjeta en árabe al conductor y encuentra el camino de vuelta.|Hotel, tarjeta de taxi en árabe, lugares favoritos e indicaciones al alojamiento.|Abrir navegador|Mi hotel|Guarda el nombre, la dirección o un punto GPS de tu hotel para toda tu estancia.|Nombre del lugar|Dirección y ciudad (opcional)|Punto de referencia (opcional)|Guardar hotel|Eliminar hotel|Usar ubicación actual|Eliminar punto GPS|Buscando ubicación…|Ubicación no disponible. Introduce la dirección.|Precisión aproximada|Guardado en este dispositivo|Almacenamiento no disponible; los cambios podrían perderse.|Introduce un nombre y datos válidos.|Tus lugares permanecen en este navegador y no se envían a Atlantis. Abrir Google Maps envía el destino elegido a Google; los mapas requieren internet. No introduzcas números de habitación ni datos privados.|Abrir mapa|Ruta en coche|Ruta a pie|Comprueba el punto de destino y las condiciones locales antes de salir.|Mis lugares guardados|Guarda restaurantes, playas, tiendas y puntos de encuentro.|Categoría|Añadir lugar|Guardar cambios|Editar|Eliminar|Cancelar|No hay lugares guardados.|Comida y bebidas|Playa|Compras|Farmacia|Punto de encuentro|Otros|Tarjeta de taxi del hotel|Mostrar tarjeta en árabe|Muestra la tarjeta árabe al conductor. Los nombres y direcciones se mantienen tal como los escribiste, sin traducción automática.|Precio total acordado en EGP (opcional)|Copiar tarjeta en árabe|Tarjeta copiada|No se puede copiar; selecciona el texto o descárgalo.|Descargar tarjeta de texto sin conexión|Encontrar lugares útiles|Abre una búsqueda en Google Maps de servicios de Hurghada.|Cajero automático|Supermercado|Restaurante|Inicio|Herramientas digitales|Guía de precios|Guía de frases|Cartera de viaje|WhatsApp Atlantis|¿Eliminar este elemento?|Elegir destino|Guarda primero tu hotel o un lugar.|Punto GPS añadido; guarda el hotel para conservarlo.|Usa la ubicación actual solo cuando estés en tu hotel.
+          ar|دليل تنقلات الإقامة|تنقّل بثقة طوال إجازتك|احفظ فندقك وأماكنك المفضلة في الغردقة، واعرض بطاقة وجهتك للسائق بالعربي واعثر على طريق العودة.|احفظ الفندق وبطاقة التاكسي بالعربي والأماكن المفضلة وطريق الرجوع إلى مكان الإقامة.|افتح دليل التنقلات|فندقي|احفظ اسم الفندق أو عنوانه أو نقطة GPS مرة واحدة طوال الإقامة.|اسم المكان|العنوان والمدينة (اختياري)|علامة مميزة قريبة (اختياري)|حفظ الفندق|إزالة الفندق|استخدم موقعي الحالي|إزالة نقطة GPS|جارٍ تحديد الموقع…|الموقع غير متاح. أدخل العنوان بدلًا منه.|الدقة التقريبية|محفوظ على هذا الجهاز|التخزين غير متاح؛ قد تفقد التعديلات.|أدخل اسم مكان وبيانات صحيحة.|تظل أماكنك في هذا المتصفح ولا تُرسل إلى أتلانتس. عند فتح خرائط Google تُرسل الوجهة المختارة إلى Google؛ الخرائط تحتاج الإنترنت. لا تدخل رقم الغرفة أو بيانات شخصية.|افتح الخريطة|طريق بالسيارة|طريق سيرًا|تحقّق من نقطة الوجهة والظروف المحلية قبل التحرك.|أماكني المحفوظة|احفظ المطاعم والشواطئ والمتاجر ونقاط اللقاء للعودة إليها.|الفئة|إضافة مكان|حفظ التعديلات|تعديل|حذف|إلغاء|لا توجد أماكن محفوظة.|طعام ومشروبات|شاطئ|تسوق|صيدلية|نقطة لقاء|أخرى|بطاقة الفندق للتاكسي|اعرض البطاقة بالعربي|اعرض البطاقة العربية للسائق. تبقى الأسماء والعناوين كما أدخلتها دون ترجمة تلقائية.|إجمالي الأجرة المتفق عليها بالجنيه (اختياري)|انسخ البطاقة العربية|تم نسخ البطاقة|النسخ غير متاح؛ حدد النص يدويًا أو نزّله.|نزّل بطاقة نصية بدون إنترنت|اعثر على أماكن مفيدة|افتح بحث خرائط Google عن الخدمات في الغردقة.|صراف آلي|سوبر ماركت|مطعم|الرئيسية|الأدوات الرقمية|دليل الأسعار|دليل المحادثة|محفظة السفر|واتساب أتلانتس|هل تريد إزالة هذا العنصر؟|اختر الوجهة|احفظ فندقك أو مكانًا أولًا.|تمت إضافة نقطة GPS؛ احفظ الفندق للاحتفاظ بها.|استخدم زر الموقع الحالي فقط عندما تكون في فندقك.
+          cs|Navigátor pobytu|CESTUJTE S JISTOTOU|Uložte svůj hotel a oblíbená místa v Hurghadě, ukažte řidiči arabskou kartičku a najděte cestu zpět.|Hotel, arabská taxi kartička, oblíbená místa a trasa do ubytování.|Otevřít navigátor|Můj hotel|Uložte název, adresu nebo GPS bod hotelu na celý pobyt.|Název místa|Adresa a město (nepovinné)|Orientační bod (nepovinný)|Uložit hotel|Odebrat hotel|Použít aktuální polohu|Odebrat GPS bod|Zjišťování polohy…|Poloha není dostupná. Zadejte adresu.|Přibližná přesnost|Uloženo v tomto zařízení|Úložiště nedostupné; změny se mohou ztratit.|Zadejte platný název místa a údaje.|Vaše místa zůstávají v tomto prohlížeči a neodesílají se do Atlantis. Otevření Google Maps odešle vybraný cíl do Googlu; mapy vyžadují internet. Nezadávejte číslo pokoje ani osobní údaje.|Otevřít mapu|Trasa autem|Pěší trasa|Před cestou zkontrolujte cílový bod a místní podmínky.|Moje uložená místa|Uložte restaurace, pláže, obchody a místa setkání.|Kategorie|Přidat místo|Uložit změny|Upravit|Smazat|Zrušit|Zatím žádná uložená místa.|Jídlo a nápoje|Pláž|Nakupování|Lékárna|Místo setkání|Jiné|Hotelová taxi kartička|Zobrazit arabskou kartičku|Ukažte arabskou kartičku řidiči. Názvy a adresy zůstávají tak, jak jste je zadali, bez automatického překladu.|Dohodnutá celková cena v EGP (nepovinná)|Kopírovat arabskou kartičku|Kartička zkopírována|Kopírování nedostupné; vyberte text ručně nebo jej stáhněte.|Stáhnout textovou kartičku offline|Najít užitečná místa|Otevřete vyhledávání služeb v Hurghadě v Google Maps.|Bankomat|Supermarket|Restaurace|Domů|Digitální nástroje|Průvodce cenami|Konverzační průvodce|Cestovní peněženka|WhatsApp Atlantis|Odebrat tuto položku?|Vyberte cíl|Nejdříve uložte hotel nebo místo.|GPS bod přidán; uložte hotel, aby zůstal.|Aktuální polohu použijte pouze tehdy, když jste u svého hotelu.
+          tr|Konaklama navigatörü|TATİLDE GÜVENLE GEZİN|Hurgada’daki otelinizi ve en sevdiğiniz yerleri kaydedin, sürücüye Arapça hedef kartı gösterin ve geri dönüş yolunu bulun.|Otel, Arapça taksi kartı, favori yerler ve konaklama yerinize dönüş rotası.|Navigatörü aç|Otelim|Otel adını, adresini veya GPS noktasını tüm konaklama için kaydedin.|Yer adı|Adres ve şehir (isteğe bağlı)|Yakındaki işaret noktası (isteğe bağlı)|Oteli kaydet|Oteli kaldır|Şimdiki konumu kullan|GPS noktasını kaldır|Konum bulunuyor…|Konum mevcut değil. Adresi yazın.|Yaklaşık doğruluk|Bu cihazda kaydedildi|Depolama kullanılamıyor; değişiklikler kaybolabilir.|Geçerli bir yer adı ve bilgiler girin.|Yerleriniz bu tarayıcıda kalır, Atlantis’e gönderilmez. Google Maps açıldığında seçilen hedef Google’a gönderilir; haritalar internet ister. Oda numarası veya özel bilgi girmeyin.|Haritayı aç|Araç rotası|Yürüyüş rotası|Yola çıkmadan önce hedef noktasını ve yerel koşulları kontrol edin.|Kayıtlı yerlerim|Restoranları, plajları, mağazaları ve buluşma noktalarını kaydedin.|Kategori|Yer ekle|Değişiklikleri kaydet|Düzenle|Sil|İptal|Henüz kayıtlı yer yok.|Yiyecek ve içecek|Plaj|Alışveriş|Eczane|Buluşma noktası|Diğer|Otel taksi kartı|Arapça kartı göster|Arapça kartı sürücüye gösterin. İsimler ve adresler yazıldığı gibi kalır, otomatik çevrilmez.|Anlaşılan toplam ücret EGP (isteğe bağlı)|Arapça kartı kopyala|Kart kopyalandı|Kopyalama mümkün değil; metni seçin veya indirin.|Çevrimdışı metin kartını indir|Yararlı yerleri bul|Hurgada’daki hizmetleri Google Maps’te arayın.|ATM|Süpermarket|Restoran|Ana sayfa|Dijital araçlar|Fiyat rehberi|Konuşma rehberi|Seyahat cüzdanı|WhatsApp Atlantis|Bu öğe kaldırılsın mı?|Hedef seçin|Önce otelinizi veya bir yeri kaydedin.|GPS noktası eklendi; saklamak için oteli kaydedin.|Mevcut konumu yalnızca otelinizdeyken kullanın.
+          ATL_WALLET_0_EOF
+          cat > "$WORK/navigator.js" <<'ATL_WALLET_1_EOF'
+          "use strict";
+          (() => {
+           const categories=["food","beach","shops","pharmacy","meeting","other"],MAX_PLACES=60;
+           const text=(v,max=180)=>typeof v==="string"?v.trim().replace(/[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g,"").slice(0,max):"";
+           const western=s=>String(s).replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=0x6f0?0x6f0:0x660)));
+           const pinValid=p=>!!p&&Number.isFinite(p.lat)&&Math.abs(p.lat)<=90&&Number.isFinite(p.lon)&&Math.abs(p.lon)<=180&&Number.isFinite(p.accuracy)&&p.accuracy>=0;
+           const normalizePlace=p=>{
+            if(!p||!text(p.name,100))return null;
+            return {name:western(text(p.name,100)),address:western(text(p.address)),landmark:western(text(p.landmark,120)),pin:pinValid(p.pin)?{lat:p.pin.lat,lon:p.pin.lon,accuracy:p.pin.accuracy}:null};
+           };
+           const validCategory=c=>categories.includes(c);
+           const normalizeSaved=p=>{const d=normalizePlace(p);return d&&typeof p.id==="string"&&validCategory(p.category)?{...d,id:p.id,category:p.category}:null};
+           const coords=p=>p.lat.toFixed(6)+", "+p.lon.toFixed(6);
+           const query=p=>pinValid(p.pin)?coords(p.pin):[p.name,p.address||"Hurghada, Egypt",p.landmark].filter(Boolean).join(", ");
+           function mapURL(p,mode="search"){
+            const u=new URL(mode==="search"?"https://www.google.com/maps/search/":"https://www.google.com/maps/dir/");
+            u.searchParams.set("api","1");u.searchParams.set(mode==="search"?"query":"destination",query(p));
+            if(mode==="driving"||mode==="walking")u.searchParams.set("travelmode",mode);
+            return u.href;
+           }
+           function fareValid(v){if(v==="")return null;const n=Number(western(v).replace("٫","."));return Number.isFinite(n)&&n>=0.01&&n<=1000000&&Math.abs(n*100-Math.round(n*100))<1e-5?n:null}
+           function buildCard(p,fare=""){
+            if(!p)return "";
+            const lines=["من فضلك، أريد الذهاب إلى هذا المكان.","اسم المكان: "+p.name];
+            if(p.address)lines.push("العنوان: "+p.address);
+            if(p.landmark)lines.push("علامة مميزة قريبة: "+p.landmark);
+            if(pinValid(p.pin))lines.push("إحداثيات الموقع: "+coords(p.pin));
+            const f=fareValid(fare);if(f!==null)lines.push("إجمالي الأجرة المتفق عليها: "+new Intl.NumberFormat("en-GB",{numberingSystem:"latn",maximumFractionDigits:2}).format(f)+" EGP (جنيه مصري).");
+            lines.push("شكرًا جزيلًا!");return lines.join("\n");
+           }
+           if(typeof module==="object"&&module.exports){module.exports={western,pinValid,normalizePlace,normalizeSaved,query,mapURL,fareValid,buildCard};return}
+           const $=id=>document.getElementById(id);
+           const t=JSON.parse($("nav-translations").textContent),key="atlantis-stay-navigator-v1";
+           let state={hotel:null,places:[]},draftPin=null,editId=null,selection="hotel",storageOK=true;
+           try{
+            const data=JSON.parse(localStorage.getItem(key)||"null");
+            if(data){state.hotel=normalizePlace(data.hotel);state.places=Array.isArray(data.places)?data.places.map(normalizeSaved).filter(Boolean).slice(0,MAX_PLACES):[]}
+           }catch(_){storageOK=false}
+           function save(){
+            try{localStorage.setItem(key,JSON.stringify(state));storageOK=true}catch(_){storageOK=false}
+            $("storage-status").textContent=storageOK?t.saved:t.storageError;
+           }
+           function status(id,msg){$(id).textContent=msg||""}
+           function assignHotelForm(){
+            for(const k of ["name","address","landmark"])$("hotel-"+k).value=state.hotel?.[k]||"";
+            draftPin=state.hotel?.pin||null;renderPin();
+           }
+           function renderPin(){
+            $("pin-status").textContent=draftPin?coords(draftPin)+" · "+t.accuracy+": "+Math.round(draftPin.accuracy)+" m":"";
+            $("remove-pin").hidden=!draftPin;
+           }
+           function anchor(label,href){
+            const a=document.createElement("a");a.className="nav-button secondary";a.textContent=label;a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;
+           }
+           function mapLinks(el,p,includeWalk=true){
+            el.replaceChildren();if(!p)return;
+            el.append(anchor(t.map,mapURL(p)));
+            el.append(anchor(t.drive,mapURL(p,"driving")));
+            if(includeWalk)el.append(anchor(t.walk,mapURL(p,"walking")));
+           }
+           function button(label,handler){
+            const b=document.createElement("button");b.type="button";b.className="nav-button secondary";b.textContent=label;b.addEventListener("click",handler);return b;
+           }
+           function choose(id,scroll=false){
+            if(selection!==id)$("fare").value="";selection=id;renderSelection();
+            if(scroll)$("driver-card").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});
+           }
+           function selected(){return selection==="hotel"?state.hotel:state.places.find(p=>p.id===selection)||null}
+           function renderSelection(){
+            const select=$("card-place");select.replaceChildren();
+            const options=[...(state.hotel?[["hotel",t.hotel+" · "+state.hotel.name]]:[]),...state.places.map(p=>[p.id,p.name])];
+            if(!options.some(([id])=>id===selection)){selection=options[0]?.[0]||"hotel";$("fare").value=""}
+            if(!options.length){const opt=document.createElement("option");opt.value="";opt.textContent=t.notSaved;select.append(opt)}
+            for(const [id,label] of options){const opt=document.createElement("option");opt.value=id;opt.textContent=label;select.append(opt)}
+            if(options.length)select.value=selection;
+            select.disabled=!options.length;
+            renderCard();
+           }
+           function renderCard(){
+            const p=selected(),fare=$("fare").value,valid=!fare||fareValid(fare)!==null;
+            $("arabic-card").textContent=p?buildCard(p,valid?fare:""):t.notSaved;
+            $("arabic-card").setAttribute("lang",p?"ar":document.documentElement.lang);
+            $("arabic-card").setAttribute("dir",p?"rtl":document.documentElement.dir);
+            $("card-copy").disabled=!p||!valid;$("card-download").disabled=!p||!valid;
+            status("card-status",valid?"":t.invalid);
+            mapLinks($("card-maps"),p);
+           }
+           function renderHotel(){
+            $("hotel-summary").textContent=state.hotel?[state.hotel.name,state.hotel.address,state.hotel.landmark].filter(Boolean).join(" · "):t.notSaved;
+            $("hotel-clear").hidden=!state.hotel;$("hotel-show").disabled=!state.hotel;mapLinks($("hotel-maps"),state.hotel);
+           }
+           function resetPlace(){editId=null;$("place-form").reset();$("place-submit").textContent=t.add;$("place-cancel").hidden=true;status("place-status","")}
+           function renderPlaces(){
+            const box=$("places-list");box.replaceChildren();$("places-empty").hidden=state.places.length>0;
+            for(const p of state.places){
+             const article=document.createElement("article"),h=document.createElement("strong"),small=document.createElement("p"),actions=document.createElement("div");
+             article.className="saved-place";h.textContent=p.name;small.textContent=[t[p.category],p.address,p.landmark].filter(Boolean).join(" · ");actions.className="nav-actions";
+             actions.append(button(t.showCard,()=>choose(p.id,true)),anchor(t.map,mapURL(p)),button(t.edit,()=>{
+              editId=p.id;for(const k of ["name","address","landmark","category"])$("place-"+k).value=p[k];
+              $("place-submit").textContent=t.update;$("place-cancel").hidden=false;$("place-name").focus();
+             }),button(t.delete,()=>{
+              if(!confirm(t.confirmDelete))return;
+              state.places=state.places.filter(x=>x.id!==p.id);
+              if(editId===p.id)resetPlace();save();renderPlaces();renderSelection();
+             }));
+             article.append(h,small,actions);box.append(article);
+            }
+           }
+           function formData(prefix){return {name:$(prefix+"-name").value,address:$(prefix+"-address").value,landmark:$(prefix+"-landmark").value}}
+           $("hotel-form").addEventListener("submit",e=>{
+            e.preventDefault();
+            const p=normalizePlace({...formData("hotel"),pin:draftPin});
+            if(!p){status("hotel-status",t.invalid);return}
+            state.hotel=p;$("fare").value="";save();assignHotelForm();renderHotel();choose("hotel");status("hotel-status",storageOK?t.saved:t.storageError);
+           });
+           $("hotel-clear").addEventListener("click",()=>{
+            if(!confirm(t.confirmDelete))return;
+            state.hotel=null;draftPin=null;save();assignHotelForm();renderHotel();renderSelection();status("hotel-status","");
+           });
+           $("hotel-show").addEventListener("click",()=>choose("hotel",true));
+           $("remove-pin").addEventListener("click",()=>{draftPin=null;renderPin();status("hotel-status","")});
+           $("locate").addEventListener("click",()=>{
+            if(!navigator.geolocation){status("hotel-status",t.locError);return}
+            $("locate").disabled=true;status("hotel-status",t.locating);
+            navigator.geolocation.getCurrentPosition(position=>{
+             const {latitude:lat,longitude:lon,accuracy}=position.coords;const p={lat,lon,accuracy};$("locate").disabled=false;
+             if(!pinValid(p)){status("hotel-status",t.locError);return}
+             draftPin=p;renderPin();status("hotel-status",t.pinSaved);
+            },()=>{$("locate").disabled=false;status("hotel-status",t.locError)},{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+           });
+           $("place-form").addEventListener("submit",e=>{
+            e.preventDefault();const p=normalizePlace(formData("place")),category=$("place-category").value;
+            if(!p||!validCategory(category)||(!editId&&state.places.length>=MAX_PLACES)){status("place-status",t.invalid);return}
+            const id=editId||((globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random()),entry={...p,id,category};
+            if(editId){state.places=state.places.map(x=>x.id===editId?entry:x);if(selection===editId)$("fare").value=""}else state.places.push(entry);
+            save();resetPlace();renderPlaces();choose(id);status("place-status",storageOK?t.saved:t.storageError);
+           });
+           $("place-cancel").addEventListener("click",resetPlace);
+           $("card-place").addEventListener("change",()=>{selection=$("card-place").value;$("fare").value="";renderCard()});
+           $("fare").addEventListener("input",renderCard);
+           $("card-copy").addEventListener("click",async()=>{
+            const p=selected();if(!p)return;
+            try{await navigator.clipboard.writeText(buildCard(p,$("fare").value));status("card-status",t.copied)}
+            catch(_){status("card-status",t.copyFail)}
+           });
+           $("card-download").addEventListener("click",()=>{
+            const p=selected();if(!p)return;
+            const body="ATLANTIS TOURS & EXPERIENCES\n\n"+buildCard(p,$("fare").value)+"\n\n"+t.name+": "+p.name;
+            const url=URL.createObjectURL(new Blob(["\uFEFF"+body],{type:"text/plain;charset=utf-8"}));
+            const a=document.createElement("a");a.href=url;a.download="Atlantis-Taxi-Card.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+           });
+           assignHotelForm();renderHotel();renderPlaces();renderSelection();status("storage-status",storageOK?t.saved:t.storageError);
+          })();
+          ATL_WALLET_1_EOF
+          cat > "$WORK/navigator.css" <<'ATL_WALLET_2_EOF'
+          :root{color-scheme:dark;--navy:#061c29;--panel:#0d2c3b;--gold:#e9bd73;--ink:#f6f3ed;--muted:#bdcdd4;--line:#395362}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}a{color:inherit}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7de9da;outline-offset:3px}.stay{max-width:1200px;margin:auto;padding:24px clamp(14px,3vw,40px) 52px}.stay-hero{padding:clamp(26px,5vw,62px);border-radius:22px;background:radial-gradient(ellipse at top right,#1d5363,#102b3d 50%,#0c2432);border:1px solid var(--line);margin:22px 0 26px}.stay-tag{font-size:.78rem;letter-spacing:.11em;color:var(--gold);font-weight:800}.stay h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.12;margin:16px 0;color:var(--ink)}.stay h2{font-size:1.42rem;line-height:1.3;color:var(--gold);margin:0 0 9px}.stay p{color:var(--muted);margin:0 0 17px}.stay-crumb{font-size:.88rem;color:var(--muted)}.nav-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.nav-button{display:inline-flex;align-items:center;justify-content:center;font-weight:700;border:1px solid var(--gold);background:var(--gold);color:#112a36;border-radius:10px;padding:10px 15px;min-height:44px;text-decoration:none;cursor:pointer;line-height:1.4}.nav-button.secondary{background:transparent;color:var(--ink);border-color:#68838e}.nav-button.wa{background:#25d366;border-color:#25d366;color:#07281b}.stay button:disabled{opacity:.45;cursor:not-allowed}.stay [hidden]{display:none!important}.stay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.stay-panel{min-width:0;background:linear-gradient(150deg,#103445,#0b2635);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,27px);box-shadow:0 12px 30px #0002}.stay-panel.wide{grid-column:1/-1}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px;align-content:start;min-width:0;font-size:.91rem;color:var(--muted)}.field input,.field select{width:100%;min-width:0;min-height:46px;padding:10px;background:#071e2b;border:1px solid #52717f;border-radius:9px;color:var(--ink)}.field input[type=number]{direction:ltr;text-align:start}.field.full{grid-column:1/-1}.status{color:#f6c77d;font-size:.9rem;min-height:1em;margin-top:8px;overflow-wrap:anywhere}.pin{font-size:.85rem;color:var(--muted);unicode-bidi:plaintext;overflow-wrap:anywhere}.hotel-summary{border:1px solid var(--line);background:#071e2b;border-radius:12px;padding:13px;margin-top:18px;overflow-wrap:anywhere}.hotel-summary strong{color:var(--gold)}.driver-box{background:#e8e4d8;color:#102b3d;padding:clamp(16px,3vw,25px);border:1px solid var(--gold);border-radius:14px;margin-top:15px}.driver-brand{font-size:.76rem;letter-spacing:.11em;font-weight:800;color:#344b50;display:flex;align-items:center;gap:10px}.driver-brand img{width:43px;height:43px;object-fit:contain}.arabic-card{white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;font-size:clamp(1.2rem,4vw,1.75rem);font-weight:700;line-height:1.8;margin:15px 0 0;color:#102b3d}.places-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}.saved-place{background:#071e2b;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;overflow-wrap:anywhere}.saved-place p{margin:4px 0;color:var(--muted);font-size:.9rem}.saved-place button,.saved-place a{font-size:.85rem;padding:9px 10px}.quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.quick-links a{padding:12px 8px;text-align:center}.stay-note{padding:16px;border:1px solid var(--line);border-radius:12px;margin:20px 0;color:var(--muted)}.stay-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:20px 0}.stay small{color:var(--muted)}@media(max-width:760px){.stay-grid,.places-list{grid-template-columns:1fr}.stay-panel.wide{grid-column:auto}.stay-hero{padding:25px 18px}.stay{padding-top:12px}}@media(max-width:390px){.fields,.quick-links{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+          ATL_WALLET_2_EOF
+          cat > "$WORK/generate.py" <<'ATL_WALLET_3_EOF'
+          from pathlib import Path
+          from lxml import html
+          import csv,json,re,copy,sys,hashlib
+          from html import escape
+          from xml.etree import ElementTree as ET
+          from textwrap import dedent
+          from urllib.parse import urlsplit
+          ROOT=Path.cwd()
+          HERE=Path(__file__).resolve().parent
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          KEY="features/stay-navigator.html"
+          NS="http://www.sitemaps.org/schemas/sitemap/0.9"
+          XH="http://www.w3.org/1999/xhtml"
+          T={r["lang"]:{k:v for k,v in r.items() if k!="lang"} for r in csv.DictReader((HERE/"locales.tsv").read_text().splitlines(),delimiter="|")}
+          assert set(T)==set(LANGS) and all(set(d)==set(T["en"]) and all(d.values()) for d in T.values())
+          def route(lang,key):return ("" if lang=="en" else lang+"/")+key
+          def link(lang,key):return PREFIX+route(lang,key)
+          def save(p,text):
+              p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_text(text.rstrip()+"\n",encoding="utf-8")
+          def require(condition,message):
+              if not condition:raise SystemExit(message)
+          def read(p):return Path(p).read_text(encoding="utf-8")
+          def serialize(el):return html.tostring(el,encoding="unicode",method="html")
+          def plain(t):return escape(t,quote=True)
+          def metadata(lang,t):
+              title=f"Atlantis · {t['title']} | Hurghada"
+              canonical=BASE+route(lang,KEY)
+              alternate="\n".join(f'<link rel="alternate" hreflang="{l}" href="{BASE+route(l,KEY)}">' for l in LANGS)
+              schema={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":t["home"],"item":BASE+route(lang,"index.html")},{"@type":"ListItem","position":2,"name":t["title"],"item":canonical}]}
+              return f'''<title>{plain(title)}</title>
+          <meta name="description" content="{plain(t["intro"])}">
+          <meta name="robots" content="index,follow,max-image-preview:large">
+          <link rel="canonical" href="{canonical}">
+          {alternate}
+          <link rel="alternate" hreflang="x-default" href="{BASE+KEY}">
+          <meta property="og:type" content="website">
+          <meta property="og:title" content="{plain(title)}">
+          <meta property="og:description" content="{plain(t["intro"])}">
+          <meta property="og:url" content="{canonical}">
+          <meta property="og:image" content="{BASE}assets/images/atlantis-logo-card-720-v1.webp">
+          <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace("<",r"\u003c")}</script>'''
+          def page(lang):
+              t=T[lang];e=lambda k:plain(t[k])
+              existing=html.fromstring(Path(route(lang,"all-tours.html")).read_bytes())
+              shell=copy.deepcopy(existing.xpath('//*[@data-atl-shell]')[0])
+              footer=copy.deepcopy(existing.xpath('//*[@data-atl-footer]')[0])
+              for a in shell.xpath('.//a[@data-atl-lang]'):
+                  l=a.get("data-atl-lang");a.set("href",link(l,KEY))
+                  if l==lang:a.set("aria-current","page")
+                  else:a.attrib.pop("aria-current",None)
+              for a in shell.xpath('.//a[not(@data-atl-lang) and @aria-current]'):a.attrib.pop("aria-current",None)
+              for a in shell.xpath('.//a[contains(concat(" ",normalize-space(@class)," ")," active ")]'):
+                  a.set("class"," ".join(c for c in a.get("class").split() if c!="active"))
+              wa="https://wa.me/201557745501"
+              def field(prefix,k,maximum=180,req=False):
+                  ident=prefix+"-"+k
+                  return f'<label class="field {"full" if k!="name" else ""}" for="{ident}">{e(k)}<input name="{ident}" id="{ident}" type="text" maxlength="{maximum}" dir="auto" {"required" if req else ""}></label>'
+              def category():
+                  return '<label class="field" for="place-category">'+e("category")+'<select id="place-category" name="place-category">'+''.join(f'<option value="{k}">{e(k)}</option>' for k in ["food","beach","shops","pharmacy","meeting","other"])+'</select></label>'
+              def button(id,k,style="secondary",typ="button",attrs=""):
+                  return f'<button type="{typ}" id="{id}" class="nav-button {style}" {attrs}>{e(k)}</button>'
+              def quick():
+                  from urllib.parse import urlencode
+                  terms={"atm":"ATM","supermarket":"supermarket","restaurant":"restaurant","pharmacy":"pharmacy","beach":"beach","shops":"shopping"}
+                  return "".join(f'<a class="nav-button secondary" href="https://www.google.com/maps/search/?{plain(urlencode({"api":1,"query":q+" Hurghada Egypt"}))}" target="_blank" rel="noopener noreferrer">{e(k)}</a>' for k,q in terms.items())
+              dir="rtl" if lang=="ar" else "ltr"
+              return f'''<!doctype html>
+          <html lang="{lang}" dir="{dir}">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="theme-color" content="#061c29">
+          {metadata(lang,t)}
+          <link rel="icon" href="{PREFIX}assets/images/atlantis-logo-icon-96-v1.png">
+          <link rel="stylesheet" href="{PREFIX}css/atlantis-unified.css">
+          <link rel="stylesheet" href="{PREFIX}css/atlantis-navigator.css">
+          </head>
+          <body>
+          {serialize(shell)}
+          <main class="stay" id="stay">
+          <nav class="stay-crumb"><a href="{link(lang,"index.html")}">{e("home")}</a> › <a href="{link(lang,"index.html")}#digital-tools">{e("nav")}</a> › {e("title")}</nav>
+          <section class="stay-hero">
+          <span class="stay-tag">ATLANTIS TOURS &amp; EXPERIENCES · {e("tag")}</span>
+          <h1>Atlantis · {e("title")}</h1>
+          <p>{e("intro")}</p>
+          <div class="nav-actions"><a class="nav-button wa" href="{wa}" target="_blank" rel="noopener noreferrer">{e("contact")}</a><a class="nav-button secondary" href="{link(lang,"features/pocket-guide.html")}">{e("phrases")}</a><a class="nav-button secondary" href="{link(lang,"hurghada-price-guide.html")}">{e("prices")}</a><a class="nav-button secondary" href="{link(lang,"features/travel-wallet.html")}">{e("wallet")}</a></div>
+          </section>
+          <div class="stay-grid">
+          <section class="stay-panel" id="hotel">
+          <h2>01 · {e("hotel")}</h2><p>{e("hotelHelp")}</p>
+          <form id="hotel-form" autocomplete="off">
+          <div class="fields">{field("hotel","name",100,True)}{field("hotel","address")}{field("hotel","landmark",120)}</div>
+          <div class="nav-actions">{button("locate","locate")}{button("remove-pin","removePin",attrs="hidden")}</div>
+          <small>{e("pinHelp")}</small><div class="pin" id="pin-status" role="status" dir="ltr"></div>
+          <div class="nav-actions">{button("hotel-save","saveHotel","","submit")}{button("hotel-clear","clearHotel",attrs="hidden")}</div>
+          <div id="hotel-status" class="status" role="status"></div>
+          </form>
+          <div class="hotel-summary"><strong id="hotel-summary">{e("notSaved")}</strong><div id="hotel-maps" class="nav-actions"></div><div class="nav-actions">{button("hotel-show","showCard",attrs="disabled")}</div></div>
+          <p><small>{e("verifyMap")}</small></p>
+          </section>
+          <section class="stay-panel" id="driver-card">
+          <h2>02 · {e("hotelCard")}</h2><p>{e("driverHelp")}</p>
+          <div class="fields"><label class="field full" for="card-place">{e("choose")}<select id="card-place" disabled><option>{e("notSaved")}</option></select></label>
+          <label class="field full" for="fare">{e("fare")}<input type="number" id="fare" min="0.01" max="1000000" step="0.01" inputmode="decimal" lang="en-GB" dir="ltr"></label></div>
+          <div class="driver-box"><div class="driver-brand"><img src="{PREFIX}assets/images/atlantis-logo-ui-144-v1.webp" alt="Atlantis" width="43" height="43">ATLANTIS TOURS &amp; EXPERIENCES</div><div id="arabic-card" class="arabic-card" aria-live="polite">{e("notSaved")}</div></div>
+          <div class="nav-actions">{button("card-copy","copy","","button","disabled")}{button("card-download","download",attrs="disabled")}</div><div id="card-status" class="status" role="status"></div><div class="nav-actions" id="card-maps"></div>
+          </section>
+          <section class="stay-panel wide" id="places">
+          <h2>03 · {e("places")}</h2><p>{e("placesHelp")}</p>
+          <form id="place-form" autocomplete="off"><div class="fields">{field("place","name",100,True)}{category()}{field("place","address")}{field("place","landmark",120)}</div>
+          <div class="nav-actions">{button("place-submit","add","","submit")}{button("place-cancel","cancel",attrs="hidden")}</div><div class="status" role="status" id="place-status"></div>
+          </form><div id="places-list" class="places-list"></div><p id="places-empty">{e("empty")}</p>
+          </section>
+          <section class="stay-panel wide" id="quick-finder"><h2>04 · {e("quick")}</h2><p>{e("quickHelp")}</p><div class="quick-links">{quick()}</div></section>
+          </div>
+          <div class="stay-note"><p>{e("privacy")}</p><small id="storage-status" role="status"></small></div>
+          <div class="stay-bottom"><strong>Atlantis Tours &amp; Experiences</strong><a class="nav-button wa" href="{wa}" target="_blank" rel="noopener noreferrer">{e("contact")}</a></div>
+          </main>
+          {serialize(footer)}
+          <script id="nav-translations" type="application/json">{json.dumps(t,ensure_ascii=False).replace("<",r"\u003c")}</script>
+          <script defer src="{PREFIX}js/atlantis-navigator.js"></script>
+          <script defer src="{PREFIX}js/main.js"></script>
+          <script defer src="{PREFIX}js/atlantis-unified.js"></script>
+          </body>
+          </html>'''
+          def add_home(lang):
+              p=Path(route(lang,"index.html"));s=read(p);t=T[lang]
+              start="<!-- ATLANTIS_NAVIGATOR_CARD_BEGIN -->";end="<!-- ATLANTIS_NAVIGATOR_CARD_END -->"
+              card=f'''{start}
+          <article class="tool-card" id="atlantis-navigator-card">
+          <span class="tool-badge">Atlantis</span>
+          <h3>Atlantis · {plain(t["title"])}</h3>
+          <p>{plain(t["card"])}</p>
+          <a class="tool-btn highlight" href="{link(lang,KEY)}">{plain(t["open"])}</a>
+          </article>
+          {end}'''
+              if start in s:
+                  require(s.count(start)==s.count(end)==1,"Duplicated navigator card "+str(p))
+                  s=re.sub(re.escape(start)+r".*?"+re.escape(end),lambda _:card,s,count=1,flags=re.S)
+              else:
+                  pattern=r'(<div\b[^>]*\bclass=["\'][^"\']*\btools-grid\b[^"\']*["\'][^>]*>)'
+                  require(len(re.findall(pattern,s))==1,"Home tools grid ambiguous: "+str(p))
+                  s=re.sub(pattern,lambda m:m.group(0)+"\n"+card,s,count=1)
+              save(p,s)
+          def update_map():
+              p=Path("js/main.js");s=read(p)
+              pattern=r'(/\* ATLANTIS_ROUTES_BEGIN \*/)(.*?)(/\* ATLANTIS_ROUTES_END \*/)'
+              m=re.search(pattern,s,re.S);require(m is not None,"Navigation route map missing")
+              routes=json.loads(m.group(2).strip())
+              routes[KEY]={l:route(l,KEY) for l in LANGS}
+              new=m.group(1)+json.dumps(routes,ensure_ascii=False,separators=(",",":"))+m.group(3)
+              save(p,s[:m.start()]+new+s[m.end():])
+          def update_sitemap():
+              p=Path("sitemap.xml");s=read(p)
+              parsed=ET.fromstring(s)
+              oldloc={e.findtext("{"+NS+"}loc") for e in parsed}
+              urls={BASE+route(l,KEY) for l in LANGS}
+              existing=urls&oldloc
+              require(not existing or existing==urls,"Partial existing sitemap wallet group")
+              if existing:return
+              require("</urlset>" in s,"Unknown sitemap format")
+              blocks=[]
+              for l in LANGS:
+                  parts=[f"  <url>\n    <loc>{BASE+route(l,KEY)}</loc>"]
+                  parts.extend(f'    <xhtml:link rel="alternate" hreflang="{a}" href="{BASE+route(a,KEY)}" />' for a in LANGS)
+                  parts.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE+KEY}" />\n  </url>')
+                  blocks.append("\n".join(parts))
+              save(p,s.replace("</urlset>","\n".join(blocks)+"\n</urlset>"))
+          def add_crosslink(lang,key):
+              p=Path(route(lang,key));s=read(p);t=T[lang]
+              marker='data-atl-navigator-link="1"'
+              if marker in s:return
+              pattern=r'(<div class="atl-quick">)(.*?)(</div>)'
+              require(len(re.findall(pattern,s,re.S))==1,"Quick links missing "+str(p))
+              a=f'<a {marker} href="{link(lang,KEY)}">{plain(t["title"])}</a>'
+              save(p,re.sub(pattern,lambda m:m.group(1)+m.group(2)+a+m.group(3),s,count=1,flags=re.S))
+          def latin_digits(lang):
+              # Native controls are marked English/LTR, while label/page language remains localized.
+              # Weather date and numerical output uses explicit Latin numberingSystem.
+              for key in ["features/hurghada-live.html","features/red-sea-live.html"]:
+                  p=Path(route(lang,key));s=read(p)
+                  s=s.replace("Intl.NumberFormat(LOCALE,{minimumFractionDigits:","Intl.NumberFormat(LOCALE,{numberingSystem:\"latn\",minimumFractionDigits:")
+                  s=s.replace("Intl.DateTimeFormat(LOCALE,{","Intl.DateTimeFormat(LOCALE,{numberingSystem:\"latn\",")
+                  s=s.replace('numberingSystem:"latn",numberingSystem:"latn",','numberingSystem:"latn",')
+                  require('Intl.NumberFormat(LOCALE,{numberingSystem:"latn"' in s,"Missing weather numeric formatting: "+str(p))
+                  require('Intl.DateTimeFormat(LOCALE,{numberingSystem:"latn"' in s,"Missing weather time formatting: "+str(p))
+                  save(p,s)
+              p=Path(route(lang,"features/pocket-guide.html"));s=read(p)
+              s=s.replace(".toLocaleString()",'.toLocaleString("en-GB",{numberingSystem:"latn"})')
+              require(".toLocaleString()" not in s,"Unqualified pocket guide numbers")
+              save(p,s)
+              for key in ["features/travel-wallet.html","booking.html"]:
+                  p=Path(route(lang,key));s=read(p)
+                  def replace_control(m):
+                      tag=m.group(0)
+                      if not re.search(r'\btype=["\'](?:number|date|time)["\']',tag,re.I):return tag
+                      # Preserve existing input constraints; remove only native display-language attributes.
+                      tag=re.sub(r'\s(?:lang|dir)=["\'][^"\']*["\']',"",tag,flags=re.I)
+                      return tag[:-1]+' lang="en-GB" dir="ltr">'
+                  s=re.sub(r'<input\b[^>]*>',replace_control,s,flags=re.I)
+                  d=html.fromstring(s)
+                  require(all(x.get("lang")=="en-GB" and x.get("dir")=="ltr" for x in d.xpath('//input[@type="number" or @type="date" or @type="time"]')),"Native input formatting "+str(p))
+                  save(p,s)
+              p=Path(route(lang,"hurghada-price-guide.html"));s=read(p)
+              require('numberingSystem:"latn"' in s and 'topFormatter=new Intl.NumberFormat("en-GB"' in s,"Existing price guide numeric formatter changed: "+str(p))
+          def main():
+              protected=["js/tours-data.js","js/atlantis-exchange-rates.js","service-worker.js","js/atlantis-wallet.js","js/atlantis-tour-localized-v2.json"]
+              before={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in protected}
+              oldlocs={e.findtext("{"+NS+"}loc") for e in ET.parse("sitemap.xml").getroot()}
+              save("css/atlantis-navigator.css",read(HERE/"navigator.css"))
+              save("js/atlantis-navigator.js",read(HERE/"navigator.js"))
+              for lang in LANGS:
+                  save(route(lang,KEY),page(lang))
+                  add_home(lang)
+                  latin_digits(lang)
+                  for key in ["features/travel-wallet.html","features/pocket-guide.html"]:add_crosslink(lang,key)
+              update_map();update_sitemap()
+              parsed=ET.parse("sitemap.xml").getroot()
+              locs=[e.findtext("{"+NS+"}loc") for e in parsed]
+              require(len(locs)==len(set(locs)) and oldlocs.issubset(locs),"Existing sitemap URLs lost or duplicated")
+              for lang in LANGS:
+                  p=route(lang,KEY);d=html.fromstring(Path(p).read_bytes())
+                  require(d.get("lang")==lang and d.get("dir")==("rtl" if lang=="ar" else "ltr"),"Language error "+p)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Canonical error "+p)
+                  require({a.get("hreflang"):a.get("href") for a in d.xpath('//link[@rel="alternate"]')}=={**{l:BASE+route(l,KEY) for l in LANGS},"x-default":BASE+KEY},"Alternate error "+p)
+                  require(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Header/footer "+p)
+                  require({a.get("data-atl-lang"):a.get("href") for a in d.xpath('//*[@data-atl-lang]')}=={l:link(l,KEY) for l in LANGS},"Switcher "+p)
+                  require(len(d.xpath('//form'))==2 and len(d.xpath('//*[@id="quick-finder"]//a'))==6,"Missing tools "+p)
+                  require(len(d.xpath('//a[@href="https://wa.me/201557745501"]'))>=2,"WhatsApp "+p)
+                  require(len(d.xpath('//@id'))==len(set(d.xpath('//@id'))),"Duplicate IDs "+p)
+                  require(BASE+p in locs,"Sitemap URL missing "+p)
+                  home=html.fromstring(Path(route(lang,"index.html")).read_bytes())
+                  require(home.xpath('//*[@id="atlantis-navigator-card"]//a/@href')==[link(lang,KEY)],"Home nav card "+p)
+                  require(len(home.xpath('//*[@id="atlantis-wallet-card"]'))==1,"Wallet card lost "+p)
+                  for key in ["features/travel-wallet.html","features/pocket-guide.html"]:
+                      doc=html.fromstring(Path(route(lang,key)).read_bytes())
+                      require(doc.xpath('//*[@data-atl-navigator-link]/@href')==[link(lang,KEY)],"Crosslink "+p)
+                  for ref in d.xpath('//a/@href | //script/@src | //link[@rel="stylesheet" or @rel="icon"]/@href | //img/@src'):
+                      if ref.startswith(PREFIX):
+                          target=urlsplit(ref).path[len(PREFIX):];require(Path(target).exists(),"Broken navigator link "+p+" -> "+target)
+              require(all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in before.items()),"Protected price/FX data changed")
+              print("PASS: 10 navigator languages, Arabic driver card, six map searches, home and guide links, Western numeric formatting, protected data unchanged. Sitemap:",len(locs))
+          if __name__=="__main__":main()
+          ATL_WALLET_3_EOF
+          cat > "$WORK/test.cjs" <<'ATL_WALLET_4_EOF'
+          const {strict:a}=require("node:assert");
+          const {western,pinValid,normalizePlace,normalizeSaved,query,mapURL,fareValid,buildCard}=require(process.cwd()+"/js/atlantis-navigator.js");
+          a.equal(western("٠١٢٣٤٥٦٧٨٩ ۰۱۲۳۴۵۶۷۸۹"),"0123456789 0123456789");
+          a.equal(normalizePlace({name:"  "}),null);
+          const p=normalizePlace({name:"Hotel ١٢",address:"Hurghada",landmark:"Gate ٣"});
+          a.equal(p.name,"Hotel 12");a.equal(p.landmark,"Gate 3");
+          a.equal(new URL(mapURL(p)).searchParams.get("query"),"Hotel 12, Hurghada, Gate 3");
+          a.equal(new URL(mapURL(p,"walking")).searchParams.get("travelmode"),"walking");
+          a.equal(new URL(mapURL(p,"driving")).searchParams.get("destination"),"Hotel 12, Hurghada, Gate 3");
+          const pin={lat:27.12,lon:33.8,accuracy:12};
+          a.equal(pinValid(pin),true);a.equal(pinValid({lat:100,lon:33.8,accuracy:12}),false);
+          const h=normalizePlace({...p,pin});
+          a.equal(query(h),"27.120000, 33.800000");
+          a.match(buildCard(h,"١٢٥٫٥٠"),/125.5 EGP/);
+          a.match(buildCard(h,"125.5"),/Hotel 12/);
+          a.doesNotMatch(buildCard(h,"125.5"),/[٠-٩۰-۹]/);
+          a.doesNotMatch(buildCard(h,""),/EGP/);
+          a.equal(fareValid("-5"),null);a.equal(fareValid("10000001"),null);a.equal(fareValid("1.234"),null);
+          a.equal(normalizeSaved({name:"test",id:1,category:"other"}),null);
+          for(const locale of "en de ru fr pl it es ar cs tr".split(" ")){
+           const n=new Intl.NumberFormat(locale,{numberingSystem:"latn",minimumFractionDigits:2}).format(1234.56);
+           const d=new Intl.DateTimeFormat(locale,{numberingSystem:"latn",dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Cairo"}).format(new Date("2026-11-29T10:15:00Z"));
+           a.doesNotMatch(n,/[٠-٩۰-۹]/);a.doesNotMatch(d,/[٠-٩۰-۹]/);a.match(n,/[0-9]/);
+          }
+          console.log("PASS: valid map URLs, GPS validation, Arabic destination card, Western digits in every supported language, agreed fare validation.");
+          ATL_WALLET_4_EOF
+          cat > "$WORK/site-validation.py" <<'ATL_FULL_VALIDATION_EOF'
+          from pathlib import Path
+          from lxml import html
+          from urllib.parse import urljoin, urlsplit, unquote
+          import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          def path(l,key):return ("" if l=="en" else l+"/")+key
+          def parse(p):return html.fromstring(Path(p).read_bytes())
+          def require(ok,message):
+              if not ok:raise SystemExit(message)
+          def db_json(text):return json.loads(re.search(r"\[.*\]",text,re.S).group())
+          db=db_json(Path("js/tours-data.js").read_text())
+          actual={"tours/"+p.name for p in Path("tours").glob("*.html")}
+          require(len(db)==len(actual)==len({x["id"] for x in db})==len({x["href"] for x in db}),"Tour database is not unique or does not match actual pages")
+          require({x["href"] for x in db}==actual,"Tour database hrefs differ from actual tour pages")
+          # Compare against original committed numeric prices and price qualifiers where available.
+          original=subprocess.run(["git","show","HEAD:js/tours-data.js"],capture_output=True,text=True)
+          if original.returncode==0:
+              before={x["id"]:x for x in db_json(original.stdout)}
+              for x in db:
+                  if x["id"] in before:
+                      for k in ("price","from","fromPrice"):
+                          require(x.get(k)==before[x["id"]].get(k),f"Existing price changed: {x['id']} {k}")
+          for l in LANGS:
+              for key in FAMILIES:
+                  p=path(l,key);d=parse(p)
+                  require(d.get("lang")==l,"Wrong language: "+p)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Bad canonical: "+p)
+                  alternates=set(d.xpath('//link[@rel="alternate"]/@hreflang'))
+                  require(set(LANGS).issubset(alternates),"Missing language alternates: "+p)
+                  if key!="index.html":
+                      require(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Duplicate or missing unified navigation: "+p)
+              d=parse(path(l,"all-tours.html"))
+              require(len(d.xpath('//*[@id="tourGrid"]/article'))==len(db),"Catalog cards missing: "+l)
+              d=parse(path(l,"booking.html"))
+              opts=d.xpath('//*[@id="tour"]/option[@data-atl-tour]')
+              require(len(opts)==len(db) and {o.get('data-atl-tour') for o in opts}=={x["id"] for x in db},"Booking tour options missing: "+l)
+              require(all(json.loads(o.get("data-aliases")) for o in opts),"Missing booking aliases: "+l)
+              d=parse(path(l,"price-list.html"))
+              require(len(d.xpath('//section[contains(@class,"menu-section")]//li'))==len(db),"Price list items missing: "+l)
+              require({a.get("data-tour-id") for a in d.xpath('//a[@data-tour-id]')}=={x["id"] for x in db},"Price List has wrong items: "+l)
+              d=parse(path(l,"offers.html"))
+              script=next((e.text for e in d.xpath('//script[not(@src)]') if "const ATL_PACKAGES=" in (e.text or "")),None)
+              require(script and len(json.loads(re.search(r'const ATL_PACKAGES=(.*?);\n',script).group(1)))==8,"Offer package list invalid: "+l)
+          require("const PAGE_LANG =" in Path("hurghada-price-guide.html").read_text(),"English Price Guide still legacy")
+          require(not re.search(r'getElementById\("lang(?:FR|EN)"\)\.classList',Path("fr/features/pocket-guide.html").read_text()),"French Pocket Guide missing null check")
+          # Companion pages: static metadata, complete switcher, correct locale links, assets.
+          locale_source=Path("js/atlantis-companion-locales.js").read_text()
+          companion=json.loads(re.search(r"const ATL_COMPANION_I18N=(.*);",locale_source).group(1))
+          require(set(companion)==set(LANGS),"Missing companion locale")
+          for l in LANGS:
+              p=path(l,"atlantis-companion.html");d=parse(p);data=companion[l]
+              require(set(data)==set(companion["en"]),"Incomplete companion dictionary: "+l)
+              require([q["ans"] for q in data["quiz"]]==[1,0,1,0],"Quiz answers changed: "+l)
+              require(len(data["spots"])==5 and len(data["packItems"])==5 and [len(data["options"][s]) for s in ["morning","afternoon","evening"]]==[6,6,5],"Companion data incomplete: "+l)
+              require(d.get("dir")==("rtl" if l=="ar" else "ltr"),"Wrong companion direction: "+l)
+              require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
+              require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
+              for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
+                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+              h=parse(path(l,"index.html"))
+              require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
+              require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
+          
+          # Validate the published sitemap, all internal file references, unique IDs and syntax.
+          xml=ET.parse("sitemap.xml");urls={e.text for e in xml.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          require(all(BASE+path(l,f) in urls for l in LANGS for f in FAMILIES),"Sitemap missing translated pages")
+          checked=0;js_count=0;errors=[]
+          with tempfile.TemporaryDirectory() as td:
+              scriptfile=Path(td)/"check.js"
+              for p in sorted(ROOT.rglob("*.html")):
+                  if ".git" in p.parts:continue
+                  name=p.relative_to(ROOT).as_posix()
+                  # Search Console verification is plain text, not a web page.
+                  if re.fullmatch(r"google[0-9a-f]+\.html",name):continue
+                  d=parse(p);checked+=1
+                  ids=d.xpath('//*[@id]/@id')
+                  if len(ids)!=len(set(ids)):errors.append(f"Duplicate ID in {name}")
+                  base=BASE+name
+                  if d.xpath('//base/@href'):base=urljoin(base,d.xpath('//base/@href')[0])
+                  for e in d.xpath('//*[@href or @src]'):
+                      v=e.get("src") if e.get("src") is not None else e.get("href")
+                      if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
+                      u=urlsplit(urljoin(base,v))
+                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
+                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if not target or target.endswith("/"):target+="index.html"
+                      if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
+                  for i,e in enumerate(d.xpath('//script[not(@src)]')):
+                      typ=e.get("type")
+                      if typ and typ.lower() not in ("text/javascript","application/javascript","module"):continue
+                      scriptfile.write_text(e.text or "",encoding="utf-8")
+                      res=subprocess.run(["node","--check",str(scriptfile)],capture_output=True,text=True)
+                      if res.returncode:errors.append(f"JavaScript syntax: {name}, script {i}: {res.stderr[-200:]}")
+                      js_count+=1
+              for f in ["js/main.js","js/tours-data.js","js/atlantis-catalog-locales.js","js/atlantis-unified.js","service-worker.js","js/atlantis-companion-locales.js","js/atlantis-companion.js"]:
+                  res=subprocess.run(["node","--check",f],capture_output=True,text=True)
+                  if res.returncode:errors.append("JavaScript syntax: "+f)
+                  js_count+=1
+          require(not errors,"\n".join(errors[:30]))
+          print(f"PASS: {checked} HTML files, {len(urls)} sitemap URLs, {js_count} JavaScript syntax checks, 10 languages, {len(db)} real tours, booking/catalog/price-list agreement. No broken static file links or duplicate IDs.")
+          ATL_FULL_VALIDATION_EOF
+          python3 "$WORK/generate.py"
+          node --check js/atlantis-navigator.js
+          node --check js/main.js
+          node "$WORK/test.cjs"
+          python3 "$WORK/site-validation.py"
+          git diff --check
+      - name: Commit validated navigator, digits and navigation
+        shell: bash
+        run: |
+          paths=(js/main.js js/atlantis-navigator.js css/atlantis-navigator.css sitemap.xml)
+          for lang in en de ru fr pl it es ar cs tr; do
+            prefix=""
+            if [[ "$lang" != "en" ]]; then prefix="$lang/"; fi
+            paths+=("${prefix}features/stay-navigator.html" "${prefix}index.html" "${prefix}features/travel-wallet.html" "${prefix}features/pocket-guide.html" "${prefix}features/hurghada-live.html" "${prefix}features/red-sea-live.html" "${prefix}booking.html")
+          done
+          git add -- "${paths[@]}"
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "Stay Navigator and Latin digits are already in the source."
+          else
+            git config user.name "Atlantis Tours"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add Atlantis Stay Navigator and consistent Latin digits in ten languages"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Source changes are committed. Check Pages build and deployment separately."
+          fi
