@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b18b4c">
+<link rel="manifest" href="assistant.webmanifest">
+<link rel="apple-touch-icon" href="assistant-192.png">
+<title>Atlantis Seyahat Asistanı · Atlantis Intelligence V5</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important} :root{color-scheme:light;--ink:#34271b;--muted:#665238;--gold:#a77a37;--line:#bca37a;--sand:#dfceb0} body{margin:0;background:radial-gradient(ellipse at top,#eadcc2,#cbb38a);color:var(--ink);font:15px/1.65 system-ui,sans-serif} main{max-width:900px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:24px;gap:12px} header{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line);border-radius:22px;background:#d6bd92} header img{width:58px;height:58px;border-radius:16px} h1{font-size:clamp(19px,3vw,27px);font-weight:550;margin:0;letter-spacing:.01em} small{color:var(--muted)} nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center} select,input,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#e9d9bc} button{cursor:pointer;background:#b78b49;color:#24190d;font-weight:600} button:disabled{opacity:.65;cursor:default} button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #75501e;outline-offset:2px} #ai-load{align-self:stretch;background:#c39d60} #ai-status{display:block;overflow-wrap:anywhere;white-space:pre-wrap;padding:8px 12px;border-inline-start:3px solid var(--gold);background:#e6d4b4;border-radius:8px} #chat{flex:1;min-height:40vh;display:flex;flex-direction:column;gap:14px;padding:18px 4px} article{padding:14px 18px;border:1px solid #cdb58d;border-radius:18px 18px 18px 5px;background:#eadbc1;max-width:88%;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere} article.user{align-self:flex-end;background:#c7a36b;border-radius:18px 18px 5px 18px} article:empty{min-width:70px;min-height:44px} article:empty:after{content:'•••';letter-spacing:5px;animation:pulse 1.1s infinite alternate} @keyframes pulse{from{opacity:.3}to{opacity:1}} form{display:flex;gap:8px;position:sticky;bottom:0;background:#d9c5a2;padding:12px;border:1px solid var(--line);border-radius:18px;z-index:2} input{flex:1;min-width:0;background:#ecdec5} a{color:#563b16;text-underline-offset:4px} #state,#hint{font-size:12px} #human{text-align:center;font-size:13px;padding:6px} #clear{min-width:44px} @media(max-width:500px){main{padding:10px;gap:9px}header{padding:12px}header img{width:44px;height:44px}article{max-width:94%}form{padding:8px;gap:5px}form button{padding:9px}input{padding:9px;font-size:16px}} @media(prefers-reduced-motion:reduce){article:empty:after{animation:none}}
+
+.home-link{font:inherit;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#e9d9bc} .language-links{display:flex;flex-wrap:wrap;gap:5px;align-items:center} .language-links a{padding:4px 8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:#e9d9bc;font-size:13px} .language-links a[aria-current="page"]{background:#b78b49;font-weight:700} @media(max-width:480px){main{padding:12px} .language-links a{padding:6px 8px} form{flex-wrap:wrap} #q{min-width:0;flex:1 1 100%}}
+</style>
+<meta name="description" content="Merhaba! Ben Atlantis’in dijital seyahat asistanıyım. Hurgada, turlar veya başka konular hakkında soru sorabilirsin. Gönder.">
+<link rel="canonical" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant-tr.html">
+<link rel="alternate" hreflang="en" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant.html">
+<link rel="alternate" hreflang="ar" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant-ar.html">
+<link rel="alternate" hreflang="de" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant-de.html">
+<link rel="alternate" hreflang="fr" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant-fr.html">
+<link rel="alternate" hreflang="it" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant-it.html">
+<link rel="alternate" hreflang="es" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant-es.html">
+<link rel="alternate" hreflang="pl" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant-pl.html">
+<link rel="alternate" hreflang="ru" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant-ru.html">
+<link rel="alternate" hreflang="cs" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant-cs.html">
+<link rel="alternate" hreflang="tr" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant-tr.html">
+<link rel="alternate" hreflang="x-default" href="https://travel-egypt.github.io/hurghada-vacations/atlantis-assistant/assistant.html">
+</head>
+<body>
+<main><header><img src="assistant-192.png" alt="Atlantis"><div>
+<h1>Atlantis Seyahat Asistanı</h1>
+<small>Atlantis Intelligence V5 · Yerel yapay zekâ</small>
+</div></header><nav><select id="lang" aria-label="Dil"><option value="en" lang="en">English</option>
+<option value="ar" lang="ar">العربية</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="fr" lang="fr">Français</option>
+<option value="it" lang="it">Italiano</option>
+<option value="es" lang="es">Español</option>
+<option value="pl" lang="pl">Polski</option>
+<option value="ru" lang="ru">Русский</option>
+<option value="cs" lang="cs">Čeština</option>
+<option value="tr" lang="tr" selected>Türkçe</option></select><button id="install" type="button" hidden>Yükle</button><button id="clear" type="button" aria-label="Yeni sohbet" title="Yeni sohbet">↻</button><a class="home-link" href="/hurghada-vacations/tr/index.html">Ana sayfa</a></nav><div class="language-links" role="navigation" aria-label="Dil">
+<a href="assistant.html" lang="en" hreflang="en" title="English">EN</a><a href="assistant-ar.html" lang="ar" hreflang="ar" title="العربية">AR</a><a href="assistant-de.html" lang="de" hreflang="de" title="Deutsch">DE</a><a href="assistant-fr.html" lang="fr" hreflang="fr" title="Français">FR</a><a href="assistant-it.html" lang="it" hreflang="it" title="Italiano">IT</a><a href="assistant-es.html" lang="es" hreflang="es" title="Español">ES</a><a href="assistant-pl.html" lang="pl" hreflang="pl" title="Polski">PL</a><a href="assistant-ru.html" lang="ru" hreflang="ru" title="Русский">RU</a><a href="assistant-cs.html" lang="cs" hreflang="cs" title="Čeština">CS</a><a href="assistant-tr.html" lang="tr" hreflang="tr" title="Türkçe" aria-current="page">TR</a>
+</div>
+<button id="ai-load" type="button">Atlantis AI’ı başlat</button><small id="ai-status" role="status">İsteğe bağlı yapay zekâ · WebGPU · büyük ilk indirme · hatalar olabilir</small><div id="state" role="status"></div>
+<small id="hint">Çevrimdışı yanıtlar sınırlıdır; güncel fiyatlar ve rezervasyonlar internet gerektirir.</small><section id="chat" role="log" aria-live="polite"></section><form id="form">
+<input id="q" required maxlength="500" autocomplete="off" dir="auto" aria-label="Soru" placeholder="Sorunuzu yazın"><button id="send">Gönder</button>
+</form>
+<a href="https://wa.me/201557745501" id="human">Atlantis ekibi · WhatsApp (çevrimiçi)</a></main><script src="assistant-knowledge.js"></script><script>
+const $ = id => document.getElementById(id);
+const PAGE_LANG = "tr";
+const langs = ["en", "ar", "de", "fr", "it", "es", "pl", "ru", "cs", "tr"];
+const routes = {"en": "assistant.html", "ar": "assistant-ar.html", "de": "assistant-de.html", "fr": "assistant-fr.html", "it": "assistant-it.html", "es": "assistant-es.html", "pl": "assistant-pl.html", "ru": "assistant-ru.html", "cs": "assistant-cs.html", "tr": "assistant-tr.html"};
+const ui = {"greeting": "Merhaba! Ben Atlantis’in dijital seyahat asistanıyım. Hurgada, turlar veya başka konular hakkında soru sorabilirsin.", "placeholder": "Sorunuzu yazın", "send": "Gönder", "unknown": "Yanıttan emin değilim. Lütfen Atlantis ekibine danışın.", "hint": "Çevrimdışı yanıtlar sınırlıdır; güncel fiyatlar ve rezervasyonlar internet gerektirir.", "cached": "Çevrimdışı uygulama hazır · yapay zekâ indirilen modele bağlıdır.", "failed": "Çevrimdışı kurulum başarısız oldu."};
+let l = PAGE_LANG;
+$('lang').value = l;
+
+function add(text, user = false) {
+    const bubble = document.createElement('article');
+    bubble.dir = 'auto';
+    bubble.className = user ? 'user' : '';
+    bubble.textContent = text;
+    $('chat').append(bubble);
+    bubble.scrollIntoView({block:'nearest'});
+}
+function reset() {
+    document.documentElement.lang = PAGE_LANG;
+    document.documentElement.dir = PAGE_LANG === 'ar' ? 'rtl' : 'ltr';
+    $('chat').replaceChildren();
+    $('q').value = '';
+    $('q').placeholder = ui.placeholder;
+    $('send').textContent = ui.send;
+    $('hint').textContent = ui.hint;
+    add(ui.greeting);
+}
+$('lang').onchange = () => {
+    const selected = $('lang').value;
+    if (selected !== PAGE_LANG && Object.hasOwn(routes, selected)) {
+        window.location.assign(routes[selected]);
+    }
+};
+$('clear').onclick = reset;
+function norm(s) {
+    return String(s ?? '').toLocaleLowerCase(PAGE_LANG).normalize('NFD')
+        .replace(/\p{M}/gu,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي')
+        .replace(/ة/g,'ه').replace(/ł/g,'l').replace(/ı/g,'i')
+        .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+function offlineAnswer(question) {
+    const i = langs.indexOf(PAGE_LANG), n = norm(question), words = n.split(' ');
+    function stem(w) {
+        return PAGE_LANG === 'ar' ? w.replace(/^(وال|بال|لل|ال)/,'').replace(/^(و)(?=.{4})/,'') : w;
+    }
+    function score(k) {
+        const p = norm(k);
+        if (!p) return 0;
+        if ((' ' + n + ' ').includes(' ' + p + ' ')) return 10 + p.length;
+        if (p.split(' ').every(t => words.some(w => stem(w) === stem(t)))) return 8 + p.length;
+        return 0;
+    }
+    const rows = typeof knowledge !== 'undefined' && Array.isArray(knowledge) ? knowledge : [];
+    const hits = rows.map(row => {
+        const item = row[i];
+        if (!Array.isArray(item)) return {s:0,answer:''};
+        return {s:Math.max(0,...String(item[0] || '').split('|').map(score)),answer:String(item[1] || '')};
+    }).filter(x=>x.s>0 && x.answer).sort((a,b)=>b.s-a.s);
+    const answers = [...new Set(hits.slice(0,3).map(x=>x.answer))];
+    return answers.length ? answers.join('\n\n') : ui.unknown;
+}
+$('form').onsubmit = e => {
+    e.preventDefault();
+    const q = $('q').value.trim();
+    if (!q) return;
+    add(q,true);
+    $('q').value = '';
+    add(offlineAnswer(q));
+};
+reset();
+let promptEvent;
+window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault(); promptEvent=e; $('install').hidden=false;
+});
+$('install').onclick=async()=>{
+    if (promptEvent) { await promptEvent.prompt(); promptEvent=null; $('install').hidden=true; }
+};
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('assistant-sw.js',{scope:'./'})
+    .then(()=>navigator.serviceWorker.ready)
+    .then(()=>{$('state').textContent=ui.cached;})
+    .catch(()=>{$('state').textContent=ui.failed;});
+}
+</script><script src="assistant-ai.js"></script>
+</body>
+</html>
