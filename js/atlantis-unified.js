@@ -5,13 +5,7 @@ const ATL_SHELL_ROUTES={"all-tours.html":{"en":"all-tours.html","de":"de/all-tou
  const prefix="/hurghada-vacations/";
  const langCodes=Object.keys(ATL_SHELL_UI);
  const currentPath=location.pathname.startsWith(prefix)?location.pathname.slice(prefix.length):"";
- const isTour=currentPath.startsWith("tours/");
- if(isTour){
-  let lang=new URL(location.href).searchParams.get("lang");
-  if(langCodes.includes(lang)){
-   try{localStorage.setItem("atlantis_lang",lang);localStorage.setItem("atlantis:lang",JSON.stringify(lang));}catch{}
-  }
- }
+ const isTour=/^(?:(?:de|ru|fr|pl|it|es|ar|cs|tr)\/)?tours\//.test(currentPath);
  function ready(){
   const shell=document.querySelector("[data-atl-shell]");
   if(!shell)return;
@@ -44,8 +38,7 @@ const ATL_SHELL_ROUTES={"all-tours.html":{"en":"all-tours.html","de":"de/all-tou
    for(const a of shell.querySelectorAll("[data-atl-lang]")){
     if(a.dataset.atlLang===lang)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
    }
-   const tourSelector=document.querySelector(".at-language");
-   if(tourSelector){tourSelector.addEventListener("change",e=>{const u=new URL(location.href);u.searchParams.set("lang",e.target.value);history.replaceState(null,"",u.href)},true);}
+
   }
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ready,{once:true});else ready();

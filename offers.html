@@ -31,7 +31,7 @@ function render(){
   if(items.length!==paths.length)continue;
   const title=T[key],article=element("article",null,"offer"),left=element("div"),right=element("div");
   left.append(element("h2",title));
-  for(const t of items){const p=element("p"),a=element("a",label(t));a.href="/hurghada-vacations/"+t.href+(ATL_OFFER_LANG==="en"?"":"?lang="+ATL_OFFER_LANG);p.append(a," · "+price(t));left.append(p);}
+  for(const t of items){const p=element("p"),a=element("a",label(t));a.href="/hurghada-vacations/"+(ATL_OFFER_LANG==="en"?"":ATL_OFFER_LANG+"/")+t.href;p.append(a," · "+price(t));left.append(p);}
   const fixed=items.every(t=>typeof t.price==="number"&&!t.fromPrice&&!t.from);
   const n=Math.max(1,Number(guests.value)||1);
   const total=fixed?items.reduce((sum,t)=>sum+t.price,0)*n:null;
