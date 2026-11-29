@@ -1,0 +1,801 @@
+name: Atlantis Search Discovery
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  search:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Prepare HTML parser
+        run: python3 -m pip install lxml
+      - name: Read the ten original Pocket Guide datasets
+        shell: bash
+        run: |
+          node - > /tmp/atl-phrases.json <<'ATL_READ'
+          const fs=require("fs"),vm=require("vm"),assert=require("assert");
+          const langs="en de ru fr pl it es ar cs tr".split(" "),out={};
+          for(const l of langs){
+           const p=(l==="en"?"":l+"/")+"features/pocket-guide.html";
+           const s=fs.readFileSync(p,"utf8");
+           const script=s.match(/<script>\s*const WHATSAPP_NUMBER[\s\S]*?<\/script>/)[0].replace(/^<script>|<\/script>$/g,"");
+           const start=script.indexOf("let currentLang");
+           assert(start>0,"Dataset boundary missing: "+p);
+           const part=script.slice(0,start);
+           const data=vm.runInNewContext(part+'\nlet currentLang='+JSON.stringify(l)+'; JSON.stringify({entries:allEntries.map(e=>({id:e.id,cat:e.cat,sub:e.sub,subLabel:typeof subLabel==="function"?subLabel(e.sub):e.sub,ar:e.ar,pron:e.pron,meaning:e.localized??e[currentLang]})),categories:categoryData.map(x=>({id:x.id,label:x[currentLang]})),ui:ui[currentLang]});',{});
+           const d=JSON.parse(data);
+           assert(d.entries.length>=1400 && d.entries.every(x=>x.cat&&x.ar&&x.pron&&x.meaning),"Incomplete existing phrase data "+l);
+           assert(d.categories.every(x=>x.label),"Category labels missing "+l);
+           out[l]=d;
+           const counts={};for(const x of d.entries)counts[x.cat]=(counts[x.cat]||0)+1;
+           console.error(l,d.entries.length,JSON.stringify(counts),JSON.stringify(d.entries[0]));
+          }
+          process.stdout.write(JSON.stringify(out));
+          ATL_READ
+      - name: Generate useful search topics and improve titles
+        shell: bash
+        run: |
+          python3 - /tmp/atl-phrases.json <<'ATL_GENERATE'
+          TOPIC_PSV='# lang|grocery|meals|transport|pharmacy|essentials|everyday|restaurant|hotel|airport|shopping|sea|health|directions|numbers\nen|Hurghada supermarket and grocery prices|Hurghada restaurant and local food prices|Hurghada taxi, bus and airport transfer prices|Hurghada pharmacy and personal care prices|Hurghada SIM cards and snorkeling gear prices|Greetings and everyday conversation|Restaurant, food and drink phrases|Hotel and accommodation phrases|Airport, taxi and transport phrases|Shopping and bargaining phrases|Beach, diving, safari and weather phrases|Doctor, pharmacy and emergency phrases|Places and asking for directions|Numbers 0–1000, time and days\nde|Supermarkt- und Lebensmittelpreise in Hurghada|Restaurant- und Essenspreise in Hurghada|Taxi-, Bus- und Flughafentransferpreise in Hurghada|Apotheken- und Körperpflegepreise in Hurghada|SIM-Karten und Schnorchelausrüstung: Preise in Hurghada|Begrüßung und Alltagsgespräche|Redewendungen für Restaurant, Essen und Getränke|Redewendungen für Hotel und Unterkunft|Redewendungen für Flughafen, Taxi und Verkehr|Einkaufen und Handeln|Redewendungen für Strand, Tauchen, Safari und Wetter|Redewendungen für Arzt, Apotheke und Notfälle|Orte und nach dem Weg fragen|Zahlen 0–1000, Uhrzeit und Wochentage\nru|Цены на продукты в супермаркетах Хургады|Цены на еду и рестораны в Хургаде|Цены на такси, автобусы и трансфер в Хургаде|Цены в аптеках Хургады и средства ухода|Цены на SIM-карты и снаряжение для снорклинга в Хургаде|Приветствия и повседневное общение|Фразы для ресторана, еда и напитки|Фразы для отеля и проживания|Фразы для аэропорта, такси и транспорта|Покупки и торг|Фразы о пляже, дайвинге, сафари и погоде|Фразы для врача, аптеки и экстренных случаев|Места и вопросы о дороге|Числа 0–1000, время и дни недели\nfr|Prix des supermarchés et des courses à Hurghada|Prix des restaurants et des repas à Hurghada|Prix des taxis, bus et transferts aéroport à Hurghada|Prix en pharmacie et soins à Hurghada|Prix des cartes SIM et du matériel de snorkeling à Hurghada|Salutations et conversations quotidiennes|Phrases pour le restaurant, les repas et les boissons|Phrases pour l’hôtel et l’hébergement|Phrases pour l’aéroport, le taxi et les transports|Achats et négociation|Phrases pour la plage, la plongée, le safari et la météo|Phrases pour le médecin, la pharmacie et les urgences|Lieux et demander son chemin|Nombres de 0 à 1000, heure et jours\npl|Ceny w supermarketach i ceny żywności w Hurghadzie|Ceny w restauracjach i lokalnych posiłków w Hurghadzie|Ceny taksówek, autobusów i transferów w Hurghadzie|Ceny w aptekach i kosmetyków w Hurghadzie|Ceny kart SIM i sprzętu do snorkelingu w Hurghadzie|Powitania i codzienne rozmowy|Zwroty w restauracji, jedzenie i napoje|Zwroty w hotelu i miejscu zakwaterowania|Zwroty na lotnisku, w taksówce i transporcie|Zakupy i targowanie się|Zwroty na plaży, nurkowaniu, safari i o pogodzie|Zwroty u lekarza, w aptece i w nagłych wypadkach|Miejsca i pytanie o drogę|Liczby 0–1000, czas i dni\nit|Prezzi dei supermercati e della spesa a Hurghada|Prezzi dei ristoranti e dei pasti a Hurghada|Prezzi di taxi, autobus e transfer a Hurghada|Prezzi in farmacia e cura personale a Hurghada|Prezzi delle SIM e dell’attrezzatura da snorkeling a Hurghada|Saluti e conversazione quotidiana|Frasi per ristorante, cibo e bevande|Frasi per hotel e alloggio|Frasi per aeroporto, taxi e trasporti|Acquisti e contrattazione|Frasi per spiaggia, immersioni, safari e meteo|Frasi per medico, farmacia ed emergenze|Luoghi e come chiedere indicazioni|Numeri 0–1000, orari e giorni\nes|Precios de supermercados y alimentos en Hurghada|Precios de restaurantes y comidas en Hurghada|Precios de taxis, autobuses y traslados en Hurghada|Precios de farmacias y cuidado personal en Hurghada|Precios de tarjetas SIM y equipo de snorkel en Hurghada|Saludos y conversación cotidiana|Frases para restaurantes, comida y bebida|Frases para hoteles y alojamiento|Frases para aeropuerto, taxi y transporte|Compras y regateo|Frases de playa, buceo, safari y tiempo|Frases para médico, farmacia y emergencias|Lugares y cómo pedir indicaciones|Números 0–1000, hora y días\nar|أسعار السوبر ماركت والمواد الغذائية في الغردقة|أسعار المطاعم والوجبات المحلية في الغردقة|أسعار التاكسي والأتوبيسات ونقل المطار في الغردقة|أسعار الصيدليات والعناية الشخصية في الغردقة|أسعار شرائح الهاتف ومعدات السنوركل في الغردقة|التحيات والمحادثات اليومية|كلمات المطاعم والطعام والمشروبات|كلمات الفندق والإقامة|كلمات المطار والتاكسي والمواصلات|التسوق والمساومة|كلمات الشاطئ والغوص والسفاري والطقس|عبارات الطبيب والصيدلية والطوارئ|الأماكن والسؤال عن الاتجاهات|الأعداد 0–1000 والوقت والأيام\ncs|Ceny potravin a supermarketů v Hurghadě|Ceny restaurací a jídel v Hurghadě|Ceny taxi, autobusů a letištních transferů v Hurghadě|Ceny lékáren a osobní péče v Hurghadě|Ceny SIM karet a vybavení na šnorchlování v Hurghadě|Pozdravy a každodenní rozhovor|Fráze v restauraci, jídlo a nápoje|Fráze v hotelu a ubytování|Fráze na letišti, v taxi a dopravě|Nakupování a smlouvání|Fráze na pláži, při potápění, safari a o počasí|Fráze u lékaře, v lékárně a v nouzi|Místa a otázky na cestu|Čísla 0–1000, čas a dny\ntr|Hurgada market ve gıda fiyatları|Hurgada restoran ve yemek fiyatları|Hurgada taksi, otobüs ve havalimanı transfer fiyatları|Hurgada eczane ve kişisel bakım fiyatları|Hurgada SIM kart ve şnorkel ekipmanı fiyatları|Selamlaşma ve günlük konuşmalar|Restoran, yemek ve içecek ifadeleri|Otel ve konaklama ifadeleri|Havalimanı, taksi ve ulaşım ifadeleri|Alışveriş ve pazarlık|Plaj, dalış, safari ve hava durumu ifadeleri|Doktor, eczane ve acil durum ifadeleri|Yerler ve yol sorma|0–1000 sayıları, saat ve günler\n'
+          UI_PSV='# lang|phraseprefix|topics|priceintro|phraseintro|phraselabel|pronunciation|meaning|source|search|noresults|fullprice|fullpocket|date|stale|unavailable|related|home|tournote|brandintro\nen|Egyptian Arabic phrases|Explore by topic|Compare published reference prices, quantities and original sources. EGP, EUR and USD conversions are estimates; check the source and date before purchasing.|Read Egyptian Arabic, pronunciation in Latin letters and translations. Search the list, or open the full Pocket Guide for audio and saved phrases.|Egyptian Arabic|Pronunciation|Meaning|Source|Search this topic|No matching items|Full Hurghada Price Guide|Full Egyptian Arabic Pocket Guide|Exchange rate date|Last available reference rates; check the date.|Exchange rates unavailable; original prices remain visible.|Related travel guides|Home|Explore the programme, published prices where available, and WhatsApp booking with Atlantis.|Hurghada & Red Sea tours, travel guides and useful local information\nde|Ägyptisch-Arabisch: Redewendungen|Themen entdecken|Vergleichen Sie veröffentlichte Richtpreise, Mengen und Originalquellen. Umrechnungen in EGP, EUR und USD sind Näherungswerte; prüfen Sie Quelle und Datum vor dem Kauf.|Lesen Sie ägyptisches Arabisch, Aussprache in lateinischen Buchstaben und Übersetzungen. Durchsuchen Sie die Liste oder öffnen Sie den vollständigen Sprachführer mit Audio und Favoriten.|Ägyptisch-Arabisch|Aussprache|Bedeutung|Quelle|Dieses Thema durchsuchen|Keine passenden Einträge|Vollständiger Preisführer Hurghada|Vollständiger ägyptisch-arabischer Sprachführer|Kursdatum|Letzte verfügbare Referenzkurse; Datum prüfen.|Wechselkurse nicht verfügbar; Originalpreise bleiben sichtbar.|Weitere Reiseführer|Startseite|Entdecken Sie das Programm, veröffentlichte Preise, sofern verfügbar, und die WhatsApp-Buchung bei Atlantis.|Hurghada & Rotes Meer: Ausflüge, Reiseführer und Tipps\nru|Египетский арабский: разговорник|Темы путеводителей|Сравните опубликованные ориентировочные цены, объёмы и первоисточники. Пересчёт в EGP, EUR и USD приблизителен; проверяйте источник и дату перед покупкой.|Читайте фразы на египетском арабском, произношение латиницей и перевод. Ищите по списку или откройте полный разговорник с аудио и избранным.|Египетский арабский|Произношение|Значение|Источник|Поиск по теме|Нет подходящих записей|Полный гид по ценам Хургады|Полный египетский разговорник|Дата курса|Последние доступные справочные курсы; проверьте дату.|Курсы недоступны; исходные цены видны.|Другие путеводители|Главная|Изучите программу, опубликованные цены при наличии и бронирование через WhatsApp в Atlantis.|Хургада и Красное море: экскурсии, путеводители и советы\nfr|Arabe égyptien : phrases utiles|Explorer par thème|Comparez les prix indicatifs publiés, quantités et sources originales. Les conversions EGP, EUR et USD sont approximatives ; vérifiez la source et sa date avant l’achat.|Lisez les phrases en arabe égyptien, la prononciation en lettres latines et les traductions. Recherchez dans la liste ou ouvrez le guide complet avec audio et favoris.|Arabe égyptien|Prononciation|Signification|Source|Rechercher dans ce thème|Aucun résultat|Guide complet des prix à Hurghada|Guide de poche complet d’arabe égyptien|Date du cours|Derniers cours de référence disponibles ; vérifiez la date.|Cours indisponibles ; prix d’origine affichés.|Autres guides de voyage|Accueil|Découvrez le programme, les prix publiés lorsqu’ils sont disponibles et la réservation WhatsApp avec Atlantis.|Hurghada et mer Rouge : excursions, guides et conseils\npl|Egipski arabski: przydatne zwroty|Odkrywaj według tematów|Porównaj opublikowane ceny orientacyjne, ilości i źródła. Przeliczenia EGP, EUR i USD są przybliżone; sprawdź źródło i datę przed zakupem.|Czytaj egipskie zwroty, zapis wymowy alfabetem łacińskim i tłumaczenia. Przeszukaj listę lub użyj pełnych rozmówek z nagraniami i ulubionymi.|Egipski arabski|Wymowa|Znaczenie|Źródło|Szukaj w tym temacie|Brak pasujących wpisów|Pełny przewodnik cenowy po Hurghadzie|Pełne rozmówki egipsko-arabskie|Data kursu|Ostatnie dostępne kursy referencyjne; sprawdź datę.|Kursy niedostępne; ceny źródłowe są widoczne.|Powiązane przewodniki|Strona główna|Sprawdź program, opublikowane ceny, jeśli dostępne, i rezerwację przez WhatsApp z Atlantis.|Hurghada i Morze Czerwone: wycieczki, przewodniki i porady\nit|Arabo egiziano: frasi utili|Esplora per tema|Confronta prezzi indicativi pubblicati, quantità e fonti originali. Le conversioni EGP, EUR e USD sono approssimative; verifica fonte e data prima dell’acquisto.|Leggi le frasi in arabo egiziano, la pronuncia in caratteri latini e le traduzioni. Cerca nell’elenco o apri il frasario completo con audio e preferiti.|Arabo egiziano|Pronuncia|Significato|Fonte|Cerca in questo tema|Nessuna voce corrispondente|Guida prezzi completa di Hurghada|Frasario completo di arabo egiziano|Data del tasso|Ultimi tassi di riferimento disponibili; controlla la data.|Tassi non disponibili; prezzi originali visibili.|Altre guide di viaggio|Home|Scopri il programma, i prezzi pubblicati se disponibili e la prenotazione WhatsApp con Atlantis.|Hurghada e Mar Rosso: escursioni, guide e consigli\nes|Árabe egipcio: frases útiles|Explorar por tema|Compara precios orientativos publicados, cantidades y fuentes originales. Las conversiones EGP, EUR y USD son aproximadas; comprueba la fuente y la fecha antes de comprar.|Lee frases en árabe egipcio, su pronunciación en letras latinas y traducciones. Busca en la lista o abre la guía completa con audio y favoritos.|Árabe egipcio|Pronunciación|Significado|Fuente|Buscar en este tema|No hay coincidencias|Guía completa de precios de Hurghada|Guía completa de árabe egipcio|Fecha del tipo|Últimos tipos de referencia disponibles; comprueba la fecha.|Tipos no disponibles; los precios originales siguen visibles.|Otras guías de viaje|Inicio|Consulta el programa, los precios publicados si están disponibles y reserva por WhatsApp con Atlantis.|Hurghada y mar Rojo: excursiones, guías y consejos\nar|عبارات باللهجة المصرية|تصفح حسب الموضوع|قارن الأسعار المرجعية المنشورة والكميات والمصادر الأصلية. التحويلات بالجنيه واليورو والدولار تقريبية؛ تحقق من المصدر وتاريخه قبل الشراء.|اقرأ العبارات باللهجة المصرية والنطق بالحروف اللاتينية والمعنى. ابحث في القائمة أو افتح دليل المحادثات الكامل للاستماع وحفظ المفضلة.|اللهجة المصرية|النطق بالحروف اللاتينية|المعنى|المصدر|ابحث في هذا الموضوع|لا توجد نتائج مطابقة|دليل أسعار الغردقة الكامل|دليل المحادثات المصري الكامل|تاريخ سعر الصرف|آخر أسعار صرف مرجعية متاحة؛ تحقق من التاريخ.|أسعار الصرف غير متاحة؛ الأسعار الأصلية ظاهرة.|أدلة سياحية مرتبطة|الرئيسية|تعرف على البرنامج والأسعار المنشورة إن توفرت والحجز عبر واتساب مع أتلانتس.|رحلات الغردقة والبحر الأحمر والأدلة السياحية والنصائح المحلية\ncs|Egyptská arabština: užitečné fráze|Prozkoumejte témata|Porovnejte zveřejněné orientační ceny, množství a původní zdroje. Přepočty EGP, EUR a USD jsou přibližné; před nákupem ověřte zdroj a datum.|Čtěte fráze v egyptské arabštině, výslovnost latinkou a překlady. Hledejte v seznamu nebo otevřete úplnou příručku se zvukem a oblíbenými položkami.|Egyptská arabština|Výslovnost|Význam|Zdroj|Hledat v tomto tématu|Žádné odpovídající položky|Úplný cenový průvodce Hurghadou|Úplná příručka egyptské arabštiny|Datum kurzu|Poslední dostupné referenční kurzy; ověřte datum.|Kurzy nejsou dostupné; původní ceny zůstávají.|Další cestovní průvodci|Domů|Prohlédněte si program, zveřejněné ceny, pokud jsou dostupné, a rezervaci přes WhatsApp s Atlantis.|Hurghada a Rudé moře: výlety, průvodci a rady\ntr|Mısır Arapçası: faydalı ifadeler|Konulara göre keşfet|Yayımlanan referans fiyatları, miktarları ve orijinal kaynakları karşılaştırın. EGP, EUR ve USD dönüşümleri yaklaşık değerlerdir; satın almadan önce kaynak ve tarihi kontrol edin.|Mısır Arapçası ifadelerini, Latin harfleriyle okunuşlarını ve çevirilerini okuyun. Listede arayın veya sesli ve favorili tam konuşma rehberini açın.|Mısır Arapçası|Okunuş|Anlam|Kaynak|Bu konuda ara|Eşleşen öğe yok|Hurgada tam fiyat rehberi|Tam Mısır Arapçası konuşma rehberi|Kur tarihi|Son mevcut referans kurları; tarihi kontrol edin.|Kurlar kullanılamıyor; orijinal fiyatlar görünür.|Diğer seyahat rehberleri|Ana sayfa|Programı, varsa yayımlanan fiyatları ve Atlantis ile WhatsApp rezervasyonunu keşfedin.|Hurgada ve Kızıldeniz: turlar, rehberler ve öneriler\n'
+          CORE_PSV='# lang|home|catalog|city|priceguide|pocket|weather|marine|price-list|offers|islands|snorkeling|diving|courses|desert|water|culture|citytour|private|transfers\nen|Hurghada Tours, Red Sea Excursions & Travel Guides|Hurghada Excursions: Islands, Diving, Safari & Egypt Tours|Hurghada Travel Guide: Sights, Marina & Old Town|Hurghada Prices: Groceries, Taxi, Restaurants & Pharmacy|Egyptian Arabic Pocket Guide: Words, Phrases & Pronunciation|Hurghada Weather Today: Forecast & Red Sea Conditions|Red Sea Marine Forecast: Wind, Waves & Sea Conditions|Hurghada Excursion Prices & Tour List|Hurghada Tour Offers & Packages|Hurghada island & boat trips|Red Sea snorkeling|Red Sea diving|Hurghada diving courses|Hurghada desert safari|Hurghada water sports|Egypt cultural excursions|Hurghada city tours|Red Sea private trips|Hurghada transfers\nde|Hurghada Ausflüge, Rotes Meer & Reiseführer|Ausflüge Hurghada: Inseln, Tauchen, Safari & Ägypten|Hurghada Reiseführer: Sehenswürdigkeiten, Marina & Altstadt|Preise Hurghada: Supermarkt, Taxi, Restaurant & Apotheke|Ägyptisch Arabisch lernen: Wörter, Sätze & Aussprache|Wetter Hurghada heute: Vorhersage & Rotes Meer|Rotes Meer: Wind, Wellen & Meereswetter|Ausflugspreise & Touren in Hurghada|Hurghada Ausflüge: Angebote & Pakete|Bootsausflüge Hurghada|Schnorcheln im Roten Meer|Tauchen im Roten Meer|Tauchkurse Hurghada|Wüstensafari Hurghada|Wassersport Hurghada|Ägypten Kulturreisen|Stadttour Hurghada|Private Ausflüge am Roten Meer|Transfers Hurghada\nru|Экскурсии в Хургаде, Красное море и путеводители|Экскурсии Хургады: острова, дайвинг, сафари и Египет|Путеводитель по Хургаде: достопримечательности, марина и старый город|Цены в Хургаде: продукты, такси, рестораны и аптеки|Египетский разговорник: слова, фразы и произношение|Погода в Хургаде сегодня и прогноз Красного моря|Красное море: ветер, волны и морской прогноз|Цены на экскурсии в Хургаде|Экскурсии Хургады: предложения и пакеты|морские прогулки Хургады|снорклинг в Красном море|дайвинг в Красном море|курсы дайвинга в Хургаде|сафари в пустыне Хургады|водный спорт в Хургаде|экскурсии по Египту|экскурсии по Хургаде|частные морские экскурсии|трансфер в Хургаде\nfr|Excursions Hurghada, Mer Rouge et guides de voyage|Excursions Hurghada : îles, plongée, safari et Égypte|Guide Hurghada : visites, marina et vieille ville|Prix à Hurghada : courses, taxi, restaurants et pharmacie|Arabe égyptien : mots, phrases et prononciation|Météo Hurghada aujourd’hui et conditions de la mer Rouge|Mer Rouge : vent, vagues et météo marine|Prix des excursions et visites à Hurghada|Offres et forfaits d’excursions à Hurghada|excursions en bateau à Hurghada|snorkeling en mer Rouge|plongée en mer Rouge|cours de plongée à Hurghada|safari dans le désert à Hurghada|sports nautiques à Hurghada|excursions culturelles en Égypte|visites de Hurghada|excursions privées en mer Rouge|transferts Hurghada\npl|Wycieczki Hurghada, Morze Czerwone i przewodniki|Wycieczki w Hurghadzie: wyspy, nurkowanie, safari i Egipt|Przewodnik po Hurghadzie: atrakcje, marina i stare miasto|Ceny w Hurghadzie: sklepy, taksówki, restauracje i apteki|Rozmówki egipsko-arabskie: słowa, zwroty i wymowa|Pogoda w Hurghadzie dziś i warunki na Morzu Czerwonym|Morze Czerwone: wiatr, fale i pogoda morska|Ceny wycieczek w Hurghadzie|Oferty i pakiety wycieczek w Hurghadzie|rejsy i wyspy Hurghady|snorkeling w Morzu Czerwonym|nurkowanie w Morzu Czerwonym|kursy nurkowania w Hurghadzie|safari na pustyni w Hurghadzie|sporty wodne w Hurghadzie|wycieczki kulturowe po Egipcie|zwiedzanie Hurghady|prywatne rejsy|transfery w Hurghadzie\nit|Escursioni Hurghada, Mar Rosso e guide di viaggio|Escursioni a Hurghada: isole, immersioni, safari ed Egitto|Guida Hurghada: attrazioni, marina e città vecchia|Prezzi a Hurghada: spesa, taxi, ristoranti e farmacia|Arabo egiziano: parole, frasi e pronuncia|Meteo Hurghada oggi e condizioni del Mar Rosso|Mar Rosso: vento, onde e meteo marino|Prezzi delle escursioni a Hurghada|Offerte e pacchetti escursioni Hurghada|escursioni in barca a Hurghada|snorkeling nel Mar Rosso|immersioni nel Mar Rosso|corsi sub a Hurghada|safari nel deserto a Hurghada|sport acquatici a Hurghada|escursioni culturali in Egitto|visite di Hurghada|escursioni private nel Mar Rosso|transfer Hurghada\nes|Excursiones Hurghada, mar Rojo y guías de viaje|Excursiones en Hurghada: islas, buceo, safari y Egipto|Guía Hurghada: lugares de interés, marina y casco antiguo|Precios en Hurghada: supermercado, taxi, restaurantes y farmacia|Árabe egipcio: palabras, frases y pronunciación|Tiempo en Hurghada hoy y condiciones del mar Rojo|Mar Rojo: viento, olas y previsión marítima|Precios de excursiones en Hurghada|Ofertas y paquetes de excursiones en Hurghada|excursiones en barco en Hurghada|snorkel en el mar Rojo|buceo en el mar Rojo|cursos de buceo en Hurghada|safari por el desierto en Hurghada|deportes acuáticos en Hurghada|excursiones culturales en Egipto|visitas en Hurghada|excursiones privadas en el mar Rojo|traslados en Hurghada\nar|رحلات الغردقة والبحر الأحمر والأدلة السياحية|رحلات الغردقة: الجزر والغوص والسفاري ورحلات مصر|دليل الغردقة: المعالم والمارينا والمدينة القديمة|أسعار الغردقة: السوبر ماركت والتاكسي والمطاعم والصيدليات|دليل اللهجة المصرية: الكلمات والعبارات والنطق|طقس الغردقة اليوم وتوقعات البحر الأحمر|حالة البحر الأحمر: الرياح والأمواج والطقس البحري|أسعار الرحلات والجولات السياحية في الغردقة|عروض وباقات رحلات الغردقة|رحلات الجزر والمراكب في الغردقة|سنوركل في البحر الأحمر|غوص في البحر الأحمر|دورات الغوص في الغردقة|سفاري الصحراء في الغردقة|رياضات مائية في الغردقة|رحلات مصر الثقافية|جولات مدينة الغردقة|رحلات خاصة في البحر الأحمر|انتقالات الغردقة\ncs|Výlety Hurghada, Rudé moře a cestovní průvodci|Výlety v Hurghadě: ostrovy, potápění, safari a Egypt|Průvodce Hurghadou: památky, marina a staré město|Ceny v Hurghadě: potraviny, taxi, restaurace a lékárny|Egyptská arabština: slova, fráze a výslovnost|Počasí v Hurghadě dnes a podmínky Rudého moře|Rudé moře: vítr, vlny a námořní předpověď|Ceny výletů v Hurghadě|Nabídky a balíčky výletů v Hurghadě|lodní výlety Hurghada|šnorchlování v Rudém moři|potápění v Rudém moři|kurzy potápění v Hurghadě|safari v poušti Hurghada|vodní sporty Hurghada|kulturní výlety v Egyptě|prohlídky Hurghady|soukromé výlety na Rudém moři|transfery Hurghada\ntr|Hurgada Turları, Kızıldeniz ve Gezi Rehberleri|Hurgada turları: adalar, dalış, safari ve Mısır gezileri|Hurgada gezi rehberi: görülecek yerler, marina ve eski şehir|Hurgada fiyatları: market, taksi, restoran ve eczane|Mısır Arapçası: kelimeler, ifadeler ve okunuş|Hurgada bugün hava durumu ve Kızıldeniz koşulları|Kızıldeniz: rüzgar, dalgalar ve deniz tahmini|Hurgada tur fiyatları ve gezi listesi|Hurgada tur teklifleri ve paketleri|Hurgada ada ve tekne turları|Kızıldeniz şnorkel|Kızıldeniz dalış|Hurgada dalış kursları|Hurgada çöl safarisi|Hurgada su sporları|Mısır kültür turları|Hurgada şehir turları|Kızıldeniz özel turları|Hurgada transferleri\n'
+          TOPIC_CSS='/* Atlantis travel-topic pages — shared, responsive and accessible. */\n.atl-topic-directory{max-width:1150px;margin:14px auto 20px;padding:0 6px;color:#f0ece2}\n.atl-topic-directory summary{cursor:pointer;border:1px solid #365e69;background:#0d2e3b;border-radius:12px;padding:13px 16px;color:#dfb35e;font:600 15px/1.5 Manrope,Arial,sans-serif}\n.atl-topic-directory nav,.atl-topic-related nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;padding:10px 0}\n.atl-topic-directory nav a,.atl-topic-related nav a{display:flex;align-items:center;padding:10px 12px;min-height:44px;border:1px solid #36515b;border-radius:9px;text-decoration:none;color:#e8e2d9;background:#103746;font:500 13px/1.5 Manrope,Arial,sans-serif;overflow-wrap:anywhere}\n.atl-topic-directory a:hover,.atl-topic-related a:hover{border-color:#16c5ce;color:#16c5ce}\n.atl-topic main{max-width:1150px;margin:auto;padding:26px clamp(12px,4vw,38px) 42px;line-height:1.7;box-sizing:border-box}\n.atl-topic .atl-breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:#bcd0d4}\n.atl-topic .atl-breadcrumbs a,.atl-topic main a{color:#dfb35e}\n.atl-topic .topic-kicker{color:#16c5ce;font-size:11px;letter-spacing:.12em;margin:30px 0 6px}\n.atl-topic h1{font-size:clamp(29px,4.4vw,50px);font-weight:400;line-height:1.15;max-width:950px;margin:6px 0 16px;color:#f0ece2;overflow-wrap:anywhere}\n.atl-topic h2{font-size:clamp(21px,3vw,30px);font-weight:400;line-height:1.25;color:#dfb35e}\n.atl-topic .topic-intro{color:#bcd0d4;max-width:830px}\n.atl-topic .topic-search{background:#0d2e3b;border:1px solid #284955;border-radius:12px;padding:15px;margin:24px 0}\n.atl-topic .topic-search label{display:block;font-size:13px;color:#e1e6df;margin-bottom:7px}\n.atl-topic .topic-search input{box-sizing:border-box;display:block;max-width:100%;width:100%;padding:11px 12px;border:1px solid #3d626e;border-radius:8px;background:#092431;color:#f0ece2;font:16px Manrope,Arial,sans-serif}\n.atl-topic .topic-search input:focus{outline:2px solid #16c5ce}\n.atl-topic .topic-section{margin:22px 0;border:1px solid #284955;background:#0d2e3b;border-radius:14px;padding:15px}\n.atl-topic .topic-section h2{margin:4px 0 14px}\n.atl-topic .topic-section p{color:#bcd0d4}\n.atl-topic .table-wrap{overflow-x:auto;max-width:100%}\n.atl-topic table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;text-align:start}\n.atl-topic th,.atl-topic td{border-bottom:1px solid #284955;padding:11px 9px;vertical-align:top;text-align:start;overflow-wrap:anywhere}\n.atl-topic thead th{font-weight:650;color:#dfb35e;background:#103746}\n.atl-topic tbody tr:nth-child(even){background:#10313e}\n.atl-topic td[lang=ar]{font-size:18px;font-weight:500;direction:rtl}\n.atl-topic .price-value{font-variant-numeric:tabular-nums;color:#dfb35e;white-space:normal}\n.atl-topic .brand-detail,.atl-topic .source small{display:block;font-size:11px;color:#bcd0d4}\n.atl-topic .status{font-size:11px;color:#bcd0d4}\n.atl-topic .topic-rates{background:#103746;padding:12px 14px;border:1px solid #36515b;border-radius:12px;font-size:13px;color:#bcd0d4}\n.atl-topic .topic-rates bdi{color:#dfb35e;font-weight:600}\n.atl-topic .topic-rate-status{display:block;margin:4px 0}\n.atl-topic .topic-cta{display:inline-flex;align-items:center;margin:8px 8px 8px 0;min-height:44px;padding:6px 13px;border-radius:10px;background:#dfb35e;color:#061c29!important;text-decoration:none;font-weight:600}\n.atl-topic .topic-wa{background:#13854b;color:white!important}\n.atl-topic .atl-topic-related{padding-top:16px;border-top:1px solid #284955}\n.atl-topic .topic-section[hidden],.atl-topic tr[hidden],.atl-topic [hidden]{display:none!important}\n@media(max-width:720px){\n .atl-topic main{padding:14px 12px 32px}.atl-topic .topic-section{padding:10px}.atl-topic .table-wrap{overflow:visible}\n .atl-topic table,.atl-topic tbody{display:block;min-width:0;width:100%}\n .atl-topic thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n .atl-topic tbody tr{display:block;padding:4px 8px;border:1px solid #284955;border-radius:9px;margin:9px 0}\n .atl-topic tbody th{display:block;color:#f0ece2;font-size:15px}\n .atl-topic tbody td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;align-items:start;border:0;padding:8px 2px}\n .atl-topic tbody td[data-label]::before{content:attr(data-label);color:#bcd0d4;font-size:11px;font-weight:600;text-align:start}\n .atl-topic tbody td.source{display:block}\n .atl-topic .table-wrap .source::before{display:block}\n .atl-topic .topic-cta{max-width:100%;box-sizing:border-box}\n}\n'
+          TOPIC_JS='/* Search within the actual static guide rows. All content exists without JavaScript. */\n(() => {\n "use strict";\n const main=document.querySelector("main[data-atl-topic]");\n if(!main)return;\n const lang=document.documentElement.lang||"en";\n const fmt=new Intl.NumberFormat(lang,{numberingSystem:"latn",maximumFractionDigits:2});\n const nf=new Intl.NumberFormat("en-GB",{numberingSystem:"latn",minimumFractionDigits:2,maximumFractionDigits:2});\n const fx=window.ATLANTIS_FX;\n const valid=x=>typeof x==="number"&&Number.isFinite(x)&&x>0&&x<1e5;\n const date=x=>typeof x==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+"T00:00:00Z"));\n const ok=fx?.source==="Frankfurter"&&["EUR","USD"].every(c=>valid(fx.rates?.[c])&&date(fx.dates?.[c]));\n if(main.dataset.atlTopic==="price"){\n  const rates=ok?{EGP:1,EUR:fx.rates.EUR,USD:fx.rates.USD}:{EGP:1};\n  const stat=document.getElementById("topicRateStatus");\n  if(ok){\n    for(const c of ["EUR","USD"]){\n      document.getElementById("topic"+c).textContent=nf.format(rates[c])+" EGP";\n      const d=document.getElementById("topic"+c+"Date");d.textContent=fx.dates[c];d.dateTime=fx.dates[c];\n    }\n    const stale=["EUR","USD"].some(c=>Date.now()-Date.parse(fx.dates[c]+"T00:00:00Z")>3*864e5);\n    stat.hidden=!stale;stat.textContent=stale?stat.dataset.stale:"";\n  }else{stat.hidden=false;stat.textContent=stat.dataset.unavailable;}\n  const symbol={EGP:"",EUR:"€",USD:"$"};\n  for(const cell of main.querySelectorAll("td[data-base][data-target]")){\n    const {base,target,min,max,approx}=cell.dataset;\n    if(base===target)continue;\n    const factor=valid(rates[base])&&valid(rates[target])?rates[base]/rates[target]:null;\n    const el=cell.querySelector(".price-value");\n    if(!factor||!el)continue;\n    const a=fmt.format(Number(min)*factor),b=fmt.format(Number(max)*factor),s=symbol[target];\n    el.textContent=(approx==="1"?"≈ ":"")+(a===b?s+a:s+a+"–"+s+b)+(target==="EGP"?" EGP":"");\n  }\n }\n const input=document.getElementById("topicSearch"),empty=document.getElementById("topicEmpty");\n const norm=x=>String(x).toLocaleLowerCase(lang).normalize("NFD").replace(/\\p{M}/gu,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ł/g,"l").replace(/ı/g,"i").replace(/ß/g,"ss");\n const sections=[...main.querySelectorAll(".topic-section")].map(s=>({s,rows:[...s.querySelectorAll("tbody tr")].map(r=>({r,q:norm(r.textContent+" "+(r.dataset.search||""))}))}));\n if(input){\n   const filter=()=>{const words=norm(input.value.trim()).split(/\\s+/).filter(Boolean);let found=0;\n     for(const {s,rows} of sections){let n=0;for(const {r,q} of rows){r.hidden=!words.every(w=>q.includes(w));if(!r.hidden)n++}s.hidden=n===0;found+=n;}\n     empty.hidden=found!==0;\n   };\n   input.addEventListener("input",filter);\n }\n})();\n'
+          from pathlib import Path
+          from lxml import html,etree
+          from copy import deepcopy
+          from html import escape
+          import json,re,sys,collections
+          from urllib.parse import urlencode
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          def parse_psv(s,n):
+              d={x.split("|")[0]:x.split("|")[1:] for x in s.splitlines() if x.strip() and not x.startswith("#")}
+              assert set(d)==set(LANGS) and all(len(x)==n for x in d.values())
+              return d
+          TITLES=parse_psv(TOPIC_PSV,14);UI=parse_psv(UI_PSV,19);CORE=parse_psv(CORE_PSV,19)
+          PRICE_GROUPS=[("hurghada-grocery-prices",["drinks","food","produce"]),("hurghada-restaurant-prices",["meals"]),("hurghada-transport-prices",["city","inter","transfer"]),("hurghada-pharmacy-prices",["care"]),("hurghada-sim-and-snorkeling-prices",["sea","sim"])]
+          PHRASE_GROUPS=[("egyptian-arabic-greetings",["basics","social"]),("egyptian-arabic-restaurant",["restaurant"]),("egyptian-arabic-hotel",["hotel"]),("egyptian-arabic-airport-taxi",["airport","transport"]),("egyptian-arabic-shopping",["shopping"]),("egyptian-arabic-beach",["beach","sun"]),("egyptian-arabic-health-emergencies",["health","pharmacy","problems"]),("egyptian-arabic-directions",["places"]),("egyptian-arabic-numbers",["numbers"])]
+          GROUPS=PRICE_GROUPS+PHRASE_GROUPS
+          KEYS=["guides/"+g[0]+".html" for g in GROUPS]
+          CORE_KEYS=["index.html","all-tours.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html"]
+          CATEGORIES=dict(zip(["islands","snorkeling","diving","courses","desert","water","culture","city","private","transfers"],range(9,19))); CATEGORIES["sea"]=CATEGORIES["islands"]
+          def req(ok,msg):
+              if not ok:raise SystemExit(msg)
+          def read(p):return Path(p).read_text(encoding="utf-8-sig")
+          def write(p,s):
+              p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
+              s="\n".join(x.rstrip() for x in s.splitlines())+"\n"
+              if p.exists() and p.read_text(encoding="utf-8")==s:return
+              p.write_text(s,encoding="utf-8")
+          def rel(l,p):return ("" if l=="en" else l+"/")+p
+          def route(l,p):return PREFIX+rel(l,p)
+          def absurl(l,p):return BASE+rel(l,p)
+          def normalized(s):return " ".join(s.split())
+          def parse(p):return html.fromstring(read(p))
+          def el(parent,tag,text=None,attrs=None):
+              e=etree.SubElement(parent,tag,attrib=attrs or {});e.text=text;return e
+          def esc(s):return escape(s,quote=True)
+          def metadata(title,desc):
+              return f'<title>{esc(title)}</title>\n<meta name="description" content="{esc(desc)}">\n<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n'
+          def topic_title(l,i):
+              t=TITLES[l][i]
+              return t if i<5 else UI[l][0]+" — "+t
+          def anchor(l,k,label):return '<a href="'+route(l,k)+'">'+esc(label)+'</a>'
+          def add_directory(l,p,indexes):
+              src=read(p)
+              nav='<!-- ATLANTIS TOPIC DIRECTORY BEGIN -->\n<details class="atl-topic-directory" id="atlSeoTopics"><summary>'+esc(UI[l][1])+'</summary><nav aria-label="'+esc(UI[l][1])+'">'+''.join(anchor(l,KEYS[i],TITLES[l][i]) for i in indexes)+'</nav></details>\n<!-- ATLANTIS TOPIC DIRECTORY END -->\n'
+              if "<!-- ATLANTIS TOPIC DIRECTORY BEGIN -->" in src:
+                  src,n=re.subn(r'<!-- ATLANTIS TOPIC DIRECTORY BEGIN -->[\s\S]*?<!-- ATLANTIS TOPIC DIRECTORY END -->\n?',lambda _:nav,src,count=1)
+              else:src,n=re.subn(r'<main\b[^>]*>',lambda z:z[0]+"\n"+nav,src,count=1,flags=re.I)
+              req(n==1,"No main in "+p)
+              if 'href="/hurghada-vacations/css/atlantis-topics.css"' not in src:
+                  src=src.replace("</head>",'<link rel="stylesheet" href="'+PREFIX+'css/atlantis-topics.css">\n</head>',1)
+              write(p,src)
+          def patch_meta(p,title,desc):
+              src=read(p)
+              # Edit only title and descriptions in head, never reconstruct the page or
+              # touch the content, embedded JS, images, forms, prices or navigation.
+              m=re.search(r'<head\b[^>]*>[\s\S]*?</head>',src,re.I)
+              req(m,"Missing head: "+p)
+              h=m[0]
+              h=re.sub(r"\n?<!-- ATLANTIS SEO BEGIN -->[\s\S]*?<!-- ATLANTIS SEO END -->\n?","",h)
+              h=re.sub(r"<!-- ATLANTIS SEARCH META BEGIN -->[\s\S]*?<!-- ATLANTIS SEARCH META END -->\s*","",h)
+              h=re.sub(r'<title\b[^>]*>[\s\S]*?</title>', '',h,count=1,flags=re.I)
+              h=re.sub(r'<meta\b(?=[^>]*(?:\bname=["\']description["\']|\bproperty=["\']og:(?:title|description)["\']))[^>]*>\s*','',h,flags=re.I)
+              # Replace the previously marked metadata section, if present.
+              h=re.sub(r'<!-- ATLANTIS SEARCH META BEGIN -->[\s\S]*?<!-- ATLANTIS SEARCH META END -->\s*','',h)
+              # Place metadata just before closing head; original canonical block remains for SEO Sync.
+              h=h[:h.rfind("</head>")].rstrip()+"\n<!-- ATLANTIS SEARCH META BEGIN -->\n"+metadata(title,desc)+"<!-- ATLANTIS SEARCH META END -->\n</head>"
+              write(p,src[:m.start()]+h+src[m.end():])
+          def old_desc(d):return normalized((d.xpath('//meta[@name="description"]/@content')or[""])[0])
+          def title_case(s):return s
+          def suff(t):return t+" | Atlantis"
+          # Real data from the existing phrasebook and already localized tour pages.
+          phrase=json.loads(Path(sys.argv[1]).read_text())
+          db=json.loads(re.search(r'\[.*\]',read("js/tours-data.js"),re.S).group())
+          req(len(db)==49 and set(phrase)==set(LANGS),"Tour or language inventory changed")
+          # Use original approved common header/footer, with language switch on the exact topic.
+          shells={}
+          for l in LANGS:
+              d=parse(rel(l,"all-tours.html"))
+              shells[l]=(d.xpath('//*[@data-atl-shell]')[0],d.xpath('//*[@data-atl-footer]')[0])
+          def shell(l,key):
+              sh,ft=map(deepcopy,shells[l])
+              for a in sh.xpath('.//*[@data-atl-lang]'):
+                  language=a.get("data-atl-lang");a.set("href",route(language,key))
+                  if language==l:a.set("aria-current","page")
+                  else:a.attrib.pop("aria-current",None)
+              for a in sh.xpath('.//*[@aria-current="page" and not(@data-atl-lang)]'):a.attrib.pop("aria-current",None)
+              return sh,ft
+          def make_topic(l,i,price_doc):
+              key=KEYS[i];isprice=i<5;title=topic_title(l,i);ui=UI[l]
+              main_desc=ui[2] if isprice else ui[3]
+              desc=TITLES[l][i]+". "+main_desc
+              if not isprice:desc=title+". "+main_desc
+              root=html.Element("html",lang=l,dir="rtl" if l=="ar" else "ltr",attrib={"class":"atl-unified atl-topic"})
+              head=el(root,"head");el(head,"meta",attrs={"charset":"utf-8"});el(head,"meta",attrs={"name":"viewport","content":"width=device-width,initial-scale=1"})
+              el(head,"title",suff(title));el(head,"meta",attrs={"name":"description","content":desc})
+              el(head,"meta",attrs={"property":"og:title","content":suff(title)});el(head,"meta",attrs={"property":"og:description","content":desc});el(head,"meta",attrs={"property":"og:url","content":absurl(l,key)})
+              el(head,"meta",attrs={"name":"atlantis-generated-topic","content":"v1"})
+              for href in ["https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap",PREFIX+"css/atlantis-unified.css",PREFIX+"css/atlantis-topics.css"]:
+                  el(head,"link",attrs={"rel":"stylesheet","href":href})
+              el(head,"script",attrs={"src":PREFIX+"js/atlantis-unified.js","defer":"defer"})
+              if isprice:el(head,"script",attrs={"src":PREFIX+"js/atlantis-exchange-rates.js","defer":"defer"})
+              el(head,"script",attrs={"src":PREFIX+"js/atlantis-topic.js","defer":"defer"})
+              parent="hurghada-price-guide.html" if isprice else "features/pocket-guide.html"
+              parent_name=ui[10] if isprice else ui[11]
+              crumbs=[(ui[16],"index.html"),(parent_name,parent),(TITLES[l][i],key)]
+              schema={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":j+1,"name":name,"item":absurl(l,path)} for j,(name,path) in enumerate(crumbs)]}
+              el(head,"script",json.dumps(schema,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"),{"type":"application/ld+json"})
+              body=el(root,"body");sh,ft=shell(l,key);body.append(sh)
+              main=el(body,"main",attrs={"data-atl-topic":"price" if isprice else "phrase"})
+              nav=el(main,"nav",attrs={"class":"atl-breadcrumbs","aria-label":ui[15]})
+              for j,(label,path) in enumerate(crumbs):
+                  if j<2:
+                      el(nav,"a",label,{"href":route(l,path)});el(nav,"span"," › ",{"aria-hidden":"true"})
+                  else:el(nav,"span",label,{"aria-current":"page"})
+              el(main,"p","ATLANTIS · HURGHADA · RED SEA",{"class":"topic-kicker"})
+              el(main,"h1",title);el(main,"p",main_desc,{"class":"topic-intro"})
+              el(main,"a",parent_name,{"href":route(l,parent),"class":"topic-cta"})
+              el(main,"a","WhatsApp Atlantis",{"href":"https://wa.me/201557745501?"+urlencode({"text":TITLES[l][i]}),"class":"topic-cta topic-wa","rel":"noopener noreferrer","target":"_blank"})
+              if isprice:
+                  rate=el(main,"div",attrs={"class":"topic-rates"})
+                  for c in ("EUR","USD"):
+                      line=el(rate,"div");line.text="1 "+c+" → "
+                      el(line,"bdi","—",{"id":"topic"+c,"dir":"ltr"})
+                      el(line,"span"," · "+ui[12]+": ");el(line,"time","—",{"id":"topic"+c+"Date","dir":"ltr"})
+                  el(rate,"a","Frankfurter",{"href":"https://frankfurter.dev/currencies/egp/","target":"_blank","rel":"noopener noreferrer"})
+                  el(rate,"span",ui[14],{"class":"topic-rate-status","id":"topicRateStatus","role":"status","data-stale":ui[13],"data-unavailable":ui[14]})
+              search=el(main,"div",attrs={"class":"topic-search"})
+              el(search,"label",ui[8],{"for":"topicSearch"});el(search,"input",attrs={"id":"topicSearch","type":"search","autocomplete":"off","placeholder":ui[8]})
+              # This search is progressive enhancement. No JavaScript is needed to read the tables.
+              el(main,"p",ui[9],{"id":"topicEmpty","hidden":"hidden","role":"status"})
+              categories=GROUPS[i][1]
+              if isprice:
+                  for c in categories:
+                      matches=price_doc.xpath('//section[@data-section=$cat]',cat=c)
+                      req(len(matches)==1,"Missing source price section "+l+"/"+c)
+                      section=deepcopy(matches[0])
+                      section.set("class","topic-section guide-section")
+                      section.attrib.pop("hidden",None)
+                      for tr in section.xpath(".//tr[@data-row]"):tr.attrib.pop("hidden",None)
+                      main.append(section)
+              else:
+                  data=phrase[l];by_cat={v["id"]:v["label"] for v in data["categories"]}
+                  for c in categories:
+                      entries=[x for x in data["entries"] if x["cat"]==c]
+                      req(entries,"Empty category "+l+"/"+c)
+                      # Group the static rows by the guide's actual localized subheading.
+                      by_sub=collections.OrderedDict()
+                      for x in entries:by_sub.setdefault(x["subLabel"],[]).append(x)
+                      for j,(label,rows) in enumerate(by_sub.items()):
+                          section=el(main,"section",attrs={"class":"topic-section","data-phrase-category":c})
+                          el(section,"h2",by_cat[c]+" — "+label if by_cat[c]!=label else label)
+                          wrap=el(section,"div",attrs={"class":"table-wrap"});table=el(wrap,"table")
+                          header=el(el(table,"thead"),"tr")
+                          for label in (ui[4],ui[5],ui[6]):el(header,"th",label,{"scope":"col"})
+                          tbody=el(table,"tbody")
+                          for entry in rows:
+                              row=el(tbody,"tr",attrs={"data-atl-phrase-id":str(entry["id"])})
+                              el(row,"td",entry["ar"],{"lang":"ar","dir":"rtl","data-label":ui[4]})
+                              el(row,"td",entry["pron"],{"dir":"ltr","data-label":ui[5]})
+                              el(row,"td",entry["meaning"],{"lang":l,"data-label":ui[6]})
+              related=el(main,"section",attrs={"class":"atl-topic-related"})
+              el(related,"h2",ui[15])
+              nav=el(related,"nav",attrs={"aria-label":ui[15]})
+              for j in (range(5) if isprice else range(5,14)):
+                  if j!=i:el(nav,"a",TITLES[l][j],{"href":route(l,KEYS[j])})
+              el(nav,"a",ui[11] if isprice else ui[10],{"href":route(l,"features/pocket-guide.html" if isprice else "hurghada-price-guide.html")})
+              # Links between related practical topics, not invented keywords or offers.
+              cross={0:[9],1:[6],2:[8,12],3:[11],4:[10],5:[],6:[1],7:[],8:[2],9:[0],10:[4],11:[3],12:[2],13:[]}
+              for j in cross[i]:el(nav,"a",TITLES[l][j],{"href":route(l,KEYS[j])})
+              body.append(ft)
+              return html.tostring(root,encoding="unicode",method="html",doctype="<!DOCTYPE html>")
+          def patch_org(l):
+              # Only add brand data to the actual home, without fabricated business address or ratings.
+              p=rel(l,"index.html");s=read(p)
+              if 'id="atlOrganizationSchema"' in s:return
+              d=html.fromstring(s)
+              if any('"Organization"' in (x.text or "") for x in d.xpath('//script[@type="application/ld+json"]')):return
+              o={"@context":"https://schema.org","@type":"Organization","@id":BASE+"#organization","name":"Atlantis Tours and Experiences","url":BASE+"index.html","logo":BASE+"logo.png"}
+              s=s.replace("</head>",'<script id="atlOrganizationSchema" type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(",",":"))+'</script>\n</head>',1)
+              write(p,s)
+          for l in LANGS:
+              price_doc=parse(rel(l,"hurghada-price-guide.html"))
+              req(len(price_doc.xpath("//tr[@data-row]"))==128,"Price-source inventory changed "+l)
+              for i,key in enumerate(KEYS):
+                  p=rel(l,key)
+                  if Path(p).exists():req('name="atlantis-generated-topic"' in read(p),"Refusing to overwrite an existing manually authored page: "+p)
+                  write(p,make_topic(l,i,price_doc))
+              add_directory(l,rel(l,"hurghada-price-guide.html"),range(5))
+              add_directory(l,rel(l,"features/pocket-guide.html"),range(5,14))
+              patch_org(l)
+              for j,key in enumerate(CORE_KEYS):
+                  p=rel(l,key);d=parse(p);desc=old_desc(d)
+                  req(desc,"Missing core description: "+p)
+                  if j in (3,4):desc=CORE[l][j]+". "+UI[l][2 if j==3 else 3]
+                  patch_meta(p,suff(CORE[l][j]),desc)
+              for t in db:
+                  p=rel(l,t["href"]);d=parse(p);title_name=t["title"] if l=="en" else normalized(d.xpath("//main//h1")[0].text_content())
+                  if t["category"]=="courses" and " · " in title_name:title_name=title_name.split(" · ",1)[0]
+                  title=suff(title_name+" — "+CORE[l][CATEGORIES[t["category"]]])
+                  desc=old_desc(d)
+                  req(desc,"Missing existing tour description: "+p)
+                  # Keep tour-specific source description, avoiding generic keyword repetition.
+                  if len(desc)<115 and UI[l][17] not in desc:desc=desc.rstrip(".")+". "+UI[l][17]
+                  patch_meta(p,title,desc)
+          write("css/atlantis-topics.css",TOPIC_CSS)
+          write("js/atlantis-topic.js",TOPIC_JS)
+          print("Created/refreshed 140 genuine topic pages (90 phrase tables, 50 price references), optimized 580 existing titles, and linked each topic to its original guide.")
+          ATL_GENERATE
+      - name: Synchronize multilingual canonicals, sitemap and route map
+        shell: bash
+        run: |
+          python3 - <<'ATL_SEO'
+          """Atlantis — synchronize actual public pages, multilingual metadata and sitemap.
+          Writes only HTML metadata/navigation, sitemap.xml and the marked route data in js/main.js.
+          No prices, tour content, JavaScript application logic, media or credentials are edited.
+          Run from the repository root. Python standard library only.
+          """
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin,urlsplit,unquote,quote
+          import re,json,html,sys
+          import xml.etree.ElementTree as ET
+          
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS=["en","de","ru","fr","pl","it","es","ar","cs","tr"]
+          NAMES=["English","Deutsch","Русский","Français","Polski","Italiano","Español","العربية","Čeština","Türkçe"]
+          LANG_LABELS={s.lower():l for l,s in zip(LANGS,NAMES)}|{l:l for l in LANGS}
+          COMMON=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html",
+                  "hurghada-price-guide.html","features/hurghada-live.html","features/pocket-guide.html",
+                  "features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          INTERNAL=["404.html","admin.html","management-studio.html","studio.html","hurghada (1).html"]
+          NS="http://www.sitemaps.org/schemas/sitemap/0.9"
+          XHTML="http://www.w3.org/1999/xhtml"
+          ET.register_namespace("",NS); ET.register_namespace("xhtml",XHTML)
+          BEGIN="<!-- ATLANTIS SEO BEGIN -->"
+          END="<!-- ATLANTIS SEO END -->"
+          BLOCK=re.compile(r"\n?"+re.escape(BEGIN)+r"[\s\S]*?"+re.escape(END)+r"\n?")
+          ROUTE_RE=re.compile(r"(/\* ATLANTIS_ROUTES_BEGIN \*/)[\s\S]*?(/\* ATLANTIS_ROUTES_END \*/)")
+          warnings=[]
+          changed=[]
+          def read(p):
+              return (ROOT/p).read_bytes().decode("utf-8-sig")
+          def write(p,content):
+              old=ROOT/p
+              data=('\n'.join(line.rstrip() for line in content.splitlines())+'\n').encode('utf-8')
+              if old.is_file() and old.read_bytes()==data:return
+              old.parent.mkdir(parents=True,exist_ok=True)
+              old.write_bytes(data)
+              changed.append(str(p))
+          def page_url(p):
+              return BASE+quote(p,safe="/-._~")
+          def path_for(key,lang):
+              if key=="atlantis-assistant/assistant.html":
+                  return "atlantis-assistant/assistant"+("" if lang=="en" else "-"+lang)+".html"
+              return ("" if lang=="en" else lang+"/")+key
+          
+          class Scan(HTMLParser):
+              def __init__(self,source):
+                  super().__init__(convert_charrefs=True)
+                  self.src=source
+                  self.offsets=[0]+[m.end() for m in re.finditer('\n',source)]
+                  self.tags=[]
+                  self.head=None; self.head_end=None
+                  self.html_attrs={}
+                  self.feed(source);self.close()
+              def position(self):
+                  line,col=self.getpos()
+                  return self.offsets[line-1]+col
+              def handle_starttag(self,tag,attrs):
+                  start=self.position()
+                  raw=self.get_starttag_text() or ""
+                  attrs=dict(attrs)
+                  self.tags.append((tag,attrs,start,start+len(raw),raw))
+                  if tag=="html":self.html_attrs=attrs
+                  if tag=="head" and self.head is None:self.head=start
+              def handle_startendtag(self,tag,attrs):
+                  self.handle_starttag(tag,attrs)
+              def handle_endtag(self,tag):
+                  if tag=="head" and self.head_end is None:self.head_end=self.position()
+              def meta_robots(self):
+                  return [t for t in self.tags if t[0]=="meta" and (t[1].get("name") or "").lower() in {"robots","googlebot"} and self.head is not None and self.head<=t[2]<(self.head_end or -1)]
+              def noindex(self):
+                  return any("noindex" in (t[1].get("content") or "").lower() for t in self.meta_robots())
+          
+          def group_scan():
+              keys=list(COMMON)+["atlantis-assistant/assistant.html"]
+              for l in LANGS:
+                  root=ROOT/("" if l=="en" else l)/"tours"
+                  if root.is_dir():
+                      for p in sorted(root.glob("*.html")):
+                          if p.is_file():
+                              key="tours/"+p.name
+                              if key not in keys:keys.append(key)
+              for l in LANGS:
+                  root=ROOT/("" if l=="en" else l)/"guides"
+                  if root.is_dir():
+                      for p in sorted(root.glob("*.html")):
+                          if p.is_file():
+                              key="guides/"+p.name
+                              if key not in keys:keys.append(key)
+              groups={}
+              for key in keys:
+                  variants={}
+                  for l in LANGS:
+                      p=path_for(key,l)
+                      if not (ROOT/p).is_file():continue
+                      try:
+                          doc=Scan(read(p))
+                          if doc.head is None or doc.head_end is None or doc.noindex():
+                              warnings.append(f"Excluded (missing head or noindex): {p}");continue
+                          declared=(doc.html_attrs.get("lang") or "").lower().split("-")[0]
+                          if declared and declared!=l:
+                              warnings.append(f"Language label differs from URL; inspect the page content: {p} ({declared})")
+                              # Keep out of the language cluster until the page has been checked.
+                              continue
+                          variants[l]=p
+                      except (UnicodeError,ValueError) as e:
+                          warnings.append(f"Unreadable page: {p}: {e}")
+                  if variants:groups[key]=variants
+              return groups
+          
+          def variants_for_sitemap(groups):
+              root=ET.Element(f"{{{NS}}}urlset")
+              for group in groups.values():
+                  for path in group.values():
+                      row=ET.SubElement(root,f"{{{NS}}}url")
+                      ET.SubElement(row,f"{{{NS}}}loc").text=page_url(path)
+                      if len(group)>1:
+                          for l,p in group.items():
+                              ET.SubElement(row,f"{{{XHTML}}}link",{"rel":"alternate","hreflang":l,"href":page_url(p)})
+                          if "en" in group:
+                              ET.SubElement(row,f"{{{XHTML}}}link",{"rel":"alternate","hreflang":"x-default","href":page_url(group["en"])})
+              ET.indent(root,space="  ")
+              return '<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(root,encoding="unicode",short_empty_elements=True)+"\n"
+          
+          def apply_edits(source,edits):
+              for a,b,value in sorted(edits,key=lambda t:t[0],reverse=True):
+                  source=source[:a]+value+source[b:]
+              return source
+          
+          def patch_head(source,path,lang,group):
+              source=BLOCK.sub("",source)
+              scan=Scan(source)
+              if scan.head is None or scan.head_end is None:return source
+              # Merge adjoining metadata tags before removing them; otherwise multiple
+              # tags on one line can leave a line containing only indentation.
+              ranges=[]
+              for tag,attrs,a,b,raw in scan.tags:
+                  if tag!="link" or not scan.head<=a<scan.head_end:continue
+                  rel=(attrs.get("rel") or "").lower().split()
+                  if "canonical" in rel or ("alternate" in rel and attrs.get("hreflang")):
+                      if ranges and not source[ranges[-1][1]:a].strip():
+                          ranges[-1]=(ranges[-1][0],b)
+                      else:
+                          ranges.append((a,b))
+              edits=[]
+              for a,b in ranges:
+                  next_line=source.find("\n",b)
+                  if next_line>=0 and not source[b:next_line].strip():
+                      line_start=source.rfind("\n",0,a)+1
+                      if not source[line_start:a].strip():
+                          edits.append((line_start,next_line+1,""))
+                      else:
+                          # A tag removed at the end of a line must not leave spaces.
+                          while a>line_start and source[a-1] in " \t":a-=1
+                          edits.append((a,next_line,""))
+                  else:
+                      edits.append((a,b,""))
+              # Do not change title, description, structured data, script or style.
+              lines=[BEGIN,f'<link rel="canonical" href="{html.escape(page_url(path),quote=True)}">']
+              if len(group)>1:
+                  for l,p in group.items():
+                      lines.append(f'<link rel="alternate" hreflang="{l}" href="{html.escape(page_url(p),quote=True)}">')
+                  if "en" in group:
+                      lines.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(group["en"])}">')
+              lines.append(END)
+              # Insert before the indentation of </head>, not after it. Inserting
+              # after the indentation creates a trailing-whitespace-only line.
+              pos=scan.head_end
+              while pos>scan.head and source[pos-1] in " \t":pos-=1
+              prefix="\n"
+              edits.append((pos,pos,prefix+"\n".join(lines)+"\n"))
+              return apply_edits(source,edits)
+          
+          HREF=re.compile(r'''(?i)(?<![\w:-])href\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)''')
+          TAG_RE=re.compile(r"<[^>]*>")
+          def to_site_path(url):
+              if url.netloc!="travel-egypt.github.io" or not url.path.startswith(PREFIX):return None
+              path=unquote(url.path[len(PREFIX):])
+              if not path:return "index.html"
+              if path.endswith("/"):path+="index.html"
+              return path
+          def target_info(path,groups,paths):
+              if path in paths:return paths[path]
+              if not path:return None
+              parts=path.split("/")
+              lang="en"
+              while parts and parts[0] in LANGS:
+                  lang=parts.pop(0)
+              key="/".join(parts) or "index.html"
+              if key in groups:return key,lang
+              if len(parts)>1 and parts[-1] in groups:return parts[-1],lang
+              if "features" in parts:
+                  k="/".join(parts[parts.index("features"):])
+                  if k in groups:return k,lang
+              return None
+          def patch_links(source,path,lang,groups,paths):
+              scan=Scan(source);edits=[]
+              doc_base=page_url(path)
+              for tag,a,start,end,raw in scan.tags:
+                  if tag=="base" and a.get("href") and scan.head is not None and scan.head<=start<(scan.head_end or -1):
+                      try:doc_base=urljoin(doc_base,a["href"])
+                      except ValueError:pass
+                      break
+              for tag,a,start,end,raw in scan.tags:
+                  if tag!="a" or a.get("download") is not None:continue
+                  href=a.get("href")
+                  if not href:continue
+                  # A <base href> pointing at the site root makes fragment-only anchors
+                  # (e.g. #islands) navigate away from localized documents. Use the
+                  # current page path for real, existing fragment targets only.
+                  if href.startswith("#"):
+                      if len(href)>1 and urlsplit(doc_base).path!=urlsplit(page_url(path)).path:
+                          fragment=unquote(href[1:])
+                          has_target=any(attrs.get("id")==fragment or (t=="a" and attrs.get("name")==fragment) for t,attrs,_,_,_ in scan.tags)
+                          if has_target:
+                              local_url=PREFIX+quote(path,safe="/-._~")+href
+                              newraw=HREF.sub(lambda _: 'href="'+html.escape(local_url,quote=True)+'"',raw,count=1)
+                              if newraw!=raw:edits.append((start,end,newraw))
+                      continue
+                  if href.startswith(("mailto:","tel:","javascript:","data:")):continue
+                  try:target=urlsplit(urljoin(doc_base,href))
+                  except ValueError:continue
+                  dest=to_site_path(target)
+                  if dest is not None and dest.startswith("tours/") and a.get("data-atl-lang") and target.query.startswith("lang="):
+                      continue  # one real URL with the tour runtime language switch
+                  if dest is None:continue
+                  info=target_info(dest,groups,paths)
+                  if not info:
+                      if dest.lower().endswith(".html") and not (ROOT/dest).is_file():
+                          warnings.append(f"Unresolved link: {path} -> {dest}")
+                      continue
+                  key,original_lang=info
+                  explicit=(a.get("hreflang") or a.get("data-lang") or "").lower()
+                  if explicit not in LANGS:
+                      # A compact language switch anchor must retain its chosen language.
+                      close=source.lower().find("</a",end,min(len(source),end+500))
+                      label=html.unescape(TAG_RE.sub("",source[end:close])).strip().lower() if close>=0 else ""
+                      explicit=LANG_LABELS.get(label,"")
+                  group=groups[key]
+                  if explicit and explicit not in group:
+                      warnings.append(f"Missing language switch file: {path} -> {dest}")
+                      continue
+                  chosen=explicit or (original_lang if original_lang!="en" and original_lang!=lang and dest in paths else lang)
+                  newpath=group.get(chosen) or group.get("en") or next(iter(group.values()))
+                  if dest==newpath:continue
+                  newurl=PREFIX+quote(newpath,safe="/-._~")+("?" + target.query if target.query else "")+("#"+target.fragment if target.fragment else "")
+                  newraw=HREF.sub(lambda _: 'href="'+html.escape(newurl,quote=True)+'"',raw,count=1)
+                  if newraw!=raw:edits.append((start,end,newraw))
+              return apply_edits(source,edits)
+          
+          def patch_internal(path):
+              if not (ROOT/path).is_file():return
+              src=read(path);sc=Scan(src)
+              if sc.head_end is None or sc.noindex():return
+              # Keep internal utilities out of search without restricting their use.
+              write(path,src[:sc.head_end]+'\n<meta name="robots" content="noindex,follow">\n'+src[sc.head_end:])
+          
+          def run():
+              groups=group_scan()
+              if len(groups.get("index.html",{}))<2:
+                  raise SystemExit("Not running: multiple localized homepages must exist.")
+              paths={p:(key,l) for key,vs in groups.items() for l,p in vs.items()}
+              for key,variants in groups.items():
+                  if key in COMMON and key not in ["price-list.html","offers.html","atlantis-companion.html"]:
+                      missing=[l for l in LANGS if l not in variants]
+                      if missing:warnings.append(f"{key} missing locales: {', '.join(missing)}")
+                  for lang,path in variants.items():
+                      src=read(path)
+                      src=patch_head(src,path,lang,variants)
+                      src=patch_links(src,path,lang,groups,paths)
+                      write(path,src)
+              for p in INTERNAL:patch_internal(p)
+              write("sitemap.xml",variants_for_sitemap(groups))
+              main=ROOT/"js/main.js"
+              if main.is_file():
+                  old=read("js/main.js")
+                  if ROUTE_RE.search(old):
+                      data=json.dumps(groups,ensure_ascii=False,separators=(",",":"))
+                      new=ROUTE_RE.sub(lambda m:m[1]+data+m[2],old,count=1)
+                      write("js/main.js",new)
+                  else:warnings.append("Navigation V2 not installed: paste the supplied js/main.js first.")
+              print(f"Indexable files in sitemap: {len(paths)}")
+              print(f"Changed files: {len(changed)}")
+              for line in sorted(set(warnings)):print("NOTICE:",line)
+              for p in changed:print("UPDATED:",p)
+              return groups
+          
+          if __name__=="__main__":run()
+          ATL_SEO
+      - name: Validate exact phrase and price content
+        shell: bash
+        run: |
+          python3 - /tmp/atl-phrases.json <<'ATL_VALIDATE'
+          from pathlib import Path
+          from lxml import html
+          import collections,json,re,subprocess,sys,xml.etree.ElementTree as ET
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          SITEMAP="{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          def need(test,msg):
+              if not test:raise SystemExit(msg)
+          def read(p):return Path(p).read_text(encoding="utf-8-sig")
+          def doc(p):return html.fromstring(read(p))
+          def rel(l,p):return ("" if l=="en" else l+"/")+p
+          def previous(path):
+              return subprocess.check_output(["git","show","HEAD:"+path]).decode("utf-8-sig")
+          def norm(s):return " ".join(s.split())
+          def sitemap(data):return {x.text for x in ET.fromstring(data).findall(".//"+SITEMAP+"loc")}
+          phrases=json.loads(read(sys.argv[1]))
+          routes=json.loads(re.search(r'/\* ATLANTIS_ROUTES_BEGIN \*/(.*?)/\* ATLANTIS_ROUTES_END \*/',read("js/main.js"),re.S).group(1))
+          keys=sorted("guides/"+x.name for x in Path("guides").glob("*.html"))
+          need(len(keys)==14,"Expected fourteen fully translated topic families")
+          urls=sitemap(read("sitemap.xml"))
+          need(len(urls)==770 and sitemap(previous("sitemap.xml")).issubset(urls),"Sitemap lost a previously indexed URL or has the wrong inventory")
+          for key in keys:
+              need(routes.get(key)=={l:rel(l,key) for l in LANGS},"Incomplete route map "+key)
+          def price_rows(d):
+              return {x.get("data-row"):(dict(x.attrib),[ (dict(c.attrib),norm(c.text_content()),tuple(c.xpath(".//a/@href"))) for c in x.xpath("./th|./td")]) for x in d.xpath("//tr[@data-row]")}
+          total_phrases=total_prices=0
+          for l in LANGS:
+              pp=rel(l,"hurghada-price-guide.html");pg=doc(pp);pocket=rel(l,"features/pocket-guide.html");pd=doc(pocket)
+              original=price_rows(pg)
+              need(len(original)==128 and original==price_rows(html.fromstring(previous(pp))),"Existing price data changed "+l)
+              for p in [pp,pocket]:
+                  before=html.fromstring(previous(p));after=doc(p)
+                  a=[norm(x.text or "") for x in after.xpath('//script[not(@src) and not(@type="application/ld+json")]')]
+                  b=[norm(x.text or "") for x in before.xpath('//script[not(@src) and not(@type="application/ld+json")]')]
+                  need(a==b,"Existing guide logic changed "+p)
+              listings=[];actual_prices={};actual_entries={};titles=set()
+              for key in keys:
+                  p=rel(l,key);d=doc(p)
+                  need(BASE+p in urls,"Sitemap missing "+p)
+                  need(d.get("lang")==l and d.get("dir")==("rtl" if l=="ar" else "ltr"),"Incorrect localization "+p)
+                  need(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Incorrect canonical "+p)
+                  hreflang={x.get("hreflang"):x.get("href") for x in d.xpath('//link[@rel="alternate"][@hreflang]')}
+                  need(hreflang=={**{k:BASE+rel(k,key) for k in LANGS},"x-default":BASE+key},"Incorrect alternate URLs "+p)
+                  need({x.get("data-atl-lang"):x.get("href") for x in d.xpath('//*[@data-atl-lang]')}=={k:PREFIX+rel(k,key) for k in LANGS},"Incorrect language buttons "+p)
+                  need(len(d.xpath("//h1"))==1 and len(d.xpath("//title"))==1 and len(d.xpath('//meta[@name="description"]'))==1,"Missing/duplicate search heading "+p)
+                  title=norm(d.xpath("//title")[0].text_content());need(title not in titles,"Duplicate topic title "+p);titles.add(title)
+                  need(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Missing shell "+p)
+                  need(not any("noindex" in s.lower() for s in d.xpath('//meta[@name="robots" or @name="googlebot"]/@content')),"Topic is noindex "+p)
+                  need(len(d.xpath('//*[@id="topicSearch"]'))==1,"Search not available "+p)
+                  need(any("wa.me/201557745501" in s for s in d.xpath("//main//a/@href")),"Missing business contact "+p)
+                  data=[json.loads(s.text) for s in d.xpath('//script[@type="application/ld+json"]')]
+                  crumb=next((s for s in data if s.get("@type")=="BreadcrumbList"),{})
+                  need([x["position"] for x in crumb.get("itemListElement",[])]==[1,2,3] and crumb["itemListElement"][-1]["item"]==BASE+p,"Invalid breadcrumb "+p)
+                  rows=price_rows(d)
+                  if rows:
+                      need(not (actual_prices.keys() & rows.keys()),"Duplicate price topic rows "+p)
+                      actual_prices.update(rows)
+                      need(PREFIX+rel(l,"hurghada-price-guide.html") in d.xpath("//main//a/@href"),"No full price guide link "+p)
+                  else:
+                      rows=d.xpath("//tr[@data-atl-phrase-id]");need(rows,"Empty phrase table "+p)
+                      for row in rows:
+                          k=row.get("data-atl-phrase-id");need(k not in actual_entries,"Duplicate phrase ID "+p)
+                          actual_entries[k]=[c.text_content() for c in row.xpath("./td")]
+                      need(PREFIX+rel(l,"features/pocket-guide.html") in d.xpath("//main//a/@href"),"No full pocket guide link "+p)
+              need(actual_prices==original,"Copied price rows differ from source "+l)
+              expected={str(x["id"]):[x["ar"],x["pron"],x["meaning"]] for x in phrases[l]["entries"]}
+              need(len(expected)==len(phrases[l]["entries"]) and actual_entries==expected,"Phrase rows differ from source "+l)
+              need(set(pg.xpath('//*[@id="atlSeoTopics"]//a/@href')+pd.xpath('//*[@id="atlSeoTopics"]//a/@href'))=={PREFIX+rel(l,k) for k in keys},"Original guide directories incomplete "+l)
+              total_prices+=len(actual_prices);total_phrases+=len(actual_entries)
+          for p in ["js/tours-data.js","service-worker.js","js/atlantis-exchange-rates.js"]:
+              need(read(p)==previous(p),"Protected source changed "+p)
+          subprocess.run(["node","--check","js/atlantis-topic.js"],check=True)
+          print(f"PASS: 140 topic pages; {total_phrases} exact original phrase rows; {total_prices} exact original price rows; 10-language navigation, canonical/alternates, breadcrumbs, 770 sitemap links. Existing prices, guide scripts, service worker and FX data unchanged.")
+          ATL_VALIDATE
+      - name: Validate all existing and new public pages
+        shell: bash
+        run: |
+          python3 - <<'ATL_SITE'
+          from pathlib import Path
+          from lxml import html
+          from urllib.parse import urljoin, urlsplit, unquote
+          import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          def path(l,key):return ("" if l=="en" else l+"/")+key
+          def parse(p):return html.fromstring(Path(p).read_bytes())
+          def require(ok,message):
+              if not ok:raise SystemExit(message)
+          def db_json(text):return json.loads(re.search(r"\[.*\]",text,re.S).group())
+          db=db_json(Path("js/tours-data.js").read_text())
+          actual={"tours/"+p.name for p in Path("tours").glob("*.html")}
+          require(len(db)==len(actual)==len({x["id"] for x in db})==len({x["href"] for x in db}),"Tour database is not unique or does not match actual pages")
+          require({x["href"] for x in db}==actual,"Tour database hrefs differ from actual tour pages")
+          # Compare against original committed numeric prices and price qualifiers where available.
+          original=subprocess.run(["git","show","HEAD:js/tours-data.js"],capture_output=True,text=True)
+          if original.returncode==0:
+              before={x["id"]:x for x in db_json(original.stdout)}
+              for x in db:
+                  if x["id"] in before:
+                      for k in ("price","from","fromPrice"):
+                          require(x.get(k)==before[x["id"]].get(k),f"Existing price changed: {x['id']} {k}")
+          for l in LANGS:
+              for key in FAMILIES:
+                  p=path(l,key);d=parse(p)
+                  require(d.get("lang")==l,"Wrong language: "+p)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Bad canonical: "+p)
+                  alternates=set(d.xpath('//link[@rel="alternate"]/@hreflang'))
+                  require(set(LANGS).issubset(alternates),"Missing language alternates: "+p)
+                  if key!="index.html":
+                      require(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Duplicate or missing unified navigation: "+p)
+              d=parse(path(l,"all-tours.html"))
+              require(len(d.xpath('//*[@id="tourGrid"]/article'))==len(db),"Catalog cards missing: "+l)
+              d=parse(path(l,"booking.html"))
+              opts=d.xpath('//*[@id="tour"]/option[@data-atl-tour]')
+              require(len(opts)==len(db) and {o.get('data-atl-tour') for o in opts}=={x["id"] for x in db},"Booking tour options missing: "+l)
+              require(all(json.loads(o.get("data-aliases")) for o in opts),"Missing booking aliases: "+l)
+              d=parse(path(l,"price-list.html"))
+              require(len(d.xpath('//section[contains(@class,"menu-section")]//li'))==len(db),"Price list items missing: "+l)
+              require({a.get("data-tour-id") for a in d.xpath('//a[@data-tour-id]')}=={x["id"] for x in db},"Price List has wrong items: "+l)
+              d=parse(path(l,"offers.html"))
+              script=next((e.text for e in d.xpath('//script[not(@src)]') if "const ATL_PACKAGES=" in (e.text or "")),None)
+              require(script and len(json.loads(re.search(r'const ATL_PACKAGES=(.*?);\n',script).group(1)))==8,"Offer package list invalid: "+l)
+          require("const PAGE_LANG =" in Path("hurghada-price-guide.html").read_text(),"English Price Guide still legacy")
+          require(not re.search(r'getElementById\("lang(?:FR|EN)"\)\.classList',Path("fr/features/pocket-guide.html").read_text()),"French Pocket Guide missing null check")
+          # Companion pages: static metadata, complete switcher, correct locale links, assets.
+          locale_source=Path("js/atlantis-companion-locales.js").read_text()
+          companion=json.loads(re.search(r"const ATL_COMPANION_I18N=(.*);",locale_source).group(1))
+          require(set(companion)==set(LANGS),"Missing companion locale")
+          for l in LANGS:
+              p=path(l,"atlantis-companion.html");d=parse(p);data=companion[l]
+              require(set(data)==set(companion["en"]),"Incomplete companion dictionary: "+l)
+              require([q["ans"] for q in data["quiz"]]==[1,0,1,0],"Quiz answers changed: "+l)
+              require(len(data["spots"])==5 and len(data["packItems"])==5 and [len(data["options"][s]) for s in ["morning","afternoon","evening"]]==[6,6,5],"Companion data incomplete: "+l)
+              require(d.get("dir")==("rtl" if l=="ar" else "ltr"),"Wrong companion direction: "+l)
+              require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
+              require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
+              for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
+                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+              h=parse(path(l,"index.html"))
+              require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
+              require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
+          
+          # Validate the published sitemap, all internal file references, unique IDs and syntax.
+          xml=ET.parse("sitemap.xml");urls={e.text for e in xml.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          require(all(BASE+path(l,f) in urls for l in LANGS for f in FAMILIES),"Sitemap missing translated pages")
+          checked=0;js_count=0;errors=[]
+          with tempfile.TemporaryDirectory() as td:
+              scriptfile=Path(td)/"check.js"
+              for p in sorted(ROOT.rglob("*.html")):
+                  if ".git" in p.parts:continue
+                  name=p.relative_to(ROOT).as_posix()
+                  # Search Console verification is plain text, not a web page.
+                  if re.fullmatch(r"google[0-9a-f]+\.html",name):continue
+                  d=parse(p);checked+=1
+                  ids=d.xpath('//*[@id]/@id')
+                  if len(ids)!=len(set(ids)):errors.append(f"Duplicate ID in {name}")
+                  base=BASE+name
+                  if d.xpath('//base/@href'):base=urljoin(base,d.xpath('//base/@href')[0])
+                  for e in d.xpath('//*[@href or @src]'):
+                      v=e.get("src") if e.get("src") is not None else e.get("href")
+                      if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
+                      u=urlsplit(urljoin(base,v))
+                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
+                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if not target or target.endswith("/"):target+="index.html"
+                      if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
+                  for i,e in enumerate(d.xpath('//script[not(@src)]')):
+                      typ=e.get("type")
+                      if typ and typ.lower() not in ("text/javascript","application/javascript","module"):continue
+                      scriptfile.write_text(e.text or "",encoding="utf-8")
+                      res=subprocess.run(["node","--check",str(scriptfile)],capture_output=True,text=True)
+                      if res.returncode:errors.append(f"JavaScript syntax: {name}, script {i}: {res.stderr[-200:]}")
+                      js_count+=1
+              for f in ["js/main.js","js/tours-data.js","js/atlantis-catalog-locales.js","js/atlantis-unified.js","service-worker.js","js/atlantis-companion-locales.js","js/atlantis-companion.js"]:
+                  res=subprocess.run(["node","--check",f],capture_output=True,text=True)
+                  if res.returncode:errors.append("JavaScript syntax: "+f)
+                  js_count+=1
+          require(not errors,"\n".join(errors[:30]))
+          print(f"PASS: {checked} HTML files, {len(urls)} sitemap URLs, {js_count} JavaScript syntax checks, 10 languages, {len(db)} real tours, booking/catalog/price-list agreement. No broken static file links or duplicate IDs.")
+          ATL_SITE
+      - name: Test language-aware search and reference currency conversions
+        shell: bash
+        run: |
+          node - <<'ATL_RUNTIME'
+          const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
+          const code=fs.readFileSync("js/atlantis-topic.js","utf8");
+          const node=(textContent="",dataset={})=>({textContent,dataset,hidden:false,value:"",listeners:{},addEventListener(n,fn){this.listeners[n]=fn}});
+          const run=(l,fx)=>{
+            const stat=node("Unavailable",{stale:"Stale",unavailable:"Unavailable"});
+            const ids={topicRateStatus:stat,topicEUR:node("—"),topicUSD:node("—"),topicEURDate:node("—"),topicUSDDate:node("—"),topicSearch:node(),topicEmpty:node()};
+            const price=node("—"),cell=node("",{base:"EGP",target:"EUR",min:"100",max:"200",approx:"1"});cell.querySelector=()=>price;
+            const row1=node("Taxi مطار Żółć"),row2=node("Water ماء"),sec=node();sec.querySelectorAll=()=>[row1,row2];
+            const main={dataset:{atlTopic:"price"},querySelectorAll(s){return s==="td[data-base][data-target]"?[cell]:[sec]}};
+            const doc={documentElement:{lang:l},querySelector:()=>main,getElementById:k=>ids[k]};
+            vm.runInNewContext(code,{document:doc,window:{ATLANTIS_FX:fx},Intl,Date});
+            ids.topicSearch.value="taxi";ids.topicSearch.listeners.input();assert(!row1.hidden&&row2.hidden&&!sec.hidden&&ids.topicEmpty.hidden);
+            ids.topicSearch.value="ماء";ids.topicSearch.listeners.input();assert(row1.hidden&&!row2.hidden);
+            ids.topicSearch.value="nothing";ids.topicSearch.listeners.input();assert(sec.hidden&&!ids.topicEmpty.hidden);
+            ids.topicSearch.value="";ids.topicSearch.listeners.input();assert(!row1.hidden&&!row2.hidden&&!sec.hidden);
+            return {ids,price,stat};
+          };
+          const fresh=new Date().toISOString().slice(0,10);
+          for(const l of "en de ru fr pl it es ar cs tr".split(" ")){
+            const fx={source:"Frankfurter",rates:{EUR:50,USD:40},dates:{EUR:fresh,USD:fresh}};
+            const a=run(l,fx);
+            assert(a.stat.hidden);assert.equal(a.ids.topicEUR.textContent,"50.00 EGP");assert.equal(a.ids.topicUSD.textContent,"40.00 EGP");
+            assert.equal(a.price.textContent,"≈ €2–€4");assert(!/[\u0660-\u0669\u06f0-\u06f9]/.test(a.ids.topicEUR.textContent+a.price.textContent));
+            const b=run(l,{...fx,dates:{EUR:"2000-01-01",USD:"2000-01-01"}});assert.equal(b.stat.textContent,"Stale");
+            const c=run(l,{source:"Frankfurter",rates:{},dates:{}});assert.equal(c.stat.textContent,"Unavailable");assert.equal(c.price.textContent,"—");
+          }
+          console.log("PASS topic search, clear, no results and actual currency conversions across ten locales; missing/stale dates safely handled.");
+          ATL_RUNTIME
+      - name: Commit validated changes
+        id: publish
+        shell: bash
+        run: |
+          git diff --check
+          git add -- '*.html' sitemap.xml js/main.js css/atlantis-topics.css js/atlantis-topic.js
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "All useful search topics and metadata are already synchronized."
+          else
+            git config user.name "Atlantis Tours"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish helpful multilingual travel topics and improve search metadata"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Validated files are committed, but the Pages rebuild request was declined. Check the Pages deployment separately."
+          fi
