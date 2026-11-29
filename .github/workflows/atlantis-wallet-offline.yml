@@ -1,0 +1,781 @@
+name: Atlantis Wallet Offline
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  wallet:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Prepare HTML and application icon tools
+        run: python3 -m pip install lxml pillow
+      - name: Simplify wallet and build offline app in all ten languages
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$(mktemp -d)"
+          trap 'rm -rf "$WORK"' EXIT
+          cat > "$WORK/extra.tsv" <<'ATL_WALLET_V2_0_EOF'
+          lang|simpleTitle|simpleHelp|moreDetails|today|tripTotal|added|updated|moreTools|summary|summaryHelp|copy|copied|copyFail|share|downloadTxt|advanced|offlineTitle|offlineHelp|offlineSave|offlineReady|offlineSaving|offlineError|offlineNeedNet|offlineRates|install|installFirst|installHelp|installed|appOpenOnline|emptyTotal|entries|storageNote
+          en|Add an expense|Enter what you paid, choose the currency and tap Add. That’s it.|Date and note (optional)|Today|Whole trip|Expense added|Expense updated|Optional calculators|Your spending summary|Read the summary here, copy it or share it from your phone. No spreadsheet app required.|Copy summary|Summary copied|Copy unavailable. Select the summary text or download TXT.|Share summary|Download text (TXT)|CSV for spreadsheets (optional)|Use without internet|Save the wallet once while online. Then you can record expenses and use the calculators offline.|Save for offline|Ready offline · all 10 languages|Saving the wallet…|Could not finish saving. Connect to the internet and try again.|Connect to the internet once to save the wallet.|Offline — using the last saved exchange rates. Check the rate date before paying.|Install on phone|Save for offline first, then install.|Android Chrome: open the menu and choose Install app or Add to Home screen. iPhone Safari: use Share, then Add to Home Screen; enable Open as Web App if offered.|App installed|After installing, open the app while online and save offline inside it. Browser and installed app storage may differ on some devices.|No spending yet|Recorded expenses|The wallet works offline after the save is confirmed. Clearing browser or app data can remove saved expenses and downloaded pages.
+          de|Ausgabe hinzufügen|Gib den bezahlten Betrag ein, wähle die Währung und tippe auf Hinzufügen. Fertig.|Datum und Notiz (optional)|Heute|Gesamte Reise|Ausgabe hinzugefügt|Ausgabe aktualisiert|Optionale Rechner|Deine Ausgabenübersicht|Lies die Übersicht hier, kopiere oder teile sie vom Handy. Keine Tabellen-App nötig.|Übersicht kopieren|Übersicht kopiert|Kopieren nicht möglich. Markiere den Text oder lade TXT herunter.|Übersicht teilen|Text herunterladen (TXT)|CSV für Tabellen (optional)|Ohne Internet nutzen|Speichere die Reisekasse einmal online. Danach kannst du Ausgaben und Rechner offline nutzen.|Offline speichern|Offline bereit · alle 10 Sprachen|Reisekasse wird gespeichert…|Speichern fehlgeschlagen. Verbinde dich mit dem Internet und versuche es erneut.|Verbinde dich einmal mit dem Internet, um die Reisekasse zu speichern.|Offline — zuletzt gespeicherte Wechselkurse. Prüfe vor dem Bezahlen das Kursdatum.|Auf dem Handy installieren|Zuerst offline speichern, dann installieren.|Android Chrome: Menü öffnen und App installieren oder Zum Startbildschirm hinzufügen wählen. iPhone Safari: Teilen, dann Zum Home-Bildschirm; falls angeboten Als Web-App öffnen aktivieren.|App installiert|Öffne die App nach der Installation online und speichere sie darin offline. Browser- und App-Speicher können getrennt sein.|Noch keine Ausgaben|Erfasste Ausgaben|Die Reisekasse funktioniert offline nach bestätigtem Speichern. Gelöschte Browser- oder App-Daten können Ausgaben und heruntergeladene Seiten entfernen.
+          ru|Добавить расход|Введите сумму, выберите валюту и нажмите «Добавить». Всё!|Дата и примечание (необязательно)|Сегодня|За всю поездку|Расход добавлен|Расход обновлён|Дополнительные калькуляторы|Сводка расходов|Читайте сводку здесь, копируйте или делитесь ею с телефона. Приложение для таблиц не требуется.|Копировать сводку|Сводка скопирована|Копирование недоступно. Выделите текст или скачайте TXT.|Поделиться сводкой|Скачать текст (TXT)|CSV для таблиц (необязательно)|Использовать без интернета|Сохраните кошелёк один раз при подключении к интернету. Затем расходы и калькуляторы работают офлайн.|Сохранить офлайн|Готово офлайн · все 10 языков|Сохранение кошелька…|Сохранение не завершено. Подключитесь к интернету и повторите.|Подключитесь к интернету один раз, чтобы сохранить кошелёк.|Офлайн — используются последние сохранённые курсы. Проверьте дату курса перед оплатой.|Установить на телефон|Сначала сохраните офлайн, затем установите.|Android Chrome: в меню выберите «Установить приложение» или «На главный экран». iPhone Safari: «Поделиться», затем «На экран Домой»; включите «Открывать как веб-приложение», если доступно.|Приложение установлено|После установки откройте приложение онлайн и сохраните его офлайн. Хранилища браузера и приложения могут отличаться.|Расходов пока нет|Записанные расходы|Кошелёк работает офлайн после подтверждения сохранения. Очистка данных браузера или приложения может удалить расходы и страницы.
+          fr|Ajouter une dépense|Saisissez le montant payé, choisissez la devise et appuyez sur Ajouter. C’est tout.|Date et note (facultatives)|Aujourd’hui|Tout le séjour|Dépense ajoutée|Dépense modifiée|Calculateurs facultatifs|Récapitulatif des dépenses|Lisez le récapitulatif ici, copiez-le ou partagez-le depuis votre téléphone. Sans application de tableur.|Copier le récapitulatif|Récapitulatif copié|Copie indisponible. Sélectionnez le texte ou téléchargez le TXT.|Partager le récapitulatif|Télécharger le texte (TXT)|CSV pour tableur (facultatif)|Utiliser sans internet|Enregistrez le portefeuille une fois en ligne. Vous pourrez ensuite saisir vos dépenses et utiliser les calculatrices hors ligne.|Enregistrer hors ligne|Prêt hors ligne · les 10 langues|Enregistrement du portefeuille…|Enregistrement incomplet. Connectez-vous à internet et réessayez.|Connectez-vous une fois à internet pour enregistrer le portefeuille.|Hors ligne — derniers taux enregistrés. Vérifiez la date du taux avant de payer.|Installer sur le téléphone|Enregistrez d’abord hors ligne, puis installez.|Android Chrome : menu, puis Installer l’application ou Ajouter à l’écran d’accueil. iPhone Safari : Partager, puis Sur l’écran d’accueil ; activez Ouvrir comme app web si proposé.|Application installée|Après installation, ouvrez l’application en ligne et enregistrez-la hors ligne. Le navigateur et l’application peuvent avoir des stockages distincts.|Aucune dépense|Dépenses enregistrées|Le portefeuille fonctionne hors ligne après confirmation. Effacer les données de l’application ou du navigateur peut supprimer les dépenses et pages.
+          pl|Dodaj wydatek|Wpisz zapłaconą kwotę, wybierz walutę i naciśnij Dodaj. Gotowe.|Data i notatka (opcjonalne)|Dzisiaj|Cała podróż|Dodano wydatek|Zaktualizowano wydatek|Opcjonalne kalkulatory|Podsumowanie wydatków|Przeczytaj podsumowanie tutaj, skopiuj je lub udostępnij z telefonu. Bez aplikacji arkusza kalkulacyjnego.|Kopiuj podsumowanie|Skopiowano podsumowanie|Kopiowanie niedostępne. Zaznacz tekst lub pobierz TXT.|Udostępnij podsumowanie|Pobierz tekst (TXT)|CSV do arkuszy (opcjonalnie)|Używaj bez internetu|Zapisz portfel raz przy połączeniu z internetem. Potem zapisuj wydatki i korzystaj z kalkulatorów offline.|Zapisz offline|Gotowe offline · wszystkie 10 języków|Zapisywanie portfela…|Nie udało się zapisać. Połącz się z internetem i ponów próbę.|Połącz się raz z internetem, aby zapisać portfel.|Offline — ostatnie zapisane kursy. Sprawdź datę kursu przed zapłatą.|Zainstaluj na telefonie|Najpierw zapisz offline, potem zainstaluj.|Android Chrome: menu, Zainstaluj aplikację lub Dodaj do ekranu głównego. iPhone Safari: Udostępnij, Dodaj do ekranu początkowego; włącz otwieranie jako aplikacja internetowa, jeśli dostępne.|Aplikacja zainstalowana|Po instalacji otwórz aplikację online i zapisz offline w aplikacji. Pamięć przeglądarki i aplikacji może być osobna.|Brak wydatków|Zapisane wydatki|Portfel działa offline po potwierdzeniu zapisu. Wyczyszczenie danych przeglądarki lub aplikacji może usunąć wydatki i pobrane strony.
+          it|Aggiungi una spesa|Inserisci l’importo pagato, scegli la valuta e tocca Aggiungi. Fatto!|Data e nota (facoltative)|Oggi|Tutto il viaggio|Spesa aggiunta|Spesa aggiornata|Calcolatori facoltativi|Riepilogo delle spese|Leggi qui il riepilogo, copialo o condividilo dal telefono. Non serve un foglio di calcolo.|Copia riepilogo|Riepilogo copiato|Copia non disponibile. Seleziona il testo o scarica TXT.|Condividi riepilogo|Scarica testo (TXT)|CSV per fogli di calcolo (facoltativo)|Usa senza internet|Salva il portafoglio una volta online. Poi potrai registrare le spese e usare i calcolatori offline.|Salva offline|Pronto offline · tutte le 10 lingue|Salvataggio del portafoglio…|Salvataggio incompleto. Connettiti a internet e riprova.|Connettiti a internet una volta per salvare il portafoglio.|Offline — ultimi cambi salvati. Controlla la data del cambio prima di pagare.|Installa sul telefono|Salva prima offline, poi installa.|Android Chrome: menu, Installa app o Aggiungi a schermata Home. iPhone Safari: Condividi, Aggiungi alla schermata Home; attiva Apri come app web se disponibile.|App installata|Dopo l’installazione apri l’app online e salva offline nell’app. La memoria di browser e app può essere separata.|Nessuna spesa|Spese registrate|Il portafoglio funziona offline dopo il salvataggio confermato. Cancellare i dati del browser o dell’app può eliminare spese e pagine.
+          es|Añadir un gasto|Introduce lo pagado, elige la moneda y toca Añadir. ¡Listo!|Fecha y nota (opcionales)|Hoy|Todo el viaje|Gasto añadido|Gasto actualizado|Calculadoras opcionales|Resumen de gastos|Lee el resumen aquí, cópialo o compártelo desde el móvil. No necesitas una hoja de cálculo.|Copiar resumen|Resumen copiado|No se puede copiar. Selecciona el texto o descarga TXT.|Compartir resumen|Descargar texto (TXT)|CSV para hojas de cálculo (opcional)|Usar sin internet|Guarda la cartera una vez con conexión. Después registra gastos y usa las calculadoras sin internet.|Guardar sin conexión|Listo sin conexión · los 10 idiomas|Guardando cartera…|No se pudo completar el guardado. Conéctate y vuelve a intentarlo.|Conéctate a internet una vez para guardar la cartera.|Sin conexión — últimos tipos guardados. Comprueba la fecha antes de pagar.|Instalar en el móvil|Primero guarda sin conexión y luego instala.|Android Chrome: menú, Instalar aplicación o Añadir a pantalla de inicio. iPhone Safari: Compartir, Añadir a pantalla de inicio; activa Abrir como app web si está disponible.|Aplicación instalada|Tras instalar, abre la app con internet y guárdala sin conexión dentro de ella. El almacenamiento del navegador y la app puede ser diferente.|Aún no hay gastos|Gastos registrados|La cartera funciona sin internet tras confirmar el guardado. Borrar los datos del navegador o de la app puede eliminar gastos y páginas.
+          ar|سجّل مصروف|اكتب المبلغ اللي دفعته، اختار العملة، واضغط إضافة. بس كده.|التاريخ والملاحظة (اختياري)|اليوم|كل الإجازة|تم تسجيل المصروف|تم تعديل المصروف|حاسبات اختيارية|ملخص مصروفاتك|اقرأ الملخص هنا، أو انسخه أو شاركه من موبايلك. مش محتاج برنامج Excel.|انسخ الملخص|تم نسخ الملخص|النسخ غير متاح. حدد النص أو نزّل ملف TXT.|شارك الملخص|نزّل نص TXT|CSV للجداول (اختياري)|اشتغل بدون إنترنت|احفظ المحفظة مرة واحدة والنت شغال. وبعد كده سجّل المصروفات واستخدم الحاسبات من غير نت.|احفظ للأوفلاين|جاهزة بدون إنترنت · كل الـ10 لغات|جارٍ حفظ المحفظة…|الحفظ ما اكتملش. اتصل بالإنترنت وحاول تاني.|اتصل بالإنترنت مرة واحدة لحفظ المحفظة.|بدون إنترنت — آخر أسعار صرف محفوظة. راجع تاريخ السعر قبل الدفع.|ثبّت على الموبايل|احفظ للأوفلاين الأول، وبعد كده ثبّت.|أندرويد Chrome: افتح القائمة واختار تثبيت التطبيق أو إضافته للشاشة الرئيسية. آيفون Safari: مشاركة، ثم إضافة للشاشة الرئيسية، وفعّل فتح كتطبيق ويب لو الخيار متاح.|تم تثبيت التطبيق|بعد التثبيت افتح التطبيق والنت شغال واحفظه للأوفلاين من داخله. تخزين المتصفح والتطبيق ممكن يكون منفصل في بعض الأجهزة.|لسه مفيش مصروفات|المصروفات المسجلة|تعمل المحفظة بدون إنترنت بعد تأكيد الحفظ. مسح بيانات المتصفح أو التطبيق ممكن يحذف المصروفات والصفحات المحفوظة.
+          cs|Přidat výdaj|Zadejte zaplacenou částku, vyberte měnu a klepněte na Přidat. Hotovo.|Datum a poznámka (nepovinné)|Dnes|Celý pobyt|Výdaj přidán|Výdaj aktualizován|Volitelné kalkulačky|Souhrn výdajů|Přečtěte si souhrn zde, zkopírujte jej nebo sdílejte z telefonu. Tabulková aplikace není potřeba.|Kopírovat souhrn|Souhrn zkopírován|Kopírování není dostupné. Vyberte text nebo stáhněte TXT.|Sdílet souhrn|Stáhnout text (TXT)|CSV pro tabulky (nepovinné)|Používat bez internetu|Uložte peněženku jednou online. Potom zaznamenávejte výdaje a používejte kalkulačky bez internetu.|Uložit offline|Připraveno offline · všech 10 jazyků|Ukládání peněženky…|Uložení se nezdařilo. Připojte se k internetu a zkuste to znovu.|Jednou se připojte k internetu a uložte peněženku.|Offline — poslední uložené kurzy. Před platbou zkontrolujte datum kurzu.|Nainstalovat do telefonu|Nejprve uložte offline, potom nainstalujte.|Android Chrome: nabídka, Instalovat aplikaci nebo Přidat na plochu. iPhone Safari: Sdílet, Přidat na plochu; pokud je k dispozici, otevřít jako webovou aplikaci.|Aplikace nainstalována|Po instalaci otevřete aplikaci online a uložte ji offline. Úložiště prohlížeče a aplikace se může lišit.|Zatím žádné výdaje|Zaznamenané výdaje|Peněženka funguje offline po potvrzení uložení. Vymazání dat prohlížeče či aplikace může odstranit výdaje a stažené stránky.
+          tr|Harcama ekle|Ödediğiniz tutarı girin, para birimini seçin ve Ekle’ye dokunun. Bitti!|Tarih ve not (isteğe bağlı)|Bugün|Tüm tatil|Harcama eklendi|Harcama güncellendi|İsteğe bağlı hesaplayıcılar|Harcama özeti|Özeti burada okuyun, kopyalayın veya telefonunuzdan paylaşın. Elektronik tablo uygulaması gerekmez.|Özeti kopyala|Özet kopyalandı|Kopyalama kullanılamıyor. Metni seçin veya TXT indirin.|Özeti paylaş|Metin indir (TXT)|Tablolar için CSV (isteğe bağlı)|İnternet olmadan kullan|Cüzdanı internet varken bir kez kaydedin. Ardından harcamaları kaydedin ve hesaplayıcıları çevrimdışı kullanın.|Çevrimdışı kaydet|Çevrimdışı hazır · 10 dilin tamamı|Cüzdan kaydediliyor…|Kaydetme tamamlanamadı. İnternete bağlanıp tekrar deneyin.|Cüzdanı kaydetmek için bir kez internete bağlanın.|Çevrimdışı — son kaydedilen kurlar. Ödeme yapmadan önce kur tarihini kontrol edin.|Telefona yükle|Önce çevrimdışı kaydedin, sonra yükleyin.|Android Chrome: menüden Uygulamayı yükle veya Ana ekrana ekle. iPhone Safari: Paylaş, Ana Ekrana Ekle; varsa Web uygulaması olarak aç seçeneğini açın.|Uygulama yüklendi|Yükledikten sonra uygulamayı internet varken açıp içinde çevrimdışı kaydedin. Tarayıcı ve uygulama depolaması farklı olabilir.|Henüz harcama yok|Kaydedilen harcamalar|Cüzdan kayıt onaylandıktan sonra çevrimdışı çalışır. Tarayıcı veya uygulama verilerini silmek harcamaları ve sayfaları kaldırabilir.
+          ATL_WALLET_V2_0_EOF
+          cat > "$WORK/wallet.js" <<'ATL_WALLET_V2_1_EOF'
+          "use strict";
+          (() => {
+           const currencies=["EGP","EUR","USD"], categories=["food","transport","tours","shopping","hotel","other"];
+           const amount=(v,max=1e9)=>v!=="" && v!==null && Number.isFinite(Number(v)) && Number(v)>=0 && Number(v)<=max ? Number(v):null;
+           const whole=(v,max)=>{const n=amount(v,max);return n!==null&&n>=1&&Number.isInteger(n)?n:null};
+           const currency=v=>currencies.includes(v);
+           const factor=(cur,fx)=>cur==="EGP"?1:currency(cur)&&Number.isFinite(fx?.rates?.[cur])&&fx.rates[cur]>0&&/^\d{4}-\d{2}-\d{2}$/.test(fx?.dates?.[cur]||"")?fx.rates[cur]:null;
+           function convert(n,from,to,fx={}){
+            if(amount(n)===null||!currency(from)||!currency(to))return null;
+            if(from===to)return Number(n);
+            const a=factor(from,fx),b=factor(to,fx);return a&&b?Number(n)*a/b:null;
+           }
+           function calculate(budget,entries,fx){
+            const total={EGP:0,EUR:0,USD:0};
+            let spent=0,partial=false;
+            for(const e of entries){total[e.currency]+=e.amount;const v=convert(e.amount,e.currency,budget.currency,fx);if(v===null)partial=true;else spent+=v}
+            const n=amount(budget.amount),d=whole(budget.days,366),p=whole(budget.people,100);
+            return {total,spent:partial?null:spent,remaining:partial||n===null?null:n-spent,daily:n===null||d===null?null:n/d,perperson:n===null||d===null||p===null?null:n/d/p,partial};
+           }
+           function split(n,tip,people){n=amount(n);tip=amount(tip,100);people=whole(people,100);if(n===null||tip===null||people===null)return null;const total=n*(1+tip/100);return {total,each:total/people}}
+           function currencyTotals(entries,date=null){
+            const total={EGP:0,EUR:0,USD:0};for(const e of entries)if(!date||e.date===date)total[e.currency]+=e.amount;return total;
+           }
+           function totalText(entries,date,fmt,empty){
+            const totals=currencyTotals(entries,date);return currencies.filter(c=>totals[c]>0).map(c=>fmt(totals[c],c)).join(" · ")||empty;
+           }
+           function report(entries,t,fmt,today){
+            const lines=["ATLANTIS TOURS & EXPERIENCES",t.summary,"",t.today+": "+totalText(entries,today,fmt,t.emptyTotal),t.tripTotal+": "+totalText(entries,null,fmt,t.emptyTotal),"",t.entries+":"];
+            if(!entries.length)lines.push(t.empty);
+            else for(const e of [...entries].sort((a,b)=>b.date.localeCompare(a.date))){
+             lines.push(e.date+" — "+t[e.category]+" — "+fmt(e.amount,e.currency)+(e.note?" — "+e.note:""));
+            }
+            return lines.join("\n");
+           }
+           function csvCell(v){let s=String(v);if(/^[\s\uFEFF]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+           const validDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+           const validExpense=e=>e&&typeof e.id==="string"&&currency(e.currency)&&categories.includes(e.category)&&typeof e.amount==="number"&&amount(e.amount)!==null&&e.amount>0&&validDate(e.date)&&typeof e.note==="string"&&e.note.length<=160;
+           if(typeof module==="object"&&module.exports){module.exports={convert,calculate,split,csvCell,validDate,validExpense,currencyTotals,totalText,report};return}
+           const $=id=>document.getElementById(id);
+           const t=JSON.parse($("wallet-translations").textContent);
+           const locale=document.documentElement.lang;
+           const fx=window.ATLANTIS_FX||{};
+           const storageKey="atlantis-travel-wallet-v1";
+           const initial=()=>({budget:{amount:"",currency:"EUR",days:7,people:2},expenses:[],preferredCurrency:"EGP"});
+           let state=initial(),editId=null,storageOK=true;
+           try{
+            const saved=JSON.parse(localStorage.getItem(storageKey)||"null");
+            if(saved&&typeof saved==="object"){
+             const b=saved.budget||{};
+             if(currency(b.currency)&&whole(b.days,366)!==null&&whole(b.people,100)!==null&&(b.amount===""||amount(b.amount)!==null))state.budget=b;
+             if(Array.isArray(saved.expenses))state.expenses=saved.expenses.filter(validExpense).slice(0,2000);
+             state.preferredCurrency=currency(saved.preferredCurrency)?saved.preferredCurrency:state.expenses.at(-1)?.currency||"EGP";
+            }
+           }catch(_){storageOK=false}
+           function persist(){
+            try{localStorage.setItem(storageKey,JSON.stringify(state));storageOK=true}catch(_){storageOK=false}
+            $("saved").textContent=storageOK?t.saved:t.storageError;
+           }
+           const fmt=(n,cur)=>n===null||!Number.isFinite(n)?"—":new Intl.NumberFormat(locale,{style:"currency",currency:cur,currencyDisplay:"code",numberingSystem:"latn",maximumFractionDigits:2}).format(n);
+           const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+           function renderRates(){
+            const el=$("rates-list");el.replaceChildren();let stale=false;
+            for(const cur of ["EUR","USD"]){const row=document.createElement("div"),r=factor(cur,fx);row.textContent=r===null?"1 "+cur+" · "+t.unavailable:"1 "+cur+" = "+fmt(r,"EGP")+" · "+fx.dates[cur];el.append(row);
+             if(r!==null&&(Date.now()-Date.parse(fx.dates[cur]))>4*86400000)stale=true;
+            }
+            $("rate-warning").textContent=[navigator.onLine===false&&["EUR","USD"].some(c=>factor(c,fx)!==null)?t.offlineRates:"",stale?t.stale:""].filter(Boolean).join(" ");
+           }
+           function renderBudget(){
+            const b=state.budget,v=calculate(b,state.expenses,fx);
+            for(const k of ["daily","perperson","spent","remaining"])$("out-"+k).textContent=fmt(v[k],b.currency);
+            $("budget-status").textContent=v.partial?t.partial:v.remaining!==null&&v.remaining<0?t.over:"";
+            $("out-remaining").classList.toggle("danger",v.remaining!==null&&v.remaining<0);
+            const progress=$("budget-progress"),limit=amount(b.amount);
+            progress.value=limit>0&&v.spent!==null?Math.min(100,v.spent/limit*100):0;
+            progress.hidden=!(limit>0&&v.spent!==null);
+            $("expense-totals").textContent=totalText(state.expenses,null,fmt,t.emptyTotal);
+            $("today-totals").textContent=totalText(state.expenses,today(),fmt,t.emptyTotal);
+            $("entry-count").textContent=String(state.expenses.length);
+           }
+           function renderConverter(){
+            const n=amount($("conv-amount").value),from=$("conv-from").value,to=$("conv-to").value;
+            const v=n===null?null:convert(n,from,to,fx);
+            $("conv-result").textContent=v===null?(n===null?"—":t.unavailable):fmt(v,to);
+           }
+           function renderBill(){
+            const result=split($("bill-amount").value,$("bill-tip").value,$("bill-people").value),cur=$("bill-currency").value;
+            $("bill-total").textContent=fmt(result?result.total:null,cur);
+            $("bill-each").textContent=fmt(result?result.each:null,cur);
+           }
+           function resetEntry(){
+            editId=null;$("expense-form").reset();$("expense-currency").value=state.preferredCurrency;$("expense-category").value="other";$("expense-date").value=today();$("expense-details").open=false;$("expense-submit").textContent=t.add;$("expense-cancel").hidden=true;$("entry-status").textContent="";
+           }
+           function renderEntries(){
+            const list=$("expense-list");list.replaceChildren();
+            $("expense-empty").hidden=state.expenses.length!==0;
+            $("export").disabled=state.expenses.length===0;
+            for(const id of ["summary-copy","summary-share","summary-txt"])$(id).disabled=state.expenses.length===0;
+            $("summary-text").textContent=report(state.expenses,t,fmt,today());
+            for(const e of [...state.expenses].sort((a,b)=>b.date.localeCompare(a.date))){
+             const li=document.createElement("li"),detail=document.createElement("div"),heading=document.createElement("strong"),sub=document.createElement("span"),actions=document.createElement("div");
+             heading.textContent=t[e.category]+" · "+fmt(e.amount,e.currency);
+             sub.textContent=e.date+(e.note?" · "+e.note:"");detail.append(heading,sub);actions.className="entry-actions";
+             const edit=document.createElement("button"),del=document.createElement("button");
+             edit.type=del.type="button";edit.textContent=t.edit;del.textContent=t.remove;
+             edit.addEventListener("click",()=>{editId=e.id;for(const k of ["amount","currency","category","date","note"])$("expense-"+k).value=e[k];$("expense-submit").textContent=t.update;$("expense-cancel").hidden=false;$("expense-details").open=true;$("expenses").scrollIntoView({block:"start"});$("expense-amount").focus()});
+             del.addEventListener("click",()=>{if(!confirm(t.confirmDelete))return;state.expenses=state.expenses.filter(x=>x.id!==e.id);if(editId===e.id)resetEntry();persist();renderEntries();renderBudget()});
+             actions.append(edit,del);li.append(detail,actions);list.append(li);
+            }
+           }
+           for(const k of ["amount","currency","days","people"])$("budget-"+k).value=state.budget[k];
+           $("budget-form").addEventListener("submit",e=>e.preventDefault());
+           $("budget-form").addEventListener("input",()=>{
+            const b={amount:$("budget-amount").value,currency:$("budget-currency").value,days:whole($("budget-days").value,366),people:whole($("budget-people").value,100)};
+            if((b.amount!==""&&amount(b.amount)===null)||b.days===null||b.people===null){$("budget-status").textContent=t.invalid;return}
+            state.budget=b;persist();renderBudget();
+           });
+           $("converter-form").addEventListener("submit",e=>e.preventDefault());
+           $("converter-form").addEventListener("input",renderConverter);
+           $("bill-form").addEventListener("submit",e=>e.preventDefault());
+           $("bill-form").addEventListener("input",renderBill);
+           $("expense-form").addEventListener("submit",e=>{
+            e.preventDefault();
+            const entry={id:editId||((globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random()),amount:amount($("expense-amount").value),currency:$("expense-currency").value,category:$("expense-category").value,date:$("expense-date").value||today(),note:$("expense-note").value.trim()};
+            if(!validExpense(entry)){ $("entry-status").textContent=t.invalid;return }
+            const editing=!!editId;
+            if(editId)state.expenses=state.expenses.map(old=>old.id===editId?entry:old);
+            else{if(state.expenses.length>=2000){$("entry-status").textContent=t.storageError;return}state.expenses.push(entry)}
+            state.preferredCurrency=entry.currency;resetEntry();persist();renderEntries();renderBudget();$("entry-status").textContent=storageOK?(editing?t.updated:t.added):t.storageError;
+           });
+           $("expense-cancel").addEventListener("click",resetEntry);
+           $("expense-form").addEventListener("input",()=>{$("entry-status").textContent=""});
+           function downloadText(filename,body,type){
+            const url=URL.createObjectURL(new Blob(["\uFEFF"+body],{type}));
+            const a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+           }
+           const reportNow=()=>report(state.expenses,t,fmt,today());
+           async function copySummary(){
+            try{await navigator.clipboard.writeText(reportNow());$("summary-status").textContent=t.copied}
+            catch(_){$("summary-status").textContent=t.copyFail}
+           }
+           $("summary-copy").addEventListener("click",copySummary);
+           $("summary-share").addEventListener("click",async()=>{
+            if(typeof navigator.share==="function"){
+             try{await navigator.share({title:"Atlantis · "+t.summary,text:reportNow()});return}catch(err){if(err?.name==="AbortError")return}
+            }
+            await copySummary();
+           });
+           $("summary-txt").addEventListener("click",()=>downloadText("Atlantis-expenses.txt",reportNow(),"text/plain;charset=utf-8"));
+           $("export").addEventListener("click",()=>{
+            const rows=[[t.date,t.category,t.amount,t.currency,t.note],...state.expenses.map(e=>[e.date,t[e.category],e.amount.toFixed(2),e.currency,e.note])];
+            downloadText("Atlantis-expenses.csv",rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+           });
+           window.addEventListener("online",renderRates);window.addEventListener("offline",renderRates);
+           // If the page stays open over midnight, reflect today's totals.
+           window.addEventListener("pageshow",()=>{renderBudget();renderEntries()});
+           resetEntry();renderRates();renderBudget();renderEntries();renderConverter();renderBill();$("saved").textContent=storageOK?t.saved:t.storageError;
+          })();
+          ATL_WALLET_V2_1_EOF
+          cat > "$WORK/wallet-pwa.js" <<'ATL_WALLET_V2_2_EOF'
+          "use strict";
+          (() => {
+           const $=id=>document.getElementById(id);
+           const t=JSON.parse($("wallet-translations").textContent);
+           const saveButton=$("wallet-offline-save"),installButton=$("wallet-install"),status=$("wallet-offline-status"),instructions=$("wallet-install-instructions");
+           const base="/hurghada-vacations/",supported="serviceWorker" in navigator&&window.isSecureContext;
+           let prompt=null,prepared=false,busy=false;
+           const installed=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+           const show=text=>{status.textContent=text||""};
+           function setReady(ok){
+            prepared=ok;saveButton.dataset.ready=ok?"yes":"no";
+            if(ok)show(t.offlineReady);
+           }
+           if(installed())installButton.hidden=true;
+           window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt=e;});
+           window.addEventListener("appinstalled",()=>{prompt=null;installButton.hidden=true;instructions.hidden=true;show(t.installed)});
+           // The wallet pack is explicit and separate from the existing Pocket and Price
+           // guide packs. Avoid silently downloading tour media.
+           async function registration(update){
+            let r=await navigator.serviceWorker.getRegistration(base);
+            if(update&&navigator.onLine!==false){
+             r=await navigator.serviceWorker.register(base+"service-worker.js",{scope:base,updateViaCache:"none"});
+             try{await r.update()}catch(_){}
+            }
+            if(!r)return null;
+            const pending=r.installing||r.waiting;
+            if(pending&&pending.state!=="activated"&&pending.state!=="redundant"){
+             await new Promise(resolve=>{
+              let timer;
+              const done=()=>{clearTimeout(timer);pending.removeEventListener("statechange",change);resolve()};
+              const change=()=>{if(pending.state==="activated"||pending.state==="redundant")done()};
+              pending.addEventListener("statechange",change);timer=setTimeout(done,45000);change();
+             });
+            }
+            return r.active?r:null;
+           }
+           async function request(type,timeout,update=false){
+            const r=await registration(update);if(!r?.active)return false;
+            return await new Promise((resolve,reject)=>{
+             const c=new MessageChannel(),timer=setTimeout(()=>{c.port1.close();reject(new Error("Wallet offline timeout"))},timeout);
+             c.port1.onmessage=e=>{
+              if(e.data?.type!=="ATL_WALLET_RESULT")return;
+              clearTimeout(timer);c.port1.close();resolve(e.data.ready===true);
+             };
+             try{r.active.postMessage({type},[c.port2])}catch(err){clearTimeout(timer);c.port1.close();reject(err)}
+            });
+           }
+           async function check(){
+            if(!supported||busy)return;
+            try{
+             const ready=await request("ATL_WALLET_STATUS",4000);if(busy)return;
+             if(ready)setReady(true);
+             else{setReady(false);if(navigator.onLine===false)show(t.offlineNeedNet)}
+            }catch(_){if(busy)return;setReady(false);if(navigator.onLine===false)show(t.offlineNeedNet)}
+           }
+           saveButton.addEventListener("click",async()=>{
+            if(busy)return;
+            if(!supported){show(t.offlineError);return}
+            busy=true;saveButton.disabled=true;installButton.disabled=true;show(t.offlineSaving);
+            try{
+             const ready=await request(navigator.onLine===false?"ATL_WALLET_STATUS":"ATL_WALLET_SAVE",240000,navigator.onLine!==false);
+             setReady(ready);if(!ready)show(navigator.onLine===false?t.offlineNeedNet:t.offlineError);
+            }catch(_){setReady(false);show(navigator.onLine===false?t.offlineNeedNet:t.offlineError)}
+            finally{busy=false;saveButton.disabled=false;installButton.disabled=false}
+           });
+           installButton.addEventListener("click",async()=>{
+            if(!prepared){show(t.installFirst);return}
+            instructions.hidden=false;
+            if(installed()){installButton.hidden=true;return}
+            if(prompt){
+             const p=prompt;prompt=null;
+             try{await p.prompt();const choice=await p.userChoice;if(choice?.outcome==="accepted"){installButton.hidden=true;show(t.installed)}}catch(_){}
+            }
+           });
+           window.addEventListener("online",check);window.addEventListener("offline",check);
+           if(!supported){saveButton.disabled=true;show(t.offlineError)}
+           else check();
+          })();
+          ATL_WALLET_V2_2_EOF
+          cat > "$WORK/style.css" <<'ATL_WALLET_V2_3_EOF'
+          /* Simplified mobile-first Travel Wallet. Existing palette and controls stay intact. */
+          .wallet-hero{padding:clamp(20px,4vw,38px);margin:18px 0}.wallet h1{font-size:clamp(1.85rem,4vw,2.9rem);margin:12px 0}.wallet-hero p{max-width:720px}.wallet-grid{grid-template-columns:1fr;gap:14px}.wallet-panel{padding:clamp(15px,3vw,24px);border-radius:16px}.wallet-shell{max-width:850px;margin:0 auto}.wallet-offline{margin-bottom:14px;padding:15px 18px;background:linear-gradient(105deg,#103a46,#0b2635);border:1px solid var(--line);border-radius:14px}.wallet-offline h2{font-size:1.13rem;margin-bottom:4px}.wallet-offline p{font-size:.9rem;margin-bottom:8px}.wallet-offline .wallet-actions{margin-top:8px}.wallet-offline button{min-height:44px}.wallet-offline [data-ready="yes"]{background:#1b5a48;border-color:#6dd9ba;color:#f0fff8}.wallet-offline #wallet-offline-status{min-height:1em;font-weight:700;font-size:.89rem}.wallet-offline small{display:block;font-size:.82rem;margin-top:8px}.wallet-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0}.wallet-total{background:#061c29;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.wallet-total span{display:block;font-size:.81rem;color:var(--muted)}.wallet-total strong{display:block;font-size:clamp(1rem,3.5vw,1.24rem);color:var(--gold);overflow-wrap:anywhere;unicode-bidi:isolate}.quick-add .fields{gap:10px}.quick-add #expense-amount{font-size:1.45rem;font-weight:750;height:56px}.quick-add #expense-currency{height:56px}.quick-add #expense-submit{flex:1;min-height:50px;font-size:1.02rem}.quick-add .wallet-actions{margin-top:12px}.wallet-details{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-top:12px}.wallet-details summary,.wallet-panel>summary{cursor:pointer;font-weight:700;color:var(--gold);list-style-position:inside;min-height:44px;display:list-item;padding:7px 0}.wallet-details[open] summary{margin-bottom:10px}.wallet-panel>summary{font-size:1.2rem;line-height:1.5;margin:0;padding:6px 0}.wallet-panel[open]>summary{margin-bottom:10px}.wallet-panel>summary h2{display:inline;font-size:inherit}.wallet-summary-text{white-space:pre-wrap;overflow-wrap:anywhere;background:#061c29;border:1px solid var(--line);padding:14px;border-radius:11px;line-height:1.7;user-select:text;font-size:.93rem;color:var(--ink);font-family:inherit;unicode-bidi:plaintext;max-height:340px;overflow:auto}.wallet-summary .wallet-actions{margin-top:12px}.wallet-optional-heading{font-weight:700;color:var(--muted);margin:10px 0 0;font-size:.9rem}.wallet .wallet-note{padding:13px;margin:16px 0}.expense-list{margin:10px 0}.expense-list li{padding:10px}.wallet-summary .wallet-details{margin-top:14px}.wallet-bottom{padding:10px 0}.wallet .secondary{border-color:#68838e}.wallet .wallet-link{min-height:44px}.wallet #entry-status{min-height:1em;color:#8ce8cc;font-weight:700}.wallet #entry-status:empty,.wallet #summary-status:empty{margin:0;min-height:0}.wallet #expense-date,.wallet input[type=number]{direction:ltr;text-align:start;unicode-bidi:isolate}.wallet #saved{display:block}.wallet-details select,.wallet-details input{max-width:100%}@media(max-width:500px){.wallet-totals{gap:8px}.wallet-total{padding:10px}.wallet-hero{padding:20px 16px}.wallet-hero .wallet-links{gap:6px}.wallet-hero .wallet-link{font-size:.84rem;padding:9px 11px}.wallet-offline .wallet-actions button{flex:1 1 120px}.wallet-summary .wallet-actions button{flex:1 1 130px}.quick-add .fields{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}.quick-add .field.full{grid-column:1/-1}.wallet-details .fields{grid-template-columns:1fr}.wallet-summary-text{max-height:280px}}@media(display-mode:standalone){.wallet-crumb{display:none}.wallet{padding-top:8px}.wallet-hero{margin-top:8px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+          ATL_WALLET_V2_3_EOF
+          cat > "$WORK/generate.py" <<'ATL_WALLET_V2_4_EOF'
+          from pathlib import Path
+          from lxml import html
+          from PIL import Image, ImageDraw, ImageOps
+          import csv,re,json,hashlib,copy
+          from html import escape
+          from urllib.parse import urlsplit
+          from xml.etree import ElementTree as ET
+          ROOT=Path.cwd();HERE=Path(__file__).resolve().parent
+          BASE="https://travel-egypt.github.io/hurghada-vacations/";PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split();KEY="features/travel-wallet.html"
+          EXTRA={r["lang"]:{k:v for k,v in r.items() if k!="lang"} for r in csv.DictReader((HERE/"extra.tsv").read_text().splitlines(),delimiter="|")}
+          def require(ok,msg):
+              if not ok:raise SystemExit(msg)
+          def path(lang,key):return ("" if lang=="en" else lang+"/")+key
+          def link(lang,key):return PREFIX+path(lang,key)
+          def read(p):return Path(p).read_text(encoding="utf-8")
+          def save(p,s):
+              p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s.rstrip()+"\n",encoding="utf-8")
+          def esc(s):return escape(s,quote=True)
+          def serialize(node):return html.tostring(node,encoding="unicode",method="html",with_tail=False)
+          def create_icons():
+              src=Image.open("assets/images/atlantis-logo-card-720-v1.webp").convert("RGB")
+              out=Path("assets/pwa");out.mkdir(exist_ok=True,parents=True)
+              # Existing brand logo, with a distinct gold wallet emblem; no new remote art.
+              icon=Image.new("RGB",(512,512),"#061c29");d=ImageDraw.Draw(icon)
+              d.rounded_rectangle((26,26,486,486),radius=80,fill="#e9bd73")
+              d.rounded_rectangle((37,37,475,475),radius=70,fill="#f6f3ed")
+              logo=ImageOps.contain(src,(360,360),Image.Resampling.LANCZOS)
+              icon.paste(logo,((512-logo.width)//2,52))
+              d=ImageDraw.Draw(icon);d.rounded_rectangle((309,321,457,461),radius=34,fill="#0d2c3b",outline="#e9bd73",width=5)
+              d.rounded_rectangle((334,350,433,427),radius=12,fill="#e9bd73")
+              d.rounded_rectangle((389,371,441,405),radius=9,fill="#102e40",outline="#e9bd73",width=3)
+              d.ellipse((404,381,415,392),fill="#e9bd73")
+              for size in (192,512):
+                  icon.resize((size,size),Image.Resampling.LANCZOS).save(out/f"wallet-{size}.png",optimize=True)
+          def button(id,label,secondary=False,disabled=False):
+              return f'<button type="button" class="{"secondary" if secondary else ""}" id="{id}" {"disabled" if disabled else ""}>{esc(label)}</button>'
+          def patch_page(lang):
+              p=Path(path(lang,KEY));d=html.fromstring(p.read_bytes());script=d.xpath('//*[@id="wallet-translations"]')[0]
+              t={**json.loads(script.text),**EXTRA[lang]};e=lambda k:esc(t[k])
+              require(set(EXTRA[lang])==set(EXTRA["en"]),"Incomplete translation "+lang)
+              head=d.xpath("//head")[0]
+              for x in head.xpath('.//link[@rel="manifest" or @rel="apple-touch-icon"] | .//meta[@name="apple-mobile-web-app-capable" or @name="apple-mobile-web-app-title"]'):x.getparent().remove(x)
+              manifest=link(lang,"features/travel-wallet.webmanifest")
+              for fragment in [f'<link rel="manifest" href="{manifest}">',f'<link rel="apple-touch-icon" href="{PREFIX}assets/pwa/wallet-192.png">','<meta name="apple-mobile-web-app-capable" content="yes">',f'<meta name="apple-mobile-web-app-title" content="Atlantis · {e("title")}">']:
+                  head.append(html.fragment_fromstring(fragment))
+              main=d.xpath('//main[@id="wallet"]')[0]
+              def label(control,full=False):
+                  el=copy.deepcopy(d.xpath(f'//label[@for="{control}"]')[0])
+                  if full:el.set("class","field full")
+                  for controlEl in el.xpath(".//input|.//select"):
+                      controlEl.attrib.pop("name",None)
+                      if control=="expense-date":controlEl.attrib.pop("required",None)
+                  return serialize(el)
+              amount=label("expense-amount");currency=label("expense-currency")
+              category=label("expense-category",True)
+              date=label("expense-date");note=label("expense-note",True)
+              def optional(id,key):
+                  section=copy.deepcopy(d.xpath(f'//*[@id="{id}"]')[0])
+                  section.tag="details";section.set("class","wallet-panel wide")
+                  section.attrib.pop("open",None)
+                  for h in section.xpath("./h2|./summary"):section.remove(h)
+                  summary=html.fragment_fromstring(f'<summary>{e(key)}</summary>');section.insert(0,summary)
+                  return serialize(section)
+              budget=optional("budget","budget");converter=optional("converter","converter");split=optional("split","split")
+              wa="https://wa.me/201557745501"
+              body=f'''<main class="wallet" id="wallet">
+          <nav class="wallet-crumb"><a href="{link(lang,"index.html")}">{e("home")}</a> › <a href="{link(lang,"index.html")}#digital-tools">{e("nav")}</a> › {e("title")}</nav>
+          <div class="wallet-shell">
+          <section class="wallet-hero">
+          <span class="wallet-tag">ATLANTIS TOURS &amp; EXPERIENCES · {e("tag")}</span>
+          <h1>Atlantis · {e("title")}</h1><p>{e("intro")}</p>
+          <div class="wallet-links"><a class="wallet-link wa" href="{wa}" target="_blank" rel="noopener noreferrer">{e("contact")}</a><a class="wallet-link secondary" href="{link(lang,"hurghada-price-guide.html")}">{e("guide")}</a><a class="wallet-link secondary" href="{link(lang,"all-tours.html")}">{e("trips")}</a></div>
+          </section>
+          <section class="wallet-offline" id="wallet-offline">
+          <h2>{e("offlineTitle")}</h2><p>{e("offlineHelp")}</p>
+          <div class="wallet-actions">{button("wallet-offline-save",t["offlineSave"])}{button("wallet-install",t["install"],True)}</div>
+          <div class="status" id="wallet-offline-status" role="status" aria-live="polite"></div>
+          <div id="wallet-install-instructions" hidden><p>{e("installHelp")}</p></div>
+          <small>{e("appOpenOnline")}</small>
+          </section>
+          <div class="wallet-grid">
+          <section class="wallet-panel wide quick-add" id="expenses">
+          <h2>{e("simpleTitle")}</h2><p>{e("simpleHelp")}</p>
+          <form id="expense-form" autocomplete="off">
+          <div class="fields">{amount}{currency}{category}</div>
+          <details id="expense-details" class="wallet-details"><summary>{e("moreDetails")}</summary><div class="fields">{date}{note}</div></details>
+          <div class="wallet-actions"><button type="submit" id="expense-submit">{e("add")}</button><button type="button" class="secondary" id="expense-cancel" hidden>{e("cancel")}</button></div>
+          <div class="status" id="entry-status" role="status"></div>
+          </form>
+          <div class="wallet-totals"><div class="wallet-total"><span>{e("today")}</span><strong id="today-totals" aria-live="polite">—</strong></div><div class="wallet-total"><span>{e("tripTotal")}</span><strong id="expense-totals" aria-live="polite">—</strong></div></div>
+          <details class="wallet-details" id="expense-log"><summary>{e("entries")} · <span id="entry-count">0</span></summary>
+          <ul class="expense-list" id="expense-list" aria-label="{e("expenses")}"></ul><p id="expense-empty">{e("empty")}</p>
+          </details>
+          </section>
+          <details class="wallet-panel wide wallet-summary" id="summary-panel"><summary>{e("summary")}</summary>
+          <p>{e("summaryHelp")}</p><pre class="wallet-summary-text" id="summary-text" tabindex="0">{e("empty")}</pre>
+          <div class="wallet-actions">{button("summary-copy",t["copy"],False,True)}{button("summary-share",t["share"],True,True)}{button("summary-txt",t["downloadTxt"],True,True)}</div>
+          <div id="summary-status" class="status" role="status"></div>
+          <details class="wallet-details"><summary>{e("advanced")}</summary>{button("export",t["export"],True,True)}</details>
+          </details>
+          <div class="wallet-optional-heading">{e("moreTools")}</div>
+          {converter}
+          {budget}
+          {split}
+          </div>
+          <div class="wallet-note"><p>{e("privacy")}</p><p>{e("storageNote")}</p><small id="saved" role="status"></small></div>
+          <div class="wallet-bottom"><strong>Atlantis Tours &amp; Experiences</strong><a class="wallet-link wa" href="{wa}" target="_blank" rel="noopener noreferrer">{e("contact")}</a></div>
+          </div></main>'''
+              main.getparent().replace(main,html.fromstring(body))
+              script.text=json.dumps(t,ensure_ascii=False).replace("<",r"\u003c")
+              for old in d.xpath('//script[@src="'+PREFIX+'js/atlantis-wallet-pwa.js"]'):old.getparent().remove(old)
+              pwa=html.fragment_fromstring(f'<script defer src="{PREFIX}js/atlantis-wallet-pwa.js"></script>')
+              d.xpath("//body")[0].append(pwa)
+              result="<!doctype html>\n"+html.tostring(d,encoding="unicode",method="html")
+              save(p,"\n".join(line.rstrip() for line in result.splitlines()))
+              manifest_data={"id":PREFIX+KEY,"name":"Atlantis · "+t["title"],"short_name":t["title"],"description":t["intro"],"lang":lang,"dir":"rtl" if lang=="ar" else "ltr","start_url":link(lang,KEY),"scope":PREFIX,"display":"standalone","background_color":"#061c29","theme_color":"#061c29","icons":[{"src":PREFIX+f"assets/pwa/wallet-{size}.png","sizes":f"{size}x{size}","type":"image/png","purpose":"any"} for size in (192,512)]}
+              save(path(lang,"features/travel-wallet.webmanifest"),json.dumps(manifest_data,ensure_ascii=False,indent=2))
+          def patch_css():
+              p=Path("css/atlantis-wallet.css");s=read(p)
+              marker="/* Simplified mobile-first Travel Wallet."
+              s=s.split(marker,1)[0].rstrip()+"\n"+read(HERE/"style.css")
+              save(p,s)
+          def patch_worker():
+              p=Path("service-worker.js");s=read(p)
+              marker="/* ATL_WALLET_OFFLINE_V2 */"
+              if marker in s:return
+              require('const VERSION="atlantis-site-quality-v2-fx-media-v1";' in s,"Unknown service worker version; abort instead of overwriting it")
+              s=s.replace('const VERSION="atlantis-site-quality-v2-fx-media-v1";','const VERSION="atlantis-site-quality-v2-fx-media-v1-wallet-v2";',1)
+              m=re.search(r"const CORE=(\[.*?\]);",s);require(bool(m),"CORE cache declaration missing")
+              core=json.loads(m.group(1))
+              if "js/main.js" not in core:core.append("js/main.js")
+              s=s[:m.start()]+"const CORE="+json.dumps(core,separators=(",",":"))+";"+s[m.end():]
+              old='const essential=new Set([...ALL,"logo.png"].map(url));'
+              require(old in s,"Original guide cache declarations changed")
+              s=s.replace(old,'''/* ATL_WALLET_OFFLINE_V2 */
+          const walletPages=l=>[prefix(l)+"features/travel-wallet.html",prefix(l)+"features/travel-wallet.webmanifest"];
+          const WALLET_SPECIFIC=["js/atlantis-wallet.js","js/atlantis-wallet-pwa.js","css/atlantis-wallet.css","assets/pwa/wallet-192.png","assets/pwa/wallet-512.png",...LANGS.flatMap(walletPages)];
+          const WALLET_ALL=[...WALLET_SPECIFIC,"js/atlantis-exchange-rates.js","js/main.js","css/atlantis-unified.css","js/atlantis-unified.js","assets/images/atlantis-logo-ui-144-v1.webp","assets/images/atlantis-logo-icon-96-v1.png"];
+          const walletOnly=new Set(WALLET_SPECIFIC.map(url)),walletURLs=new Set(WALLET_ALL.map(url));
+          const walletMarker=url("__atlantis_wallet_offline_v2_ready__");
+          const essential=new Set([...ALL,...WALLET_ALL,"logo.png"].map(url));''',1)
+              original='if(!essential.has(key)||await c.match(key))continue;'
+              require(original in s,"Original migration logic missing")
+              # Keep old Pocket/Price guide packs and shared assets; never mark an old wallet as v2-ready.
+              s=s.replace(original,'if(!essential.has(key)||walletOnly.has(key)||await c.match(key))continue;',1)
+              # A second message listener is intentionally independent of existing guide downloads.
+              insert='''async function walletReady(){
+           const c=await caches.open(CACHE);
+           return Boolean(await c.match(walletMarker))&&await ready(WALLET_ALL);
+          }
+          self.addEventListener("message",e=>{
+           if(!["ATL_WALLET_SAVE","ATL_WALLET_STATUS"].includes(e.data?.type)||!e.ports?.[0])return;
+           const port=e.ports[0],job=async()=>{
+            try{
+             if(e.data.type==="ATL_WALLET_SAVE"){
+              await saveFiles(WALLET_ALL,true);
+              const c=await caches.open(CACHE);
+              if(await ready(WALLET_ALL))await c.put(walletMarker,new Response("wallet-v2",{status:200}));
+              else await c.delete(walletMarker);
+             }
+             port.postMessage({type:"ATL_WALLET_RESULT",ready:await walletReady()});
+            }catch(_){port.postMessage({type:"ATL_WALLET_RESULT",ready:false})}
+           };
+           queued=queued.catch(()=>{}).then(job);e.waitUntil(queued);
+          });
+          '''
+              original="async function cached(request,key){"
+              require(original in s,"Original cached function missing")
+              s=s.replace(original,insert+original,1)
+              original="const old=await cached(r,key);\n   try{"
+              require(original in s,"Original fetch path missing")
+              s=s.replace(original,"const old=await cached(r,key);\n   if(old&&walletURLs.has(key)&&self.navigator?.onLine===false)return old;\n   try{",1)
+              save(p,s)
+          def main():
+              protected=["sitemap.xml","js/main.js","js/tours-data.js","js/atlantis-exchange-rates.js","js/atlantis-tour-localized-v2.json","js/atlantis-navigator.js"]
+              before={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in protected}
+              require(set(EXTRA)==set(LANGS),"Missing app translation")
+              create_icons();save("js/atlantis-wallet.js",read(HERE/"wallet.js"));save("js/atlantis-wallet-pwa.js",read(HERE/"wallet-pwa.js"));patch_css()
+              for lang in LANGS:patch_page(lang)
+              patch_worker()
+              for lang in LANGS:
+                  file=path(lang,KEY);d=html.fromstring(Path(file).read_bytes());manifest=path(lang,"features/travel-wallet.webmanifest");m=json.loads(read(manifest))
+                  require(d.get("lang")==lang and d.get("dir")==("rtl" if lang=="ar" else "ltr"),"Wrong language "+file)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+file],"Canonical changed "+file)
+                  require(d.xpath('//link[@rel="manifest"]/@href')==[PREFIX+manifest],"Missing install manifest "+file)
+                  require(m["start_url"]==PREFIX+file and m["scope"]==PREFIX and m["display"]=="standalone","Bad manifest "+file)
+                  require({a.get("hreflang"):a.get("href") for a in d.xpath('//link[@rel="alternate"]')}=={**{l:BASE+path(l,KEY) for l in LANGS},"x-default":BASE+KEY},"Alternates changed")
+                  require(len(d.xpath('//form'))==4 and len(d.xpath('//*[@id="wallet-offline-save" or @id="summary-copy" or @id="summary-txt" or @id="summary-share"]'))==4,"Wallet tools missing")
+                  require(len(d.xpath('//@id'))==len(set(d.xpath('//@id'))),"Duplicated IDs")
+                  require(all(x.get("lang")=="en-GB" and x.get("dir")=="ltr" for x in d.xpath('//input[@type="number" or @type="date"]')),"Numeric inputs lost Western digits "+file)
+                  require(len(d.xpath('//*[@data-atl-navigator-link]'))==1,"Navigator link lost")
+                  for ref in d.xpath('//a/@href | //script/@src | //link[@rel="stylesheet" or @rel="icon" or @rel="manifest" or @rel="apple-touch-icon"]/@href | //img/@src'):
+                      if ref.startswith(PREFIX):require(Path(urlsplit(ref).path[len(PREFIX):]).exists(),"Broken wallet resource "+ref)
+                  for i in m["icons"]:require(Image.open(i["src"].removeprefix(PREFIX)).size==tuple(map(int,i["sizes"].split("x"))),"Invalid app icon")
+              require(all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in before.items()),"Protected sitemap, navigation, prices or FX changed")
+              print("PASS: 10 simplified wallet pages and standalone manifests, readable reports, Western numbers, app icons, original links and protected data.")
+          if __name__=="__main__":main()
+          ATL_WALLET_V2_4_EOF
+          cat > "$WORK/test.cjs" <<'ATL_WALLET_V2_5_EOF'
+          const {strict:a}=require("node:assert");
+          const {convert,calculate,split,csvCell,validExpense,currencyTotals,totalText,report}=require(process.cwd()+"/js/atlantis-wallet.js");
+          const fx={rates:{EUR:60,USD:55},dates:{EUR:"2026-11-29",USD:"2026-11-29"}},entries=[{id:"1",amount:600,currency:"EGP",category:"transport",date:"2026-11-29",note:"Taxi"},{id:"2",amount:15,currency:"EUR",category:"food",date:"2026-11-28",note:"Lunch"}];
+          a.equal(convert(100,"EUR","EGP",fx),6000);a.equal(convert(60,"EGP","EUR",fx),1);a.equal(convert(20,"EUR","USD",{}),null);a.equal(convert(20,"EUR","EUR",{}),20);
+          a.deepEqual(currencyTotals(entries),{EGP:600,EUR:15,USD:0});a.deepEqual(currencyTotals(entries,"2026-11-29"),{EGP:600,EUR:0,USD:0});
+          a.equal(calculate({amount:200,currency:"EUR",days:4,people:2},entries,fx).remaining,175);
+          a.equal(calculate({amount:200,currency:"EUR",days:4,people:2},entries,{}).remaining,null);
+          a.equal(calculate({amount:"",currency:"EUR",days:7,people:2},[],{}).daily,null);
+          a.ok(Math.abs(split(200,10,4).each-55)<1e-9);a.equal(split(200,10,0),null);
+          a.equal(csvCell("=1+1"),'"\'=1+1"');a.equal(validExpense(entries[0]),true);
+          const t={summary:"Summary",today:"Today",tripTotal:"Trip",entries:"Expenses",emptyTotal:"No spending",empty:"Empty",transport:"Transport",food:"Food"},fmt=(amt,c)=>amt+" "+c;
+          a.equal(totalText([],null,fmt,t.emptyTotal),"No spending");
+          const r=report(entries,t,fmt,"2026-11-29");a.match(r,/Today: 600 EGP/);a.match(r,/Trip: 600 EGP · 15 EUR/);a.match(r,/2026-11-29 — Transport — 600 EGP — Taxi/);a.doesNotMatch(r,/[٠-٩۰-۹]/);
+          console.log("PASS: existing currency/budget calculations, multi-currency daily/whole-trip totals, readable report and CSV optional export.");
+          ATL_WALLET_V2_5_EOF
+          cat > "$WORK/dom-test.cjs" <<'ATL_WALLET_V2_6_EOF'
+          const fs=require("fs"),vm=require("vm"),a=require("node:assert/strict");
+          const script=fs.readFileSync("js/atlantis-wallet.js","utf8");
+          let elements={},persisted={},clipboard="",shared="",online=false,downloads=[];
+          const older={budget:{amount:"500",currency:"EUR",days:5,people:2},expenses:[{id:"old",amount:600,currency:"EGP",category:"transport",date:"2026-11-28",note:"old expense"}]};
+          persisted["atlantis-travel-wallet-v1"]=JSON.stringify(older);
+          class E{
+           constructor(id=""){this.id=id;this.value="";this.textContent="";this.children=[];this.handlers={};this.dataset={};this.classList={toggle(){}}}
+           addEventListener(k,f){this.handlers[k]=f}
+           replaceChildren(){this.children=[]}
+           append(...e){this.children.push(...e)}
+           remove(){}
+           focus(){}
+           scrollIntoView(){}
+           click(){if(this.download)downloads.push(this.download)}
+           reset(){for(const [k,v] of Object.entries({"expense-amount":"","expense-note":"","expense-currency":"EGP","expense-category":"other","expense-date":""}))elements[k].value=v}
+           trigger(k){return this.handlers[k]?.({preventDefault(){}})}
+          }
+          function load(lang){
+           const src=fs.readFileSync((lang==="en"?"":lang+"/")+"features/travel-wallet.html","utf8");
+           elements={};for(const [,id] of src.matchAll(/\sid="([^"]+)"/g))elements[id]=new E(id);
+           elements["wallet-translations"].textContent=src.match(/<script id="wallet-translations" type="application\/json">(.*?)<\/script>/s)[1];
+           elements["conv-amount"].value="100";elements["conv-from"].value="EUR";elements["conv-to"].value="EGP";elements["bill-currency"].value="EGP";elements["bill-tip"].value="0";elements["bill-people"].value="2";
+           const document={getElementById:k=>{a.ok(elements[k],k);return elements[k]},createElement:()=>new E(),documentElement:{lang},body:new E()};
+           const localStorage={getItem:k=>persisted[k]??null,setItem:(k,v)=>{persisted[k]=v}};
+           const navigator={get onLine(){return online},clipboard:{writeText:async t=>{clipboard=t}},share:async o=>{shared=o.text}};
+           const window={ATLANTIS_FX:{rates:{EUR:60,USD:55},dates:{EUR:"2026-11-29",USD:"2026-11-29"}},addEventListener(){}};
+           const fakeURL={createObjectURL:()=>"#blob",revokeObjectURL(){}};
+           vm.runInNewContext(script,{document,localStorage,window,navigator,confirm:()=>true,Intl,Date,crypto:require("crypto").webcrypto,URL:fakeURL,Blob,setTimeout:()=>0});
+          }
+          (async()=>{
+           load("en");a.match(elements["out-remaining"].textContent,/490/);a.match(elements["expense-totals"].textContent,/600/);a.match(elements["summary-text"].textContent,/old expense/);a.match(elements["rate-warning"].textContent,/Offline/);
+           elements["expense-amount"].value="120";elements["expense-currency"].value="EGP";elements["expense-note"].value="Tea";elements["expense-form"].trigger("submit");
+           a.match(elements["today-totals"].textContent,/120/);a.match(elements["expense-totals"].textContent,/720/);a.match(elements["entry-status"].textContent,/added/);a.match(elements["summary-text"].textContent,/Tea/);
+           a.equal(elements["expense-details"].open,false);
+           await elements["summary-copy"].trigger("click");a.match(clipboard,/Tea/);await elements["summary-share"].trigger("click");a.equal(shared,clipboard);
+           elements["summary-txt"].trigger("click");a.equal(downloads.at(-1),"Atlantis-expenses.txt");
+           load("ar");a.equal(elements["entry-count"].textContent,"2");a.doesNotMatch(elements["expense-totals"].textContent,/[٠-٩۰-۹]/);a.match(elements["summary-text"].textContent,/Tea/);
+           const item=elements["expense-list"].children[0];const actions=item.children[1];actions.children[0].trigger("click");a.equal(elements["expense-details"].open,true);elements["expense-amount"].value="200";elements["expense-form"].trigger("submit");a.match(elements["expense-totals"].textContent,/800/);
+           load("de");a.match(elements["summary-text"].textContent,/Tea/);a.equal(elements["entry-count"].textContent,"2");
+           console.log("PASS: existing wallet data preserved, add without network, day totals, readable report, copy/share/TXT, expense editing and persistence across languages.");
+          })().catch(e=>{console.error(e);process.exit(1)});
+          ATL_WALLET_V2_6_EOF
+          cat > "$WORK/worker-test.cjs" <<'ATL_WALLET_V2_7_EOF'
+          const fs=require("fs"),vm=require("vm"),assert=require("node:assert/strict");
+          const base="https://travel-egypt.github.io/hurghada-vacations/",data=new Map(),handlers={},network=[],deleted=[];
+          let online=true,fail=new Set();
+          class MockCache{
+           constructor(){this.m=new Map()}
+           key(r){return typeof r==="string"?r:r.url}
+           async put(r,v){this.m.set(this.key(r),v.clone())}
+           async match(r,opts){let k=this.key(r);if(opts?.ignoreSearch)k=k.split("?")[0];return this.m.get(k)?.clone()}
+           async keys(){return [...this.m.keys()].map(url=>({url}))}
+           async delete(r){return this.m.delete(this.key(r))}
+          }
+          const caches={async open(k){if(!data.has(k))data.set(k,new MockCache());return data.get(k)},async keys(){return [...data.keys()]},async delete(k){deleted.push(k);return data.delete(k)}};
+          const self={registration:{scope:base},navigator:{get onLine(){return online}},addEventListener(k,f){(handlers[k]??=[]).push(f)},async skipWaiting(){},clients:{async claim(){}}};
+          const networkFetch=async r=>{
+           if(!online)throw Error("offline");
+           const u=typeof r==="string"?r:r.url,p=new URL(u).pathname.slice(new URL(base).pathname.length);network.push(u);
+           if(fail.has(p))throw Error("network failure");
+           if(!fs.existsSync(p))return new Response("not found",{status:404});
+           const bytes=fs.readFileSync(p);
+           return new Response(bytes,{status:200,headers:{"Content-Length":String(bytes.length)}});
+          };
+          vm.runInNewContext(fs.readFileSync("service-worker.js","utf8"),{self,caches,URL,Response,AbortController,setTimeout,clearTimeout,console,fetch:networkFetch,Promise,Set});
+          async function event(type,more={}){
+           const promises=[];for(const fn of handlers[type])fn({waitUntil(p){promises.push(p)},...more});await Promise.all(promises);
+          }
+          async function message(type,extra={}){
+           let reply;await event("message",{data:{type,...extra},ports:[{postMessage(x){reply=x}}]});assert(reply);return reply;
+          }
+          async function request(path,destination="document",mode="navigate"){
+           let promise;
+           for(const fn of handlers.fetch)fn({request:{url:base+path,method:"GET",headers:new Headers(),destination,mode},respondWith(p){promise=p}});
+           return promise?await promise:undefined;
+          }
+          (async()=>{
+           const legacy=await caches.open("atlantis-site-quality-v2-fx-media-v1-guides");
+           await legacy.put(base+"ru/hurghada-price-guide.html",new Response("old guide"));
+           await legacy.put(base+"features/travel-wallet.html",new Response("old wallet"));
+           const assistant=await caches.open("atlantis-assistant-model-test");await assistant.put(base+"atlantis-assistant/model.bin",new Response("model"));
+           await event("install");await event("activate");
+           assert((await caches.keys()).includes("atlantis-assistant-model-test"));
+           const p=await caches.open("atlantis-site-quality-v2-fx-media-v1-wallet-v2-guides");
+           assert(await p.match(base+"ru/hurghada-price-guide.html"));
+           assert(!await p.match(base+"features/travel-wallet.html"));
+           assert.equal((await message("ATL_WALLET_STATUS")).ready,false);
+           // A partial download must not be reported as ready.
+           fail.add("fr/features/travel-wallet.webmanifest");assert.equal((await message("ATL_WALLET_SAVE")).ready,false);
+           fail.clear();assert.equal((await message("ATL_WALLET_SAVE")).ready,true);
+           assert.equal((await message("ATL_WALLET_STATUS")).ready,true);
+           // Old guide packs still have their own explicit save flow.
+           assert.equal((await message("ATL_GUIDE_SAVE",{lang:"de",mode:"locale"})).ok,true);
+           assert.equal((await message("ATL_GUIDE_SAVE",{lang:"de",mode:"all"})).all,true);
+           online=false;
+           const n=network.length;
+           for(const l of "en de ru fr pl it es ar cs tr".split(" ")){
+            const pre=l==="en"?"":l+"/";
+            const r=await request(pre+"features/travel-wallet.html?offline=1");assert.equal(r.status,200);assert.match(await r.text(),/wallet-offline-save/);
+            const m=await request(pre+"features/travel-wallet.webmanifest","manifest","cors");assert.equal(m.status,200);assert.equal((await m.json()).start_url,"/hurghada-vacations/"+pre+"features/travel-wallet.html");
+            const g=await request(pre+"features/pocket-guide.html");assert.equal(g.status,200);
+           }
+           for(const k of ["js/atlantis-wallet.js","js/atlantis-wallet-pwa.js","js/atlantis-exchange-rates.js","js/main.js","js/atlantis-unified.js","css/atlantis-unified.css","css/atlantis-wallet.css","assets/pwa/wallet-192.png","assets/pwa/wallet-512.png","assets/images/atlantis-logo-ui-144-v1.webp"]){
+            const r=await request(k,k.endsWith(".png")?"image":k.endsWith(".css")?"style":"script","cors");assert.equal(r.status,200,k);assert((await r.arrayBuffer()).byteLength>0,k);
+           }
+           assert.equal(network.length,n);assert.equal((await message("ATL_WALLET_STATUS")).ready,true);
+           await p.delete(base+"js/atlantis-wallet.js");assert.equal((await message("ATL_WALLET_STATUS")).ready,false);
+           assert.equal((await request("ar/tours/unavailable.html")).status,503);
+           console.log("PASS: old guide migration, partial download rejected, full 10-language offline wallet, all scripts/styles/icons/FX cached, no network during offline requests, guide packs unaffected, cache eviction detected.");
+          })().catch(e=>{console.error(e);process.exit(1)});
+          ATL_WALLET_V2_7_EOF
+          cat > "$WORK/pwa-test.cjs" <<'ATL_WALLET_V2_8_EOF'
+          const fs=require("fs"),vm=require("vm"),a=require("node:assert/strict");
+          const markup=fs.readFileSync("features/travel-wallet.html","utf8"),translations=markup.match(/<script id="wallet-translations" type="application\/json">(.*?)<\/script>/s)[1];
+          const t=JSON.parse(translations),els={},events={},messages=[];let prepared=false,online=true,registered=0,prompted=0;
+          class E{constructor(){this.textContent="";this.dataset={};this.handlers={};this.disabled=false;this.hidden=false}addEventListener(k,f){this.handlers[k]=f}trigger(k){return this.handlers[k]?.({preventDefault(){}})}}
+          for(const id of ["wallet-translations","wallet-offline-save","wallet-offline-status","wallet-install","wallet-install-instructions"])els[id]=new E();
+          els["wallet-translations"].textContent=translations;
+          const worker={postMessage(o,ports){messages.push(o.type);if(o.type==="ATL_WALLET_SAVE")prepared=true;queueMicrotask(()=>ports[0].send({type:"ATL_WALLET_RESULT",ready:prepared}))}};
+          const registration={active:worker,async update(){}};
+          const navigator={get onLine(){return online},serviceWorker:{async getRegistration(){return registration},async register(){registered++;return registration}}};
+          const window={isSecureContext:true,matchMedia(){return {matches:false}},addEventListener(k,f){events[k]=f}};
+          class Channel{constructor(){this.port1={onmessage:null,close(){}};this.port2={send:v=>this.port1.onmessage?.({data:v})}}}
+          vm.runInNewContext(fs.readFileSync("js/atlantis-wallet-pwa.js","utf8"),{document:{getElementById:id=>els[id]},navigator,window,MessageChannel:Channel,setTimeout,clearTimeout,console});
+          (async()=>{
+           await new Promise(r=>setImmediate(r));
+           a.equal(els["wallet-offline-save"].dataset.ready,"no");
+           await els["wallet-install"].trigger("click");a.equal(els["wallet-offline-status"].textContent,t.installFirst);
+           await els["wallet-offline-save"].trigger("click");a.equal(registered,1);a.equal(els["wallet-offline-status"].textContent,t.offlineReady);
+           a.equal(els["wallet-offline-save"].dataset.ready,"yes");a.ok(messages.includes("ATL_WALLET_SAVE"));
+           events.beforeinstallprompt({preventDefault(){},async prompt(){prompted++},userChoice:Promise.resolve({outcome:"accepted"})});
+           await els["wallet-install"].trigger("click");a.equal(prompted,1);a.equal(els["wallet-install"].hidden,true);
+           online=false;await els["wallet-offline-save"].trigger("click");a.equal(registered,1);a.equal(messages.at(-1),"ATL_WALLET_STATUS");a.equal(els["wallet-offline-status"].textContent,t.offlineReady);
+           console.log("PASS: offline save confirmation, native install request after download, offline status check without network registration.");
+          })().catch(e=>{console.error(e);process.exit(1)});
+          ATL_WALLET_V2_8_EOF
+          cat > "$WORK/site-validation.py" <<'ATL_FULL_VALIDATION_EOF'
+          from pathlib import Path
+          from lxml import html
+          from urllib.parse import urljoin, urlsplit, unquote
+          import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          def path(l,key):return ("" if l=="en" else l+"/")+key
+          def parse(p):return html.fromstring(Path(p).read_bytes())
+          def require(ok,message):
+              if not ok:raise SystemExit(message)
+          def db_json(text):return json.loads(re.search(r"\[.*\]",text,re.S).group())
+          db=db_json(Path("js/tours-data.js").read_text())
+          actual={"tours/"+p.name for p in Path("tours").glob("*.html")}
+          require(len(db)==len(actual)==len({x["id"] for x in db})==len({x["href"] for x in db}),"Tour database is not unique or does not match actual pages")
+          require({x["href"] for x in db}==actual,"Tour database hrefs differ from actual tour pages")
+          # Compare against original committed numeric prices and price qualifiers where available.
+          original=subprocess.run(["git","show","HEAD:js/tours-data.js"],capture_output=True,text=True)
+          if original.returncode==0:
+              before={x["id"]:x for x in db_json(original.stdout)}
+              for x in db:
+                  if x["id"] in before:
+                      for k in ("price","from","fromPrice"):
+                          require(x.get(k)==before[x["id"]].get(k),f"Existing price changed: {x['id']} {k}")
+          for l in LANGS:
+              for key in FAMILIES:
+                  p=path(l,key);d=parse(p)
+                  require(d.get("lang")==l,"Wrong language: "+p)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Bad canonical: "+p)
+                  alternates=set(d.xpath('//link[@rel="alternate"]/@hreflang'))
+                  require(set(LANGS).issubset(alternates),"Missing language alternates: "+p)
+                  if key!="index.html":
+                      require(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Duplicate or missing unified navigation: "+p)
+              d=parse(path(l,"all-tours.html"))
+              require(len(d.xpath('//*[@id="tourGrid"]/article'))==len(db),"Catalog cards missing: "+l)
+              d=parse(path(l,"booking.html"))
+              opts=d.xpath('//*[@id="tour"]/option[@data-atl-tour]')
+              require(len(opts)==len(db) and {o.get('data-atl-tour') for o in opts}=={x["id"] for x in db},"Booking tour options missing: "+l)
+              require(all(json.loads(o.get("data-aliases")) for o in opts),"Missing booking aliases: "+l)
+              d=parse(path(l,"price-list.html"))
+              require(len(d.xpath('//section[contains(@class,"menu-section")]//li'))==len(db),"Price list items missing: "+l)
+              require({a.get("data-tour-id") for a in d.xpath('//a[@data-tour-id]')}=={x["id"] for x in db},"Price List has wrong items: "+l)
+              d=parse(path(l,"offers.html"))
+              script=next((e.text for e in d.xpath('//script[not(@src)]') if "const ATL_PACKAGES=" in (e.text or "")),None)
+              require(script and len(json.loads(re.search(r'const ATL_PACKAGES=(.*?);\n',script).group(1)))==8,"Offer package list invalid: "+l)
+          require("const PAGE_LANG =" in Path("hurghada-price-guide.html").read_text(),"English Price Guide still legacy")
+          require(not re.search(r'getElementById\("lang(?:FR|EN)"\)\.classList',Path("fr/features/pocket-guide.html").read_text()),"French Pocket Guide missing null check")
+          # Companion pages: static metadata, complete switcher, correct locale links, assets.
+          locale_source=Path("js/atlantis-companion-locales.js").read_text()
+          companion=json.loads(re.search(r"const ATL_COMPANION_I18N=(.*);",locale_source).group(1))
+          require(set(companion)==set(LANGS),"Missing companion locale")
+          for l in LANGS:
+              p=path(l,"atlantis-companion.html");d=parse(p);data=companion[l]
+              require(set(data)==set(companion["en"]),"Incomplete companion dictionary: "+l)
+              require([q["ans"] for q in data["quiz"]]==[1,0,1,0],"Quiz answers changed: "+l)
+              require(len(data["spots"])==5 and len(data["packItems"])==5 and [len(data["options"][s]) for s in ["morning","afternoon","evening"]]==[6,6,5],"Companion data incomplete: "+l)
+              require(d.get("dir")==("rtl" if l=="ar" else "ltr"),"Wrong companion direction: "+l)
+              require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
+              require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
+              for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
+                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+              h=parse(path(l,"index.html"))
+              require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
+              require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
+          
+          # Validate the published sitemap, all internal file references, unique IDs and syntax.
+          xml=ET.parse("sitemap.xml");urls={e.text for e in xml.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          require(all(BASE+path(l,f) in urls for l in LANGS for f in FAMILIES),"Sitemap missing translated pages")
+          checked=0;js_count=0;errors=[]
+          with tempfile.TemporaryDirectory() as td:
+              scriptfile=Path(td)/"check.js"
+              for p in sorted(ROOT.rglob("*.html")):
+                  if ".git" in p.parts:continue
+                  name=p.relative_to(ROOT).as_posix()
+                  # Search Console verification is plain text, not a web page.
+                  if re.fullmatch(r"google[0-9a-f]+\.html",name):continue
+                  d=parse(p);checked+=1
+                  ids=d.xpath('//*[@id]/@id')
+                  if len(ids)!=len(set(ids)):errors.append(f"Duplicate ID in {name}")
+                  base=BASE+name
+                  if d.xpath('//base/@href'):base=urljoin(base,d.xpath('//base/@href')[0])
+                  for e in d.xpath('//*[@href or @src]'):
+                      v=e.get("src") if e.get("src") is not None else e.get("href")
+                      if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
+                      u=urlsplit(urljoin(base,v))
+                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
+                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if not target or target.endswith("/"):target+="index.html"
+                      if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
+                  for i,e in enumerate(d.xpath('//script[not(@src)]')):
+                      typ=e.get("type")
+                      if typ and typ.lower() not in ("text/javascript","application/javascript","module"):continue
+                      scriptfile.write_text(e.text or "",encoding="utf-8")
+                      res=subprocess.run(["node","--check",str(scriptfile)],capture_output=True,text=True)
+                      if res.returncode:errors.append(f"JavaScript syntax: {name}, script {i}: {res.stderr[-200:]}")
+                      js_count+=1
+              for f in ["js/main.js","js/tours-data.js","js/atlantis-catalog-locales.js","js/atlantis-unified.js","service-worker.js","js/atlantis-companion-locales.js","js/atlantis-companion.js"]:
+                  res=subprocess.run(["node","--check",f],capture_output=True,text=True)
+                  if res.returncode:errors.append("JavaScript syntax: "+f)
+                  js_count+=1
+          require(not errors,"\n".join(errors[:30]))
+          print(f"PASS: {checked} HTML files, {len(urls)} sitemap URLs, {js_count} JavaScript syntax checks, 10 languages, {len(db)} real tours, booking/catalog/price-list agreement. No broken static file links or duplicate IDs.")
+          ATL_FULL_VALIDATION_EOF
+          python3 "$WORK/generate.py"
+          node --check js/atlantis-wallet.js
+          node --check js/atlantis-wallet-pwa.js
+          node --check service-worker.js
+          node "$WORK/test.cjs"
+          node "$WORK/dom-test.cjs"
+          node "$WORK/worker-test.cjs"
+          node "$WORK/pwa-test.cjs"
+          python3 "$WORK/site-validation.py"
+          git diff --check
+      - name: Commit only the validated wallet and offline app
+        shell: bash
+        run: |
+          paths=(js/atlantis-wallet.js js/atlantis-wallet-pwa.js css/atlantis-wallet.css service-worker.js assets/pwa/wallet-192.png assets/pwa/wallet-512.png)
+          for lang in en de ru fr pl it es ar cs tr; do
+            prefix=""
+            if [[ "$lang" != "en" ]]; then prefix="$lang/"; fi
+            paths+=("${prefix}features/travel-wallet.html" "${prefix}features/travel-wallet.webmanifest")
+          done
+          git add -- "${paths[@]}"
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "Wallet Offline is already installed in the source."
+          else
+            git config user.name "Atlantis Tours"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Simplify Travel Wallet and add verified ten-language offline app and text sharing"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Source changes are committed. Check Pages build and deployment separately."
+          fi
