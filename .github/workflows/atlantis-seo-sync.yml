@@ -36,7 +36,7 @@ jobs:
           from urllib.parse import urljoin,urlsplit,unquote,quote
           import re,json,html,sys
           import xml.etree.ElementTree as ET
-
+          
           ROOT=Path.cwd()
           BASE="https://travel-egypt.github.io/hurghada-vacations/"
           PREFIX="/hurghada-vacations/"
@@ -60,7 +60,7 @@ jobs:
               return (ROOT/p).read_bytes().decode("utf-8-sig")
           def write(p,content):
               old=ROOT/p
-              data=content.encode('utf-8')
+              data=('\n'.join(line.rstrip() for line in content.splitlines())+'\n').encode('utf-8')
               if old.is_file() and old.read_bytes()==data:return
               old.parent.mkdir(parents=True,exist_ok=True)
               old.write_bytes(data)
@@ -71,7 +71,7 @@ jobs:
               if key=="atlantis-assistant/assistant.html":
                   return "atlantis-assistant/assistant"+("" if lang=="en" else "-"+lang)+".html"
               return ("" if lang=="en" else lang+"/")+key
-
+          
           class Scan(HTMLParser):
               def __init__(self,source):
                   super().__init__(convert_charrefs=True)
@@ -99,7 +99,7 @@ jobs:
                   return [t for t in self.tags if t[0]=="meta" and (t[1].get("name") or "").lower() in {"robots","googlebot"} and self.head is not None and self.head<=t[2]<(self.head_end or -1)]
               def noindex(self):
                   return any("noindex" in (t[1].get("content") or "").lower() for t in self.meta_robots())
-
+          
           def group_scan():
               keys=list(COMMON)+["atlantis-assistant/assistant.html"]
               for l in LANGS:
@@ -129,7 +129,7 @@ jobs:
                           warnings.append(f"Unreadable page: {p}: {e}")
                   if variants:groups[key]=variants
               return groups
-
+          
           def variants_for_sitemap(groups):
               root=ET.Element(f"{{{NS}}}urlset")
               for group in groups.values():
@@ -143,12 +143,12 @@ jobs:
                               ET.SubElement(row,f"{{{XHTML}}}link",{"rel":"alternate","hreflang":"x-default","href":page_url(group["en"])})
               ET.indent(root,space="  ")
               return '<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(root,encoding="unicode",short_empty_elements=True)+"\n"
-
+          
           def apply_edits(source,edits):
               for a,b,value in sorted(edits,key=lambda t:t[0],reverse=True):
                   source=source[:a]+value+source[b:]
               return source
-
+          
           def patch_head(source,path,lang,group):
               source=BLOCK.sub("",source)
               scan=Scan(source)
@@ -192,7 +192,7 @@ jobs:
               prefix="\n"
               edits.append((pos,pos,prefix+"\n".join(lines)+"\n"))
               return apply_edits(source,edits)
-
+          
           HREF=re.compile(r'''(?i)(?<![\w:-])href\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)''')
           TAG_RE=re.compile(r"<[^>]*>")
           def to_site_path(url):
@@ -226,10 +226,25 @@ jobs:
               for tag,a,start,end,raw in scan.tags:
                   if tag!="a" or a.get("download") is not None:continue
                   href=a.get("href")
-                  if not href or href.startswith(("#","mailto:","tel:","javascript:","data:")):continue
+                  if not href:continue
+                  # A <base href> pointing at the site root makes fragment-only anchors
+                  # (e.g. #islands) navigate away from localized documents. Use the
+                  # current page path for real, existing fragment targets only.
+                  if href.startswith("#"):
+                      if len(href)>1 and urlsplit(doc_base).path!=urlsplit(page_url(path)).path:
+                          fragment=unquote(href[1:])
+                          has_target=any(attrs.get("id")==fragment or (t=="a" and attrs.get("name")==fragment) for t,attrs,_,_,_ in scan.tags)
+                          if has_target:
+                              local_url=PREFIX+quote(path,safe="/-._~")+href
+                              newraw=HREF.sub(lambda _: 'href="'+html.escape(local_url,quote=True)+'"',raw,count=1)
+                              if newraw!=raw:edits.append((start,end,newraw))
+                      continue
+                  if href.startswith(("mailto:","tel:","javascript:","data:")):continue
                   try:target=urlsplit(urljoin(doc_base,href))
                   except ValueError:continue
                   dest=to_site_path(target)
+                  if dest is not None and dest.startswith("tours/") and a.get("data-atl-lang") and target.query.startswith("lang="):
+                      continue  # one real URL with the tour runtime language switch
                   if dest is None:continue
                   info=target_info(dest,groups,paths)
                   if not info:
@@ -254,14 +269,14 @@ jobs:
                   newraw=HREF.sub(lambda _: 'href="'+html.escape(newurl,quote=True)+'"',raw,count=1)
                   if newraw!=raw:edits.append((start,end,newraw))
               return apply_edits(source,edits)
-
+          
           def patch_internal(path):
               if not (ROOT/path).is_file():return
               src=read(path);sc=Scan(src)
               if sc.head_end is None or sc.noindex():return
               # Keep internal utilities out of search without restricting their use.
               write(path,src[:sc.head_end]+'\n<meta name="robots" content="noindex,follow">\n'+src[sc.head_end:])
-
+          
           def run():
               groups=group_scan()
               if len(groups.get("index.html",{}))<2:
@@ -291,7 +306,7 @@ jobs:
               for line in sorted(set(warnings)):print("NOTICE:",line)
               for p in changed:print("UPDATED:",p)
               return groups
-
+          
           if __name__=="__main__":run()
           ATLANTIS_PY
 
@@ -317,3 +332,4 @@ jobs:
           if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
             echo "::warning::SEO files are committed, but the Pages build request was not accepted. Make one manual commit to main to trigger Pages publishing."
           fi
+
