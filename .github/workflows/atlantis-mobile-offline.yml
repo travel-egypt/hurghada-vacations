@@ -1,0 +1,538 @@
+name: Atlantis Mobile and Offline
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  quality:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Prepare Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare local browser and SVG renderer
+        shell: bash
+        run: |
+          python3 -m pip install lxml playwright
+          if ! python3 -c "import ctypes; ctypes.CDLL('librsvg-2.so.2'); ctypes.CDLL('libcairo.so.2')"; then
+            sudo apt-get update -qq
+            sudo apt-get install -y librsvg2-2 libcairo2
+          fi
+          python3 -m playwright install --with-deps chromium
+      - name: Improve mobile layout and create ten-language offline guide packs
+        shell: bash
+        run: |
+          python3 - <<'ATL_QUALITY_PY'
+          LABEL_PSV='en|Download both guides in 10 languages|Preparing guides in this language…|Both guides in this language are ready offline.|Downloading all languages…|Both guides are ready offline in all 10 languages.|Could not save every file. Reconnect and try again.|Offline guides are unavailable in this browser.|You are offline.|Open the saved Pocket Guide|Open the saved Price Guide|Return online to open this page.|Pocket Guide|Price Guide\nde|Beide Reiseführer in 10 Sprachen herunterladen|Reiseführer in dieser Sprache werden vorbereitet…|Beide Reiseführer sind in dieser Sprache offline verfügbar.|Alle Sprachen werden heruntergeladen…|Beide Reiseführer sind in allen 10 Sprachen offline verfügbar.|Nicht alle Dateien konnten gespeichert werden. Verbinden und erneut versuchen.|Offline-Reiseführer sind in diesem Browser nicht verfügbar.|Sie sind offline.|Gespeicherten Sprachführer öffnen|Gespeicherten Preisführer öffnen|Stellen Sie eine Internetverbindung her, um diese Seite zu öffnen.|Sprachführer|Preisführer\nru|Скачать оба путеводителя на 10 языках|Подготовка путеводителей на этом языке…|Оба путеводителя на этом языке доступны офлайн.|Загрузка всех языков…|Оба путеводителя доступны офлайн на всех 10 языках.|Не удалось сохранить все файлы. Подключитесь к интернету и повторите попытку.|В этом браузере офлайн-путеводители недоступны.|Вы не в сети.|Открыть сохранённый разговорник|Открыть сохранённый справочник цен|Подключитесь к интернету, чтобы открыть эту страницу.|Разговорник|Цены в Хургаде\nfr|Télécharger les deux guides en 10 langues|Préparation des guides dans cette langue…|Les deux guides dans cette langue sont disponibles hors ligne.|Téléchargement de toutes les langues…|Les deux guides sont disponibles hors ligne dans les 10 langues.|Certains fichiers n’ont pas été enregistrés. Reconnectez-vous et réessayez.|Les guides hors ligne ne sont pas disponibles dans ce navigateur.|Vous êtes hors ligne.|Ouvrir le guide de poche enregistré|Ouvrir le guide des prix enregistré|Reconnectez-vous pour ouvrir cette page.|Guide de poche|Guide des prix\npl|Pobierz oba poradniki w 10 językach|Przygotowywanie poradników w tym języku…|Oba poradniki w tym języku są dostępne offline.|Pobieranie wszystkich języków…|Oba poradniki są dostępne offline we wszystkich 10 językach.|Nie udało się zapisać wszystkich plików. Połącz się z internetem i spróbuj ponownie.|Poradniki offline są niedostępne w tej przeglądarce.|Jesteś offline.|Otwórz zapisany przewodnik językowy|Otwórz zapisany przewodnik cenowy|Połącz się z internetem, aby otworzyć tę stronę.|Rozmówki|Ceny w Hurghadzie\nit|Scarica entrambe le guide in 10 lingue|Preparazione delle guide in questa lingua…|Entrambe le guide in questa lingua sono disponibili offline.|Download di tutte le lingue…|Entrambe le guide sono disponibili offline in tutte le 10 lingue.|Non è stato possibile salvare tutti i file. Riconnettiti e riprova.|Le guide offline non sono disponibili in questo browser.|Sei offline.|Apri il frasario salvato|Apri la guida prezzi salvata|Riconnettiti per aprire questa pagina.|Frasario|Guida prezzi\nes|Descargar ambas guías en 10 idiomas|Preparando las guías en este idioma…|Ambas guías en este idioma están disponibles sin conexión.|Descargando todos los idiomas…|Ambas guías están disponibles sin conexión en los 10 idiomas.|No se pudieron guardar todos los archivos. Conéctate y vuelve a intentarlo.|Las guías sin conexión no están disponibles en este navegador.|No tienes conexión.|Abrir la guía de bolsillo guardada|Abrir la guía de precios guardada|Conéctate a internet para abrir esta página.|Guía de bolsillo|Guía de precios\nar|تحميل الدليلين بالعشر لغات|جاري تجهيز الدليلين بهذه اللغة…|الدليلان بهذه اللغة متاحان بدون إنترنت.|جاري تحميل جميع اللغات…|الدليلان متاحان بدون إنترنت بالعشر لغات.|تعذر حفظ بعض الملفات. اتصل بالإنترنت وحاول مرة أخرى.|الأدلة بدون إنترنت غير متاحة في هذا المتصفح.|أنت غير متصل بالإنترنت.|افتح دليل المحادثات المحفوظ|افتح دليل الأسعار المحفوظ|اتصل بالإنترنت لفتح هذه الصفحة.|دليل المحادثات|دليل الأسعار\ncs|Stáhnout oba průvodce v 10 jazycích|Připravuji průvodce v tomto jazyce…|Oba průvodci v tomto jazyce jsou dostupní offline.|Stahování všech jazyků…|Oba průvodci jsou dostupní offline ve všech 10 jazycích.|Některé soubory se nepodařilo uložit. Připojte se a zkuste to znovu.|Offline průvodci nejsou v tomto prohlížeči k dispozici.|Jste offline.|Otevřít uloženou konverzační příručku|Otevřít uložený průvodce cenami|Připojte se k internetu a otevřete tuto stránku.|Konverzace|Průvodce cenami\ntr|Her iki rehberi 10 dilde indir|Bu dildeki rehberler hazırlanıyor…|Her iki rehber bu dilde çevrimdışı kullanılabilir.|Tüm diller indiriliyor…|Her iki rehber 10 dilde çevrimdışı kullanılabilir.|Bazı dosyalar kaydedilemedi. Bağlanıp yeniden deneyin.|Çevrimdışı rehberler bu tarayıcıda kullanılamıyor.|Çevrimdışısınız.|Kaydedilen konuşma rehberini aç|Kaydedilen fiyat rehberini aç|Bu sayfayı açmak için internete bağlanın.|Konuşma rehberi|Fiyat rehberi\n'
+          MOBILE_CSS='/* ATLANTIS QUALITY V1 — mobile sizing and offline controls. */\n.atl-controls .atl-offline-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;max-width:100%}\n.atl-offline-box .atl-offline-save{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #438995;border-radius:12px;padding:8px 12px;background:#103746;color:#f0ece2;font:600 12px/1.4 Manrope,Arial,sans-serif;cursor:pointer;text-align:center;white-space:normal;overflow-wrap:anywhere}\n.atl-offline-box .atl-offline-save:disabled{opacity:.7;cursor:wait}\n.atl-offline-box .atl-offline-status{display:block;color:#bcd0d4;max-width:230px;font:400 11px/1.45 Manrope,Arial,sans-serif;overflow-wrap:anywhere}\n.atl-offline-box:focus-within{outline-offset:3px}\nhtml.atl-unified :is(main,section,article,aside,form,.container,.grid,.atl-brand-row,.atl-menu,.atl-quick,.atl-controls){min-width:0}\nhtml.atl-unified :is(img,video,canvas,iframe){max-width:100%}\nhtml.atl-unified :is(h1,h2,h3,.atl-brand-link,.atl-menu a,.atl-quick a,.atl-offline-status){overflow-wrap:anywhere}\nhtml.atl-unified .atl-language li{display:block;padding:0}\nhtml.atl-unified .atl-language li a{max-width:none;min-height:44px;font-size:13px;display:flex;align-items:center}\nhtml.atl-unified .atl-language summary{min-height:44px;display:flex;align-items:center;justify-content:center}\n@media(max-width:700px){\n  html.atl-unified .atl-brand-row{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px}\n  html.atl-unified .atl-brand-link{flex:1 1 140px;min-width:0;font-size:12px;line-height:1.35}\n  html.atl-unified .atl-brand-link span{min-width:0}\n  html.atl-unified .atl-language{min-width:66px}\n  html.atl-unified .atl-controls:not(:empty){flex:1 1 100%;order:3;justify-content:flex-start;gap:6px}\n  html.atl-unified .atl-offline-box{flex:1 1 100%}\n  html.atl-unified .atl-offline-box .atl-offline-status{max-width:none;flex:1 1 100%}\n  html.atl-unified .atl-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px;gap:5px}\n  html.atl-unified .atl-quick a{display:flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;line-height:1.25;font-size:10px;padding:5px 3px}\n  html.atl-unified .atl-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 6px;padding:6px 8px 10px}\n  html.atl-unified .atl-menu>a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:5px 4px;line-height:1.25}\n  html.atl-unified .atl-menu>a.atl-book{padding:5px 8px}\n  html.atl-unified .atl-footer-shell .atl-footer-links{gap:7px 13px;max-width:100%;min-width:0}\n  html.atl-unified .atl-footer-shell a{padding-block:8px}\n  html.atl-unified :is(input:not([type=checkbox]):not([type=radio]),select,textarea){max-width:100%;min-width:0;font-size:16px!important}\n  html.atl-unified :is(button,.btn,.view-link,.action,.cta){max-width:100%;white-space:normal;overflow-wrap:anywhere}\n  html.atl-unified :is(h1){font-size:clamp(28px,7.8vw,40px)!important;line-height:1.16!important}\n  html.atl-unified :is(h2){font-size:clamp(22px,6.1vw,30px)!important;line-height:1.22!important}\n  html.atl-unified :is(h3){font-size:clamp(17px,4.7vw,22px)!important;line-height:1.3!important}\n  html.atl-catalog .grid>.tour-card .card-body{padding:14px!important}\n  html.atl-booking :is(.form-card,.side-card,.contact-card){min-width:0;max-width:100%;padding-inline:clamp(12px,4vw,20px)!important}\n  html.atl-tour .at-master{padding:20px 12px!important;max-width:100%}\n  html.atl-tour .at-master :is(.at-book,.at-layout>*,.at-language,.at-related>a,.at-date-group){min-width:0;max-width:100%}\n  html.atl-tour .at-master :is(.at-date-row,.at-pair){grid-template-columns:repeat(auto-fit,minmax(min(100%,95px),1fr))!important}\n  html.atl-tour .at-master .at-related{grid-template-columns:minmax(0,1fr)!important}\n  html.atl-tour .at-master .at-book{padding:16px!important}\n  html.atl-price :is(.controls-bar,.field,.rate-note,.ask-box,.ask-box .actions,.tour-box){min-width:0;max-width:100%}\n  html.atl-price .controls-bar{grid-template-columns:repeat(2,minmax(0,1fr))!important}\n  html.atl-price .controls-bar .field:first-child{grid-column:1/-1}\n  html.atl-pocket :is(.phrase-card,.category,.phrase-list,.search-wrap,.search-panel,.subnav){min-width:0;max-width:100%}\n  html.atl-pocket :is(.search-wrap,.subnav,.phrase-actions){flex-wrap:wrap}\n  html.atl-list .menu-section li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:start;gap:8px}\n  html.atl-list .menu-section li a{max-width:none;overflow-wrap:anywhere}\n  html.atl-list .menu-section .dots{display:none}\n  html.atl-list .price{white-space:normal;text-align:end;overflow-wrap:anywhere}\n  html.atl-offers .offer{grid-template-columns:minmax(0,1fr)!important}\n  html.atl-companion :is(.panel,.slot-card,.spot-card,.game-stage-wrap){min-width:0;max-width:100%}\n}\n@media(max-width:350px){\n html.atl-unified .atl-menu{grid-template-columns:repeat(3,minmax(0,1fr))}\n html.atl-price .controls-bar{grid-template-columns:minmax(0,1fr)!important}\n html.atl-unified .atl-quick a{font-size:9px}\n}\n@media(prefers-reduced-motion:reduce){html.atl-unified{scroll-behavior:auto!important}}\n'
+          CLIENT_JS='/* Atlantis guide offline manager: no expensive site-wide precache. */\n(() => {\n  "use strict";\n  const base="/hurghada-vacations/";\n  const box=document.querySelector("[data-atl-offline]");\n  if(!box)return;\n  const button=box.querySelector("button"),status=box.querySelector("[role=status]");\n  const lang=document.documentElement.lang;\n  const messages=ATL_OFFLINE_LABELS[lang]||ATL_OFFLINE_LABELS.en;\n  const show=(index)=>{status.textContent=messages[index];};\n  const supported=("serviceWorker" in navigator)&&window.isSecureContext;\n  if(!supported){button.disabled=true;show(6);return;}\n  let activeJob=null;\n  async function getRegistration(){\n    let r=await navigator.serviceWorker.getRegistration(base);\n    if(!navigator.onLine&&r?.active)return r;\n    try{r=await navigator.serviceWorker.register(base+"service-worker.js",{scope:base});}catch(error){if(!r?.active)throw error;}\n\n    // On an already-installed site, request an update and wait for the installing\n    // worker to activate. The guide remains usable when an update fails offline.\n    if(navigator.onLine)try{await r.update()}catch(_){}\n    const candidate=r.installing||r.waiting;\n    if(candidate&&candidate.state!=="activated"&&candidate.state!=="redundant"){\n      await new Promise(resolve=>{\n        let timer;\n        const done=()=>{clearTimeout(timer);candidate.removeEventListener("statechange",change);resolve();};\n        const change=()=>{if(candidate.state==="activated"||candidate.state==="redundant")done();};\n        candidate.addEventListener("statechange",change);\n        timer=setTimeout(done,30000);change();\n      });\n    }\n    if(r.active)return r;\n    return await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error("Service worker not active")),45000))]);\n  }\n  async function request(mode){\n    const r=await getRegistration();\n    // Use the newly registered active worker, not an old controlling worker.\n    const worker=r.active;\n    if(!worker)throw new Error("No active worker");\n    return await new Promise((resolve,reject)=>{\n      const channel=new MessageChannel();\n      const timer=setTimeout(()=>{channel.port1.close();reject(new Error("Offline preparation timed out"));},300000);\n      channel.port1.onmessage=e=>{\n        if(e.data?.type!=="ATL_GUIDE_RESULT")return;\n        clearTimeout(timer);channel.port1.close();resolve(e.data);\n      };\n      worker.postMessage({type:"ATL_GUIDE_SAVE",mode,lang},[channel.port2]);\n    });\n  }\n  async function save(mode){\n    if(activeJob)return activeJob;\n    button.disabled=true;show(mode==="all"?3:1);\n    activeJob=(async()=>{\n      try{\n        const result=await request(mode);\n        if(!result.ok)show(5);\n        else show(result.all?4:2);\n        box.dataset.state=result.ok?(result.all?"all":"locale"):"error";\n      }catch(error){show(5);box.dataset.state="error";}\n      finally{button.disabled=false;activeJob=null;}\n    })();\n    return activeJob;\n  }\n  button.addEventListener("click",()=>save("all"));\n  // Automatically save only the two guides in the current language.\n  // Full 20-page download requires the visitor\'s explicit action.\n  const start=()=>{if("requestIdleCallback" in window)requestIdleCallback(()=>save("locale"),{timeout:1800});else setTimeout(()=>save("locale"),500);};\n  if(document.readyState==="complete")start();else window.addEventListener("load",start,{once:true});\n})();\n'
+          WORKER_JS='/* Atlantis: offline guide packs, bounded runtime cache and language-aware fallback. */\n"use strict";\nconst VERSION="atlantis-site-quality-v1";\nconst CACHE=VERSION+"-guides", RUNTIME=VERSION+"-runtime";\nconst SCOPE=new URL(self.registration.scope);\nconst LANGS=["en","de","ru","fr","pl","it","es","ar","cs","tr"];\nconst prefix=(l)=>l==="en"?"":l+"/";\nconst url=(p)=>new URL(p,SCOPE).href;\nconst guidePages=(l)=>[prefix(l)+"features/pocket-guide.html",prefix(l)+"hurghada-price-guide.html"];\nconst manifests=(l)=>[prefix(l)+"manifest.webmanifest",prefix(l)+"atlantis-price-guide.webmanifest"];\nconst CORE=["css/atlantis-unified.css","js/atlantis-unified.js","js/atlantis-offline.js","logo.png","features/atlantis-guide-icon.svg","pocket-guide-icon.svg","assets/pwa/pocket-192.png","assets/pwa/pocket-512.png","assets/pwa/price-192.png","assets/pwa/price-512.png"];\nconst ALL=[...CORE,...LANGS.flatMap(l=>[...guidePages(l),...manifests(l)])];\nconst essential=new Set(ALL.map(url));\nconst previous=k=>k==="atlantis-price-guide-v1"||(k.startsWith("atlantis-site-")&&k!==CACHE&&k!==RUNTIME);\nconst valid=u=>u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)&&!u.pathname.includes("/atlantis-assistant/")&&!/\\.(mp4|webm|mov|m4v)$/i.test(u.pathname);\nconst isOK=r=>r&&r.ok&&r.status===200&&r.type!=="opaque"&&!r.redirected;\nfunction canonical(u){const r=new URL(u);r.hash="";r.search="";return r.href}\nasync function fetchTimed(input,ms,cacheMode="no-cache"){\n const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);\n try{return await fetch(input,{cache:cacheMode,signal:controller.signal})}finally{clearTimeout(timer)}\n}\nasync function saveFiles(paths,refresh=false){\n const c=await caches.open(CACHE);let failed=0;\n for(let i=0;i<paths.length;i+=4){\n   await Promise.all(paths.slice(i,i+4).map(async path=>{\n     const key=url(path);\n     try{\n       const found=await c.match(key);\n       if(found&&!refresh)return;\n       const response=await fetchTimed(key,18000,"no-store");\n       if(!isOK(response))throw Error(path);\n       await c.put(key,response);\n     }catch(_){if(!await c.match(key))failed++}\n   }));\n }\n return failed;\n}\nasync function ready(paths){const c=await caches.open(CACHE);return (await Promise.all(paths.map(p=>c.match(url(p))))).every(Boolean)}\nself.addEventListener("install",e=>e.waitUntil((async()=>{\n // Only small shared resources. A failed file does not prevent worker installation.\n await saveFiles(CORE);\n await self.skipWaiting();\n})()));\nself.addEventListener("activate",e=>e.waitUntil((async()=>{\n const c=await caches.open(CACHE);\n // Migrate already-downloaded guide pages and their dependencies, but never copy\n // a large old tour-media cache or the separate Assistant/model cache.\n for(const k of (await caches.keys()).filter(previous)){\n   try{\n     const old=await caches.open(k);\n     for(const request of await old.keys()){\n       const key=canonical(request.url);\n       if(!essential.has(key)||await c.match(key))continue;\n       const saved=await old.match(request);\n       if(saved&&isOK(saved))await c.put(key,saved);\n     }\n     await caches.delete(k);\n   }catch(_){/* Keep the old cache if migration fails. */}\n }\n await self.clients.claim();\n})()));\nlet queued=Promise.resolve();\nconst prepared=new Set();\nself.addEventListener("message",e=>{\n if(e.data?.type!=="ATL_GUIDE_SAVE"||!e.ports?.[0])return;\n const port=e.ports[0],lang=LANGS.includes(e.data.lang)?e.data.lang:"en";\n const mode=e.data.mode==="all"?"all":"locale";\n const paths=mode==="all"?ALL:[...CORE,...guidePages(lang),...manifests(lang)];\n const job=async()=>{\n   try{\n     // Refresh explicitly downloaded packs. Automatic preparation fills only missing files.\n     if(mode==="all"){\n       await saveFiles(paths,true);\n       if(await ready(ALL))for(const l of LANGS)prepared.add(l);\n     }else{\n       await saveFiles(CORE);\n       await saveFiles([...guidePages(lang),...manifests(lang)],!prepared.has(lang));\n       if(await ready(paths))prepared.add(lang);\n     }\n     port.postMessage({type:"ATL_GUIDE_RESULT",ok:await ready(paths),all:await ready(ALL)});\n   }catch(_){port.postMessage({type:"ATL_GUIDE_RESULT",ok:false,all:false})}\n };\n queued=queued.catch(()=>{}).then(job);\n e.waitUntil(queued);\n});\nasync function cached(request,key){\n const permanent=await caches.open(CACHE);\n if(essential.has(key)){\n   const hit=await permanent.match(key);if(hit)return hit;\n   for(const k of (await caches.keys()).filter(previous)){\n     const old=await caches.open(k),hit=await old.match(key,{ignoreSearch:true});if(hit)return hit;\n   }\n }\n const runtime=await caches.open(RUNTIME);\n return await runtime.match(request)|| (request.mode==="navigate"?await runtime.match(key):undefined);\n}\nlet trimQueue=Promise.resolve();\nasync function retain(request,key,response){\n if(!isOK(response))return;\n if(essential.has(key)&&!new URL(request.url).search){\n   await (await caches.open(CACHE)).put(key,response.clone());return;\n }\n const u=new URL(request.url),dest=request.destination;\n // Never cache full-resolution media files automatically: only guide assets,\n // code, documents/manifest and small images (up to 1 MiB with known size).\n if(dest==="image"||/\\.(png|jpe?g|webp|gif|avif)$/i.test(u.pathname)){\n   const bytes=Number(response.headers.get("Content-Length"));\n   if(!Number.isFinite(bytes)||bytes<=0||bytes>1048576)return;\n }\n const c=await caches.open(RUNTIME);\n await c.put(request,response.clone());\n trimQueue=trimQueue.catch(()=>{}).then(async()=>{\n   const keys=await c.keys();for(let i=0;i<keys.length-90;i++)await c.delete(keys[i]);\n });\n await trimQueue;\n}\nfunction fallback(u){\n const p=u.pathname.slice(SCOPE.pathname.length),lang=LANGS.includes(p.split("/")[0])?p.split("/")[0]:"en";\n const labels=ATL_OFFLINE_LABELS[lang]||ATL_OFFLINE_LABELS.en;\n const html=\'<!doctype html><html lang="\'+lang+\'" dir="\'+(lang==="ar"?"rtl":"ltr")+\'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlantis · \'+labels[7]+\'</title><style>body{margin:0;padding:30px 20px;background:#061c29;color:#f0ece2;font:16px/1.7 system-ui}main{max-width:600px;margin:10vh auto}a{display:block;background:#103746;color:#e1bc78;padding:14px;border-radius:10px;margin:10px 0}h1{font-size:30px}</style><main><strong>Atlantis Tours and Experiences</strong><h1>\'+labels[7]+\'</h1><p>\'+labels[10]+\'</p><a href="\'+url(guidePages(lang)[0])+\'">\'+labels[8]+\'</a><a href="\'+url(guidePages(lang)[1])+\'">\'+labels[9]+\'</a></main></html>\';\n return new Response(html,{status:503,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}});\n}\nself.addEventListener("fetch",e=>{\n const r=e.request,u=new URL(r.url);\n if(r.method!=="GET"||!valid(u)||r.headers.has("Range"))return;\n const isNav=r.mode==="navigate";\n const isCode=/\\.(html|js|css|webmanifest)$/i.test(u.pathname);\n if(!isNav&&!isCode&&!["document","script","style","image","manifest","font"].includes(r.destination))return;\n const key=canonical(r.url);\n e.respondWith((async()=>{\n   const old=await cached(r,key);\n   try{\n     const response=await fetchTimed(r,old?4500:18000,isNav||isCode?"no-store":"no-cache");\n     if(response.status>=500&&old)return old;\n     if(isOK(response)){\n       try{await retain(r,key,response)}catch(_){/* quota must not block navigation */}\n     }\n     return response;\n   }catch(_){\n     if(old)return old;\n     return isNav?fallback(u):Response.error();\n   }\n })());\n});\n'
+          from pathlib import Path
+          import re,json,ctypes as C
+          from lxml import html
+          from html import escape
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          PREFIX="/hurghada-vacations/"
+          LABELS={row.split("|")[0]:row.split("|")[1:] for row in LABEL_PSV.splitlines() if row.strip()}
+          assert set(LABELS)==set(LANGS) and all(len(x)==13 for x in LABELS.values())
+          def req(ok,msg):
+              if not ok:raise SystemExit(msg)
+          def read(p):return Path(p).read_text(encoding="utf-8-sig")
+          def write(p,s):
+              p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_text("\n".join(x.rstrip() for x in s.splitlines())+"\n",encoding="utf-8")
+          def rel(l,p):return ("" if l=="en" else l+"/")+p
+          def route(l,p):return PREFIX+rel(l,p)
+          def j(x):return json.dumps(x,ensure_ascii=False,separators=(",",":"))
+          MARK="/* ATLANTIS QUALITY V1 — mobile sizing and offline controls. */"
+          db=Path("js/tours-data.js").read_bytes()
+          tourmark=json.loads(read("js/atlantis-tour-localized-v2.json"))
+          req(tourmark["tours"]==49 and tourmark["localizedPages"]==441,"Run the existing tour localization workflow first.")
+          # Render existing artwork; preserve both original vector files.
+          def render_icons():
+              cairo=C.CDLL("libcairo.so.2");rsvg=C.CDLL("librsvg-2.so.2");gobj=C.CDLL("libgobject-2.0.so.0")
+              class Rect(C.Structure):_fields_=[("x",C.c_double),("y",C.c_double),("width",C.c_double),("height",C.c_double)]
+              cairo.cairo_image_surface_create.argtypes=[C.c_int,C.c_int,C.c_int];cairo.cairo_image_surface_create.restype=C.c_void_p
+              cairo.cairo_create.argtypes=[C.c_void_p];cairo.cairo_create.restype=C.c_void_p
+              cairo.cairo_destroy.argtypes=[C.c_void_p];cairo.cairo_surface_destroy.argtypes=[C.c_void_p]
+              cairo.cairo_surface_write_to_png.argtypes=[C.c_void_p,C.c_char_p];cairo.cairo_surface_write_to_png.restype=C.c_int
+              rsvg.rsvg_handle_new_from_file.argtypes=[C.c_char_p,C.c_void_p];rsvg.rsvg_handle_new_from_file.restype=C.c_void_p
+              rsvg.rsvg_handle_render_document.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(Rect),C.c_void_p];rsvg.rsvg_handle_render_document.restype=C.c_int
+              gobj.g_object_unref.argtypes=[C.c_void_p]
+              Path("assets/pwa").mkdir(parents=True,exist_ok=True)
+              for kind,svg in [("pocket","pocket-guide-icon.svg"),("price","features/atlantis-guide-icon.svg")]:
+                  req(Path(svg).is_file() and Path(svg).stat().st_size>0,"Original SVG missing: "+svg)
+                  handle=rsvg.rsvg_handle_new_from_file(str(Path(svg).resolve()).encode(),None)
+                  req(bool(handle),"Could not read SVG "+svg)
+                  try:
+                      for size in (192,512):
+                          surf=cairo.cairo_image_surface_create(0,size,size)
+                          ctx=cairo.cairo_create(surf)
+                          try:
+                              req(rsvg.rsvg_handle_render_document(handle,ctx,C.byref(Rect(0,0,size,size)),None)==1,"Could not render SVG "+svg)
+                              req(cairo.cairo_surface_write_to_png(surf,f"assets/pwa/{kind}-{size}.png".encode())==0,"Could not write icon")
+                          finally:cairo.cairo_destroy(ctx);cairo.cairo_surface_destroy(surf)
+                  finally:gobj.g_object_unref(handle)
+          def make_manifest(l,kind):
+              if kind=="pocket":target="features/pocket-guide.html";source="pocket-guide-icon.svg";label=LABELS[l][11];name="manifest.webmanifest";theme="#071e2c"
+              else:target="hurghada-price-guide.html";source="features/atlantis-guide-icon.svg";label=LABELS[l][12];name="atlantis-price-guide.webmanifest";theme="#071b2c"
+              # Root IDs are equivalent to the former relative IDs. Each localized app
+              # has a stable identity and opens the selected guide/language directly.
+              data={"id":route(l,target),"name":"Atlantis · "+label,"short_name":label,"lang":l,"dir":"rtl" if l=="ar" else "ltr","start_url":route(l,target),"scope":PREFIX,"display":"standalone","background_color":theme,"theme_color":theme,"icons":[{"src":PREFIX+f"assets/pwa/{kind}-{n}.png","sizes":f"{n}x{n}","type":"image/png","purpose":"any"} for n in (192,512)]+[{"src":PREFIX+source,"sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+              write(rel(l,name),json.dumps(data,ensure_ascii=False,indent=2))
+              return route(l,name)
+          def patch_guide(p,l,manifest):
+              src=read(p);doc=html.fromstring(src)
+              req(doc.get("lang")==l,"Wrong guide lang: "+p)
+              req(len(doc.xpath('//link[@rel="manifest"]'))==1,"Missing/duplicate manifest: "+p)
+              req(len(doc.xpath('//*[@data-atl-controls]'))==1,"Missing guide header: "+p)
+              # HTML is preserved byte-for-byte apart from the manifest and small new controls.
+              src,n=re.subn(r'<link\b(?=[^>]*\brel=["\']manifest["\'])[^>]*>',lambda _:f'<link rel="manifest" href="{manifest}">',src,count=1,flags=re.I)
+              req(n==1,"Manifest markup not recognized: "+p)
+              if "data-atl-offline=" not in src:
+                  label=escape(LABELS[l][0]);status=escape(LABELS[l][1])
+                  box=f'<div class="atl-offline-box" data-atl-offline="1"><button type="button" class="atl-offline-save" id="atlOfflineSave">{label}</button><span class="atl-offline-status" role="status" id="atlOfflineStatus" aria-live="polite">{status}</span></div>'
+                  src,n=re.subn(r'(<div\b[^>]*\bdata-atl-controls=["\'][^"\']*["\'][^>]*>)',lambda m:m[0]+box,src,count=1)
+                  req(n==1,"Guide header slot not recognized: "+p)
+                  src,n=re.subn(r'</body>',lambda _:'<script src="'+PREFIX+'js/atlantis-offline.js" defer></script>\n</body>',src,count=1,flags=re.I)
+                  req(n==1,"No body end: "+p)
+              # Existing native install controls, phrase data and price data remain intact.
+              if src+"\n"!=read(p):write(p,src)
+          render_icons()
+          for l in LANGS:
+              for kind,target in [("pocket","features/pocket-guide.html"),("price","hurghada-price-guide.html")]:
+                  patch_guide(rel(l,target),l,make_manifest(l,kind))
+          # A catalog must not offer installing an unrelated Pocket Guide.
+          for l in LANGS:
+              p=rel(l,"all-tours.html");s=read(p)
+              fixed=re.sub(r'<link\b(?=[^>]*\brel=["\']manifest["\'])[^>]*>','',s,flags=re.I)
+              if fixed!=s:write(p,fixed)
+          # The English URL should render English even if the user's last language was different.
+          # Other locale homepages are already pinned to their declared language.
+          p="index.html";s=read(p)
+          if "applyLanguage(savedLang);" in s:
+              s=s.replace("applyLanguage(savedLang);",'applyLanguage("en");',1);write(p,s)
+          css=read("css/atlantis-unified.css")
+          if MARK in css:css=css.split(MARK,1)[0].rstrip()
+          write("css/atlantis-unified.css",css.rstrip()+"\n\n"+MOBILE_CSS)
+          write("js/atlantis-offline.js","const ATL_OFFLINE_LABELS="+j(LABELS)+";\n"+CLIENT_JS)
+          write("service-worker.js","const ATL_OFFLINE_LABELS="+j(LABELS)+";\n"+WORKER_JS)
+          req(Path("js/tours-data.js").read_bytes()==db,"Tour prices or content changed unexpectedly")
+          print("Prepared 20 localized install manifests, 4 PNGs from existing icons, 20 guide controls, mobile CSS and a bounded service worker; preserved all 49 tour database records.")
+          ATL_QUALITY_PY
+      - name: Verify manifests, icons and unchanged guide price and phrase data
+        shell: bash
+        run: |
+          python3 - <<'ATL_QUALITY_CHECK'
+          from pathlib import Path
+          from lxml import html
+          import json,re,struct,subprocess,hashlib
+          PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          def rel(l,p):return ("" if l=="en" else l+"/")+p
+          def req(ok,msg):
+              if not ok:raise SystemExit(msg)
+          def old(p):
+              r=subprocess.run(["git","show","HEAD:"+p],capture_output=True)
+              return r.stdout if r.returncode==0 else b""
+          for l in LANGS:
+              for target,manifest,kind in [("features/pocket-guide.html","manifest.webmanifest","pocket"),("hurghada-price-guide.html","atlantis-price-guide.webmanifest","price")]:
+                  path=rel(l,target);m=rel(l,manifest)
+                  d=html.fromstring(Path(path).read_bytes());v=json.loads(Path(m).read_text())
+                  req(d.get("lang")==l,"Guide language changed: "+path)
+                  req(d.xpath('//link[@rel="manifest"]/@href')==[PREFIX+m],"Manifest href incorrect: "+path)
+                  req(v["lang"]==l and v["start_url"]==v["id"]==PREFIX+path and v["scope"]==PREFIX,"App opens wrong locale: "+path)
+                  req(len(d.xpath('//*[@id="atlOfflineSave"]'))==1 and len(d.xpath('//*[@id="atlOfflineStatus"]'))==1,"Missing offline control")
+                  req(d.xpath('//script[contains(@src,"atlantis-offline.js")]/@src')==[PREFIX+"js/atlantis-offline.js"],"Offline script missing")
+                  orig=old(path)
+                  if orig:
+                      before=html.fromstring(orig)
+                      # All original inline scripts, translation and price tables stay byte-for-byte unchanged.
+                      req([x.text for x in d.xpath('//script[not(@src)]')]==[x.text for x in before.xpath('//script[not(@src)]')],"Guide content/JS unexpectedly changed: "+path)
+                      req([x.text_content() for x in d.xpath('//table')] == [x.text_content() for x in before.xpath('//table')],"Published price table changed: "+path)
+                  req(v["icons"][0]["sizes"]=="192x192" and v["icons"][1]["sizes"]=="512x512","Required icon dimensions missing")
+                  for icon in v["icons"]:
+                      f=Path(icon["src"].removeprefix(PREFIX));req(f.is_file() and f.stat().st_size>0,"Missing install icon")
+                      if icon["type"]=="image/png":
+                          raw=f.read_bytes()
+                          req(raw[:8]==b"\x89PNG\r\n\x1a\n","Not PNG")
+                          size=int(icon["sizes"].split("x")[0])
+                          req(struct.unpack(">II",raw[16:24])==(size,size),"Invalid PNG dimensions")
+              req(not html.fromstring(Path(rel(l,"all-tours.html")).read_bytes()).xpath('//link[@rel="manifest"]'),"Catalog has misleading guide install manifest")
+          for p in ["js/tours-data.js","js/tour-master.js","js/atlantis-companion.js","sitemap.xml"]:
+              req(not old(p) or old(p)==Path(p).read_bytes(),"Unrelated project file modified: "+p)
+          for path in ["js/atlantis-offline.js","service-worker.js"]:
+              subprocess.run(["node","--check",path],check=True)
+          print("PASS: 20 correct language-specific PWA manifests, 4 correct PNG sizes, unchanged Pocket Guide scripts/prices, 49 unchanged tours and unchanged sitemap.")
+          ATL_QUALITY_CHECK
+      - name: Validate existing HTML links, SEO and JavaScript throughout site
+        shell: bash
+        run: |
+          python3 - <<'ATL_SITE_CHECK'
+          from pathlib import Path
+          from lxml import html
+          from urllib.parse import urljoin, urlsplit, unquote
+          import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          def path(l,key):return ("" if l=="en" else l+"/")+key
+          def parse(p):return html.fromstring(Path(p).read_bytes())
+          def require(ok,message):
+              if not ok:raise SystemExit(message)
+          def db_json(text):return json.loads(re.search(r"\[.*\]",text,re.S).group())
+          db=db_json(Path("js/tours-data.js").read_text())
+          actual={"tours/"+p.name for p in Path("tours").glob("*.html")}
+          require(len(db)==len(actual)==len({x["id"] for x in db})==len({x["href"] for x in db}),"Tour database is not unique or does not match actual pages")
+          require({x["href"] for x in db}==actual,"Tour database hrefs differ from actual tour pages")
+          # Compare against original committed numeric prices and price qualifiers where available.
+          original=subprocess.run(["git","show","HEAD:js/tours-data.js"],capture_output=True,text=True)
+          if original.returncode==0:
+              before={x["id"]:x for x in db_json(original.stdout)}
+              for x in db:
+                  if x["id"] in before:
+                      for k in ("price","from","fromPrice"):
+                          require(x.get(k)==before[x["id"]].get(k),f"Existing price changed: {x['id']} {k}")
+          for l in LANGS:
+              for key in FAMILIES:
+                  p=path(l,key);d=parse(p)
+                  require(d.get("lang")==l,"Wrong language: "+p)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Bad canonical: "+p)
+                  alternates=set(d.xpath('//link[@rel="alternate"]/@hreflang'))
+                  require(set(LANGS).issubset(alternates),"Missing language alternates: "+p)
+                  if key!="index.html":
+                      require(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Duplicate or missing unified navigation: "+p)
+              d=parse(path(l,"all-tours.html"))
+              require(len(d.xpath('//*[@id="tourGrid"]/article'))==len(db),"Catalog cards missing: "+l)
+              d=parse(path(l,"booking.html"))
+              opts=d.xpath('//*[@id="tour"]/option[@data-atl-tour]')
+              require(len(opts)==len(db) and {o.get('data-atl-tour') for o in opts}=={x["id"] for x in db},"Booking tour options missing: "+l)
+              require(all(json.loads(o.get("data-aliases")) for o in opts),"Missing booking aliases: "+l)
+              d=parse(path(l,"price-list.html"))
+              require(len(d.xpath('//section[contains(@class,"menu-section")]//li'))==len(db),"Price list items missing: "+l)
+              require({a.get("data-tour-id") for a in d.xpath('//a[@data-tour-id]')}=={x["id"] for x in db},"Price List has wrong items: "+l)
+              d=parse(path(l,"offers.html"))
+              script=next((e.text for e in d.xpath('//script[not(@src)]') if "const ATL_PACKAGES=" in (e.text or "")),None)
+              require(script and len(json.loads(re.search(r'const ATL_PACKAGES=(.*?);\n',script).group(1)))==8,"Offer package list invalid: "+l)
+          require("const PAGE_LANG =" in Path("hurghada-price-guide.html").read_text(),"English Price Guide still legacy")
+          require(not re.search(r'getElementById\("lang(?:FR|EN)"\)\.classList',Path("fr/features/pocket-guide.html").read_text()),"French Pocket Guide missing null check")
+          # Companion pages: static metadata, complete switcher, correct locale links, assets.
+          locale_source=Path("js/atlantis-companion-locales.js").read_text()
+          companion=json.loads(re.search(r"const ATL_COMPANION_I18N=(.*);",locale_source).group(1))
+          require(set(companion)==set(LANGS),"Missing companion locale")
+          for l in LANGS:
+              p=path(l,"atlantis-companion.html");d=parse(p);data=companion[l]
+              require(set(data)==set(companion["en"]),"Incomplete companion dictionary: "+l)
+              require([q["ans"] for q in data["quiz"]]==[1,0,1,0],"Quiz answers changed: "+l)
+              require(len(data["spots"])==5 and len(data["packItems"])==5 and [len(data["options"][s]) for s in ["morning","afternoon","evening"]]==[6,6,5],"Companion data incomplete: "+l)
+              require(d.get("dir")==("rtl" if l=="ar" else "ltr"),"Wrong companion direction: "+l)
+              require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
+              require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
+              for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
+                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+              h=parse(path(l,"index.html"))
+              require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
+              require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
+          
+          # Validate the published sitemap, all internal file references, unique IDs and syntax.
+          xml=ET.parse("sitemap.xml");urls={e.text for e in xml.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          require(all(BASE+path(l,f) in urls for l in LANGS for f in FAMILIES),"Sitemap missing translated pages")
+          checked=0;js_count=0;errors=[]
+          with tempfile.TemporaryDirectory() as td:
+              scriptfile=Path(td)/"check.js"
+              for p in sorted(ROOT.rglob("*.html")):
+                  if ".git" in p.parts:continue
+                  name=p.relative_to(ROOT).as_posix()
+                  # Search Console verification is plain text, not a web page.
+                  if re.fullmatch(r"google[0-9a-f]+\.html",name):continue
+                  d=parse(p);checked+=1
+                  ids=d.xpath('//*[@id]/@id')
+                  if len(ids)!=len(set(ids)):errors.append(f"Duplicate ID in {name}")
+                  base=BASE+name
+                  if d.xpath('//base/@href'):base=urljoin(base,d.xpath('//base/@href')[0])
+                  for e in d.xpath('//*[@href or @src]'):
+                      v=e.get("src") if e.get("src") is not None else e.get("href")
+                      if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
+                      u=urlsplit(urljoin(base,v))
+                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
+                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if not target or target.endswith("/"):target+="index.html"
+                      if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
+                  for i,e in enumerate(d.xpath('//script[not(@src)]')):
+                      typ=e.get("type")
+                      if typ and typ.lower() not in ("text/javascript","application/javascript","module"):continue
+                      scriptfile.write_text(e.text or "",encoding="utf-8")
+                      res=subprocess.run(["node","--check",str(scriptfile)],capture_output=True,text=True)
+                      if res.returncode:errors.append(f"JavaScript syntax: {name}, script {i}: {res.stderr[-200:]}")
+                      js_count+=1
+              for f in ["js/main.js","js/tours-data.js","js/atlantis-catalog-locales.js","js/atlantis-unified.js","service-worker.js","js/atlantis-companion-locales.js","js/atlantis-companion.js"]:
+                  res=subprocess.run(["node","--check",f],capture_output=True,text=True)
+                  if res.returncode:errors.append("JavaScript syntax: "+f)
+                  js_count+=1
+          require(not errors,"\n".join(errors[:30]))
+          print(f"PASS: {checked} HTML files, {len(urls)} sitemap URLs, {js_count} JavaScript syntax checks, 10 languages, {len(db)} real tours, booking/catalog/price-list agreement. No broken static file links or duplicate IDs.")
+          ATL_SITE_CHECK
+      - name: Test bounded offline cache and language packs
+        shell: bash
+        run: |
+          node - <<'ATL_CACHE_TEST'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert');
+          const base='https://travel-egypt.github.io/hurghada-vacations/';
+          const src=fs.readFileSync("service-worker.js","utf8");
+          const data=new Map(),handlers={},network=[],deletions=[];
+          let online=true;
+          class MockCache{
+            constructor(){this.m=new Map()}
+            key(r){return typeof r==='string'?r:r.url}
+            async put(r,v){this.m.set(this.key(r),v.clone())}
+            async match(r,opts){let key=this.key(r);if(opts?.ignoreSearch)key=key.split('?')[0];const z=this.m.get(key);return z?.clone()}
+            async keys(){return [...this.m.keys()].map(url=>({url}))}
+            async delete(r){return this.m.delete(this.key(r))}
+          }
+          const caches={async open(k){if(!data.has(k))data.set(k,new MockCache());return data.get(k)},async keys(){return [...data.keys()]},async delete(k){deletions.push(k);return data.delete(k)}};
+          const self={registration:{scope:base},addEventListener(k,f){handlers[k]=f},async skipWaiting(){},clients:{async claim(){}}};
+          const networkFetch=async r=>{
+            if(!online)throw Error("no network");
+            const u=typeof r==="string"?r:r.url;network.push(u);
+            return new Response("content:"+u,{status:200,headers:{"Content-Type":"text/plain","Content-Length":"64"}});
+          };
+          vm.runInNewContext(src,{self,caches,URL,Response,AbortController,setTimeout,clearTimeout,console,fetch:networkFetch,Promise,Set});
+          const event=async(type,more={})=>{let promise;handlers[type]({waitUntil(p){promise=p},...more});return await promise};
+          async function save(lang,mode){
+           let reply;
+           await event('message',{data:{type:"ATL_GUIDE_SAVE",lang,mode},ports:[{postMessage(x){reply=x}}]});
+           assert(reply);return reply;
+          }
+          async function req(path,destination="document",mode="navigate"){
+           let promise;
+           handlers.fetch({request:{url:base+path,method:"GET",headers:new Headers(),destination,mode},respondWith(p){promise=p}});
+           return promise?await promise:undefined;
+          }
+          (async()=>{
+           // Old guide cache and Assistant model data must survive appropriately.
+           const legacy=await caches.open("atlantis-site-tours-v2");
+           await legacy.put(base+"ru/hurghada-price-guide.html",new Response("old russian"));
+           await legacy.put(base+"assets/videos/a.mp4",new Response("old media"));
+           const assistant=await caches.open("atlantis-assistant-model-test");
+           await assistant.put(base+"atlantis-assistant/model.bin",new Response("model"));
+           await event("install");
+           assert.equal(network.filter(x=>/pocket-guide\.html|hurghada-price-guide\.html/.test(x)).length,0);
+           assert.equal(network.length,10);
+           await event("activate");
+           assert((await caches.keys()).includes("atlantis-assistant-model-test"));
+           assert(!deletions.includes("atlantis-assistant-model-test"));
+           const p=await caches.open("atlantis-site-quality-v1-guides");
+           assert(await p.match(base+"ru/hurghada-price-guide.html"));
+           assert(!await p.match(base+"assets/videos/a.mp4"));
+           const n=network.length;
+           let result=await save("fr","locale");assert(result.ok&&!result.all);
+           assert(network.slice(n).filter(x=>/pocket-guide\.html|hurghada-price-guide\.html/.test(x)).every(x=>x.includes("/fr/")));
+           assert(await p.match(base+"fr/features/pocket-guide.html"));
+           assert(await p.match(base+"fr/hurghada-price-guide.html"));
+           assert(!await p.match(base+"de/features/pocket-guide.html"));
+           result=await save("fr","all");assert(result.ok&&result.all);
+           const langs="en de ru fr pl it es ar cs tr".split(" ");
+           online=false;
+           for(const l of langs){
+             const p=l==="en"?"":l+"/";
+             for(const k of ["features/pocket-guide.html","hurghada-price-guide.html","manifest.webmanifest","atlantis-price-guide.webmanifest"]){
+               const response=await req(p+k+(k.endsWith(".html")?"?test=1":""),k.endsWith(".html")?"document":"manifest",k.endsWith(".html")?"navigate":"cors");
+               assert.equal(response.status,200);assert((await response.text()).includes(p+k));
+             }
+           }
+           assert.equal((await req("ar/tours/unknown.html")).status,503);
+           assert((await (await req("ar/tours/unknown.html")).text()).includes('dir="rtl"'));
+           assert.equal(await req("assets/videos/Orange.mp4","video","cors"),undefined);
+           assert.equal(await req("atlantis-assistant/model.bin","script","cors"),undefined);
+           // Ensure the runtime cache remains bounded and never stores a video.
+           online=true;
+           for(let i=0;i<110;i++)await req("tours/test-"+i+".html");
+           const runtime=await caches.open("atlantis-site-quality-v1-runtime");
+           assert((await runtime.keys()).length<=90);
+           assert((await p.keys()).length>=50);
+           console.log("PASS: small install, old guide migration, current-language auto save, 10-language full download, 40 offline page/manifest requests, language-aware fallback, 90-entry runtime limit and untouched Assistant/video handling.");
+          })().catch(e=>{console.error(e);process.exit(1)});
+          ATL_CACHE_TEST
+      - name: Open both guides offline in real Chromium and audit responsive pages
+        shell: bash
+        run: |
+          python3 - <<'ATL_BROWSER_TEST'
+          from pathlib import Path
+          import asyncio,threading,http.server,re,json,os,sys
+          from urllib.parse import unquote,urlsplit
+          from playwright.async_api import async_playwright
+          ROOT=Path.cwd()
+          REPORT=Path(os.environ.get("ATL_AUDIT_REPORT","atlantis-quality-report"))
+          REPORT.mkdir(parents=True,exist_ok=True)
+          PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html","tours/orange-bay.html","tours/daily-diving.html"]
+          def rel(l,p):return ("" if l=="en" else l+"/")+p
+          class Handler(http.server.SimpleHTTPRequestHandler):
+              def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT),**kwargs)
+              def log_message(self,*args):pass
+              def do_GET(self):
+                  try:
+                      p=urlsplit(self.path).path
+                      if not p.startswith(PREFIX):self.send_error(404);return
+                      f=ROOT/unquote(p[len(PREFIX):]);f=f/"index.html" if f.is_dir() else f
+                      if not f.is_relative_to(ROOT):self.send_error(403);return
+                      if getattr(self.server,"offline",False):self.send_error(503);return
+                      # Serve an origin-correct local mirror; no changes are written to the site.
+                      if f.is_file() and f.suffix in (".html",".js",".css",".webmanifest"):
+                          data=f.read_bytes().replace(b"https://travel-egypt.github.io",("http://127.0.0.1:"+str(self.server.server_port)).encode())
+                          self.send_response(200);self.send_header("Content-Type",self.guess_type(str(f))+"; charset=utf-8");self.send_header("Content-Length",str(len(data)));self.end_headers();self.wfile.write(data)
+                      else:
+                          self.path="/"+self.path[len(PREFIX):];super().do_GET()
+                  except (BrokenPipeError,ConnectionResetError):pass
+          class Server(http.server.ThreadingHTTPServer):
+              daemon_threads=True
+              def handle_error(self,*args):pass
+          server=Server(("127.0.0.1",0),Handler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          BASE="http://127.0.0.1:"+str(server.server_port)+PREFIX
+          
+          async def route_files(route):
+              url=route.request.url
+              if not url.startswith(BASE) or re.search(r"\.(mp4|webm|mov)(\?|$)",url,re.I):
+                  await route.abort()
+              else:await route.continue_()
+          
+          async def test_offline(browser):
+              ctx=await browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,device_scale_factor=1)
+              await ctx.route("**/*",route_files)
+              page=await ctx.new_page()
+              errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+              try:
+                  res=await page.goto(BASE+"fr/features/pocket-guide.html",wait_until="load",timeout=60000)
+                  assert res and res.status==200
+                  await page.wait_for_function("document.querySelector('[data-atl-offline]')?.dataset.state === 'locale' || document.querySelector('[data-atl-offline]')?.dataset.state === 'all'",timeout=90000)
+                  keys=await page.evaluate("""async()=>{let c=await caches.open('atlantis-site-quality-v1-guides');return (await c.keys()).map(k=>new URL(k.url).pathname)}""")
+                  assert PREFIX+"fr/features/pocket-guide.html" in keys and PREFIX+"fr/hurghada-price-guide.html" in keys
+                  assert PREFIX+"de/features/pocket-guide.html" not in keys,"Fresh install downloaded unrelated languages before user requested them"
+                  await page.locator("#atlOfflineSave").click(timeout=15000)
+                  await page.wait_for_function("document.querySelector('[data-atl-offline]')?.dataset.state === 'all'",timeout=180000)
+                  assert await page.evaluate("Boolean(navigator.serviceWorker.controller)"),"Service worker did not take control"
+                  # Disconnect the browser and the mirror server: no page can use network fallback.
+                  server.offline=True;await ctx.set_offline(True)
+                  for l in LANGS:
+                      path=rel(l,"features/pocket-guide.html")
+                      res=await page.goto(BASE+path+"?offline-test=1",wait_until="domcontentloaded",timeout=30000)
+                      assert res and res.status==200, "Pocket cache missing: "+l
+                      assert await page.locator("html").get_attribute("lang")==l
+                      await page.wait_for_selector("#phraseList .phrase-card",timeout=10000)
+                      await page.locator("#searchInput").fill("zzzzatlnotfound99999")
+                      assert await page.locator("#phraseList .empty").count()==1,"Pocket search failed offline: "+l
+                      path=rel(l,"hurghada-price-guide.html")
+                      res=await page.goto(BASE+path+"?offline-test=1",wait_until="domcontentloaded",timeout=30000)
+                      assert res and res.status==200,"Price Guide cache missing: "+l
+                      assert await page.locator("html").get_attribute("lang")==l
+                      assert await page.locator("tbody tr[data-row]:not([hidden])").count()>0
+                      await page.locator("#priceSearch").fill("zzzzatlnotfound99999")
+                      assert await page.locator("tbody tr[data-row]:not([hidden])").count()==0,"Price search failed offline: "+l
+                      assert await page.locator("#noResults").is_visible(),"Empty results not shown offline: "+l
+                      print("PASS real offline search and guide rendering:",l,flush=True)
+                  assert not errors,"Guide JavaScript errors: "+str(errors[:8])
+                  await page.goto(BASE+"ar/tours/never-downloaded.html",wait_until="domcontentloaded",timeout=30000)
+                  assert await page.locator("html").get_attribute("lang")=="ar", "Wrong offline fallback language"
+                  print("PASS real browser: 20 guide pages and both searches offline; no uncaught guide JS errors.",flush=True)
+              finally:
+                  server.offline=False
+                  await ctx.set_offline(False)
+                  await ctx.close()
+          
+          async def audit_layouts(browser):
+              q=asyncio.Queue()
+              for l in LANGS:
+                  for p in FAMILIES:await q.put((l,p,360))
+              for width in [320,390,1280]:
+                  for l in ["en","de","ar"]:
+                      for p in ["index.html","all-tours.html","booking.html","features/pocket-guide.html","hurghada-price-guide.html","tours/orange-bay.html"]:await q.put((l,p,width))
+              results=[]
+              async def task():
+                  while not q.empty():
+                      try:l,k,w=q.get_nowait()
+                      except asyncio.QueueEmpty:break
+                      ctx=await browser.new_context(viewport={"width":w,"height":800},device_scale_factor=1,is_mobile=w<700,has_touch=w<700,service_workers="block")
+                      await ctx.route("**/*",route_files)
+                      page=await ctx.new_page()
+                      err=[];broken=[]
+                      page.on("pageerror",lambda e:err.append(str(e)))
+                      page.on("response",lambda r:broken.append([r.status,r.url]) if r.status>=400 and r.url.startswith(BASE) else None)
+                      try:
+                          res=await page.goto(BASE+rel(l,k),wait_until="domcontentloaded",timeout=25000)
+                          await page.wait_for_timeout(220)
+                          d=await page.evaluate("""() => {
+                              const doc=document.documentElement,vw=doc.clientWidth,scroll=Math.max(doc.scrollWidth,document.body.scrollWidth);
+                              return {lang:doc.lang,viewport:vw,scroll,overflow:scroll-vw,main:!!document.querySelector('main'),title:document.title,
+                              overs:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>0&&r.height>0&&c.display!=='none'&&c.visibility!=='hidden'&&c.position!=='fixed'&&(r.right>vw+3||r.left<-3)}).slice(0,6).map(e=>({tag:e.tagName,id:e.id,class:typeof e.className==='string'?e.className:''}))};
+                          }""")
+                          result={"path":rel(l,k),"width":w,"status":res.status if res else None,"jsErrors":err[:6],"httpErrors":broken[:6],**d}
+                          results.append(result)
+                          if (l,k,w) in [("en","index.html",390),("ar","booking.html",390),("de","tours/orange-bay.html",390),("en","features/pocket-guide.html",390)]:
+                              try:await page.screenshot(path=str(REPORT/(l+"-"+Path(k).stem+"-"+str(w)+".png")),timeout=10000)
+                              except Exception:pass
+                      except Exception as e:results.append({"path":rel(l,k),"width":w,"fatal":str(e)[:400]})
+                      finally:await ctx.close()
+                      if len(results)%25==0:print("Layout samples checked:",len(results),flush=True)
+              await asyncio.gather(*(task() for _ in range(4)))
+              (REPORT/"layout-results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
+              flags=[x for x in results if x.get("fatal") or x.get("overflow",0)>3 or x.get("jsErrors") or x.get("httpErrors")]
+              for x in flags[:30]:print("::warning::Layout audit review: "+x["path"]+" at "+str(x["width"])+"px; overflow "+str(x.get("overflow"))+"; JS errors "+str(x.get("jsErrors",[]))[:150])
+              print(f"Layout checks: {len(results)}, review flags: {len(flags)}. Detailed audit is attached. External weather, font and video requests were blocked to make the local test repeatable.",flush=True)
+          async def main():
+              async with async_playwright() as p:
+                  options={"headless":True,"args":["--no-sandbox","--disable-dev-shm-usage"]}
+                  if os.getenv("ATL_CHROMIUM_PATH"):options["executable_path"]=os.environ["ATL_CHROMIUM_PATH"]
+                  browser=await p.chromium.launch(**options)
+                  try:
+                      await test_offline(browser)
+                      await audit_layouts(browser)
+                  finally:await browser.close()
+          asyncio.run(main())
+          ATL_BROWSER_TEST
+      - name: Upload responsive audit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlantis-mobile-audit
+          path: atlantis-quality-report/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Commit validated files
+        shell: bash
+        run: |
+          git diff --check
+          git add -- '*.html' '*.webmanifest' css/atlantis-unified.css js/atlantis-offline.js service-worker.js assets/pwa
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "Mobile and offline files are already synchronized."
+          else
+            git config user.name "Atlantis Quality"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Improve mobile layout and add locale-specific offline travel guides"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Changes committed, but Pages rebuild was not accepted. Verify deployment separately."
+          fi
