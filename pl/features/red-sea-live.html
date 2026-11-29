@@ -774,7 +774,7 @@ function validNumber(value){
 }
 function number(value,digits=1){
  if(!validNumber(value)) return "--";
- return new Intl.NumberFormat(LOCALE,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Number(value));
+ return new Intl.NumberFormat(LOCALE,{numberingSystem:"latn",minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Number(value));
 }
 function getDirection(degrees){
  if(!validNumber(degrees))return "--";
@@ -789,7 +789,7 @@ function toDate(unix){
 function localTime(unix){
  const date=toDate(unix);
  if(!date)return "--";
- return new Intl.DateTimeFormat(LOCALE,{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:CONFIG.timezone}).format(date);
+ return new Intl.DateTimeFormat(LOCALE,{numberingSystem:"latn",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:CONFIG.timezone}).format(date);
 }
 function getOutlook(wave,wind){
  if(!validNumber(wave)||!validNumber(wind)||Number(wave)<0||Number(wind)<0)return "unknown";
@@ -922,7 +922,7 @@ async function refreshData(){
    errorBox.classList.add("show");
   }
   if(marineData||weatherData){
-   const stamp=new Intl.DateTimeFormat(LOCALE,{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZone:CONFIG.timezone}).format(new Date());
+   const stamp=new Intl.DateTimeFormat(LOCALE,{numberingSystem:"latn",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZone:CONFIG.timezone}).format(new Date());
    put("updatedAt",tr("updated")+": "+stamp+" · "+tr("localTime"));
   }else put("updatedAt",tr("noData"));
  }catch(err){

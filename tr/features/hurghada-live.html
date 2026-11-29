@@ -936,9 +936,9 @@ const put=(id,value)=>{el(id).textContent=value;};
 const t=key=>TEXT[key];
 let visitorWeather=null,hurghadaWeather=null,visitorRequest=0,searchRequest=0;
 const valid=value=>value!==null && value!==undefined && value!=="" && Number.isFinite(Number(value));
-const n=(value,digits=0)=>valid(value)?new Intl.NumberFormat(LOCALE,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Number(value)):"--";
+const n=(value,digits=0)=>valid(value)?new Intl.NumberFormat(LOCALE,{numberingSystem:"latn",minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Number(value)):"--";
 function localTime(date,timezone){
-  try{return new Intl.DateTimeFormat(LOCALE,{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:timezone}).format(date);}
+  try{return new Intl.DateTimeFormat(LOCALE,{numberingSystem:"latn",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:timezone}).format(date);}
   catch{return "--:--";}
 }
 function weatherDescription(code){
@@ -1026,7 +1026,7 @@ function stamp(data){
   const seconds=data?.current?.time;
   if(valid(seconds)){
     const date=new Date(Number(seconds)*1000);
-    const label=new Intl.DateTimeFormat(LOCALE,{dateStyle:"medium",timeStyle:"short",timeZone:HURGHADA.timezone}).format(date);
+    const label=new Intl.DateTimeFormat(LOCALE,{numberingSystem:"latn",dateStyle:"medium",timeStyle:"short",timeZone:HURGHADA.timezone}).format(date);
     put("lastUpdated",t("updated")+" "+label+" · "+t("city"));
   }
 }
