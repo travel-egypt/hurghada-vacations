@@ -1,0 +1,554 @@
+name: Atlantis Travel Wallet
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  wallet:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Prepare HTML validation
+        run: python3 -m pip install lxml
+      - name: Build and validate ten Travel Wallet pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$(mktemp -d)"
+          trap 'rm -rf "$WORK"' EXIT
+          cat > "$WORK/locales.tsv" <<'ATL_WALLET_0_EOF'
+          lang|title|tag|intro|card|open|budget|budgethelp|amount|currency|days|people|daily|perperson|spent|remaining|converter|from|to|result|rates|unavailable|stale|expenses|expensehelp|category|date|note|add|update|cancel|edit|remove|empty|total|export|food|transport|tours|shopping|hotel|other|split|splithelp|bill|tip|perhead|billtotal|privacy|storageError|invalid|guide|trips|contact|home|nav|saved|confirmDelete|over|partial|fxnotice
+          en|Travel Wallet|YOUR HOLIDAY · YOUR BUDGET|Plan your Hurghada spending, convert currencies and keep track of your holiday expenses in one place.|Daily budget, live-source currency conversion, expenses and bill splitting — all in one tool.|Open Travel Wallet|Holiday budget|Set your total spending budget for the whole group.|Amount|Currency|Days|People|Per day|Per person per day|Recorded spending|Budget remaining|Currency converter|From|To|Converted amount|Published exchange rates|Exchange rate unavailable|Rate may be outdated — check before paying.|Expense tracker|Record what you actually pay. Add each expense in its original currency.|Category|Date|Note (optional)|Add expense|Save changes|Cancel|Edit|Delete|No expenses yet.|Totals by currency|Download CSV|Food and drinks|Transport|Excursions|Shopping|Accommodation|Other|Split a bill|Enter the bill, your chosen tip percentage and the number of people.|Bill amount|Tip (%)|Each person pays|Total with tip|Your budget and expenses stay in this browser. They are not sent to Atlantis. Clearing browser data may remove them.|Browser storage unavailable; changes may be lost on reload.|Enter a valid amount, date and number of people/days.|Price Guide|Explore Tours|WhatsApp Atlantis|Home|Digital tools|Saved on this device|Delete this expense?|Over budget|Some amounts cannot be converted; budget totals are unavailable.|Converted totals are estimates using the published rates shown here; your card, bank or cash exchange rate may differ.
+          de|Reisekasse|DEIN URLAUB · DEIN BUDGET|Plane deine Ausgaben in Hurghada, rechne Währungen um und behalte deine Urlaubsausgaben im Blick.|Tagesbudget, Währungsumrechnung, Ausgaben und Rechnungsteilung in einem Tool.|Reisekasse öffnen|Urlaubsbudget|Lege das Gesamtbudget für die ganze Gruppe fest.|Betrag|Währung|Tage|Personen|Pro Tag|Pro Person und Tag|Erfasste Ausgaben|Restbudget|Währungsrechner|Von|In|Umgerechneter Betrag|Veröffentlichte Wechselkurse|Wechselkurs nicht verfügbar|Der Kurs kann veraltet sein — vor dem Bezahlen prüfen.|Ausgabenübersicht|Trage deine tatsächlichen Ausgaben in der jeweiligen Währung ein.|Kategorie|Datum|Notiz (optional)|Ausgabe hinzufügen|Änderungen speichern|Abbrechen|Bearbeiten|Löschen|Noch keine Ausgaben.|Summen je Währung|CSV herunterladen|Essen und Getränke|Transport|Ausflüge|Einkaufen|Unterkunft|Sonstiges|Rechnung teilen|Gib den Rechnungsbetrag, dein gewünschtes Trinkgeld in Prozent und die Personenzahl ein.|Rechnungsbetrag|Trinkgeld (%)|Pro Person|Summe mit Trinkgeld|Budget und Ausgaben bleiben in diesem Browser und werden nicht an Atlantis gesendet. Beim Löschen der Browserdaten können sie verloren gehen.|Browserspeicher nicht verfügbar; Änderungen können beim Neuladen verloren gehen.|Gib gültige Beträge, ein Datum und die Anzahl der Personen bzw. Tage ein.|Preisführer|Ausflüge entdecken|WhatsApp Atlantis|Startseite|Digitale Reisehelfer|Auf diesem Gerät gespeichert|Diese Ausgabe löschen?|Budget überschritten|Einige Beträge sind nicht umrechenbar; Budgetsumme nicht verfügbar.|Umrechnungen sind Schätzwerte auf Basis der hier angezeigten Kurse. Karten-, Bank- oder Bargeldkurse können abweichen.
+          ru|Кошелёк путешественника|ВАШ ОТПУСК · ВАШ БЮДЖЕТ|Планируйте расходы в Хургаде, конвертируйте валюты и учитывайте траты в одном месте.|Дневной бюджет, конвертер валют, учёт расходов и разделение счёта в одном инструменте.|Открыть кошелёк|Бюджет отпуска|Укажите общий бюджет для всей группы.|Сумма|Валюта|Дни|Люди|В день|На человека в день|Учтённые расходы|Остаток бюджета|Конвертер валют|Из|В|Сумма после обмена|Опубликованные курсы валют|Курс недоступен|Курс может быть устаревшим — проверьте перед оплатой.|Учёт расходов|Записывайте фактические траты в исходной валюте.|Категория|Дата|Примечание (необязательно)|Добавить расход|Сохранить изменения|Отмена|Изменить|Удалить|Расходов пока нет.|Итого по валютам|Скачать CSV|Еда и напитки|Транспорт|Экскурсии|Покупки|Проживание|Другое|Разделить счёт|Введите сумму счёта, выбранный процент чаевых и число людей.|Сумма счёта|Чаевые (%)|С каждого|Всего с чаевыми|Бюджет и расходы сохраняются в этом браузере и не передаются Atlantis. Очистка данных браузера может их удалить.|Хранилище браузера недоступно; при перезагрузке изменения могут исчезнуть.|Введите корректную сумму, дату и число людей или дней.|Справочник цен|Выбрать экскурсии|WhatsApp Atlantis|Главная|Цифровые инструменты|Сохранено на этом устройстве|Удалить этот расход?|Бюджет превышен|Некоторые суммы нельзя конвертировать; итоговые данные бюджета недоступны.|Конвертированные суммы приблизительны и основаны на указанных курсах. Курсы банка, карты или обменного пункта могут отличаться.
+          fr|Portefeuille de voyage|VOS VACANCES · VOTRE BUDGET|Planifiez vos dépenses à Hurghada, convertissez vos devises et suivez votre budget au même endroit.|Budget quotidien, conversion de devises, dépenses et partage de l’addition dans un seul outil.|Ouvrir le portefeuille|Budget vacances|Indiquez le budget total de votre groupe.|Montant|Devise|Jours|Personnes|Par jour|Par personne et par jour|Dépenses enregistrées|Budget restant|Convertisseur de devises|De|Vers|Montant converti|Taux de change publiés|Taux de change indisponible|Le taux peut être ancien — vérifiez-le avant de payer.|Suivi des dépenses|Notez les montants réellement payés dans leur devise d’origine.|Catégorie|Date|Note (facultative)|Ajouter une dépense|Enregistrer les modifications|Annuler|Modifier|Supprimer|Aucune dépense pour le moment.|Totaux par devise|Télécharger le CSV|Repas et boissons|Transport|Excursions|Achats|Hébergement|Autre|Partager l’addition|Saisissez le montant de l’addition, le pourcentage de pourboire de votre choix et le nombre de personnes.|Montant de l’addition|Pourboire (%)|Par personne|Total avec pourboire|Votre budget et vos dépenses restent dans ce navigateur, sans être transmis à Atlantis. Effacer les données du navigateur peut les supprimer.|Stockage du navigateur indisponible ; les modifications peuvent être perdues au rechargement.|Saisissez un montant, une date et un nombre de jours ou de personnes valides.|Guide des prix|Découvrir les excursions|WhatsApp Atlantis|Accueil|Outils numériques|Enregistré sur cet appareil|Supprimer cette dépense ?|Budget dépassé|Certains montants ne peuvent pas être convertis ; les totaux du budget sont indisponibles.|Les conversions sont des estimations basées sur les taux affichés ; le taux de votre carte, banque ou bureau de change peut différer.
+          pl|Portfel podróżnika|TWÓJ URLOP · TWÓJ BUDŻET|Zaplanuj wydatki w Hurghadzie, przeliczaj waluty i kontroluj koszty wakacji w jednym miejscu.|Budżet dzienny, przelicznik walut, wydatki i dzielenie rachunku w jednym narzędziu.|Otwórz portfel|Budżet wakacyjny|Ustal łączny budżet dla całej grupy.|Kwota|Waluta|Dni|Osoby|Na dzień|Na osobę dziennie|Zapisane wydatki|Pozostały budżet|Przelicznik walut|Z|Na|Przeliczona kwota|Opublikowane kursy walut|Kurs niedostępny|Kurs może być nieaktualny — sprawdź go przed zapłatą.|Rejestr wydatków|Zapisuj faktyczne wydatki w ich oryginalnej walucie.|Kategoria|Data|Notatka (opcjonalna)|Dodaj wydatek|Zapisz zmiany|Anuluj|Edytuj|Usuń|Brak wydatków.|Sumy według walut|Pobierz CSV|Jedzenie i napoje|Transport|Wycieczki|Zakupy|Zakwaterowanie|Inne|Podziel rachunek|Wpisz kwotę rachunku, wybrany procent napiwku oraz liczbę osób.|Kwota rachunku|Napiwek (%)|Na osobę|Razem z napiwkiem|Budżet i wydatki pozostają w tej przeglądarce, bez przesyłania do Atlantis. Usunięcie danych przeglądarki może je skasować.|Pamięć przeglądarki niedostępna; zmiany mogą zniknąć po odświeżeniu.|Wpisz poprawną kwotę, datę oraz liczbę osób lub dni.|Przewodnik cenowy|Zobacz wycieczki|WhatsApp Atlantis|Strona główna|Narzędzia cyfrowe|Zapisano na tym urządzeniu|Usunąć ten wydatek?|Przekroczono budżet|Niektórych kwot nie można przeliczyć; podsumowanie budżetu niedostępne.|Przeliczone kwoty są szacunkowe i oparte na podanych kursach; kurs karty, banku lub kantoru może się różnić.
+          it|Portafoglio di viaggio|LA TUA VACANZA · IL TUO BUDGET|Pianifica le spese a Hurghada, converti le valute e tieni traccia dei costi della vacanza in un unico posto.|Budget giornaliero, cambio valuta, spese e divisione del conto in un unico strumento.|Apri il portafoglio|Budget vacanze|Imposta il budget complessivo per tutto il gruppo.|Importo|Valuta|Giorni|Persone|Al giorno|A persona al giorno|Spese registrate|Budget residuo|Convertitore di valuta|Da|A|Importo convertito|Tassi di cambio pubblicati|Tasso non disponibile|Il tasso potrebbe non essere aggiornato — verificalo prima di pagare.|Registro delle spese|Registra le spese effettive nella valuta originale.|Categoria|Data|Nota (facoltativa)|Aggiungi spesa|Salva modifiche|Annulla|Modifica|Elimina|Nessuna spesa registrata.|Totali per valuta|Scarica CSV|Cibo e bevande|Trasporti|Escursioni|Acquisti|Alloggio|Altro|Dividi il conto|Inserisci il conto, la percentuale di mancia che preferisci e il numero di persone.|Importo del conto|Mancia (%)|A persona|Totale con mancia|Budget e spese restano in questo browser e non vengono inviati ad Atlantis. La cancellazione dei dati del browser può eliminarli.|Memoria del browser non disponibile; le modifiche potrebbero andare perse al ricaricamento.|Inserisci importo, data e numero di persone o giorni validi.|Guida ai prezzi|Scopri le escursioni|WhatsApp Atlantis|Pagina iniziale|Strumenti digitali|Salvato su questo dispositivo|Eliminare questa spesa?|Budget superato|Alcuni importi non sono convertibili; totali del budget non disponibili.|Gli importi convertiti sono stime basate sui tassi indicati; il cambio di carta, banca o contanti può essere diverso.
+          es|Cartera de viaje|TUS VACACIONES · TU PRESUPUESTO|Planifica tus gastos en Hurghada, convierte divisas y controla tus gastos de vacaciones en un solo lugar.|Presupuesto diario, conversión de divisas, gastos y reparto de cuentas en una herramienta.|Abrir cartera|Presupuesto de vacaciones|Establece el presupuesto total para todo el grupo.|Importe|Moneda|Días|Personas|Por día|Por persona y día|Gastos registrados|Presupuesto restante|Conversor de divisas|De|A|Importe convertido|Tipos de cambio publicados|Tipo de cambio no disponible|El tipo puede estar desactualizado — compruébalo antes de pagar.|Registro de gastos|Anota lo que realmente pagas en la moneda original.|Categoría|Fecha|Nota (opcional)|Añadir gasto|Guardar cambios|Cancelar|Editar|Eliminar|Todavía no hay gastos.|Totales por moneda|Descargar CSV|Comida y bebidas|Transporte|Excursiones|Compras|Alojamiento|Otros|Dividir la cuenta|Introduce el importe, el porcentaje de propina que elijas y el número de personas.|Importe de la cuenta|Propina (%)|Por persona|Total con propina|El presupuesto y los gastos permanecen en este navegador y no se envían a Atlantis. Borrar los datos del navegador puede eliminarlos.|Almacenamiento del navegador no disponible; los cambios pueden perderse al recargar.|Introduce un importe, una fecha y un número de personas o días válidos.|Guía de precios|Explorar excursiones|WhatsApp Atlantis|Inicio|Herramientas digitales|Guardado en este dispositivo|¿Eliminar este gasto?|Presupuesto superado|Algunos importes no se pueden convertir; los totales del presupuesto no están disponibles.|Las conversiones son estimaciones con los tipos publicados; el tipo de tu tarjeta, banco o casa de cambio puede ser diferente.
+          ar|محفظة السفر|إجازتك · ميزانيتك|خطط لمصاريفك في الغردقة، وحوّل العملات، وسجّل نفقات رحلتك في مكان واحد.|ميزانية يومية، محوّل عملات، تسجيل المصروفات وتقسيم الفواتير في أداة واحدة.|افتح محفظة السفر|ميزانية الإجازة|حدد إجمالي ميزانية الإنفاق لكل أفراد المجموعة.|المبلغ|العملة|الأيام|الأشخاص|لكل يوم|لكل شخص في اليوم|المصروفات المسجلة|الميزانية المتبقية|محوّل العملات|من|إلى|المبلغ بعد التحويل|أسعار الصرف المنشورة|سعر الصرف غير متاح|قد يكون السعر قديمًا — تحقّق منه قبل الدفع.|سجل المصروفات|سجّل المبالغ المدفوعة فعليًا بعملتها الأصلية.|الفئة|التاريخ|ملاحظة (اختياري)|إضافة مصروف|حفظ التعديلات|إلغاء|تعديل|حذف|لا توجد مصروفات بعد.|الإجمالي بكل عملة|تنزيل CSV|طعام ومشروبات|مواصلات|رحلات|تسوق|إقامة|أخرى|تقسيم الفاتورة|أدخل قيمة الفاتورة ونسبة الإكرامية التي تختارها وعدد الأشخاص.|قيمة الفاتورة|الإكرامية (%)|نصيب كل شخص|الإجمالي بالإكرامية|تظل ميزانيتك ومصروفاتك في هذا المتصفح ولا تُرسل إلى أتلانتس. قد يؤدي مسح بيانات المتصفح إلى حذفها.|التخزين في المتصفح غير متاح؛ قد تفقد التغييرات عند إعادة التحميل.|أدخل مبلغًا وتاريخًا وعدد أيام أو أشخاص صالحًا.|دليل الأسعار|استكشف الرحلات|واتساب أتلانتس|الرئيسية|الأدوات الرقمية|محفوظ على هذا الجهاز|هل تريد حذف هذا المصروف؟|تجاوزت الميزانية|بعض المبالغ لا يمكن تحويلها؛ إجمالي الميزانية غير متاح.|المبالغ المحوّلة تقديرية وفق أسعار الصرف المنشورة هنا؛ قد يختلف السعر عند الدفع بالبطاقة أو في البنك أو الصرافة.
+          cs|Cestovní peněženka|VAŠE DOVOLENÁ · VÁŠ ROZPOČET|Naplánujte výdaje v Hurghadě, převádějte měny a sledujte náklady na dovolenou na jednom místě.|Denní rozpočet, převod měn, evidence výdajů a rozdělení účtu v jednom nástroji.|Otevřít peněženku|Rozpočet dovolené|Nastavte celkový rozpočet pro celou skupinu.|Částka|Měna|Dny|Osoby|Na den|Na osobu a den|Zaznamenané výdaje|Zbývající rozpočet|Převodník měn|Z|Na|Převedená částka|Zveřejněné směnné kurzy|Kurz není dostupný|Kurz může být zastaralý — před platbou jej ověřte.|Přehled výdajů|Zapisujte skutečné výdaje v původní měně.|Kategorie|Datum|Poznámka (nepovinná)|Přidat výdaj|Uložit změny|Zrušit|Upravit|Smazat|Zatím žádné výdaje.|Součty podle měn|Stáhnout CSV|Jídlo a nápoje|Doprava|Výlety|Nakupování|Ubytování|Ostatní|Rozdělit účet|Zadejte částku účtu, zvolené procento spropitného a počet osob.|Částka účtu|Spropitné (%)|Na osobu|Celkem se spropitným|Rozpočet a výdaje zůstávají v tomto prohlížeči a neodesílají se do Atlantis. Vymazání dat prohlížeče je může odstranit.|Úložiště prohlížeče není dostupné; změny se mohou při obnovení ztratit.|Zadejte platnou částku, datum a počet osob či dní.|Průvodce cenami|Prozkoumat výlety|WhatsApp Atlantis|Domů|Digitální nástroje|Uloženo v tomto zařízení|Smazat tento výdaj?|Rozpočet překročen|Některé částky nelze převést; souhrny rozpočtu nejsou dostupné.|Přepočtené částky jsou odhady podle zobrazených kurzů. Kurz karty, banky nebo směnárny se může lišit.
+          tr|Seyahat cüzdanı|TATİLİNİZ · BÜTÇENİZ|Hurgada harcamalarınızı planlayın, para birimlerini dönüştürün ve tatil masraflarınızı tek bir yerde takip edin.|Günlük bütçe, döviz dönüştürme, harcama kaydı ve hesap paylaşımı tek araçta.|Cüzdanı aç|Tatil bütçesi|Tüm grup için toplam harcama bütçenizi belirleyin.|Tutar|Para birimi|Gün|Kişi|Günlük|Kişi başına günlük|Kaydedilen harcamalar|Kalan bütçe|Döviz çevirici|Kaynak|Hedef|Dönüştürülen tutar|Yayımlanan döviz kurları|Döviz kuru mevcut değil|Kur eski olabilir — ödemeden önce kontrol edin.|Harcama takibi|Gerçekte ödediğiniz tutarları kendi para biriminde kaydedin.|Kategori|Tarih|Not (isteğe bağlı)|Harcama ekle|Değişiklikleri kaydet|İptal|Düzenle|Sil|Henüz harcama kaydı yok.|Para birimine göre toplam|CSV indir|Yiyecek ve içecek|Ulaşım|Turlar|Alışveriş|Konaklama|Diğer|Hesabı bölüş|Hesap tutarını, seçtiğiniz bahşiş yüzdesini ve kişi sayısını girin.|Hesap tutarı|Bahşiş (%)|Kişi başına|Bahşiş dahil toplam|Bütçeniz ve harcamalarınız bu tarayıcıda kalır, Atlantis’e gönderilmez. Tarayıcı verilerini silmek bunları kaldırabilir.|Tarayıcı depolaması kullanılamıyor; değişiklikler yeniden yüklemede kaybolabilir.|Geçerli tutar, tarih ve kişi ya da gün sayısı girin.|Fiyat rehberi|Turları keşfet|WhatsApp Atlantis|Ana sayfa|Dijital araçlar|Bu cihazda kaydedildi|Bu harcama silinsin mi?|Bütçe aşıldı|Bazı tutarlar dönüştürülemiyor; bütçe toplamları kullanılamıyor.|Dönüştürülen tutarlar burada yayımlanan kurlara göre tahminidir; kart, banka veya nakit döviz kuru farklı olabilir.
+          ATL_WALLET_0_EOF
+          cat > "$WORK/wallet.js" <<'ATL_WALLET_1_EOF'
+          "use strict";
+          (() => {
+           const currencies=["EGP","EUR","USD"], categories=["food","transport","tours","shopping","hotel","other"];
+           const amount=(v,max=1e9)=>v!=="" && v!==null && Number.isFinite(Number(v)) && Number(v)>=0 && Number(v)<=max ? Number(v):null;
+           const whole=(v,max)=>{const n=amount(v,max);return n!==null&&n>=1&&Number.isInteger(n)?n:null};
+           const currency=v=>currencies.includes(v);
+           const factor=(cur,fx)=>cur==="EGP"?1:currency(cur)&&Number.isFinite(fx?.rates?.[cur])&&fx.rates[cur]>0&&/^\d{4}-\d{2}-\d{2}$/.test(fx?.dates?.[cur]||"")?fx.rates[cur]:null;
+           function convert(n,from,to,fx={}){
+            if(amount(n)===null||!currency(from)||!currency(to))return null;
+            if(from===to)return Number(n);
+            const a=factor(from,fx),b=factor(to,fx);return a&&b?Number(n)*a/b:null;
+           }
+           function calculate(budget,entries,fx){
+            const total={EGP:0,EUR:0,USD:0};
+            let spent=0,partial=false;
+            for(const e of entries){total[e.currency]+=e.amount;const v=convert(e.amount,e.currency,budget.currency,fx);if(v===null)partial=true;else spent+=v}
+            const n=amount(budget.amount),d=whole(budget.days,366),p=whole(budget.people,100);
+            return {total,spent:partial?null:spent,remaining:partial||n===null?null:n-spent,daily:n===null||d===null?null:n/d,perperson:n===null||d===null||p===null?null:n/d/p,partial};
+           }
+           function split(n,tip,people){n=amount(n);tip=amount(tip,100);people=whole(people,100);if(n===null||tip===null||people===null)return null;const total=n*(1+tip/100);return {total,each:total/people}}
+           function csvCell(v){let s=String(v);if(/^[\s\uFEFF]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+           const validDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+           const validExpense=e=>e&&typeof e.id==="string"&&currency(e.currency)&&categories.includes(e.category)&&typeof e.amount==="number"&&amount(e.amount)!==null&&e.amount>0&&validDate(e.date)&&typeof e.note==="string"&&e.note.length<=160;
+           if(typeof module==="object"&&module.exports){module.exports={convert,calculate,split,csvCell,validDate,validExpense};return}
+           const $=id=>document.getElementById(id);
+           const t=JSON.parse($("wallet-translations").textContent);
+           const locale=document.documentElement.lang;
+           const fx=window.ATLANTIS_FX||{};
+           const storageKey="atlantis-travel-wallet-v1";
+           const initial=()=>({budget:{amount:"",currency:"EUR",days:7,people:2},expenses:[]});
+           let state=initial(),editId=null,storageOK=true;
+           try{
+            const saved=JSON.parse(localStorage.getItem(storageKey)||"null");
+            if(saved&&typeof saved==="object"){
+             const b=saved.budget||{};
+             if(currency(b.currency)&&whole(b.days,366)!==null&&whole(b.people,100)!==null&&(b.amount===""||amount(b.amount)!==null))state.budget=b;
+             if(Array.isArray(saved.expenses))state.expenses=saved.expenses.filter(validExpense).slice(0,2000);
+            }
+           }catch(_){storageOK=false}
+           function persist(){
+            try{localStorage.setItem(storageKey,JSON.stringify(state));storageOK=true}catch(_){storageOK=false}
+            $("saved").textContent=storageOK?t.saved:t.storageError;
+           }
+           const fmt=(n,cur)=>n===null||!Number.isFinite(n)?"—":new Intl.NumberFormat(locale,{style:"currency",currency:cur,currencyDisplay:"code",numberingSystem:"latn",maximumFractionDigits:2}).format(n);
+           const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+           function renderRates(){
+            const el=$("rates-list");el.replaceChildren();let stale=false;
+            for(const cur of ["EUR","USD"]){const row=document.createElement("div"),r=factor(cur,fx);row.textContent=r===null?"1 "+cur+" · "+t.unavailable:"1 "+cur+" = "+fmt(r,"EGP")+" · "+fx.dates[cur];el.append(row);
+             if(r!==null&&(Date.now()-Date.parse(fx.dates[cur]))>4*86400000)stale=true;
+            }
+            $("rate-warning").textContent=stale?t.stale:"";
+           }
+           function renderBudget(){
+            const b=state.budget,v=calculate(b,state.expenses,fx);
+            for(const k of ["daily","perperson","spent","remaining"])$("out-"+k).textContent=fmt(v[k],b.currency);
+            $("budget-status").textContent=v.partial?t.partial:v.remaining!==null&&v.remaining<0?t.over:"";
+            $("out-remaining").classList.toggle("danger",v.remaining!==null&&v.remaining<0);
+            const progress=$("budget-progress"),limit=amount(b.amount);
+            progress.value=limit>0&&v.spent!==null?Math.min(100,v.spent/limit*100):0;
+            progress.hidden=!(limit>0&&v.spent!==null);
+            $("expense-totals").textContent=currencies.map(c=>fmt(v.total[c],c)).join("  ·  ");
+           }
+           function renderConverter(){
+            const n=amount($("conv-amount").value),from=$("conv-from").value,to=$("conv-to").value;
+            const v=n===null?null:convert(n,from,to,fx);
+            $("conv-result").textContent=v===null?(n===null?"—":t.unavailable):fmt(v,to);
+           }
+           function renderBill(){
+            const result=split($("bill-amount").value,$("bill-tip").value,$("bill-people").value),cur=$("bill-currency").value;
+            $("bill-total").textContent=fmt(result?result.total:null,cur);
+            $("bill-each").textContent=fmt(result?result.each:null,cur);
+           }
+           function resetEntry(){
+            editId=null;$("expense-form").reset();$("expense-date").value=today();$("expense-submit").textContent=t.add;$("expense-cancel").hidden=true;$("entry-status").textContent="";
+           }
+           function renderEntries(){
+            const list=$("expense-list");list.replaceChildren();
+            $("expense-empty").hidden=state.expenses.length!==0;
+            $("export").disabled=state.expenses.length===0;
+            for(const e of [...state.expenses].sort((a,b)=>b.date.localeCompare(a.date))){
+             const li=document.createElement("li"),detail=document.createElement("div"),heading=document.createElement("strong"),sub=document.createElement("span"),actions=document.createElement("div");
+             heading.textContent=t[e.category]+" · "+fmt(e.amount,e.currency);
+             sub.textContent=e.date+(e.note?" · "+e.note:"");detail.append(heading,sub);actions.className="entry-actions";
+             const edit=document.createElement("button"),del=document.createElement("button");
+             edit.type=del.type="button";edit.textContent=t.edit;del.textContent=t.remove;
+             edit.addEventListener("click",()=>{editId=e.id;for(const k of ["amount","currency","category","date","note"])$("expense-"+k).value=e[k];$("expense-submit").textContent=t.update;$("expense-cancel").hidden=false;$("expense-amount").focus()});
+             del.addEventListener("click",()=>{if(!confirm(t.confirmDelete))return;state.expenses=state.expenses.filter(x=>x.id!==e.id);if(editId===e.id)resetEntry();persist();renderEntries();renderBudget()});
+             actions.append(edit,del);li.append(detail,actions);list.append(li);
+            }
+           }
+           for(const k of ["amount","currency","days","people"])$("budget-"+k).value=state.budget[k];
+           $("budget-form").addEventListener("submit",e=>e.preventDefault());
+           $("budget-form").addEventListener("input",()=>{
+            const b={amount:$("budget-amount").value,currency:$("budget-currency").value,days:whole($("budget-days").value,366),people:whole($("budget-people").value,100)};
+            if((b.amount!==""&&amount(b.amount)===null)||b.days===null||b.people===null){$("budget-status").textContent=t.invalid;return}
+            state.budget=b;persist();renderBudget();
+           });
+           $("converter-form").addEventListener("submit",e=>e.preventDefault());
+           $("converter-form").addEventListener("input",renderConverter);
+           $("bill-form").addEventListener("submit",e=>e.preventDefault());
+           $("bill-form").addEventListener("input",renderBill);
+           $("expense-form").addEventListener("submit",e=>{
+            e.preventDefault();
+            const entry={id:editId||((globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random()),amount:amount($("expense-amount").value),currency:$("expense-currency").value,category:$("expense-category").value,date:$("expense-date").value,note:$("expense-note").value.trim()};
+            if(!validExpense(entry)){ $("entry-status").textContent=t.invalid;return }
+            if(editId)state.expenses=state.expenses.map(old=>old.id===editId?entry:old);
+            else{if(state.expenses.length>=2000){$("entry-status").textContent=t.storageError;return}state.expenses.push(entry)}
+            resetEntry();persist();renderEntries();renderBudget();
+           });
+           $("expense-cancel").addEventListener("click",resetEntry);
+           $("export").addEventListener("click",()=>{
+            const rows=[[t.date,t.category,t.amount,t.currency,t.note],...state.expenses.map(e=>[e.date,t[e.category],e.amount.toFixed(2),e.currency,e.note])];
+            const url=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+            const a=document.createElement("a");a.href=url;a.download="Atlantis-expenses.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+           });
+           resetEntry();renderRates();renderBudget();renderEntries();renderConverter();renderBill();$("saved").textContent=storageOK?t.saved:t.storageError;
+          })();
+          ATL_WALLET_1_EOF
+          cat > "$WORK/wallet.css" <<'ATL_WALLET_2_EOF'
+          :root{color-scheme:dark;--navy:#061c29;--panel:#0d2c3b;--gold:#e9bd73;--ink:#f6f3ed;--muted:#bdcdd4;--line:#395362}
+          *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}a{color:inherit}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7de9da;outline-offset:3px}.wallet{max-width:1200px;margin:auto;padding:24px clamp(14px,3vw,40px) 52px}.wallet-hero{padding:clamp(26px,5vw,62px);border-radius:22px;background:radial-gradient(ellipse at top right,#1d5363,#102b3d 50%,#0c2432);border:1px solid var(--line);margin:22px 0 26px}.wallet-tag{font-size:.78rem;letter-spacing:.11em;color:var(--gold);font-weight:800}.wallet h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.12;margin:16px 0;color:var(--ink)}.wallet h2{font-size:1.4rem;line-height:1.3;color:var(--gold);margin:0 0 9px}.wallet p{color:var(--muted);margin:0 0 17px}.wallet-crumb{font-size:.88rem;color:var(--muted)}.wallet-links{display:flex;flex-wrap:wrap;gap:10px}.wallet-link,.wallet button{display:inline-flex;align-items:center;justify-content:center;font-weight:700;border:1px solid var(--gold);background:var(--gold);color:#112a36;border-radius:10px;padding:10px 16px;min-height:44px;text-decoration:none;cursor:pointer}.wallet-link.secondary,.wallet button.secondary,.entry-actions button{background:transparent;color:var(--ink);border-color:var(--line)}.wallet-link.wa{background:#25d366;border-color:#25d366;color:#07281b}.wallet button:disabled{opacity:.45;cursor:not-allowed}.wallet [hidden]{display:none!important}.wallet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.wallet-panel{min-width:0;background:linear-gradient(150deg,#103445,#0b2635);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,27px);box-shadow:0 12px 30px #0002}.wallet-panel.wide{grid-column:1/-1}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px;align-content:start;min-width:0;font-size:.91rem;color:var(--muted)}.field input,.field select{width:100%;min-width:0;min-height:46px;padding:10px;background:#071e2b;border:1px solid #52717f;border-radius:9px;color:var(--ink)}.field input[type=number],.field input[type=date]{direction:ltr;text-align:start}.field.full{grid-column:1/-1}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.result{background:#061c29;border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.result span{display:block;color:var(--muted);font-size:.84rem}.result output{display:block;color:var(--gold);font-size:clamp(1rem,2.6vw,1.45rem);font-weight:800;overflow-wrap:anywhere;unicode-bidi:isolate}.result output.danger{color:#ffaaa0}.wallet progress{width:100%;height:13px;accent-color:var(--gold);margin-top:14px}.rate-box{margin-top:15px;font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}.status{color:#f6c77d;font-size:.9rem;min-height:1em;margin-top:8px}.wallet button.secondary{border-color:#68838e}.wallet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.expense-list{list-style:none;padding:0;margin:15px 0;display:grid;gap:8px}.expense-list li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:12px;background:#071e2b}.expense-list li>div{min-width:0;overflow-wrap:anywhere}.expense-list li span{display:block;color:var(--muted);font-size:.86rem}.entry-actions{display:flex;gap:7px;flex-wrap:wrap}.entry-actions button{min-height:38px;padding:5px 11px;font-size:.85rem}.wallet-note{padding:16px;border:1px solid var(--line);border-radius:12px;margin:20px 0;color:var(--muted)}#expense-totals{overflow-wrap:anywhere;color:var(--gold);font-weight:700}.wallet-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:20px 0}.wallet small{color:var(--muted)}@media(max-width:760px){.wallet-grid{grid-template-columns:1fr}.wallet-panel.wide{grid-column:auto}.wallet-hero{padding:25px 18px}.wallet{padding-top:12px}}@media(max-width:350px){.fields,.results{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+          ATL_WALLET_2_EOF
+          cat > "$WORK/generate.py" <<'ATL_WALLET_3_EOF'
+          from pathlib import Path
+          from lxml import html
+          import csv,json,re,copy,sys,hashlib
+          from html import escape
+          from xml.etree import ElementTree as ET
+          from textwrap import dedent
+          from urllib.parse import urlsplit
+          ROOT=Path.cwd()
+          HERE=Path(__file__).resolve().parent
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          KEY="features/travel-wallet.html"
+          NS="http://www.sitemaps.org/schemas/sitemap/0.9"
+          XH="http://www.w3.org/1999/xhtml"
+          T={r["lang"]:{k:v for k,v in r.items() if k!="lang"} for r in csv.DictReader((HERE/"locales.tsv").read_text().splitlines(),delimiter="|")}
+          assert set(T)==set(LANGS) and all(set(d)==set(T["en"]) and all(d.values()) for d in T.values())
+          def route(lang,key):return ("" if lang=="en" else lang+"/")+key
+          def link(lang,key):return PREFIX+route(lang,key)
+          def save(p,text):
+              p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_text(text.rstrip()+"\n",encoding="utf-8")
+          def require(condition,message):
+              if not condition:raise SystemExit(message)
+          def read(p):return Path(p).read_text(encoding="utf-8")
+          def serialize(el):return html.tostring(el,encoding="unicode",method="html")
+          def plain(t):return escape(t,quote=True)
+          def metadata(lang,t):
+              title=f"Atlantis · {t['title']} | Hurghada"
+              canonical=BASE+route(lang,KEY)
+              alternate="\n".join(f'<link rel="alternate" hreflang="{l}" href="{BASE+route(l,KEY)}">' for l in LANGS)
+              schema={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":t["home"],"item":BASE+route(lang,"index.html")},{"@type":"ListItem","position":2,"name":t["title"],"item":canonical}]}
+              return f'''<title>{plain(title)}</title>
+          <meta name="description" content="{plain(t["intro"])}">
+          <meta name="robots" content="index,follow,max-image-preview:large">
+          <link rel="canonical" href="{canonical}">
+          {alternate}
+          <link rel="alternate" hreflang="x-default" href="{BASE+KEY}">
+          <meta property="og:type" content="website">
+          <meta property="og:title" content="{plain(title)}">
+          <meta property="og:description" content="{plain(t["intro"])}">
+          <meta property="og:url" content="{canonical}">
+          <meta property="og:image" content="{BASE}assets/images/atlantis-logo-card-720-v1.webp">
+          <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace("<",r"\u003c")}</script>'''
+          def page(lang):
+              t=T[lang];e=lambda k:plain(t[k])
+              existing=html.fromstring(Path(route(lang,"all-tours.html")).read_bytes())
+              shell=copy.deepcopy(existing.xpath('//*[@data-atl-shell]')[0])
+              footer=copy.deepcopy(existing.xpath('//*[@data-atl-footer]')[0])
+              for a in shell.xpath('.//a[@data-atl-lang]'):
+                  l=a.get("data-atl-lang");a.set("href",link(l,KEY))
+                  if l==lang:a.set("aria-current","page")
+                  else:a.attrib.pop("aria-current",None)
+              for a in shell.xpath('.//a[not(@data-atl-lang) and @aria-current]'):
+                  a.attrib.pop("aria-current",None)
+              for a in shell.xpath('.//a[contains(concat(" ",normalize-space(@class)," ")," active ")]'):
+                  a.set("class"," ".join(c for c in a.get("class").split() if c!="active"))
+              quick=shell.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," atl-quick ")]')
+              if quick:
+                  a=html.Element("a",href=link(lang,KEY));a.text=t["title"];quick[0].append(a)
+              wa="https://wa.me/201557745501"
+              def num(id,k,value="",minimum=0,maximum=1000000000,step="0.01",required=False):
+                  return f'<label class="field" for="{id}">{e(k)}<input id="{id}" name="{id}" type="number" inputmode="{"numeric" if step=="1" else "decimal"}" min="{minimum}" max="{maximum}" step="{step}" value="{value}" {"required" if required else ""}></label>'
+              def select(id,k,options,default):
+                  opts="".join(f'<option value="{v}" {"selected" if v==default else ""}>{plain(label)}</option>' for v,label in options)
+                  return f'<label class="field" for="{id}">{e(k)}<select id="{id}" name="{id}">{opts}</select></label>'
+              currency=[(c,c) for c in ["EGP","EUR","USD"]]
+              def cur(id,k="currency",d="EGP"):return select(id,k,currency,d)
+              def result(id,k):return f'<div class="result"><span id="{id}-label">{e(k)}</span><output id="{id}" aria-labelledby="{id}-label" aria-live="polite">—</output></div>'
+              dir="rtl" if lang=="ar" else "ltr"
+              css=PREFIX+"css/atlantis-wallet.css"
+              js=PREFIX+"js/"
+              return f'''<!doctype html>
+          <html lang="{lang}" dir="{dir}">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="theme-color" content="#061c29">
+          {metadata(lang,t)}
+          <link rel="icon" href="{PREFIX}assets/images/atlantis-logo-icon-96-v1.png">
+          <link rel="stylesheet" href="{PREFIX}css/atlantis-unified.css">
+          <link rel="stylesheet" href="{css}">
+          </head>
+          <body>
+          {serialize(shell)}
+          <main class="wallet" id="wallet">
+          <nav class="wallet-crumb"><a href="{link(lang,"index.html")}">{e("home")}</a> › <a href="{link(lang,"index.html")}#digital-tools">{e("nav")}</a> › {e("title")}</nav>
+          <section class="wallet-hero">
+          <span class="wallet-tag">ATLANTIS TOURS &amp; EXPERIENCES · {e("tag")}</span>
+          <h1>Atlantis · {e("title")}</h1>
+          <p>{e("intro")}</p>
+          <div class="wallet-links"><a class="wallet-link wa" href="{wa}" target="_blank" rel="noopener noreferrer">{e("contact")}</a><a class="wallet-link secondary" href="{link(lang,"hurghada-price-guide.html")}">{e("guide")}</a><a class="wallet-link secondary" href="{link(lang,"all-tours.html")}">{e("trips")}</a></div>
+          </section>
+          <div class="wallet-grid">
+          <section class="wallet-panel" id="budget">
+          <h2>01 · {e("budget")}</h2><p>{e("budgethelp")}</p>
+          <form id="budget-form" autocomplete="off">
+          <div class="fields">{num("budget-amount","amount")}{cur("budget-currency",d="EUR")}{num("budget-days","days",7,1,366,"1",True)}{num("budget-people","people",2,1,100,"1",True)}</div>
+          </form>
+          <div class="results">{result("out-daily","daily")}{result("out-perperson","perperson")}{result("out-spent","spent")}{result("out-remaining","remaining")}</div>
+          <progress id="budget-progress" aria-label="{e("spent")}" max="100" value="0" hidden></progress>
+          <div class="status" id="budget-status" role="status"></div>
+          </section>
+          <section class="wallet-panel" id="converter">
+          <h2>02 · {e("converter")}</h2>
+          <form id="converter-form" autocomplete="off"><div class="fields">{num("conv-amount","amount","100")}{cur("conv-from","from","EUR")}{cur("conv-to","to","EGP")}</div></form>
+          <div class="results">{result("conv-result","result")}</div>
+          <div class="rate-box"><strong>{e("rates")} · Frankfurter</strong><div id="rates-list" dir="ltr"></div><div id="rate-warning" class="status" role="status"></div><small>{e("fxnotice")}</small></div>
+          </section>
+          <section class="wallet-panel wide" id="expenses">
+          <h2>03 · {e("expenses")}</h2><p>{e("expensehelp")}</p>
+          <form id="expense-form" autocomplete="off">
+          <div class="fields">{num("expense-amount","amount","",0.01,1000000000,"0.01",True)}{cur("expense-currency")}{select("expense-category","category",[(k,t[k]) for k in ["food","transport","tours","shopping","hotel","other"]],"food")}
+          <label class="field" for="expense-date">{e("date")}<input type="date" id="expense-date" required></label>
+          <label class="field full" for="expense-note">{e("note")}<input id="expense-note" type="text" maxlength="160"></label>
+          </div><div class="wallet-actions"><button type="submit" id="expense-submit">{e("add")}</button><button type="button" class="secondary" id="expense-cancel" hidden>{e("cancel")}</button></div><div class="status" id="entry-status" role="status"></div>
+          </form>
+          <ul class="expense-list" id="expense-list" aria-label="{e("expenses")}"></ul>
+          <p id="expense-empty">{e("empty")}</p>
+          <p><strong>{e("total")}</strong><br><span id="expense-totals" aria-live="polite" dir="ltr">—</span></p>
+          <button class="secondary" type="button" id="export" disabled>{e("export")}</button>
+          </section>
+          <section class="wallet-panel wide" id="split">
+          <h2>04 · {e("split")}</h2><p>{e("splithelp")}</p>
+          <form id="bill-form" autocomplete="off"><div class="fields">{num("bill-amount","bill")}{cur("bill-currency")}{num("bill-tip","tip",0,0,100)}{num("bill-people","people",2,1,100,"1",True)}</div></form>
+          <div class="results">{result("bill-total","billtotal")}{result("bill-each","perhead")}</div>
+          </section>
+          </div>
+          <div class="wallet-note"><p>{e("privacy")}</p><small id="saved" role="status"></small></div>
+          <div class="wallet-bottom"><strong>Atlantis Tours &amp; Experiences</strong><a class="wallet-link wa" href="{wa}" target="_blank" rel="noopener noreferrer">{e("contact")}</a></div>
+          </main>
+          {serialize(footer)}
+          <script id="wallet-translations" type="application/json">{json.dumps(t,ensure_ascii=False).replace("<",r"\u003c")}</script>
+          <script defer src="{js}atlantis-exchange-rates.js"></script>
+          <script defer src="{js}atlantis-wallet.js"></script>
+          <script defer src="{js}main.js"></script>
+          <script defer src="{js}atlantis-unified.js"></script>
+          </body>
+          </html>'''
+          def add_home(lang):
+              p=Path(route(lang,"index.html"));s=read(p);t=T[lang]
+              start="<!-- ATLANTIS_WALLET_CARD_BEGIN -->";end="<!-- ATLANTIS_WALLET_CARD_END -->"
+              card=f'''{start}
+          <article class="tool-card" id="atlantis-wallet-card">
+          <span class="tool-badge">Atlantis</span>
+          <h3>Atlantis · {plain(t["title"])}</h3>
+          <p>{plain(t["card"])}</p>
+          <a class="tool-btn highlight" href="{link(lang,KEY)}">{plain(t["open"])}</a>
+          </article>
+          {end}'''
+              if start in s:
+                  require(s.count(start)==s.count(end)==1,"Duplicated wallet card "+str(p))
+                  s=re.sub(re.escape(start)+r".*?"+re.escape(end),lambda _:card,s,count=1,flags=re.S)
+              else:
+                  pattern=r'(<div\b[^>]*\bclass=["\'][^"\']*\btools-grid\b[^"\']*["\'][^>]*>)'
+                  require(len(re.findall(pattern,s))==1,"Home tools grid ambiguous: "+str(p))
+                  s=re.sub(pattern,lambda m:m.group(0)+"\n"+card,s,count=1)
+              save(p,s)
+          def add_price_link(lang):
+              p=Path(route(lang,"hurghada-price-guide.html"));s=read(p);t=T[lang]
+              marker='data-atl-wallet-link="1"'
+              if marker in s:return
+              pattern=r'(<div class="atl-quick">)(.*?)(</div>)'
+              require(len(re.findall(pattern,s,re.S))==1,"Price guide quick links missing "+str(p))
+              a=f'<a {marker} href="{link(lang,KEY)}">{plain(t["title"])}</a>'
+              save(p,re.sub(pattern,lambda m:m.group(1)+m.group(2)+a+m.group(3),s,count=1,flags=re.S))
+          def update_map():
+              p=Path("js/main.js");s=read(p)
+              pattern=r'(/\* ATLANTIS_ROUTES_BEGIN \*/)(.*?)(/\* ATLANTIS_ROUTES_END \*/)'
+              m=re.search(pattern,s,re.S);require(m is not None,"Navigation route map missing")
+              routes=json.loads(m.group(2).strip())
+              routes[KEY]={l:route(l,KEY) for l in LANGS}
+              new=m.group(1)+json.dumps(routes,ensure_ascii=False,separators=(",",":"))+m.group(3)
+              save(p,s[:m.start()]+new+s[m.end():])
+          def update_sitemap():
+              p=Path("sitemap.xml");s=read(p)
+              parsed=ET.fromstring(s)
+              oldloc={e.findtext("{"+NS+"}loc") for e in parsed}
+              urls={BASE+route(l,KEY) for l in LANGS}
+              existing=urls&oldloc
+              require(not existing or existing==urls,"Partial existing sitemap wallet group")
+              if existing:return
+              require("</urlset>" in s,"Unknown sitemap format")
+              blocks=[]
+              for l in LANGS:
+                  parts=[f"  <url>\n    <loc>{BASE+route(l,KEY)}</loc>"]
+                  parts.extend(f'    <xhtml:link rel="alternate" hreflang="{a}" href="{BASE+route(a,KEY)}" />' for a in LANGS)
+                  parts.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE+KEY}" />\n  </url>')
+                  blocks.append("\n".join(parts))
+              save(p,s.replace("</urlset>","\n".join(blocks)+"\n</urlset>"))
+          def main():
+              before={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in ("js/tours-data.js","js/atlantis-exchange-rates.js","service-worker.js")}
+              save("css/atlantis-wallet.css",read(HERE/"wallet.css"))
+              save("js/atlantis-wallet.js",read(HERE/"wallet.js"))
+              for lang in LANGS:
+                  save(route(lang,KEY),page(lang))
+                  add_home(lang)
+                  add_price_link(lang)
+              update_map();update_sitemap()
+              parsed=ET.parse("sitemap.xml").getroot()
+              locs=[e.findtext("{"+NS+"}loc") for e in parsed]
+              require(len(locs)==len(set(locs)),"Duplicate sitemap URLs")
+              for lang in LANGS:
+                  p=route(lang,KEY);d=html.fromstring(Path(p).read_bytes())
+                  require(d.get("lang")==lang and d.get("dir")==("rtl" if lang=="ar" else "ltr"),"Language error "+p)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Canonical error "+p)
+                  require({a.get("hreflang"):a.get("href") for a in d.xpath('//link[@rel="alternate"]')}=={**{l:BASE+route(l,KEY) for l in LANGS},"x-default":BASE+KEY},"Alternate error "+p)
+                  require(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Header/footer "+p)
+                  require({a.get("data-atl-lang"):a.get("href") for a in d.xpath('//*[@data-atl-lang]')}=={l:link(l,KEY) for l in LANGS},"Switcher "+p)
+                  require(len(d.xpath('//form'))==4,"Missing tool "+p)
+                  require(len(d.xpath('//a[@href="https://wa.me/201557745501"]'))>=2,"WhatsApp "+p)
+                  require(len(d.xpath('//@id'))==len(set(d.xpath('//@id'))),"Duplicate IDs "+p)
+                  require(BASE+p in locs,"Sitemap URL missing "+p)
+                  price=html.fromstring(Path(route(lang,"hurghada-price-guide.html")).read_bytes())
+                  require(price.xpath('//*[@data-atl-wallet-link]/@href')==[link(lang,KEY)],"Price Guide link "+p)
+                  home=html.fromstring(Path(route(lang,"index.html")).read_bytes())
+                  require(home.xpath('//*[@id="atlantis-wallet-card"]//a/@href')==[link(lang,KEY)],"Home wallet card "+p)
+                  for ref in d.xpath('//a/@href | //script/@src | //link[@rel="stylesheet" or @rel="icon"]/@href | //img/@src'):
+                      if ref.startswith(PREFIX):
+                          target=urlsplit(ref).path[len(PREFIX):]
+                          require(Path(target).exists(),"Broken wallet link "+p+" -> "+target)
+              require(all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in before.items()),"Protected data changed")
+              print("PASS: 10 complete languages, 4 calculators/forms per page, 10 home cards, reciprocal URLs, correct brand links, unchanged price/FX/worker data. Sitemap:",len(locs))
+          if __name__=="__main__":main()
+          ATL_WALLET_3_EOF
+          cat > "$WORK/test.cjs" <<'ATL_WALLET_4_EOF'
+          const {strict:a}=require("node:assert");
+          const {convert,calculate,split,csvCell,validDate,validExpense}=require(process.cwd()+"/js/atlantis-wallet.js");
+          const fx={rates:{EUR:60,USD:55},dates:{EUR:"2026-11-29",USD:"2026-11-29"}};
+          a.equal(convert(100,"EUR","EGP",fx),6000);
+          a.equal(convert(60,"EGP","EUR",fx),1);
+          a.equal(convert(110,"EUR","USD",fx),120);
+          a.equal(convert(20,"EUR","USD",{}),null);
+          a.equal(convert(20,"EUR","EUR",{}),20);
+          a.equal(convert(-1,"EUR","EGP",fx),null);
+          a.equal(convert(1,"EUR","EGP",{rates:{EUR:60}}),null);
+          let v=calculate({amount:400,currency:"EUR",days:4,people:2},[{amount:600,currency:"EGP"},{amount:20,currency:"EUR"},{amount:55,currency:"USD"}],fx);
+          a.equal(v.daily,100);a.equal(v.perperson,50);a.ok(Math.abs(v.spent-(30+55*55/60))<1e-8);
+          a.equal(v.total.EGP,600);a.equal(v.total.EUR,20);a.equal(v.total.USD,55);
+          a.equal(calculate({amount:400,currency:"EUR",days:4,people:2},[{amount:600,currency:"EGP"}],{}).remaining,null);
+          a.equal(calculate({amount:10,currency:"EGP",days:1,people:1},[{amount:11,currency:"EGP"}],{}).remaining,-1);
+          a.equal(calculate({amount:"",currency:"EGP",days:1,people:1},[],{}).daily,null);
+          a.deepEqual(split(200,10,4),{total:220.00000000000003,each:55.00000000000001});
+          a.equal(split(200,0,0),null);a.equal(split(200,-1,5),null);
+          a.equal(csvCell("=1+1"),'"\'=1+1"');a.equal(csvCell('a"b'),'"a""b"');
+          a.equal(validDate("2026-02-30"),false);
+          a.equal(validExpense({id:"1",currency:"EGP",amount:1.25,date:"2026-11-29",category:"food",note:"Tea"}),true);
+          console.log("PASS: FX cross-rates, missing rates, multi-currency budget, overspending, per-person calculations, bill split, expense validation and safe CSV cells.");
+          ATL_WALLET_4_EOF
+          cat > "$WORK/site-validation.py" <<'ATL_FULL_VALIDATION_EOF'
+          from pathlib import Path
+          from lxml import html
+          from urllib.parse import urljoin, urlsplit, unquote
+          import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          def path(l,key):return ("" if l=="en" else l+"/")+key
+          def parse(p):return html.fromstring(Path(p).read_bytes())
+          def require(ok,message):
+              if not ok:raise SystemExit(message)
+          def db_json(text):return json.loads(re.search(r"\[.*\]",text,re.S).group())
+          db=db_json(Path("js/tours-data.js").read_text())
+          actual={"tours/"+p.name for p in Path("tours").glob("*.html")}
+          require(len(db)==len(actual)==len({x["id"] for x in db})==len({x["href"] for x in db}),"Tour database is not unique or does not match actual pages")
+          require({x["href"] for x in db}==actual,"Tour database hrefs differ from actual tour pages")
+          # Compare against original committed numeric prices and price qualifiers where available.
+          original=subprocess.run(["git","show","HEAD:js/tours-data.js"],capture_output=True,text=True)
+          if original.returncode==0:
+              before={x["id"]:x for x in db_json(original.stdout)}
+              for x in db:
+                  if x["id"] in before:
+                      for k in ("price","from","fromPrice"):
+                          require(x.get(k)==before[x["id"]].get(k),f"Existing price changed: {x['id']} {k}")
+          for l in LANGS:
+              for key in FAMILIES:
+                  p=path(l,key);d=parse(p)
+                  require(d.get("lang")==l,"Wrong language: "+p)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Bad canonical: "+p)
+                  alternates=set(d.xpath('//link[@rel="alternate"]/@hreflang'))
+                  require(set(LANGS).issubset(alternates),"Missing language alternates: "+p)
+                  if key!="index.html":
+                      require(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Duplicate or missing unified navigation: "+p)
+              d=parse(path(l,"all-tours.html"))
+              require(len(d.xpath('//*[@id="tourGrid"]/article'))==len(db),"Catalog cards missing: "+l)
+              d=parse(path(l,"booking.html"))
+              opts=d.xpath('//*[@id="tour"]/option[@data-atl-tour]')
+              require(len(opts)==len(db) and {o.get('data-atl-tour') for o in opts}=={x["id"] for x in db},"Booking tour options missing: "+l)
+              require(all(json.loads(o.get("data-aliases")) for o in opts),"Missing booking aliases: "+l)
+              d=parse(path(l,"price-list.html"))
+              require(len(d.xpath('//section[contains(@class,"menu-section")]//li'))==len(db),"Price list items missing: "+l)
+              require({a.get("data-tour-id") for a in d.xpath('//a[@data-tour-id]')}=={x["id"] for x in db},"Price List has wrong items: "+l)
+              d=parse(path(l,"offers.html"))
+              script=next((e.text for e in d.xpath('//script[not(@src)]') if "const ATL_PACKAGES=" in (e.text or "")),None)
+              require(script and len(json.loads(re.search(r'const ATL_PACKAGES=(.*?);\n',script).group(1)))==8,"Offer package list invalid: "+l)
+          require("const PAGE_LANG =" in Path("hurghada-price-guide.html").read_text(),"English Price Guide still legacy")
+          require(not re.search(r'getElementById\("lang(?:FR|EN)"\)\.classList',Path("fr/features/pocket-guide.html").read_text()),"French Pocket Guide missing null check")
+          # Companion pages: static metadata, complete switcher, correct locale links, assets.
+          locale_source=Path("js/atlantis-companion-locales.js").read_text()
+          companion=json.loads(re.search(r"const ATL_COMPANION_I18N=(.*);",locale_source).group(1))
+          require(set(companion)==set(LANGS),"Missing companion locale")
+          for l in LANGS:
+              p=path(l,"atlantis-companion.html");d=parse(p);data=companion[l]
+              require(set(data)==set(companion["en"]),"Incomplete companion dictionary: "+l)
+              require([q["ans"] for q in data["quiz"]]==[1,0,1,0],"Quiz answers changed: "+l)
+              require(len(data["spots"])==5 and len(data["packItems"])==5 and [len(data["options"][s]) for s in ["morning","afternoon","evening"]]==[6,6,5],"Companion data incomplete: "+l)
+              require(d.get("dir")==("rtl" if l=="ar" else "ltr"),"Wrong companion direction: "+l)
+              require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
+              require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
+              for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
+                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+              h=parse(path(l,"index.html"))
+              require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
+              require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
+          
+          # Validate the published sitemap, all internal file references, unique IDs and syntax.
+          xml=ET.parse("sitemap.xml");urls={e.text for e in xml.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          require(all(BASE+path(l,f) in urls for l in LANGS for f in FAMILIES),"Sitemap missing translated pages")
+          checked=0;js_count=0;errors=[]
+          with tempfile.TemporaryDirectory() as td:
+              scriptfile=Path(td)/"check.js"
+              for p in sorted(ROOT.rglob("*.html")):
+                  if ".git" in p.parts:continue
+                  name=p.relative_to(ROOT).as_posix()
+                  # Search Console verification is plain text, not a web page.
+                  if re.fullmatch(r"google[0-9a-f]+\.html",name):continue
+                  d=parse(p);checked+=1
+                  ids=d.xpath('//*[@id]/@id')
+                  if len(ids)!=len(set(ids)):errors.append(f"Duplicate ID in {name}")
+                  base=BASE+name
+                  if d.xpath('//base/@href'):base=urljoin(base,d.xpath('//base/@href')[0])
+                  for e in d.xpath('//*[@href or @src]'):
+                      v=e.get("src") if e.get("src") is not None else e.get("href")
+                      if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
+                      u=urlsplit(urljoin(base,v))
+                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
+                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if not target or target.endswith("/"):target+="index.html"
+                      if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
+                  for i,e in enumerate(d.xpath('//script[not(@src)]')):
+                      typ=e.get("type")
+                      if typ and typ.lower() not in ("text/javascript","application/javascript","module"):continue
+                      scriptfile.write_text(e.text or "",encoding="utf-8")
+                      res=subprocess.run(["node","--check",str(scriptfile)],capture_output=True,text=True)
+                      if res.returncode:errors.append(f"JavaScript syntax: {name}, script {i}: {res.stderr[-200:]}")
+                      js_count+=1
+              for f in ["js/main.js","js/tours-data.js","js/atlantis-catalog-locales.js","js/atlantis-unified.js","service-worker.js","js/atlantis-companion-locales.js","js/atlantis-companion.js"]:
+                  res=subprocess.run(["node","--check",f],capture_output=True,text=True)
+                  if res.returncode:errors.append("JavaScript syntax: "+f)
+                  js_count+=1
+          require(not errors,"\n".join(errors[:30]))
+          print(f"PASS: {checked} HTML files, {len(urls)} sitemap URLs, {js_count} JavaScript syntax checks, 10 languages, {len(db)} real tours, booking/catalog/price-list agreement. No broken static file links or duplicate IDs.")
+          ATL_FULL_VALIDATION_EOF
+          python3 "$WORK/generate.py"
+          node --check js/atlantis-wallet.js
+          node --check js/main.js
+          node "$WORK/test.cjs"
+          python3 "$WORK/site-validation.py"
+          git diff --check
+      - name: Commit validated wallet and navigation
+        shell: bash
+        run: |
+          paths=(js/main.js js/atlantis-wallet.js css/atlantis-wallet.css sitemap.xml)
+          for lang in en de ru fr pl it es ar cs tr; do
+            prefix=""
+            if [[ "$lang" != "en" ]]; then prefix="$lang/"; fi
+            paths+=("${prefix}features/travel-wallet.html" "${prefix}index.html" "${prefix}hurghada-price-guide.html")
+          done
+          git add -- "${paths[@]}"
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "Travel Wallet is already published in the source."
+          else
+            git config user.name "Atlantis Tours"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add Atlantis Travel Wallet with four tools in ten languages"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Source changes are committed. Check Pages build and deployment separately."
+          fi
