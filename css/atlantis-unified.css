@@ -1,0 +1,82 @@
+/* Atlantis shared identity — approved homepage palette, 2026-11-29 */
+:root{--atl-bg:#061c29;--atl-header:#041925;--atl-panel:#0d2e3b;--atl-panel2:#103746;--atl-text:#f0ece2;--atl-muted:#bcd0d4;--atl-border:#284955;--atl-gold:#dfb35e;--atl-sea:#16c5ce}
+html.atl-unified,html.atl-unified body{background:var(--atl-bg)!important;color:var(--atl-text)!important}
+html.atl-unified body{font-family:Manrope,Arial,sans-serif!important}
+html.atl-unified :is(h1,h2,h3){font-family:"DM Serif Display",Georgia,serif}
+.atl-shell,.atl-footer-shell,.atl-shell *,.atl-footer-shell *{box-sizing:border-box}
+.atl-shell{position:relative;z-index:20;background:var(--atl-header);color:var(--atl-text);font:500 13px/1.5 Manrope,Arial,sans-serif;border-bottom:1px solid var(--atl-border)}
+.atl-shell a,.atl-footer-shell a{color:inherit;text-decoration:none}
+.atl-shell a:hover,.atl-footer-shell a:hover{color:var(--atl-sea)}
+.atl-quick{display:flex;flex-wrap:wrap;gap:8px;padding:8px max(20px,3vw);background:#092633;border-bottom:1px solid var(--atl-border)}
+.atl-quick a{flex:1 1 110px;text-align:center;border:1px solid var(--atl-border);border-radius:10px;padding:8px 12px;background:#0c2d3b;font-size:12px}
+.atl-brand-row{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px max(20px,3vw)}
+.atl-brand-link{display:flex;align-items:center;gap:9px;min-width:0;font-weight:600}
+.atl-brand-link img{width:46px;height:46px;object-fit:contain;border-radius:7px;background:#fff;flex:none}
+.atl-language{position:relative;min-width:76px;flex:none;color:var(--atl-text)}
+.atl-language summary{cursor:pointer;padding:9px 12px;background:#0e2d39;border:1px solid var(--atl-border);border-radius:8px;list-style:none;text-align:center;font-weight:700}
+.atl-language summary::after{content:" ▾"}
+.atl-language ul{list-style:none;margin:0;padding:6px;min-width:160px;position:absolute;inset-inline-end:0;top:calc(100% + 5px);z-index:300;background:var(--atl-header);border:1px solid var(--atl-border);border-radius:10px;box-shadow:0 8px 25px #0006;max-height:70vh;overflow:auto}
+.atl-language li a{display:block;padding:9px 10px;border-radius:6px}
+.atl-language a[aria-current="page"]{color:var(--atl-gold);background:#102f3b}
+.atl-menu{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;padding:9px max(20px,3vw) 15px}
+.atl-menu>a{padding:5px 0;white-space:normal;font-size:12px}
+.atl-menu>a[aria-current="page"]{color:var(--atl-sea)}
+.atl-menu>a.atl-book,.atl-shell .atl-action{background:var(--atl-gold);color:#071d28;border-radius:24px;padding:9px 17px;font-weight:800}
+.atl-shell .atl-action-wa{background:#13854b;color:white}
+.atl-shell .atl-action:hover{color:#071d28;filter:brightness(1.08)}
+.atl-shell .atl-action-wa:hover{color:white}
+.atl-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.atl-controls:empty{display:none}
+.atl-controls>*{margin:0;max-width:100%}
+.atl-shell a:focus-visible,.atl-shell button:focus-visible,.atl-shell summary:focus-visible{outline:2px solid var(--atl-gold);outline-offset:3px}
+[data-atl-legacy-header],.atl-legacy-nav{display:none!important}
+.atl-footer-shell{margin-top:0;padding:26px max(20px,5vw);background:var(--atl-header);color:var(--atl-muted);font:400 13px/1.7 Manrope,Arial,sans-serif;border-top:1px solid var(--atl-border)}
+.atl-footer-shell .atl-footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;max-width:1280px;margin:auto}
+.atl-footer-shell .atl-footer-links{display:flex;flex-wrap:wrap;gap:10px 20px}
+.atl-footer-shell .atl-brand-link{color:var(--atl-text)}
+html.atl-unified footer{background:var(--atl-header)!important;color:var(--atl-muted)!important;border-color:var(--atl-border)!important}
+html.atl-unified footer a{color:inherit}
+html.atl-unified .atl-shell :is(h1,h2,h3),html.atl-unified .atl-footer-shell :is(h1,h2,h3){font-family:Manrope,Arial,sans-serif!important}
+html.atl-unified:where(.atl-stories,.atl-city,.atl-booking,.atl-companion,.atl-weather,.atl-catalog){--paper:#0d2e3b;--sand:#061c29;--sand-soft:#0d2e3b;--sand-deep:#103746;--ink:#f0ece2;--muted:#bcd0d4;--line:#284955;--light:#0d2e3b;--surface:#0d2e3b;--text:#e4eef0}
+html.atl-unified:where(.atl-stories,.atl-city,.atl-booking,.atl-companion,.atl-weather,.atl-catalog) :is(main,section:not(.hero):not(.companion-hero),article:not(.hero)) :is(h1,h2,h3,h4){color:var(--atl-text)}
+html.atl-stories :is(.story-card,.longform,.story-article,.library-note,.fact-note,.intro,.language-bar){background-color:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+html.atl-stories :is(.story-card p,.story-article p,.library-note,.fact-note,.intro p){color:var(--atl-muted)!important}
+html.atl-stories .language-bar button{background:var(--atl-panel2);color:var(--atl-text);border-color:var(--atl-border)}
+html.atl-stories .language-bar button.active{background:var(--atl-gold);color:var(--atl-header)}
+html.atl-city :is(.facts,.content-section.soft,.map-wrap,.map-item,.tip){background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+html.atl-city :is(.section-copy,.map-item p,.tip p,.facts p){color:var(--atl-muted)!important}
+html.atl-booking :is(.form-card,.side-card,.contact-card,.booking-shell){background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+html.atl-booking :is(.field label,.field small,.contact-card p,.side-card p){color:var(--atl-muted)!important}
+html.atl-booking :is(.field input,.field select,.field textarea){background:#092431!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important;color-scheme:dark}
+html.atl-booking :is(.secure-tag,.whatsapp-link){background:var(--atl-panel2)!important;color:#a9eed1!important;border-color:var(--atl-border)!important}
+html.atl-weather :is(.hourly-section,.sea-section){background:var(--atl-bg)!important;color:var(--atl-text)!important}
+html.atl-weather :is(.weather-card:not(.home),.hour-card,.sea-card,.comparison-result,.info-note){background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+html.atl-weather :is(.weather-card:not(.home) .location-label,.weather-card:not(.home) .weather-description,.weather-card:not(.home) .feels,.weather-card:not(.home) .temperature,.stat-value,.sea-card-value,.hour-time,.hour-temp,.result-title,.result-subtitle,.difference,.difference small,.info-note,.city-note,.city-status,.city-search label,.section-description){color:var(--atl-text)!important}
+html.atl-weather :is(.sea-card-note,.sea-card-label,.stat-label,.hour-rain,.updated){color:var(--atl-muted)!important}
+html.atl-weather .city-search input{background:#092431!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+html.atl-weather .city-search #cityResults button{background:var(--atl-panel2);color:var(--atl-text)}
+html.atl-companion :is(.panel,.hud-pill,.discovery-box,.spot-card,.spot-card.locked,.quiz-box,.quiz-opt,.vibe-btn,.slot-card,.slot-card select,.plan-summary,.pack-item,.touch-btn,.btn-outline){background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+html.atl-companion .quiz-opt.correct{background:#145746!important}
+html.atl-companion .quiz-opt.wrong{background:#713f43!important}
+html.atl-companion :is(.spot-card p,.panel p,.slot-card label){color:var(--atl-muted)!important}
+html.atl-catalog :is(.tour-card,.panel,.search,.save-tab,.empty,.editorial,.recommendations a,.cta){background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+html.atl-catalog .grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+html.atl-catalog .grid>.tour-card{grid-column:auto!important;width:100%!important;display:flex!important;flex-direction:column!important;min-width:0!important}
+html.atl-catalog .grid>.tour-card .card-body{padding:18px!important;min-width:0!important}
+html.atl-catalog .grid>.tour-card :is(.media,.card-media){width:100%!important;max-width:100%}
+html.atl-catalog .grid>.tour-card img{object-fit:cover}
+html.atl-catalog .grid>.tour-card h3{font-size:clamp(19px,2vw,24px)!important}
+html.atl-catalog .grid>.tour-card p{color:var(--atl-muted)!important}
+html.atl-list :is(.menu-section,.tools,.offer,.hero),html.atl-offers :is(.offer,.hero){border-color:var(--atl-border)!important}
+html.atl-list .menu-section,html.atl-offers .offer{background:var(--atl-panel)!important;color:var(--atl-text)!important}
+html.atl-list #search,html.atl-offers #guests{background:#092431!important;color:var(--atl-text)!important;border:1px solid var(--atl-border)!important}
+html.atl-list .price,html.atl-offers .amount{color:var(--atl-gold)!important}
+@media(max-width:950px){html.atl-catalog .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.atl-brand-row{padding:9px 12px}.atl-brand-link img{width:38px;height:38px}.atl-brand-link{font-size:11px}.atl-quick{padding:6px 10px;gap:5px}.atl-quick a{font-size:10px;padding:8px 4px}.atl-menu{gap:6px 10px;padding:8px 10px 12px}.atl-menu>a{font-size:11px}.atl-footer-shell{padding:20px 12px}html.atl-catalog .grid{grid-template-columns:minmax(0,1fr)!important}}
+html.atl-catalog .grid:has(>.tour-card){max-width:none!important;width:100%!important}
+html.atl-catalog .grid>.tour-card .tour-image{display:block;width:100%;aspect-ratio:16/10!important;height:auto!important;min-height:0!important;max-height:270px!important;overflow:hidden}
+html.atl-catalog .grid>.tour-card .tour-image img{display:block;width:100%;height:100%;object-fit:cover}
+html.atl-catalog .grid>.tour-card .card-body p{font-size:14px!important;line-height:1.6}
+.atl-controls :is(#installPriceBtn,#installBtn):not([hidden]){display:inline-flex;min-height:36px;align-items:center;justify-content:center;border-radius:24px;padding:8px 12px}
+.atl-controls [hidden]{display:none!important}
+@media(max-width:600px){.atl-brand-row{flex-wrap:wrap}.atl-controls{order:3;width:100%;justify-content:flex-start}.atl-language{margin-inline-start:auto}}

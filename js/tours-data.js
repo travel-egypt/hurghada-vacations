@@ -480,5 +480,50 @@ window.ATLANTIS_TOURS = [
     "price": 35,
     "fromPrice": true,
     "from": true
+  },
+  {
+    "id": "marsaalam-shark-diving",
+    "title": "Marsa Alam Shark Diving",
+    "desc": "Guided offshore reef diving for suitably qualified divers; Elphinstone is a possible site, not a confirmed itinerary.",
+    "detail": "Confirm certification, recent dives and medical fitness with the dive centre.",
+    "category": "diving",
+    "href": "tours/marsaalam-shark-diving.html",
+    "image": ""
+  },
+  {
+    "id": "abu-simbel",
+    "title": "Abu Simbel Temples",
+    "desc": "Discover the rock-cut temples of Ramses II and Nefertari at Abu Simbel.",
+    "detail": "Discover the rock-cut temples of Ramses II and Nefertari at Abu Simbel.",
+    "category": "culture",
+    "href": "tours/abu-simbel.html",
+    "image": ""
+  },
+  {
+    "id": "alexandria-city-tour",
+    "title": "Alexandria Cultural Tour",
+    "desc": "Discover Egypt’s Mediterranean heritage.",
+    "detail": "Discover Egypt’s Mediterranean heritage.",
+    "category": "culture",
+    "href": "tours/alexandria-city-tour.html",
+    "image": ""
+  },
+  {
+    "id": "giza-pyramids",
+    "title": "Giza Pyramids & Sphinx",
+    "desc": "Explore the Giza plateau and its ancient royal monuments.",
+    "detail": "Explore the Giza plateau and its ancient royal monuments.",
+    "category": "culture",
+    "href": "tours/giza-pyramids.html",
+    "image": ""
+  },
+  {
+    "id": "cairo-museums",
+    "title": "Cairo Museums",
+    "desc": "Discover ancient Egyptian collections in Cairo and Giza.",
+    "detail": "Discover ancient Egyptian collections in Cairo and Giza.",
+    "category": "culture",
+    "href": "tours/cairo-museums.html",
+    "image": ""
   }
 ];
