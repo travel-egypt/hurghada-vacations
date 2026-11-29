@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="#071c2c" name="theme-color">
+<meta content="Atlantis cep rehberi: Türkçe çevirileriyle Mısır Arapçasında 399 kelime ve ifade ve 1001 sayı." name="description">
+<title>Mısır Arapçası cep rehberi | Atlantis Tours and Experiences</title>
+<link href="../../manifest.webmanifest" rel="manifest">
+<link href="../../pocket-guide-icon.svg" rel="icon" type="image/svg+xml">
+<style>
+:root{
+ --navy:#071c2c;--navy2:#0d2b40;--teal:#087e83;--aqua:#43d6c8;
+ --gold:#e9b95e;--cream:#f5f7f5;--white:#fff;--muted:#a9bdc8;
+ --ink:#173244;--line:#dce7e8;--wa:#25D366;--wa-hover:#1ebe5d;
+ --shadow:0 12px 35px rgba(4,25,39,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+button,input{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:white;padding:15px 5%;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:white}
+.brand-mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;
+ display:grid;place-items:center;color:var(--gold);font-weight:bold;font-size:20px}
+.brand-name{font-weight:800;letter-spacing:.5px}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:2px}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{filter:brightness(1.04)}
+.btn-outline{background:transparent;color:white;border:1px solid #527080}
+.btn.active{background:var(--aqua);color:var(--navy);border-color:var(--aqua)}
+.btn-wa{background:var(--wa);color:white}
+.btn-wa:hover{background:var(--wa-hover)}
+
+.hero{background:linear-gradient(125deg,#071c2c,#104b5a);
+ color:white;padding:55px 5% 52px;text-align:center}
+.hero-tag{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.15;margin:12px auto;max-width:850px}
+.hero p{color:#c2d4dc;max-width:760px;margin:0 auto 25px}
+.hero-pills{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.pill{border:1px solid #527080;border-radius:30px;padding:6px 13px;font-size:12px;color:#e0eeee}
+
+main{max-width:1250px;margin:auto;padding:28px 5% 85px}
+.search-panel{background:white;border-radius:16px;padding:20px;box-shadow:var(--shadow);
+ margin-top:-48px;position:relative}
+.search-title{font-weight:800;margin-bottom:10px}
+.search-wrap{display:flex;gap:10px}
+.search-wrap input{width:100%;border:1px solid var(--line);border-radius:10px;
+ padding:14px 16px;outline:none;font-size:16px}
+.search-wrap input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087e831c}
+.search-hint{font-size:12px;color:#6d838e;margin-top:8px}
+
+.atlantis-banner{margin-top:24px;background:linear-gradient(115deg,#071c2c,#0d3847);
+ color:white;border-radius:15px;padding:18px 22px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;flex-wrap:wrap;box-shadow:var(--shadow);border:1px solid #1e5768}
+.atlantis-banner strong{color:var(--gold);font-size:15px;display:block}
+.atlantis-banner p{margin:4px 0 0;color:#cfe0e6;font-size:13px;max-width:740px}
+.atlantis-banner-actions{display:flex;gap:9px;flex-wrap:wrap}
+
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 15px;flex-wrap:wrap}
+.section-heading h2{margin:0;color:var(--navy);font-size:23px}
+.section-heading p{margin:3px 0 0;color:#71848d;font-size:13px}
+.count{color:var(--teal);font-size:13px;font-weight:bold}
+
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px}
+.category{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;
+ text-align:left;color:var(--ink);transition:.2s;min-height:95px}
+.category:hover,.category.selected{border-color:var(--teal);transform:translateY(-2px);
+ box-shadow:0 7px 18px #0b596018}
+.category.selected{background:#e9f7f5}
+.cat-icon{font-size:23px;display:block;margin-bottom:5px}
+.cat-name{font-size:13px;font-weight:800;display:block}
+.cat-count{font-size:11px;color:#82949b;margin-top:2px;display:block}
+
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.subnav button{border:1px solid var(--line);background:white;color:#47616c;
+ border-radius:30px;padding:7px 13px;font-size:12px;font-weight:600}
+.subnav button.active{background:var(--navy2);color:white;border-color:var(--navy2)}
+
+.phrase-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:13px}
+.phrase-card{background:white;border:1px solid var(--line);border-radius:13px;
+ padding:17px;box-shadow:0 4px 13px rgba(9,39,53,.04);display:flex;flex-direction:column;justify-content:space-between}
+.phrase-group{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;
+ color:var(--teal);font-weight:800;margin-bottom:7px}
+.arabic{font-size:24px;font-weight:700;color:var(--navy);direction:rtl;text-align:right;
+ line-height:1.65;margin:3px 0}
+.pron{font-size:13px;color:#a06d16;font-style:italic;margin:4px 0 10px}
+.translation{font-size:13px;margin:4px 0;color:#425b67}
+.translation b{color:var(--navy)}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.small-btn{border:1px solid var(--line);background:#f8fbfa;border-radius:7px;
+ padding:7px 10px;font-size:11px;font-weight:700;color:#315362}
+.small-btn:hover{background:#e8f6f3;border-color:var(--teal)}
+.small-btn.fav-active{background:#fff6df;border-color:var(--gold);color:#8a5a00}
+.load-more-wrap{text-align:center;margin-top:20px}
+.empty{background:white;border:1px dashed #b8cbce;border-radius:12px;padding:30px;
+ text-align:center;color:#70848c;grid-column:1/-1}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.info-card{background:white;border-radius:13px;padding:18px;border:1px solid var(--line)}
+.info-card h3{margin:0 0 8px;color:var(--navy);font-size:16px}
+.info-card p,.info-card li{font-size:13px;color:#526a75}
+.info-card ul{padding-left:19px;margin:7px 0}
+
+.emergency{background:#fff4ef;border:1px solid #f0c9b9;border-radius:13px;padding:18px}
+.emergency h3{color:#a63d27;margin:0 0 10px}
+.emergency-numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
+.emergency-number{background:white;border-radius:9px;padding:12px;text-align:center}
+.emergency-number strong{display:block;font-size:25px;color:#a63d27}
+.emergency-number span{font-size:11px;color:#657780}
+
+.checklist label{display:flex;gap:9px;padding:7px 0;font-size:13px;cursor:pointer}
+.checklist input{accent-color:var(--teal)}
+
+.offline{margin-top:25px;background:var(--navy);color:white;border-radius:14px;
+ padding:20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.offline p{margin:4px 0 0;color:#b9cbd2;font-size:12px}
+
+footer{background:var(--navy);color:#b6c8d0;text-align:center;padding:26px 5%;font-size:12px}
+footer strong{color:var(--gold)}
+
+.wa-float{position:fixed;bottom:22px;right:22px;z-index:30;background:var(--wa);color:white;
+ text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:50px;
+ display:inline-flex;align-items:center;gap:9px;box-shadow:0 10px 25px rgba(13,65,37,.32);transition:.2s}
+.wa-float:hover{background:var(--wa-hover);transform:translateY(-2px)}
+.wa-float svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+ background:#092d3d;color:white;padding:11px 18px;border-radius:9px;
+ box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:25}
+.toast.show{opacity:1}
+
+@media(max-width:600px){
+ header{padding:12px 4%}.hero{padding:40px 5% 55px}
+ .header-actions{width:100%;justify-content:flex-end}
+ main{padding-left:4%;padding-right:4%}
+ .search-wrap{flex-direction:column}.search-wrap .btn{width:100%}
+ .section-heading{align-items:start;flex-direction:column}
+ .wa-float{bottom:16px;right:16px;padding:11px 15px;font-size:13px}
+}
+
+/* Atlantis visual identity, dark guide variant */
+:root{--navy:#031d30;--navy2:#062c43;--teal:#16c5ce;--aqua:#16c5ce;--gold:#e8b967;--cream:#071f30;--ink:#e6eff2;--line:#284657;--shadow:0 12px 30px #0002}
+body{font-family:'DM Sans',Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:#031d30;position:sticky;top:0;z-index:40;padding:12px 5%}.brand-logo{object-fit:contain;border-radius:8px}.brand-name{font-size:16px;font-weight:700}.brand-sub{color:var(--aqua)}
+.hero{background:linear-gradient(125deg,#031d30,#104554);padding:48px 5% 72px}.hero h1,.section-heading h2{font-family:'Playfair Display',Georgia,serif;font-weight:600}.hero h1{font-size:clamp(28px,4vw,44px)}
+.search-panel,.category,.phrase-card,.info-card,.empty{background:#102d40;color:var(--ink);border:1px solid var(--line);box-shadow:none}.category.selected,.category:hover{background:#174354;border-color:var(--aqua)}
+.search-wrap input,.subnav button,.small-btn{background:#0b2537;color:#e6eff2;border-color:var(--line)}.small-btn:hover,.subnav button.active{background:#185060;color:white}.small-btn.fav-active{background:#514226;color:#ffe1a1}.section-heading h2,.arabic,.translation b,.info-card h3{color:#eaf4f6}.section-heading p,.search-hint,.cat-count,.translation,.info-card p,.info-card li,.empty{color:#b5c9d2}.pron{color:var(--gold)}.btn,.small-btn{font-weight:600}.btn-gold{background:var(--aqua);color:#031d30;border-radius:24px}.btn-outline{border-radius:24px}.cat-name,.phrase-group{font-weight:600}.emergency{background:#392a2d;border-color:#75464a}.emergency h3,.emergency-number strong{color:#ffc1ae}.emergency-number{background:#251e27}.emergency-number span{color:#e1c8c8}.phrase-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.wa-float{z-index:30}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://travel-egypt.github.io/hurghada-vacations/tr/features/pocket-guide.html" rel="canonical">
+
+<link rel="alternate" hreflang="en" href="https://travel-egypt.github.io/hurghada-vacations/features/pocket-guide.html"><link rel="alternate" hreflang="de" href="https://travel-egypt.github.io/hurghada-vacations/de/features/pocket-guide.html"><link rel="alternate" hreflang="ru" href="https://travel-egypt.github.io/hurghada-vacations/ru/features/pocket-guide.html"><link rel="alternate" hreflang="fr" href="https://travel-egypt.github.io/hurghada-vacations/fr/features/pocket-guide.html"><link rel="alternate" hreflang="pl" href="https://travel-egypt.github.io/hurghada-vacations/pl/features/pocket-guide.html"><link rel="alternate" hreflang="it" href="https://travel-egypt.github.io/hurghada-vacations/it/features/pocket-guide.html"><link rel="alternate" hreflang="es" href="https://travel-egypt.github.io/hurghada-vacations/es/features/pocket-guide.html"><link rel="alternate" hreflang="ar" href="https://travel-egypt.github.io/hurghada-vacations/ar/features/pocket-guide.html"><link rel="alternate" hreflang="cs" href="https://travel-egypt.github.io/hurghada-vacations/cs/features/pocket-guide.html"><link rel="alternate" hreflang="tr" href="https://travel-egypt.github.io/hurghada-vacations/tr/features/pocket-guide.html"><link rel="alternate" hreflang="x-default" href="https://travel-egypt.github.io/hurghada-vacations/features/pocket-guide.html"></head>
+<body>
+<header>
+<a class="brand" href="/hurghada-vacations/tr/index.html">
+<img alt="Atlantis Tours and Experiences" class="brand-logo" height="47" src="../../logo.png" width="47">
+<div>
+<div class="brand-name">ATLANTIS TOURS</div>
+<div class="brand-sub">AND EXPERIENCES</div>
+</div>
+</a>
+<div class="header-actions">
+<a href="https://travel-egypt.github.io/hurghada-vacations/features/pocket-guide.html" hreflang="en" class="btn btn-outline">EN</a><a href="https://travel-egypt.github.io/hurghada-vacations/de/features/pocket-guide.html" hreflang="de" class="btn btn-outline">DE</a><a href="https://travel-egypt.github.io/hurghada-vacations/ru/features/pocket-guide.html" hreflang="ru" class="btn btn-outline">RU</a><a href="https://travel-egypt.github.io/hurghada-vacations/fr/features/pocket-guide.html" hreflang="fr" class="btn btn-outline">FR</a><a href="https://travel-egypt.github.io/hurghada-vacations/pl/features/pocket-guide.html" hreflang="pl" class="btn btn-outline">PL</a><a href="https://travel-egypt.github.io/hurghada-vacations/it/features/pocket-guide.html" hreflang="it" class="btn btn-outline">IT</a><a href="https://travel-egypt.github.io/hurghada-vacations/es/features/pocket-guide.html" hreflang="es" class="btn btn-outline">ES</a><a href="https://travel-egypt.github.io/hurghada-vacations/ar/features/pocket-guide.html" hreflang="ar" class="btn btn-outline">AR</a><a href="https://travel-egypt.github.io/hurghada-vacations/cs/features/pocket-guide.html" hreflang="cs" class="btn btn-outline">CS</a><a href="https://travel-egypt.github.io/hurghada-vacations/tr/features/pocket-guide.html" hreflang="tr" class="btn btn-outline active" aria-current="page">TR</a><a class="btn btn-wa" href="#" id="headerWaBtn" rel="noopener noreferrer" target="_blank">💬 WhatsApp</a>
+<button class="btn btn-gold" hidden="" id="installBtn">Rehberi yükle</button>
+</div>
+</header>
+<section class="hero">
+<div class="hero-tag" id="heroTag">ATLANTIS TOURS AND EXPERIENCES · SEYAHAT REHBERİ</div>
+<h1 id="heroTitle">Biraz Mısır Arapçası konuşun. Çok daha fazlasını yaşayın.</h1>
+<p id="heroDesc">Atlantis cep rehberi: Türkçe çevirileriyle Mısır Arapçasında 399 kelime ve ifade ve 1001 sayı.</p>
+<div class="hero-pills">
+<span class="pill" id="pill1">🇪🇬 1400 kelime, ifade ve sayı</span>
+<span class="pill" id="pill2">🔊 Dinle ve öğren</span>
+<span class="pill" id="pill3">🌊 Atlantis Tours &amp; Experiences</span>
+</div>
+</section>
+<main>
+<section class="search-panel">
+<div class="search-title" id="searchTitle">Ne söylemek istiyorsunuz?</div>
+<div class="search-wrap">
+<input autocomplete="off" id="searchInput" placeholder="Türkçe, Arapça, İngilizce, telaffuz veya sayı ile ara…" type="search" aria-label="Ne söylemek istiyorsunuz?">
+<button class="btn btn-gold" id="searchBtn" onclick="searchPhrases()">Ara</button>
+<button class="btn btn-outline" id="clearBtn" onclick="clearSearch()" style="background:var(--navy2)">Temizle</button>
+</div>
+<div class="search-hint" id="searchHint">Örnek: Otel nerede? · Doktor · Şnorkel · 350</div>
+</section>
+<div class="atlantis-banner">
+<div>
+<strong id="atlantisBannerTitle">ATLANTIS TOURS AND EXPERIENCES · HURGHADA</strong>
+<p id="atlantisBannerDesc">Turlar, transfer, dalış, şnorkel veya safari konusunda yardıma mı ihtiyacınız var? Atlantis'e WhatsApp'tan yazın.</p>
+</div>
+<div class="atlantis-banner-actions">
+<a class="btn btn-wa" href="#" id="bannerWaBtn" rel="noopener noreferrer" target="_blank">💬 WhatsApp Atlantis</a>
+<a class="btn btn-gold" href="/hurghada-vacations/tr/index.html" id="bannerSiteBtn">Atlantis web sitesi ↗</a>
+</div>
+</div>
+<div class="section-heading">
+<div>
+<h2 id="categoriesTitle">Rehberi keşfet</h2>
+<p id="categoriesDesc">Bir konu veya seyahat durumu seçin.</p>
+</div>
+<span class="count" id="categoryCount"></span>
+</div>
+<div class="category-grid" id="categoryGrid"></div>
+<div class="section-heading" id="phrasesHeading">
+<div>
+<h2 id="phrasesTitle">Yararlı Mısır Arapçası kelimeleri ve ifadeleri</h2>
+<p id="phrasesDesc">Arapça, telaffuz ve çeviri.</p>
+</div>
+<span class="count" id="phraseCount"></span>
+</div>
+<div class="subnav" id="subnav"></div>
+<div class="phrase-list" id="phraseList"></div><noscript><h2>Yararlı Mısır Arapçası kelimeleri ve ifadeleri</h2><p>صباح الخير · Sabah el-kheer · Günaydın</p><p>مساء الخير · Masa el-kheer · İyi akşamlar</p><p>أهلاً وسهلاً · Ahlan wa sahlan · Hoş geldiniz</p><p>أهلاً بيكم في أتلانتس · Ahlan beekom fi Atlantis · Atlantis'e hoş geldiniz</p><p>إزيك؟ · Ezzayyak? · Nasılsın? (erkeğe)</p><p>إزيكِ؟ · Ezzayyek? · Nasılsın? (kadına)</p><p>الحمد لله، كويس · El hamdulillah, kwayyes · İyiyim, şükürler olsun</p><p>الحمد لله تمام · El hamdulillah tamam · Her şey yolunda, şükürler olsun</p><p>تصبح على خير · Tesbah ala kheer · İyi geceler</p><p>مع السلامة · Ma'a el salama · Hoşça kalın / İyi yolculuklar</p><p>أشوفك قريب · Ashoofak 'areeb · Yakında görüşürüz</p><p>أشوفك بكرة · Ashoofak bokra · Yarın görüşürüz</p><p>شكراً · Shokran · Teşekkür ederim</p><p>شكراً جزيلاً · Shokran gazeelan · Çok teşekkür ederim</p><p>العفو · El afw · Rica ederim</p><p>من فضلك · Men fadlak · Lütfen</p><p>لو سمحت · Law samaht · Affedersiniz / Lütfen</p><p>معلش · Maalesh · Önemli değil / Merak etme</p><p>آسف · Asef · Üzgünüm</p><p>أيوه · Aywa · Evet</p><p>لأ · La' · Hayır</p><p>يمكن / جايز · Yomken / Gayez · Belki</p><p>أكيد · Akeed · Elbette / Kesinlikle</p><p>مش فاهم · Mesh fahem · Anlamıyorum</p><p>فاهم · Fahem · Anlıyorum</p><p>ممكن تتكلم بالراحة؟ · Momken tetkallem beraha? · Yavaş konuşabilir misiniz?</p><p>ممكن تعيد ده تاني؟ · Momken te'eed da tani? · Tekrar eder misiniz?</p><p>بتتكلم إنجليزي؟ · Betetkallem English? · İngilizce konuşuyor musunuz?</p><p>بتتكلم ألماني؟ · Betetkallem Almani? · Almanca konuşuyor musunuz?</p><p>أنا بتعلم عربي · Ana bat'allim Arabi · Arapça öğreniyorum</p><p>ممكن تساعدني؟ · Momken tesaa'edni? · Bana yardım edebilir misiniz?</p><p>تمام · Tamam · Tamam / Harika</p><p>ممكن صورة؟ · Momken sora? · Fotoğraf çekebilir miyim?</p><p>ممكن تصورني هنا؟ · Momken tesawwarni hena? · Burada fotoğrafımı çekebilir misiniz?</p><p>إن شاء الله · En sha' Allah · İnşallah</p><p>ما شاء الله · Ma sha' Allah · Harika / Ne güzel</p><p>حمد الله على السلامة · Hamdulillah ala el salama · Hoş geldin / Sağ salim dönmene sevindim</p><p>رحلة سعيدة مع أتلانتس · Rehla sa'eeda ma'a Atlantis · Atlantis ile iyi yolculuklar</p><p>يوم جميل · Yawm gameel · İyi günler</p><p>بالهنا والشفا · Bel hana wel shefa · Afiyet olsun</p><p>تسلم إيدك · Teslam eedak · Emeğiniz için teşekkür ederim</p><p>ربنا يخليك · Rabbena yekhalleek · Allah razı olsun</p><p>مفيش مشكلة · Mafeesh moshkela · Sorun değil</p><p>لحظة واحدة · Lahza wahda · Bir dakika lütfen</p><p>اتفضل · Etfaddal · Buyurun</p><p>عندكم ترابيزة لشخصين؟ · Andokom tarabeza le shakhsayn? · İki kişilik masanız var mı?</p><p>عندكم ترابيزة لأربعة؟ · Andokom tarabeza le arba'a? · Dört kişilik masanız var mı?</p><p>ممكن المنيو؟ · Momken el menu? · Menüyü görebilir miyim?</p><p>فيه مكان بره؟ · Feh makan barra? · Dışarıda masa var mı?</p><p>فيه مكان جوه في التكييف؟ · Feh makan gowa fe el takyeef? · İçeride klimalı yer var mı?</p><p>أنا عايز أطلب · Ana ayiz atlub · Sipariş vermek istiyorum</p><p>إيه المشهور عندكم؟ · Eh el mashhoor andokom? · Buranın spesiyalitesi nedir?</p><p>ممكن مية من فضلك؟ · Momken mayya men fadlak? · Su alabilir miyim, lütfen?</p><p>مية غازية / فوارة · Mayya ghazeyya · Gazlı su</p><p>من غير تلج · Men gheer talg · Buzsuz</p><p>الأكل ده حار؟ · El akl da harr? · Bu yemek acılı mı?</p><p>عايزه من غير شطة · Ayzo men gheer shatta · Acısız olsun lütfen</p><p>عايز فطار · Ayiz fetar · Kahvaltı yapmak istiyorum</p><p>عايز غدا · Ayiz ghada · Öğle yemeği istiyorum</p><p>عايز عشا · Ayiz asha · Akşam yemeği istiyorum</p><p>أنا نباتي · Ana nabati · Vejetaryenim</p><p>أنا نباتي صرف · Ana nabati serf · Veganım</p><p>عندي حساسية من المكسرات · Andi hassaseya men el mokassarat · Kuruyemişe alerjim var</p><p>عندي حساسية من السمك والجمبري · Andi hassaseya men el samak wel gambari · Deniz ürünlerine alerjim var</p><p>عندي حساسية من الجلوتين · Andi hassaseya men el gluten · Glüten intoleransım var</p><p>فيه أكل من غير لحمة؟ · Feh akl men gheer lahma? · Etsiz yemeğiniz var mı?</p><p>ده فيه لبن؟ · Da feeh laban? · Bunda süt var mı?</p><p>الحساب لو سمحت · El hesab law samaht · Hesap lütfen</p><p>الخدمة included؟ · El kheddma included? · Servis dahil mi?</p><p>ممكن أدفع بالكارت؟ · Momken adfa' bel card? · Kartla ödeyebilir miyim?</p><p>ممكن أدفع كاش؟ · Momken adfa' cash? · Nakit ödeyebilir miyim?</p><p>الأكل كان جميل، شكراً · El akl kan gameel, shokran · Yemek çok güzeldi, teşekkürler</p><p>عندي حجز باسم ... · Andi hagz besm ... · ... adına rezervasyonum var</p><p>ممكن أعمل check-in؟ · Momken aamel check-in? · Giriş yapabilir miyim?</p><p>إمتى ميعاد تسجيل الخروج؟ · Emta me'ad tasgeel el khoroug? · Çıkış saati kaç?</p><p>ممكن نأخر الخروج شوية؟ · Momken ne'akhkhar el khoroug shwayya? · Geç çıkış yapabilir miyiz?</p><p>مفتاح الأوضة لو سمحت · Meftah el oda law samaht · Oda anahtarı lütfen</p><p>الكارت مش شغال · El card mesh shaghal · Oda kartı çalışmıyor</p><p>التكييف مش شغال · El takyeef mesh shaghal · Klima çalışmıyor</p><p>التكييف بارد أوي · El takyeef bared awi · Klima çok soğuk</p><p>مفيش مياه سخنة · Mafeesh mayya sokhna · Sıcak su yok</p><p>ممكن فوطة زيادة؟ · Momken fota zeyada? · Ek bir havlu alabilir miyim?</p><p>ممكن مخدة زيادة؟ · Momken mekhadda zeyada? · Ek bir yastık alabilir miyim?</p><p>ممكن تنضف الأوضة؟ · Momken tenaddaf el oda? · Odayı temizleyebilir misiniz?</p><p>فيها بلكونة؟ · Feha balakona? · Balkonu var mı?</p><p>فيها منظر على البحر؟ · Feha manzar ala el bahr? · Deniz manzarası var mı?</p><p>ممكن حد يساعدني؟ · Momken had yesaa'edni? · Birisi bana yardım edebilir mi?</p><p>الفطار الساعة كام؟ · El fetar el saa'a kam? · Kahvaltı saat kaçta?</p><p>الغدا الساعة كام؟ · El ghada el saa'a kam? · Öğle yemeği saat kaçta?</p><p>العشا الساعة كام؟ · El asha el saa'a kam? · Akşam yemeği saat kaçta?</p><p>الواي فاي رقمه السري إيه؟ · El Wi-Fi raqmo el serri eh? · Wi-Fi şifresi nedir?</p><p>فين الأسانسير؟ · Fein el asanseer? · Asansör nerede?</p><p>فين حمام السباحة؟ · Fein hammam el sebaha? · Yüzme havuzu nerede?</p><p>الاستقبال فين؟ · El este'bal fein? · Resepsiyon nerede?</p><p>ممكن شنطتي تفضل هنا؟ · Momken shanteti tefdal hena? · Çantamı burada bırakabilir miyim?</p><p>ممكن صحيني الساعة ...؟ · Momken tesahheeni el saa'a ...? · Beni saat ...'de uyandırabilir misiniz?</p><p>ممكن تاكسي للفندق؟ · Momken taxi lel fondok? · Taksi ayarlayabilir misiniz?</p><p>فين استلام الشنط؟ · Fein estelam el shonat? · Bagaj teslim alanı nerede?</p><p>فين الجوازات؟ · Fein el gawazat? · Pasaport kontrolü nerede?</p><p>فين الجمارك؟ · Fein el gamarek? · Gümrük nerede?</p><p>دي شنطتي · Di shanteti · Bu benim valizim</p><p>شنطتي ما وصلتش · Shanteti ma wesletsh · Bagajım gelmedi</p><p>رحلتي اتأخرت؟ · Rehlti et'akhkharit? · Uçağım rötar yaptı mı?</p><p>فين بوابة رقم ...؟ · Fein bawabet raqm ...? · ... numaralı kapı nerede?</p><p>ممكن تساعدني ألاقي السواق؟ · Momken tesaa'edni ala'i el saw-wa'? · Şoförümü bulmama yardım eder misiniz?</p><p>ممكن توديني العنوان ده؟ · Momken tewaddini el onwan da? · Beni bu adrese götürebilir misiniz?</p><p>بكام للمكان ده؟ · Bekam lel makan da? · Buraya gitmek ne kadar?</p><p>شغّل العداد لو سمحت · Shaghal el addad law samaht · Taksimetreyi açın lütfen</p><p>ممكن تشغل التكييف؟ · Momken teshaghal el takyeef? · Klimayı açabilir misiniz?</p><p>استنى هنا لو سمحت · Estanna hena law samaht · Lütfen burada bekleyin</p><p>نزّلني هنا من فضلك · Nezzelni hena men fadlak · Beni burada indirin lütfen</p><p>ممكن تقف هنا؟ · Momken te'af hena? · Burada durabilir misiniz?</p><p>سوق بالراحة لو سمحت · Soo' beraha law samaht · Lütfen yavaş sürün</p><p>أنا مستعجل · Ana mosta'gel · Acelem var</p><p>يمين · Yemeen · Sağ</p><p>شمال · Shemaal · Sol</p><p>على طول · Ala tool · Dümdüz</p><p>قريب من هنا؟ · Areeb men hena? · Buraya yakın mı?</p><p>بعيد عن هنا؟ · Ba'eed an hena? · Buradan uzak mı?</p><p>ممكن تبعتلي اللوكيشن؟ · Momken teb'atli el location? · Konumu gönderebilir misiniz?</p><p>بكام ده؟ · Bekam da? · Bu ne kadar?</p><p>كام بالمصري؟ · Kam bel masri? · Mısır lirasıyla ne kadar?</p><p>السعر النهائي كام؟ · El se'r el neha'i kam? · Son fiyatınız nedir?</p><p>غالي أوي · Ghali awi · Bu çok pahalı</p><p>ممكن سعر أحسن؟ · Momken se'r ahsan? · Daha iyi bir fiyat verebilir misiniz?</p><p>السعر ثابت؟ · El se'r sabet? · Fiyat sabit mi?</p><p>هشتري ده · Hashtari da · Bunu alacağım</p><p>أنا بتفرج بس، شكراً · Ana batfarag bass, shokran · Sadece bakıyorum, teşekkürler</p><p>مش عايز حاجة تانية · Mesh ayiz haga taneya · Başka bir şeye ihtiyacım yok</p><p>عندك لون تاني؟ · Andak lawn tani? · Başka rengi var mı?</p><p>عندك مقاس أكبر / أصغر؟ · Andak ma'as akbar / asghar? · Daha büyük veya küçük bedeni var mı?</p><p>ممكن إيصال؟ · Momken eesal? · Fiş alabilir miyim?</p><p>فين الشاطئ؟ · Fein el shate'? · Plaj nerede?</p><p>البحر آمن للسباحة؟ · El bahr amen lel sebaha? · Denizde yüzmek güvenli mi?</p><p>فين مكان تغيير الملابس؟ · Fein makan taghyeer el malabes? · Soyunma kabini nerede?</p><p>ممكن أستأجر شمسية؟ · Momken asta'ger shamsiya? · Plaj şemsiyesi kiralayabilir miyim?</p><p>معدات السنوركل included؟ · Mo'addat el snorkel included? · Şnorkel ekipmanı dahil mi?</p><p>مش بعرف أعوم · Mesh ba'ref a'oom · Yüzme bilmiyorum</p><p>عندي شهادة غوص · Andi shahadet ghaws · Dalış sertifikam var</p><p>الماسك فيه مية · El mask feeh mayya · Maskemde su var</p><p>رحلة أتلانتس البحرية · Rehlet Atlantis el bahreyya · Atlantis tekne turu</p><p>الرحلة بتبدأ الساعة كام؟ · El rehla betebda el saa'a kam? · Tur saat kaçta başlıyor?</p><p>الرحلة بتخلص الساعة كام؟ · El rehla betekhlas el saa'a kam? · Tur saat kaçta bitiyor?</p><p>إيه اللي لازم أجيبه معايا؟ · Eh elli lazim ageebo ma'aya? · Yanıma ne almalıyım?</p><p>مواعيد التحرك إيه؟ · Mawa'eed el taharrok eh? · Alınma saatleri nedir?</p><p>جزر الجفتون · Gozer el Giftoun · Giftun Adaları</p><p>خليج أبو دباب · Khalig Abu Dabbab · Abu Dabbab Koyu</p><p>محتاج دكتور · Mehtag doktor · Doktora ihtiyacım var</p><p>ممكن تتصل بالإسعاف؟ · Momken tettesel bel esa'af? · Ambulans çağırabilir misiniz?</p><p>أنا تعبان · Ana ta'ban · Kendimi iyi hissetmiyorum</p><p>عندي صداع · Andi soda'a · Başım ağrıyor</p><p>عندي سخونية · Andi sokhoneyya · Ateşim var</p><p>عندي ألم في بطني · Andi alam fi batni · Karnım ağrıyor</p><p>حاسس بدوخة · Hases bedawkha · Başım dönüyor</p><p>عندي حساسية · Andi hassaseya · Alerjim var</p><p>عندي برد أو كحة · Andi bard aw kohha · Soğuk algınlığım veya öksürüğüm var</p><p>عندي برد في معدتي · Andi bard fi me'dati · Midem rahatsız</p><p>عندي جفاف · Andi gafaf · Susuz kaldım</p><p>الألم بدأ إمتى؟ · El alam bede emta? · Ağrı ne zaman başladı?</p><p>محتاج أروح المستشفى · Mehtag arooh el mostashfa · Hastaneye gitmem gerekiyor</p><p>أنا باخد الدوا ده · Ana bakhod el dawa da · Bu ilacı kullanıyorum</p><p>أنا عندي سكر · Ana andi sokkar · Diyabetim var</p><p>عندي ضغط · Andi daght · Tansiyon sorunum var</p><p>فين أقرب صيدلية؟ · Fein a'rab saydaliyya? · En yakın eczane nerede?</p><p>محتاج حاجة للصداع · Mehtag haga lel soda'a · Baş ağrısı için bir şey lazım</p><p>محتاج حاجة للمعدة · Mehtag haga lel me'da · Midem için bir şey lazım</p><p>محتاج كريم للحروق أو الشمس · Mehtag cream lel horoo' aw el shams · Yanık veya güneş kremi lazım</p><p>محتاج بلاستر / شاش · Mehtag plaster / shash · Yara bandı veya bandaj lazım</p><p>ممكن تشرحلي طريقة الاستخدام؟ · Momken teshr ahli taree'et el estekhdam? · Nasıl kullanılacağını açıklayabilir misiniz?</p><p>هل محتاج روشتة؟ · Hal mehtag rosh teta? · Reçete gerekiyor mu?</p><p>الشمس قوية أوي النهارده · El shams aweya awi ennaharda · Bugün güneş çok kuvvetli</p><p>محتاج أشرب مية · Mehtag ashrab mayya · Su içmem gerekiyor</p><p>ممكن نقعد في مكان ضل؟ · Momken ne'od fi makan dell? · Gölgede oturabilir miyiz?</p><p>حاسس إني سخنت من الشمس · Hases enni sekhent men el shams · Sanırım güneşte fazla ısındım</p><p>فين الحمام؟ · Fein el hammam? · Tuvalet nerede?</p><p>فين أقرب ماكينة ATM؟ · Fein a'rab ATM? · En yakın ATM nerede?</p><p>فين السوبر ماركت؟ · Fein el supermarket? · Süpermarket nerede?</p><p>فين الصرافة؟ · Fein el sarrafa? · Döviz bürosu nerede?</p><p>فين البازار؟ · Fein el bazaar? · Çarşı nerede?</p><p>فين محطة الأتوبيس؟ · Fein mahattet el otobees? · Otobüs durağı nerede?</p><p>فين المرسى؟ · Fein el marsa? · Marina veya iskele nerede?</p><p>ممكن توريني على الخريطة؟ · Momken tewarreeni ala el khareeta? · Haritada gösterebilir misiniz?</p><p>المكان ده مفتوح؟ · El makan da maftooh? · Burası açık mı?</p><p>بيقفل الساعة كام؟ · Bey'efel el saa'a kam? · Saat kaçta kapanıyor?</p><p>اسمك إيه؟ · Esmak eh? · Adın ne?</p><p>اسمي ... · Esmi ... · Benim adım ...</p><p>إنت منين؟ · Enta men fein? · Nerelisin?</p><p>أنا من ألمانيا · Ana men Almanya · Almanya'danım</p><p>أنا من إنجلترا · Ana men Engiltera · İngiltere'denim</p><p>مصر جميلة · Masr gameela · Mısır çok güzel</p><p>تشرفت بمعرفتك · Tasharraft bema'refetak · Tanıştığımıza memnun oldum</p><p>أهلاً بيك · Ahlan beek · Hoş geldin / İyi ki geldin</p><p>كل سنة وأنت طيب · Kol sana w enta tayyeb · İyi bayramlar / En iyi dileklerimle</p><p>أنا تايه · Ana tayeh · Kayboldum</p><p>ممكن تساعدني ألاقي الفندق؟ · Momken tesaa'edni ala'i el fondok? · Oteli bulmama yardım eder misiniz?</p><p>موبايلي ضاع · Mobayli da'a · Telefonumu kaybettim</p><p>محفظتي اتسرقت · Mahfazti etsara'et · Cüzdanım çalındı</p><p>عايز أكلم الشرطة · Ayiz akallem el shorta · Polisle konuşmak istiyorum</p><p>ممكن تتكلم معايا بالإنجليزي؟ · Momken tetkallem ma'aya bel English? · Benimle İngilizce konuşabilir misiniz?</p><p>استنى، في مشكلة · Estanna, fe moshkela · Bekleyin, bir sorun var</p><p>محتاج مساعدة فورية · Mehtag mosa'ada fawreyya · Derhal yardıma ihtiyacım var</p><p>فين السفارة؟ · Fein el safara? · Büyükelçilik nerede?</p><p>الساعة كام؟ · El saa'a kam? · Saat kaç?</p><p>النهارده · Ennaharda · Bugün</p><p>بكرة · Bokra · Yarın</p><p>امبارح · Embarih · Dün</p><p>دلوقتي · Delwa'ti · Şimdi</p><p>بسرعة لو سمحت · Besor'a law samaht · Çabuk lütfen</p><p>جنيه مصري · Geneh masri · Mısır lirası</p><p>السبت · El Sabt · Cumartesi</p><p>الأحد · El Had · Pazar</p><p>الاتنين · El Etnein · Pazartesi</p><p>التلات · El Talat · Salı</p><p>الأربع · El Arba · Çarşamba</p><p>الخميس · El Khamees · Perşembe</p><p>الجمعة · El Gom'a · Cuma</p><p>يناير · Yanayer · Ocak</p><p>فبراير · Febrayer · Şubat</p><p>مارس · Mares · Mart</p><p>أبريل · Abreel · Nisan</p><p>مايو · Mayo · Mayıs</p><p>يونيو · Yonyo · Haziran</p><p>يوليو · Yolyo · Temmuz</p><p>أغسطس · Aghostos · Ağustos</p><p>سبتمبر · September · Eylül</p><p>أكتوبر · October · Ekim</p><p>نوفمبر · November · Kasım</p><p>ديسمبر · December · Aralık</p><p>أبيض · Abyad · Beyaz</p><p>أسود · Eswed · Siyah</p><p>أحمر · Ahmar · Kırmızı</p><p>أزرق · Azra' · Mavi</p><p>أخضر · Akhdar · Yeşil</p><p>أصفر · Asfar · Sarı</p><p>برتقاني · Bortoqani · Turuncu</p><p>بني · Bonni · Kahverengi</p><p>رمادي · Ramadi · Gri</p><p>وردي / بمبي · Wardi / Bamby · Pembe</p><p>بنفسجي · Banafsagee · Mor</p><p>دهبي · Dahabi · Altın rengi</p><p>فضي · Faddi · Gümüş rengi</p><p>كبير · Kebeer · Büyük</p><p>متوسط · Motawasset · Orta</p><p>صغير · Soghayyar · Küçük</p><p>مية · Mayya · Su</p><p>مية معدنية · Mayya ma'daneyya · Maden suyu</p><p>عصير · Aseer · Meyve suyu</p><p>عصير فريش · Aseer fresh · Taze meyve suyu</p><p>عصير مانجا · Aseer manga · Mango suyu</p><p>عصير ليمون بالنعناع · Aseer lamoon bel na'na' · Naneli limonata</p><p>شاي · Shay · Çay</p><p>شاي بالنعناع · Shay bel na'na' · Naneli çay</p><p>شاي من غير سكر · Shay men gheer sokkar · Şekersiz çay</p><p>قهوة · Ahwa · Kahve</p><p>قهوة تركي · Ahwa torki · Türk kahvesi</p><p>قهوة ساده · Ahwa sada · Sade kahve</p><p>قهوة مظبوط · Ahwa madboot · Orta şekerli kahve</p><p>كركديه · Karkadeh · Hibiskus çayı</p><p>حليب / لبن · Haleeb / Laban · Süt</p><p>عيش · Eysh · Ekmek</p><p>رز · Rozz · Pirinç</p><p>لحمة · Lahma · Et</p><p>لحمة مشوية · Lahma mashweyya · Izgara et</p><p>فراخ · Ferakh · Tavuk</p><p>فراخ مشوية · Ferakh mashweyya · Izgara tavuk</p><p>سمك · Samak · Balık</p><p>سمك مشوي · Samak mashwi · Izgara balık</p><p>جمبري · Gambari · Karides</p><p>كباب وكفتة · Kabab w kofta · Kebap ve köfte</p><p>طحينة · Teheena · Tahin sosu</p><p>محشي · Mahshi · Dolma</p><p>حمام محشي · Hamam mahshi · Doldurulmuş güvercin</p><p>أم علي · Om Ali · Om Ali tatlısı</p><p>بقلاوة · Baqlawa · Baklava</p><p>شوربة · Shorba · Çorba</p><p>سلطة · Salata · Salata</p><p>بطاطس · Batates · Patates / Patates kızartması</p><p>فول · Fool · Bakla (ful)</p><p>طعمية · Ta'meyya · Falafel</p><p>كشري · Koshary · Koşari</p><p>جبنة · Gebna · Peynir</p><p>بيض · Beed · Yumurta</p><p>فاكهة · Fakha · Meyve</p><p>مانجا · Manga · Mango</p><p>بلح / تمر · Balah / Tamr · Hurma</p><p>موز · Moz · Muz</p><p>تفاح · Toffah · Elma</p><p>برتقال · Bortoqan · Portakal</p><p>طماطم · Tamatem · Domates</p><p>خيار · Kheyar · Salatalık</p><p>بصل · Basal · Soğan</p><p>توم · Tom · Sarımsak</p><p>ليمون · Lamoon · Limon</p><p>ملح · Malh · Tuz</p><p>فلفل أسود · Felfel eswed · Karabiber</p><p>سكر · Sokkar · Şeker</p><p>معلقة · Ma'la'a · Kaşık</p><p>شوكة · Shoka · Çatal</p><p>سكينة · Sakkina · Bıçak</p><p>طبق · Taba' · Tabak</p><p>كوباية · Kobaya · Bardak / Fincan</p><p>بحر · Bahr · Deniz</p><p>شاطئ · Shate' · Plaj</p><p>مركب / قارب · Markeb / Qareb · Tekne</p><p>رحلة مركب · Rehlet markeb · Tekne turu</p><p>سنوركل · Snorkel · Şnorkelle yüzme</p><p>رحلة غطس / سنوركل · Rehlet snorkel · Şnorkel turu</p><p>غوص · Ghaws · Dalış</p><p>نظارة غوص · Naddaret ghaws · Dalış maskesi / Gözlüğü</p><p>زعانف · Za'anef · Paletler</p><p>لايف جاكيت · Life jacket · Can yeleği</p><p>شعب مرجانية · Sho'ab morganeyya · Mercan resifi</p><p>سمك ملون · Samak molawwan · Renkli balıklar</p><p>دلفين · Dolfeen · Yunus</p><p>سلحفاة بحرية · Solhofa bahreyya · Deniz kaplumbağası</p><p>صحراء · Sahra · Çöl</p><p>سفاري · Safari · Safari</p><p>رحلة سفاري صحراء · Rehlet safari sahra · Çöl safarisi</p><p>جمل · Gamal · Deve</p><p>بيتش باجي · Beach buggy · ATV / Buggy</p><p>غروب الشمس · Ghoroob el shams · Gün batımı</p><p>شروق الشمس · Shorooq el shams · Gün doğumu</p><p>منشفة / فوطة · Manshafa / Fota · Havlu</p><p>واقي شمس · Waqi shams · Güneş kremi</p><p>واقي شمس مقاوم للمية · Waqi shams moqawem lel mayya · Suya dayanıklı güneş kremi</p><p>فندق · Fondo' · Otel</p><p>مطار · Matar · Havalimanı</p><p>شارع · Share' · Sokak</p><p>ميدان · Maydan · Meydan</p><p>سوق · Soo' · Pazar</p><p>صيدلية · Saydaleyya · Eczane</p><p>مستشفى · Mostashfa · Hastane</p><p>بنك · Bank · Banka</p><p>محطة · Mahatta · İstasyon</p><p>ميناء · Mina · Liman / Marina</p><p>متحف · Mathaf · Müze</p><p>معبد · Ma'bad · Tapınak</p><p>أهرامات · Ahramat · Piramitler</p><p>نيل · Neel · Nil</p><p>الغردقة · El Ghardaqa · Hurgada</p><p>الأقصر · El Oqsor · Luksor</p><p>أسوان · Aswan · Asvan</p><p>القاهرة · El Qahera · Kahire</p><p>البحر الأحمر · El Bahr el Ahmar · Kızıldeniz</p><p>مفتوح · Maftooh · Açık</p><p>مقفول · Ma'fool · Kapalı</p><p>هنا · Hena · Burada</p><p>هناك · Henak · Orada</p><p>عيلة / أسرة · Eila / Osra · Aile</p><p>أب / بابا · Ab / Baba · Baba</p><p>أم / ماما · Om / Mama · Anne</p><p>أخ · Akh · Erkek kardeş</p><p>أخت · Okht · Kız kardeş</p><p>ابن · Ebn · Oğul</p><p>بنت · Bent · Kız evlat / Kız</p><p>زوج · Goz · Koca / Eş</p><p>زوجة · Zowga · Eş / Hanım</p><p>صديق / صاحب · Sadeeq / Saheb · Arkadaş</p><p>طفل · Tefl · Çocuk</p><p>راجل · Ragel · Erkek</p><p>ست · Sett · Kadın / Hanım</p><p>مبسوط / فرحان · Mabsoot / Farhan · Mutlu / Memnun</p><p>تعبان / مرهق · Ta'ban / Morhaq · Yorgun / Bitkin</p><p>جعان · Ga'an · Aç</p><p>عطشان · Atshan · Susamış</p><p>حرّان · Harran · Sıcakladım</p><p>سقعان / بردان · Sa'an / Bardaan · Üşüyorum</p><p>مستعد / جاهز · Mosta'edd / Gahez · Hazır</p><p>مشغول · Mashghool · Meşgul</p><p>مرتاح / هادي · Mortah / Hady · Rahat / Sakin</p><p>قلقان · Qal'an · Endişeli / Kaygılı</p><p>الجو · El gaw · Hava durumu</p><p>حر · Harr · Sıcak</p><p>دافي · Dafi · Ilık</p><p>هوا · Hawa · Rüzgâr / Hava</p><p>سما · Sama · Gökyüzü</p><p>قمر · Amar · Ay</p><p>نجمة · Negma · Yıldız</p><p>جبل · Gabal · Dağ</p><p>جزيرة · Gazeera · Ada</p><p>شجرة · Shagara · Ağaç</p><p>وردة / زهرة · Warda / Zahra · Çiçek</p><p>مركب شراعي · Markeb shera'i · Feluka / Yelkenli</p><p>هدوم / ملابس · Hdoom / Malabes · Kıyafetler</p><p>تيشيرت · T-shirt · Tişört</p><p>بنطلون · Bantalon · Pantolon</p><p>فستان · Fostan · Elbise</p><p>جزمة / حذاء · Gazma / Heza' · Ayakkabı</p><p>شبشب / صندل · Shebsheb / Sandal · Parmak arası terlik / Sandalet</p><p>قبعة / طاقية · Qobba'a / Ta'eyya · Şapka / Kep</p><p>نظارة شمس · Naddaret shams · Güneş gözlüğü</p><p>شنطة · Shanta · Çanta</p><p>موبايل / تليفون · Mobayl / Telephone · Cep telefonu</p><p>شاحن · Shahen · Şarj cihazı</p><p>كاميرا · Camera · Fotoğraf makinesi</p><p>جواز سفر · Gawaz safar · Pasaport</p><p>تذكرة · Tazkara · Bilet</p><p>مفتاح · Moftah · Anahtar</p><p>فلوس / نقود · Floos / Noqood · Para</p></noscript>
+<div class="load-more-wrap" id="loadMoreWrap"></div>
+<div class="section-heading">
+<div>
+<h2 id="emergencyTitle">Mısır'da acil durum numaraları</h2>
+<p id="emergencyDesc">Seyahatiniz sırasında bu numaraları yakınınızda tutun.</p>
+</div>
+</div>
+<div class="emergency">
+<h3 id="emergencyWarning">Önemli kişiler ve numaralar</h3>
+<div class="emergency-numbers">
+<div class="emergency-number"><strong>123</strong><span id="ambLabel">Ambulans</span></div>
+<div class="emergency-number"><strong>122</strong><span id="polLabel">Polis</span></div>
+<div class="emergency-number"><strong>180</strong><span id="fireLabel">İtfaiye</span></div>
+<div class="emergency-number"><strong>126</strong><span id="touristLabel">Turist polisi</span></div>
+</div>
+<p id="emergencyNote">Acil tehlikede ilgili acil servisi arayın. Turlar konusunda Atlantis'e WhatsApp'tan yazın.</p>
+</div>
+<div class="section-heading">
+<div>
+<h2 id="tipsTitle">Seyahat ipuçları</h2>
+<p id="tipsDesc">Yola çıkmadan önce bilmeniz gerekenler.</p>
+</div>
+</div>
+<div class="info-grid">
+<article class="info-card">
+<h3 id="simTitle">📱 SIM kart ve internet</h3>
+<ul id="simList"><li>Veri miktarını ve geçerlilik süresini sorun.</li><li>Yerel SIM alırken pasaportunuzu hazır bulundurun.</li><li>Otel adresini ve Atlantis iletişim bilgilerini çevrimdışı kaydedin.</li></ul>
+</article>
+<article class="info-card">
+<h3 id="sunTitle">☀️ Güneş, sıcaklık ve plaj</h3>
+<ul id="sunList"><li>Özellikle açık havada düzenli su için.</li><li>Güneş kremi, güneş gözlüğü ve şapka kullanın.</li><li>Plaj ve deniz güvenlik kurallarına uyun.</li></ul>
+</article>
+<article class="info-card">
+<h3 id="moneyTitle">💵 Para ve alışveriş</h3>
+<ul id="moneyList"><li>Bir alışveriş veya hizmeti onaylamadan önce fiyatı sorun.</li><li>Küçük kupürlü Mısır parası taşıyın.</li><li>Ayrılmadan önce para üstünüzü kontrol edin.</li></ul>
+</article>
+<article class="info-card">
+<h3 id="respectTitle">🤝 Yerel kültür</h3>
+<ul id="respectList"><li>Gülümseyerek nazikçe selam verin.</li><li>İnsanların fotoğrafını çekmeden önce izin isteyin.</li><li>Dini yerlerde uygun şekilde giyinin.</li></ul>
+</article>
+</div>
+<div class="section-heading">
+<div>
+<h2 id="checkTitle">Yola çıkmadan önce kontrol listesi</h2>
+<p id="checkDesc">Yola çıkmadan önce her şeyi kontrol edin.</p>
+</div>
+</div>
+<div class="info-card checklist" id="checklist">
+<label><input data-check="1" type="checkbox"> <span id="check1">Şarj edilmiş telefon ve powerbank</span></label>
+<label><input data-check="2" type="checkbox"> <span id="check2">Kayıtlı otel adresi</span></label>
+<label><input data-check="3" type="checkbox"> <span id="check3">Su, güneş kremi ve gözlük</span></label>
+<label><input data-check="4" type="checkbox"> <span id="check4">Nakit ve ödeme kartı</span></label>
+<label><input data-check="5" type="checkbox"> <span id="check5">Belgeler ve gerekli ilaçlar</span></label>
+<label><input data-check="6" type="checkbox"> <span id="check6">Atlantis tur ve transfer detayları onaylandı</span></label>
+</div>
+<div class="offline">
+<div>
+<strong id="offlineTitle">Atlantis · Rehberini yanında taşı</strong>
+<p id="offlineDesc">Rehberi yükleyin veya Atlantis'e WhatsApp'tan yazın (+20 155 774 5501).</p>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<a class="btn btn-wa" href="#" id="offlineWaBtn" rel="noopener noreferrer" target="_blank">💬 WhatsApp</a>
+<button class="btn btn-gold" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Yukarı ↑</button>
+</div>
+</div>
+</main>
+<footer>
+<strong>ATLANTIS TOURS AND EXPERIENCES</strong>
+<div id="footerText">Atlantis Tours and Experiences ile Mısır'ı ve insanlarını keşfedin.</div>
+<div style="margin-top:8px">
+<a href="/hurghada-vacations/tr/index.html" style="color:var(--gold);text-decoration:none">Atlantis Tours &amp; Experiences · Hurghada Vacations</a>
+</div>
+</footer>
+<a aria-label="Chat with Atlantis on WhatsApp" class="wa-float" href="#" id="floatWaBtn" rel="noopener noreferrer" target="_blank">
+<svg viewbox="0 0 32 32"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.78L.4 31.6l8.04-2.11A15.43 15.43 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.35c-2.42 0-4.79-.65-6.86-1.88l-.49-.29-4.77 1.25 1.27-4.65-.32-.51A12.82 12.82 0 0 1 3.15 16C3.15 8.91 8.91 3.15 16 3.15S28.85 8.91 28.85 16 23.09 28.85 16 28.85zm7.04-9.61c-.39-.19-2.29-1.13-2.64-1.26-.35-.13-.61-.19-.87.19-.26.39-1 1.26-1.22 1.52-.23.26-.45.29-.84.1-.39-.19-1.64-.6-3.12-1.92-1.15-1.03-1.93-2.3-2.16-2.69-.23-.39-.02-.6.17-.79.17-.17.39-.45.58-.68.19-.23.26-.39.39-.65.13-.26.06-.48-.03-.68-.1-.19-.87-2.09-1.19-2.86-.31-.75-.63-.65-.87-.66h-.74c-.26 0-.68.1-1.03.48-.35.39-1.35 1.32-1.35 3.22s1.38 3.74 1.58 4c.19.26 2.72 4.15 6.59 5.82.92.4 1.64.64 2.2.82.92.29 1.76.25 2.42.15.74-.11 2.29-.94 2.61-1.84.32-.9.32-1.68.23-1.84-.1-.16-.36-.26-.75-.45z"></path></svg>
+<span id="floatWaText">Atlantis WhatsApp</span>
+</a>
+<div class="toast" id="toast"></div>
+<script>
+const WHATSAPP_NUMBER = "201557745501";
+
+/* =========================================================
+   1. EXTENDED PHRASES & LIFE VOCABULARY (EN + DE)
+   ========================================================= */
+const basePhrases = [
+ ["basics","Greetings","صباح الخير","Sabah el-kheer","Good morning","Guten Morgen","morning hello"],
+ ["basics","Greetings","مساء الخير","Masa el-kheer","Good evening","Guten Abend","evening hello"],
+ ["basics","Greetings","أهلاً وسهلاً","Ahlan wa sahlan","Welcome","Herzlich willkommen","welcome"],
+ ["basics","Greetings","أهلاً بيكم في أتلانتس","Ahlan beekom fi Atlantis","Welcome to Atlantis","Willkommen bei Atlantis","Atlantis welcome"],
+ ["basics","Greetings","إزيك؟","Ezzayyak?","How are you? (to a man)","Wie geht es dir?","how are you"],
+ ["basics","Greetings","إزيكِ؟","Ezzayyek?","How are you? (to a woman)","Wie geht es dir?","how are you"],
+ ["basics","Greetings","الحمد لله، كويس","El hamdulillah, kwayyes","I'm fine, thank God","Mir geht es gut, Gott sei Dank","fine well"],
+ ["basics","Greetings","الحمد لله تمام","El hamdulillah tamam","All good, thank God","Alles gut, Gott sei Dank","fine great"],
+ ["basics","Greetings","تصبح على خير","Tesbah ala kheer","Good night","Gute Nacht","good night sleep"],
+ ["basics","Greetings","مع السلامة","Ma'a el salama","Goodbye / Safe travels","Auf Wiedersehen / Gute Reise","bye goodbye"],
+ ["basics","Greetings","أشوفك قريب","Ashoofak 'areeb","See you soon","Bis bald","see you soon"],
+ ["basics","Greetings","أشوفك بكرة","Ashoofak bokra","See you tomorrow","Bis morgen","see you tomorrow"],
+
+ ["basics","Polite words","شكراً","Shokran","Thank you","Danke","thanks"],
+ ["basics","Polite words","شكراً جزيلاً","Shokran gazeelan","Thank you very much","Vielen Dank","thank you very much"],
+ ["basics","Polite words","العفو","El afw","You're welcome","Gern geschehen","welcome response"],
+ ["basics","Polite words","من فضلك","Men fadlak","Please","Bitte","please"],
+ ["basics","Polite words","لو سمحت","Law samaht","Excuse me / Please","Entschuldigen Sie / Bitte","excuse me"],
+ ["basics","Polite words","معلش","Maalesh","Never mind / No worries","Macht nichts / Kein Problem","sorry no problem"],
+ ["basics","Polite words","آسف","Asef","I'm sorry","Es tut mir leid","sorry"],
+ ["basics","Polite words","أيوه","Aywa","Yes","Ja","yes"],
+ ["basics","Polite words","لأ","La'","No","Nein","no"],
+ ["basics","Polite words","يمكن / جايز","Yomken / Gayez","Maybe / Perhaps","Vielleicht","maybe perhaps"],
+ ["basics","Polite words","أكيد","Akeed","Of course / Definitely","Natürlich / Sicher","of course sure"],
+ ["basics","Polite words","مش فاهم","Mesh fahem","I don't understand","Ich verstehe nicht","understand"],
+ ["basics","Polite words","فاهم","Fahem","I understand","Ich verstehe","understand"],
+ ["basics","Polite words","ممكن تتكلم بالراحة؟","Momken tetkallem beraha?","Can you speak slowly?","Können Sie bitte langsam sprechen?","slowly repeat"],
+ ["basics","Polite words","ممكن تعيد ده تاني؟","Momken te'eed da tani?","Can you say that again?","Können Sie das wiederholen?","repeat again"],
+ ["basics","Polite words","بتتكلم إنجليزي؟","Betetkallem English?","Do you speak English?","Sprechen Sie Englisch?","language speak"],
+ ["basics","Polite words","بتتكلم ألماني؟","Betetkallem Almani?","Do you speak German?","Sprechen Sie Deutsch?","German speak"],
+ ["basics","Polite words","أنا بتعلم عربي","Ana bat'allim Arabi","I'm learning Arabic","Ich lerne Arabisch","learning language"],
+ ["basics","Polite words","ممكن تساعدني؟","Momken tesaa'edni?","Can you help me?","Können Sie mir helfen?","help"],
+ ["basics","Polite words","تمام","Tamam","Okay / Great","Okay / In Ordnung","okay fine"],
+ ["basics","Polite words","ممكن صورة؟","Momken sora?","Can I take a photo?","Darf ich ein Foto machen?","photo picture"],
+ ["basics","Polite words","ممكن تصورني هنا؟","Momken tesawwarni hena?","Can you take a photo of me here?","Können Sie ein Foto von mir hier machen?","take photo"],
+
+ ["basics","Everyday & Atlantis","إن شاء الله","En sha' Allah","God willing / Hopefully","So Gott will / Hoffentlich","hopefully"],
+ ["basics","Everyday & Atlantis","ما شاء الله","Ma sha' Allah","Awesome / How wonderful","Wunderschön / Toll","wonderful"],
+ ["basics","Everyday & Atlantis","حمد الله على السلامة","Hamdulillah ala el salama","Welcome back / Glad you're safe","Willkommen zurück / Gut angekommen","safe arrival"],
+ ["basics","Everyday & Atlantis","رحلة سعيدة مع أتلانتس","Rehla sa'eeda ma'a Atlantis","Have a great trip with Atlantis","Gute Reise mit Atlantis","Atlantis trip"],
+ ["basics","Everyday & Atlantis","يوم جميل","Yawm gameel","Have a nice day","Schönen Tag noch","nice day"],
+ ["basics","Everyday & Atlantis","بالهنا والشفا","Bel hana wel shefa","Bon appétit / Enjoy your meal","Guten Appetit","bon appetit"],
+ ["basics","Everyday & Atlantis","تسلم إيدك","Teslam eedak","Thank you for your effort","Danke für deine Mühe","thank you effort"],
+ ["basics","Everyday & Atlantis","ربنا يخليك","Rabbena yekhalleek","God bless you / Thank you kindly","Vielen Dank / Alles Gute","kind thanks"],
+ ["basics","Everyday & Atlantis","مفيش مشكلة","Mafeesh moshkela","No problem","Kein Problem","no problem"],
+ ["basics","Everyday & Atlantis","لحظة واحدة","Lahza wahda","One moment please","Einen Moment bitte","one moment"],
+ ["basics","Everyday & Atlantis","اتفضل","Etfaddal","Please go ahead / Here you are","Bitte schön / Nach Ihnen","please go ahead"],
+
+ /* RESTAURANT & FOOD */
+ ["restaurant","Finding a table","عندكم ترابيزة لشخصين؟","Andokom tarabeza le shakhsayn?","Do you have a table for two?","Haben Sie einen Tisch für zwei?","table two people"],
+ ["restaurant","Finding a table","عندكم ترابيزة لأربعة؟","Andokom tarabeza le arba'a?","Do you have a table for four?","Haben Sie einen Tisch für vier?","table four people"],
+ ["restaurant","Finding a table","ممكن المنيو؟","Momken el menu?","Can I see the menu?","Kann ich bitte die Speisekarte sehen?","menu"],
+ ["restaurant","Finding a table","فيه مكان بره؟","Feh makan barra?","Is there a table outside?","Gibt es einen Tisch draußen?","outside terrace"],
+ ["restaurant","Finding a table","فيه مكان جوه في التكييف؟","Feh makan gowa fe el takyeef?","Is there a seat inside with AC?","Gibt es einen Platz innen mit Klimaanlage?","inside ac"],
+ ["restaurant","Ordering food","أنا عايز أطلب","Ana ayiz atlub","I'd like to order","Ich möchte bestellen","order"],
+ ["restaurant","Ordering food","إيه المشهور عندكم؟","Eh el mashhoor andokom?","What is popular / your specialty here?","Was ist hier besonders beliebt?","specialty popular"],
+ ["restaurant","Ordering food","ممكن مية من فضلك؟","Momken mayya men fadlak?","Can I have some water, please?","Kann ich bitte Wasser haben?","water"],
+ ["restaurant","Ordering food","مية غازية / فوارة","Mayya ghazeyya","Sparkling water","Sprudelwasser","sparkling water"],
+ ["restaurant","Ordering food","من غير تلج","Men gheer talg","Without ice","Ohne Eis","ice"],
+ ["restaurant","Ordering food","الأكل ده حار؟","El akl da harr?","Is this food spicy?","Ist dieses Essen scharf?","spicy hot"],
+ ["restaurant","Ordering food","عايزه من غير شطة","Ayzo men gheer shatta","I'd like it without chilli","Ich möchte es ohne Chili","chilli spicy"],
+ ["restaurant","Ordering food","عايز فطار","Ayiz fetar","I want breakfast","Ich möchte Frühstück","breakfast"],
+ ["restaurant","Ordering food","عايز غدا","Ayiz ghada","I want lunch","Ich möchte Mittagessen","lunch"],
+ ["restaurant","Ordering food","عايز عشا","Ayiz asha","I want dinner","Ich möchte Abendessen","dinner"],
+ ["restaurant","Food needs","أنا نباتي","Ana nabati","I'm vegetarian","Ich bin Vegetarier/in","vegetarian"],
+ ["restaurant","Food needs","أنا نباتي صرف","Ana nabati serf","I'm vegan","Ich bin vegan","vegan"],
+ ["restaurant","Food needs","عندي حساسية من المكسرات","Andi hassaseya men el mokassarat","I'm allergic to nuts","Ich bin allergisch gegen Nüsse","allergy nuts"],
+ ["restaurant","Food needs","عندي حساسية من السمك والجمبري","Andi hassaseya men el samak wel gambari","I'm allergic to seafood","Ich bin allergisch gegen Meeresfrüchte","allergy seafood"],
+ ["restaurant","Food needs","عندي حساسية من الجلوتين","Andi hassaseya men el gluten","I'm gluten intolerant","Ich habe eine Glutenunverträglichkeit","gluten allergy"],
+ ["restaurant","Food needs","فيه أكل من غير لحمة؟","Feh akl men gheer lahma?","Do you have food without meat?","Haben Sie Essen ohne Fleisch?","meat"],
+ ["restaurant","Food needs","ده فيه لبن؟","Da feeh laban?","Does this contain milk?","Enthält das Milch?","milk dairy"],
+ ["restaurant","Bill & service","الحساب لو سمحت","El hesab law samaht","The bill, please","Die Rechnung, bitte","bill check"],
+ ["restaurant","Bill & service","الخدمة included؟","El kheddma included?","Is service included?","Ist die Bedienung inbegriffen?","service charge"],
+ ["restaurant","Bill & service","ممكن أدفع بالكارت؟","Momken adfa' bel card?","Can I pay by card?","Kann ich mit Karte bezahlen?","card payment"],
+ ["restaurant","Bill & service","ممكن أدفع كاش؟","Momken adfa' cash?","Can I pay in cash?","Kann ich bar bezahlen?","cash payment"],
+ ["restaurant","Bill & service","الأكل كان جميل، شكراً","El akl kan gameel, shokran","The food was lovely, thank you","Das Essen war sehr lecker, danke","delicious"],
+
+ /* HOTEL & STAY */
+ ["hotel","Check-in","عندي حجز باسم ...","Andi hagz besm ...","I have a reservation under the name ...","Ich habe eine Reservierung auf den Namen ...","booking reservation"],
+ ["hotel","Check-in","ممكن أعمل check-in؟","Momken aamel check-in?","Can I check in?","Kann ich einchecken?","check in"],
+ ["hotel","Check-in","إمتى ميعاد تسجيل الخروج؟","Emta me'ad tasgeel el khoroug?","What time is check-out?","Wann ist Check-out?","check out"],
+ ["hotel","Check-in","ممكن نأخر الخروج شوية؟","Momken ne'akhkhar el khoroug shwayya?","Can we have a late check-out?","Ist ein späterer Check-out möglich?","late checkout"],
+ ["hotel","Room requests","مفتاح الأوضة لو سمحت","Meftah el oda law samaht","The room key, please","Den Zimmerschlüssel, bitte","room key"],
+ ["hotel","Room requests","الكارت مش شغال","El card mesh shaghal","The keycard isn't working","Die Zimmerkarte funktioniert nicht","keycard"],
+ ["hotel","Room requests","التكييف مش شغال","El takyeef mesh shaghal","The air conditioning isn't working","Die Klimaanlage funktioniert nicht","air conditioning"],
+ ["hotel","Room requests","التكييف بارد أوي","El takyeef bared awi","The AC is too cold","Die Klimaanlage ist zu kalt","ac too cold"],
+ ["hotel","Room requests","مفيش مياه سخنة","Mafeesh mayya sokhna","There is no hot water","Es gibt kein warmes Wasser","hot water"],
+ ["hotel","Room requests","ممكن فوطة زيادة؟","Momken fota zeyada?","Can I have an extra towel?","Kann ich ein zusätzliches Handtuch bekommen?","towel"],
+ ["hotel","Room requests","ممكن مخدة زيادة؟","Momken mekhadda zeyada?","Can I have an extra pillow?","Kann ich ein zusätzliches Kissen bekommen?","pillow"],
+ ["hotel","Room requests","ممكن تنضف الأوضة؟","Momken tenaddaf el oda?","Can you clean the room?","Können Sie das Zimmer reinigen?","housekeeping clean"],
+ ["hotel","Room requests","فيها بلكونة؟","Feha balakona?","Does it have a balcony?","Hat es einen Balkon?","balcony"],
+ ["hotel","Room requests","فيها منظر على البحر؟","Feha manzar ala el bahr?","Does it have a sea view?","Hat es Meerblick?","sea view"],
+ ["hotel","Room requests","ممكن حد يساعدني؟","Momken had yesaa'edni?","Could someone help me?","Könnte mir jemand helfen?","assistance"],
+ ["hotel","Hotel services","الفطار الساعة كام؟","El fetar el saa'a kam?","What time is breakfast?","Um wie viel Uhr gibt es Frühstück?","breakfast time"],
+ ["hotel","Hotel services","الغدا الساعة كام؟","El ghada el saa'a kam?","What time is lunch?","Um wie viel Uhr gibt es Mittagessen?","lunch time"],
+ ["hotel","Hotel services","العشا الساعة كام؟","El asha el saa'a kam?","What time is dinner?","Um wie viel Uhr gibt es Abendessen?","dinner time"],
+ ["hotel","Hotel services","الواي فاي رقمه السري إيه؟","El Wi-Fi raqmo el serri eh?","What's the Wi-Fi password?","Wie lautet das WLAN-Passwort?","wifi internet password"],
+ ["hotel","Hotel services","فين الأسانسير؟","Fein el asanseer?","Where is the lift / elevator?","Wo ist der Aufzug?","elevator lift"],
+ ["hotel","Hotel services","فين حمام السباحة؟","Fein hammam el sebaha?","Where is the swimming pool?","Wo ist der Pool?","swimming pool"],
+ ["hotel","Hotel services","الاستقبال فين؟","El este'bal fein?","Where is reception?","Wo ist die Rezeption?","reception"],
+ ["hotel","Hotel services","ممكن شنطتي تفضل هنا؟","Momken shanteti tefdal hena?","Can I leave my bag here?","Kann ich mein Gepäck hier lassen?","luggage storage"],
+ ["hotel","Hotel services","ممكن صحيني الساعة ...؟","Momken tesahheeni el saa'a ...?","Can you give me a wake-up call at ...?","Können Sie mich um ... wecken?","wake up call"],
+ ["hotel","Hotel services","ممكن تاكسي للفندق؟","Momken taxi lel fondok?","Can you arrange a taxi?","Können Sie ein Taxi bestellen?","taxi"],
+
+ /* AIRPORT & FLIGHTS */
+ ["airport","Airport","فين استلام الشنط؟","Fein estelam el shonat?","Where is baggage claim?","Wo ist die Gepäckausgabe?","luggage baggage"],
+ ["airport","Airport","فين الجوازات؟","Fein el gawazat?","Where is passport control?","Wo ist die Passkontrolle?","passport immigration"],
+ ["airport","Airport","فين الجمارك؟","Fein el gamarek?","Where is customs?","Wo ist der Zoll?","customs"],
+ ["airport","Airport","دي شنطتي","Di shanteti","This is my suitcase","Das ist mein Koffer","suitcase luggage"],
+ ["airport","Airport","شنطتي ما وصلتش","Shanteti ma wesletsh","My luggage hasn't arrived","Mein Gepäck ist nicht angekommen","lost luggage"],
+ ["airport","Airport","رحلتي اتأخرت؟","Rehlti et'akhkharit?","Is my flight delayed?","Hat mein Flug Verspätung?","flight delay"],
+ ["airport","Airport","فين بوابة رقم ...؟","Fein bawabet raqm ...?","Where is gate number ...?","Wo ist Gate Nummer ...?","gate"],
+ ["airport","Airport","ممكن تساعدني ألاقي السواق؟","Momken tesaa'edni ala'i el saw-wa'?","Can you help me find my driver?","Können Sie mir helfen, meinen Fahrer zu finden?","driver pickup"],
+
+ /* TRANSPORT & DIRECTIONS */
+ ["transport","Taxi","ممكن توديني العنوان ده؟","Momken tewaddini el onwan da?","Can you take me to this address?","Können Sie mich zu dieser Adresse bringen?","address destination"],
+ ["transport","Taxi","بكام للمكان ده؟","Bekam lel makan da?","How much to this place?","Wie viel kostet es bis dorthin?","price fare"],
+ ["transport","Taxi","شغّل العداد لو سمحت","Shaghal el addad law samaht","Please turn on the meter","Bitte schalten Sie das Taxameter ein","meter"],
+ ["transport","Taxi","ممكن تشغل التكييف؟","Momken teshaghal el takyeef?","Can you turn on the AC?","Können Sie die Klimaanlage einschalten?","taxi ac"],
+ ["transport","Taxi","استنى هنا لو سمحت","Estanna hena law samaht","Please wait here","Bitte warten Sie hier","wait"],
+ ["transport","Taxi","نزّلني هنا من فضلك","Nezzelni hena men fadlak","Please drop me off here","Bitte lassen Sie mich hier aussteigen","stop"],
+ ["transport","Taxi","ممكن تقف هنا؟","Momken te'af hena?","Can you stop here?","Können Sie hier anhalten?","stop here"],
+ ["transport","Taxi","سوق بالراحة لو سمحت","Soo' beraha law samaht","Please drive slowly","Bitte fahren Sie langsam","drive slowly"],
+ ["transport","Taxi","أنا مستعجل","Ana mosta'gel","I'm in a hurry","Ich habe es eilig","hurry"],
+ ["transport","Directions","يمين","Yemeen","Right","Rechts","right"],
+ ["transport","Directions","شمال","Shemaal","Left","Links","left"],
+ ["transport","Directions","على طول","Ala tool","Straight ahead","Geradeaus","straight"],
+ ["transport","Directions","قريب من هنا؟","Areeb men hena?","Is it near here?","Ist es in der Nähe?","near"],
+ ["transport","Directions","بعيد عن هنا؟","Ba'eed an hena?","Is it far from here?","Ist es weit von hier?","far"],
+ ["transport","Directions","ممكن تبعتلي اللوكيشن؟","Momken teb'atli el location?","Can you send me the location?","Können Sie mir den Standort schicken?","location map"],
+
+ /* SHOPPING & BARGAINING */
+ ["shopping","Prices","بكام ده؟","Bekam da?","How much is this?","Wie viel kostet das?","price cost"],
+ ["shopping","Prices","كام بالمصري؟","Kam bel masri?","How much in Egyptian pounds?","Wie viel in ägyptischen Pfund?","price egp"],
+ ["shopping","Prices","السعر النهائي كام؟","El se'r el neha'i kam?","What's your final price?","Was ist Ihr letzter Preis?","final price"],
+ ["shopping","Prices","غالي أوي","Ghali awi","That's very expensive","Das ist sehr teuer","expensive"],
+ ["shopping","Prices","ممكن سعر أحسن؟","Momken se'r ahsan?","Can you give me a better price?","Können Sie mir einen besseren Preis machen?","discount bargain"],
+ ["shopping","Prices","السعر ثابت؟","El se'r sabet?","Is the price fixed?","Ist das ein Festpreis?","fixed price"],
+ ["shopping","Buying","هشتري ده","Hashtari da","I'll buy this","Ich nehme das","buy"],
+ ["shopping","Buying","أنا بتفرج بس، شكراً","Ana batfarag bass, shokran","I'm just looking, thank you","Ich schaue mich nur um, danke","just looking"],
+ ["shopping","Buying","مش عايز حاجة تانية","Mesh ayiz haga taneya","I don't need anything else","Ich brauche nichts mehr","nothing else"],
+ ["shopping","Buying","عندك لون تاني؟","Andak lawn tani?","Do you have another colour?","Haben Sie eine andere Farbe?","colour size"],
+ ["shopping","Buying","عندك مقاس أكبر / أصغر؟","Andak ma'as akbar / asghar?","Do you have a bigger / smaller size?","Haben Sie eine größere / kleinere Größe?","size bigger smaller"],
+ ["shopping","Buying","ممكن إيصال؟","Momken eesal?","Can I have a receipt?","Kann ich eine Quittung bekommen?","receipt"],
+
+ /* BEACH, SEA, DIVING & SAFARI */
+ ["beach","Beach & Diving","فين الشاطئ؟","Fein el shate'?","Where is the beach?","Wo ist der Strand?","beach"],
+ ["beach","Beach & Diving","البحر آمن للسباحة؟","El bahr amen lel sebaha?","Is the sea safe for swimming?","Ist das Meer zum Schwimmen sicher?","swimming safe"],
+ ["beach","Beach & Diving","فين مكان تغيير الملابس؟","Fein makan taghyeer el malabes?","Where is the changing room?","Wo ist die Umkleidekabine?","changing room"],
+ ["beach","Beach & Diving","ممكن أستأجر شمسية؟","Momken asta'ger shamsiya?","Can I rent a beach umbrella?","Kann ich einen Sonnenschirm mieten?","umbrella rent"],
+ ["beach","Beach & Diving","معدات السنوركل included؟","Mo'addat el snorkel included?","Is snorkelling equipment included?","Ist die Schnorchelausrüstung inklusive?","snorkeling equipment"],
+ ["beach","Beach & Diving","مش بعرف أعوم","Mesh ba'ref a'oom","I can't swim","Ich kann nicht schwimmen","cannot swim"],
+ ["beach","Beach & Diving","عندي شهادة غوص","Andi shahadet ghaws","I have a diving certification","Ich habe einen Tauchschein","diving certification"],
+ ["beach","Beach & Diving","الماسك فيه مية","El mask feeh mayya","There is water in my mask","Es ist Wasser in meiner Maske","mask water"],
+ ["beach","Sea & Safari Trips","رحلة أتلانتس البحرية","Rehlet Atlantis el bahreyya","Atlantis boat trip","Atlantis Bootsausflug","Atlantis boat"],
+ ["beach","Sea & Safari Trips","الرحلة بتبدأ الساعة كام؟","El rehla betebda el saa'a kam?","What time does the trip start?","Um wie viel Uhr beginnt der Ausflug?","trip excursion"],
+ ["beach","Sea & Safari Trips","الرحلة بتخلص الساعة كام؟","El rehla betekhlas el saa'a kam?","What time does the trip end?","Wann endet der Ausflug?","trip end"],
+ ["beach","Sea & Safari Trips","إيه اللي لازم أجيبه معايا؟","Eh elli lazim ageebo ma'aya?","What should I bring with me?","Was soll ich mitbringen?","bring"],
+ ["beach","Sea & Safari Trips","مواعيد التحرك إيه؟","Mawa'eed el taharrok eh?","What are the pickup times?","Wann ist die Abholung?","pickup time"],
+ ["beach","Sea & Safari Trips","جزر الجفتون","Gozer el Giftoun","Giftun Islands","Giftun-Inseln","Giftun"],
+ ["beach","Sea & Safari Trips","خليج أبو دباب","Khalig Abu Dabbab","Abu Dabbab Bay","Abu-Dabbab-Bucht","Abu Dabbab"],
+
+ /* HEALTH & PHARMACY */
+ ["health","Getting help","محتاج دكتور","Mehtag doktor","I need a doctor","Ich brauche einen Arzt","doctor"],
+ ["health","Getting help","ممكن تتصل بالإسعاف؟","Momken tettesel bel esa'af?","Can you call an ambulance?","Können Sie einen Krankenwagen rufen?","ambulance"],
+ ["health","Symptoms","أنا تعبان","Ana ta'ban","I feel unwell","Mir geht es nicht gut","unwell sick"],
+ ["health","Symptoms","عندي صداع","Andi soda'a","I have a headache","Ich habe Kopfschmerzen","headache"],
+ ["health","Symptoms","عندي سخونية","Andi sokhoneyya","I have a fever","Ich habe Fieber","fever temperature"],
+ ["health","Symptoms","عندي ألم في بطني","Andi alam fi batni","I have stomach pain","Ich habe Bauchschmerzen","stomach pain"],
+ ["health","Symptoms","حاسس بدوخة","Hases bedawkha","I feel dizzy","Mir ist schwindelig","dizzy"],
+ ["health","Symptoms","عندي حساسية","Andi hassaseya","I have an allergy","Ich habe eine Allergie","allergy"],
+ ["health","Symptoms","عندي برد أو كحة","Andi bard aw kohha","I have a cold or cough","Ich habe Erkältung oder Husten","cold cough"],
+ ["health","Symptoms","عندي برد في معدتي","Andi bard fi me'dati","I have a stomach upset","Ich habe Magenverstimmung","stomach upset"],
+ ["health","Symptoms","عندي جفاف","Andi gafaf","I'm dehydrated","Ich bin dehydriert","dehydrated"],
+ ["health","Doctor","الألم بدأ إمتى؟","El alam bede emta?","When did the pain start?","Wann haben die Schmerzen angefangen?","pain started"],
+ ["health","Doctor","محتاج أروح المستشفى","Mehtag arooh el mostashfa","I need to go to the hospital","Ich muss ins Krankenhaus","hospital"],
+ ["health","Doctor","أنا باخد الدوا ده","Ana bakhod el dawa da","I take this medicine","Ich nehme dieses Medikament","medicine medication"],
+ ["health","Doctor","أنا عندي سكر","Ana andi sokkar","I have diabetes","Ich habe Diabetes","diabetes"],
+ ["health","Doctor","عندي ضغط","Andi daght","I have blood pressure issues","Ich habe Blutdruckprobleme","blood pressure"],
+
+ ["pharmacy","At the pharmacy","فين أقرب صيدلية؟","Fein a'rab saydaliyya?","Where is the nearest pharmacy?","Wo ist die nächste Apotheke?","pharmacy chemist"],
+ ["pharmacy","At the pharmacy","محتاج حاجة للصداع","Mehtag haga lel soda'a","I need something for a headache","Ich brauche etwas gegen Kopfschmerzen","headache medicine"],
+ ["pharmacy","At the pharmacy","محتاج حاجة للمعدة","Mehtag haga lel me'da","I need something for my stomach","Ich brauche etwas für den Magen","stomach medicine"],
+ ["pharmacy","At the pharmacy","محتاج كريم للحروق أو الشمس","Mehtag cream lel horoo' aw el shams","I need burn or sun cream","Ich brauche Brand- oder Sonnencreme","sunburn cream"],
+ ["pharmacy","At the pharmacy","محتاج بلاستر / شاش","Mehtag plaster / shash","I need plasters / bandages","Ich brauche Pflaster / Verband","bandages plaster"],
+ ["pharmacy","At the pharmacy","ممكن تشرحلي طريقة الاستخدام؟","Momken teshr ahli taree'et el estekhdam?","Can you explain how to use it?","Können Sie mir erklären, wie man es benutzt?","instructions use"],
+ ["pharmacy","At the pharmacy","هل محتاج روشتة؟","Hal mehtag rosh teta?","Do I need a prescription?","Brauche ich ein Rezept?","prescription"],
+
+ /* SUN & WELLBEING */
+ ["sun","Sun & heat","الشمس قوية أوي النهارده","El shams aweya awi ennaharda","The sun is very strong today","Die Sonne ist heute sehr stark","sun hot"],
+ ["sun","Sun & heat","محتاج أشرب مية","Mehtag ashrab mayya","I need to drink water","Ich muss Wasser trinken","water thirsty"],
+ ["sun","Sun & heat","ممكن نقعد في مكان ضل؟","Momken ne'od fi makan dell?","Can we sit somewhere in the shade?","Können wir im Schatten sitzen?","shade"],
+ ["sun","Sun & heat","حاسس إني سخنت من الشمس","Hases enni sekhent men el shams","I think I've overheated in the sun","Ich glaube, ich habe zu viel Sonne abbekommen","overheated sunburn"],
+
+ /* PLACES & EVERYDAY LIFE */
+ ["places","Finding places","فين الحمام؟","Fein el hammam?","Where is the toilet?","Wo ist die Toilette?","toilet bathroom"],
+ ["places","Finding places","فين أقرب ماكينة ATM؟","Fein a'rab ATM?","Where is the nearest ATM?","Wo ist der nächste Geldautomat?","atm cash machine"],
+ ["places","Finding places","فين السوبر ماركت؟","Fein el supermarket?","Where is the supermarket?","Wo ist der Supermarkt?","supermarket shop"],
+ ["places","Finding places","فين الصرافة؟","Fein el sarrafa?","Where is currency exchange?","Wo ist die Wechselstube?","currency exchange"],
+ ["places","Finding places","فين البازار؟","Fein el bazaar?","Where is the bazaar?","Wo ist der Basar?","bazaar"],
+ ["places","Finding places","فين محطة الأتوبيس؟","Fein mahattet el otobees?","Where is the bus stop?","Wo ist die Bushaltestelle?","bus stop"],
+ ["places","Finding places","فين المرسى؟","Fein el marsa?","Where is the marina / jetty?","Wo ist der Steg / Hafen?","marina jetty"],
+ ["places","Finding places","ممكن توريني على الخريطة؟","Momken tewarreeni ala el khareeta?","Can you show me on the map?","Können Sie es mir auf der Karte zeigen?","map"],
+ ["places","Finding places","المكان ده مفتوح؟","El makan da maftooh?","Is this place open?","Ist dieser Ort geöffnet?","open closed"],
+ ["places","Finding places","بيقفل الساعة كام؟","Bey'efel el saa'a kam?","What time does it close?","Wann schließt es?","closing time"],
+
+ /* SOCIAL & RELATIONSHIPS */
+ ["social","Meeting people","اسمك إيه؟","Esmak eh?","What's your name?","Wie heißt du?","name"],
+ ["social","Meeting people","اسمي ...","Esmi ...","My name is ...","Ich heiße ...","my name"],
+ ["social","Meeting people","إنت منين؟","Enta men fein?","Where are you from?","Woher kommst du?","from country"],
+ ["social","Meeting people","أنا من ألمانيا","Ana men Almanya","I'm from Germany","Ich komme aus Deutschland","Germany"],
+ ["social","Meeting people","أنا من إنجلترا","Ana men Engiltera","I'm from England","Ich komme aus England","England"],
+ ["social","Meeting people","مصر جميلة","Masr gameela","Egypt is beautiful","Ägypten ist wunderschön","Egypt beautiful"],
+ ["social","Meeting people","تشرفت بمعرفتك","Tasharraft bema'refetak","Nice to meet you","Freut mich, dich kennenzulernen","nice meet"],
+ ["social","Meeting people","أهلاً بيك","Ahlan beek","Welcome / Glad to have you","Willkommen","welcome back"],
+ ["social","Meeting people","كل سنة وأنت طيب","Kol sana w enta tayyeb","Happy holiday / Best wishes","Alles Gute / Frohes Fest","holiday greeting"],
+
+ /* PROBLEMS & EMERGENCIES */
+ ["problems","Getting help","أنا تايه","Ana tayeh","I'm lost","Ich habe mich verlaufen","lost"],
+ ["problems","Getting help","ممكن تساعدني ألاقي الفندق؟","Momken tesaa'edni ala'i el fondok?","Can you help me find the hotel?","Können Sie mir helfen, das Hotel zu finden?","find hotel"],
+ ["problems","Getting help","موبايلي ضاع","Mobayli da'a","I've lost my phone","Ich habe mein Handy verloren","lost phone"],
+ ["problems","Getting help","محفظتي اتسرقت","Mahfazti etsara'et","My wallet has been stolen","Meine Geldbörse wurde gestohlen","stolen wallet"],
+ ["problems","Getting help","عايز أكلم الشرطة","Ayiz akallem el shorta","I want to speak to the police","Ich möchte mit der Polizei sprechen","police"],
+ ["problems","Getting help","ممكن تتكلم معايا بالإنجليزي؟","Momken tetkallem ma'aya bel English?","Can you speak with me in English?","Können Sie mit mir Englisch sprechen?","English help"],
+ ["problems","Getting help","استنى، في مشكلة","Estanna, fe moshkela","Wait, there's a problem","Warten Sie, es gibt ein Problem","problem"],
+ ["problems","Getting help","محتاج مساعدة فورية","Mehtag mosa'ada fawreyya","I need immediate help","Ich brauche sofort Hilfe","urgent help"],
+ ["problems","Getting help","فين السفارة؟","Fein el safara?","Where is the embassy?","Wo ist die Botschaft?","embassy"],
+
+ /* TIME, DAYS & CURRENCY */
+ ["numbers","Time & Dates","الساعة كام؟","El saa'a kam?","What time is it?","Wie spät ist es?","time clock"],
+ ["numbers","Time & Dates","النهارده","Ennaharda","Today","Heute","today"],
+ ["numbers","Time & Dates","بكرة","Bokra","Tomorrow","Morgen","tomorrow"],
+ ["numbers","Time & Dates","امبارح","Embarih","Yesterday","Gestern","yesterday"],
+ ["numbers","Time & Dates","دلوقتي","Delwa'ti","Now","Jetzt","now"],
+ ["numbers","Time & Dates","بسرعة لو سمحت","Besor'a law samaht","Quickly, please","Bitte schnell","quickly"],
+ ["numbers","Time & Dates","جنيه مصري","Geneh masri","Egyptian pound","Ägyptisches Pfund","Egyptian money currency"]
+];
+
+/* =========================================================
+   2. BROAD LIFE, FAMILY, NATURE, WORK & TRAVEL VOCABULARY
+   ========================================================= */
+const vocabItems = [
+ /* Days & Months */
+ ["numbers","Days & Months","السبت","El Sabt","Saturday","Samstag","day week"],
+ ["numbers","Days & Months","الأحد","El Had","Sunday","Sonntag","day week"],
+ ["numbers","Days & Months","الاتنين","El Etnein","Monday","Montag","day week"],
+ ["numbers","Days & Months","التلات","El Talat","Tuesday","Dienstag","day week"],
+ ["numbers","Days & Months","الأربع","El Arba","Wednesday","Mittwoch","day week"],
+ ["numbers","Days & Months","الخميس","El Khamees","Thursday","Donnerstag","day week"],
+ ["numbers","Days & Months","الجمعة","El Gom'a","Friday","Freitag","day week"],
+ ["numbers","Days & Months","يناير","Yanayer","January","Januar","month"],
+ ["numbers","Days & Months","فبراير","Febrayer","February","Februar","month"],
+ ["numbers","Days & Months","مارس","Mares","March","März","month"],
+ ["numbers","Days & Months","أبريل","Abreel","April","April","month"],
+ ["numbers","Days & Months","مايو","Mayo","May","Mai","month"],
+ ["numbers","Days & Months","يونيو","Yonyo","June","Juni","month"],
+ ["numbers","Days & Months","يوليو","Yolyo","July","Juli","month"],
+ ["numbers","Days & Months","أغسطس","Aghostos","August","August","month"],
+ ["numbers","Days & Months","سبتمبر","September","September","September","month"],
+ ["numbers","Days & Months","أكتوبر","October","October","Oktober","month"],
+ ["numbers","Days & Months","نوفمبر","November","November","November","month"],
+ ["numbers","Days & Months","ديسمبر","December","December","Dezember","month"],
+
+ /* Colors & Sizes */
+ ["shopping","Colors & Sizes","أبيض","Abyad","White","Weiß","color"],
+ ["shopping","Colors & Sizes","أسود","Eswed","Black","Schwarz","color"],
+ ["shopping","Colors & Sizes","أحمر","Ahmar","Red","Rot","color"],
+ ["shopping","Colors & Sizes","أزرق","Azra'","Blue","Blau","color"],
+ ["shopping","Colors & Sizes","أخضر","Akhdar","Green","Grün","color"],
+ ["shopping","Colors & Sizes","أصفر","Asfar","Yellow","Gelb","color"],
+ ["shopping","Colors & Sizes","برتقاني","Bortoqani","Orange","Orange","color"],
+ ["shopping","Colors & Sizes","بني","Bonni","Brown","Braun","color"],
+ ["shopping","Colors & Sizes","رمادي","Ramadi","Grey","Grau","color"],
+ ["shopping","Colors & Sizes","وردي / بمبي","Wardi / Bamby","Pink","Rosa","color"],
+ ["shopping","Colors & Sizes","بنفسجي","Banafsagee","Purple","Lila","color"],
+ ["shopping","Colors & Sizes","دهبي","Dahabi","Gold","Gold","color"],
+ ["shopping","Colors & Sizes","فضي","Faddi","Silver","Silber","color"],
+ ["shopping","Colors & Sizes","كبير","Kebeer","Large / Big","Groß","size"],
+ ["shopping","Colors & Sizes","متوسط","Motawasset","Medium","Mittel","size"],
+ ["shopping","Colors & Sizes","صغير","Soghayyar","Small","Klein","size"],
+
+ /* Food, Drinks, Fruits & Vegetables */
+ ["restaurant","Food & Drinks","مية","Mayya","Water","Wasser","drink"],
+ ["restaurant","Food & Drinks","مية معدنية","Mayya ma'daneyya","Mineral water","Mineralwasser","drink"],
+ ["restaurant","Food & Drinks","عصير","Aseer","Juice","Saft","drink"],
+ ["restaurant","Food & Drinks","عصير فريش","Aseer fresh","Fresh juice","Frischer Saft","fresh juice"],
+ ["restaurant","Food & Drinks","عصير مانجا","Aseer manga","Mango juice","Mangosaft","drink"],
+ ["restaurant","Food & Drinks","عصير ليمون بالنعناع","Aseer lamoon bel na'na'","Mint lemonade","Minzlimonade","drink"],
+ ["restaurant","Food & Drinks","شاي","Shay","Tea","Tee","drink"],
+ ["restaurant","Food & Drinks","شاي بالنعناع","Shay bel na'na'","Mint tea","Minztee","drink"],
+ ["restaurant","Food & Drinks","شاي من غير سكر","Shay men gheer sokkar","Tea without sugar","Tee ohne Zucker","tea no sugar"],
+ ["restaurant","Food & Drinks","قهوة","Ahwa","Coffee","Kaffee","drink"],
+ ["restaurant","Food & Drinks","قهوة تركي","Ahwa torki","Turkish coffee","Türkischer Kaffee","drink"],
+ ["restaurant","Food & Drinks","قهوة ساده","Ahwa sada","Plain coffee","Kaffee ohne Zucker","plain coffee"],
+ ["restaurant","Food & Drinks","قهوة مظبوط","Ahwa madboot","Medium-sweet coffee","Kaffee mittelgesüßt","medium coffee"],
+ ["restaurant","Food & Drinks","كركديه","Karkadeh","Hibiscus tea","Hibiskustee","hibiscus"],
+ ["restaurant","Food & Drinks","حليب / لبن","Haleeb / Laban","Milk","Milch","drink"],
+ ["restaurant","Food & Drinks","عيش","Eysh","Bread","Brot","food"],
+ ["restaurant","Food & Drinks","رز","Rozz","Rice","Reis","food"],
+ ["restaurant","Food & Drinks","لحمة","Lahma","Meat","Fleisch","food"],
+ ["restaurant","Food & Drinks","لحمة مشوية","Lahma mashweyya","Grilled meat","Gegrilltes Fleisch","grilled meat"],
+ ["restaurant","Food & Drinks","فراخ","Ferakh","Chicken","Hähnchen","food"],
+ ["restaurant","Food & Drinks","فراخ مشوية","Ferakh mashweyya","Grilled chicken","Gegrilltes Hähnchen","grilled chicken"],
+ ["restaurant","Food & Drinks","سمك","Samak","Fish","Fisch","food"],
+ ["restaurant","Food & Drinks","سمك مشوي","Samak mashwi","Grilled fish","Gegrillter Fisch","grilled fish"],
+ ["restaurant","Food & Drinks","جمبري","Gambari","Shrimp / Prawns","Garnelen","food"],
+ ["restaurant","Food & Drinks","كباب وكفتة","Kabab w kofta","Kebab and kofta","Kebap und Kofta","kebab kofta"],
+ ["restaurant","Food & Drinks","طحينة","Teheena","Tahini sauce","Tahini / Sesampaste","tahini"],
+ ["restaurant","Food & Drinks","محشي","Mahshi","Stuffed vegetables","Gefülltes Gemüse","stuffed vegetables"],
+ ["restaurant","Food & Drinks","حمام محشي","Hamam mahshi","Stuffed pigeon","Gefüllte Taube","pigeon"],
+ ["restaurant","Food & Drinks","أم علي","Om Ali","Om Ali dessert","Om Ali Nachtisch","dessert"],
+ ["restaurant","Food & Drinks","بقلاوة","Baqlawa","Baklava","Baklava","baklava"],
+ ["restaurant","Food & Drinks","شوربة","Shorba","Soup","Suppe","food"],
+ ["restaurant","Food & Drinks","سلطة","Salata","Salad","Salat","food"],
+ ["restaurant","Food & Drinks","بطاطس","Batates","Potatoes / Fries","Kartoffeln / Pommes","food"],
+ ["restaurant","Food & Drinks","فول","Fool","Fava beans","Saubohnen","food"],
+ ["restaurant","Food & Drinks","طعمية","Ta'meyya","Falafel","Falafel","food"],
+ ["restaurant","Food & Drinks","كشري","Koshary","Koshary","Koschari","food"],
+ ["restaurant","Food & Drinks","جبنة","Gebna","Cheese","Käse","food"],
+ ["restaurant","Food & Drinks","بيض","Beed","Eggs","Eier","food"],
+ ["restaurant","Food & Drinks","فاكهة","Fakha","Fruit","Obst","food"],
+ ["restaurant","Food & Drinks","مانجا","Manga","Mango","Mango","food"],
+ ["restaurant","Food & Drinks","بلح / تمر","Balah / Tamr","Dates","Datteln","food"],
+ ["restaurant","Food & Drinks","موز","Moz","Banana","Banane","food"],
+ ["restaurant","Food & Drinks","تفاح","Toffah","Apple","Apfel","food"],
+ ["restaurant","Food & Drinks","برتقال","Bortoqan","Orange fruit","Orange","food"],
+ ["restaurant","Food & Drinks","طماطم","Tamatem","Tomato","Tomate","vegetable"],
+ ["restaurant","Food & Drinks","خيار","Kheyar","Cucumber","Gurke","vegetable"],
+ ["restaurant","Food & Drinks","بصل","Basal","Onion","Zwiebel","vegetable"],
+ ["restaurant","Food & Drinks","توم","Tom","Garlic","Knoblauch","vegetable"],
+ ["restaurant","Food & Drinks","ليمون","Lamoon","Lemon","Zitrone","fruit"],
+ ["restaurant","Food & Drinks","ملح","Malh","Salt","Salz","spice"],
+ ["restaurant","Food & Drinks","فلفل أسود","Felfel eswed","Black pepper","Schwarzer Pfeffer","spice"],
+ ["restaurant","Food & Drinks","سكر","Sokkar","Sugar","Zucker","sweet"],
+ ["restaurant","Food & Drinks","معلقة","Ma'la'a","Spoon","Löffel","tableware"],
+ ["restaurant","Food & Drinks","شوكة","Shoka","Fork","Gabel","tableware"],
+ ["restaurant","Food & Drinks","سكينة","Sakkina","Knife","Messer","tableware"],
+ ["restaurant","Food & Drinks","طبق","Taba'","Plate","Teller","tableware"],
+ ["restaurant","Food & Drinks","كوباية","Kobaya","Glass / Cup","Glas / Tasse","tableware"],
+
+ /* Sea, Beach, Diving & Desert Safari */
+ ["beach","Sea & Safari","بحر","Bahr","Sea","Meer","sea"],
+ ["beach","Sea & Safari","شاطئ","Shate'","Beach","Strand","beach"],
+ ["beach","Sea & Safari","مركب / قارب","Markeb / Qareb","Boat","Boot","boat"],
+ ["beach","Sea & Safari","رحلة مركب","Rehlet markeb","Boat trip","Bootsausflug","boat trip"],
+ ["beach","Sea & Safari","سنوركل","Snorkel","Snorkelling","Schnorcheln","snorkel"],
+ ["beach","Sea & Safari","رحلة غطس / سنوركل","Rehlet snorkel","Snorkelling trip","Schnorchelausflug","snorkel trip"],
+ ["beach","Sea & Safari","غوص","Ghaws","Diving","Tauchen","diving"],
+ ["beach","Sea & Safari","نظارة غوص","Naddaret ghaws","Diving mask / goggles","Tauchmaske / Taucherbrille","diving mask"],
+ ["beach","Sea & Safari","زعانف","Za'anef","Fins","Flossen","fins"],
+ ["beach","Sea & Safari","لايف جاكيت","Life jacket","Life jacket","Rettungsweste","life jacket"],
+ ["beach","Sea & Safari","شعب مرجانية","Sho'ab morganeyya","Coral reef","Korallenriff","coral"],
+ ["beach","Sea & Safari","سمك ملون","Samak molawwan","Colorful fish","Bunte Fische","fish"],
+ ["beach","Sea & Safari","دلفين","Dolfeen","Dolphin","Delfin","dolphin"],
+ ["beach","Sea & Safari","سلحفاة بحرية","Solhofa bahreyya","Sea turtle","Meeresschildkröte","turtle"],
+ ["beach","Sea & Safari","صحراء","Sahra","Desert","Wüste","desert"],
+ ["beach","Sea & Safari","سفاري","Safari","Safari","Safari","safari"],
+ ["beach","Sea & Safari","رحلة سفاري صحراء","Rehlet safari sahra","Desert safari tour","Wüstensafari","desert safari"],
+ ["beach","Sea & Safari","جمل","Gamal","Camel","Kamel","camel"],
+ ["beach","Sea & Safari","بيتش باجي","Beach buggy","Quad / Beach buggy","Quad / Buggy","buggy"],
+ ["beach","Sea & Safari","غروب الشمس","Ghoroob el shams","Sunset","Sonnenuntergang","sunset"],
+ ["beach","Sea & Safari","شروق الشمس","Shorooq el shams","Sunrise","Sonnenaufgang","sunrise"],
+ ["beach","Sea & Safari","منشفة / فوطة","Manshafa / Fota","Towel","Handtuch","towel"],
+ ["beach","Sea & Safari","واقي شمس","Waqi shams","Sunscreen","Sonnencreme","sunscreen"],
+ ["beach","Sea & Safari","واقي شمس مقاوم للمية","Waqi shams moqawem lel mayya","Waterproof sunscreen","Wasserfeste Sonnencreme","waterproof sunscreen"],
+
+ /* Places & Egypt Landmarks */
+ ["places","Locations","فندق","Fondo'","Hotel","Hotel","hotel"],
+ ["places","Locations","مطار","Matar","Airport","Flughafen","airport"],
+ ["places","Locations","شارع","Share'","Street","Straße","street"],
+ ["places","Locations","ميدان","Maydan","Square","Platz","square"],
+ ["places","Locations","سوق","Soo'","Market","Markt","market"],
+ ["places","Locations","صيدلية","Saydaleyya","Pharmacy","Apotheke","pharmacy"],
+ ["places","Locations","مستشفى","Mostashfa","Hospital","Krankenhaus","hospital"],
+ ["places","Locations","بنك","Bank","Bank","Bank","bank"],
+ ["places","Locations","محطة","Mahatta","Station","Station","station"],
+ ["places","Locations","ميناء","Mina","Port / Marina","Hafen / Marina","port"],
+ ["places","Locations","متحف","Mathaf","Museum","Museum","museum"],
+ ["places","Locations","معبد","Ma'bad","Temple","Tempel","temple"],
+ ["places","Locations","أهرامات","Ahramat","Pyramids","Pyramiden","pyramids"],
+ ["places","Locations","نيل","Neel","Nile","Nil","nile"],
+ ["places","Locations","الغردقة","El Ghardaqa","Hurghada","Hurghada","Hurghada"],
+ ["places","Locations","الأقصر","El Oqsor","Luxor","Luxor","Luxor"],
+ ["places","Locations","أسوان","Aswan","Aswan","Assuan","Aswan"],
+ ["places","Locations","القاهرة","El Qahera","Cairo","Kairo","Cairo"],
+ ["places","Locations","البحر الأحمر","El Bahr el Ahmar","Red Sea","Rotes Meer","Red Sea"],
+ ["places","Locations","مفتوح","Maftooh","Open","Geöffnet","open"],
+ ["places","Locations","مقفول","Ma'fool","Closed","Geschlossen","closed"],
+ ["places","Locations","هنا","Hena","Here","Hier","here"],
+ ["places","Locations","هناك","Henak","There","Dort","there"],
+
+ /* Family, Feelings, Weather & Clothes */
+ ["social","Family & People","عيلة / أسرة","Eila / Osra","Family","Familie","family"],
+ ["social","Family & People","أب / بابا","Ab / Baba","Father / Dad","Vater / Papa","father dad"],
+ ["social","Family & People","أم / ماما","Om / Mama","Mother / Mom","Mutter / Mama","mother mom"],
+ ["social","Family & People","أخ","Akh","Brother","Bruder","brother"],
+ ["social","Family & People","أخت","Okht","Sister","Schwester","sister"],
+ ["social","Family & People","ابن","Ebn","Son","Sohn","son"],
+ ["social","Family & People","بنت","Bent","Daughter / Girl","Tochter / Mädchen","daughter girl"],
+ ["social","Family & People","زوج","Goz","Husband","Ehemann","husband"],
+ ["social","Family & People","زوجة","Zowga","Wife","Ehefrau","wife"],
+ ["social","Family & People","صديق / صاحب","Sadeeq / Saheb","Friend","Freund/in","friend"],
+ ["social","Family & People","طفل","Tefl","Child","Kind","child"],
+ ["social","Family & People","راجل","Ragel","Man","Mann","man"],
+ ["social","Family & People","ست","Sett","Woman / Lady","Frau / Dame","woman"],
+
+ ["basics","Feelings & States","مبسوط / فرحان","Mabsoot / Farhan","Happy / Glad","Glücklich / Froh","happy glad"],
+ ["basics","Feelings & States","تعبان / مرهق","Ta'ban / Morhaq","Tired / Exhausted","Müde / Erschöpft","tired"],
+ ["basics","Feelings & States","جعان","Ga'an","Hungry","Hungrig","hungry"],
+ ["basics","Feelings & States","عطشان","Atshan","Thirsty","Durstig","thirsty"],
+ ["basics","Feelings & States","حرّان","Harran","Hot (feeling warm)","Mir ist heiß","hot warm"],
+ ["basics","Feelings & States","سقعان / بردان","Sa'an / Bardaan","Cold (feeling cold)","Mir ist kalt","cold"],
+ ["basics","Feelings & States","مستعد / جاهز","Mosta'edd / Gahez","Ready","Bereit","ready"],
+ ["basics","Feelings & States","مشغول","Mashghool","Busy","Beschäftigt","busy"],
+ ["basics","Feelings & States","مرتاح / هادي","Mortah / Hady","Relaxed / Calm","Entspannt / Ruhig","relaxed calm"],
+ ["basics","Feelings & States","قلقان","Qal'an","Worried / Anxious","Besorgt","worried"],
+
+ ["sun","Weather & Nature","الجو","El gaw","Weather","Wetter","weather"],
+ ["sun","Weather & Nature","حر","Harr","Hot","Heiß","hot"],
+ ["sun","Weather & Nature","دافي","Dafi","Warm","Warm","warm"],
+ ["sun","Weather & Nature","هوا","Hawa","Wind / Air","Wind / Luft","wind air"],
+ ["sun","Weather & Nature","سما","Sama","Sky","Himmel","sky"],
+ ["sun","Weather & Nature","قمر","Amar","Moon","Mond","moon"],
+ ["sun","Weather & Nature","نجمة","Negma","Star","Stern","star"],
+ ["sun","Weather & Nature","جبل","Gabal","Mountain","Berg","mountain"],
+ ["sun","Weather & Nature","جزيرة","Gazeera","Island","Insel","island"],
+ ["sun","Weather & Nature","شجرة","Shagara","Tree","Baum","tree"],
+ ["sun","Weather & Nature","وردة / زهرة","Warda / Zahra","Flower","Blume","flower"],
+ ["sun","Weather & Nature","مركب شراعي","Markeb shera'i","Felucca / Sailboat","Segelboot / Feluke","felucca boat"],
+
+ ["shopping","Clothes & Items","هدوم / ملابس","Hdoom / Malabes","Clothes","Kleidung","clothes"],
+ ["shopping","Clothes & Items","تيشيرت","T-shirt","T-shirt","T-Shirt","tshirt"],
+ ["shopping","Clothes & Items","بنطلون","Bantalon","Trousers / Pants","Hose","pants trousers"],
+ ["shopping","Clothes & Items","فستان","Fostan","Dress","Kleid","dress"],
+ ["shopping","Clothes & Items","جزمة / حذاء","Gazma / Heza'","Shoes","Schuhe","shoes"],
+ ["shopping","Clothes & Items","شبشب / صندل","Shebsheb / Sandal","Flip-flops / Sandals","Flip-Flops / Sandalen","sandals"],
+ ["shopping","Clothes & Items","قبعة / طاقية","Qobba'a / Ta'eyya","Hat / Cap","Hut / Mütze","hat"],
+ ["shopping","Clothes & Items","نظارة شمس","Naddaret shams","Sunglasses","Sonnenbrille","sunglasses"],
+ ["shopping","Clothes & Items","شنطة","Shanta","Bag","Tasche","bag"],
+ ["shopping","Clothes & Items","موبايل / تليفون","Mobayl / Telephone","Mobile phone","Handy / Telefon","phone"],
+ ["shopping","Clothes & Items","شاحن","Shahen","Charger","Ladegerät","charger"],
+ ["shopping","Clothes & Items","كاميرا","Camera","Camera","Kamera","camera"],
+ ["shopping","Clothes & Items","جواز سفر","Gawaz safar","Passport","Reisepass","passport"],
+ ["shopping","Clothes & Items","تذكرة","Tazkara","Ticket","Ticket","ticket"],
+ ["shopping","Clothes & Items","مفتاح","Moftah","Key","Schlüssel","key"],
+ ["shopping","Clothes & Items","فلوس / نقود","Floos / Noqood","Money","Geld","money"]
+];
+
+/* =========================================================
+   3. NUMBERS 0 TO 1,000 GENERATOR
+   ========================================================= */
+const arOnes = ["","واحد","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة"];
+const prOnes = ["","wahed","etnein","talata","arba'a","khamsa","setta","sab'a","tamanya","tes'a"];
+const enOnes = ["","one","two","three","four","five","six","seven","eight","nine"];
+const deOnes = ["","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun"];
+
+const arTeens = ["عشرة","حداشر","اتناشر","تلتاشر","أربعتاشر","خمسطاشر","ستاشر","سبعتاشر","تمنتاشر","تسعتاشر"];
+const prTeens = ["ashara","hedashar","etnashar","taltashar","arba'tashar","khamastashar","settasar","saba'tashar","tamantashar","tesa'tashar"];
+const enTeens = ["ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const deTeens = ["zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
+
+const arTens = ["","","عشرين","تلاتين","أربعين","خمسين","ستين","سبعين","تمنين","تسعين"];
+const prTens = ["","","eshreen","talateen","arba'een","khamseen","setteen","sab'een","tamaneen","tes'een"];
+const enTens = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+const deTens = ["","","zwanzig","dreißig","vierzig","fünfzig","sechzig","siebzig","achtzig","neunzig"];
+
+function numberToEntry(n) {
+ let ar = "", pr = "", en = "", de = "";
+ if (n === 0) { ar = "صفر"; pr = "sefr"; en = "zero"; de = "null"; }
+ else if (n < 10) { ar = arOnes[n]; pr = prOnes[n]; en = enOnes[n]; de = deOnes[n]; }
+ else if (n < 20) { ar = arTeens[n - 10]; pr = prTeens[n - 10]; en = enTeens[n - 10]; de = deTeens[n - 10]; }
+ else if (n < 100) {
+  const t = Math.floor(n / 10), o = n % 10;
+  if (o === 0) { ar = arTens[t]; pr = prTens[t]; en = enTens[t]; de = deTens[t]; }
+  else { ar = `${arOnes[o]} و${arTens[t]}`; pr = `${prOnes[o]} wa ${prTens[t]}`; en = `${enTens[t]}-${enOnes[o]}`; de = `${o === 1 ? "ein" : deOnes[o]}und${deTens[t]}`; }
+ } else if (n < 1000) {
+  const h = Math.floor(n / 100), rem = n % 100;
+  const arH = h === 1 ? "مية" : h === 2 ? "متين" : `${arOnes[h]} مية`;
+  const prH = h === 1 ? "meyya" : h === 2 ? "meteen" : `${prOnes[h]} meyya`;
+  const enH = `${enOnes[h]} hundred`, deH = `${h === 1 ? "ein" : deOnes[h]}hundert`;
+  if (rem === 0) { ar = arH; pr = prH; en = enH; de = deH; }
+  else {
+   const sub = numberToEntry(rem);
+   ar = `${arH} و${sub.ar}`; pr = `${prH} wa ${sub.pr}`; en = `${enH} ${sub.en}`; de = `${deH}${sub.de}`;
+  }
+ } else if (n === 1000) { ar = "ألف"; pr = "alf"; en = "one thousand"; de = "eintausend"; }
+ return { ar, pr, en, de };
+}
+
+function buildExpandedDataset() {
+ const list = [...basePhrases, ...vocabItems];
+ for (let n = 0; n <= 1000; n++) {
+  const info = numberToEntry(n);
+  const sub = n < 100 ? "Numbers 0–99" : n < 500 ? "Numbers 100–499" : "Numbers 500–1,000";
+  list.push([
+   "numbers",
+   sub,
+   info.ar,
+   `${info.pr} (${n})`,
+   `Number ${n} (${info.en})`,
+   `Zahl ${n} (${info.de})`,
+   `number ${n} ${info.en} ${info.de}`
+  ]);
+ }
+ return list.map((item, idx) => ({
+  id: idx + 1,
+  cat: item[0],
+  sub: item[1],
+  ar: item[2],
+  pron: item[3],
+  en: item[4],
+  de: item[5],
+  tags: item[6] || ""
+ }));
+}
+
+const allEntries = buildExpandedDataset();
+const translations = ["Günaydın", "İyi akşamlar", "Hoş geldiniz", "Atlantis'e hoş geldiniz", "Nasılsın? (erkeğe)", "Nasılsın? (kadına)", "İyiyim, şükürler olsun", "Her şey yolunda, şükürler olsun", "İyi geceler", "Hoşça kalın / İyi yolculuklar", "Yakında görüşürüz", "Yarın görüşürüz", "Teşekkür ederim", "Çok teşekkür ederim", "Rica ederim", "Lütfen", "Affedersiniz / Lütfen", "Önemli değil / Merak etme", "Üzgünüm", "Evet", "Hayır", "Belki", "Elbette / Kesinlikle", "Anlamıyorum", "Anlıyorum", "Yavaş konuşabilir misiniz?", "Tekrar eder misiniz?", "İngilizce konuşuyor musunuz?", "Almanca konuşuyor musunuz?", "Arapça öğreniyorum", "Bana yardım edebilir misiniz?", "Tamam / Harika", "Fotoğraf çekebilir miyim?", "Burada fotoğrafımı çekebilir misiniz?", "İnşallah", "Harika / Ne güzel", "Hoş geldin / Sağ salim dönmene sevindim", "Atlantis ile iyi yolculuklar", "İyi günler", "Afiyet olsun", "Emeğiniz için teşekkür ederim", "Allah razı olsun", "Sorun değil", "Bir dakika lütfen", "Buyurun", "İki kişilik masanız var mı?", "Dört kişilik masanız var mı?", "Menüyü görebilir miyim?", "Dışarıda masa var mı?", "İçeride klimalı yer var mı?", "Sipariş vermek istiyorum", "Buranın spesiyalitesi nedir?", "Su alabilir miyim, lütfen?", "Gazlı su", "Buzsuz", "Bu yemek acılı mı?", "Acısız olsun lütfen", "Kahvaltı yapmak istiyorum", "Öğle yemeği istiyorum", "Akşam yemeği istiyorum", "Vejetaryenim", "Veganım", "Kuruyemişe alerjim var", "Deniz ürünlerine alerjim var", "Glüten intoleransım var", "Etsiz yemeğiniz var mı?", "Bunda süt var mı?", "Hesap lütfen", "Servis dahil mi?", "Kartla ödeyebilir miyim?", "Nakit ödeyebilir miyim?", "Yemek çok güzeldi, teşekkürler", "... adına rezervasyonum var", "Giriş yapabilir miyim?", "Çıkış saati kaç?", "Geç çıkış yapabilir miyiz?", "Oda anahtarı lütfen", "Oda kartı çalışmıyor", "Klima çalışmıyor", "Klima çok soğuk", "Sıcak su yok", "Ek bir havlu alabilir miyim?", "Ek bir yastık alabilir miyim?", "Odayı temizleyebilir misiniz?", "Balkonu var mı?", "Deniz manzarası var mı?", "Birisi bana yardım edebilir mi?", "Kahvaltı saat kaçta?", "Öğle yemeği saat kaçta?", "Akşam yemeği saat kaçta?", "Wi-Fi şifresi nedir?", "Asansör nerede?", "Yüzme havuzu nerede?", "Resepsiyon nerede?", "Çantamı burada bırakabilir miyim?", "Beni saat ...'de uyandırabilir misiniz?", "Taksi ayarlayabilir misiniz?", "Bagaj teslim alanı nerede?", "Pasaport kontrolü nerede?", "Gümrük nerede?", "Bu benim valizim", "Bagajım gelmedi", "Uçağım rötar yaptı mı?", "... numaralı kapı nerede?", "Şoförümü bulmama yardım eder misiniz?", "Beni bu adrese götürebilir misiniz?", "Buraya gitmek ne kadar?", "Taksimetreyi açın lütfen", "Klimayı açabilir misiniz?", "Lütfen burada bekleyin", "Beni burada indirin lütfen", "Burada durabilir misiniz?", "Lütfen yavaş sürün", "Acelem var", "Sağ", "Sol", "Dümdüz", "Buraya yakın mı?", "Buradan uzak mı?", "Konumu gönderebilir misiniz?", "Bu ne kadar?", "Mısır lirasıyla ne kadar?", "Son fiyatınız nedir?", "Bu çok pahalı", "Daha iyi bir fiyat verebilir misiniz?", "Fiyat sabit mi?", "Bunu alacağım", "Sadece bakıyorum, teşekkürler", "Başka bir şeye ihtiyacım yok", "Başka rengi var mı?", "Daha büyük veya küçük bedeni var mı?", "Fiş alabilir miyim?", "Plaj nerede?", "Denizde yüzmek güvenli mi?", "Soyunma kabini nerede?", "Plaj şemsiyesi kiralayabilir miyim?", "Şnorkel ekipmanı dahil mi?", "Yüzme bilmiyorum", "Dalış sertifikam var", "Maskemde su var", "Atlantis tekne turu", "Tur saat kaçta başlıyor?", "Tur saat kaçta bitiyor?", "Yanıma ne almalıyım?", "Alınma saatleri nedir?", "Giftun Adaları", "Abu Dabbab Koyu", "Doktora ihtiyacım var", "Ambulans çağırabilir misiniz?", "Kendimi iyi hissetmiyorum", "Başım ağrıyor", "Ateşim var", "Karnım ağrıyor", "Başım dönüyor", "Alerjim var", "Soğuk algınlığım veya öksürüğüm var", "Midem rahatsız", "Susuz kaldım", "Ağrı ne zaman başladı?", "Hastaneye gitmem gerekiyor", "Bu ilacı kullanıyorum", "Diyabetim var", "Tansiyon sorunum var", "En yakın eczane nerede?", "Baş ağrısı için bir şey lazım", "Midem için bir şey lazım", "Yanık veya güneş kremi lazım", "Yara bandı veya bandaj lazım", "Nasıl kullanılacağını açıklayabilir misiniz?", "Reçete gerekiyor mu?", "Bugün güneş çok kuvvetli", "Su içmem gerekiyor", "Gölgede oturabilir miyiz?", "Sanırım güneşte fazla ısındım", "Tuvalet nerede?", "En yakın ATM nerede?", "Süpermarket nerede?", "Döviz bürosu nerede?", "Çarşı nerede?", "Otobüs durağı nerede?", "Marina veya iskele nerede?", "Haritada gösterebilir misiniz?", "Burası açık mı?", "Saat kaçta kapanıyor?", "Adın ne?", "Benim adım ...", "Nerelisin?", "Almanya'danım", "İngiltere'denim", "Mısır çok güzel", "Tanıştığımıza memnun oldum", "Hoş geldin / İyi ki geldin", "İyi bayramlar / En iyi dileklerimle", "Kayboldum", "Oteli bulmama yardım eder misiniz?", "Telefonumu kaybettim", "Cüzdanım çalındı", "Polisle konuşmak istiyorum", "Benimle İngilizce konuşabilir misiniz?", "Bekleyin, bir sorun var", "Derhal yardıma ihtiyacım var", "Büyükelçilik nerede?", "Saat kaç?", "Bugün", "Yarın", "Dün", "Şimdi", "Çabuk lütfen", "Mısır lirası", "Cumartesi", "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık", "Beyaz", "Siyah", "Kırmızı", "Mavi", "Yeşil", "Sarı", "Turuncu", "Kahverengi", "Gri", "Pembe", "Mor", "Altın rengi", "Gümüş rengi", "Büyük", "Orta", "Küçük", "Su", "Maden suyu", "Meyve suyu", "Taze meyve suyu", "Mango suyu", "Naneli limonata", "Çay", "Naneli çay", "Şekersiz çay", "Kahve", "Türk kahvesi", "Sade kahve", "Orta şekerli kahve", "Hibiskus çayı", "Süt", "Ekmek", "Pirinç", "Et", "Izgara et", "Tavuk", "Izgara tavuk", "Balık", "Izgara balık", "Karides", "Kebap ve köfte", "Tahin sosu", "Dolma", "Doldurulmuş güvercin", "Om Ali tatlısı", "Baklava", "Çorba", "Salata", "Patates / Patates kızartması", "Bakla (ful)", "Falafel", "Koşari", "Peynir", "Yumurta", "Meyve", "Mango", "Hurma", "Muz", "Elma", "Portakal", "Domates", "Salatalık", "Soğan", "Sarımsak", "Limon", "Tuz", "Karabiber", "Şeker", "Kaşık", "Çatal", "Bıçak", "Tabak", "Bardak / Fincan", "Deniz", "Plaj", "Tekne", "Tekne turu", "Şnorkelle yüzme", "Şnorkel turu", "Dalış", "Dalış maskesi / Gözlüğü", "Paletler", "Can yeleği", "Mercan resifi", "Renkli balıklar", "Yunus", "Deniz kaplumbağası", "Çöl", "Safari", "Çöl safarisi", "Deve", "ATV / Buggy", "Gün batımı", "Gün doğumu", "Havlu", "Güneş kremi", "Suya dayanıklı güneş kremi", "Otel", "Havalimanı", "Sokak", "Meydan", "Pazar", "Eczane", "Hastane", "Banka", "İstasyon", "Liman / Marina", "Müze", "Tapınak", "Piramitler", "Nil", "Hurgada", "Luksor", "Asvan", "Kahire", "Kızıldeniz", "Açık", "Kapalı", "Burada", "Orada", "Aile", "Baba", "Anne", "Erkek kardeş", "Kız kardeş", "Oğul", "Kız evlat / Kız", "Koca / Eş", "Eş / Hanım", "Arkadaş", "Çocuk", "Erkek", "Kadın / Hanım", "Mutlu / Memnun", "Yorgun / Bitkin", "Aç", "Susamış", "Sıcakladım", "Üşüyorum", "Hazır", "Meşgul", "Rahat / Sakin", "Endişeli / Kaygılı", "Hava durumu", "Sıcak", "Ilık", "Rüzgâr / Hava", "Gökyüzü", "Ay", "Yıldız", "Dağ", "Ada", "Ağaç", "Çiçek", "Feluka / Yelkenli", "Kıyafetler", "Tişört", "Pantolon", "Elbise", "Ayakkabı", "Parmak arası terlik / Sandalet", "Şapka / Kep", "Güneş gözlüğü", "Çanta", "Cep telefonu", "Şarj cihazı", "Fotoğraf makinesi", "Pasaport", "Bilet", "Anahtar", "Para", "Sayı 0 (sıfır)", "Sayı 1 (bir)", "Sayı 2 (iki)", "Sayı 3 (üç)", "Sayı 4 (dört)", "Sayı 5 (beş)", "Sayı 6 (altı)", "Sayı 7 (yedi)", "Sayı 8 (sekiz)", "Sayı 9 (dokuz)", "Sayı 10 (on)", "Sayı 11 (on bir)", "Sayı 12 (on iki)", "Sayı 13 (on üç)", "Sayı 14 (on dört)", "Sayı 15 (on beş)", "Sayı 16 (on altı)", "Sayı 17 (on yedi)", "Sayı 18 (on sekiz)", "Sayı 19 (on dokuz)", "Sayı 20 (yirmi)", "Sayı 21 (yirmi bir)", "Sayı 22 (yirmi iki)", "Sayı 23 (yirmi üç)", "Sayı 24 (yirmi dört)", "Sayı 25 (yirmi beş)", "Sayı 26 (yirmi altı)", "Sayı 27 (yirmi yedi)", "Sayı 28 (yirmi sekiz)", "Sayı 29 (yirmi dokuz)", "Sayı 30 (otuz)", "Sayı 31 (otuz bir)", "Sayı 32 (otuz iki)", "Sayı 33 (otuz üç)", "Sayı 34 (otuz dört)", "Sayı 35 (otuz beş)", "Sayı 36 (otuz altı)", "Sayı 37 (otuz yedi)", "Sayı 38 (otuz sekiz)", "Sayı 39 (otuz dokuz)", "Sayı 40 (kırk)", "Sayı 41 (kırk bir)", "Sayı 42 (kırk iki)", "Sayı 43 (kırk üç)", "Sayı 44 (kırk dört)", "Sayı 45 (kırk beş)", "Sayı 46 (kırk altı)", "Sayı 47 (kırk yedi)", "Sayı 48 (kırk sekiz)", "Sayı 49 (kırk dokuz)", "Sayı 50 (elli)", "Sayı 51 (elli bir)", "Sayı 52 (elli iki)", "Sayı 53 (elli üç)", "Sayı 54 (elli dört)", "Sayı 55 (elli beş)", "Sayı 56 (elli altı)", "Sayı 57 (elli yedi)", "Sayı 58 (elli sekiz)", "Sayı 59 (elli dokuz)", "Sayı 60 (altmış)", "Sayı 61 (altmış bir)", "Sayı 62 (altmış iki)", "Sayı 63 (altmış üç)", "Sayı 64 (altmış dört)", "Sayı 65 (altmış beş)", "Sayı 66 (altmış altı)", "Sayı 67 (altmış yedi)", "Sayı 68 (altmış sekiz)", "Sayı 69 (altmış dokuz)", "Sayı 70 (yetmiş)", "Sayı 71 (yetmiş bir)", "Sayı 72 (yetmiş iki)", "Sayı 73 (yetmiş üç)", "Sayı 74 (yetmiş dört)", "Sayı 75 (yetmiş beş)", "Sayı 76 (yetmiş altı)", "Sayı 77 (yetmiş yedi)", "Sayı 78 (yetmiş sekiz)", "Sayı 79 (yetmiş dokuz)", "Sayı 80 (seksen)", "Sayı 81 (seksen bir)", "Sayı 82 (seksen iki)", "Sayı 83 (seksen üç)", "Sayı 84 (seksen dört)", "Sayı 85 (seksen beş)", "Sayı 86 (seksen altı)", "Sayı 87 (seksen yedi)", "Sayı 88 (seksen sekiz)", "Sayı 89 (seksen dokuz)", "Sayı 90 (doksan)", "Sayı 91 (doksan bir)", "Sayı 92 (doksan iki)", "Sayı 93 (doksan üç)", "Sayı 94 (doksan dört)", "Sayı 95 (doksan beş)", "Sayı 96 (doksan altı)", "Sayı 97 (doksan yedi)", "Sayı 98 (doksan sekiz)", "Sayı 99 (doksan dokuz)", "Sayı 100 (yüz)", "Sayı 101 (yüz bir)", "Sayı 102 (yüz iki)", "Sayı 103 (yüz üç)", "Sayı 104 (yüz dört)", "Sayı 105 (yüz beş)", "Sayı 106 (yüz altı)", "Sayı 107 (yüz yedi)", "Sayı 108 (yüz sekiz)", "Sayı 109 (yüz dokuz)", "Sayı 110 (yüz on)", "Sayı 111 (yüz on bir)", "Sayı 112 (yüz on iki)", "Sayı 113 (yüz on üç)", "Sayı 114 (yüz on dört)", "Sayı 115 (yüz on beş)", "Sayı 116 (yüz on altı)", "Sayı 117 (yüz on yedi)", "Sayı 118 (yüz on sekiz)", "Sayı 119 (yüz on dokuz)", "Sayı 120 (yüz yirmi)", "Sayı 121 (yüz yirmi bir)", "Sayı 122 (yüz yirmi iki)", "Sayı 123 (yüz yirmi üç)", "Sayı 124 (yüz yirmi dört)", "Sayı 125 (yüz yirmi beş)", "Sayı 126 (yüz yirmi altı)", "Sayı 127 (yüz yirmi yedi)", "Sayı 128 (yüz yirmi sekiz)", "Sayı 129 (yüz yirmi dokuz)", "Sayı 130 (yüz otuz)", "Sayı 131 (yüz otuz bir)", "Sayı 132 (yüz otuz iki)", "Sayı 133 (yüz otuz üç)", "Sayı 134 (yüz otuz dört)", "Sayı 135 (yüz otuz beş)", "Sayı 136 (yüz otuz altı)", "Sayı 137 (yüz otuz yedi)", "Sayı 138 (yüz otuz sekiz)", "Sayı 139 (yüz otuz dokuz)", "Sayı 140 (yüz kırk)", "Sayı 141 (yüz kırk bir)", "Sayı 142 (yüz kırk iki)", "Sayı 143 (yüz kırk üç)", "Sayı 144 (yüz kırk dört)", "Sayı 145 (yüz kırk beş)", "Sayı 146 (yüz kırk altı)", "Sayı 147 (yüz kırk yedi)", "Sayı 148 (yüz kırk sekiz)", "Sayı 149 (yüz kırk dokuz)", "Sayı 150 (yüz elli)", "Sayı 151 (yüz elli bir)", "Sayı 152 (yüz elli iki)", "Sayı 153 (yüz elli üç)", "Sayı 154 (yüz elli dört)", "Sayı 155 (yüz elli beş)", "Sayı 156 (yüz elli altı)", "Sayı 157 (yüz elli yedi)", "Sayı 158 (yüz elli sekiz)", "Sayı 159 (yüz elli dokuz)", "Sayı 160 (yüz altmış)", "Sayı 161 (yüz altmış bir)", "Sayı 162 (yüz altmış iki)", "Sayı 163 (yüz altmış üç)", "Sayı 164 (yüz altmış dört)", "Sayı 165 (yüz altmış beş)", "Sayı 166 (yüz altmış altı)", "Sayı 167 (yüz altmış yedi)", "Sayı 168 (yüz altmış sekiz)", "Sayı 169 (yüz altmış dokuz)", "Sayı 170 (yüz yetmiş)", "Sayı 171 (yüz yetmiş bir)", "Sayı 172 (yüz yetmiş iki)", "Sayı 173 (yüz yetmiş üç)", "Sayı 174 (yüz yetmiş dört)", "Sayı 175 (yüz yetmiş beş)", "Sayı 176 (yüz yetmiş altı)", "Sayı 177 (yüz yetmiş yedi)", "Sayı 178 (yüz yetmiş sekiz)", "Sayı 179 (yüz yetmiş dokuz)", "Sayı 180 (yüz seksen)", "Sayı 181 (yüz seksen bir)", "Sayı 182 (yüz seksen iki)", "Sayı 183 (yüz seksen üç)", "Sayı 184 (yüz seksen dört)", "Sayı 185 (yüz seksen beş)", "Sayı 186 (yüz seksen altı)", "Sayı 187 (yüz seksen yedi)", "Sayı 188 (yüz seksen sekiz)", "Sayı 189 (yüz seksen dokuz)", "Sayı 190 (yüz doksan)", "Sayı 191 (yüz doksan bir)", "Sayı 192 (yüz doksan iki)", "Sayı 193 (yüz doksan üç)", "Sayı 194 (yüz doksan dört)", "Sayı 195 (yüz doksan beş)", "Sayı 196 (yüz doksan altı)", "Sayı 197 (yüz doksan yedi)", "Sayı 198 (yüz doksan sekiz)", "Sayı 199 (yüz doksan dokuz)", "Sayı 200 (iki yüz)", "Sayı 201 (iki yüz bir)", "Sayı 202 (iki yüz iki)", "Sayı 203 (iki yüz üç)", "Sayı 204 (iki yüz dört)", "Sayı 205 (iki yüz beş)", "Sayı 206 (iki yüz altı)", "Sayı 207 (iki yüz yedi)", "Sayı 208 (iki yüz sekiz)", "Sayı 209 (iki yüz dokuz)", "Sayı 210 (iki yüz on)", "Sayı 211 (iki yüz on bir)", "Sayı 212 (iki yüz on iki)", "Sayı 213 (iki yüz on üç)", "Sayı 214 (iki yüz on dört)", "Sayı 215 (iki yüz on beş)", "Sayı 216 (iki yüz on altı)", "Sayı 217 (iki yüz on yedi)", "Sayı 218 (iki yüz on sekiz)", "Sayı 219 (iki yüz on dokuz)", "Sayı 220 (iki yüz yirmi)", "Sayı 221 (iki yüz yirmi bir)", "Sayı 222 (iki yüz yirmi iki)", "Sayı 223 (iki yüz yirmi üç)", "Sayı 224 (iki yüz yirmi dört)", "Sayı 225 (iki yüz yirmi beş)", "Sayı 226 (iki yüz yirmi altı)", "Sayı 227 (iki yüz yirmi yedi)", "Sayı 228 (iki yüz yirmi sekiz)", "Sayı 229 (iki yüz yirmi dokuz)", "Sayı 230 (iki yüz otuz)", "Sayı 231 (iki yüz otuz bir)", "Sayı 232 (iki yüz otuz iki)", "Sayı 233 (iki yüz otuz üç)", "Sayı 234 (iki yüz otuz dört)", "Sayı 235 (iki yüz otuz beş)", "Sayı 236 (iki yüz otuz altı)", "Sayı 237 (iki yüz otuz yedi)", "Sayı 238 (iki yüz otuz sekiz)", "Sayı 239 (iki yüz otuz dokuz)", "Sayı 240 (iki yüz kırk)", "Sayı 241 (iki yüz kırk bir)", "Sayı 242 (iki yüz kırk iki)", "Sayı 243 (iki yüz kırk üç)", "Sayı 244 (iki yüz kırk dört)", "Sayı 245 (iki yüz kırk beş)", "Sayı 246 (iki yüz kırk altı)", "Sayı 247 (iki yüz kırk yedi)", "Sayı 248 (iki yüz kırk sekiz)", "Sayı 249 (iki yüz kırk dokuz)", "Sayı 250 (iki yüz elli)", "Sayı 251 (iki yüz elli bir)", "Sayı 252 (iki yüz elli iki)", "Sayı 253 (iki yüz elli üç)", "Sayı 254 (iki yüz elli dört)", "Sayı 255 (iki yüz elli beş)", "Sayı 256 (iki yüz elli altı)", "Sayı 257 (iki yüz elli yedi)", "Sayı 258 (iki yüz elli sekiz)", "Sayı 259 (iki yüz elli dokuz)", "Sayı 260 (iki yüz altmış)", "Sayı 261 (iki yüz altmış bir)", "Sayı 262 (iki yüz altmış iki)", "Sayı 263 (iki yüz altmış üç)", "Sayı 264 (iki yüz altmış dört)", "Sayı 265 (iki yüz altmış beş)", "Sayı 266 (iki yüz altmış altı)", "Sayı 267 (iki yüz altmış yedi)", "Sayı 268 (iki yüz altmış sekiz)", "Sayı 269 (iki yüz altmış dokuz)", "Sayı 270 (iki yüz yetmiş)", "Sayı 271 (iki yüz yetmiş bir)", "Sayı 272 (iki yüz yetmiş iki)", "Sayı 273 (iki yüz yetmiş üç)", "Sayı 274 (iki yüz yetmiş dört)", "Sayı 275 (iki yüz yetmiş beş)", "Sayı 276 (iki yüz yetmiş altı)", "Sayı 277 (iki yüz yetmiş yedi)", "Sayı 278 (iki yüz yetmiş sekiz)", "Sayı 279 (iki yüz yetmiş dokuz)", "Sayı 280 (iki yüz seksen)", "Sayı 281 (iki yüz seksen bir)", "Sayı 282 (iki yüz seksen iki)", "Sayı 283 (iki yüz seksen üç)", "Sayı 284 (iki yüz seksen dört)", "Sayı 285 (iki yüz seksen beş)", "Sayı 286 (iki yüz seksen altı)", "Sayı 287 (iki yüz seksen yedi)", "Sayı 288 (iki yüz seksen sekiz)", "Sayı 289 (iki yüz seksen dokuz)", "Sayı 290 (iki yüz doksan)", "Sayı 291 (iki yüz doksan bir)", "Sayı 292 (iki yüz doksan iki)", "Sayı 293 (iki yüz doksan üç)", "Sayı 294 (iki yüz doksan dört)", "Sayı 295 (iki yüz doksan beş)", "Sayı 296 (iki yüz doksan altı)", "Sayı 297 (iki yüz doksan yedi)", "Sayı 298 (iki yüz doksan sekiz)", "Sayı 299 (iki yüz doksan dokuz)", "Sayı 300 (üç yüz)", "Sayı 301 (üç yüz bir)", "Sayı 302 (üç yüz iki)", "Sayı 303 (üç yüz üç)", "Sayı 304 (üç yüz dört)", "Sayı 305 (üç yüz beş)", "Sayı 306 (üç yüz altı)", "Sayı 307 (üç yüz yedi)", "Sayı 308 (üç yüz sekiz)", "Sayı 309 (üç yüz dokuz)", "Sayı 310 (üç yüz on)", "Sayı 311 (üç yüz on bir)", "Sayı 312 (üç yüz on iki)", "Sayı 313 (üç yüz on üç)", "Sayı 314 (üç yüz on dört)", "Sayı 315 (üç yüz on beş)", "Sayı 316 (üç yüz on altı)", "Sayı 317 (üç yüz on yedi)", "Sayı 318 (üç yüz on sekiz)", "Sayı 319 (üç yüz on dokuz)", "Sayı 320 (üç yüz yirmi)", "Sayı 321 (üç yüz yirmi bir)", "Sayı 322 (üç yüz yirmi iki)", "Sayı 323 (üç yüz yirmi üç)", "Sayı 324 (üç yüz yirmi dört)", "Sayı 325 (üç yüz yirmi beş)", "Sayı 326 (üç yüz yirmi altı)", "Sayı 327 (üç yüz yirmi yedi)", "Sayı 328 (üç yüz yirmi sekiz)", "Sayı 329 (üç yüz yirmi dokuz)", "Sayı 330 (üç yüz otuz)", "Sayı 331 (üç yüz otuz bir)", "Sayı 332 (üç yüz otuz iki)", "Sayı 333 (üç yüz otuz üç)", "Sayı 334 (üç yüz otuz dört)", "Sayı 335 (üç yüz otuz beş)", "Sayı 336 (üç yüz otuz altı)", "Sayı 337 (üç yüz otuz yedi)", "Sayı 338 (üç yüz otuz sekiz)", "Sayı 339 (üç yüz otuz dokuz)", "Sayı 340 (üç yüz kırk)", "Sayı 341 (üç yüz kırk bir)", "Sayı 342 (üç yüz kırk iki)", "Sayı 343 (üç yüz kırk üç)", "Sayı 344 (üç yüz kırk dört)", "Sayı 345 (üç yüz kırk beş)", "Sayı 346 (üç yüz kırk altı)", "Sayı 347 (üç yüz kırk yedi)", "Sayı 348 (üç yüz kırk sekiz)", "Sayı 349 (üç yüz kırk dokuz)", "Sayı 350 (üç yüz elli)", "Sayı 351 (üç yüz elli bir)", "Sayı 352 (üç yüz elli iki)", "Sayı 353 (üç yüz elli üç)", "Sayı 354 (üç yüz elli dört)", "Sayı 355 (üç yüz elli beş)", "Sayı 356 (üç yüz elli altı)", "Sayı 357 (üç yüz elli yedi)", "Sayı 358 (üç yüz elli sekiz)", "Sayı 359 (üç yüz elli dokuz)", "Sayı 360 (üç yüz altmış)", "Sayı 361 (üç yüz altmış bir)", "Sayı 362 (üç yüz altmış iki)", "Sayı 363 (üç yüz altmış üç)", "Sayı 364 (üç yüz altmış dört)", "Sayı 365 (üç yüz altmış beş)", "Sayı 366 (üç yüz altmış altı)", "Sayı 367 (üç yüz altmış yedi)", "Sayı 368 (üç yüz altmış sekiz)", "Sayı 369 (üç yüz altmış dokuz)", "Sayı 370 (üç yüz yetmiş)", "Sayı 371 (üç yüz yetmiş bir)", "Sayı 372 (üç yüz yetmiş iki)", "Sayı 373 (üç yüz yetmiş üç)", "Sayı 374 (üç yüz yetmiş dört)", "Sayı 375 (üç yüz yetmiş beş)", "Sayı 376 (üç yüz yetmiş altı)", "Sayı 377 (üç yüz yetmiş yedi)", "Sayı 378 (üç yüz yetmiş sekiz)", "Sayı 379 (üç yüz yetmiş dokuz)", "Sayı 380 (üç yüz seksen)", "Sayı 381 (üç yüz seksen bir)", "Sayı 382 (üç yüz seksen iki)", "Sayı 383 (üç yüz seksen üç)", "Sayı 384 (üç yüz seksen dört)", "Sayı 385 (üç yüz seksen beş)", "Sayı 386 (üç yüz seksen altı)", "Sayı 387 (üç yüz seksen yedi)", "Sayı 388 (üç yüz seksen sekiz)", "Sayı 389 (üç yüz seksen dokuz)", "Sayı 390 (üç yüz doksan)", "Sayı 391 (üç yüz doksan bir)", "Sayı 392 (üç yüz doksan iki)", "Sayı 393 (üç yüz doksan üç)", "Sayı 394 (üç yüz doksan dört)", "Sayı 395 (üç yüz doksan beş)", "Sayı 396 (üç yüz doksan altı)", "Sayı 397 (üç yüz doksan yedi)", "Sayı 398 (üç yüz doksan sekiz)", "Sayı 399 (üç yüz doksan dokuz)", "Sayı 400 (dört yüz)", "Sayı 401 (dört yüz bir)", "Sayı 402 (dört yüz iki)", "Sayı 403 (dört yüz üç)", "Sayı 404 (dört yüz dört)", "Sayı 405 (dört yüz beş)", "Sayı 406 (dört yüz altı)", "Sayı 407 (dört yüz yedi)", "Sayı 408 (dört yüz sekiz)", "Sayı 409 (dört yüz dokuz)", "Sayı 410 (dört yüz on)", "Sayı 411 (dört yüz on bir)", "Sayı 412 (dört yüz on iki)", "Sayı 413 (dört yüz on üç)", "Sayı 414 (dört yüz on dört)", "Sayı 415 (dört yüz on beş)", "Sayı 416 (dört yüz on altı)", "Sayı 417 (dört yüz on yedi)", "Sayı 418 (dört yüz on sekiz)", "Sayı 419 (dört yüz on dokuz)", "Sayı 420 (dört yüz yirmi)", "Sayı 421 (dört yüz yirmi bir)", "Sayı 422 (dört yüz yirmi iki)", "Sayı 423 (dört yüz yirmi üç)", "Sayı 424 (dört yüz yirmi dört)", "Sayı 425 (dört yüz yirmi beş)", "Sayı 426 (dört yüz yirmi altı)", "Sayı 427 (dört yüz yirmi yedi)", "Sayı 428 (dört yüz yirmi sekiz)", "Sayı 429 (dört yüz yirmi dokuz)", "Sayı 430 (dört yüz otuz)", "Sayı 431 (dört yüz otuz bir)", "Sayı 432 (dört yüz otuz iki)", "Sayı 433 (dört yüz otuz üç)", "Sayı 434 (dört yüz otuz dört)", "Sayı 435 (dört yüz otuz beş)", "Sayı 436 (dört yüz otuz altı)", "Sayı 437 (dört yüz otuz yedi)", "Sayı 438 (dört yüz otuz sekiz)", "Sayı 439 (dört yüz otuz dokuz)", "Sayı 440 (dört yüz kırk)", "Sayı 441 (dört yüz kırk bir)", "Sayı 442 (dört yüz kırk iki)", "Sayı 443 (dört yüz kırk üç)", "Sayı 444 (dört yüz kırk dört)", "Sayı 445 (dört yüz kırk beş)", "Sayı 446 (dört yüz kırk altı)", "Sayı 447 (dört yüz kırk yedi)", "Sayı 448 (dört yüz kırk sekiz)", "Sayı 449 (dört yüz kırk dokuz)", "Sayı 450 (dört yüz elli)", "Sayı 451 (dört yüz elli bir)", "Sayı 452 (dört yüz elli iki)", "Sayı 453 (dört yüz elli üç)", "Sayı 454 (dört yüz elli dört)", "Sayı 455 (dört yüz elli beş)", "Sayı 456 (dört yüz elli altı)", "Sayı 457 (dört yüz elli yedi)", "Sayı 458 (dört yüz elli sekiz)", "Sayı 459 (dört yüz elli dokuz)", "Sayı 460 (dört yüz altmış)", "Sayı 461 (dört yüz altmış bir)", "Sayı 462 (dört yüz altmış iki)", "Sayı 463 (dört yüz altmış üç)", "Sayı 464 (dört yüz altmış dört)", "Sayı 465 (dört yüz altmış beş)", "Sayı 466 (dört yüz altmış altı)", "Sayı 467 (dört yüz altmış yedi)", "Sayı 468 (dört yüz altmış sekiz)", "Sayı 469 (dört yüz altmış dokuz)", "Sayı 470 (dört yüz yetmiş)", "Sayı 471 (dört yüz yetmiş bir)", "Sayı 472 (dört yüz yetmiş iki)", "Sayı 473 (dört yüz yetmiş üç)", "Sayı 474 (dört yüz yetmiş dört)", "Sayı 475 (dört yüz yetmiş beş)", "Sayı 476 (dört yüz yetmiş altı)", "Sayı 477 (dört yüz yetmiş yedi)", "Sayı 478 (dört yüz yetmiş sekiz)", "Sayı 479 (dört yüz yetmiş dokuz)", "Sayı 480 (dört yüz seksen)", "Sayı 481 (dört yüz seksen bir)", "Sayı 482 (dört yüz seksen iki)", "Sayı 483 (dört yüz seksen üç)", "Sayı 484 (dört yüz seksen dört)", "Sayı 485 (dört yüz seksen beş)", "Sayı 486 (dört yüz seksen altı)", "Sayı 487 (dört yüz seksen yedi)", "Sayı 488 (dört yüz seksen sekiz)", "Sayı 489 (dört yüz seksen dokuz)", "Sayı 490 (dört yüz doksan)", "Sayı 491 (dört yüz doksan bir)", "Sayı 492 (dört yüz doksan iki)", "Sayı 493 (dört yüz doksan üç)", "Sayı 494 (dört yüz doksan dört)", "Sayı 495 (dört yüz doksan beş)", "Sayı 496 (dört yüz doksan altı)", "Sayı 497 (dört yüz doksan yedi)", "Sayı 498 (dört yüz doksan sekiz)", "Sayı 499 (dört yüz doksan dokuz)", "Sayı 500 (beş yüz)", "Sayı 501 (beş yüz bir)", "Sayı 502 (beş yüz iki)", "Sayı 503 (beş yüz üç)", "Sayı 504 (beş yüz dört)", "Sayı 505 (beş yüz beş)", "Sayı 506 (beş yüz altı)", "Sayı 507 (beş yüz yedi)", "Sayı 508 (beş yüz sekiz)", "Sayı 509 (beş yüz dokuz)", "Sayı 510 (beş yüz on)", "Sayı 511 (beş yüz on bir)", "Sayı 512 (beş yüz on iki)", "Sayı 513 (beş yüz on üç)", "Sayı 514 (beş yüz on dört)", "Sayı 515 (beş yüz on beş)", "Sayı 516 (beş yüz on altı)", "Sayı 517 (beş yüz on yedi)", "Sayı 518 (beş yüz on sekiz)", "Sayı 519 (beş yüz on dokuz)", "Sayı 520 (beş yüz yirmi)", "Sayı 521 (beş yüz yirmi bir)", "Sayı 522 (beş yüz yirmi iki)", "Sayı 523 (beş yüz yirmi üç)", "Sayı 524 (beş yüz yirmi dört)", "Sayı 525 (beş yüz yirmi beş)", "Sayı 526 (beş yüz yirmi altı)", "Sayı 527 (beş yüz yirmi yedi)", "Sayı 528 (beş yüz yirmi sekiz)", "Sayı 529 (beş yüz yirmi dokuz)", "Sayı 530 (beş yüz otuz)", "Sayı 531 (beş yüz otuz bir)", "Sayı 532 (beş yüz otuz iki)", "Sayı 533 (beş yüz otuz üç)", "Sayı 534 (beş yüz otuz dört)", "Sayı 535 (beş yüz otuz beş)", "Sayı 536 (beş yüz otuz altı)", "Sayı 537 (beş yüz otuz yedi)", "Sayı 538 (beş yüz otuz sekiz)", "Sayı 539 (beş yüz otuz dokuz)", "Sayı 540 (beş yüz kırk)", "Sayı 541 (beş yüz kırk bir)", "Sayı 542 (beş yüz kırk iki)", "Sayı 543 (beş yüz kırk üç)", "Sayı 544 (beş yüz kırk dört)", "Sayı 545 (beş yüz kırk beş)", "Sayı 546 (beş yüz kırk altı)", "Sayı 547 (beş yüz kırk yedi)", "Sayı 548 (beş yüz kırk sekiz)", "Sayı 549 (beş yüz kırk dokuz)", "Sayı 550 (beş yüz elli)", "Sayı 551 (beş yüz elli bir)", "Sayı 552 (beş yüz elli iki)", "Sayı 553 (beş yüz elli üç)", "Sayı 554 (beş yüz elli dört)", "Sayı 555 (beş yüz elli beş)", "Sayı 556 (beş yüz elli altı)", "Sayı 557 (beş yüz elli yedi)", "Sayı 558 (beş yüz elli sekiz)", "Sayı 559 (beş yüz elli dokuz)", "Sayı 560 (beş yüz altmış)", "Sayı 561 (beş yüz altmış bir)", "Sayı 562 (beş yüz altmış iki)", "Sayı 563 (beş yüz altmış üç)", "Sayı 564 (beş yüz altmış dört)", "Sayı 565 (beş yüz altmış beş)", "Sayı 566 (beş yüz altmış altı)", "Sayı 567 (beş yüz altmış yedi)", "Sayı 568 (beş yüz altmış sekiz)", "Sayı 569 (beş yüz altmış dokuz)", "Sayı 570 (beş yüz yetmiş)", "Sayı 571 (beş yüz yetmiş bir)", "Sayı 572 (beş yüz yetmiş iki)", "Sayı 573 (beş yüz yetmiş üç)", "Sayı 574 (beş yüz yetmiş dört)", "Sayı 575 (beş yüz yetmiş beş)", "Sayı 576 (beş yüz yetmiş altı)", "Sayı 577 (beş yüz yetmiş yedi)", "Sayı 578 (beş yüz yetmiş sekiz)", "Sayı 579 (beş yüz yetmiş dokuz)", "Sayı 580 (beş yüz seksen)", "Sayı 581 (beş yüz seksen bir)", "Sayı 582 (beş yüz seksen iki)", "Sayı 583 (beş yüz seksen üç)", "Sayı 584 (beş yüz seksen dört)", "Sayı 585 (beş yüz seksen beş)", "Sayı 586 (beş yüz seksen altı)", "Sayı 587 (beş yüz seksen yedi)", "Sayı 588 (beş yüz seksen sekiz)", "Sayı 589 (beş yüz seksen dokuz)", "Sayı 590 (beş yüz doksan)", "Sayı 591 (beş yüz doksan bir)", "Sayı 592 (beş yüz doksan iki)", "Sayı 593 (beş yüz doksan üç)", "Sayı 594 (beş yüz doksan dört)", "Sayı 595 (beş yüz doksan beş)", "Sayı 596 (beş yüz doksan altı)", "Sayı 597 (beş yüz doksan yedi)", "Sayı 598 (beş yüz doksan sekiz)", "Sayı 599 (beş yüz doksan dokuz)", "Sayı 600 (altı yüz)", "Sayı 601 (altı yüz bir)", "Sayı 602 (altı yüz iki)", "Sayı 603 (altı yüz üç)", "Sayı 604 (altı yüz dört)", "Sayı 605 (altı yüz beş)", "Sayı 606 (altı yüz altı)", "Sayı 607 (altı yüz yedi)", "Sayı 608 (altı yüz sekiz)", "Sayı 609 (altı yüz dokuz)", "Sayı 610 (altı yüz on)", "Sayı 611 (altı yüz on bir)", "Sayı 612 (altı yüz on iki)", "Sayı 613 (altı yüz on üç)", "Sayı 614 (altı yüz on dört)", "Sayı 615 (altı yüz on beş)", "Sayı 616 (altı yüz on altı)", "Sayı 617 (altı yüz on yedi)", "Sayı 618 (altı yüz on sekiz)", "Sayı 619 (altı yüz on dokuz)", "Sayı 620 (altı yüz yirmi)", "Sayı 621 (altı yüz yirmi bir)", "Sayı 622 (altı yüz yirmi iki)", "Sayı 623 (altı yüz yirmi üç)", "Sayı 624 (altı yüz yirmi dört)", "Sayı 625 (altı yüz yirmi beş)", "Sayı 626 (altı yüz yirmi altı)", "Sayı 627 (altı yüz yirmi yedi)", "Sayı 628 (altı yüz yirmi sekiz)", "Sayı 629 (altı yüz yirmi dokuz)", "Sayı 630 (altı yüz otuz)", "Sayı 631 (altı yüz otuz bir)", "Sayı 632 (altı yüz otuz iki)", "Sayı 633 (altı yüz otuz üç)", "Sayı 634 (altı yüz otuz dört)", "Sayı 635 (altı yüz otuz beş)", "Sayı 636 (altı yüz otuz altı)", "Sayı 637 (altı yüz otuz yedi)", "Sayı 638 (altı yüz otuz sekiz)", "Sayı 639 (altı yüz otuz dokuz)", "Sayı 640 (altı yüz kırk)", "Sayı 641 (altı yüz kırk bir)", "Sayı 642 (altı yüz kırk iki)", "Sayı 643 (altı yüz kırk üç)", "Sayı 644 (altı yüz kırk dört)", "Sayı 645 (altı yüz kırk beş)", "Sayı 646 (altı yüz kırk altı)", "Sayı 647 (altı yüz kırk yedi)", "Sayı 648 (altı yüz kırk sekiz)", "Sayı 649 (altı yüz kırk dokuz)", "Sayı 650 (altı yüz elli)", "Sayı 651 (altı yüz elli bir)", "Sayı 652 (altı yüz elli iki)", "Sayı 653 (altı yüz elli üç)", "Sayı 654 (altı yüz elli dört)", "Sayı 655 (altı yüz elli beş)", "Sayı 656 (altı yüz elli altı)", "Sayı 657 (altı yüz elli yedi)", "Sayı 658 (altı yüz elli sekiz)", "Sayı 659 (altı yüz elli dokuz)", "Sayı 660 (altı yüz altmış)", "Sayı 661 (altı yüz altmış bir)", "Sayı 662 (altı yüz altmış iki)", "Sayı 663 (altı yüz altmış üç)", "Sayı 664 (altı yüz altmış dört)", "Sayı 665 (altı yüz altmış beş)", "Sayı 666 (altı yüz altmış altı)", "Sayı 667 (altı yüz altmış yedi)", "Sayı 668 (altı yüz altmış sekiz)", "Sayı 669 (altı yüz altmış dokuz)", "Sayı 670 (altı yüz yetmiş)", "Sayı 671 (altı yüz yetmiş bir)", "Sayı 672 (altı yüz yetmiş iki)", "Sayı 673 (altı yüz yetmiş üç)", "Sayı 674 (altı yüz yetmiş dört)", "Sayı 675 (altı yüz yetmiş beş)", "Sayı 676 (altı yüz yetmiş altı)", "Sayı 677 (altı yüz yetmiş yedi)", "Sayı 678 (altı yüz yetmiş sekiz)", "Sayı 679 (altı yüz yetmiş dokuz)", "Sayı 680 (altı yüz seksen)", "Sayı 681 (altı yüz seksen bir)", "Sayı 682 (altı yüz seksen iki)", "Sayı 683 (altı yüz seksen üç)", "Sayı 684 (altı yüz seksen dört)", "Sayı 685 (altı yüz seksen beş)", "Sayı 686 (altı yüz seksen altı)", "Sayı 687 (altı yüz seksen yedi)", "Sayı 688 (altı yüz seksen sekiz)", "Sayı 689 (altı yüz seksen dokuz)", "Sayı 690 (altı yüz doksan)", "Sayı 691 (altı yüz doksan bir)", "Sayı 692 (altı yüz doksan iki)", "Sayı 693 (altı yüz doksan üç)", "Sayı 694 (altı yüz doksan dört)", "Sayı 695 (altı yüz doksan beş)", "Sayı 696 (altı yüz doksan altı)", "Sayı 697 (altı yüz doksan yedi)", "Sayı 698 (altı yüz doksan sekiz)", "Sayı 699 (altı yüz doksan dokuz)", "Sayı 700 (yedi yüz)", "Sayı 701 (yedi yüz bir)", "Sayı 702 (yedi yüz iki)", "Sayı 703 (yedi yüz üç)", "Sayı 704 (yedi yüz dört)", "Sayı 705 (yedi yüz beş)", "Sayı 706 (yedi yüz altı)", "Sayı 707 (yedi yüz yedi)", "Sayı 708 (yedi yüz sekiz)", "Sayı 709 (yedi yüz dokuz)", "Sayı 710 (yedi yüz on)", "Sayı 711 (yedi yüz on bir)", "Sayı 712 (yedi yüz on iki)", "Sayı 713 (yedi yüz on üç)", "Sayı 714 (yedi yüz on dört)", "Sayı 715 (yedi yüz on beş)", "Sayı 716 (yedi yüz on altı)", "Sayı 717 (yedi yüz on yedi)", "Sayı 718 (yedi yüz on sekiz)", "Sayı 719 (yedi yüz on dokuz)", "Sayı 720 (yedi yüz yirmi)", "Sayı 721 (yedi yüz yirmi bir)", "Sayı 722 (yedi yüz yirmi iki)", "Sayı 723 (yedi yüz yirmi üç)", "Sayı 724 (yedi yüz yirmi dört)", "Sayı 725 (yedi yüz yirmi beş)", "Sayı 726 (yedi yüz yirmi altı)", "Sayı 727 (yedi yüz yirmi yedi)", "Sayı 728 (yedi yüz yirmi sekiz)", "Sayı 729 (yedi yüz yirmi dokuz)", "Sayı 730 (yedi yüz otuz)", "Sayı 731 (yedi yüz otuz bir)", "Sayı 732 (yedi yüz otuz iki)", "Sayı 733 (yedi yüz otuz üç)", "Sayı 734 (yedi yüz otuz dört)", "Sayı 735 (yedi yüz otuz beş)", "Sayı 736 (yedi yüz otuz altı)", "Sayı 737 (yedi yüz otuz yedi)", "Sayı 738 (yedi yüz otuz sekiz)", "Sayı 739 (yedi yüz otuz dokuz)", "Sayı 740 (yedi yüz kırk)", "Sayı 741 (yedi yüz kırk bir)", "Sayı 742 (yedi yüz kırk iki)", "Sayı 743 (yedi yüz kırk üç)", "Sayı 744 (yedi yüz kırk dört)", "Sayı 745 (yedi yüz kırk beş)", "Sayı 746 (yedi yüz kırk altı)", "Sayı 747 (yedi yüz kırk yedi)", "Sayı 748 (yedi yüz kırk sekiz)", "Sayı 749 (yedi yüz kırk dokuz)", "Sayı 750 (yedi yüz elli)", "Sayı 751 (yedi yüz elli bir)", "Sayı 752 (yedi yüz elli iki)", "Sayı 753 (yedi yüz elli üç)", "Sayı 754 (yedi yüz elli dört)", "Sayı 755 (yedi yüz elli beş)", "Sayı 756 (yedi yüz elli altı)", "Sayı 757 (yedi yüz elli yedi)", "Sayı 758 (yedi yüz elli sekiz)", "Sayı 759 (yedi yüz elli dokuz)", "Sayı 760 (yedi yüz altmış)", "Sayı 761 (yedi yüz altmış bir)", "Sayı 762 (yedi yüz altmış iki)", "Sayı 763 (yedi yüz altmış üç)", "Sayı 764 (yedi yüz altmış dört)", "Sayı 765 (yedi yüz altmış beş)", "Sayı 766 (yedi yüz altmış altı)", "Sayı 767 (yedi yüz altmış yedi)", "Sayı 768 (yedi yüz altmış sekiz)", "Sayı 769 (yedi yüz altmış dokuz)", "Sayı 770 (yedi yüz yetmiş)", "Sayı 771 (yedi yüz yetmiş bir)", "Sayı 772 (yedi yüz yetmiş iki)", "Sayı 773 (yedi yüz yetmiş üç)", "Sayı 774 (yedi yüz yetmiş dört)", "Sayı 775 (yedi yüz yetmiş beş)", "Sayı 776 (yedi yüz yetmiş altı)", "Sayı 777 (yedi yüz yetmiş yedi)", "Sayı 778 (yedi yüz yetmiş sekiz)", "Sayı 779 (yedi yüz yetmiş dokuz)", "Sayı 780 (yedi yüz seksen)", "Sayı 781 (yedi yüz seksen bir)", "Sayı 782 (yedi yüz seksen iki)", "Sayı 783 (yedi yüz seksen üç)", "Sayı 784 (yedi yüz seksen dört)", "Sayı 785 (yedi yüz seksen beş)", "Sayı 786 (yedi yüz seksen altı)", "Sayı 787 (yedi yüz seksen yedi)", "Sayı 788 (yedi yüz seksen sekiz)", "Sayı 789 (yedi yüz seksen dokuz)", "Sayı 790 (yedi yüz doksan)", "Sayı 791 (yedi yüz doksan bir)", "Sayı 792 (yedi yüz doksan iki)", "Sayı 793 (yedi yüz doksan üç)", "Sayı 794 (yedi yüz doksan dört)", "Sayı 795 (yedi yüz doksan beş)", "Sayı 796 (yedi yüz doksan altı)", "Sayı 797 (yedi yüz doksan yedi)", "Sayı 798 (yedi yüz doksan sekiz)", "Sayı 799 (yedi yüz doksan dokuz)", "Sayı 800 (sekiz yüz)", "Sayı 801 (sekiz yüz bir)", "Sayı 802 (sekiz yüz iki)", "Sayı 803 (sekiz yüz üç)", "Sayı 804 (sekiz yüz dört)", "Sayı 805 (sekiz yüz beş)", "Sayı 806 (sekiz yüz altı)", "Sayı 807 (sekiz yüz yedi)", "Sayı 808 (sekiz yüz sekiz)", "Sayı 809 (sekiz yüz dokuz)", "Sayı 810 (sekiz yüz on)", "Sayı 811 (sekiz yüz on bir)", "Sayı 812 (sekiz yüz on iki)", "Sayı 813 (sekiz yüz on üç)", "Sayı 814 (sekiz yüz on dört)", "Sayı 815 (sekiz yüz on beş)", "Sayı 816 (sekiz yüz on altı)", "Sayı 817 (sekiz yüz on yedi)", "Sayı 818 (sekiz yüz on sekiz)", "Sayı 819 (sekiz yüz on dokuz)", "Sayı 820 (sekiz yüz yirmi)", "Sayı 821 (sekiz yüz yirmi bir)", "Sayı 822 (sekiz yüz yirmi iki)", "Sayı 823 (sekiz yüz yirmi üç)", "Sayı 824 (sekiz yüz yirmi dört)", "Sayı 825 (sekiz yüz yirmi beş)", "Sayı 826 (sekiz yüz yirmi altı)", "Sayı 827 (sekiz yüz yirmi yedi)", "Sayı 828 (sekiz yüz yirmi sekiz)", "Sayı 829 (sekiz yüz yirmi dokuz)", "Sayı 830 (sekiz yüz otuz)", "Sayı 831 (sekiz yüz otuz bir)", "Sayı 832 (sekiz yüz otuz iki)", "Sayı 833 (sekiz yüz otuz üç)", "Sayı 834 (sekiz yüz otuz dört)", "Sayı 835 (sekiz yüz otuz beş)", "Sayı 836 (sekiz yüz otuz altı)", "Sayı 837 (sekiz yüz otuz yedi)", "Sayı 838 (sekiz yüz otuz sekiz)", "Sayı 839 (sekiz yüz otuz dokuz)", "Sayı 840 (sekiz yüz kırk)", "Sayı 841 (sekiz yüz kırk bir)", "Sayı 842 (sekiz yüz kırk iki)", "Sayı 843 (sekiz yüz kırk üç)", "Sayı 844 (sekiz yüz kırk dört)", "Sayı 845 (sekiz yüz kırk beş)", "Sayı 846 (sekiz yüz kırk altı)", "Sayı 847 (sekiz yüz kırk yedi)", "Sayı 848 (sekiz yüz kırk sekiz)", "Sayı 849 (sekiz yüz kırk dokuz)", "Sayı 850 (sekiz yüz elli)", "Sayı 851 (sekiz yüz elli bir)", "Sayı 852 (sekiz yüz elli iki)", "Sayı 853 (sekiz yüz elli üç)", "Sayı 854 (sekiz yüz elli dört)", "Sayı 855 (sekiz yüz elli beş)", "Sayı 856 (sekiz yüz elli altı)", "Sayı 857 (sekiz yüz elli yedi)", "Sayı 858 (sekiz yüz elli sekiz)", "Sayı 859 (sekiz yüz elli dokuz)", "Sayı 860 (sekiz yüz altmış)", "Sayı 861 (sekiz yüz altmış bir)", "Sayı 862 (sekiz yüz altmış iki)", "Sayı 863 (sekiz yüz altmış üç)", "Sayı 864 (sekiz yüz altmış dört)", "Sayı 865 (sekiz yüz altmış beş)", "Sayı 866 (sekiz yüz altmış altı)", "Sayı 867 (sekiz yüz altmış yedi)", "Sayı 868 (sekiz yüz altmış sekiz)", "Sayı 869 (sekiz yüz altmış dokuz)", "Sayı 870 (sekiz yüz yetmiş)", "Sayı 871 (sekiz yüz yetmiş bir)", "Sayı 872 (sekiz yüz yetmiş iki)", "Sayı 873 (sekiz yüz yetmiş üç)", "Sayı 874 (sekiz yüz yetmiş dört)", "Sayı 875 (sekiz yüz yetmiş beş)", "Sayı 876 (sekiz yüz yetmiş altı)", "Sayı 877 (sekiz yüz yetmiş yedi)", "Sayı 878 (sekiz yüz yetmiş sekiz)", "Sayı 879 (sekiz yüz yetmiş dokuz)", "Sayı 880 (sekiz yüz seksen)", "Sayı 881 (sekiz yüz seksen bir)", "Sayı 882 (sekiz yüz seksen iki)", "Sayı 883 (sekiz yüz seksen üç)", "Sayı 884 (sekiz yüz seksen dört)", "Sayı 885 (sekiz yüz seksen beş)", "Sayı 886 (sekiz yüz seksen altı)", "Sayı 887 (sekiz yüz seksen yedi)", "Sayı 888 (sekiz yüz seksen sekiz)", "Sayı 889 (sekiz yüz seksen dokuz)", "Sayı 890 (sekiz yüz doksan)", "Sayı 891 (sekiz yüz doksan bir)", "Sayı 892 (sekiz yüz doksan iki)", "Sayı 893 (sekiz yüz doksan üç)", "Sayı 894 (sekiz yüz doksan dört)", "Sayı 895 (sekiz yüz doksan beş)", "Sayı 896 (sekiz yüz doksan altı)", "Sayı 897 (sekiz yüz doksan yedi)", "Sayı 898 (sekiz yüz doksan sekiz)", "Sayı 899 (sekiz yüz doksan dokuz)", "Sayı 900 (dokuz yüz)", "Sayı 901 (dokuz yüz bir)", "Sayı 902 (dokuz yüz iki)", "Sayı 903 (dokuz yüz üç)", "Sayı 904 (dokuz yüz dört)", "Sayı 905 (dokuz yüz beş)", "Sayı 906 (dokuz yüz altı)", "Sayı 907 (dokuz yüz yedi)", "Sayı 908 (dokuz yüz sekiz)", "Sayı 909 (dokuz yüz dokuz)", "Sayı 910 (dokuz yüz on)", "Sayı 911 (dokuz yüz on bir)", "Sayı 912 (dokuz yüz on iki)", "Sayı 913 (dokuz yüz on üç)", "Sayı 914 (dokuz yüz on dört)", "Sayı 915 (dokuz yüz on beş)", "Sayı 916 (dokuz yüz on altı)", "Sayı 917 (dokuz yüz on yedi)", "Sayı 918 (dokuz yüz on sekiz)", "Sayı 919 (dokuz yüz on dokuz)", "Sayı 920 (dokuz yüz yirmi)", "Sayı 921 (dokuz yüz yirmi bir)", "Sayı 922 (dokuz yüz yirmi iki)", "Sayı 923 (dokuz yüz yirmi üç)", "Sayı 924 (dokuz yüz yirmi dört)", "Sayı 925 (dokuz yüz yirmi beş)", "Sayı 926 (dokuz yüz yirmi altı)", "Sayı 927 (dokuz yüz yirmi yedi)", "Sayı 928 (dokuz yüz yirmi sekiz)", "Sayı 929 (dokuz yüz yirmi dokuz)", "Sayı 930 (dokuz yüz otuz)", "Sayı 931 (dokuz yüz otuz bir)", "Sayı 932 (dokuz yüz otuz iki)", "Sayı 933 (dokuz yüz otuz üç)", "Sayı 934 (dokuz yüz otuz dört)", "Sayı 935 (dokuz yüz otuz beş)", "Sayı 936 (dokuz yüz otuz altı)", "Sayı 937 (dokuz yüz otuz yedi)", "Sayı 938 (dokuz yüz otuz sekiz)", "Sayı 939 (dokuz yüz otuz dokuz)", "Sayı 940 (dokuz yüz kırk)", "Sayı 941 (dokuz yüz kırk bir)", "Sayı 942 (dokuz yüz kırk iki)", "Sayı 943 (dokuz yüz kırk üç)", "Sayı 944 (dokuz yüz kırk dört)", "Sayı 945 (dokuz yüz kırk beş)", "Sayı 946 (dokuz yüz kırk altı)", "Sayı 947 (dokuz yüz kırk yedi)", "Sayı 948 (dokuz yüz kırk sekiz)", "Sayı 949 (dokuz yüz kırk dokuz)", "Sayı 950 (dokuz yüz elli)", "Sayı 951 (dokuz yüz elli bir)", "Sayı 952 (dokuz yüz elli iki)", "Sayı 953 (dokuz yüz elli üç)", "Sayı 954 (dokuz yüz elli dört)", "Sayı 955 (dokuz yüz elli beş)", "Sayı 956 (dokuz yüz elli altı)", "Sayı 957 (dokuz yüz elli yedi)", "Sayı 958 (dokuz yüz elli sekiz)", "Sayı 959 (dokuz yüz elli dokuz)", "Sayı 960 (dokuz yüz altmış)", "Sayı 961 (dokuz yüz altmış bir)", "Sayı 962 (dokuz yüz altmış iki)", "Sayı 963 (dokuz yüz altmış üç)", "Sayı 964 (dokuz yüz altmış dört)", "Sayı 965 (dokuz yüz altmış beş)", "Sayı 966 (dokuz yüz altmış altı)", "Sayı 967 (dokuz yüz altmış yedi)", "Sayı 968 (dokuz yüz altmış sekiz)", "Sayı 969 (dokuz yüz altmış dokuz)", "Sayı 970 (dokuz yüz yetmiş)", "Sayı 971 (dokuz yüz yetmiş bir)", "Sayı 972 (dokuz yüz yetmiş iki)", "Sayı 973 (dokuz yüz yetmiş üç)", "Sayı 974 (dokuz yüz yetmiş dört)", "Sayı 975 (dokuz yüz yetmiş beş)", "Sayı 976 (dokuz yüz yetmiş altı)", "Sayı 977 (dokuz yüz yetmiş yedi)", "Sayı 978 (dokuz yüz yetmiş sekiz)", "Sayı 979 (dokuz yüz yetmiş dokuz)", "Sayı 980 (dokuz yüz seksen)", "Sayı 981 (dokuz yüz seksen bir)", "Sayı 982 (dokuz yüz seksen iki)", "Sayı 983 (dokuz yüz seksen üç)", "Sayı 984 (dokuz yüz seksen dört)", "Sayı 985 (dokuz yüz seksen beş)", "Sayı 986 (dokuz yüz seksen altı)", "Sayı 987 (dokuz yüz seksen yedi)", "Sayı 988 (dokuz yüz seksen sekiz)", "Sayı 989 (dokuz yüz seksen dokuz)", "Sayı 990 (dokuz yüz doksan)", "Sayı 991 (dokuz yüz doksan bir)", "Sayı 992 (dokuz yüz doksan iki)", "Sayı 993 (dokuz yüz doksan üç)", "Sayı 994 (dokuz yüz doksan dört)", "Sayı 995 (dokuz yüz doksan beş)", "Sayı 996 (dokuz yüz doksan altı)", "Sayı 997 (dokuz yüz doksan yedi)", "Sayı 998 (dokuz yüz doksan sekiz)", "Sayı 999 (dokuz yüz doksan dokuz)", "Sayı 1000 (bin)"];
+if (allEntries.length !== translations.length) throw new Error("Pocket guide dataset mismatch");
+allEntries.forEach((entry,index)=>{entry.localized=translations[index];});
+const subLabels = {"Airport": "Havalimanı", "At the pharmacy": "Eczanede", "Beach & Diving": "Plaj ve dalış", "Bill & service": "Hesap ve servis", "Buying": "Alışveriş", "Check-in": "Giriş ve çıkış", "Clothes & Items": "Kıyafet ve eşyalar", "Colors & Sizes": "Renkler ve bedenler", "Days & Months": "Günler ve aylar", "Directions": "Yol tarifi", "Doctor": "Doktorda", "Everyday & Atlantis": "Günlük yaşam ve Atlantis", "Family & People": "Aile ve insanlar", "Feelings & States": "Duygular ve durumlar", "Finding a table": "Masa bulma", "Finding places": "Yer bulma", "Food & Drinks": "Yiyecek ve içecekler", "Food needs": "Beslenme ihtiyaçları", "Getting help": "Yardım alma", "Greetings": "Selamlaşma", "Hotel services": "Otel hizmetleri", "Locations": "Yerler", "Meeting people": "Tanışma", "Ordering food": "Yemek siparişi", "Polite words": "Nezaket ifadeleri", "Prices": "Fiyatlar", "Room requests": "Oda talepleri", "Sea & Safari": "Deniz ve safari", "Sea & Safari Trips": "Deniz ve safari turları", "Sun & heat": "Güneş ve sıcaklık", "Symptoms": "Belirtiler", "Taxi": "Taksi", "Time & Dates": "Saat ve tarihler", "Weather & Nature": "Hava durumu ve doğa", "Numbers 0–99": "Sayılar 0–99", "Numbers 100–499": "Sayılar 100–499", "Numbers 500–1,000": "Sayılar 500–1000"};
+function subLabel(s){return subLabels[s] || s;}
+const categoryData = [{"id": "all", "icon": "📚", "tr": "Tüm öğeler"}, {"id": "favorites", "icon": "⭐", "tr": "Favoriler"}, {"id": "basics", "icon": "👋", "tr": "Temel ifadeler, duygular ve Atlantis"}, {"id": "restaurant", "icon": "🍽️", "tr": "Yiyecek, içecek ve restoranlar"}, {"id": "hotel", "icon": "🏨", "tr": "Otel ve konaklama"}, {"id": "airport", "icon": "✈️", "tr": "Havalimanı ve uçuşlar"}, {"id": "transport", "icon": "🚕", "tr": "Taksi ve ulaşım"}, {"id": "shopping", "icon": "🛍️", "tr": "Alışveriş, renkler ve eşyalar"}, {"id": "beach", "icon": "🏖️", "tr": "Plaj, deniz, dalış ve safari"}, {"id": "health", "icon": "🩺", "tr": "Sağlık ve doktor"}, {"id": "pharmacy", "icon": "💊", "tr": "Eczane"}, {"id": "sun", "icon": "☀️", "tr": "Güneş, hava durumu ve doğa"}, {"id": "places", "icon": "📍", "tr": "Yerler, şehirler ve yol tarifi"}, {"id": "social", "icon": "💬", "tr": "İnsanlar, aile ve sohbet"}, {"id": "problems", "icon": "🆘", "tr": "Sorunlar ve acil durumlar"}, {"id": "numbers", "icon": "🔢", "tr": "Sayılar (0–1000), saat ve günler"}];
+const ui = {"tr": {"heroTag": "ATLANTIS TOURS AND EXPERIENCES · SEYAHAT REHBERİ", "heroTitle": "Biraz Mısır Arapçası konuşun. Çok daha fazlasını yaşayın.", "heroDesc": "Atlantis cep rehberi: Türkçe çevirileriyle Mısır Arapçasında 399 kelime ve ifade ve 1001 sayı.", "pill1": "🇪🇬 1400 kelime, ifade ve sayı", "pill2": "🔊 Dinle ve öğren", "pill3": "🌊 Atlantis Tours & Experiences", "searchTitle": "Ne söylemek istiyorsunuz?", "searchPlaceholder": "Türkçe, Arapça, İngilizce, telaffuz veya sayı ile ara…", "searchHint": "Örnek: Otel nerede? · Doktor · Şnorkel · 350", "searchBtn": "Ara", "clearBtn": "Temizle", "atlantisBannerTitle": "ATLANTIS TOURS AND EXPERIENCES · HURGHADA", "atlantisBannerDesc": "Turlar, transfer, dalış, şnorkel veya safari konusunda yardıma mı ihtiyacınız var? Atlantis'e WhatsApp'tan yazın.", "bannerWaBtn": "💬 WhatsApp Atlantis", "bannerSiteBtn": "Atlantis web sitesi ↗", "categoriesTitle": "Rehberi keşfet", "categoriesDesc": "Bir konu veya seyahat durumu seçin.", "phrasesTitle": "Yararlı Mısır Arapçası kelimeleri ve ifadeleri", "phrasesDesc": "Arapça, telaffuz ve çeviri.", "allSub": "Tüm konular", "listen": "🔊 Dinle", "copy": "Arapçayı kopyala", "saveFav": "☆ Kaydet", "savedFav": "★ Kaydedildi", "copied": "Arapça metin kopyalandı!", "savedToast": "Favorilere eklendi", "removedToast": "Favorilerden kaldırıldı", "noAudio": "Bu cihazda Arapça ses bulunmuyor.", "noResults": "Sonuç bulunamadı. Başka bir kelime deneyin.", "itemsLabel": "öğe", "loadMore": "Daha fazla göster", "emergencyTitle": "Mısır'da acil durum numaraları", "emergencyDesc": "Seyahatiniz sırasında bu numaraları yakınınızda tutun.", "emergencyWarning": "Önemli kişiler ve numaralar", "ambLabel": "Ambulans", "polLabel": "Polis", "fireLabel": "İtfaiye", "touristLabel": "Turist polisi", "emergencyNote": "Acil tehlikede ilgili acil servisi arayın. Turlar konusunda Atlantis'e WhatsApp'tan yazın.", "tipsTitle": "Seyahat ipuçları", "tipsDesc": "Yola çıkmadan önce bilmeniz gerekenler.", "simTitle": "📱 SIM kart ve internet", "sunTitle": "☀️ Güneş, sıcaklık ve plaj", "moneyTitle": "💵 Para ve alışveriş", "respectTitle": "🤝 Yerel kültür", "checkTitle": "Yola çıkmadan önce kontrol listesi", "checkDesc": "Yola çıkmadan önce her şeyi kontrol edin.", "offlineTitle": "Atlantis · Rehberini yanında taşı", "offlineDesc": "Rehberi yükleyin veya Atlantis'e WhatsApp'tan yazın (+20 155 774 5501).", "topBtn": "Yukarı ↑", "footerText": "Atlantis Tours and Experiences ile Mısır'ı ve insanlarını keşfedin.", "installBtn": "Rehberi yükle", "floatWaText": "Atlantis WhatsApp", "waMsg": "Merhaba Atlantis Tours and Experiences! Mısır Arapçası rehberinizi kullanıyorum ve yardıma ihtiyacım var.", "simList": ["Veri miktarını ve geçerlilik süresini sorun.", "Yerel SIM alırken pasaportunuzu hazır bulundurun.", "Otel adresini ve Atlantis iletişim bilgilerini çevrimdışı kaydedin."], "sunList": ["Özellikle açık havada düzenli su için.", "Güneş kremi, güneş gözlüğü ve şapka kullanın.", "Plaj ve deniz güvenlik kurallarına uyun."], "moneyList": ["Bir alışveriş veya hizmeti onaylamadan önce fiyatı sorun.", "Küçük kupürlü Mısır parası taşıyın.", "Ayrılmadan önce para üstünüzü kontrol edin."], "respectList": ["Gülümseyerek nazikçe selam verin.", "İnsanların fotoğrafını çekmeden önce izin isteyin.", "Dini yerlerde uygun şekilde giyinin."], "checks": ["Şarj edilmiş telefon ve powerbank", "Kayıtlı otel adresi", "Su, güneş kremi ve gözlük", "Nakit ve ödeme kartı", "Belgeler ve gerekli ilaçlar", "Atlantis tur ve transfer detayları onaylandı"]}};
+function readStorage(key,otherwise){try{return JSON.parse(localStorage.getItem(key)) ?? otherwise;}catch(_){return otherwise;}}
+function writeStorage(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(_){}}
+let currentLang = "tr";
+let selectedCategory = "all";
+let selectedSub = "ALL";
+let searchQuery = "";
+let visibleLimit = 120;
+let favorites = new Set(readStorage("atlantis_ar_favs",[]));
+
+function showToast(msg) {
+ const toast = document.getElementById("toast");
+ toast.textContent = msg;
+ toast.classList.add("show");
+ clearTimeout(showToast._t);
+ showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function updateWhatsAppLinks(lang) {
+ const t = ui[lang] || ui[currentLang];
+ const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.waMsg)}`;
+ ["headerWaBtn","bannerWaBtn","offlineWaBtn","floatWaBtn"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.href = url;
+ });
+ const floatText = document.getElementById("floatWaText");
+ if (floatText) floatText.textContent = t.floatWaText;
+ const bannerWa = document.getElementById("bannerWaBtn");
+ if (bannerWa) bannerWa.textContent = t.bannerWaBtn;
+ const headerWa = document.getElementById("headerWaBtn");
+ if (headerWa) headerWa.textContent = t.bannerWaBtn;
+ const offlineWa = document.getElementById("offlineWaBtn");
+ if (offlineWa) offlineWa.textContent = t.bannerWaBtn;
+}
+
+function setLanguage(lang) {
+ currentLang = lang;
+ document.documentElement.lang = lang;
+
+
+
+ const t = ui[lang];
+ document.getElementById("heroTag").textContent = t.heroTag;
+ document.getElementById("heroTitle").textContent = t.heroTitle;
+ document.getElementById("heroDesc").textContent = t.heroDesc;
+ document.getElementById("pill1").textContent = t.pill1;
+ document.getElementById("pill2").textContent = t.pill2;
+ document.getElementById("pill3").textContent = t.pill3;
+ document.getElementById("searchTitle").textContent = t.searchTitle;
+ document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+ document.getElementById("searchHint").textContent = t.searchHint;
+ document.getElementById("searchBtn").textContent = t.searchBtn;
+ document.getElementById("clearBtn").textContent = t.clearBtn;
+ document.getElementById("atlantisBannerTitle").textContent = t.atlantisBannerTitle;
+ document.getElementById("atlantisBannerDesc").textContent = t.atlantisBannerDesc;
+ document.getElementById("bannerSiteBtn").textContent = t.bannerSiteBtn;
+ document.getElementById("categoriesTitle").textContent = t.categoriesTitle;
+ document.getElementById("categoriesDesc").textContent = t.categoriesDesc;
+ document.getElementById("phrasesTitle").textContent = t.phrasesTitle;
+ document.getElementById("phrasesDesc").textContent = t.phrasesDesc;
+ document.getElementById("emergencyTitle").textContent = t.emergencyTitle;
+ document.getElementById("emergencyDesc").textContent = t.emergencyDesc;
+ document.getElementById("emergencyWarning").textContent = t.emergencyWarning;
+ document.getElementById("ambLabel").textContent = t.ambLabel;
+ document.getElementById("polLabel").textContent = t.polLabel;
+ document.getElementById("fireLabel").textContent = t.fireLabel;
+ document.getElementById("touristLabel").textContent = t.touristLabel;
+ document.getElementById("emergencyNote").textContent = t.emergencyNote;
+ document.getElementById("tipsTitle").textContent = t.tipsTitle;
+ document.getElementById("tipsDesc").textContent = t.tipsDesc;
+ document.getElementById("simTitle").textContent = t.simTitle;
+ document.getElementById("sunTitle").textContent = t.sunTitle;
+ document.getElementById("moneyTitle").textContent = t.moneyTitle;
+ document.getElementById("respectTitle").textContent = t.respectTitle;
+ document.getElementById("checkTitle").textContent = t.checkTitle;
+ document.getElementById("checkDesc").textContent = t.checkDesc;
+ document.getElementById("offlineTitle").textContent = t.offlineTitle;
+ document.getElementById("offlineDesc").textContent = t.offlineDesc;
+ document.getElementById("topBtn").textContent = t.topBtn;
+ document.getElementById("footerText").textContent = t.footerText;
+ document.getElementById("installBtn").textContent = t.installBtn;
+
+ renderList("simList", t.simList);
+ renderList("sunList", t.sunList);
+ renderList("moneyList", t.moneyList);
+ renderList("respectList", t.respectList);
+
+ t.checks.forEach((txt, i) => {
+  const el = document.getElementById(`check${i + 1}`);
+  if (el) el.textContent = txt;
+ });
+
+ updateWhatsAppLinks(lang);
+ renderCategories();
+ renderSubnav();
+ renderPhrases();
+}
+
+function renderList(id, items) {
+ const ul = document.getElementById(id);
+ ul.innerHTML = items.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+}
+
+function getCategoryCount(catId) {
+ if (catId === "all") return allEntries.length;
+ if (catId === "favorites") return favorites.size;
+ return allEntries.filter(e => e.cat === catId).length;
+}
+
+function renderCategories() {
+ const grid = document.getElementById("categoryGrid");
+ document.getElementById("categoryCount").textContent = `${allEntries.length.toLocaleString()} ${ui[currentLang].itemsLabel}`;
+
+ grid.innerHTML = categoryData.map(c => {
+  const cnt = getCategoryCount(c.id);
+  const active = selectedCategory === c.id ? "selected" : "";
+  return `
+   <button class="category ${active}" onclick="selectCategory('${c.id}')">
+    <span class="cat-icon">${c.icon}</span>
+    <span class="cat-name">${escapeHtml(c[currentLang])}</span>
+    <span class="cat-count">${cnt} ${ui[currentLang].itemsLabel}</span>
+   </button>
+  `;
+ }).join("");
+}
+
+function selectCategory(catId) {
+ selectedCategory = catId;
+ selectedSub = "ALL";
+ visibleLimit = 120;
+ renderCategories();
+ renderSubnav();
+ renderPhrases();
+}
+
+function getFilteredByCategoryAndSearch(ignoreSub = false) {
+ const normalize = s => String(s).toLocaleLowerCase(currentLang).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/ı/g,"i");
+ const q = normalize(searchQuery.trim());
+ return allEntries.filter(item => {
+  if (selectedCategory === "favorites" && !favorites.has(item.id)) return false;
+  if (selectedCategory !== "all" && selectedCategory !== "favorites" && item.cat !== selectedCategory) return false;
+  if (!ignoreSub && selectedSub !== "ALL" && item.sub !== selectedSub) return false;
+  if (!q) return true;
+  return (
+   normalize(item.ar).includes(q) ||
+   normalize(item.pron).includes(q) ||
+   normalize(item.localized).includes(q) ||
+   normalize(item.en).includes(q) ||
+   normalize(item.de).includes(q) ||
+   normalize(item.sub).includes(q) || normalize(subLabel(item.sub)).includes(q) ||
+   normalize(item.tags).includes(q)
+  );
+ });
+}
+
+function renderSubnav() {
+ const subnav = document.getElementById("subnav");
+ const pool = getFilteredByCategoryAndSearch(true);
+ const subs = [...new Set(pool.map(item => item.sub))];
+
+ if (subs.length <= 1) {
+  subnav.innerHTML = "";
+  return;
+ }
+
+ const allBtn = `<button class="${selectedSub === "ALL" ? "active" : ""}" onclick="selectSub('ALL')">${escapeHtml(ui[currentLang].allSub)} (${pool.length})</button>`;
+ const subBtns = subs.map(s => {
+  const c = pool.filter(x => x.sub === s).length;
+  return `<button class="${selectedSub === s ? "active" : ""}" onclick="selectSub('${escapeJs(s)}')">${escapeHtml(subLabel(s))} (${c})</button>`;
+ }).join("");
+
+ subnav.innerHTML = allBtn + subBtns;
+}
+
+function selectSub(sub) {
+ selectedSub = sub;
+ visibleLimit = 120;
+ renderSubnav();
+ renderPhrases();
+}
+
+function loadMoreItems() {
+ visibleLimit += 120;
+ renderPhrases();
+}
+
+function renderPhrases() {
+ const listEl = document.getElementById("phraseList");
+ const countEl = document.getElementById("phraseCount");
+ const loadMoreWrap = document.getElementById("loadMoreWrap");
+ const filtered = getFilteredByCategoryAndSearch(false);
+ const t = ui[currentLang];
+
+ countEl.textContent = `${filtered.length.toLocaleString()} ${t.itemsLabel}`;
+
+ if (!filtered.length) {
+  listEl.innerHTML = `<div class="empty">${escapeHtml(t.noResults)}</div>`;
+  loadMoreWrap.innerHTML = "";
+  return;
+ }
+
+ const visible = filtered.slice(0, visibleLimit);
+
+ listEl.innerHTML = visible.map(item => {
+  const isFav = favorites.has(item.id);
+  const primaryTrans = item.localized;
+  const secondaryTrans = item.en;
+  const primaryLabel = "TR";
+  const secondaryLabel = "EN";
+
+  return `
+   <article class="phrase-card">
+    <div>
+     <div class="phrase-group">${escapeHtml(subLabel(item.sub))}</div>
+     <div class="arabic">${escapeHtml(item.ar)}</div>
+     <div class="pron">${escapeHtml(item.pron)}</div>
+     <div class="translation"><b>${primaryLabel}:</b> ${escapeHtml(primaryTrans)}</div>
+     <div class="translation"><b>${secondaryLabel}:</b> ${escapeHtml(secondaryTrans)}</div>
+    </div>
+    <div class="card-actions">
+     <button class="small-btn" onclick="speakArabic('${escapeHtml(escapeJs(item.ar))}')">${escapeHtml(t.listen)}</button>
+     <button class="small-btn" onclick="copyArabic('${escapeHtml(escapeJs(item.ar))}')">${escapeHtml(t.copy)}</button>
+     <button class="small-btn ${isFav ? "fav-active" : ""}" onclick="toggleFav(${item.id})">${isFav ? escapeHtml(t.savedFav) : escapeHtml(t.saveFav)}</button>
+    </div>
+   </article>
+  `;
+ }).join("");
+
+ if (filtered.length > visibleLimit) {
+  const remaining = filtered.length - visibleLimit;
+  loadMoreWrap.innerHTML = `<button class="btn btn-gold" onclick="loadMoreItems()">${escapeHtml(t.loadMore)} (${remaining.toLocaleString()})</button>`;
+ } else {
+  loadMoreWrap.innerHTML = "";
+ }
+}
+
+function searchPhrases() {
+ searchQuery = document.getElementById("searchInput").value;
+ selectedSub = "ALL";
+ visibleLimit = 120;
+ renderSubnav();
+ renderPhrases();
+}
+
+function clearSearch() {
+ document.getElementById("searchInput").value = "";
+ searchQuery = "";
+ selectedSub = "ALL";
+ visibleLimit = 120;
+ renderSubnav();
+ renderPhrases();
+}
+
+function speakArabic(text) {
+ if (!("speechSynthesis" in window)) {
+  showToast(ui[currentLang].noAudio);
+  return;
+ }
+ window.speechSynthesis.cancel();
+ const utter = new SpeechSynthesisUtterance(text);
+ const voices = window.speechSynthesis.getVoices();
+ const arVoice = voices.find(v => /ar(-|_|$)/i.test(v.lang));
+ if (arVoice) {
+  utter.voice = arVoice;
+  utter.lang = arVoice.lang;
+ } else {
+  utter.lang = "ar-EG";
+ }
+ utter.rate = 0.92;
+ window.speechSynthesis.speak(utter);
+}
+
+function copyArabic(text) {
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+  navigator.clipboard.writeText(text).then(() => showToast(ui[currentLang].copied)).catch(() => fallbackCopy(text));
+ } else {
+  fallbackCopy(text);
+ }
+}
+
+function fallbackCopy(text) {
+ const ta = document.createElement("textarea");
+ ta.value = text;
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand("copy");
+ document.body.removeChild(ta);
+ showToast(ui[currentLang].copied);
+}
+
+function toggleFav(id) {
+ if (favorites.has(id)) {
+  favorites.delete(id);
+  showToast(ui[currentLang].removedToast);
+ } else {
+  favorites.add(id);
+  showToast(ui[currentLang].savedToast);
+ }
+ writeStorage("atlantis_ar_favs",[...favorites]);
+ renderCategories();
+ renderPhrases();
+}
+
+function escapeHtml(str) {
+ return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function escapeJs(str) {
+ return String(str)
+  .replace(/\\/g, "\\\\")
+  .replace(/'/g, "\\'")
+  .replace(/\n/g, " ");
+}
+
+/* =========================================================
+   6. CHECKLIST & PWA HOOKS
+   ========================================================= */
+const savedChecks = readStorage("atlantis_ar_checks",{});
+document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
+ const key = cb.dataset.check;
+ if (savedChecks[key]) cb.checked = true;
+ cb.addEventListener("change", () => {
+  savedChecks[key] = cb.checked;
+  writeStorage("atlantis_ar_checks",savedChecks);
+ });
+});
+
+document.getElementById("searchInput").addEventListener("input", () => {
+ searchQuery = document.getElementById("searchInput").value;
+ selectedSub = "ALL";
+ visibleLimit = 120;
+ renderSubnav();
+ renderPhrases();
+});
+
+let deferredPrompt = null;
+const installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", e => {
+ e.preventDefault();
+ deferredPrompt = e;
+ installBtn.hidden = false;
+});
+installBtn.addEventListener("click", async () => {
+ if (!deferredPrompt) return;
+ deferredPrompt.prompt();
+ await deferredPrompt.userChoice;
+ deferredPrompt = null;
+ installBtn.hidden = true;
+});
+
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("../../service-worker.js").catch(console.warn));
+setLanguage("tr");
+</script>
+</body>
+</html>
