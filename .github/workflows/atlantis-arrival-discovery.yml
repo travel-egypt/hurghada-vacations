@@ -1,0 +1,560 @@
+name: Atlantis Arrival Discovery
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  discovery:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Prepare HTML tools
+        run: python3 -m pip install lxml
+      - name: Build and validate twenty multilingual arrival guides
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/atlantis-arrival"
+          mkdir -p "$WORK"
+          cat > "$WORK/ui.tsv" <<'ATL_ARRIVAL_0_EOF'
+          lang|home|guide|brandTag|checklist|checkHelp|done|reset|saveError|faq|sources|reviewed|rules|contact|book|prices|pocket|wallet|navigator|related|choose|choiceHelp|transfer|arrivalOpen|phoneOpen|cardDesc
+          en|Home|Hurghada Guide|ATLANTIS · TRAVEL ESSENTIALS|My travel checklist|Tick items as you prepare. Progress stays in this browser.|Completed|Reset checklist|Local storage unavailable; progress may not survive reload.|Frequently asked questions|Official sources|Information reviewed|Rules and services can change. Always confirm requirements with the relevant authority before travelling.|WhatsApp Atlantis|Booking enquiry|Price Guide|Pocket Guide|Travel Wallet|Stay Navigator|More useful guides|Which connection will you use?|Choose your situation for a quick answer. All guidance is also available below.|Airport & private transfers|Airport arrival guide|SIM, eSIM and phone registration|Prepare for arrival, airport transfers, visas, mobile internet and device registration in Egypt.
+          de|Startseite|Hurghada-Reiseführer|ATLANTIS · REISEWISSEN|Meine Reisecheckliste|Hake erledigte Punkte ab. Der Fortschritt bleibt in diesem Browser.|Erledigt|Checkliste zurücksetzen|Lokaler Speicher nicht verfügbar; der Fortschritt kann verloren gehen.|Häufig gestellte Fragen|Offizielle Quellen|Information geprüft|Regeln und Leistungen können sich ändern. Bestätige Anforderungen vor der Reise bei den zuständigen Behörden.|WhatsApp Atlantis|Buchungsanfrage|Preisführer|Sprachführer|Reisekasse|Urlaubsnavigator|Weitere hilfreiche Ratgeber|Welche Verbindung nutzt du?|Wähle deine Situation für eine schnelle Antwort. Alle Hinweise stehen auch weiter unten.|Flughafen- und Privattransfers|Reiseführer zur Flughafenankunft|SIM, eSIM und Handyregistrierung|Bereite dich auf die Ankunft, Flughafentransfers, Visa, mobiles Internet und die Handyregistrierung in Ägypten vor.
+          ru|Главная|Путеводитель по Хургаде|ATLANTIS · ПОЛЕЗНО В ПУТИ|Мой список подготовки|Отмечайте выполненные пункты. Прогресс сохраняется в браузере.|Выполнено|Сбросить список|Хранилище недоступно; прогресс может исчезнуть после перезагрузки.|Частые вопросы|Официальные источники|Информация проверена|Правила и услуги могут измениться. Перед поездкой уточняйте требования у компетентных органов.|WhatsApp Atlantis|Запрос бронирования|Справочник цен|Разговорник|Кошелёк путешественника|Навигатор туриста|Другие полезные путеводители|Какой связью вы будете пользоваться?|Выберите ситуацию для быстрого ответа. Все сведения также приведены ниже.|Аэропорт и индивидуальные трансферы|Путеводитель по прибытию в аэропорт|SIM, eSIM и регистрация телефона|Подготовьтесь к прилёту, трансферу, визе, мобильному интернету и регистрации телефона в Египте.
+          fr|Accueil|Guide de Hurghada|ATLANTIS · ESSENTIELS DU VOYAGE|Ma liste de préparation|Cochez les étapes terminées. La progression reste dans ce navigateur.|Terminé|Réinitialiser la liste|Stockage local indisponible ; la progression peut être perdue.|Questions fréquentes|Sources officielles|Informations vérifiées|Les règles et services peuvent changer. Confirmez les exigences avec les autorités compétentes avant le voyage.|WhatsApp Atlantis|Demande de réservation|Guide des prix|Guide de poche|Portefeuille de voyage|Navigateur de séjour|Autres guides utiles|Quelle connexion utiliserez-vous ?|Choisissez votre situation pour une réponse rapide. Tous les conseils figurent aussi ci-dessous.|Transferts aéroport et privés|Guide d’arrivée à l’aéroport|SIM, eSIM et enregistrement du téléphone|Préparez votre arrivée, les transferts, le visa, internet mobile et l’enregistrement du téléphone en Égypte.
+          pl|Strona główna|Przewodnik po Hurghadzie|ATLANTIS · NIEZBĘDNIK W PODRÓŻY|Moja lista przygotowań|Zaznaczaj wykonane zadania. Postęp pozostaje w tej przeglądarce.|Ukończono|Wyzeruj listę|Pamięć lokalna niedostępna; postęp może zniknąć po odświeżeniu.|Częste pytania|Źródła oficjalne|Informacje sprawdzone|Zasady i usługi mogą się zmieniać. Przed podróżą potwierdź wymagania u właściwych organów.|WhatsApp Atlantis|Zapytanie o rezerwację|Przewodnik cenowy|Rozmówki|Portfel podróżnika|Nawigator pobytu|Inne przydatne przewodniki|Jakiego połączenia użyjesz?|Wybierz swoją sytuację, aby uzyskać szybką odpowiedź. Wszystkie informacje są też poniżej.|Transfery lotniskowe i prywatne|Przewodnik po przylocie|SIM, eSIM i rejestracja telefonu|Przygotuj się na przylot, transfer, wizę, internet mobilny i rejestrację telefonu w Egipcie.
+          it|Pagina iniziale|Guida di Hurghada|ATLANTIS · ESSENZIALI DI VIAGGIO|La mia lista di viaggio|Spunta i passaggi completati. I progressi restano in questo browser.|Completato|Azzera la lista|Memoria locale non disponibile; i progressi potrebbero andare persi.|Domande frequenti|Fonti ufficiali|Informazioni verificate|Regole e servizi possono cambiare. Prima di partire, conferma i requisiti con le autorità competenti.|WhatsApp Atlantis|Richiesta di prenotazione|Guida ai prezzi|Frasario|Portafoglio di viaggio|Navigatore del soggiorno|Altre guide utili|Quale connessione userai?|Scegli la tua situazione per una risposta rapida. Tutte le indicazioni sono anche qui sotto.|Transfer aeroportuali e privati|Guida all’arrivo in aeroporto|SIM, eSIM e registrazione del telefono|Preparati all’arrivo, ai transfer, al visto, a internet mobile e alla registrazione del telefono in Egitto.
+          es|Inicio|Guía de Hurghada|ATLANTIS · ESENCIALES DEL VIAJE|Mi lista de preparación|Marca los pasos realizados. El progreso queda en este navegador.|Completado|Restablecer lista|Almacenamiento local no disponible; el progreso podría perderse.|Preguntas frecuentes|Fuentes oficiales|Información revisada|Las normas y los servicios pueden cambiar. Confirma los requisitos con las autoridades competentes antes de viajar.|WhatsApp Atlantis|Solicitud de reserva|Guía de precios|Guía de frases|Cartera de viaje|Navegador de estancia|Más guías útiles|¿Qué conexión utilizarás?|Elige tu situación para una respuesta rápida. Todos los consejos aparecen también abajo.|Traslados privados y de aeropuerto|Guía de llegada al aeropuerto|SIM, eSIM y registro del móvil|Prepara tu llegada, traslados, visado, internet móvil y registro del teléfono en Egipto.
+          ar|الرئيسية|دليل الغردقة|أتلانتس · أساسيات السفر|قائمة تجهيزاتي|علّم على الخطوات التي أنجزتها. يتم حفظ تقدمك في هذا المتصفح.|تم الإنجاز|إعادة ضبط القائمة|التخزين المحلي غير متاح؛ قد تفقد تقدمك.|الأسئلة الشائعة|المصادر الرسمية|تاريخ مراجعة المعلومات|قد تتغير القواعد والخدمات. تأكد من المتطلبات لدى الجهة المختصة قبل السفر.|واتساب أتلانتس|استفسار حجز|دليل الأسعار|دليل المحادثة|محفظة السفر|دليل التنقلات|أدلة أخرى مفيدة|ما نوع الاتصال الذي ستستخدمه؟|اختر حالتك للحصول على إجابة سريعة. كل المعلومات متاحة أيضًا بالأسفل.|انتقالات المطار والخاصة|دليل الوصول للمطار|شرائح SIM وeSIM وتسجيل الموبايل|جهّز وصولك وانتقالات المطار والتأشيرة والإنترنت وتسجيل الموبايل في مصر.
+          cs|Domů|Průvodce Hurghadou|ATLANTIS · CESTOVNÍ ZÁKLADY|Můj cestovní seznam|Odškrtávejte hotové kroky. Postup zůstává v tomto prohlížeči.|Hotovo|Obnovit seznam|Místní úložiště není dostupné; postup může zmizet.|Časté otázky|Oficiální zdroje|Informace ověřeny|Pravidla a služby se mohou změnit. Před cestou si ověřte požadavky u příslušných úřadů.|WhatsApp Atlantis|Poptávka rezervace|Průvodce cenami|Konverzační průvodce|Cestovní peněženka|Navigátor pobytu|Další užitečné průvodce|Jaké připojení použijete?|Vyberte svou situaci pro rychlou odpověď. Všechny informace jsou také níže.|Letištní a soukromé transfery|Průvodce příletem na letiště|SIM, eSIM a registrace telefonu|Připravte se na přílet, transfer, vízum, mobilní internet a registraci telefonu v Egyptě.
+          tr|Ana sayfa|Hurgada rehberi|ATLANTIS · SEYAHATİN TEMELLERİ|Seyahat kontrol listem|Tamamladığınız adımları işaretleyin. İlerleme bu tarayıcıda kalır.|Tamamlandı|Listeyi sıfırla|Yerel depolama kullanılamıyor; ilerleme kaybolabilir.|Sık sorulan sorular|Resmî kaynaklar|Bilgiler kontrol edildi|Kurallar ve hizmetler değişebilir. Seyahatten önce ilgili makamlarla şartları doğrulayın.|WhatsApp Atlantis|Rezervasyon talebi|Fiyat rehberi|Konuşma rehberi|Seyahat cüzdanı|Konaklama navigatörü|Diğer yararlı rehberler|Hangi bağlantıyı kullanacaksınız?|Hızlı yanıt için durumunuzu seçin. Bilgilerin tamamı aşağıda da yer alır.|Havalimanı ve özel transferler|Havalimanına varış rehberi|SIM, eSIM ve telefon kaydı|Mısır’a varış, transfer, vize, mobil internet ve telefon kaydı için hazırlanın.
+          ATL_ARRIVAL_0_EOF
+          cat > "$WORK/airport.tsv" <<'ATL_ARRIVAL_1_EOF'
+          lang|title|intro|beforeH|beforeP|landH|landP|transferH|transferP|firstH|firstP|q1|a1|q2|a2|q3|a3|q4|a4|q5|a5|c1|c2|c3|c4|c5
+          en|Hurghada Airport Arrival: Visa, Transfers and Your First Day|An arrival guide for international travellers landing at Hurghada (HRG): prepare documents, find your transfer and get to your hotel with fewer surprises.|Before you fly: passport and entry documents|Entry requirements depend on nationality, passport type and the purpose of your visit. The official Egyptian e-Visa portal lists eligible applicants and a passport validity requirement of at least 6 months from arrival for its process. Check your own requirements with the official portal, your Egyptian embassy or airline. If you obtain an e-Visa, take its printed copy and hotel booking details.|What happens after landing?|Follow airport signs and staff instructions for immigration, baggage reclaim and customs as applicable to your flight. Keep your travel documents and hotel confirmation handy. If a bag is missing or damaged, report it to your airline or its baggage service before leaving the reclaim area and keep the reference.|From Hurghada Airport to your hotel|Confirm your arrival terminal, flight number, hotel name and meeting arrangements with your transfer provider before departure. If requesting a transfer, ask for the total amount, currency, passenger and luggage capacity, and whether waiting time is included. Do not rely on a promised journey time: traffic, terminal and resort location matter.|Your first day without mobile data|Save your hotel details and transfer contact before flying. Download the Pocket Guide and Travel Wallet while connected, and save an offline taxi card in Stay Navigator. Maps and live directions may need connectivity. Carry some Egyptian pounds for small purchases and check the price before paying.|Do I need a visa for Hurghada?|It depends on your nationality and travel document. Use the official Egyptian e-Visa FAQ to check eligibility, requirements and the available visa types. A visa does not guarantee admission; border authorities decide.|Where should I meet my driver?|Ask the provider to confirm the meeting point for your actual terminal and flight. Keep the confirmation accessible offline; if your flight changes, inform the provider when possible.|How much should the airport taxi cost?|The price depends on your destination, vehicle, time and provider. Use the local transport price guide as a reference, and agree on the actual total and currency before departure.|What if I cannot access the internet?|Keep the hotel address, booking reference and provider contact in a screenshot or saved note. The Atlantis wallet and guides can be saved in advance; live maps and messages still need a connection.|What if my luggage does not arrive?|Locate your airline’s baggage service in the reclaim area, report the issue, keep the baggage tags and request a case reference before leaving.|Check passport and entry requirements|Save visa and hotel documents|Confirm flight, transfer and pickup details|Choose mobile internet for Egypt|Save offline travel tools and hotel contact
+          de|Ankunft am Flughafen Hurghada: Visum, Transfer und erster Tag|Ein Ankunftsratgeber für internationale Reisende in Hurghada (HRG): Unterlagen vorbereiten, Transfer finden und entspannt zum Hotel gelangen.|Vor dem Flug: Reisepass und Einreiseunterlagen|Die Einreisebedingungen hängen von Nationalität, Passart und Reisezweck ab. Das offizielle ägyptische E-Visum-Portal nennt berechtigte Antragsteller und für dieses Verfahren eine Passgültigkeit von mindestens 6 Monaten ab Ankunft. Prüfe deine Anforderungen beim Portal, der ägyptischen Botschaft oder der Fluggesellschaft. Nimm bei einem E-Visum einen Ausdruck und die Hotelbuchung mit.|Was passiert nach der Landung?|Folge den Schildern und Anweisungen des Personals zur Einreisekontrolle, Gepäckausgabe und gegebenenfalls zum Zoll. Halte Reisedokumente und Hotelbestätigung bereit. Melde fehlendes oder beschädigtes Gepäck vor Verlassen der Gepäckausgabe bei deiner Fluggesellschaft oder deren Gepäckservice und bewahre die Vorgangsnummer auf.|Vom Flughafen Hurghada zum Hotel|Bestätige Terminal, Flugnummer, Hotelname und Treffpunkt vor Abflug mit deinem Transferanbieter. Frage nach dem Gesamtpreis, der Währung, der Kapazität für Personen und Gepäck sowie nach eventuell enthaltener Wartezeit. Die Fahrzeit hängt von Verkehr, Terminal und Lage des Hotels ab.|Der erste Tag ohne mobile Daten|Speichere Hotel und Transferkontakt vor dem Flug. Lade Sprachführer und Reisekasse online herunter und speichere eine Taxi-Karte im Urlaubsnavigator. Karten und Live-Routen können eine Internetverbindung benötigen. Halte etwas ägyptisches Bargeld für kleinere Einkäufe bereit und kläre den Preis vor dem Bezahlen.|Brauche ich ein Visum für Hurghada?|Das hängt von Staatsangehörigkeit und Reisedokument ab. Prüfe Berechtigung, Anforderungen und Visumart im offiziellen E-Visum-Portal. Ein Visum garantiert die Einreise nicht; die Grenzbehörden entscheiden.|Wo treffe ich meinen Fahrer?|Lass den konkreten Treffpunkt für Terminal und Flug bestätigen. Speichere die Bestätigung offline und informiere den Anbieter bei Flugänderungen, wenn möglich.|Was kostet ein Flughafentaxi?|Ziel, Fahrzeug, Zeit und Anbieter beeinflussen den Preis. Nutze den lokalen Preisführer als Orientierung und vereinbare Gesamtpreis und Währung vor der Fahrt.|Was, wenn ich kein Internet habe?|Speichere Hoteladresse, Buchungsnummer und Kontakt als Screenshot oder Notiz. Atlantis-Reisekasse und Ratgeber lassen sich vorher speichern; Live-Karten und Nachrichten benötigen Internet.|Was mache ich bei fehlendem Gepäck?|Wende dich in der Gepäckausgabe an den Gepäckservice deiner Fluggesellschaft, melde den Verlust und bewahre Gepäckanhänger und Vorgangsnummer auf.|Reisepass und Einreise prüfen|Visum und Hotelunterlagen speichern|Flug, Transfer und Abholung bestätigen|Mobiles Internet für Ägypten wählen|Offline-Reisehelfer und Hotelkontakt speichern
+          ru|Прибытие в аэропорт Хургады: виза, трансфер и первый день|Руководство для международных путешественников, прилетающих в Хургаду (HRG): подготовьте документы, найдите трансфер и спокойно доберитесь до отеля.|Перед вылетом: паспорт и документы|Условия въезда зависят от гражданства, типа паспорта и цели поездки. Официальный египетский портал электронной визы указывает подходящих заявителей и срок действия паспорта от 6 месяцев с даты прибытия для этой процедуры. Уточните свои требования на портале, в посольстве Египта или у авиакомпании. При получении электронной визы возьмите распечатку и данные бронирования отеля.|Что происходит после посадки?|Следуйте указателям и инструкциям сотрудников для прохождения паспортного контроля, получения багажа и таможни, если нужно. Держите документы и подтверждение отеля под рукой. Если багаж отсутствует или повреждён, обратитесь к авиакомпании или её багажной службе до выхода из зоны выдачи и сохраните номер обращения.|Из аэропорта Хургады в отель|До вылета подтвердите номер рейса, терминал, название отеля и место встречи с перевозчиком. Уточните общую стоимость, валюту, вместимость для пассажиров и багажа и включено ли ожидание. Время поездки зависит от движения, терминала и расположения курорта.|Первый день без мобильного интернета|Сохраните контакты отеля и трансфера до вылета. Загрузите разговорник и кошелёк при наличии сети, сохраните карточку такси в навигаторе. Для карт и маршрутов может понадобиться интернет. Подготовьте немного наличных египетских фунтов и уточняйте цены перед оплатой.|Нужна ли виза в Хургаду?|Это зависит от гражданства и документа. Уточните право на электронную визу, требования и типы виз на официальном портале. Наличие визы не гарантирует въезд; решение принимают пограничные органы.|Где встречать водителя?|Попросите перевозчика подтвердить конкретное место встречи для вашего рейса и терминала. Сохраните подтверждение офлайн и сообщите об изменении рейса, если возможно.|Сколько стоит такси из аэропорта?|Цена зависит от маршрута, автомобиля, времени и перевозчика. Используйте справочник цен для ориентира и заранее согласуйте общую сумму и валюту.|Что делать без интернета?|Сохраните адрес отеля, номер бронирования и контакт в заметке или снимке экрана. Кошелёк и справочники Atlantis можно загрузить заранее; для живых карт и сообщений нужна сеть.|Что делать, если багаж не прибыл?|Найдите багажную службу авиакомпании в зоне выдачи, сообщите о проблеме, сохраните багажные бирки и номер обращения.|Проверить паспорт и условия въезда|Сохранить визу и документы отеля|Подтвердить рейс, трансфер и встречу|Выбрать мобильный интернет|Сохранить офлайн-инструменты и контакт отеля
+          fr|Arrivée à l’aéroport de Hurghada : visa, transfert et premier jour|Un guide pour les voyageurs internationaux qui arrivent à Hurghada (HRG) : préparez vos documents, retrouvez votre transfert et rejoignez votre hôtel sereinement.|Avant le vol : passeport et documents d’entrée|Les conditions d’entrée dépendent de la nationalité, du type de passeport et du motif du séjour. Le portail égyptien officiel de l’e-Visa indique les demandeurs éligibles et exige pour cette procédure un passeport valable au moins 6 mois à compter de l’arrivée. Vérifiez votre situation auprès du portail, de l’ambassade égyptienne ou de la compagnie aérienne. Si vous obtenez un e-Visa, emportez une copie imprimée et votre réservation d’hôtel.|Que se passe-t-il après l’atterrissage ?|Suivez les panneaux et les instructions du personnel pour le contrôle frontalier, la récupération des bagages et la douane selon votre vol. Gardez les documents et la confirmation d’hôtel à portée de main. Signalez un bagage manquant ou endommagé au service bagages de votre compagnie avant de quitter la zone et conservez le numéro de dossier.|De l’aéroport à votre hôtel|Confirmez le terminal, le numéro de vol, le nom de l’hôtel et le rendez-vous avec le prestataire avant le départ. Demandez le montant total, la devise, la capacité passagers et bagages et si l’attente est comprise. La durée du trajet dépend de la circulation, du terminal et de la situation de l’hôtel.|Le premier jour sans données mobiles|Enregistrez les coordonnées de l’hôtel et du transfert avant le vol. Téléchargez le guide de poche et le portefeuille en ligne, puis enregistrez une carte taxi dans le navigateur de séjour. Les cartes et itinéraires en direct peuvent nécessiter internet. Prévoyez quelques livres égyptiennes en espèces et vérifiez le prix avant de payer.|Ai-je besoin d’un visa pour Hurghada ?|Cela dépend de votre nationalité et de votre document. Consultez le portail officiel de l’e-Visa pour l’éligibilité, les exigences et les types de visa. Le visa ne garantit pas l’entrée ; les autorités frontalières décident.|Où retrouver mon chauffeur ?|Demandez au prestataire de confirmer le point de rendez-vous pour votre terminal et vol. Gardez cette confirmation hors ligne et signalez toute modification de vol si possible.|Combien coûte le taxi depuis l’aéroport ?|Le tarif dépend de la destination, du véhicule, de l’heure et du prestataire. Consultez le guide des prix à titre indicatif et convenez du total et de la devise avant le trajet.|Que faire sans internet ?|Conservez l’adresse de l’hôtel, la référence et le contact dans une capture ou une note. Le portefeuille et les guides Atlantis peuvent être enregistrés à l’avance ; cartes en direct et messages nécessitent une connexion.|Et si mon bagage n’arrive pas ?|Contactez le service bagages de votre compagnie dans la zone de récupération, signalez le problème et conservez étiquettes et référence de dossier.|Vérifier passeport et conditions d’entrée|Enregistrer visa et documents d’hôtel|Confirmer vol, transfert et rendez-vous|Choisir internet mobile en Égypte|Enregistrer outils hors ligne et contact d’hôtel
+          pl|Przylot na lotnisko w Hurghadzie: wiza, transfer i pierwszy dzień|Przewodnik dla podróżnych przylatujących do Hurghady (HRG): przygotuj dokumenty, znajdź transfer i spokojnie dotrzyj do hotelu.|Przed wylotem: paszport i dokumenty|Warunki wjazdu zależą od obywatelstwa, rodzaju paszportu i celu podróży. Oficjalny egipski portal e-wizy podaje uprawnionych wnioskodawców oraz w tej procedurze ważność paszportu co najmniej 6 miesięcy od przyjazdu. Sprawdź swoje wymagania na portalu, w ambasadzie Egiptu lub u linii lotniczej. Jeśli otrzymasz e-wizę, zabierz wydruk i dane rezerwacji hotelu.|Co się dzieje po lądowaniu?|Kieruj się znakami i poleceniami personelu przy kontroli granicznej, odbiorze bagażu i odprawie celnej, zależnie od lotu. Miej dokumenty i potwierdzenie hotelu pod ręką. Zgłoś brakujący lub uszkodzony bagaż linii lotniczej lub obsłudze bagażowej przed opuszczeniem strefy odbioru i zachowaj numer sprawy.|Z lotniska do hotelu|Potwierdź terminal, numer lotu, nazwę hotelu i miejsce spotkania z przewoźnikiem przed odlotem. Zapytaj o cenę łączną, walutę, miejsce dla pasażerów i bagażu oraz czas oczekiwania. Czas przejazdu zależy od ruchu, terminala i położenia hotelu.|Pierwszy dzień bez internetu mobilnego|Zapisz kontakt do hotelu i transferu przed lotem. Pobierz rozmówki i portfel w sieci, a w nawigatorze zapisz kartę taksówki. Mapy i trasy na żywo mogą wymagać internetu. Miej trochę egipskich funtów w gotówce i sprawdzaj cenę przed zapłatą.|Czy potrzebuję wizy do Hurghady?|To zależy od obywatelstwa i dokumentu podróży. Oficjalny portal e-wizy pozwala sprawdzić wymagania, uprawnienia i rodzaje wiz. Wiza nie gwarantuje wjazdu; decydują służby graniczne.|Gdzie spotkam kierowcę?|Poproś przewoźnika o potwierdzenie miejsca spotkania dla faktycznego terminala i lotu. Zachowaj potwierdzenie offline i informuj o zmianach lotu, jeśli możesz.|Ile kosztuje taksówka z lotniska?|Cena zależy od celu, auta, pory i przewoźnika. Skorzystaj z przewodnika cenowego jako orientacji i uzgodnij sumę oraz walutę przed jazdą.|Co zrobić bez internetu?|Zachowaj adres hotelu, numer rezerwacji i kontakt w notatce lub zrzucie ekranu. Portfel i przewodniki Atlantis można zapisać wcześniej; mapy na żywo i wiadomości wymagają połączenia.|Co jeśli bagaż nie dotrze?|Znajdź obsługę bagażową linii w strefie odbioru, zgłoś problem i zachowaj przywieszki oraz numer sprawy.|Sprawdź paszport i zasady wjazdu|Zapisz wizę i dokumenty hotelu|Potwierdź lot, transfer i odbiór|Wybierz internet mobilny w Egipcie|Zapisz narzędzia offline i kontakt do hotelu
+          it|Arrivo all’aeroporto di Hurghada: visto, transfer e primo giorno|Guida per i viaggiatori internazionali che arrivano a Hurghada (HRG): prepara i documenti, trova il transfer e raggiungi l’hotel senza sorprese.|Prima del volo: passaporto e documenti|I requisiti di ingresso dipendono da nazionalità, tipo di passaporto e scopo del viaggio. Il portale ufficiale egiziano e-Visa indica i richiedenti idonei e, per la procedura, una validità del passaporto di almeno 6 mesi dall’arrivo. Verifica il tuo caso sul portale, con l’ambasciata egiziana o con la compagnia aerea. Se ottieni un e-Visa, porta una copia stampata e i dettagli della prenotazione dell’hotel.|Cosa succede dopo l’atterraggio?|Segui cartelli e indicazioni del personale per controllo di frontiera, ritiro bagagli e dogana, secondo il tuo volo. Tieni documenti e conferma dell’hotel a portata di mano. In caso di bagaglio mancante o danneggiato, segnalalo al servizio bagagli della compagnia prima di lasciare l’area di ritiro e conserva il numero della pratica.|Dall’aeroporto all’hotel|Conferma terminal, numero del volo, nome dell’hotel e punto di incontro con il fornitore prima di partire. Chiedi importo totale, valuta, capienza per passeggeri e bagagli e se l’attesa è inclusa. La durata dipende da traffico, terminal e posizione dell’hotel.|Il primo giorno senza dati mobili|Salva contatto dell’hotel e transfer prima del volo. Scarica il frasario e il portafoglio quando sei online e salva una scheda taxi nel navigatore. Mappe e percorsi in diretta possono richiedere internet. Porta qualche sterlina egiziana in contanti per piccoli acquisti e verifica il prezzo prima di pagare.|Serve un visto per Hurghada?|Dipende da nazionalità e documento. Controlla idoneità, requisiti e tipologie sul portale e-Visa ufficiale. Il visto non garantisce l’ingresso; decidono le autorità di frontiera.|Dove incontro il conducente?|Chiedi al fornitore di confermare il punto per il tuo terminal e volo. Salva la conferma offline e comunica le modifiche del volo quando possibile.|Quanto costa il taxi dall’aeroporto?|Dipende da destinazione, veicolo, orario e fornitore. Consulta la guida ai prezzi per orientarti e concorda totale e valuta prima della partenza.|Cosa fare senza internet?|Salva indirizzo dell’hotel, riferimento e contatto in una nota o schermata. Portafoglio e guide Atlantis si possono salvare prima; mappe in diretta e messaggi richiedono una connessione.|E se il bagaglio non arriva?|Cerca il servizio bagagli della compagnia nell’area di ritiro, segnala il problema e conserva etichette e numero della pratica.|Controlla passaporto e requisiti|Salva visto e documenti hotel|Conferma volo, transfer e incontro|Scegli internet mobile in Egitto|Salva strumenti offline e contatto hotel
+          es|Llegada al aeropuerto de Hurghada: visado, traslado y primer día|Guía para viajeros internacionales que llegan a Hurghada (HRG): prepara documentos, encuentra tu traslado y llega al hotel con menos sorpresas.|Antes del vuelo: pasaporte y documentos de entrada|Los requisitos de entrada dependen de la nacionalidad, el tipo de pasaporte y el motivo del viaje. El portal oficial egipcio de visado electrónico indica los solicitantes elegibles y, para ese procedimiento, exige pasaporte válido al menos 6 meses desde la llegada. Confirma tu caso en el portal, la embajada egipcia o la aerolínea. Si obtienes un e-Visa, lleva una copia impresa y los datos de la reserva del hotel.|¿Qué ocurre tras aterrizar?|Sigue las señales e instrucciones del personal para el control fronterizo, recogida de equipaje y aduanas según tu vuelo. Ten los documentos y la confirmación del hotel a mano. Informa del equipaje perdido o dañado al servicio de equipajes de tu aerolínea antes de salir de la zona y guarda el número de incidencia.|Del aeropuerto al hotel|Confirma terminal, número de vuelo, hotel y punto de encuentro con el proveedor antes de salir. Pregunta por el importe total, moneda, capacidad de pasajeros y maletas y si la espera está incluida. El tiempo de trayecto depende del tráfico, la terminal y la ubicación del hotel.|El primer día sin datos móviles|Guarda los contactos del hotel y traslado antes del vuelo. Descarga la guía de frases y la cartera con internet y guarda una tarjeta de taxi en el navegador. Los mapas y rutas en directo pueden requerir conexión. Lleva algunas libras egipcias en efectivo y comprueba el precio antes de pagar.|¿Necesito visado para Hurghada?|Depende de tu nacionalidad y documento. Consulta elegibilidad, requisitos y tipos de visado en el portal oficial. El visado no garantiza la entrada; deciden las autoridades fronterizas.|¿Dónde me encontrará el conductor?|Pide al proveedor confirmar el punto para tu terminal y vuelo. Guarda la confirmación sin conexión y avisa de cambios de vuelo cuando puedas.|¿Cuánto cuesta un taxi desde el aeropuerto?|Depende del destino, vehículo, horario y proveedor. Consulta la guía de precios como referencia y acuerda el importe total y la moneda antes del viaje.|¿Qué hago sin internet?|Guarda dirección del hotel, referencia de reserva y contacto en una nota o captura. Puedes guardar la cartera y las guías Atlantis antes del viaje; mapas en directo y mensajes necesitan conexión.|¿Y si no llega mi equipaje?|Busca el servicio de equipajes de tu aerolínea en la zona de recogida, informa del problema y conserva etiquetas y referencia de incidencia.|Comprobar pasaporte y requisitos|Guardar visado y documentos del hotel|Confirmar vuelo, traslado y encuentro|Elegir internet móvil en Egipto|Guardar herramientas sin conexión y contacto del hotel
+          ar|الوصول إلى مطار الغردقة: التأشيرة والانتقالات وأول يوم|دليل عملي للمسافر الدولي القادم إلى الغردقة (HRG): جهّز مستنداتك، واعرف طريقة مقابلة السائق والوصول إلى الفندق دون مفاجآت.|قبل السفر: جواز السفر ومستندات الدخول|تتوقف شروط الدخول على الجنسية ونوع جواز السفر والغرض من الزيارة. تعرض البوابة المصرية الرسمية للتأشيرة الإلكترونية الجنسيات المؤهلة وتشترط لهذا الإجراء صلاحية جواز السفر لمدة 6 أشهر على الأقل من تاريخ الوصول. تحقّق من حالتك مع البوابة والسفارة المصرية أو شركة الطيران. إذا حصلت على تأشيرة إلكترونية، خذ نسخة مطبوعة وتفاصيل حجز الفندق.|ماذا يحدث بعد الهبوط؟|اتبع اللافتات وتعليمات الموظفين لإجراءات الدخول واستلام الحقائب والجمارك بحسب رحلتك. احتفظ بمستندات السفر وتأكيد الفندق في مكان سهل الوصول. إذا كانت حقيبة مفقودة أو تالفة، أبلغ شركة الطيران أو خدمة الأمتعة قبل مغادرة منطقة الاستلام واحتفظ برقم البلاغ.|من مطار الغردقة إلى الفندق|أكد صالة الوصول ورقم الرحلة واسم الفندق ونقطة اللقاء مع مقدم خدمة الانتقال قبل السفر. اسأل عن الإجمالي والعملة وسعة السيارة للركاب والحقائب وما إذا كان الانتظار مشمولًا. مدة الانتقال تتأثر بالمرور والصالة وموقع الفندق.|أول يوم بدون إنترنت موبايل|احفظ عنوان الفندق وبيانات الانتقال قبل السفر. نزّل دليل المحادثة ومحفظة السفر وأنت متصل بالإنترنت واحفظ بطاقة التاكسي في دليل التنقلات. الخرائط الحية والاتجاهات قد تحتاج اتصالًا. احتفظ ببعض الجنيهات المصرية نقدًا للمشتريات الصغيرة وتحقق من السعر قبل الدفع.|هل أحتاج إلى تأشيرة لدخول الغردقة؟|يعتمد ذلك على جنسيتك ومستند سفرك. تحقّق من الأهلية والشروط وأنواع التأشيرات عبر البوابة الرسمية. التأشيرة لا تضمن الدخول؛ القرار لسلطات الحدود.|أين أقابل السائق؟|اطلب من مقدم خدمة الانتقال تحديد نقطة المقابلة حسب صالة وصولك ورحلتك. احفظ التأكيد بدون إنترنت وأبلغه لو تغيرت الرحلة إن أمكن.|كم تكلفة تاكسي المطار؟|يتغير السعر حسب الوجهة والسيارة والتوقيت ومقدم الخدمة. استخدم دليل الأسعار كمرجع تقريبي واتفق على السعر الإجمالي والعملة قبل التحرك.|ماذا أفعل لو لم يكن عندي إنترنت؟|احفظ عنوان الفندق ورقم الحجز وجهة الاتصال في صورة شاشة أو ملاحظة. يمكن حفظ محفظة وأدلة أتلانتس مسبقًا؛ الخرائط الحية والرسائل تحتاج اتصالًا.|ماذا لو لم تصل حقيبتي؟|توجّه إلى خدمة أمتعة شركة الطيران في منطقة الاستلام، وأبلغ عن المشكلة واحتفظ ببطاقات الأمتعة ورقم البلاغ.|تحقق من جواز السفر وشروط الدخول|احفظ التأشيرة ومستندات الفندق|أكد الرحلة والانتقال واللقاء|اختر وسيلة الإنترنت في مصر|احفظ الأدوات الأوفلاين وبيانات الفندق
+          cs|Přílet na letiště v Hurghadě: vízum, transfer a první den|Průvodce pro mezinárodní cestující přilétající do Hurghady (HRG): připravte si doklady, najděte transfer a dojeďte do hotelu bez překvapení.|Před odletem: pas a vstupní doklady|Podmínky vstupu závisí na státní příslušnosti, druhu pasu a účelu cesty. Oficiální egyptský portál e-víz uvádí oprávněné žadatele a pro tento postup platnost pasu alespoň 6 měsíců od příletu. Ověřte svou situaci na portálu, egyptském velvyslanectví nebo u aerolinky. Pokud získáte e-vízum, vezměte vytištěnou kopii a údaje rezervace hotelu.|Co následuje po přistání?|Řiďte se značením a pokyny personálu pro hraniční kontrolu, výdej zavazadel a celní kontrolu podle letu. Mějte doklady a potvrzení hotelu po ruce. Chybějící či poškozené zavazadlo nahlaste aerolince nebo její zavazadlové službě před opuštěním výdeje a uschovejte číslo případu.|Z letiště do hotelu|Před odletem si s poskytovatelem transferu potvrďte terminál, číslo letu, název hotelu a místo setkání. Zeptejte se na celkovou cenu, měnu, kapacitu cestujících a zavazadel a zda je zahrnuto čekání. Doba jízdy závisí na dopravě, terminálu a umístění hotelu.|První den bez mobilních dat|Uložte si kontakt na hotel a transfer před letem. Stáhněte si konverzačního průvodce a peněženku online, v navigátoru uložte taxi kartičku. Mapy a živé trasy mohou potřebovat internet. Mějte trochu egyptských liber v hotovosti a ověřujte cenu před placením.|Potřebuji vízum do Hurghady?|Záleží na státní příslušnosti a cestovním dokladu. Ověřte způsobilost, požadavky a typy víz na oficiálním portálu. Vízum nezaručuje vstup; rozhodnou hraniční orgány.|Kde se setkám s řidičem?|Nechte si potvrdit místo pro skutečný terminál a let. Uložte potvrzení offline a informujte o změně letu, pokud je to možné.|Kolik stojí taxi z letiště?|Cena závisí na cíli, vozidle, čase a poskytovateli. Použijte cenový průvodce jako orientaci a dohodněte celkovou cenu a měnu před jízdou.|Co bez internetu?|Uložte adresu hotelu, číslo rezervace a kontakt do poznámky nebo snímku. Peněženku a průvodce Atlantis lze stáhnout předem; živé mapy a zprávy potřebují připojení.|Co když nedorazí zavazadlo?|Vyhledejte zavazadlovou službu aerolinky ve výdeji, nahlaste problém a uschovejte štítky a číslo případu.|Ověřit pas a podmínky vstupu|Uložit vízum a doklady hotelu|Potvrdit let, transfer a setkání|Vybrat mobilní internet v Egyptě|Uložit offline nástroje a kontakt hotelu
+          tr|Hurgada Havalimanına varış: vize, transfer ve ilk gün|Hurgada’ya (HRG) gelen uluslararası yolcular için rehber: belgelerinizi hazırlayın, transferinizi bulun ve otelinize rahatça ulaşın.|Uçuştan önce: pasaport ve giriş belgeleri|Giriş kuralları vatandaşlığa, pasaport türüne ve seyahat amacına bağlıdır. Mısır’ın resmî e-Vize portalı uygun başvuru sahiplerini ve bu işlem için varıştan itibaren en az 6 ay geçerli pasaport şartını belirtir. Durumunuzu portal, Mısır elçiliği veya havayoluyla doğrulayın. E-Vize aldıysanız çıktısını ve otel rezervasyon bilgilerini götürün.|İnişten sonra ne olur?|Uçuşunuza göre sınır kontrolü, bagaj teslimi ve gümrük için tabelaları ve personelin yönergelerini takip edin. Belgeleri ve otel onayını hazır tutun. Kayıp veya hasarlı bagajı teslim alanından ayrılmadan havayoluna ya da bagaj servisine bildirin ve dosya numarasını saklayın.|Hurgada Havalimanından otele|Uçuştan önce transfer sağlayıcısıyla terminali, uçuş numarasını, otel adını ve buluşma noktasını doğrulayın. Toplam ücret, para birimi, yolcu ve bagaj kapasitesi ile bekleme ücretinin dahil olup olmadığını sorun. Yolculuk süresi trafik, terminal ve otel konumuna bağlıdır.|Mobil veri olmadan ilk gün|Uçuştan önce otel ve transfer iletişim bilgilerini kaydedin. İnternet varken konuşma rehberini ve cüzdanı indirin, navigatörde taksi kartı saklayın. Canlı haritalar ve rotalar bağlantı gerektirebilir. Küçük alışverişler için Mısır lirası nakit bulundurun ve ödeme öncesi fiyatı kontrol edin.|Hurgada için vize gerekiyor mu?|Vatandaşlığınıza ve seyahat belgenize bağlıdır. Resmî e-Vize portalında uygunluğu, şartları ve vize türlerini kontrol edin. Vize giriş garantisi değildir; sınır makamları karar verir.|Sürücüyle nerede buluşacağım?|Sağlayıcıdan uçuş ve terminalinize uygun buluşma noktasını doğrulamasını isteyin. Onayı çevrimdışı saklayın ve mümkünse uçuş değişikliklerini bildirin.|Havalimanı taksisi ne kadar?|Ücret hedef, araç, saat ve sağlayıcıya bağlıdır. Fiyat rehberini referans alın ve hareketten önce toplam ücreti ve para birimini kararlaştırın.|İnternet olmazsa ne yapabilirim?|Otel adresi, rezervasyon referansı ve iletişim bilgilerini not ya da ekran görüntüsü olarak saklayın. Atlantis cüzdanı ve rehberleri önceden kaydedilebilir; canlı haritalar ve mesajlar bağlantı gerektirir.|Bagajım gelmezse?|Bagaj teslim alanında havayolunun bagaj hizmetini bulun, sorunu bildirin, etiketleri ve dosya numarasını saklayın.|Pasaport ve giriş şartlarını kontrol et|Vize ve otel belgelerini kaydet|Uçuş, transfer ve buluşmayı doğrula|Mısır’da mobil internet seç|Çevrimdışı araçlar ve otel iletişimini kaydet
+          ATL_ARRIVAL_1_EOF
+          cat > "$WORK/phone.tsv" <<'ATL_ARRIVAL_2_EOF'
+          lang|title|intro|roamH|roamP|tourH|tourP|otherH|otherP|airportH|airportP|esimH|esimP|privacyH|privacyP|q1|a1|q2|a2|q3|a3|q4|a4|c1|c2|c3|c4|c5
+          en|Egypt SIM, eSIM and Phone Registration for Tourists|Planning mobile internet in Hurghada? Understand roaming, tourist SIMs, eSIM compatibility and the current Telephony rules before buying a plan.|My foreign SIM on roaming|The official Telephony FAQ says a foreign tourist may use their personal device with a foreign SIM without Egyptian handset registration fees for that use. Your own network may still charge roaming fees. Check Egypt coverage, data allowance and roaming terms with your provider.|Egyptian SIM specifically for tourists|The official FAQ says that a foreign tourist using an Egyptian SIM issued for tourists may qualify for a device-fee exemption of up to 90 days for each visit. Do not assume every Egyptian SIM or eSIM has this status. Ask the operator to activate the appropriate tourist product and confirm the exemption procedure with Telephony.|Other Egyptian line, longer stay or imported device|If your situation is outside the tourist conditions, check your device status and any payable amount through the official Telephony application or customer support. Requirements differ by status and use; do not rely on a fixed percentage or informal promise. Commercial imports have separate rules.|Must I register my personal phone at the airport?|The current official Telephony FAQ explains that personal-use phones brought from abroad no longer need to be registered at the airport customs desk. If registration or payment is required for your case, use the official channels afterwards within the applicable 90-day period. Confirm exemptions and any deadlines with Telephony; this is not a universal tax exemption.|Local eSIM or international travel eSIM?|Check that your exact phone model supports eSIM and is not carrier-locked. Egyptian operators offer eSIM services; ask an official operator about tourist eligibility, activation, data allowance, expiry and total charge. An international travel eSIM may be data-only or use a roaming partner; confirm which network and rules apply before purchase.|IMEI checks and safe payment|IMEI identifies a mobile device; find it in your phone settings and check the official Telephony application if needed. For multiple SIM-capable devices, check every relevant identifier through the official service. Atlantis never asks for your IMEI, passport number or payment for registration. For official assistance, Telephony lists 15380 in Egypt.|Can I buy a tourist SIM on arrival?|Ask an authorized operator about an eligible tourist line, the required valid passport and documentation, and activation. Confirm the included data, validity and complete price before paying; availability can vary.|Do tourists always pay a phone registration tax?|No universal answer applies. Foreign SIM roaming and eligible Egyptian tourist lines are described separately in the official Telephony FAQ. Check your own situation and device; a tourist exemption is not a claim that all phones or plans are exempt.|Will a travel eSIM work on my phone?|It depends on the model, region, carrier lock and the plan. Check compatibility and the network serving Egypt before paying; some eSIMs supply data only.|Where do I verify rules or fees?|Use the official Telephony website and app or contact its support at 15380. Enter personal data only in an official service or authorized operator, never into an unfamiliar payment link.|Confirm unlocked phone and eSIM compatibility|Choose roaming or an eligible tourist line|Check official Telephony rules for my case|Save hotel and essential contacts offline|Check plan price, data allowance and validity
+          de|SIM, eSIM und Handyregistrierung in Ägypten für Touristen|Mobiles Internet in Hurghada geplant? Verstehe Roaming, Touristen-SIM, eSIM und die aktuellen Telephony-Regeln vor dem Kauf.|Meine ausländische SIM im Roaming|Laut der offiziellen Telephony-FAQ kann ein ausländischer Tourist sein persönliches Gerät mit einer ausländischen SIM nutzen, ohne dafür ägyptische Geräteregistrierungsgebühren zu zahlen. Dein eigener Anbieter kann Roamingkosten berechnen. Prüfe Ägypten-Abdeckung, Datenvolumen und Roamingbedingungen.|Ägyptische SIM speziell für Touristen|Die offizielle FAQ erklärt, dass ausländische Touristen mit einer dafür vorgesehenen ägyptischen SIM je Besuch eine Gerätegebührenbefreiung von bis zu 90 Tagen erhalten können. Nicht jede ägyptische SIM oder eSIM hat diesen Status. Frage den Anbieter nach dem richtigen Touristenprodukt und prüfe die Befreiung bei Telephony.|Andere ägyptische Nummer, längerer Aufenthalt oder Importgerät|Wenn die Touristenbedingungen nicht auf dich zutreffen, prüfe Gerätestatus und eventuell fällige Beträge in der offiziellen Telephony-App oder beim Kundendienst. Anforderungen hängen von Status und Nutzung ab; verlasse dich nicht auf pauschale Prozentsätze oder Versprechen. Gewerbliche Importe unterliegen anderen Regeln.|Muss ich mein privates Handy am Flughafen registrieren?|Die aktuelle offizielle Telephony-FAQ erklärt, dass privat genutzte, aus dem Ausland mitgebrachte Handys nicht mehr am Flughafenzoll registriert werden. Falls in deinem Fall Registrierung oder Zahlung erforderlich ist, nutze danach offizielle Kanäle innerhalb der geltenden 90 Tage. Bestätige Befreiungen und Fristen bei Telephony; das ist keine allgemeine Steuerbefreiung.|Lokale eSIM oder internationale Reise-eSIM?|Prüfe, ob dein genaues Gerätemodell eSIM unterstützt und keinen SIM-Lock hat. Ägyptische Anbieter bieten eSIM an; frage nach Touristenberechtigung, Aktivierung, Datenmenge, Laufzeit und Gesamtpreis. Internationale Reise-eSIMs können reine Datenprodukte sein oder Roamingpartner nutzen; kläre Netz und Regeln vor dem Kauf.|IMEI-Prüfung und sichere Zahlung|Die IMEI identifiziert dein Gerät. Du findest sie in den Einstellungen und kannst sie bei Bedarf in der offiziellen Telephony-App prüfen. Bei Geräten mit mehreren SIMs alle relevanten Kennungen im offiziellen Dienst prüfen. Atlantis verlangt keine IMEI, Passnummer oder Zahlung für die Registrierung. Offizielle Hilfe: 15380 in Ägypten.|Kann ich bei Ankunft eine Touristen-SIM kaufen?|Frage einen autorisierten Anbieter nach einer geeigneten Touristen-SIM, gültigem Reisepass, benötigten Unterlagen und Aktivierung. Prüfe Datenvolumen, Laufzeit und Gesamtpreis; Verfügbarkeit kann variieren.|Müssen Touristen immer eine Handyregistrierungsgebühr bezahlen?|Eine allgemeine Antwort gibt es nicht. Die offizielle Telephony-FAQ unterscheidet ausländisches Roaming und geeignete ägyptische Touristen-SIMs. Prüfe deinen Fall und das Gerät; nicht alle Handys oder Tarife sind befreit.|Funktioniert eine Reise-eSIM auf meinem Handy?|Das hängt von Modell, Region, SIM-Lock und Tarif ab. Prüfe Kompatibilität und das Netz in Ägypten vor dem Kauf; manche eSIMs bieten nur Daten.|Wo prüfe ich Regeln oder Gebühren?|Nutze die offizielle Telephony-Webseite und App oder den Kundendienst 15380. Persönliche Daten nur im offiziellen Dienst oder beim autorisierten Anbieter eingeben, nie auf unbekannten Zahlungslinks.|SIM-Lock und eSIM-Kompatibilität prüfen|Roaming oder geeignete Touristen-SIM wählen|Offizielle Telephony-Regeln für meinen Fall prüfen|Hotel und wichtige Kontakte offline speichern|Tarifpreis, Datenmenge und Laufzeit prüfen
+          ru|SIM, eSIM и регистрация телефона в Египте для туристов|Планируете мобильный интернет в Хургаде? Узнайте о роуминге, туристических SIM, eSIM и действующих правилах Telephony до покупки.|Моя иностранная SIM в роуминге|Согласно официальному FAQ Telephony, иностранный турист может пользоваться личным устройством с иностранной SIM без египетских сборов за регистрацию устройства для такого использования. Ваш оператор может взимать плату за роуминг. Уточните покрытие Египта, объём данных и условия.|Египетская SIM специально для туристов|Официальный FAQ сообщает, что иностранный турист с египетской туристической SIM может получить освобождение от сборов за устройство на срок до 90 дней при каждом визите. Не каждая египетская SIM или eSIM имеет такой статус. Попросите оператора подключить подходящий туристический продукт и уточните порядок в Telephony.|Другая египетская SIM, длительное пребывание или ввезённый аппарат|Если туристические условия не подходят, проверьте статус устройства и возможные платежи в официальном приложении Telephony или службе поддержки. Требования различаются по статусу и использованию; не доверяйте фиксированному проценту или неофициальным обещаниям. Коммерческий ввоз регулируется отдельно.|Нужно ли регистрировать личный телефон в аэропорту?|Действующий официальный FAQ Telephony поясняет, что личные телефоны, привезённые из-за границы, больше не регистрируются на таможенной стойке аэропорта. Если в вашем случае регистрация или оплата требуется, используйте официальные каналы позже в применимый 90-дневный срок. Уточните льготы и сроки в Telephony; это не всеобщее освобождение.|Местная eSIM или международная туристическая eSIM?|Уточните, поддерживает ли ваша модель eSIM и нет ли блокировки оператором. Египетские операторы предлагают eSIM; спросите о доступности туристам, активации, объёме данных, сроке и полной цене. Международная eSIM может быть только для интернета или работать через роуминг; проверьте сеть и правила до покупки.|Проверка IMEI и безопасная оплата|IMEI идентифицирует устройство; найдите его в настройках телефона и при необходимости проверьте через официальное приложение Telephony. Для аппарата с несколькими SIM проверяйте все соответствующие идентификаторы. Atlantis не запрашивает IMEI, номер паспорта или оплату регистрации. Официальная поддержка: 15380 в Египте.|Можно ли купить туристическую SIM по прибытии?|Спросите у авторизованного оператора о подходящей туристической SIM, действительном паспорте, необходимых документах и активации. Проверьте объём данных, срок и полную цену; наличие может различаться.|Все ли туристы платят сбор за регистрацию телефона?|Общего ответа нет. Официальный FAQ Telephony отдельно описывает иностранный роуминг и подходящие египетские туристические SIM. Проверьте свой случай и устройство; не все телефоны или тарифы освобождены.|Будет ли туристическая eSIM работать на моём телефоне?|Это зависит от модели, региона, блокировки оператором и тарифа. До оплаты проверьте совместимость и сеть в Египте; некоторые eSIM дают только интернет.|Где проверить правила и сборы?|Используйте официальный сайт и приложение Telephony или поддержку 15380. Вводите персональные данные только в официальном сервисе или у авторизованного оператора, не по неизвестным ссылкам.|Проверить блокировку и поддержку eSIM|Выбрать роуминг или туристическую SIM|Уточнить правила Telephony для своего случая|Сохранить контакты и отель офлайн|Проверить цену, объём данных и срок
+          fr|SIM, eSIM et enregistrement du téléphone en Égypte pour les touristes|Vous prévoyez internet mobile à Hurghada ? Comprenez l’itinérance, les SIM touristiques, les eSIM et les règles Telephony avant d’acheter.|Ma SIM étrangère en itinérance|D’après la FAQ officielle Telephony, un touriste étranger peut utiliser son appareil personnel avec une SIM étrangère sans frais égyptiens d’enregistrement de l’appareil pour cet usage. Votre opérateur peut toutefois facturer l’itinérance. Vérifiez la couverture en Égypte, les données et les conditions.|SIM égyptienne réservée aux touristes|La FAQ officielle indique qu’un touriste étranger utilisant une SIM égyptienne destinée aux touristes peut bénéficier d’une exonération des frais d’appareil jusqu’à 90 jours à chaque visite. Toute SIM ou eSIM égyptienne n’a pas ce statut. Demandez à l’opérateur le produit touristique approprié et confirmez la démarche auprès de Telephony.|Autre ligne égyptienne, long séjour ou appareil importé|Si votre situation ne correspond pas aux conditions touristiques, vérifiez le statut de l’appareil et les montants éventuels dans l’application officielle Telephony ou auprès de l’assistance. Les obligations varient selon le statut et l’usage ; ne vous fiez pas à un pourcentage fixe ni à une promesse informelle. L’importation commerciale relève d’autres règles.|Dois-je enregistrer mon téléphone personnel à l’aéroport ?|La FAQ officielle actuelle précise que les téléphones personnels apportés de l’étranger ne sont plus enregistrés au guichet douanier de l’aéroport. Si votre cas nécessite enregistrement ou paiement, utilisez ensuite les canaux officiels dans le délai applicable de 90 jours. Confirmez les exonérations et délais auprès de Telephony ; ce n’est pas une exonération générale.|eSIM locale ou eSIM internationale de voyage ?|Vérifiez que votre modèle exact prend en charge l’eSIM et n’est pas bloqué par un opérateur. Des opérateurs égyptiens proposent l’eSIM ; demandez l’éligibilité touristique, l’activation, le volume de données, la durée et le prix total. Une eSIM de voyage peut être uniquement data ou utiliser l’itinérance ; vérifiez le réseau et les règles avant achat.|Vérification IMEI et paiement sûr|L’IMEI identifie l’appareil. Retrouvez-le dans les réglages et vérifiez-le si nécessaire dans l’application officielle Telephony. Pour plusieurs SIM, vérifiez les identifiants concernés auprès du service officiel. Atlantis ne demande ni IMEI, ni numéro de passeport, ni paiement d’enregistrement. Assistance officielle : 15380 en Égypte.|Puis-je acheter une SIM touristique à l’arrivée ?|Demandez à un opérateur autorisé une ligne touristique éligible, les documents et le passeport valides requis, ainsi que l’activation. Vérifiez données, durée et prix complet ; la disponibilité varie.|Tous les touristes paient-ils une taxe d’enregistrement ?|Il n’y a pas de réponse universelle. La FAQ Telephony distingue l’itinérance étrangère des SIM touristiques éligibles. Vérifiez votre cas et appareil ; tous les téléphones ou offres ne sont pas exonérés.|Une eSIM de voyage fonctionne-t-elle sur mon téléphone ?|Cela dépend du modèle, de la région, du verrouillage et du forfait. Vérifiez la compatibilité et le réseau en Égypte avant paiement ; certaines eSIM offrent uniquement des données.|Où vérifier règles ou frais ?|Utilisez le site et l’application officiels Telephony ou appelez le 15380. Saisissez vos données personnelles uniquement dans un service officiel ou chez un opérateur autorisé, jamais via un lien de paiement inconnu.|Vérifier déblocage et compatibilité eSIM|Choisir itinérance ou SIM touristique éligible|Vérifier les règles Telephony pour mon cas|Enregistrer hôtel et contacts hors ligne|Vérifier prix, données et durée
+          pl|SIM, eSIM i rejestracja telefonu w Egipcie dla turystów|Planujesz internet mobilny w Hurghadzie? Poznaj roaming, turystyczne SIM, eSIM i aktualne zasady Telephony przed zakupem.|Moja zagraniczna SIM w roamingu|Według oficjalnego FAQ Telephony zagraniczny turysta może korzystać z osobistego telefonu z zagraniczną SIM bez egipskich opłat rejestracyjnych urządzenia za takie użycie. Twój operator nadal może pobierać opłaty roamingowe. Sprawdź zasięg w Egipcie, dane i warunki.|Egipska SIM specjalnie dla turystów|Oficjalne FAQ podaje, że turysta z zagranicy używający egipskiej SIM przeznaczonej dla turystów może uzyskać zwolnienie z opłat za urządzenie do 90 dni na każdą wizytę. Nie każda egipska SIM lub eSIM ma taki status. Zapytaj operatora o właściwy produkt i potwierdź procedurę w Telephony.|Inna egipska linia, dłuższy pobyt lub importowany telefon|Jeśli warunki turystyczne Cię nie dotyczą, sprawdź status telefonu i ewentualne opłaty w oficjalnej aplikacji Telephony lub u obsługi. Wymagania zależą od statusu i użycia; nie ufaj stałemu procentowi ani nieformalnym obietnicom. Import komercyjny ma inne zasady.|Czy muszę rejestrować własny telefon na lotnisku?|Aktualne oficjalne FAQ wyjaśnia, że osobistych telefonów przywiezionych z zagranicy nie rejestruje się już przy stanowisku celnym lotniska. Gdy Twój przypadek wymaga rejestracji lub opłaty, skorzystaj później z oficjalnych kanałów w obowiązującym terminie 90 dni. Potwierdź zwolnienia i terminy w Telephony; nie jest to powszechne zwolnienie z podatku.|Lokalna eSIM czy międzynarodowa eSIM podróżna?|Sprawdź, czy dokładny model obsługuje eSIM i nie ma blokady operatora. Egipscy operatorzy oferują eSIM; zapytaj o uprawnienia turysty, aktywację, dane, ważność i całkowitą cenę. Międzynarodowa eSIM może oferować tylko dane lub roaming; sprawdź sieć i zasady przed zakupem.|Sprawdzenie IMEI i bezpieczna płatność|IMEI identyfikuje urządzenie; znajdziesz go w ustawieniach i w razie potrzeby sprawdzisz w oficjalnej aplikacji Telephony. Przy wielu SIM sprawdź wszystkie właściwe identyfikatory w oficjalnym serwisie. Atlantis nie żąda IMEI, numeru paszportu ani płatności za rejestrację. Oficjalna pomoc: 15380 w Egipcie.|Czy kupię turystyczną SIM po przylocie?|Zapytaj autoryzowanego operatora o odpowiednią linię dla turystów, wymagany ważny paszport, dokumenty i aktywację. Sprawdź pakiet danych, ważność i pełną cenę; dostępność może się różnić.|Czy wszyscy turyści płacą podatek rejestracyjny telefonu?|Nie ma uniwersalnej odpowiedzi. FAQ Telephony rozróżnia zagraniczny roaming i kwalifikujące się turystyczne SIM. Sprawdź swój przypadek i urządzenie; nie wszystkie telefony czy plany są zwolnione.|Czy podróżna eSIM zadziała na moim telefonie?|Zależy od modelu, regionu, blokady i planu. Sprawdź zgodność i sieć w Egipcie przed zakupem; niektóre eSIM zapewniają wyłącznie internet.|Gdzie sprawdzę zasady lub opłaty?|Skorzystaj z oficjalnej strony i aplikacji Telephony lub pomocy 15380. Dane osobowe podawaj tylko w oficjalnym serwisie lub autoryzowanemu operatorowi, nie przez nieznane linki.|Sprawdź blokadę i obsługę eSIM|Wybierz roaming lub turystyczną SIM|Sprawdź zasady Telephony dla siebie|Zapisz hotel i kontakty offline|Sprawdź cenę, dane i ważność
+          it|SIM, eSIM e registrazione del telefono in Egitto per turisti|Stai pianificando internet mobile a Hurghada? Scopri roaming, SIM turistiche, compatibilità eSIM e regole Telephony prima di acquistare.|La mia SIM estera in roaming|Secondo le FAQ ufficiali Telephony, un turista straniero può usare il proprio dispositivo con una SIM estera senza costi egiziani di registrazione del dispositivo per tale utilizzo. Il proprio operatore può comunque addebitare il roaming. Verifica copertura in Egitto, dati e condizioni.|SIM egiziana specifica per turisti|Le FAQ ufficiali indicano che un turista straniero con una SIM egiziana per turisti può ottenere un’esenzione dalle tariffe del dispositivo fino a 90 giorni per ogni visita. Non tutte le SIM o eSIM egiziane hanno tale status. Chiedi all’operatore il prodotto turistico corretto e verifica la procedura con Telephony.|Altra linea egiziana, soggiorno lungo o dispositivo importato|Se la tua situazione è fuori dalle condizioni turistiche, verifica lo stato del dispositivo e gli eventuali importi nell’app ufficiale Telephony o con l’assistenza. I requisiti variano secondo status e uso; non fidarti di percentuali fisse o promesse informali. Le importazioni commerciali seguono altre regole.|Devo registrare il telefono personale in aeroporto?|Le FAQ ufficiali aggiornate spiegano che i telefoni personali portati dall’estero non si registrano più allo sportello doganale dell’aeroporto. Se il tuo caso richiede registrazione o pagamento, usa successivamente i canali ufficiali entro il periodo applicabile di 90 giorni. Conferma esenzioni e scadenze con Telephony; non è un’esenzione universale.|eSIM locale o eSIM internazionale di viaggio?|Verifica che il modello preciso supporti eSIM e non sia bloccato dall’operatore. Gli operatori egiziani offrono eSIM; chiedi idoneità turistica, attivazione, dati, durata e costo totale. Una eSIM di viaggio può essere solo dati o sfruttare il roaming; verifica rete e regole prima dell’acquisto.|Controllo IMEI e pagamento sicuro|L’IMEI identifica il dispositivo; cercalo nelle impostazioni e verificalo, se necessario, nell’app ufficiale Telephony. Per più SIM verifica tutti gli identificativi pertinenti nel servizio ufficiale. Atlantis non chiede IMEI, numero di passaporto o pagamento per la registrazione. Assistenza ufficiale: 15380 in Egitto.|Posso comprare una SIM turistica all’arrivo?|Chiedi a un operatore autorizzato una linea turistica idonea, il passaporto valido, i documenti richiesti e l’attivazione. Controlla dati inclusi, validità e prezzo completo; la disponibilità varia.|Tutti i turisti pagano una tassa di registrazione?|Non esiste una risposta universale. Le FAQ Telephony distinguono roaming estero e SIM turistiche idonee. Verifica il tuo caso e dispositivo; non tutti i telefoni o piani sono esenti.|Una eSIM di viaggio funziona sul mio telefono?|Dipende da modello, regione, blocco operatore e piano. Verifica compatibilità e rete in Egitto prima del pagamento; alcune eSIM offrono solo dati.|Dove verifico regole o tariffe?|Usa sito e app ufficiali Telephony o l’assistenza 15380. Inserisci dati personali solo nel servizio ufficiale o presso un operatore autorizzato, mai in link di pagamento sconosciuti.|Verifica sblocco e compatibilità eSIM|Scegli roaming o SIM turistica idonea|Verifica regole Telephony per il tuo caso|Salva hotel e contatti offline|Verifica prezzo, dati e validità
+          es|SIM, eSIM y registro del móvil en Egipto para turistas|¿Planeas internet móvil en Hurghada? Conoce roaming, SIM turísticas, compatibilidad eSIM y normas actuales de Telephony antes de comprar.|Mi SIM extranjera en roaming|Según las preguntas frecuentes oficiales de Telephony, un turista extranjero puede usar su dispositivo personal con una SIM extranjera sin tasas egipcias de registro del dispositivo por ese uso. Tu propio operador puede cobrar roaming. Comprueba cobertura en Egipto, datos y condiciones.|SIM egipcia específica para turistas|La FAQ oficial indica que un turista extranjero con una SIM egipcia para turistas puede obtener una exención de las tasas del dispositivo de hasta 90 días por cada visita. No todas las SIM o eSIM egipcias tienen ese estatus. Pide al operador el producto turístico adecuado y confirma el procedimiento con Telephony.|Otra línea egipcia, estancia larga o dispositivo importado|Si tu situación no cumple las condiciones turísticas, verifica el estado del dispositivo y los posibles importes en la app oficial Telephony o con atención al cliente. Los requisitos varían según el estatus y uso; no confíes en un porcentaje fijo ni promesas informales. Las importaciones comerciales tienen otras reglas.|¿Debo registrar mi móvil personal en el aeropuerto?|La FAQ oficial actual explica que los teléfonos personales traídos del extranjero ya no se registran en la oficina de aduanas del aeropuerto. Si tu caso requiere registro o pago, usa después los canales oficiales dentro del plazo aplicable de 90 días. Confirma exenciones y plazos con Telephony; no es una exención universal.|¿eSIM local o eSIM internacional de viaje?|Comprueba que tu modelo exacto sea compatible con eSIM y no esté bloqueado por un operador. Los operadores egipcios ofrecen eSIM; pregunta por elegibilidad turística, activación, datos, vigencia y precio total. Una eSIM de viaje puede ser solo datos o usar roaming; confirma red y normas antes de comprar.|Comprobación IMEI y pago seguro|El IMEI identifica el dispositivo; búscalo en ajustes y compruébalo, si procede, en la app oficial Telephony. Con varias SIM, revisa los identificadores pertinentes mediante el servicio oficial. Atlantis no pide IMEI, número de pasaporte ni pago de registro. Asistencia oficial: 15380 en Egipto.|¿Puedo comprar una SIM turística al llegar?|Pregunta a un operador autorizado por una línea turística elegible, el pasaporte válido y documentación requerida y la activación. Confirma datos, vigencia y precio total; la disponibilidad puede variar.|¿Todos los turistas pagan una tasa de registro?|No hay una respuesta universal. Telephony distingue el roaming extranjero y las SIM turísticas egipcias elegibles. Revisa tu caso y dispositivo; no todos los teléfonos o planes están exentos.|¿Una eSIM de viaje funcionará en mi móvil?|Depende del modelo, región, bloqueo y plan. Comprueba compatibilidad y red en Egipto antes de pagar; algunas eSIM solo ofrecen datos.|¿Dónde compruebo las normas o tasas?|Utiliza el sitio y la app oficiales Telephony o la asistencia 15380. Introduce datos personales únicamente en el servicio oficial o un operador autorizado, nunca en enlaces de pago desconocidos.|Comprobar desbloqueo y compatibilidad eSIM|Elegir roaming o SIM turística elegible|Comprobar normas Telephony para mi caso|Guardar hotel y contactos sin conexión|Comprobar precio, datos y vigencia
+          ar|شرائح SIM وeSIM وتسجيل الموبايل في مصر للسياح|بتجهز إنترنت الموبايل في الغردقة؟ اعرف الفرق بين التجوال وشريحة السياح وeSIM وقواعد «تليفوني» الحالية قبل الشراء.|هستخدم شريحتي الأجنبية بالتجوال|بحسب الأسئلة الشائعة الرسمية لتليفوني، يستطيع السائح الأجنبي تشغيل جهازه الشخصي بشريحة أجنبية دون رسوم تسجيل مصرية للجهاز لهذا الاستخدام. شركة اتصالاتك الأصلية قد تحاسبك على التجوال؛ تحقّق من تغطية مصر وحجم البيانات وشروط التجوال.|شريحة مصرية مخصصة للسياح|توضح الأسئلة الشائعة الرسمية أن السائح الأجنبي الذي يستخدم شريحة مصرية سياحية قد يستفيد من إعفاء رسوم الجهاز لمدة تصل إلى 90 يومًا في كل زيارة. ليست كل شريحة مصرية أو eSIM بهذه الصفة؛ اطلب المنتج السياحي المناسب من المشغل وتحقق من إجراءات الإعفاء لدى تليفوني.|خط مصري آخر أو إقامة طويلة أو جهاز مستورد|إذا لم تنطبق عليك شروط السياح، استعلم عن حالة الجهاز وأي مبلغ مستحق عبر تطبيق تليفوني الرسمي أو الدعم. تختلف المتطلبات حسب الحالة والاستخدام؛ لا تعتمد على نسبة رسوم ثابتة أو وعد غير رسمي. الاستيراد التجاري له قواعد منفصلة.|هل لازم أسجل موبايلي الشخصي في المطار؟|تفيد الأسئلة الشائعة الرسمية الحالية بأن أجهزة الاستخدام الشخصي القادمة من الخارج لم يعد تسجيلها يتم عند مكتب جمارك المطار. إذا كانت حالتك تستلزم تسجيلًا أو سدادًا، استخدم القنوات الرسمية لاحقًا خلال مهلة الـ90 يومًا المنطبقة. أكد الإعفاءات والمواعيد مع تليفوني؛ هذا لا يعني إعفاءً ضريبيًا عامًا.|eSIM محلية أم eSIM للسفر دوليًا؟|تأكد من دعم موديل هاتفك المحدد لـeSIM وأنه غير مقفل على شركة اتصالات. تتوفر خدمات eSIM لدى مشغلي مصر؛ اسأل الشركة الرسمية عن أهلية السائح والتفعيل والبيانات والصلاحية والسعر الإجمالي. قد تكون eSIM الدولية للبيانات فقط أو تعمل بالتجوال؛ تأكد من الشبكة والقواعد قبل الشراء.|الاستعلام عن IMEI والدفع الآمن|الـIMEI رقم تعريفي للجهاز؛ تجده في إعدادات الهاتف ويمكنك الاستعلام عنه عند الحاجة بتطبيق تليفوني الرسمي. لو الجهاز يدعم أكثر من شريحة، تحقق من كل الأرقام التعريفية المطلوبة عبر الخدمة الرسمية. أتلانتس لا تطلب IMEI أو رقم جواز السفر أو سداد تسجيل الموبايل. الدعم الرسمي: 15380 داخل مصر.|هل يمكن شراء شريحة سياحية عند الوصول؟|اسأل مشغلًا معتمدًا عن الخط السياحي المؤهل وجواز السفر الساري والمستندات المطلوبة والتفعيل. أكد حجم البيانات والصلاحية والسعر الكامل قبل الدفع؛ التوفر قد يتغير.|هل كل السياح يدفعون رسوم تسجيل الموبايل؟|لا توجد إجابة واحدة للجميع. يفرق تليفوني في أسئلته الرسمية بين التجوال بشريحة أجنبية والشريحة المصرية السياحية المؤهلة. تحقق من حالتك وجهازك؛ ليس كل جهاز أو باقة معفيًا.|هل eSIM السفر ستعمل على هاتفي؟|يعتمد ذلك على الموديل والمنطقة وقفل المشغل والباقة. تحقق من التوافق والشبكة في مصر قبل الدفع؛ بعض شرائح eSIM للإنترنت فقط.|أين أتحقق من القواعد أو الرسوم؟|استخدم موقع وتطبيق تليفوني الرسميين أو الدعم 15380. أدخل بياناتك الشخصية فقط في خدمة رسمية أو لدى مشغل معتمد، وليس في روابط دفع مجهولة.|تأكد من فتح الجهاز ودعم eSIM|اختر التجوال أو الخط السياحي المؤهل|تحقق من قواعد تليفوني لحالتك|احفظ الفندق والاتصالات المهمة أوفلاين|تحقق من السعر والبيانات والصلاحية
+          cs|SIM, eSIM a registrace telefonu v Egyptě pro turisty|Plánujete mobilní internet v Hurghadě? Seznamte se s roamingem, turistickými SIM, eSIM a pravidly Telephony před nákupem.|Moje zahraniční SIM v roamingu|Podle oficiálních FAQ Telephony může zahraniční turista používat osobní zařízení se zahraniční SIM bez egyptských registračních poplatků za zařízení pro tento způsob využití. Váš operátor stále může účtovat roaming. Ověřte pokrytí Egypta, data a podmínky.|Egyptská SIM určená turistům|Oficiální FAQ uvádějí, že zahraniční turista s egyptskou SIM určenou pro turisty může získat osvobození od poplatků za zařízení až na 90 dní při každé návštěvě. Ne každá egyptská SIM či eSIM má tento status. Vyžádejte si vhodný turistický produkt a ověřte postup u Telephony.|Jiná egyptská linka, delší pobyt nebo dovezené zařízení|Pokud nespadáte do turistických podmínek, ověřte stav zařízení a případné platby v oficiální aplikaci Telephony nebo u podpory. Požadavky závisí na statusu a použití; nespoléhejte na pevná procenta nebo neoficiální sliby. Komerční dovoz má jiná pravidla.|Musím osobní telefon registrovat na letišti?|Aktuální oficiální FAQ vysvětlují, že osobní telefony dovezené ze zahraničí se již neregistrují u letištní celní přepážky. Pokud váš případ vyžaduje registraci či platbu, využijte později oficiální kanály v příslušné lhůtě 90 dní. Ověřte osvobození a lhůty u Telephony; nejde o všeobecné daňové osvobození.|Místní eSIM nebo mezinárodní cestovní eSIM?|Ověřte, že konkrétní model podporuje eSIM a není blokován operátorem. Egyptští operátoři nabízejí eSIM; zeptejte se na způsobilost turisty, aktivaci, data, platnost a celkovou cenu. Cestovní eSIM může poskytovat jen data nebo využívat roaming; před nákupem ověřte síť a pravidla.|Kontrola IMEI a bezpečná platba|IMEI identifikuje zařízení; najdete jej v nastavení a případně ověříte v oficiální aplikaci Telephony. U více SIM prověřte příslušné identifikátory v oficiální službě. Atlantis nežádá IMEI, číslo pasu ani platbu za registraci. Oficiální podpora: 15380 v Egyptě.|Mohu koupit turistickou SIM po příletu?|Zeptejte se autorizovaného operátora na vhodnou turistickou linku, platný pas, požadované doklady a aktivaci. Ověřte data, platnost a celkovou cenu; dostupnost se může lišit.|Platí všichni turisté registrační poplatek telefonu?|Univerzální odpověď neexistuje. Telephony rozlišuje zahraniční roaming a způsobilé egyptské turistické SIM. Ověřte svou situaci a zařízení; ne každý telefon nebo tarif je osvobozen.|Bude cestovní eSIM fungovat v mém telefonu?|Záleží na modelu, regionu, blokaci operátorem a tarifu. Před platbou ověřte kompatibilitu a síť v Egyptě; některé eSIM nabízejí pouze data.|Kde ověřím pravidla nebo poplatky?|Použijte oficiální web a aplikaci Telephony nebo podporu 15380. Osobní údaje zadávejte pouze v oficiální službě či u autorizovaného operátora, ne na neznámých platebních odkazech.|Ověřit odblokování a podporu eSIM|Vybrat roaming nebo turistickou SIM|Ověřit pravidla Telephony pro svůj případ|Uložit hotel a kontakty offline|Ověřit cenu, data a platnost
+          tr|Turistler için Mısır’da SIM, eSIM ve telefon kaydı|Hurgada’da mobil internet mi planlıyorsunuz? Almadan önce dolaşımı, turist SIM kartlarını, eSIM uyumluluğunu ve Telephony kurallarını öğrenin.|Yabancı SIM kartımla dolaşım|Resmî Telephony SSS’ye göre yabancı turist kişisel cihazını yabancı SIM ile bu kullanım için Mısır cihaz kayıt ücreti ödemeden kullanabilir. Kendi operatörünüz dolaşım ücreti alabilir. Mısır kapsamasını, veri miktarını ve koşulları kontrol edin.|Turistlere özel Mısır SIM kartı|Resmî SSS, turistlere yönelik Mısır SIM kartı kullanan yabancı turistin her ziyarette 90 güne kadar cihaz ücretinden muafiyet alabileceğini belirtir. Her Mısır SIM veya eSIM bu statüye sahip değildir. Operatörden uygun turist ürününü isteyin ve prosedürü Telephony ile doğrulayın.|Başka Mısır hattı, uzun konaklama veya ithal cihaz|Turist koşullarının dışındaysanız cihaz durumunu ve olası ücretleri resmî Telephony uygulamasında veya destekten kontrol edin. Gereklilikler statü ve kullanıma göre değişir; sabit yüzdeye ya da gayriresmî vaatlere güvenmeyin. Ticari ithalatın kuralları ayrıdır.|Kişisel telefonumu havalimanında kaydetmeli miyim?|Güncel resmî Telephony SSS, yurt dışından getirilen kişisel telefonların artık havalimanı gümrük gişesinde kaydedilmediğini açıklar. Durumunuz kayıt veya ödeme gerektiriyorsa geçerli 90 günlük süre içinde daha sonra resmî kanalları kullanın. Muafiyet ve süreleri Telephony ile doğrulayın; bu genel vergi muafiyeti değildir.|Yerel eSIM mi, uluslararası seyahat eSIM’i mi?|Telefon modelinizin eSIM desteklediğini ve operatör kilidi olmadığını kontrol edin. Mısır operatörleri eSIM sunar; turist uygunluğu, aktivasyon, veri, geçerlilik ve toplam fiyatı sorun. Seyahat eSIM’i yalnız veri sağlayabilir veya dolaşım kullanabilir; satın almadan önce ağı ve kuralları doğrulayın.|IMEI sorgusu ve güvenli ödeme|IMEI cihazı tanımlar; telefon ayarlarında bulunur ve gerekirse resmî Telephony uygulamasından kontrol edilir. Birden çok SIM için ilgili tüm kimlikleri resmî hizmetten kontrol edin. Atlantis IMEI, pasaport numarası veya kayıt ödemesi istemez. Resmî destek: Mısır’da 15380.|Varışta turist SIM kartı alabilir miyim?|Yetkili operatöre uygun turist hattı, geçerli pasaport, gereken belgeler ve aktivasyonu sorun. Veri, geçerlilik ve toplam fiyatı doğrulayın; bulunabilirlik değişebilir.|Tüm turistler telefon kayıt ücreti öder mi?|Herkese uyan bir yanıt yoktur. Telephony SSS yabancı dolaşımı ve uygun turist SIM kartlarını ayrı açıklar. Kendi durumunuzu ve cihazınızı kontrol edin; her telefon veya plan muaf değildir.|Seyahat eSIM’i telefonumda çalışır mı?|Model, bölge, operatör kilidi ve plana bağlıdır. Ödemeden önce uyumluluğu ve Mısır’daki ağı kontrol edin; bazı eSIM’ler yalnız veri sağlar.|Kuralları veya ücretleri nereden kontrol ederim?|Resmî Telephony sitesi ve uygulamasını veya 15380 desteğini kullanın. Kişisel verileri sadece resmî hizmete ya da yetkili operatöre girin, bilinmeyen ödeme bağlantılarına değil.|Operatör kilidini ve eSIM uyumluluğunu kontrol et|Dolaşım veya uygun turist hattı seç|Durumum için Telephony kurallarını doğrula|Otel ve önemli kişileri çevrimdışı kaydet|Fiyat, veri ve geçerliliği kontrol et
+          ATL_ARRIVAL_2_EOF
+          cat > "$WORK/generate.py" <<'ATL_ARRIVAL_3_EOF'
+          from pathlib import Path
+          from lxml import html
+          import csv,json,re,copy,hashlib
+          from html import escape
+          from xml.etree import ElementTree as ET
+          from urllib.parse import urlsplit
+          ROOT=Path.cwd()
+          HERE=Path(__file__).resolve().parent
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          PREFIX="/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          KEYS=["guides/hurghada-airport-arrival.html","guides/egypt-sim-esim-phone-registration.html"]
+          REVIEW="2026-11-29"
+          INDEX_KEY="c4e82ca6be164b6f8cddb73bbb17fa04"
+          NS="http://www.sitemaps.org/schemas/sitemap/0.9"
+          XH="http://www.w3.org/1999/xhtml"
+          def load(name):
+              data={r.pop("lang"):r for r in csv.DictReader((HERE/name).read_text().splitlines(),delimiter="|")}
+              assert set(data)==set(LANGS) and all(set(r)==set(data["en"]) and all(r.values()) for r in data.values())
+              return data
+          UI,AIR,PHONE=map(load,["ui.tsv","airport.tsv","phone.tsv"])
+          SOURCE=[[
+              ("Egypt e-Visa · Official FAQ","https://visa2egypt.gov.eg/eVisa/FAQ"),
+              ("Experience Egypt · Useful information","https://www.experienceegypt.eg/en/UsefulInfo")
+          ],[
+              ("Telephony · تليفوني","https://www.telephony.gov.eg/"),
+              ("NTRA · National Telecom Regulatory Authority","https://www.tra.gov.eg/")
+          ]]
+          def route(l,k):return ("" if l=="en" else l+"/")+k
+          def link(l,k):return PREFIX+route(l,k)
+          def read(p):return Path(p).read_text(encoding="utf-8")
+          def save(p,s):
+              p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s.rstrip()+"\n",encoding="utf-8")
+          def require(ok,msg):
+              if not ok:raise SystemExit(msg)
+          def esc(t):return escape(t,quote=True)
+          def serial(d):return html.tostring(d,encoding="unicode",method="html")
+          def meta(l,i,t,u):
+              key=KEYS[i];canonical=BASE+route(l,key);title=t["title"]+" | Atlantis"
+              alt="\n".join(f'<link rel="alternate" hreflang="{a}" href="{BASE+route(a,key)}">' for a in LANGS)
+              data={"@context":"https://schema.org","@graph":[{"@type":"Article","headline":t["title"],"description":t["intro"],"inLanguage":l,"mainEntityOfPage":canonical,"image":BASE+"assets/images/atlantis-logo-card-720-v1.webp","dateModified":REVIEW,"author":{"@type":"Organization","name":"Atlantis Tours and Experiences","url":BASE},"publisher":{"@type":"Organization","name":"Atlantis Tours and Experiences","url":BASE}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":u["home"],"item":BASE+route(l,"index.html")},{"@type":"ListItem","position":2,"name":t["title"],"item":canonical}]}]}
+              return f'''<title>{esc(title)}</title>
+          <meta name="description" content="{esc(t["intro"])}">
+          <meta name="robots" content="index,follow,max-image-preview:large">
+          <meta name="atlantis-guide-revision" content="arrival-v1">
+          <link rel="canonical" href="{canonical}">
+          {alt}
+          <link rel="alternate" hreflang="x-default" href="{BASE+key}">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="{esc(title)}">
+          <meta property="og:description" content="{esc(t["intro"])}">
+          <meta property="og:url" content="{canonical}">
+          <meta property="og:image" content="{BASE}assets/images/atlantis-logo-card-720-v1.webp">
+          <script type="application/ld+json">{json.dumps(data,ensure_ascii=False).replace("<",chr(92)+"u003c")}</script>'''
+          def page(l,i):
+              key=KEYS[i];t=[AIR,PHONE][i][l];u=UI[l];e=lambda k:esc(u[k]);d=lambda k:esc(t[k])
+              existing=html.fromstring(Path(route(l,"all-tours.html")).read_bytes())
+              shell=copy.deepcopy(existing.xpath('//*[@data-atl-shell]')[0]);footer=copy.deepcopy(existing.xpath('//*[@data-atl-footer]')[0])
+              for a in shell.xpath('.//a[@data-atl-lang]'):
+                  lang=a.get("data-atl-lang");a.set("href",link(lang,key))
+                  if lang==l:a.set("aria-current","page")
+                  else:a.attrib.pop("aria-current",None)
+              for a in shell.xpath('.//a[not(@data-atl-lang) and @aria-current]'):a.attrib.pop("aria-current",None)
+              for a in shell.xpath('.//a[contains(concat(" ",normalize-space(@class)," ")," active ")]'):
+                  a.set("class"," ".join(x for x in a.get("class").split() if x!="active"))
+              wa='<a class="arr-button wa" href="https://wa.me/201557745501" target="_blank" rel="noopener noreferrer">'+e("contact")+'</a>'
+              def button(k,p):return f'<a class="arr-button" href="{link(l,p)}">{e(k)}</a>'
+              sections=["before","land","transfer","first"] if i==0 else ["roam","tour","other","airport","esim","privacy"]
+              source_html="".join(f'<li><a href="{url}" target="_blank" rel="noopener noreferrer">{esc(name)}</a></li>' for name,url in SOURCE[i])
+              body="".join(f'<section class="arr-panel" id="{k}"><h2>{d(k+"H")}</h2><p>{d(k+"P")}</p></section>' for k in sections)
+              faq="".join(f'<div class="arr-question"><h3>{d("q"+str(n))}</h3><p>{d("a"+str(n))}</p></div>' for n in range(1,6-i))
+              checks="".join(f'<label class="arr-check"><input type="checkbox" data-atl-check="c{n}"><span>{d("c"+str(n))}</span></label>' for n in range(1,6))
+              choices=""
+              if i==1:
+                  choices=f'<section class="arr-panel"><h2>{e("choose")}</h2><p>{e("choiceHelp")}</p><div class="arr-choices">'+"".join(f'<a class="arr-button" href="#{k}">{d(k+"H")}</a>' for k in sections[:3])+"</div></section>"
+              related=button(["phoneOpen","arrivalOpen"][i],KEYS[1-i])+button("prices","hurghada-price-guide.html")+button("pocket","features/pocket-guide.html")+button("wallet","features/travel-wallet.html")+button("navigator","features/stay-navigator.html")
+              if i==0:related+=button("transfer","tours/airport-and-private-transfers.html")
+              topic=route(l,["guides/hurghada-transport-prices.html","guides/hurghada-sim-and-snorkeling-prices.html"][i])
+              topic_title=html.fromstring(Path(topic).read_bytes()).xpath("//h1")[0].text_content().strip()
+              related+=f'<a class="arr-button" href="{PREFIX+topic}">{esc(topic_title)}</a>'
+              rtl="rtl" if l=="ar" else "ltr"
+              return f'''<!doctype html>
+          <html lang="{l}" dir="{rtl}">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="theme-color" content="#061c29">
+          {meta(l,i,t,u)}
+          <link rel="icon" href="{PREFIX}assets/images/atlantis-logo-icon-96-v1.png">
+          <link rel="stylesheet" href="{PREFIX}css/atlantis-unified.css">
+          <link rel="stylesheet" href="{PREFIX}css/atlantis-arrival.css">
+          </head>
+          <body>
+          {serial(shell)}
+          <main class="arr-guide" id="arrival-guide" data-guide="{["airport","phone"][i]}">
+          <nav class="arr-crumb"><a href="{link(l,"index.html")}">{e("home")}</a> › <a href="{link(l,"hurghada.html")}">{e("guide")}</a></nav>
+          <header class="arr-hero">
+          <span class="arr-tag">{e("brandTag")}</span>
+          <h1>{d("title")}</h1>
+          <p>{d("intro")}</p>
+          <div class="arr-actions">{wa}{button("book","booking.html")}{button(["phoneOpen","arrivalOpen"][i],KEYS[1-i])}</div>
+          </header>
+          {choices}
+          <div class="arr-grid">
+          <article class="arr-article">
+          {body}
+          <section class="arr-panel" id="faq"><h2>{e("faq")}</h2>{faq}</section>
+          <section class="arr-panel" id="sources"><h2>{e("sources")}</h2><ul class="arr-sources">{source_html}</ul><p>{e("reviewed")}: <time datetime="{REVIEW}" dir="ltr">{REVIEW}</time></p><p>{e("rules")}</p></section>
+          </article>
+          <aside>
+          <section class="arr-panel" id="checklist">
+          <h2>{e("checklist")}</h2>
+          <p>{e("checkHelp")}</p>
+          <div class="arr-progress" role="status"><span>{e("done")}</span> <output id="arr-count" dir="ltr">0/5</output></div>
+          <progress id="arr-meter" value="0" max="5" aria-label="{e("done")}">0/5</progress>
+          <div class="arr-checks">{checks}</div>
+          <button type="button" id="arr-reset" class="arr-button">{e("reset")}</button>
+          <p id="arr-error" hidden role="status">{e("saveError")}</p>
+          </section>
+          <section class="arr-panel"><h2>{e("related")}</h2><div class="arr-links">{related}</div></section>
+          </aside>
+          </div>
+          <section class="arr-panel arr-contact"><div class="arr-actions">{wa}{button("book","booking.html")}</div></section>
+          </main>
+          {serial(footer)}
+          <script src="{PREFIX}js/main.js" defer></script>
+          <script src="{PREFIX}js/atlantis-unified.js" defer></script>
+          <script src="{PREFIX}js/atlantis-arrival.js" defer></script>
+          </body>
+          </html>'''
+          def update_home(l):
+              p=Path(route(l,"index.html"));s=read(p);u=UI[l]
+              start="<!-- ATLANTIS_ARRIVAL_CARD_BEGIN -->";end="<!-- ATLANTIS_ARRIVAL_CARD_END -->"
+              card=f'''{start}
+          <article class="tool-card">
+          <h3>{esc(u["arrivalOpen"])}</h3>
+          <p>{esc(u["cardDesc"])}</p>
+          <a class="tool-btn highlight" href="{link(l,KEYS[0])}">{esc(u["arrivalOpen"])}</a>
+          <a class="tool-btn" style="margin-top:8px" href="{link(l,KEYS[1])}">{esc(u["phoneOpen"])}</a>
+          </article>
+          {end}'''
+              if start in s:
+                  require(s.count(start)==s.count(end)==1,"Duplicate arrival card "+str(p))
+                  s=re.sub(re.escape(start)+r".*?"+re.escape(end),lambda _:card,s,count=1,flags=re.S)
+              else:
+                  pattern=r'(<div\b[^>]*\bclass=["\'][^"\']*\btools-grid\b[^"\']*["\'][^>]*>)'
+                  require(len(re.findall(pattern,s))==1,"Home tools grid ambiguous "+str(p))
+                  s=re.sub(pattern,lambda m:m.group(0)+"\n"+card,s,count=1)
+              save(p,s)
+          def crosslink(l,i):
+              p=Path(route(l,["guides/hurghada-transport-prices.html","guides/hurghada-sim-and-snorkeling-prices.html"][i]));s=read(p)
+              marker='data-atl-arrival-link="1"'
+              if marker in s:return
+              pattern=r'(<div class="atl-quick">)(.*?)(</div>)'
+              require(len(re.findall(pattern,s,re.S))==1,"Missing quick links "+str(p))
+              a=f'<a {marker} href="{link(l,KEYS[i])}">{esc(UI[l][["arrivalOpen","phoneOpen"][i]])}</a>'
+              save(p,re.sub(pattern,lambda m:m.group(1)+m.group(2)+a+m.group(3),s,count=1,flags=re.S))
+          def sitemap():
+              p=Path("sitemap.xml");s=read(p);parsed=ET.fromstring(s)
+              old={x.findtext("{"+NS+"}loc") for x in parsed};blocks=[]
+              for k in KEYS:
+                  new={BASE+route(l,k) for l in LANGS}
+                  require(not new&old or new<=old,"Partial sitemap family "+k)
+                  if new<=old:continue
+                  for l in LANGS:
+                      blocks.append("\n".join([f'  <url>\n    <loc>{BASE+route(l,k)}</loc>',f'    <lastmod>{REVIEW}</lastmod>']+[f'    <xhtml:link rel="alternate" hreflang="{a}" href="{BASE+route(a,k)}" />' for a in LANGS]+[f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE+k}" />\n  </url>']))
+              if blocks:
+                  require("</urlset>" in s,"Invalid sitemap end tag")
+                  save(p,s.replace("</urlset>","\n".join(blocks)+"\n</urlset>"))
+          def validate():
+              xml=ET.parse("sitemap.xml");entries=xml.findall("{"+NS+"}url")
+              locs={x.findtext("{"+NS+"}loc"):x for x in entries}
+              require(len(locs)==len(entries),"Duplicate sitemap URLs")
+              for l in LANGS:
+                  home=html.fromstring(Path(route(l,"index.html")).read_bytes())
+                  for i,k in enumerate(KEYS):
+                      p=route(l,k);doc=html.fromstring(Path(p).read_bytes());canonical=BASE+p
+                      expected={a:BASE+route(a,k) for a in LANGS};expected["x-default"]=BASE+k
+                      require(doc.get("lang")==l and doc.get("dir")==("rtl" if l=="ar" else "ltr"),"Wrong locale "+p)
+                      require(doc.xpath('//link[@rel="canonical"]/@href')==[canonical],"Canonical "+p)
+                      require({a.get("hreflang"):a.get("href") for a in doc.xpath('//link[@rel="alternate"]')}==expected,"Alternates "+p)
+                      require(len(doc.xpath('//a[@data-atl-lang]'))==10,"Switcher "+p)
+                      require(all(a.get("href")==link(a.get("data-atl-lang"),k) for a in doc.xpath('//a[@data-atl-lang]')),"Switcher links "+p)
+                      require(len(doc.xpath("//h1"))==1 and len(doc.xpath("//article//p"))>=9 and len(doc.xpath('//*[@data-atl-check]'))==5,"Static content "+p)
+                      require(len(doc.xpath('//main//a[@href="https://wa.me/201557745501"]'))==2,"WhatsApp "+p)
+                      require(home.xpath(f'//a[@href="{link(l,k)}"]'),"Home link "+p)
+                      require(canonical in locs and {a.get("hreflang"):a.get("href") for a in locs[canonical].findall("{"+XH+"}link")}==expected,"Sitemap alternates "+p)
+                      topic=html.fromstring(Path(route(l,["guides/hurghada-transport-prices.html","guides/hurghada-sim-and-snorkeling-prices.html"][i])).read_bytes())
+                      require(topic.xpath('//a[@data-atl-arrival-link]/@href')==[link(l,k)],"Crosslink "+p)
+              print("PASS: 20 localized substantive guides, static FAQ, 200 language links, 20 homepage links, 20 related-guide links, sitemap",len(locs))
+          def main():
+              protected=["js/tours-data.js","service-worker.js"]+[route(l,"features/travel-wallet.html") for l in LANGS]+[route(l,"hurghada-price-guide.html") for l in LANGS]
+              hashes={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in protected}
+              for l in LANGS:
+                  for i,k in enumerate(KEYS):save(route(l,k),page(l,i));crosslink(l,i)
+                  update_home(l)
+              p=Path("js/main.js");s=read(p)
+              m=re.search(r'(/\* ATLANTIS_ROUTES_BEGIN \*/)(.*?)(/\* ATLANTIS_ROUTES_END \*/)',s,re.S);require(m is not None,"Missing route map")
+              routes=json.loads(m.group(2).strip())
+              for k in KEYS:routes[k]={l:route(l,k) for l in LANGS}
+              save(p,s[:m.start()]+m.group(1)+json.dumps(routes,ensure_ascii=False,separators=(",",":"))+m.group(3)+s[m.end():])
+              save("css/atlantis-arrival.css",read(HERE/"style.css"));save("js/atlantis-arrival.js",read(HERE/"arrival.js"))
+              save(INDEX_KEY+".txt",INDEX_KEY)
+              sitemap();validate()
+              require(all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in hashes.items()),"Protected file modified")
+          if __name__=="__main__":main()
+          ATL_ARRIVAL_3_EOF
+          cat > "$WORK/style.css" <<'ATL_ARRIVAL_4_EOF'
+          .arr-guide{--arr-bg:#061c29;--arr-panel:#0d2c3b;--arr-gold:#e9bd73;--arr-text:#f3f7f8;--arr-muted:#c4d5dd;box-sizing:border-box;width:min(1180px,100%);margin:0 auto;padding:18px clamp(14px,3vw,32px) 48px;color:var(--arr-text);line-height:1.65;overflow-wrap:anywhere}
+          .arr-guide *{box-sizing:border-box}
+          .arr-guide a{color:var(--arr-gold)}
+          .arr-crumb{font-size:.87rem;padding:2px 0 12px;color:var(--arr-muted)}
+          .arr-hero,.arr-panel{background:var(--arr-panel);border:1px solid #31505d;border-radius:20px;padding:clamp(18px,3vw,32px);margin:0 0 18px;box-shadow:0 8px 24px rgba(0,0,0,.13)}
+          .arr-hero{background:linear-gradient(130deg,#0b2635,#123e4f);border-color:#8a7149}
+          .arr-tag{letter-spacing:.07em;font-size:.76rem;font-weight:700;color:var(--arr-gold)}
+          .arr-guide h1,.arr-guide h2,.arr-guide h3{color:var(--arr-text);line-height:1.25;margin:0 0 12px}
+          .arr-guide h1{font-size:clamp(1.8rem,4vw,3.2rem);margin-top:13px;max-width:900px}
+          .arr-guide h2{font-size:1.27rem}
+          .arr-guide h3{font-size:1.02rem;color:var(--arr-gold)}
+          .arr-guide p{font-size:1rem;color:var(--arr-muted);margin:0 0 13px}
+          .arr-guide p:last-child{margin-bottom:0}
+          .arr-actions,.arr-choices{display:flex;flex-wrap:wrap;gap:10px}
+          .arr-button{display:inline-flex;justify-content:center;align-items:center;padding:10px 15px;min-height:44px;border-radius:11px;background:#203d48;border:1px solid #92774d;color:#f4d69d!important;font:inherit;font-weight:650;text-align:center;text-decoration:none!important;cursor:pointer;line-height:1.3}
+          .arr-button.wa{background:#146841;border-color:#36aa74;color:white!important}
+          .arr-button:hover{background:#345561}
+          .arr-guide :focus-visible{outline:3px solid var(--arr-gold);outline-offset:3px}
+          .arr-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+          .arr-article,.arr-guide aside{min-width:0}
+          .arr-panel[id]{scroll-margin-top:100px}
+          .arr-question+.arr-question{border-top:1px solid #32505d;margin-top:16px;padding-top:16px}
+          .arr-sources{padding-inline-start:1.3rem}
+          .arr-progress{display:flex;justify-content:space-between;font-weight:700;color:var(--arr-gold)}
+          .arr-guide progress{width:100%;height:10px;accent-color:var(--arr-gold)}
+          .arr-checks{display:grid;gap:10px;margin:15px 0}
+          .arr-check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:8px;border-radius:8px;background:#122330}
+          .arr-check input{margin:5px 0 0;flex-shrink:0;width:20px;height:20px;accent-color:var(--arr-gold)}
+          .arr-check:has(input:checked) span{text-decoration:line-through;color:var(--arr-muted)}
+          .arr-links{display:grid;gap:9px}
+          .arr-contact .arr-actions{justify-content:center}
+          @media(max-width:800px){.arr-grid{grid-template-columns:1fr}.arr-guide aside{display:grid;grid-template-columns:1fr}.arr-hero,.arr-panel{border-radius:15px}.arr-actions .arr-button,.arr-choices .arr-button{flex:1 1 180px}}
+          ATL_ARRIVAL_4_EOF
+          cat > "$WORK/arrival.js" <<'ATL_ARRIVAL_5_EOF'
+          (function(){
+          "use strict";
+          const IDS=["c1","c2","c3","c4","c5"];
+          function normalize(value){return Array.isArray(value)?IDS.filter(id=>value.includes(id)):[];}
+          function start(root,storage){
+            if(!root)return;
+            const inputs=Array.from(root.querySelectorAll("[data-atl-check]"));
+            const key="atlantis-arrival-checklist-v1:"+root.dataset.guide;
+            const count=root.querySelector("#arr-count"),meter=root.querySelector("#arr-meter"),error=root.querySelector("#arr-error");
+            let selected=[];
+            function failed(){if(error)error.hidden=false;}
+            try{selected=normalize(JSON.parse(storage.getItem(key)||"[]"));}catch(_){failed();}
+            function render(){inputs.forEach(input=>{input.checked=selected.includes(input.dataset.atlCheck);});count.textContent=String(selected.length)+"/"+String(IDS.length);meter.value=selected.length;}
+            function persist(){try{storage.setItem(key,JSON.stringify(selected));}catch(_){failed();}render();}
+            inputs.forEach(input=>input.addEventListener("change",()=>{selected=normalize(inputs.filter(x=>x.checked).map(x=>x.dataset.atlCheck));persist();}));
+            root.querySelector("#arr-reset").addEventListener("click",()=>{selected=[];persist();});
+            render();
+          }
+          if(typeof module!=="undefined"&&module.exports)module.exports={normalize,start};
+          if(typeof document!=="undefined"){let store;try{store=window.localStorage;}catch(_){}start(document.querySelector("#arrival-guide"),store);}
+          })();
+          ATL_ARRIVAL_5_EOF
+          cat > "$WORK/test.cjs" <<'ATL_ARRIVAL_6_EOF'
+          const assert=require("node:assert/strict");
+          const {normalize,start}=require(process.cwd()+"/js/atlantis-arrival.js");
+          assert.deepEqual(normalize(["c3","c1","bogus","c1"]),["c1","c3"]);
+          assert.deepEqual(normalize({c1:true}),[]);
+          const memory=new Map();
+          const storage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
+          function fixture(guide){
+           const inputs=Array.from({length:5},(_,i)=>({dataset:{atlCheck:"c"+(i+1)},checked:false,addEventListener(ev,fn){this.change=fn;}}));
+           const count={},meter={},error={hidden:true},reset={addEventListener(ev,fn){this.click=fn;}};
+           const els={"#arr-count":count,"#arr-meter":meter,"#arr-error":error,"#arr-reset":reset};
+           const root={dataset:{guide},querySelectorAll:()=>inputs,querySelector:k=>els[k]};
+           return {root,inputs,count,meter,error,reset};
+          }
+          const a=fixture("airport");start(a.root,storage);assert.equal(a.count.textContent,"0/5");
+          a.inputs[0].checked=true;a.inputs[0].change();
+          assert.equal(a.count.textContent,"1/5");assert.equal(a.meter.value,1);
+          const b=fixture("airport");start(b.root,storage);assert.equal(b.inputs[0].checked,true);
+          const c=fixture("phone");start(c.root,storage);assert.equal(c.count.textContent,"0/5");
+          b.reset.click();assert.equal(b.count.textContent,"0/5");
+          const d=fixture("airport");start(d.root,undefined);assert.equal(d.error.hidden,false);d.inputs[1].checked=true;d.inputs[1].change();assert.equal(d.count.textContent,"1/5");
+          console.log("PASS: checklist persistence, reset, guide isolation, malformed data, unavailable storage and Western digits");
+          ATL_ARRIVAL_6_EOF
+          cat > "$WORK/notify.py" <<'ATL_ARRIVAL_7_EOF'
+          import json,time
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.request import Request,urlopen
+          from urllib.error import HTTPError
+          from generate import BASE,KEYS,LANGS,INDEX_KEY,route
+          HOST="travel-egypt.github.io"
+          URLS=[BASE+route(l,k) for l in LANGS for k in KEYS]
+          KEY_LOCATION=BASE+INDEX_KEY+".txt"
+          def payload():
+              return {"host":HOST,"key":INDEX_KEY,"keyLocation":KEY_LOCATION,"urlList":URLS}
+          def fetch(url):
+              with urlopen(Request(url,headers={"User-Agent":"Atlantis-Site-Discovery/1.0","Cache-Control":"no-cache"}),timeout=8) as response:
+                  if response.status!=200 or response.geturl()!=url:return None
+                  return response.read(1024*1024).decode("utf-8",errors="replace")
+          def live(url):
+              try:
+                  text=fetch(url)
+                  if text is None:return False
+                  if url==KEY_LOCATION:return text.strip()==INDEX_KEY
+                  return '<meta name="atlantis-guide-revision" content="arrival-v1">' in text and ('<link rel="canonical" href="'+url+'">') in text
+              except Exception:return False
+          def verify_live():
+              for attempt in range(12):
+                  with ThreadPoolExecutor(max_workers=7) as pool:
+                      checks=list(pool.map(live,[KEY_LOCATION]+URLS))
+                  print(f"Published pages verified: {sum(checks[1:])}/{len(URLS)}; key verified: {checks[0]}",flush=True)
+                  if all(checks):return True
+                  if attempt<11:time.sleep(10)
+              return False
+          def main():
+              if not verify_live():
+                  print("::warning::Pages or IndexNow key not live yet. After the Pages build is green, rerun this workflow to notify IndexNow. No URLs were submitted.")
+                  return
+              request=Request("https://api.indexnow.org/indexnow",data=json.dumps(payload()).encode("utf-8"),headers={"Content-Type":"application/json; charset=utf-8","User-Agent":"Atlantis-Site-Discovery/1.0"},method="POST")
+              try:
+                  with urlopen(request,timeout=20) as r:
+                      if r.status in [200,202]:print(f"IndexNow accepted {len(URLS)} URLs (HTTP {r.status}); this is not confirmation of indexing.")
+                      else:print(f"::warning::IndexNow returned HTTP {r.status}; indexing notification not confirmed.")
+              except HTTPError as e:
+                  print(f"::warning::IndexNow returned HTTP {e.code}; no automatic retries.")
+              except Exception as e:
+                  print(f"::warning::IndexNow request could not be confirmed: {type(e).__name__}")
+          if __name__=="__main__":main()
+          ATL_ARRIVAL_7_EOF
+          cat > "$WORK/test_notify.py" <<'ATL_ARRIVAL_8_EOF'
+          import notify as n
+          from urllib.parse import urlsplit
+          p=n.payload()
+          assert len(p["urlList"])==len(set(p["urlList"]))==20
+          assert all(urlsplit(u).netloc==p["host"] and u.startswith(n.BASE) for u in p["urlList"])
+          assert p["keyLocation"]==n.BASE+p["key"]+".txt"
+          orig=n.fetch
+          n.fetch=lambda url:n.INDEX_KEY+"\n" if url==n.KEY_LOCATION else '<meta name="atlantis-guide-revision" content="arrival-v1"><link rel="canonical" href="'+url+'">'
+          assert n.verify_live()
+          n.fetch=lambda url:"custom 404"
+          assert not n.live(n.URLS[0]) and not n.live(n.KEY_LOCATION)
+          n.fetch=orig
+          print("PASS: IndexNow payload and live-page verification mock")
+          ATL_ARRIVAL_8_EOF
+          cat > "$WORK/site-validation.py" <<'ATL_FULL_VALIDATION_EOF'
+          from pathlib import Path
+          from lxml import html
+          from urllib.parse import urljoin, urlsplit, unquote
+          import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
+          ROOT=Path.cwd()
+          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          LANGS="en de ru fr pl it es ar cs tr".split()
+          FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
+          def path(l,key):return ("" if l=="en" else l+"/")+key
+          def parse(p):return html.fromstring(Path(p).read_bytes())
+          def require(ok,message):
+              if not ok:raise SystemExit(message)
+          def db_json(text):return json.loads(re.search(r"\[.*\]",text,re.S).group())
+          db=db_json(Path("js/tours-data.js").read_text())
+          actual={"tours/"+p.name for p in Path("tours").glob("*.html")}
+          require(len(db)==len(actual)==len({x["id"] for x in db})==len({x["href"] for x in db}),"Tour database is not unique or does not match actual pages")
+          require({x["href"] for x in db}==actual,"Tour database hrefs differ from actual tour pages")
+          # Compare against original committed numeric prices and price qualifiers where available.
+          original=subprocess.run(["git","show","HEAD:js/tours-data.js"],capture_output=True,text=True)
+          if original.returncode==0:
+              before={x["id"]:x for x in db_json(original.stdout)}
+              for x in db:
+                  if x["id"] in before:
+                      for k in ("price","from","fromPrice"):
+                          require(x.get(k)==before[x["id"]].get(k),f"Existing price changed: {x['id']} {k}")
+          for l in LANGS:
+              for key in FAMILIES:
+                  p=path(l,key);d=parse(p)
+                  require(d.get("lang")==l,"Wrong language: "+p)
+                  require(d.xpath('//link[@rel="canonical"]/@href')==[BASE+p],"Bad canonical: "+p)
+                  alternates=set(d.xpath('//link[@rel="alternate"]/@hreflang'))
+                  require(set(LANGS).issubset(alternates),"Missing language alternates: "+p)
+                  if key!="index.html":
+                      require(len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1,"Duplicate or missing unified navigation: "+p)
+              d=parse(path(l,"all-tours.html"))
+              require(len(d.xpath('//*[@id="tourGrid"]/article'))==len(db),"Catalog cards missing: "+l)
+              d=parse(path(l,"booking.html"))
+              opts=d.xpath('//*[@id="tour"]/option[@data-atl-tour]')
+              require(len(opts)==len(db) and {o.get('data-atl-tour') for o in opts}=={x["id"] for x in db},"Booking tour options missing: "+l)
+              require(all(json.loads(o.get("data-aliases")) for o in opts),"Missing booking aliases: "+l)
+              d=parse(path(l,"price-list.html"))
+              require(len(d.xpath('//section[contains(@class,"menu-section")]//li'))==len(db),"Price list items missing: "+l)
+              require({a.get("data-tour-id") for a in d.xpath('//a[@data-tour-id]')}=={x["id"] for x in db},"Price List has wrong items: "+l)
+              d=parse(path(l,"offers.html"))
+              script=next((e.text for e in d.xpath('//script[not(@src)]') if "const ATL_PACKAGES=" in (e.text or "")),None)
+              require(script and len(json.loads(re.search(r'const ATL_PACKAGES=(.*?);\n',script).group(1)))==8,"Offer package list invalid: "+l)
+          require("const PAGE_LANG =" in Path("hurghada-price-guide.html").read_text(),"English Price Guide still legacy")
+          require(not re.search(r'getElementById\("lang(?:FR|EN)"\)\.classList',Path("fr/features/pocket-guide.html").read_text()),"French Pocket Guide missing null check")
+          # Companion pages: static metadata, complete switcher, correct locale links, assets.
+          locale_source=Path("js/atlantis-companion-locales.js").read_text()
+          companion=json.loads(re.search(r"const ATL_COMPANION_I18N=(.*);",locale_source).group(1))
+          require(set(companion)==set(LANGS),"Missing companion locale")
+          for l in LANGS:
+              p=path(l,"atlantis-companion.html");d=parse(p);data=companion[l]
+              require(set(data)==set(companion["en"]),"Incomplete companion dictionary: "+l)
+              require([q["ans"] for q in data["quiz"]]==[1,0,1,0],"Quiz answers changed: "+l)
+              require(len(data["spots"])==5 and len(data["packItems"])==5 and [len(data["options"][s]) for s in ["morning","afternoon","evening"]]==[6,6,5],"Companion data incomplete: "+l)
+              require(d.get("dir")==("rtl" if l=="ar" else "ltr"),"Wrong companion direction: "+l)
+              require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
+              require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
+              for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
+                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+              h=parse(path(l,"index.html"))
+              require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
+              require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
+          
+          # Validate the published sitemap, all internal file references, unique IDs and syntax.
+          xml=ET.parse("sitemap.xml");urls={e.text for e in xml.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          require(all(BASE+path(l,f) in urls for l in LANGS for f in FAMILIES),"Sitemap missing translated pages")
+          checked=0;js_count=0;errors=[]
+          with tempfile.TemporaryDirectory() as td:
+              scriptfile=Path(td)/"check.js"
+              for p in sorted(ROOT.rglob("*.html")):
+                  if ".git" in p.parts:continue
+                  name=p.relative_to(ROOT).as_posix()
+                  # Search Console verification is plain text, not a web page.
+                  if re.fullmatch(r"google[0-9a-f]+\.html",name):continue
+                  d=parse(p);checked+=1
+                  ids=d.xpath('//*[@id]/@id')
+                  if len(ids)!=len(set(ids)):errors.append(f"Duplicate ID in {name}")
+                  base=BASE+name
+                  if d.xpath('//base/@href'):base=urljoin(base,d.xpath('//base/@href')[0])
+                  for e in d.xpath('//*[@href or @src]'):
+                      v=e.get("src") if e.get("src") is not None else e.get("href")
+                      if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
+                      u=urlsplit(urljoin(base,v))
+                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
+                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if not target or target.endswith("/"):target+="index.html"
+                      if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
+                  for i,e in enumerate(d.xpath('//script[not(@src)]')):
+                      typ=e.get("type")
+                      if typ and typ.lower() not in ("text/javascript","application/javascript","module"):continue
+                      scriptfile.write_text(e.text or "",encoding="utf-8")
+                      res=subprocess.run(["node","--check",str(scriptfile)],capture_output=True,text=True)
+                      if res.returncode:errors.append(f"JavaScript syntax: {name}, script {i}: {res.stderr[-200:]}")
+                      js_count+=1
+              for f in ["js/main.js","js/tours-data.js","js/atlantis-catalog-locales.js","js/atlantis-unified.js","service-worker.js","js/atlantis-companion-locales.js","js/atlantis-companion.js"]:
+                  res=subprocess.run(["node","--check",f],capture_output=True,text=True)
+                  if res.returncode:errors.append("JavaScript syntax: "+f)
+                  js_count+=1
+          require(not errors,"\n".join(errors[:30]))
+          print(f"PASS: {checked} HTML files, {len(urls)} sitemap URLs, {js_count} JavaScript syntax checks, 10 languages, {len(db)} real tours, booking/catalog/price-list agreement. No broken static file links or duplicate IDs.")
+          ATL_FULL_VALIDATION_EOF
+          python3 "$WORK/generate.py"
+          node --check js/atlantis-arrival.js
+          node "$WORK/test.cjs"
+          python3 "$WORK/test_notify.py"
+          python3 "$WORK/site-validation.py"
+          git diff --check
+      - name: Commit only the validated new guides and navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          paths=(js/main.js js/atlantis-arrival.js css/atlantis-arrival.css sitemap.xml c4e82ca6be164b6f8cddb73bbb17fa04.txt)
+          for lang in en de ru fr pl it es ar cs tr; do
+            prefix=""
+            if [[ "$lang" != "en" ]]; then prefix="$lang/"; fi
+            paths+=("${prefix}guides/hurghada-airport-arrival.html" "${prefix}guides/egypt-sim-esim-phone-registration.html" "${prefix}index.html" "${prefix}guides/hurghada-transport-prices.html" "${prefix}guides/hurghada-sim-and-snorkeling-prices.html")
+          done
+          git add -- "${paths[@]}"
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "The guides are already installed."
+          else
+            git config user.name "Atlantis Tours"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish multilingual Hurghada airport and Egypt SIM guides with discovery metadata"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Check GitHub Pages build and deployment. The next step verifies the live pages before sending IndexNow."
+          fi
+      - name: Notify IndexNow only after published URLs are verified
+        shell: bash
+        run: python3 "$RUNNER_TEMP/atlantis-arrival/notify.py"
