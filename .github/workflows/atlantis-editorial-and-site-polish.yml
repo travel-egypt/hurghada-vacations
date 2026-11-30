@@ -1,0 +1,618 @@
+name: Atlantis Editorial and Site Polish
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  editorial:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the current live website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Set up PDF and validation tools
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies and multilingual fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check "pymupdf==1.26.6" Pillow lxml
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-core
+      - name: Generate the editorial collection and polish existing navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/atlantis-editorial"
+          mkdir -p "$WORK"
+          cat > "$WORK/story_ui.psv" <<'ATL_EDITORIAL_0_END'
+          en|The Red Sea Chronicles|Stories behind the places you visit|Eight original stories and documented discoveries, from the islands of Hurghada to the temples of ancient Egypt. Follow the mystery, then discover the facts.|Explore the collection|Read the feature|All stories|Fiction|Documentary|Original fiction · documented context|Documentary · researched facts|Read the story|The evidence|Explore this experience|Back to collection|Reading language|Stories to discover|min read|Editorial collection · Atlantis Tours and Experiences|Travel beyond the postcard. Every feature has a source for the factual context; fictional characters and scenes are imagined.
+          de|Chroniken des Roten Meeres|Geschichten hinter den Orten deiner Reise|Acht originelle Geschichten und dokumentierte Entdeckungen – von den Inseln Hurghadas bis zu den Tempeln des alten Ägypten. Folge dem Geheimnis und entdecke die Fakten.|Sammlung entdecken|Reportage lesen|Alle Geschichten|Fiktion|Dokumentation|Fiktion · belegter Hintergrund|Dokumentation · recherchierte Fakten|Geschichte lesen|Die Belege|Erlebnis entdecken|Zurück zur Sammlung|Lesesprache|Geschichten entdecken|Min. Lesezeit|Redaktionelle Sammlung · Atlantis Tours and Experiences|Entdecke mehr als das Postkartenmotiv. Die Fakten jeder Geschichte sind belegt; fiktive Figuren und Szenen sind erfunden.
+          ru|Хроники Красного моря|Истории за пределами открытки|Восемь авторских историй и документальных открытий — от островов Хургады до храмов Древнего Египта. Следуйте за тайной, а затем откройте факты.|Открыть коллекцию|Читать очерк|Все истории|Вымысел|Документальные|Вымысел · достоверный контекст|Документальный очерк · факты|Читать историю|Источники|Открыть экскурсию|К коллекции|Язык чтения|Историй для чтения|мин чтения|Редакционная коллекция · Atlantis Tours and Experiences|Здесь факты подкреплены источниками, а герои и сцены художественных рассказов вымышлены.
+          fr|Chroniques de la mer Rouge|Les histoires secrètes des lieux que vous visitez|Huit récits originaux et découvertes documentées, des îles de Hurghada aux temples de l’Égypte ancienne. Suivez le mystère, puis découvrez les faits.|Explorer la collection|Lire le reportage|Tous les récits|Fiction|Documentaire|Fiction originale · contexte documenté|Documentaire · faits vérifiés|Lire le récit|Les sources|Découvrir l’expérience|Retour à la collection|Langue de lecture|Récits à découvrir|min de lecture|Collection éditoriale · Atlantis Tours and Experiences|Au-delà de la carte postale. Les faits sont sourcés ; les personnages et scènes de fiction sont imaginaires.
+          pl|Kroniki Morza Czerwonego|Historie ukryte za miejscami, które odwiedzasz|Osiem autorskich opowieści i udokumentowanych odkryć, od wysp Hurghady po świątynie starożytnego Egiptu. Podążaj za tajemnicą i odkryj fakty.|Odkryj kolekcję|Czytaj reportaż|Wszystkie historie|Fikcja|Dokument|Fikcja · udokumentowane tło|Dokument · sprawdzone fakty|Czytaj opowieść|Źródła|Odkryj wycieczkę|Powrót do kolekcji|Język czytania|Historie do odkrycia|min czytania|Kolekcja redakcyjna · Atlantis Tours and Experiences|Więcej niż pocztówka. Fakty są poparte źródłami, a fikcyjni bohaterowie i sceny są wymyśleni.
+          it|Cronache del Mar Rosso|Le storie dietro i luoghi che visiti|Otto racconti originali e scoperte documentate, dalle isole di Hurghada ai templi dell’antico Egitto. Segui il mistero e scopri i fatti.|Esplora la raccolta|Leggi il reportage|Tutti i racconti|Narrativa|Documentario|Narrativa · contesto documentato|Documentario · fatti verificati|Leggi il racconto|Le fonti|Scopri l’esperienza|Torna alla raccolta|Lingua di lettura|Racconti da scoprire|min di lettura|Raccolta editoriale · Atlantis Tours and Experiences|Oltre la cartolina. I fatti hanno fonti; personaggi e scene della narrativa sono immaginari.
+          es|Crónicas del mar Rojo|Las historias detrás de los lugares que visitas|Ocho relatos originales y descubrimientos documentados, desde las islas de Hurghada hasta los templos del antiguo Egipto. Sigue el misterio y descubre los hechos.|Explorar la colección|Leer el reportaje|Todos los relatos|Ficción|Documental|Ficción original · contexto documentado|Documental · hechos investigados|Leer el relato|Las fuentes|Descubrir la experiencia|Volver a la colección|Idioma de lectura|Relatos por descubrir|min de lectura|Colección editorial · Atlantis Tours and Experiences|Más allá de la postal. Los hechos tienen fuentes; los personajes y escenas de ficción son imaginarios.
+          ar|سجلات البحر الأحمر|ما وراء المشهد الذي تراه|ثماني قصص أصلية واكتشافات موثّقة، من جزر الغردقة إلى معابد مصر القديمة. تتبّع الغموض واكتشف الحقائق.|استكشف القصص|اقرأ التحقيق|كل القصص|قصص خيالية|وثائقيات|خيال أصلي · سياق موثّق|وثائقي · حقائق موثّقة|اقرأ القصة|المصادر والأدلة|اكتشف التجربة|العودة إلى القصص|لغة القراءة|قصص للاستكشاف|دقيقة قراءة|مجلة أتلانتس للرحلات والتجارب|أبعد من الصورة السياحية. الحقائق مدعومة بمصادر، أما شخصيات ومشاهد القصص الخيالية فمن وحي الخيال.
+          cs|Kroniky Rudého moře|Příběhy skryté za místy, která navštěvujete|Osm původních příběhů a doložených objevů, od ostrovů Hurghady po chrámy starověkého Egypta. Vydejte se za tajemstvím a poznejte fakta.|Prozkoumat kolekci|Číst reportáž|Všechny příběhy|Beletrie|Dokument|Beletrie · doložené pozadí|Dokument · ověřená fakta|Číst příběh|Zdroje|Objevit výlet|Zpět ke kolekci|Jazyk čtení|Příběhy k objevení|min čtení|Redakční kolekce · Atlantis Tours and Experiences|Více než pohlednice. Fakta mají zdroje; postavy a scény v beletrii jsou smyšlené.
+          tr|Kızıldeniz Günlükleri|Ziyaret ettiğiniz yerlerin ardındaki hikâyeler|Hurgada adalarından eski Mısır tapınaklarına uzanan sekiz özgün hikâye ve belgelenmiş keşif. Gizemin peşine düşün, ardından gerçekleri keşfedin.|Koleksiyonu keşfet|Dosyayı oku|Tüm hikâyeler|Kurgu|Belgesel|Özgün kurgu · belgeli arka plan|Belgesel · araştırılmış bilgiler|Hikâyeyi oku|Kaynaklar|Deneyimi keşfet|Koleksiyona dön|Okuma dili|Keşfedilecek hikâyeler|dk okuma|Editoryal koleksiyon · Atlantis Tours and Experiences|Kartpostalın ötesine geçin. Gerçekler kaynaklıdır; kurgu karakterleri ve sahneleri hayal ürünüdür.
+          ATL_EDITORIAL_0_END
+          cat > "$WORK/stories.psv" <<'ATL_EDITORIAL_1_END'
+          en|orange-bay|The compass that pointed nowhere|Orange Bay · An unexpected message|On the boat to Orange Bay, Lina opened her father's compass for the first time since his death. The needle trembled, then settled. Under its cracked glass lay a folded scrap: three words, “Look below the surface.” He had never explained them. She watched the water turn turquoise and wondered whether the island held something he had left behind.|At the reef, the skipper refused to drop an anchor and took a mooring instead. Lina stared into a world of coral and darting fish, a city she had sailed over without noticing. The message suddenly made sense: her father had wanted her to see what carelessness could erase, not find hidden treasure. She closed the compass.|The scene is imagined; the conservation challenge is real. HEPCA builds and maintains moorings to reduce anchor damage to Egypt’s Red Sea reefs. The most precious thing beneath a boat may be the living habitat it never touches.
+          en|mahmya|The island that almost changed forever|Mahmya · A promise on the shore|Imagine two siblings arriving at Mahmya with an old photograph of Giftun. They search for the beach their mother remembered. A question on the back of the photograph catches their attention: “Will it still be here?” The sea looks timeless. But a quiet island can have a surprisingly fragile future.|In 2004, a large tourism development threatened Giftun. HEPCA and other local groups rallied supporters against it; boats, petitions and international attention helped protect the island. The siblings' imagined search ends not with a secret cave but with the realization that the shore was saved through people choosing to act.|Giftun is also valued for its marine habitats and nesting turtles. Enjoy the landscape without collecting shells or disturbing wildlife. The family is fictional; the campaign is documented. Sometimes the most extraordinary plot twist is an ordinary beach that is still there.
+          en|abu-dabbab|The shadow in the seagrass|Abu Dabbab · The elusive dugong|A snorkeller looks down. Something large glides over the green meadow, disappears behind a cloud of sediment, then resurfaces. Is it a giant turtle? A dugong is a different animal altogether: a marine mammal that feeds on seagrass and must come up to breathe. The encounter is an imagined opening, not a sighting guarantee.|HEPCA identifies Marsa Abu Dabab as an important area for dugong encounters in the Egyptian Red Sea. The meadow is its food supply, a habitat as vital as the colourful reef nearby. Boat traffic and fishing gear pose risks to these mammals and turtles.|The mystery is not solved by swimming faster. Observe from a respectful distance, follow local instructions and leave the animal room to surface. Seeing nothing is still a successful visit if the habitat remains undisturbed. The evidence points to an ecosystem worth protecting, even when its most famous resident stays hidden.
+          en|coral-kingdom|When the reef turns white|Red Sea · A warning hidden in colour|Picture two images of the same reef: one alive with colour, the other startlingly pale. What has vanished? Corals are animals; many host microscopic algae that provide colour and energy. Under prolonged heat stress they can lose those partners, exposing the white skeleton beneath living tissue.|Bleaching is not automatically death. Recovery is possible if stress subsides, but extended heat makes survival harder. NOAA monitors temperature-related risk because a reef can look magnificent from the surface while undergoing dangerous changes below.|For a visitor, small choices matter: avoid standing on coral, touching marine life or letting equipment drag across a reef. The documentary question is not whether the reef looks good today. It is whether future visitors will have the same chance to see a living one.
+          en|dolphin-house|The hours the dolphins need to disappear|Samadai · The rest that must be protected|At dawn, imagine dolphins returning from the open sea. They have spent the night feeding, and now the sheltered lagoon offers something more valuable than a dramatic jump: rest. It is tempting to think that every dolphin approaching the surface is inviting company. The science tells a more complicated story.|At Sha’ab Samadai near Marsa Alam, spinner dolphins use sheltered water during the day. HEPCA documents how increasing visitor pressure led to a conservation response and managed access. Interrupting rest repeatedly can have consequences far beyond a single swim.|When watching dolphins around the Red Sea, keep your distance, never chase them and respect the guide’s boundaries. An encounter cannot be promised. Sometimes the most remarkable moment is choosing to watch from afar while the animals simply continue their lives.
+          en|thistlegorm|A shipwreck that cannot speak|Northern Red Sea · Underwater heritage|Imagine a diver seeing a dark outline emerge from blue water. It is not a reef shaped like a ship; it is the remains of the SS Thistlegorm. Its structure has become a remarkable underwater heritage site. The suspense is not in inventing a ghost story, but in discovering what survives.|HEPCA documents conservation interventions following damage to the wreck. Mooring systems help vessels avoid attaching directly to fragile historic structures. The challenge is to make exploration compatible with preservation: a ship can survive decades underwater and still suffer from the way it is visited.|Wreck diving calls for suitable training, conditions and an experienced operator; never enter a wreck beyond your certification. Look without removing objects. The real treasure is evidence of the past that can remain for the next diver. This story connects to wreck experiences, not a promise that a specific wreck is available.
+          en|luxor|The city divided by the Nile|Luxor · The mystery of two banks|Stand beside the Nile in your imagination. Across the water, the landscape holds the tombs of kings and queens. Behind you, great temples recall a city of extraordinary power. Why did ancient Thebes leave such different traces on opposite banks?|UNESCO identifies ancient Thebes, a historic capital in the Middle and New Kingdoms, as a world heritage property. Karnak and Luxor temples sit on the east bank; immense archaeological remains, including royal necropolises, occupy the west. Together they reveal a civilisation that invested enormous skill in buildings, rituals and remembrance.|A visit is more powerful when you read the spaces rather than rushing between monuments. Notice the scale of columns, the change from open courts to enclosed chambers and the relationship between river and desert. The answer is not a single secret inscription. It is a whole city that makes the past visible in stone.
+          en|giza|The puzzle carved in a skyline|Giza · Beyond the silhouette|From a distance, the pyramids appear almost weightless against the sky. At their base, perception changes: each course of stone confronts the visitor with the work of people. How did generations of builders transform a landscape into a monumental record of royal power?|UNESCO places Giza in a larger funerary landscape stretching from Giza to Dahshur, linked to ancient Memphis. Saqqara's step pyramid, mastabas, temples and later pyramids reveal the development of Egyptian monumental architecture. The Great Pyramid of Khufu is the surviving wonder of the ancient world.|Rather than chasing fictional powers or unsupported secrets, follow archaeological evidence: forms changed over time, and the surrounding sites are part of the story. Look carefully at the landscape before making your next photograph. Egypt’s most compelling mystery is not who invented it from outside; it is what human organisation and knowledge made possible.
+          ar|orange-bay|البوصلة التي فقدت اتجاهها|أورانج باي · رسالة غير متوقعة|على متن القارب المتجه إلى أورانج باي، فتحت لينا بوصلة والدها لأول مرة منذ رحيله. اهتزت الإبرة ثم استقرت. تحت الزجاج المشروخ وجدت ورقة مطوية تحمل ثلاث كلمات: «انظري تحت السطح». لم يخبرها قط بما يقصد. وبينما تحول البحر إلى اللون الفيروزي، راودها سؤال: هل ترك لها شيئًا على الجزيرة؟|عندما وصل القارب إلى الشعاب، اختار القبطان عوامة رسو بدلًا من إلقاء المرساة. نظرت لينا في المياه، فإذا بمدينة كاملة من الكائنات الحية تحتها، مدينة لم تلحظ وجودها طوال الرحلة. عندها فهمت الرسالة. لم يكن والدها يدعوها للبحث عن كنز مدفون، بل إلى رؤية ما قد يدمره الإهمال في لحظة.|المشهد من وحي الخيال، لكن القضية حقيقية. تعمل جمعية هيبكا على إنشاء وصيانة عوامات الرسو لتقليل أضرار المراسي على شعاب البحر الأحمر. قد يكون أثمن ما تحت القارب هو العالم الحي الذي لم تمسه المرساة.
+          ar|mahmya|الجزيرة التي كادت تتغيّر للأبد|المحمية · وعد على الشاطئ|تخيّل شقيقين يصلان إلى المحمية حاملين صورة قديمة لجزر الجفتون. يبحثان عن الشاطئ الذي كانت والدتهما تصفه. على ظهر الصورة سؤال غريب: «هل سيبقى هنا؟». يبدو البحر خالدًا، لكن مصير هذه الجزيرة الهادئة كان في يوم من الأيام موضع صراع حقيقي.|عام 2004، واجهت الجفتون مشروع تطوير سياحي ضخمًا. تحركت هيبكا ومجموعات محلية، وجمعت حملة الحماية دعمًا دوليًا وأصواتًا كثيرة دفاعًا عن الجزيرة. وفي الحكاية الخيالية لا يجد الشقيقان كهفًا سريًا، بل يكتشفان أن بقاء الشاطئ نفسه لم يكن أمرًا مضمونًا.|للجفتون أهمية بيئية، بما فيها الموائل البحرية ومناطق تعشيش السلاحف. استمتع بالطبيعة دون جمع الأصداف أو إزعاج الكائنات. الشخصيات خيالية، أما حملة حماية الجزيرة فموثّقة. أحيانًا تكون المفاجأة الأعظم أن مكانًا عاديًا ما زال موجودًا.
+          ar|abu-dabbab|الظل الذي اختفى وسط الأعشاب|أبو دباب · سرّ الأطوم|تخيّل غواصًا ينظر إلى قاع البحر، فيرى ظلًا كبيرًا يتحرك فوق مرج أخضر، يختفي لحظات وسط الرواسب، ثم يظهر مرة أخرى. هل هو سلحفاة عملاقة؟ الأطوم حيوان مختلف؛ إنه ثديي بحري يتغذى على الأعشاب البحرية ويصعد إلى السطح للتنفس. المشهد مدخل تخيّلي وليس وعدًا بالمشاهدة.|توضح هيبكا أهمية مرسى أبو دباب كموقع لمشاهدة الأطوم في البحر الأحمر المصري. الأعشاب البحرية ليست خلفية للصورة؛ إنها مصدر غذائه وموطن حيوي لا يقل أهمية عن الشعاب الملونة. وتهدد حركة القوارب ومعدات الصيد هذه الثدييات والسلاحف.|لا يُحل اللغز بمطاردة الظل. راقب من مسافة آمنة، واتبع التعليمات المحلية واترك للحيوان مساحة للصعود والتنفس. حتى إن لم ترَ أطومًا، فقد نجحت رحلتك إذا تركت موطنه دون إزعاج. الدليل الحقيقي هنا هو النظام البيئي الذي يستحق الحماية.
+          ar|coral-kingdom|حين يفقد المرجان ألوانه|البحر الأحمر · إنذار تحت الماء|تخيّل صورتين للشعاب نفسها: الأولى زاهية الألوان والثانية شاحبة بشكل مقلق. ما الذي اختفى؟ المرجان حيوان، ويعيش كثير منه بالشراكة مع طحالب مجهرية تمنحه اللون والطاقة. عند استمرار الإجهاد الحراري قد يفقد هذه الطحالب، فيظهر الهيكل الأبيض من خلال النسيج الحي.|لا يعني ابيضاض المرجان موته مباشرة؛ قد يتعافى إذا خف الإجهاد، لكن استمرار الحرارة يزيد الخطر. تراقب الإدارة الوطنية الأمريكية للمحيطات والغلاف الجوي مخاطر الحرارة المرتبطة بالابيضاض. فقد يبدو البحر رائعًا من السطح بينما تتغير الحياة في الأسفل.|للسائح دور بسيط لكنه مهم: لا تقف فوق الشعاب ولا تلمس الكائنات، وتجنب احتكاك معداتك بالمرجان. السؤال الوثائقي ليس هل الشعاب جميلة اليوم، بل هل سيجدها الزائر القادم حية كما وجدتها أنت؟
+          ar|dolphin-house|الساعات التي تحتاج فيها الدلافين للاختفاء|صمداي · استراحة تستحق الحماية|عند الفجر، تخيّل الدلافين عائدة من المياه المفتوحة بعد ليلة قضتها في البحث عن الغذاء. في البحيرة المحمية تبحث عن شيء أثمن من قفزة مبهرة أمام الكاميرا: الراحة. قد يظن الزائر أن ظهور الدلفين على السطح دعوة للسباحة معه؛ لكن العلم يروي قصة مختلفة.|في شعاب صمداي قرب مرسى علم، تستخدم الدلافين الدوارة المياه المحمية نهارًا. توثّق هيبكا كيف أدت زيادة ضغط الزائرين إلى جهود حماية وتنظيم الزيارة. تكرار مقاطعة الراحة قد يؤثر في الحيوان بعد انتهاء الزيارة بوقت طويل.|عند مشاهدة الدلافين في البحر الأحمر، حافظ على مسافتك ولا تطاردها واحترم تعليمات المرشد. لا يمكن ضمان اللقاء مع حيوان بري. ربما تكون اللحظة الأروع هي أن تراقبه من بعيد وهو يواصل حياته دون أن تضطره لتغيير مساره.
+          ar|thistlegorm|حطام سفينة لا يستطيع الكلام|شمال البحر الأحمر · تراث غارق|تخيّل غواصًا يقترب من كتلة مظلمة تظهر تدريجيًا في الزرقة. ليست شعابًا على شكل سفينة، بل بقايا السفينة التاريخية إس إس ثيستلجورم. أصبح الحطام موقعًا ذا قيمة تراثية استثنائية تحت الماء. الإثارة ليست في اختلاق قصة أشباح، بل في اكتشاف ما بقي.|توثّق هيبكا تدخلات الحماية بعد تعرض أجزاء من الحطام للأضرار. وتساعد أنظمة الرسو القوارب على عدم ربط نفسها مباشرة بالهيكل الهش. التحدي أن يكون الاستكشاف متوافقًا مع الحفاظ عليه؛ فقد يصمد الحطام عقودًا ويستمر تآكله بسبب طريقة زيارته.|يتطلب الغوص عند حطام السفن تدريبًا مناسبًا وظروفًا ملائمة ومشغلًا محترفًا. لا تدخل الحطام بما يتجاوز تأهيلك ولا تنتزع منه شيئًا. الكنز الحقيقي هو أن تبقى الأدلة للغواص القادم. رابط التجربة يشير لرحلات الحطام، وليس ضمانًا لإتاحة سفينة بعينها.
+          ar|luxor|المدينة التي قسمها النيل|الأقصر · لغز الضفتين|قف بخيالك على ضفة النيل. أمامك آثار مقابر الملوك والملكات، وخلفك معابد تروي حكاية مدينة بلغت ذروة قوتها. لماذا تركت طيبة القديمة هذه الشواهد المختلفة على ضفتي نهر واحد؟|تدرج اليونسكو طيبة القديمة ضمن مواقع التراث العالمي، وقد كانت عاصمة لمصر في عصرَي الدولة الوسطى والحديثة. يقع معبدا الكرنك والأقصر على الضفة الشرقية، بينما تضم الغربية مناطق أثرية واسعة ومقابر ملكية. تكشف هذه الآثار معًا حضارة استثمرت مهارة هائلة في العمارة والطقوس والذاكرة.|لا تستعجل التقاط الصور بين المعالم. تأمل ضخامة الأعمدة، والانتقال من الساحات إلى الحجرات الداخلية وعلاقة النهر بالصحراء. الإجابة ليست نقشًا سريًا واحدًا. إنها مدينة كاملة جعلت الماضي مرئيًا في الحجر.
+          ar|giza|اللغز المرسوم على الأفق|الجيزة · ما وراء الصورة الشهيرة|تبدو الأهرامات من بعيد وكأنها بلا وزن أمام السماء. وعند قاعدتها يتغير الإدراك تمامًا؛ كل صف من الحجارة يجعلك تواجه حجم العمل البشري. كيف استطاعت أجيال من البنّائين تحويل الأرض إلى سجل ضخم للقوة الملكية؟|تضع اليونسكو أهرامات الجيزة داخل مشهد جنائزي أوسع يمتد من الجيزة إلى دهشور ويرتبط بمنف القديمة. تكشف مصاطب سقارة والهرم المدرج والمعابد والأهرامات التالية تطور العمارة المصرية الضخمة. والهرم الأكبر لخوفو هو العجيبة الباقية من عجائب العالم القديم.|بدلًا من ملاحقة أسرار مختلقة وقوى لا دليل عليها، اتبع الشواهد الأثرية. تطورت الأشكال بمرور الزمن، وتشكل المواقع المحيطة جزءًا من القصة. سر مصر المثير ليس في من صنعها من خارج هذا العالم، بل في ما استطاع البشر تحقيقه بالمعرفة والتنظيم.
+          de|orange-bay|Der Kompass ohne Richtung|Orange Bay · Eine unerwartete Botschaft|Auf dem Boot nach Orange Bay öffnete Lina zum ersten Mal seit dem Tod ihres Vaters seinen Kompass. Die Nadel zitterte. Unter dem gesprungenen Glas lag ein Zettel: „Schau unter die Oberfläche.“ Als das Meer türkis wurde, fragte sie sich, ob er ihr etwas auf der Insel hinterlassen hatte.|Am Riff nutzte der Kapitän eine Boje, statt den Anker zu werfen. Lina sah unter sich eine lebendige Stadt aus Korallen und Fischen, an der sie beinahe vorbeigefahren wäre. Plötzlich verstand sie die Botschaft: Kein vergrabener Schatz, sondern eine Welt, die Unachtsamkeit zerstören könnte.|Die Szene ist erfunden, die Bedrohung real. HEPCA betreibt und wartet Bojen, um Ankerschäden an den Riffen des ägyptischen Roten Meeres zu begrenzen. Der kostbarste Schatz unter einem Boot ist vielleicht der Lebensraum, den es nicht berührt.
+          de|mahmya|Die Insel, die beinahe für immer verändert wurde|Mahmya · Ein Versprechen am Strand|Stell dir zwei Geschwister vor, die mit einem alten Foto von Giftun nach Mahmya kommen. Sie suchen den Strand aus den Erinnerungen ihrer Mutter. Auf der Rückseite steht eine Frage: „Wird er noch da sein?“ Das Meer wirkt zeitlos, doch die Zukunft der Insel war keineswegs selbstverständlich.|2004 bedrohte ein grosses Tourismusprojekt Giftun. HEPCA und andere lokale Gruppen mobilisierten Unterstützung; Boote, Petitionen und internationale Aufmerksamkeit halfen, die Insel zu schützen. Die erfundenen Geschwister finden keine geheime Höhle, sondern erkennen, dass Menschen sich für den Erhalt der Küste entschieden haben.|Giftun ist auch für seine marinen Lebensräume und nistenden Schildkröten bedeutend. Geniesse die Natur, ohne Muscheln mitzunehmen oder Tiere zu stören. Die Familie ist fiktiv, die Kampagne dokumentiert. Manchmal ist die grösste Überraschung, dass ein Strand noch existiert.
+          de|abu-dabbab|Der Schatten im Seegras|Abu Dabbab · Der scheue Dugong|Ein Schnorchler blickt hinab. Etwas Grosses gleitet über die grüne Wiese, verschwindet in aufgewirbeltem Sand und taucht wieder auf. Eine riesige Schildkröte? Ein Dugong ist ein Meeressäuger, der Seegras frisst und zum Atmen an die Oberfläche muss. Die Szene ist vorgestellt, keine Sichtungsgarantie.|HEPCA nennt Marsa Abu Dabab als wichtigen Ort für Dugong-Sichtungen im ägyptischen Roten Meer. Die Seegraswiese ist sein Nahrungsgebiet und ebenso wertvoll wie das bunte Riff. Boote und Fischereigeräte gefährden diese Tiere und Schildkröten.|Das Rätsel lässt sich nicht durch schnelleres Schwimmen lösen. Beobachte mit Abstand, beachte die örtlichen Regeln und lass dem Tier Raum zum Auftauchen. Auch ohne Sichtung ist der Besuch gelungen, wenn der Lebensraum ungestört bleibt.
+          de|coral-kingdom|Wenn das Riff weiss wird|Rotes Meer · Eine Warnung in Farbe|Zwei Bilder desselben Riffs: eines farbenprächtig, das andere erschreckend blass. Was fehlt? Korallen sind Tiere; viele leben mit mikroskopischen Algen, die ihnen Farbe und Energie liefern. Bei anhaltendem Hitzestress können sie die Partner verlieren, sodass das weisse Skelett durch das lebende Gewebe sichtbar wird.|Korallenbleiche bedeutet nicht sofort den Tod. Sinkt der Stress, kann Erholung möglich sein; lange Hitze erhöht das Risiko. NOAA überwacht temperaturbedingte Gefahren, denn unter einer prachtvollen Wasseroberfläche kann sich ein Riff dramatisch verändern.|Berühre keine Korallen, stelle dich nicht auf sie und lass keine Ausrüstung über das Riff schleifen. Die entscheidende Frage lautet nicht, ob es heute schön aussieht, sondern ob künftige Gäste dieselbe lebendige Welt sehen können.
+          de|dolphin-house|Die Stunden, in denen Delfine verschwinden müssen|Samadai · Ruhe als Schutzgut|Stell dir Delfine vor, die im Morgengrauen aus dem offenen Meer zurückkehren. Nach der nächtlichen Nahrungssuche bietet die geschützte Lagune etwas Wertvolleres als einen spektakulären Sprung: Ruhe. Ein Delfin an der Oberfläche lädt Menschen nicht zwangsläufig zum Mitschwimmen ein.|Am Sha’ab Samadai bei Marsa Alam nutzen Spinnerdelfine tagsüber geschütztes Wasser. HEPCA dokumentiert, wie steigender Besucherdruck Schutzmassnahmen und geregelten Zugang erforderlich machte. Wiederholte Störungen der Ruhe können weitreichende Folgen haben.|Halte beim Beobachten Abstand, verfolge die Tiere nicht und respektiere die Grenzen des Guides. Begegnungen sind nicht garantiert. Der stärkste Moment kann sein, aus der Ferne zuzusehen, wie die Tiere ihr eigenes Leben weiterführen.
+          de|thistlegorm|Ein Schiffswrack, das nicht sprechen kann|Nördliches Rotes Meer · Versunkenes Erbe|Ein Taucher sieht im blauen Wasser eine dunkle Silhouette auftauchen. Es ist kein Riff in Schiffsform, sondern die SS Thistlegorm. Das Wrack ist ein bedeutendes Unterwasserkulturerbe. Die Spannung entsteht nicht durch erfundene Geister, sondern durch die Frage, was erhalten geblieben ist.|HEPCA dokumentiert Schutzarbeiten nach Schäden am Wrack. Bojensysteme ermöglichen das Festmachen, ohne fragile historische Strukturen direkt zu belasten. Ein Schiff kann Jahrzehnte unter Wasser überdauern und dennoch unter Besuchen leiden.|Wracktauchen erfordert passende Ausbildung, Bedingungen und erfahrene Anbieter. Dringe nie über deine Qualifikation hinaus in ein Wrack ein und entnimm nichts. Der wahre Schatz sind Zeugnisse, die auch der nächste Taucher sehen kann. Der Erlebnislink garantiert kein bestimmtes Wrack.
+          de|luxor|Die Stadt, die der Nil teilte|Luxor · Das Rätsel zweier Ufer|Stell dir vor, du stehst am Nil. Gegenüber liegen Gräber von Königen und Königinnen; hinter dir erinnern grosse Tempel an eine mächtige Stadt. Warum hinterliess das antike Theben auf beiden Ufern so unterschiedliche Spuren?|UNESCO führt Theben, eine Hauptstadt im Mittleren und Neuen Reich, als Welterbe. Karnak und der Luxor-Tempel liegen am Ostufer; am Westufer befinden sich weitläufige archäologische Stätten mit königlichen Nekropolen. Sie zeugen von enormer Kunstfertigkeit in Architektur und Ritualen.|Betrachte die Räume, Säulen und Übergänge von offenen Höfen zu geschlossenen Kammern. Beachte die Beziehung zwischen Fluss und Wüste. Die Antwort ist keine geheime Inschrift: Die ganze Stadt macht die Vergangenheit in Stein sichtbar.
+          de|giza|Das Rätsel in der Silhouette|Gizeh · Mehr als ein Bild|Von weitem wirken die Pyramiden beinahe schwerelos. Am Fuss jeder Pyramide verändert sich der Blick: Jede Steinreihe zeugt von menschlicher Arbeit. Wie verwandelten Generationen von Baumeistern eine Landschaft in ein monumentales Zeugnis königlicher Macht?|UNESCO ordnet Gizeh einer grösseren Gräberlandschaft bis Dahschur zu, die mit dem antiken Memphis verbunden ist. Die Stufenpyramide von Sakkara, Mastabas, Tempel und spätere Pyramiden zeigen die Entwicklung monumentaler Architektur. Die Cheops-Pyramide ist das erhaltene der antiken Weltwunder.|Folge archäologischen Belegen statt unbelegten Geheimnissen. Bauformen veränderten sich über die Zeit; auch die umliegenden Stätten gehören zur Geschichte. Das faszinierende Rätsel ist, was menschliche Organisation und Wissen möglich machten.
+          ru|orange-bay|Компас, потерявший направление|Оранж-Бей · Неожиданное послание|На катере к Оранж-Бей Лина впервые после смерти отца открыла его компас. Стрелка дрогнула. Под треснувшим стеклом лежала записка: «Посмотри под поверхность». Отец никогда не объяснял этих слов. Пока вода становилась бирюзовой, Лина гадала, не оставил ли он ей что-то на острове.|У рифа капитан воспользовался швартовным буем вместо якоря. Лина увидела под водой живой город кораллов и рыб, существования которого раньше не замечала. Послание стало понятным: речь шла не о зарытом сокровище, а о мире, который может уничтожить небрежность.|Сцена придумана, но проблема реальна. HEPCA устанавливает и обслуживает буи, чтобы уменьшить повреждение рифов египетского Красного моря якорями. Возможно, самое ценное под судном — среда, которой оно не коснулось.
+          ru|mahmya|Остров, который едва не изменился навсегда|Махмья · Обещание на берегу|Представьте брата и сестру, приехавших на Махмью со старой фотографией Гифтуна. Они ищут пляж из воспоминаний матери. На обороте снимка вопрос: «Он ещё будет здесь?» Море кажется вечным, но будущее тихого острова было далеко не предрешено.|В 2004 году Гифтуну угрожал масштабный туристический проект. HEPCA и местные организации объединили сторонников; петиции, катера и международное внимание помогли защитить остров. В вымышленной истории поиски заканчиваются не тайной пещерой, а пониманием того, что берег сохранился благодаря людям.|Гифтун важен и для морских экосистем, и для гнездящихся черепах. Наслаждайтесь природой, не собирая раковины и не тревожа животных. Семья вымышлена, кампания документирована. Иногда главный поворот сюжета — пляж, который всё ещё существует.
+          ru|abu-dabbab|Тень в морской траве|Абу-Дабаб · Таинственный дюгонь|Любитель сноркелинга смотрит вниз. Крупное существо скользит над зелёным лугом, исчезает в облаке песка и снова показывается. Гигантская черепаха? Дюгонь — морское млекопитающее, которое питается морской травой и всплывает для дыхания. Это воображаемое начало, а не гарантия встречи.|HEPCA отмечает Марса-Абу-Дабаб как важное место наблюдений дюгоней в египетской части Красного моря. Морской луг — источник пищи и не менее важная среда обитания, чем яркий риф. Лодки и рыболовные снасти угрожают этим животным и черепахам.|Тайну нельзя раскрыть, ускорившись вслед за животным. Соблюдайте дистанцию и местные правила, оставляйте место для всплытия. Даже без встречи посещение удачно, если среда осталась нетронутой. Здесь нужно защищать целую экосистему.
+          ru|coral-kingdom|Когда риф становится белым|Красное море · Предупреждение в цвете|Два снимка одного рифа: на первом яркие краски, на втором пугающая бледность. Что исчезло? Кораллы — животные; многие живут в симбиозе с микроскопическими водорослями, дающими цвет и энергию. При длительном тепловом стрессе они могут потерять партнёров, и белый скелет становится виден через живую ткань.|Обесцвечивание не означает немедленной гибели. При уменьшении стресса возможно восстановление, но длительное тепло повышает риск. NOAA следит за температурными угрозами: великолепный вид с поверхности не означает, что риф внизу благополучен.|Не наступайте на кораллы, не трогайте их и не позволяйте снаряжению задевать риф. Вопрос не в том, красив ли он сегодня, а увидят ли будущие путешественники такой же живой мир.
+          ru|dolphin-house|Часы, когда дельфинам нужно исчезнуть|Самадай · Право на отдых|Представьте дельфинов, возвращающихся из открытого моря на рассвете. После ночной охоты защищённая лагуна даёт им нечто ценнее зрелищного прыжка — отдых. Появление дельфина на поверхности не обязательно приглашает человека плыть рядом.|На рифе Шааб-Самадай близ Марса-Алама дельфины-вертушки используют защищённую воду днём. HEPCA документирует, как рост туристической нагрузки привёл к мерам охраны и регулированию доступа. Постоянное нарушение отдыха может иметь последствия далеко за пределами одной встречи.|Наблюдайте за дельфинами издалека, не преследуйте их и соблюдайте указания гида. Встречу нельзя гарантировать. Самый впечатляющий момент иногда состоит в том, чтобы дать животным спокойно продолжить свою жизнь.
+          ru|thistlegorm|Корабль, который не может говорить|Северное Красное море · Подводное наследие|Представьте дайвера, перед которым из синевы возникает тёмный силуэт. Это не риф в форме корабля, а останки SS Thistlegorm. Судно стало значимым памятником подводного наследия. Интрига не в выдуманных призраках, а в том, что сохранилось.|HEPCA описывает работы по сохранению после повреждений корабля. Системы швартовки позволяют не крепить суда непосредственно к хрупким историческим конструкциям. Корабль способен пережить десятилетия под водой и всё же пострадать от неправильного посещения.|Погружения к затонувшим судам требуют подготовки, подходящих условий и опытного оператора. Не проникайте внутрь за пределами своей квалификации и ничего не забирайте. Настоящее сокровище — свидетельства прошлого для следующего дайвера. Ссылка не гарантирует доступ к конкретному кораблю.
+          ru|luxor|Город, разделённый Нилом|Луксор · Загадка двух берегов|Мысленно встаньте у Нила. На другом берегу — гробницы царей и цариц; за спиной — великие храмы, напоминающие о могуществе города. Почему древние Фивы оставили настолько разные следы по обе стороны реки?|ЮНЕСКО включает древние Фивы, столицу эпох Среднего и Нового царств, в список Всемирного наследия. Карнакский и Луксорский храмы находятся на восточном берегу, западный хранит обширные археологические памятники и царские некрополи. Вместе они раскрывают мастерство цивилизации и её ритуалы.|Не спешите от одного памятника к другому. Замечайте масштаб колонн, переход от дворов к закрытым помещениям и связь реки с пустыней. Ответ — не одна тайная надпись, а целый город, воплотивший прошлое в камне.
+          ru|giza|Загадка, вырезанная на горизонте|Гиза · За пределами силуэта|Издали пирамиды кажутся почти невесомыми. У основания восприятие меняется: каждый ряд камней напоминает о человеческом труде. Как поколения строителей превратили целый ландшафт в монументальное свидетельство царской власти?|ЮНЕСКО рассматривает Гизу в составе обширного некрополя до Дахшура, связанного с древним Мемфисом. Ступенчатая пирамида Саккары, мастабы, храмы и позднейшие пирамиды показывают развитие архитектуры. Великая пирамида Хуфу — сохранившееся чудо древнего мира.|Следуйте археологическим доказательствам, а не неподтверждённым теориям. Формы сооружений менялись, окружающие памятники тоже часть истории. Главная загадка Египта — не помощь извне, а возможности человеческой организации и знаний.
+          fr|orange-bay|La boussole qui ne montrait plus le nord|Orange Bay · Un message inattendu|Sur le bateau vers Orange Bay, Lina ouvre enfin la boussole de son père disparu. L’aiguille tremble. Sous le verre fendu, un papier plié porte ces mots : « Regarde sous la surface. » Tandis que l’eau devient turquoise, elle se demande s’il lui a laissé quelque chose sur l’île.|Près du récif, le capitaine utilise une bouée au lieu de jeter l’ancre. Lina découvre une cité vivante de coraux et de poissons, invisible jusque-là. Le message prend sens : il ne s’agit pas d’un trésor enterré, mais d’un monde que la négligence peut détruire.|La scène est inventée, le problème est réel. HEPCA installe et entretient des mouillages pour limiter les dommages aux récifs de la mer Rouge égyptienne. Le trésor le plus précieux sous un bateau est peut-être l’habitat qu’il ne touche pas.
+          fr|mahmya|L’île qui faillit changer à jamais|Mahmya · Une promesse sur le rivage|Imaginez un frère et une sœur arrivant à Mahmya avec une vieille photo de Giftun. Ils cherchent la plage dont parlait leur mère. Au dos, une question : « Sera-t-elle encore là ? » La mer paraît éternelle, pourtant l’avenir de cette île tranquille était loin d’être assuré.|En 2004, un vaste projet touristique menaçait Giftun. HEPCA et des groupes locaux ont mobilisé des soutiens ; bateaux, pétitions et attention internationale ont contribué à protéger l’île. Les personnages découvrent non une grotte secrète, mais un rivage préservé par l’engagement humain.|Giftun abrite aussi des habitats marins et des sites de ponte de tortues. Profitez du paysage sans collecter de coquillages ni déranger les animaux. La famille est fictive, la campagne est documentée. Parfois, le plus beau rebondissement est une plage toujours présente.
+          fr|abu-dabbab|L’ombre dans l’herbier|Abu Dabbab · Le dugong insaisissable|Un nageur regarde vers le fond. Une masse glisse au-dessus d’une prairie verte, disparaît dans un nuage de sable et réapparaît. Une tortue géante ? Le dugong est un mammifère marin qui se nourrit d’herbes marines et remonte respirer. Cette scène imaginée ne garantit aucune observation.|HEPCA identifie Marsa Abu Dabab comme un site important pour observer les dugongs en mer Rouge égyptienne. L’herbier fournit leur nourriture et constitue un habitat aussi précieux que le récif voisin. Les bateaux et les engins de pêche menacent ces mammifères et les tortues.|Ne résolvez pas le mystère en nageant plus vite. Gardez vos distances, suivez les consignes locales et laissez l’animal remonter librement. Même sans rencontre, la visite est réussie si l’habitat reste intact.
+          fr|coral-kingdom|Quand le récif devient blanc|Mer Rouge · Un avertissement en couleurs|Imaginez deux images du même récif, l’une éclatante, l’autre étonnamment pâle. Qu’a-t-il perdu ? Les coraux sont des animaux ; beaucoup hébergent des algues microscopiques qui leur fournissent couleur et énergie. Sous un stress thermique prolongé, ils peuvent perdre ces partenaires, laissant voir leur squelette blanc à travers les tissus vivants.|Le blanchissement ne signifie pas nécessairement la mort. Une récupération est possible si le stress diminue, mais une chaleur durable aggrave le danger. NOAA surveille les risques liés aux températures, car la mer peut sembler magnifique tandis que le récif change en profondeur.|Évitez de toucher ou de piétiner le corail et de laisser votre matériel frotter le récif. La question n’est pas seulement sa beauté actuelle, mais la possibilité pour les prochains voyageurs d’admirer un récif vivant.
+          fr|dolphin-house|Les heures où les dauphins doivent disparaître|Samadai · Le droit au repos|À l’aube, imaginez des dauphins revenant du large. Après une nuit de chasse, la lagune abritée leur offre mieux qu’un saut spectaculaire : du repos. Un dauphin qui surgit en surface n’invite pas forcément les humains à le rejoindre.|Au récif de Sha’ab Samadai près de Marsa Alam, les dauphins à long bec utilisent ces eaux abritées le jour. HEPCA documente la manière dont la pression touristique croissante a conduit à des mesures de protection et à l’encadrement de l’accès. Interrompre régulièrement leur repos peut avoir des conséquences durables.|Gardez vos distances, ne les poursuivez jamais et respectez les limites fixées par le guide. Une rencontre ne peut être garantie. Le moment le plus remarquable est parfois celui où vous laissez les animaux poursuivre leur vie.
+          fr|thistlegorm|Une épave qui ne peut plus parler|Nord de la mer Rouge · Patrimoine immergé|Imaginez un plongeur voyant une silhouette sombre sortir du bleu. Ce n’est pas un récif en forme de navire, mais le SS Thistlegorm, un remarquable patrimoine sous-marin. Le suspense n’est pas une histoire de fantômes inventée : il réside dans ce qui a survécu.|HEPCA documente les interventions de conservation menées après des dommages à l’épave. Les mouillages aident les bateaux à éviter de se fixer directement sur les structures fragiles. Un navire peut survivre des décennies sous l’eau et souffrir pourtant de la façon dont on le visite.|La plongée sur épave exige formation, conditions adaptées et encadrement expérimenté. Ne pénétrez pas au-delà de vos qualifications et ne prélevez rien. Le vrai trésor doit rester pour le prochain plongeur ; le lien ne garantit pas l’accès à une épave précise.
+          fr|luxor|La ville que le Nil a divisée|Louxor · L’énigme des deux rives|Imaginez-vous au bord du Nil. De l’autre côté, les tombeaux des rois et des reines ; derrière vous, des temples rappellent une cité puissante. Pourquoi la Thèbes antique a-t-elle laissé des traces si différentes sur les deux rives ?|L’UNESCO classe Thèbes, capitale durant le Moyen et le Nouvel Empire, au patrimoine mondial. Karnak et Louxor se trouvent à l’est ; à l’ouest s’étendent des sites archéologiques et des nécropoles royales. Ensemble, ils témoignent d’un immense savoir-faire architectural et rituel.|Prenez le temps de lire les espaces : colonnes, passage des cours ouvertes aux salles fermées, rapport entre fleuve et désert. La réponse n’est pas une inscription secrète, mais une ville entière qui rend le passé visible dans la pierre.
+          fr|giza|L’énigme gravée dans l’horizon|Gizeh · Au-delà de la silhouette|De loin, les pyramides paraissent presque sans poids. Au pied de l’une d’elles, chaque rangée de pierre rappelle l’ampleur du travail humain. Comment des générations de bâtisseurs ont-elles transformé ce paysage en témoignage monumental du pouvoir royal ?|L’UNESCO situe Gizeh dans un vaste paysage funéraire jusqu’à Dahchour, lié à Memphis. Pyramide à degrés de Saqqarah, mastabas, temples et pyramides ultérieures retracent l’évolution de l’architecture. La Grande Pyramide de Khéops est la merveille antique qui subsiste.|Suivez les preuves archéologiques plutôt que les théories sans fondement. Les formes ont évolué avec le temps et les sites voisins racontent une partie de l’histoire. Le véritable mystère réside dans ce que les connaissances et l’organisation humaines ont rendu possible.
+          pl|orange-bay|Kompas, który stracił kierunek|Orange Bay · Nieoczekiwana wiadomość|Na łodzi płynącej do Orange Bay Lina po raz pierwszy od śmierci ojca otwiera jego kompas. Igła drży. Pod pękniętym szkłem znajduje kartkę: „Spójrz pod powierzchnię”. Gdy woda staje się turkusowa, zastanawia się, czy ojciec zostawił coś na wyspie.|Przy rafie kapitan korzysta z boi zamiast rzucać kotwicę. Lina widzi pod sobą żywe miasto koralowców i ryb, którego wcześniej nie dostrzegała. Wiadomość nabiera sensu: nie chodzi o zakopany skarb, lecz świat, który można zniszczyć przez nieostrożność.|Scena jest fikcyjna, problem prawdziwy. HEPCA instaluje i utrzymuje boje, aby ograniczyć szkody od kotwic na egipskich rafach Morza Czerwonego. Najcenniejszym skarbem pod łodzią może być siedlisko, którego łódź nie dotyka.
+          pl|mahmya|Wyspa, która niemal zmieniła się na zawsze|Mahmya · Obietnica na brzegu|Wyobraź sobie rodzeństwo przybywające na Mahmya ze starym zdjęciem Giftun. Szukają plaży z opowieści matki. Na odwrocie zdjęcia widnieje pytanie: „Czy nadal tam będzie?”. Morze wydaje się wieczne, lecz przyszłość spokojnej wyspy nie była oczywista.|W 2004 roku Giftun zagroził wielki projekt turystyczny. HEPCA i lokalne organizacje zebrały zwolenników; łodzie, petycje i międzynarodowa uwaga pomogły wyspę ochronić. Bohaterowie nie znajdują tajnej jaskini, lecz odkrywają, że brzeg ocalał dzięki decyzjom ludzi.|Giftun ma także znaczenie dla morskich siedlisk i gniazdujących żółwi. Ciesz się naturą bez zbierania muszli czy niepokojenia zwierząt. Rodzina jest wymyślona, kampania udokumentowana. Czasem największy zwrot akcji to plaża, która wciąż istnieje.
+          pl|abu-dabbab|Cień na podwodnej łące|Abu Dabbab · Nieuchwytny diugoń|Nurek powierzchniowy patrzy w dół. Duży kształt przesuwa się nad zieloną łąką, znika w obłoku piasku i pojawia ponownie. Ogromny żółw? Diugoń to ssak morski żywiący się trawą morską, który musi wynurzać się, by oddychać. To wyobrażona scena, nie gwarancja spotkania.|HEPCA wskazuje Marsa Abu Dabab jako ważny obszar obserwacji diugoni w egipskim Morzu Czerwonym. Łąka jest źródłem pożywienia i siedliskiem równie cennym jak barwna rafa. Łodzie i narzędzia połowowe zagrażają ssakom oraz żółwiom.|Nie rozwiązuj zagadki, płynąc szybciej w stronę zwierzęcia. Zachowaj dystans, przestrzegaj zasad i pozostaw miejsce do wynurzenia. Nawet bez spotkania wizyta jest udana, jeśli siedlisko pozostaje niezakłócone.
+          pl|coral-kingdom|Kiedy rafa staje się biała|Morze Czerwone · Ostrzeżenie w kolorze|Dwa zdjęcia tej samej rafy: jedno pełne barw, drugie niepokojąco blade. Co zniknęło? Koralowce są zwierzętami; wiele z nich żyje z mikroskopijnymi glonami, które dostarczają energii i koloru. Długotrwały stres cieplny może spowodować ich utratę, odsłaniając biały szkielet przez żywą tkankę.|Blaknięcie nie oznacza automatycznie śmierci. Gdy stres ustępuje, możliwa jest regeneracja, lecz przedłużające się ciepło zwiększa ryzyko. NOAA monitoruje zagrożenia termiczne, ponieważ pod piękną powierzchnią wody mogą zachodzić dramatyczne zmiany.|Nie stawaj na rafie ani jej nie dotykaj, nie pozwalaj sprzętowi ocierać się o koralowce. Pytanie nie brzmi, czy rafa jest piękna dziś, lecz czy przyszli goście zobaczą ją żywą.
+          pl|dolphin-house|Godziny, w których delfiny muszą zniknąć|Samadai · Odpoczynek pod ochroną|Wyobraź sobie delfiny powracające z otwartego morza o świcie. Po nocnym żerowaniu osłonięta laguna oferuje im coś cenniejszego niż efektowny skok: odpoczynek. Delfin wynurzający się przy łodzi niekoniecznie zaprasza ludzi do wspólnej kąpieli.|Na rafie Sha’ab Samadai w pobliżu Marsa Alam delfiny długoszczękie korzystają z osłoniętych wód w dzień. HEPCA opisuje, jak presja turystyczna doprowadziła do ochrony i regulacji dostępu. Powtarzające się zakłócenia odpoczynku mogą mieć dalekosiężne skutki.|Obserwuj z dystansu, nie ścigaj zwierząt i przestrzegaj wskazań przewodnika. Spotkania nie da się zagwarantować. Najbardziej niezwykła chwila może polegać na tym, że delfiny spokojnie kontynuują własne życie.
+          pl|thistlegorm|Wrak, który nie może przemówić|Północne Morze Czerwone · Podwodne dziedzictwo|Wyobraź sobie nurka, przed którym z błękitu wyłania się ciemny zarys. To nie rafa w kształcie statku, lecz pozostałości SS Thistlegorm. Wrak jest cennym podwodnym dziedzictwem. Napięcie nie polega na wymyślaniu duchów, tylko odkrywaniu tego, co przetrwało.|HEPCA dokumentuje działania ochronne po uszkodzeniach wraku. Systemy cumownicze pomagają łodziom unikać mocowania bezpośrednio do delikatnych konstrukcji. Statek może przeżyć dziesięciolecia pod wodą, a mimo to ucierpieć wskutek niewłaściwego zwiedzania.|Nurkowanie wrakowe wymaga przygotowania, warunków i doświadczonego operatora. Nie wpływaj do wraku ponad swoje kwalifikacje, nie zabieraj przedmiotów. Skarbem jest świadectwo przeszłości dla kolejnych nurków. Link nie gwarantuje dostępności konkretnego wraku.
+          pl|luxor|Miasto podzielone przez Nil|Luksor · Zagadka dwóch brzegów|Wyobraź sobie, że stoisz nad Nilem. Po drugiej stronie są grobowce królów i królowych, za tobą świątynie przypominają o potędze miasta. Dlaczego dawne Teby pozostawiły tak różne ślady po obu stronach rzeki?|UNESCO wpisuje Teby, stolicę w okresie Średniego i Nowego Państwa, na listę światowego dziedzictwa. Karnak i świątynia w Luksorze leżą na wschodzie; zachodni brzeg kryje stanowiska archeologiczne i królewskie nekropolie. Razem pokazują niezwykły kunszt architektury i obrzędów.|Zamiast spieszyć się między zabytkami, przyjrzyj się kolumnom, przejściom z otwartych dziedzińców do zamkniętych sal i relacji rzeki z pustynią. Odpowiedzią nie jest sekretna inskrypcja, lecz całe miasto niosące przeszłość zapisaną w kamieniu.
+          pl|giza|Zagadka wyryta na horyzoncie|Giza · Poza sylwetką|Z oddali piramidy wydają się niemal nieważkie. U podstawy zmienia się perspektywa: każdy rząd kamieni przywołuje ogrom ludzkiej pracy. Jak pokolenia budowniczych zmieniły krajobraz w monumentalny zapis królewskiej władzy?|UNESCO umieszcza Gizę w szerszym krajobrazie nekropolii aż do Dahszur, związanym z dawnym Memfis. Piramida schodkowa w Sakkarze, mastaby, świątynie i późniejsze piramidy pokazują rozwój architektury monumentalnej. Wielka Piramida Cheopsa jest ocalałym cudem starożytnego świata.|Podążaj za dowodami archeologicznymi, nie za teoriami bez podstaw. Formy budowli zmieniały się z czasem, a sąsiednie miejsca należą do opowieści. Prawdziwa tajemnica Egiptu to możliwości, jakie stworzyła ludzka wiedza i organizacja.
+          it|orange-bay|La bussola che aveva perso la direzione|Orange Bay · Un messaggio inatteso|Sulla barca per Orange Bay, Lina apre per la prima volta dalla morte del padre la sua bussola. L’ago trema. Sotto il vetro incrinato trova un biglietto: «Guarda sotto la superficie». Mentre l’acqua diventa turchese, si chiede se il padre le abbia lasciato qualcosa sull’isola.|Vicino alla barriera, il capitano usa una boa invece di gettare l’ancora. Lina scopre un’intera città vivente di coralli e pesci, che prima non aveva notato. Il messaggio diventa chiaro: non un tesoro sepolto, ma un mondo che la disattenzione potrebbe cancellare.|La scena è immaginaria, il problema reale. HEPCA installa e mantiene ormeggi per ridurre i danni delle ancore sulle barriere del Mar Rosso egiziano. Il tesoro più prezioso sotto la barca può essere l’habitat che non tocca.
+          it|mahmya|L’isola che rischiò di cambiare per sempre|Mahmya · Una promessa sulla riva|Immagina due fratelli che arrivano a Mahmya con una vecchia fotografia di Giftun. Cercano la spiaggia dei ricordi della madre. Sul retro leggono: «Sarà ancora qui?». Il mare sembra eterno, ma il futuro dell’isola non era affatto scontato.|Nel 2004 un grande progetto turistico minacciò Giftun. HEPCA e gruppi locali mobilitarono sostenitori; barche, petizioni e attenzione internazionale contribuirono a proteggere l’isola. I protagonisti immaginari non trovano una grotta segreta, ma comprendono che quella riva è rimasta grazie all’impegno umano.|Giftun è preziosa anche per gli habitat marini e la nidificazione delle tartarughe. Goditi il paesaggio senza raccogliere conchiglie né disturbare gli animali. La famiglia è inventata, la campagna documentata. A volte il vero colpo di scena è una spiaggia ancora esistente.
+          it|abu-dabbab|L’ombra nella prateria marina|Abu Dabbab · L’inafferrabile dugongo|Un nuotatore guarda verso il fondo. Una sagoma enorme scivola sul prato verde, sparisce nella sabbia sospesa e torna visibile. Una tartaruga gigante? Il dugongo è un mammifero marino che si nutre di piante marine e risale per respirare. La scena immaginata non garantisce un avvistamento.|HEPCA indica Marsa Abu Dabab come sito importante per osservare i dugonghi nel Mar Rosso egiziano. La prateria fornisce cibo ed è un habitat prezioso quanto la barriera colorata. Barche e attrezzi da pesca minacciano questi mammiferi e le tartarughe.|Non risolvere il mistero inseguendo l’animale. Mantieni la distanza, rispetta le indicazioni locali e lascialo emergere. Anche senza avvistamenti, una visita è riuscita se l’habitat resta indisturbato.
+          it|coral-kingdom|Quando la barriera diventa bianca|Mar Rosso · Un avvertimento nei colori|Due immagini della stessa barriera: una colorata, l’altra inquietantemente pallida. Che cosa è sparito? I coralli sono animali; molti ospitano alghe microscopiche che forniscono colore ed energia. Uno stress termico prolungato può far perdere questi partner e rendere visibile lo scheletro bianco attraverso il tessuto vivo.|Lo sbiancamento non equivale subito alla morte. Se lo stress diminuisce è possibile un recupero, ma il calore prolungato aumenta il rischio. NOAA monitora i pericoli legati alle temperature: un mare magnifico può nascondere profondi cambiamenti del reef.|Non calpestare né toccare il corallo e non far trascinare l’attrezzatura sulla barriera. La domanda non è soltanto se sia bella oggi, ma se i prossimi viaggiatori potranno ammirarla ancora viva.
+          it|dolphin-house|Le ore in cui i delfini devono scomparire|Samadai · Il riposo da proteggere|All’alba, immagina delfini che tornano dal mare aperto. Dopo una notte di caccia, la laguna riparata offre qualcosa di più prezioso di un salto spettacolare: riposo. Un delfino che emerge non sta necessariamente invitando l’uomo a nuotare con lui.|A Sha’ab Samadai, vicino a Marsa Alam, le stenelle dal lungo rostro usano acque protette di giorno. HEPCA documenta come la pressione turistica abbia portato a misure di conservazione e accessi regolati. Interrompere ripetutamente il riposo può avere conseguenze durature.|Osserva a distanza, non inseguire gli animali e rispetta i limiti indicati dalla guida. Un incontro non è garantito. Il momento più straordinario può essere quello in cui li lasci proseguire indisturbati.
+          it|thistlegorm|Un relitto che non può parlare|Mar Rosso settentrionale · Patrimonio sommerso|Immagina un subacqueo che vede emergere dal blu una sagoma scura. Non è una barriera a forma di nave, ma il SS Thistlegorm, un importante patrimonio subacqueo. La tensione non nasce da fantasmi inventati, bensì da ciò che è sopravvissuto.|HEPCA documenta gli interventi di conservazione dopo i danni al relitto. I sistemi di ormeggio consentono alle barche di non fissarsi direttamente alle fragili strutture storiche. Una nave può resistere per decenni sott’acqua e risentire comunque del modo in cui viene visitata.|Le immersioni su relitti richiedono preparazione, condizioni adeguate e operatori esperti. Non entrare oltre le tue competenze e non rimuovere oggetti. Il vero tesoro deve restare al prossimo sub. Il collegamento non garantisce uno specifico relitto.
+          it|luxor|La città divisa dal Nilo|Luxor · L’enigma delle due rive|Immagina di trovarti accanto al Nilo. Dall’altra parte si trovano le tombe dei re e delle regine; alle tue spalle, templi evocano una città potente. Perché l’antica Tebe ha lasciato tracce così diverse sulle due rive?|L’UNESCO riconosce Tebe, capitale durante Medio e Nuovo Regno, come patrimonio mondiale. Karnak e il tempio di Luxor sono a est; a ovest si estendono siti archeologici e necropoli reali. Insieme testimoniano straordinarie capacità architettoniche e rituali.|Non correre da un monumento all’altro. Osserva la scala delle colonne, il passaggio dai cortili alle stanze chiuse e il rapporto tra fiume e deserto. La risposta non è un’unica iscrizione segreta, ma una città che rende visibile il passato nella pietra.
+          it|giza|Il mistero scolpito nell’orizzonte|Giza · Oltre la sagoma|Da lontano le piramidi sembrano quasi senza peso. Alla base, ogni fila di pietre rivela la portata del lavoro umano. Come hanno trasformato generazioni di costruttori un paesaggio in testimonianza monumentale del potere reale?|L’UNESCO colloca Giza in un paesaggio funerario più ampio fino a Dahshur, legato all’antica Menfi. La piramide a gradoni di Saqqara, le mastabe, i templi e le piramidi successive mostrano l’evoluzione dell’architettura. La Grande Piramide di Cheope è la meraviglia antica sopravvissuta.|Segui le prove archeologiche invece di teorie infondate. Le forme sono cambiate nel tempo e anche i siti circostanti fanno parte della storia. Il vero enigma è ciò che l’organizzazione e il sapere umano hanno reso possibile.
+          es|orange-bay|La brújula que perdió el rumbo|Orange Bay · Un mensaje inesperado|En el barco rumbo a Orange Bay, Lina abre por primera vez desde la muerte de su padre su brújula. La aguja tiembla. Bajo el cristal agrietado hay un papel: «Mira bajo la superficie». Mientras el agua se vuelve turquesa, se pregunta si su padre le dejó algo en la isla.|Cerca del arrecife, el capitán utiliza una boya en lugar de echar el ancla. Lina descubre una ciudad viva de corales y peces que hasta entonces no había visto. Entiende el mensaje: no se trataba de un tesoro enterrado, sino de un mundo que la imprudencia podría destruir.|La escena es ficticia, el problema real. HEPCA instala y mantiene amarres para reducir daños de anclas en los arrecifes del mar Rojo egipcio. El tesoro más valioso bajo un barco puede ser el hábitat que no toca.
+          es|mahmya|La isla que casi cambió para siempre|Mahmya · Una promesa en la orilla|Imagina a dos hermanos que llegan a Mahmya con una vieja fotografía de Giftun. Buscan la playa de los recuerdos de su madre. Al dorso leen: «¿Seguirá aquí?». El mar parece eterno, pero el futuro de la isla tranquila no estaba asegurado.|En 2004, un gran proyecto turístico amenazó Giftun. HEPCA y grupos locales movilizaron apoyo; barcos, peticiones y atención internacional ayudaron a proteger la isla. Los protagonistas imaginarios no hallan una cueva secreta, sino una costa preservada gracias a decisiones humanas.|Giftun también es valiosa por sus hábitats marinos y tortugas que anidan allí. Disfruta del paisaje sin recoger conchas ni molestar animales. La familia es ficticia, la campaña está documentada. A veces, el giro más extraordinario es que una playa siga existiendo.
+          es|abu-dabbab|La sombra entre las praderas marinas|Abu Dabbab · El esquivo dugongo|Un nadador mira hacia el fondo. Algo grande se desliza sobre una pradera verde, desaparece entre sedimentos y vuelve a surgir. ¿Una tortuga gigante? El dugongo es un mamífero marino que come plantas marinas y sube a respirar. La escena imaginada no garantiza un avistamiento.|HEPCA considera Marsa Abu Dabab una zona importante de observación de dugongos en el mar Rojo egipcio. La pradera es su alimento y un hábitat tan valioso como el arrecife cercano. Embarcaciones y artes de pesca ponen en riesgo a estos mamíferos y tortugas.|No resuelvas el misterio nadando más deprisa tras el animal. Mantén la distancia, sigue las indicaciones locales y deja espacio para que respire. Incluso sin verlo, la visita es un éxito si el hábitat permanece intacto.
+          es|coral-kingdom|Cuando el arrecife se vuelve blanco|Mar Rojo · Una advertencia en color|Dos imágenes del mismo arrecife: una llena de color, otra inquietantemente pálida. ¿Qué ha desaparecido? Los corales son animales; muchos albergan algas microscópicas que les aportan color y energía. El estrés térmico prolongado puede causar la pérdida de estas algas, dejando ver el esqueleto blanco a través del tejido vivo.|El blanqueamiento no implica muerte inmediata. Puede haber recuperación si disminuye el estrés, pero el calor prolongado aumenta el peligro. NOAA vigila el riesgo térmico: un mar hermoso en la superficie puede ocultar cambios preocupantes debajo.|No toques ni pises el coral ni dejes que tu equipo roce el arrecife. La pregunta no es solo si se ve bonito hoy, sino si los próximos visitantes podrán admirarlo vivo.
+          es|dolphin-house|Las horas en que los delfines deben desaparecer|Samadai · Descanso protegido|Al amanecer, imagina delfines regresando del mar abierto. Tras una noche de alimentación, la laguna resguardada les ofrece algo más valioso que un salto espectacular: descanso. Un delfín que emerge no está necesariamente invitando a los humanos a nadar con él.|En Sha’ab Samadai, cerca de Marsa Alam, los delfines giradores usan aguas protegidas durante el día. HEPCA documenta cómo la presión turística llevó a medidas de conservación y acceso regulado. Interrumpir repetidamente su descanso puede tener consecuencias duraderas.|Observa desde lejos, nunca persigas animales y respeta los límites de tu guía. No se garantiza un encuentro. Tal vez el momento más admirable sea dejar que los delfines continúen su vida sin molestias.
+          es|thistlegorm|Un naufragio que no puede hablar|Norte del mar Rojo · Patrimonio sumergido|Imagina a un buceador que distingue una silueta oscura en medio del azul. No es un arrecife con forma de barco, sino los restos del SS Thistlegorm, un importante patrimonio subacuático. El suspense no surge de fantasmas inventados, sino de descubrir lo que ha sobrevivido.|HEPCA documenta intervenciones de conservación tras los daños del pecio. Los sistemas de amarre ayudan a evitar que los barcos se sujeten directamente a estructuras históricas frágiles. Un barco puede resistir décadas bajo el agua y sufrir por la forma en que se visita.|Bucear en pecios exige formación, condiciones adecuadas y operadores experimentados. No entres por encima de tu cualificación ni extraigas objetos. El verdadero tesoro es preservar las pruebas del pasado para el próximo buceador. El enlace no garantiza un pecio concreto.
+          es|luxor|La ciudad que dividió el Nilo|Luxor · El enigma de dos orillas|Imagínate junto al Nilo. Al otro lado descansan reyes y reinas; detrás, los grandes templos recuerdan una ciudad poderosa. ¿Por qué dejó la antigua Tebas huellas tan distintas en las dos orillas?|La UNESCO reconoce Tebas, capital durante el Reino Medio y el Nuevo, como patrimonio mundial. Karnak y el templo de Luxor se sitúan al este; al oeste hay amplias zonas arqueológicas y necrópolis reales. Juntas muestran gran habilidad en arquitectura y rituales.|En vez de correr entre monumentos, observa las columnas, la transición de patios abiertos a cámaras cerradas y la relación entre río y desierto. La respuesta no es una inscripción secreta, sino una ciudad que conserva el pasado en piedra.
+          es|giza|El enigma tallado en el horizonte|Guiza · Más allá de la silueta|Desde lejos las pirámides parecen casi ingrávidas. En su base, cada hilada de piedra revela la magnitud del trabajo humano. ¿Cómo transformaron generaciones de constructores el paisaje en un testimonio monumental del poder real?|La UNESCO sitúa Guiza en un amplio paisaje funerario hasta Dahshur, vinculado a la antigua Menfis. La pirámide escalonada de Saqqara, mastabas, templos y pirámides posteriores muestran la evolución de la arquitectura. La Gran Pirámide de Keops es la maravilla antigua que ha sobrevivido.|Sigue las pruebas arqueológicas en lugar de teorías sin respaldo. Las formas cambiaron con el tiempo, y los lugares cercanos forman parte de la historia. El auténtico misterio es lo que la organización y el conocimiento humanos hicieron posible.
+          cs|orange-bay|Kompas, který ztratil směr|Orange Bay · Nečekaná zpráva|Na lodi k Orange Bay Lina poprvé od otcovy smrti otevře jeho kompas. Střelka se zachvěje. Pod prasklým sklem najde papírek: „Podívej se pod hladinu.“ Když voda získá tyrkysovou barvu, přemýšlí, zda jí otec na ostrově něco zanechal.|U útesu kapitán použije bóji místo kotvy. Lina pod sebou spatří živé město korálů a ryb, kterého si dřív nevšimla. Tehdy pochopí zprávu: nejde o zakopaný poklad, ale o svět, který může zničit neopatrnost.|Scéna je smyšlená, problém skutečný. HEPCA buduje a udržuje kotvicí bóje, aby omezila poškozování egyptských útesů Rudého moře kotvami. Nejcennějším pokladem pod lodí může být prostředí, kterého se nedotkne.
+          cs|mahmya|Ostrov, který se málem změnil navždy|Mahmya · Slib na pobřeží|Představte si sourozence, kteří přijíždějí na Mahmya se starou fotografií Giftunu. Hledají pláž z matčiných vzpomínek. Na zadní straně snímku čtou otázku: „Bude tady ještě?“ Moře působí věčně, budoucnost ostrova však nebyla samozřejmá.|V roce 2004 ohrozil Giftun rozsáhlý turistický projekt. HEPCA a místní skupiny získaly podporu; lodě, petice a světový zájem přispěly k ochraně ostrova. Fiktivní sourozenci nenajdou tajnou jeskyni, ale zjistí, že pobřeží zachovali lidé svým rozhodnutím.|Giftun je důležitý i pro mořské prostředí a hnízdící želvy. Užijte si přírodu bez sbírání mušlí a rušení zvířat. Rodina je vymyšlená, kampaň doložená. Někdy je největší zvrat pláž, která stále existuje.
+          cs|abu-dabbab|Stín v mořské trávě|Abu Dabbab · Záhadný dugong|Šnorchlař se dívá dolů. Velký tvor klouže nad zelenou loukou, zmizí v oblaku písku a znovu se objeví. Obrovská želva? Dugong je mořský savec, který se živí mořskou trávou a musí vyplouvat k hladině dýchat. Jde o imaginární úvod, nikoli záruku setkání.|HEPCA označuje Marsa Abu Dabab za důležitou oblast pozorování dugongů v egyptském Rudém moři. Mořská louka je zdrojem potravy a stejně cenným prostředím jako barevný útes. Lodě a rybářské vybavení ohrožují tyto savce i želvy.|Nehledejte řešení záhady pronásledováním zvířete. Udržujte odstup, řiďte se místními pokyny a nechte tvorovi prostor k vynoření. I bez setkání je návštěva úspěšná, pokud prostředí zůstane nenarušené.
+          cs|coral-kingdom|Když útes zbělá|Rudé moře · Varování ukryté v barvách|Dva snímky téhož útesu: jeden září barvami, druhý je znepokojivě bledý. Co zmizelo? Koráli jsou živočichové; mnozí hostí mikroskopické řasy poskytující barvu a energii. Při dlouhodobém tepelném stresu mohou tyto partnery ztratit a skrz živou tkáň je vidět bílá kostra.|Bělení neznamená okamžitou smrt. Pokud stres ustoupí, je možné zotavení, dlouhé horko ale zvyšuje riziko. NOAA sleduje nebezpečí související s teplotou: nádherná hladina může skrývat dramatické změny v útesu.|Nedotýkejte se korálů, nestoupejte na ně a nenechávejte výstroj třít o útes. Rozhodující otázkou není, zda je krásný dnes, ale zda další návštěvníci uvidí stejný živý svět.
+          cs|dolphin-house|Hodiny, kdy delfíni musí zmizet|Samadai · Ochrana odpočinku|Představte si delfíny vracející se za úsvitu z otevřeného moře. Po nočním lovu jim chráněná laguna nabízí něco cennějšího než efektní skok: odpočinek. Delfín na hladině člověka nutně nezve k plavání.|Na útesu Sha’ab Samadai u Marsa Alam využívají delfíni dlouholebí chráněné vody ve dne. HEPCA popisuje, jak rostoucí turistický tlak vedl k ochraně a regulaci přístupu. Opakované rušení odpočinku může mít dlouhodobé důsledky.|Pozorujte z odstupu, nepronásledujte zvířata a respektujte pokyny průvodce. Setkání nelze zaručit. Nejpůsobivější okamžik někdy nastane, když necháte zvířata nerušeně pokračovat v jejich životě.
+          cs|thistlegorm|Vrak, který nemůže promluvit|Severní Rudé moře · Podvodní dědictví|Představte si potápěče, před kterým se z modři vynoří tmavá silueta. Není to útes ve tvaru lodi, ale zbytky SS Thistlegorm. Jde o významné podvodní dědictví. Napětí netkví ve smyšlených strašidlech, ale v objevování toho, co přežilo.|HEPCA dokumentuje ochranné zásahy po poškození vraku. Kotvicí systémy pomáhají lodím vyhnout se přímému upevnění ke křehkým historickým konstrukcím. Loď může přežít desítky let pod vodou a přesto trpět způsobem návštěv.|Potápění k vrakům vyžaduje výcvik, vhodné podmínky a zkušeného provozovatele. Nevstupujte do vraku nad rámec kvalifikace a nic neodnášejte. Skutečný poklad má zůstat dalšímu potápěči. Odkaz nezaručuje konkrétní vrak.
+          cs|luxor|Město rozdělené Nilem|Luxor · Záhada dvou břehů|Představte si, že stojíte u Nilu. Na protějším břehu leží hrobky králů a královen; za vámi připomínají chrámy mocné město. Proč zanechaly starověké Théby na obou březích tak odlišné stopy?|UNESCO uvádí Théby, hlavní město v době Střední a Nové říše, jako světové dědictví. Karnak a luxorský chrám leží na východě, západní břeh nese rozsáhlá archeologická naleziště a královské nekropole. Společně ukazují neobyčejnou zručnost v architektuře a rituálech.|Nespěchejte mezi památkami. Všímejte si měřítka sloupů, přechodu otevřených nádvoří do uzavřených komor a vztahu řeky k poušti. Odpovědí není jeden tajný nápis, ale celé město zviditelňující minulost v kameni.
+          cs|giza|Hádanka vytesaná do obzoru|Gíza · Za obrysem pyramid|Z dálky vypadají pyramidy téměř beztížně. U jejich základny každý řádek kamene připomíná rozsah lidské práce. Jak generace stavitelů proměnily krajinu v monumentální doklad královské moci?|UNESCO řadí Gízu do větší pohřební krajiny až k Dahšúru spojené se starověkou Memfidou. Stupňovitá pyramida v Sakkáře, mastaby, chrámy a pozdější pyramidy ukazují vývoj monumentální architektury. Velká Cheopsova pyramida je dochovaným divem starověkého světa.|Sledujte archeologické důkazy místo nepodložených teorií. Tvary staveb se měnily a okolní památky patří k příběhu. Skutečná záhada spočívá v tom, co umožnila lidská organizace a znalosti.
+          tr|orange-bay|Yönünü kaybeden pusula|Orange Bay · Beklenmedik bir mesaj|Orange Bay'e giden teknede Lina, babasının ölümünden bu yana ilk kez pusulasını açar. İbre titrer. Çatlak camın altında bir not vardır: “Yüzeyin altına bak.” Su turkuaza dönerken babasının adada ona bir şey bırakıp bırakmadığını düşünür.|Resifin yanında kaptan çapa atmak yerine bağlama şamandırası kullanır. Lina, daha önce fark etmediği canlı mercan ve balık şehrini görür. Mesajı anlar: gömülü hazine değil, dikkatsizliğin yok edebileceği bir dünya.|Sahne kurgudur, sorun gerçektir. HEPCA Mısır Kızıldenizi'ndeki resifleri çapa hasarından korumak için şamandıralar kurar ve bakım yapar. Teknenin altındaki en değerli hazine, belki de hiç dokunmadığı yaşam alanıdır.
+          tr|mahmya|Sonsuza dek değişmek üzere olan ada|Mahmya · Kıyıdaki söz|Giftun'un eski bir fotoğrafıyla Mahmya'ya gelen iki kardeş hayal edin. Annelerinin anlattığı sahili ararlar. Fotoğrafın arkasında “Hâlâ burada olacak mı?” yazmaktadır. Deniz zamansız görünür ama bu sakin adanın geleceği hiçbir zaman kesin değildi.|2004'te büyük bir turizm projesi Giftun'u tehdit etti. HEPCA ve yerel gruplar destek topladı; tekneler, dilekçeler ve uluslararası ilgi adanın korunmasına katkı sağladı. Hayali kardeşler gizli bir mağara değil, kıyının insanların kararıyla kaldığını keşfeder.|Giftun deniz yaşam alanları ve yuvalayan kaplumbağalar açısından da değerlidir. Kabuk toplamadan ve canlıları rahatsız etmeden doğanın tadını çıkarın. Aile kurgusal, kampanya belgelidir. Bazen en büyük sürpriz, bir sahilin hâlâ orada olmasıdır.
+          tr|abu-dabbab|Deniz çayırlarındaki gölge|Abu Dabbab · Gizemli dugong|Bir şnorkelci aşağı bakar. Büyük bir gölge yeşil çayırın üzerinde süzülür, kum bulutunda kaybolur ve tekrar belirir. Dev bir kaplumbağa mı? Dugong, deniz çayırlarıyla beslenen ve nefes almak için yüzeye çıkan bir deniz memelisidir. Bu hayali giriş bir karşılaşma garantisi değildir.|HEPCA Marsa Abu Dabab'ı Mısır Kızıldenizi'nde dugong gözlemleri için önemli bir alan olarak tanımlar. Deniz çayırı hem besin kaynağı hem renkli resif kadar değerli bir yaşam alanıdır. Tekneler ve balıkçılık ekipmanı bu memelileri ve kaplumbağaları tehdit eder.|Hayvanı hızla takip ederek gizemi çözmeye çalışmayın. Mesafeyi koruyun, yerel kurallara uyun ve yüzeye çıkması için alan bırakın. Dugong görmeseniz bile yaşam alanı zarar görmediyse ziyaret başarılıdır.
+          tr|coral-kingdom|Resif beyaza döndüğünde|Kızıldeniz · Renklerin uyarısı|Aynı resifin iki görüntüsünü düşünün: biri rengârenk, diğeri kaygı verici biçimde solgun. Ne kayboldu? Mercanlar hayvandır; birçoğu renk ve enerji sağlayan mikroskobik alglerle yaşar. Uzun süreli sıcaklık stresi bu ortakların kaybına yol açabilir ve canlı dokudan beyaz iskelet görünür.|Ağarma doğrudan ölüm anlamına gelmez. Stres azalırsa iyileşme mümkün olabilir, ancak uzun süreli sıcaklık tehlikeyi artırır. NOAA sıcaklıkla ilişkili riskleri izler; yüzey güzel görünürken aşağıdaki resif ciddi biçimde değişebilir.|Mercana basmayın, dokunmayın, ekipmanınızı resife sürtmeyin. Asıl soru resifin bugün güzel olup olmadığı değil, gelecek ziyaretçilerin onu canlı görebilip göremeyeceğidir.
+          tr|dolphin-house|Yunusların kaybolmaya ihtiyaç duyduğu saatler|Samadai · Korunması gereken dinlenme|Şafakta açık denizden dönen yunusları hayal edin. Gece beslenmesinden sonra korunaklı lagün, etkileyici bir sıçramadan daha değerli bir şey sunar: dinlenme. Yüzeye çıkan bir yunus, insanları mutlaka yüzmeye davet etmiyor.|Marsa Alam yakınındaki Sha’ab Samadai resifinde dönücü yunuslar gündüz korunaklı suları kullanır. HEPCA artan ziyaretçi baskısının koruma önlemlerine ve düzenlenen erişime nasıl yol açtığını belgeler. Dinlenmenin tekrar tekrar kesilmesi uzun vadeli sonuçlar doğurabilir.|Uzaktan gözlemleyin, hayvanları kovalamayın ve rehberin sınırlarına uyun. Bir karşılaşma garanti edilemez. En etkileyici an bazen hayvanların kendi yaşamlarına huzurla devam etmesine izin vermektir.
+          tr|thistlegorm|Konuşamayan gemi enkazı|Kuzey Kızıldeniz · Sualtı mirası|Mavilikten karanlık bir silüetin belirdiğini gören bir dalgıç hayal edin. Bu gemiye benzeyen bir resif değil, SS Thistlegorm'un kalıntılarıdır. Enkaz önemli bir sualtı mirasıdır. Gerilim uydurulmuş hayaletlerde değil, neyin günümüze kaldığını keşfetmektedir.|HEPCA enkazın hasar görmesinden sonra yürütülen koruma çalışmalarını belgeler. Bağlama sistemleri teknelerin kırılgan tarihî yapılara doğrudan bağlanmasını önler. Bir gemi onlarca yıl su altında kalabilir ama ziyaret biçimi nedeniyle zarar görebilir.|Batık dalışı eğitim, uygun koşullar ve deneyimli operatör gerektirir. Yetkinliğinizin ötesinde enkaza girmeyin, hiçbir eşya almayın. Gerçek hazine, sonraki dalgıç için kalan tarihî kanıtlardır. Bağlantı belirli bir enkazı garanti etmez.
+          tr|luxor|Nil'in ikiye ayırdığı şehir|Luksor · İki kıyının sırrı|Kendinizi Nil kıyısında hayal edin. Karşıda kralların ve kraliçelerin mezarları, arkanızda güçlü bir şehri hatırlatan büyük tapınaklar var. Eski Teb neden nehrin iki yanında bu kadar farklı izler bıraktı?|UNESCO, Orta ve Yeni Krallık dönemlerinde başkent olan Teb'i dünya mirası olarak tanımlar. Karnak ve Luksor tapınakları doğu kıyısında, büyük arkeolojik alanlar ve kraliyet nekropolleri batıdadır. Birlikte mimari ve ritüellerde olağanüstü bir beceriyi gösterirler.|Anıtlar arasında acele etmeyin. Sütunların ölçeğine, açık avlulardan kapalı odalara geçişe ve nehirle çölün ilişkisine dikkat edin. Cevap tek bir gizli yazıt değil, geçmişi taşta görünür kılan bütün bir şehirdir.
+          tr|giza|Ufka kazınmış bilmece|Gize · Silüetin ötesi|Uzaktan piramitler neredeyse ağırlıksız görünür. Tabanında her taş sırası insan emeğinin boyutunu ortaya koyar. Kuşaklar boyunca inşaatçılar bir manzarayı kraliyet gücünün anıtsal kaydına nasıl dönüştürdü?|UNESCO, Gize'yi eski Memfis'le bağlantılı, Dahşur'a uzanan geniş bir mezar alanının parçası olarak tanımlar. Sakkara'nın basamaklı piramidi, mastabalar, tapınaklar ve sonraki piramitler anıtsal mimarinin gelişimini gösterir. Keops'un Büyük Piramidi antik dünyanın ayakta kalan harikasıdır.|Desteksiz teoriler yerine arkeolojik kanıtları takip edin. Biçimler zamanla değişti; çevredeki alanlar da hikâyeye dahildir. Mısır'ın en etkileyici bilmecesi dışarıdan gelen güçler değil, insan bilgisi ve örgütlenmesinin mümkün kıldığı şeydir.
+          ATL_EDITORIAL_1_END
+          cat > "$WORK/topics.psv" <<'ATL_EDITORIAL_2_END'
+          orange-bay|fiction|orange-bay.html|#12576a|https://www.hepca.org/mooring-system|HEPCA — Red Sea mooring system
+          mahmya|fiction|mahmya-island.html|#126455|https://www.hepca.org/projects/conservation/fight-for-giftun|HEPCA — Fight for Giftun
+          abu-dabbab|documentary|abu-dabbab-bay.html|#215e61|https://www.hepca.org/projects/conservation/red-sea-dugongs|HEPCA — Red Sea Dugongs
+          coral-kingdom|documentary|reef-snorkeling.html|#19526a|https://oceanservice.noaa.gov/facts/coral_bleach.html|NOAA — Coral bleaching
+          dolphin-house|documentary|dolphin-watching-boat-trip.html|#164a6a|https://www.hepca.org/projects/conservation/samadai-project|HEPCA — Samadai Project
+          thistlegorm|documentary|wreck-trips.html|#334a59|https://www.hepca.org/projects/conservation/s.s-thistlegorm|HEPCA — S.S. Thistlegorm
+          luxor|documentary|luxor-day-trip.html|#796345|https://whc.unesco.org/en/list/87/|UNESCO — Ancient Thebes with its Necropolis
+          giza|documentary|giza-pyramids.html|#856040|https://whc.unesco.org/en/list/86/|UNESCO — Memphis and its Necropolis
+          ATL_EDITORIAL_2_END
+          cat > "$WORK/download-labels.psv" <<'ATL_EDITORIAL_3_END'
+          en|Download PDF
+          de|PDF herunterladen
+          ru|Скачать PDF
+          fr|Télécharger le PDF
+          pl|Pobierz PDF
+          it|Scarica PDF
+          es|Descargar PDF
+          ar|تحميل PDF
+          cs|Stáhnout PDF
+          tr|PDF indir
+          ATL_EDITORIAL_3_END
+          cat > "$WORK/thursday.psv" <<'ATL_EDITORIAL_4_END'
+          en|A new story every Thursday
+          de|Jeden Donnerstag eine neue Geschichte
+          ru|Новая история каждый четверг
+          fr|Un nouveau récit chaque jeudi
+          pl|Nowa historia w każdy czwartek
+          it|Una nuova storia ogni giovedì
+          es|Un nuevo relato cada jueves
+          ar|انتظروا قصة جديدة كل خميس
+          cs|Každý čtvrtek nový příběh
+          tr|Her perşembe yeni bir hikâye
+          ATL_EDITORIAL_4_END
+          cat > "$WORK/nav.css" <<'ATL_EDITORIAL_5_END'
+          /* ATLANTIS COMPLETE NAV V2 BEGIN */
+          .atl-shell .atl-menu>a[data-atl-key="siteTransfer"]{border-color:#8d784a;background:#18373c;color:#f8d58d}
+          .atl-shell .atl-menu>a[data-atl-key="siteTransfer"][aria-current="page"]{border-color:#dfb35e;color:#ffe2a2}
+          .atl-shell .atl-menu>a[data-atl-key="siteBook"]{background:#dfb35e!important;color:#092432!important}
+          .atl-shell .atl-quick>a[data-atl-core="1"]{min-width:0;overflow-wrap:anywhere}
+          .atl-shell .atl-quick>a[data-atl-context="1"]{background:#0d2e3b;border-color:#284955}
+          @media(max-width:600px){html.atl-unified .atl-shell .atl-quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}html.atl-unified .atl-shell .atl-menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important}html.atl-unified .atl-shell .atl-menu>a{min-height:44px;font-size:11px;padding:6px 4px}html.atl-unified .atl-shell .atl-menu>a[data-atl-key="siteBook"]{grid-column:span 2}}
+          @media(max-width:360px){html.atl-unified .atl-shell .atl-menu{grid-template-columns:repeat(2,minmax(0,1fr))}html.atl-unified .atl-shell .atl-menu>a[data-atl-key="siteBook"]{grid-column:auto}}
+          /* ATLANTIS COMPLETE NAV V2 END */
+          ATL_EDITORIAL_5_END
+          cat > "$WORK/stories.css" <<'ATL_EDITORIAL_6_END'
+          /* Atlantis Editorial · static multilingual collection */
+          html.atl-stories{scroll-behavior:smooth;color-scheme:dark}
+          html.atl-stories body{margin:0;background:#061c29!important;color:#f0ece2!important;font:400 16px/1.7 Manrope,Arial,sans-serif!important}
+          .atl-editorial,.atl-editorial *{box-sizing:border-box}
+          .atl-editorial{--ed-bg:#061c29;--ed-surface:#0d2e3b;--ed-raised:#123644;--ed-border:#2d5360;--ed-gold:#dfb35e;--ed-text:#f0ece2;--ed-muted:#bed0d1;color:var(--ed-text);background:var(--ed-bg)}
+          .atl-editorial a{text-decoration:none;color:inherit}
+          .atl-ed-wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+          .atl-ed-hero{position:relative;isolation:isolate;padding:clamp(56px,8vw,105px) 0;background:radial-gradient(ellipse at 85% 0%,#1a5968 0%,transparent 52%),linear-gradient(125deg,#041925,#123c4b);overflow:hidden;border-bottom:1px solid var(--ed-border)}
+          .atl-ed-hero::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-radial-gradient(ellipse at 100% 100%,transparent 0 42px,#a8d9db12 43px 44px,transparent 45px 80px);pointer-events:none}
+          .atl-ed-kicker,.atl-ed-topic{display:block;font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--ed-gold);text-transform:uppercase}
+          .atl-editorial h1,.atl-editorial h2,.atl-editorial h3{font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important;color:var(--ed-text)!important;line-height:1.18;letter-spacing:-.025em;margin:0}
+          .atl-editorial h1{font-size:clamp(2.4rem,5.5vw,4.5rem)!important;max-width:820px;margin-top:14px}
+          .atl-editorial h2{font-size:clamp(1.8rem,3.3vw,2.8rem)!important}
+          .atl-editorial h3{font-size:clamp(1.25rem,1.9vw,1.65rem)!important}
+          .atl-ed-deck{font-size:clamp(1rem,2vw,1.18rem);max-width:720px;color:#d6e5e5!important;margin:18px 0 24px}
+          .atl-ed-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+          .atl-editorial .atl-ed-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 16px;background:#153c48;border:1px solid #426470;border-radius:10px;color:#f0ece2!important;font-size:13px;font-weight:700;line-height:1.4;text-align:center;white-space:normal}
+          .atl-editorial .atl-ed-btn.gold{background:#dfb35e;color:#071d28!important;border-color:#dfb35e}
+          .atl-editorial .atl-ed-btn:is(:hover,:focus-visible){border-color:#dfb35e;outline-offset:3px;filter:brightness(1.12)}
+          .atl-ed-language{padding:17px 0;border-bottom:1px solid var(--ed-border);background:#092633}
+          .atl-ed-language .atl-ed-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+          .atl-ed-language .atl-ed-lang-list{display:flex;flex-wrap:wrap;gap:6px}
+          .atl-ed-lang-list a{border:1px solid #365a66;border-radius:8px;padding:7px 10px;font:650 12px/1.4 Manrope,Arial,sans-serif;color:#dfebea!important;min-height:38px;display:inline-flex;align-items:center}
+          .atl-ed-lang-list a[aria-current=page]{background:#dfb35e;border-color:#dfb35e;color:#071d28!important}
+          .atl-ed-section{padding:48px 0 60px}
+          .atl-ed-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+          .atl-ed-filters{display:flex;flex-wrap:wrap;gap:7px}
+          .atl-ed-filter{min-height:42px;border:1px solid #426470;background:#103746;color:#e6efed!important;border-radius:8px;padding:9px 13px;font:650 13px/1.3 Manrope,Arial,sans-serif;cursor:pointer}
+          .atl-ed-filter[aria-pressed=true]{background:#dfb35e;border-color:#dfb35e;color:#071d28!important}
+          .atl-ed-count{font-size:13px;color:var(--ed-muted)!important;margin:8px 0 0}
+          .atl-ed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+          .atl-ed-card{position:relative;display:flex;flex-direction:column;background:var(--ed-surface);border:1px solid var(--ed-border);border-radius:17px;overflow:hidden;min-width:0}
+          .atl-ed-card[hidden],.atl-ed-article[hidden]{display:none!important}
+          .atl-ed-card:is(:hover,:focus-within){border-color:#dfb35e}
+          .atl-ed-art{min-height:160px;position:relative;isolation:isolate;display:flex;align-items:flex-end;padding:17px;overflow:hidden;background:radial-gradient(ellipse at 70% 0%,var(--ed-accent,#174b61),transparent 65%),linear-gradient(135deg,#061a24,#143c48)}
+          .atl-ed-art::before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-radial-gradient(ellipse at 95% 100%,transparent 0 22px,#f1e4c51a 23px 24px,transparent 25px 48px)}
+          .atl-ed-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.65}
+          .atl-ed-art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#071e2be0,transparent 85%)}
+          .atl-ed-num{font:400 48px/1 Georgia,serif;color:#e2bd78;opacity:.9}
+          .atl-ed-cardbody{display:flex;flex:1;flex-direction:column;gap:12px;padding:20px}
+          .atl-ed-cardbody .atl-ed-topic{letter-spacing:.05em}
+          .atl-ed-cardbody p{color:var(--ed-muted)!important;margin:0;font-size:14px;line-height:1.65}
+          .atl-ed-cardbody .atl-ed-actions{margin-top:auto}
+          .atl-ed-cardbody .atl-ed-btn{font-size:12px;padding:8px 11px}
+          .atl-ed-note{padding:17px 20px;margin-top:25px;background:#103746;border-inline-start:3px solid #dfb35e;border-radius:9px;color:#d5e7e6!important;font-size:14px}
+          .atl-ed-article{margin:0 auto 26px;max-width:910px;border:1px solid #2d5360;border-radius:17px;background:#0d2e3b;overflow:hidden;scroll-margin-top:15px}
+          .atl-ed-article header{padding:32px clamp(20px,5vw,48px);background:radial-gradient(ellipse at 90% 10%,var(--ed-accent),transparent 65%),#102d3a;border-bottom:1px solid #36545f}
+          .atl-ed-article header h2{margin:10px 0}
+          .atl-ed-article header p{margin:5px 0;color:#d5e3e3!important}
+          .atl-ed-reader{padding:24px clamp(20px,6vw,58px) 35px;max-width:850px;margin:auto}
+          .atl-ed-reader p{font:400 clamp(15.5px,2vw,17.5px)/1.9 Manrope,Arial,sans-serif!important;color:#e2e9e5!important;margin:0 0 17px}
+          .atl-ed-reader p:first-of-type{font-size:clamp(16px,2vw,19px)!important}
+          .atl-ed-evidence{background:#102f3b;border:1px solid #355661;border-inline-start:3px solid #dfb35e;padding:14px 18px;border-radius:9px;margin:25px 0;color:#c3d8da!important}
+          .atl-ed-evidence strong{color:#e0bd7c;display:block;font-size:12px;letter-spacing:.04em}
+          .atl-ed-evidence a{display:inline-block;color:#e5c47d!important;text-decoration:underline;overflow-wrap:anywhere}
+          .atl-ed-article .atl-ed-actions{gap:9px;flex-wrap:wrap}
+          html[lang=ar] .atl-editorial :is(h1,h2,h3,p,a,button,span){font-family:Cairo,"Noto Sans Arabic",Arial,sans-serif!important;letter-spacing:0;text-transform:none}
+          @media(max-width:900px){.atl-ed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+          @media(max-width:560px){.atl-ed-wrap{width:calc(100% - 26px)}.atl-ed-grid{grid-template-columns:minmax(0,1fr);gap:12px}.atl-ed-art{min-height:132px}.atl-ed-section{padding:32px 0}.atl-ed-cardbody{padding:16px}.atl-ed-hero{padding:37px 0 45px}.atl-ed-article header{padding:22px 17px}.atl-ed-reader{padding:20px 17px}.atl-editorial .atl-ed-btn{min-height:44px}.atl-ed-article .atl-ed-btn{flex:1 1 120px}.atl-ed-lang-list a{min-height:44px}}
+          @media(prefers-reduced-motion:reduce){html.atl-stories{scroll-behavior:auto}}
+          ATL_EDITORIAL_6_END
+          cat > "$WORK/stories.js" <<'ATL_EDITORIAL_7_END'
+          "use strict";
+          (() => {
+           const root=document.querySelector(".atl-editorial");
+           if(!root)return;
+           const cards=[...root.querySelectorAll(".atl-ed-card")], articles=[...root.querySelectorAll(".atl-ed-article")];
+           const buttons=[...root.querySelectorAll(".atl-ed-filter")], count=root.querySelector("#atl-ed-count-number");
+           function filter(kind){
+            buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.kind===kind)));
+            for(const el of [...cards,...articles])el.hidden=kind!=="all"&&el.dataset.kind!==kind;
+            count.textContent=String(cards.filter(x=>!x.hidden).length);
+           }
+           buttons.forEach(b=>b.addEventListener("click",()=>filter(b.dataset.kind)));
+           function revealHash(){
+            if(!location.hash)return;
+            let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+            const el=document.getElementById(id);
+            if(el&&el.matches(".atl-ed-article")&&el.hidden){filter("all");requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));}
+           }
+           window.addEventListener("hashchange",revealHash);revealHash();
+           for(const img of root.querySelectorAll("img")){const fail=()=>{img.hidden=true};img.addEventListener("error",fail,{once:true});if(img.complete&&!img.naturalWidth)fail()}
+           // Preserve the article while switching to another real, indexable language URL.
+           for(const a of root.querySelectorAll(".atl-ed-lang-list a")){
+            a.addEventListener("click",()=>{const id=location.hash.slice(1);if(articles.some(x=>x.id===id))a.hash=id;});
+           }
+          })();
+          ATL_EDITORIAL_7_END
+          cat > "$WORK/patch.py" <<'ATL_EDITORIAL_8_END'
+          from pathlib import Path
+          from lxml import html
+          from html import escape
+          import re,sys,json,math,urllib.parse,collections
+          ROOT=Path(sys.argv[1]).resolve(); WORK=Path(__file__).parent
+          LANGS='en de ru fr pl it es ar cs tr'.split()
+          NAMES=['English','Deutsch','Русский','Français','Polski','Italiano','Español','العربية','Čeština','Türkçe']
+          BASE='/hurghada-vacations/'
+          ADMIN='https://atlantis-admin.m47199563.workers.dev/'
+          MENU=[('siteHome','index.html'),('siteTours','all-tours.html'),('siteTransfer','tours/airport-and-private-transfers.html'),('siteHotels','hotels/index.html'),('sitePriceList','price-list.html'),('siteOffers','offers.html'),('siteStories','stories.html'),('siteGuide','hurghada.html'),('sitePrices','hurghada-price-guide.html'),('siteTools','index.html#digital-tools'),('siteCompanion','atlantis-companion.html'),('siteContact','contact.html'),('siteDashboard',ADMIN),('siteBook','booking.html')]
+          QUICK=['features/hurghada-live.html','hurghada-price-guide.html','features/pocket-guide.html','tours/airport-and-private-transfers.html']
+          def rows(name):return [x.split('|') for x in (WORK/name).read_text().splitlines() if x]
+          U={r[0]:r[1:-1] for r in rows('story_ui.psv')}
+          S={(r[0],r[1]):r[2:] for r in rows('stories.psv')}
+          T={r[0]:r[1:] for r in rows('topics.psv')}
+          DL=dict(rows('download-labels.psv')); TH=dict(rows('thursday.psv'))
+          assert set(U)==set(DL)==set(TH)==set(LANGS) and len(T)==8 and len(S)==80 and all(len(x)==18 for x in U.values())
+          def p(l,x):return ('' if l=='en' else l+'/')+x
+          def href(l,x):return x if x==ADMIN else BASE+p(l,x)
+          def path(l,x):return ROOT/p(l,x)
+          def esc(x):return escape(x,quote=True)
+          def doc(s):return html.fromstring(s)
+          def cls(c):return f'contains(concat(" ",normalize-space(@class)," ")," {c} ")'
+          def label(a):return ' '.join(a.text_content().split())
+          def replace(s,rx,fn,expected=1):
+           s,n=re.subn(rx,fn,s,count=expected if expected==1 else 0,flags=re.S|re.I)
+           assert n==expected,(rx,n,expected)
+           return s
+          def sethref(a,url):
+           return replace(a,r'\bhref\s*=\s*(["\'])(.*?)\1',lambda m:'href="'+esc(url)+'"')
+          def taghref(a):return doc(a).get('href') if doc(a).tag=='a' else doc(a).xpath('//a/@href')[0]
+          def text_only(a,t):return replace(a,r'(>)([^<>]*)(</a>)',lambda m:m[1]+esc(t)+m[3])
+          def write(file,s):
+           file.parent.mkdir(parents=True,exist_ok=True)
+           if not file.exists() or file.read_text()!=s:file.write_text(s)
+          for l in LANGS:
+           for _,route in MENU:
+            if route==ADMIN:continue
+            assert path(l,route.split('#')[0]).is_file(),(l,route)
+           for route in QUICK:assert path(l,route).is_file()
+           for slug,(_,tour,*_) in T.items():assert path(l,'tours/'+tour).is_file(),(l,tour)
+          # Use the approved homepage text as the sole navigation label source.
+          nav={};quick={}
+          for l in LANGS:
+           f=path(l,'index.html');s=f.read_text();d=doc(s)
+           arr=d.xpath('//*[@id="navLinks"]//a')
+           assert len(arr)==14,(l,len(arr))
+           # Existing menu order is stable; check destinations, not just link count.
+           labels=[label(a) for a in arr]; assert all(labels)
+           if l=='pl':labels[8]='Przewodnik cenowy'
+           if l=='es':labels[12]='Administración'
+           nav[l]=dict(zip([k for k,_ in MENU],labels))
+           qa=d.xpath('//*['+cls('quick-links')+']/a')
+           assert len(qa)>=4
+           quick[l]=[' '.join(' '.join(a.xpath('.//span[not(@aria-hidden)]/text()')).split()) or label(a) for a in qa[:4]]
+           # Fix companion CTA (the old link was stories.html), keeping all text and events.
+           s=replace(s,r'<a\b[^>]*\bdata-i18n="heroCtaSecondary"[^>]*>',lambda m:sethref(m[0],href(l,'atlantis-companion.html')))
+           if l=='pl':
+            s=replace(s,r'(<a\b[^>]*data-i18n="navPrices"[^>]*>)[^<]*(</a>)',lambda m:m[1]+esc(labels[8])+m[2])
+            s=s.replace('navPrices: "Cennik"','navPrices: "Przewodnik cenowy"')
+           if l=='es':s=re.sub(r'(<a\b[^>]*href="'+re.escape(ADMIN)+r'"[^>]*>)Amministrazione(</a>)',r'\1Administración\2',s)
+           # Make all 10 options available without JavaScript, preserving current runtime.
+           def select(m):
+            a,b,c=m[1],m[2],m[3]
+            for x in LANGS:
+             if not re.search(r'<option\b[^>]*value="'+x+r'"',b):b+=f'<option value="{x}">{x.upper()}</option>'
+            return a+b+c
+           s=replace(s,r'(<select\b[^>]*id="atlantisLanguageSelect"[^>]*>)(.*?)(</select>)',select)
+           # A compact, localized Thursday invitation on every homepage, without a popup or script.
+           s=re.sub(r'<style id="atl-thursday-style">.*?</style>\s*','',s,flags=re.S)
+           s=re.sub(r'<a id="atl-thursday-teaser"[^>]*>.*?</a>\s*','',s,flags=re.S)
+           promo_css='<style id="atl-thursday-style">#atl-thursday-teaser{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto 8px;width:min(1160px,calc(100% - 30px));padding:11px 15px;min-height:44px;text-decoration:none;text-align:center;color:#f4eddc!important;background:#103746;border:1px solid #a8894f;border-radius:12px;font-size:clamp(13px,2.5vw,15px);line-height:1.5;font-weight:650}#atl-thursday-teaser strong{color:#dfb35e!important}#atl-thursday-teaser:focus-visible,#atl-thursday-teaser:hover{border-color:#ffd98f;outline-offset:3px}</style>'
+           promo=f'<a id="atl-thursday-teaser" href="{href(l,"stories.html")}"><strong>{esc(U[l][0])}</strong><span>{esc(TH[l])}</span><span aria-hidden="true">↗</span></a>'
+           s=replace(s,r'</head>',lambda m:promo_css+'\n'+m[0])
+           s=replace(s,r'<nav\b[^>]*class="navbar[^>]*>.*?</nav>',lambda m:m[0]+'\n'+promo+'\n')
+           write(f,s)
+
+          # Generate static primary navigation in every public page that already uses the shared shell.
+          # Keep context-specific tool links, and preserve the booking query supplied by individual pages.
+          def shell_patch(s,l,rel):
+           local=rel[len(p(l,'')):]
+           def menu(m):
+            start,inner,end=m[1],m[2],m[3]
+            old=doc('<div>'+inner+'</div>').xpath('./a')
+            books=[a.get('href','') for a in old if a.get('data-atl-key') in ('book','siteBook')]
+            book_q=urllib.parse.urlsplit(books[0]).query if books else ''
+            active='siteHome' if local=='index.html' else None
+            for k,x in MENU:
+             if local==x:active=k
+            if local.startswith('hotels/'):active='siteHotels'
+            elif local.startswith('tours/') and local!='tours/airport-and-private-transfers.html':active='siteTours'
+            elif local.startswith('guides/'):active='siteTools'
+            anchors=[]
+            for k,x in MENU:
+             link=href(l,x)+('?' +book_q if k=='siteBook' and book_q else '')
+             attr=' aria-current="page"' if k==active else ''
+             if k=='siteBook':attr+=' class="atl-book"'
+             if k=='siteDashboard':attr+=' target="_blank" rel="noopener noreferrer"'
+             else:attr+=f' data-atl-key="{k}" data-atl-page="{esc(x)}"'
+             anchors.append(f'<a href="{esc(link)}"{attr}>{esc(nav[l][k])}</a>')
+            return start+''.join(anchors)+end
+           s=replace(s,r'(<div class="atl-menu"[^>]*>)(.*?)(</div>)',menu)
+           def q(m):
+            old=doc('<div>'+m[2]+'</div>').xpath('./a')
+            extras=[]
+            for a in old:
+             h=a.get('href','');u=urllib.parse.urlsplit(h);route=u.path.removeprefix(BASE)
+             if route.split('/')[0] in LANGS[1:]:route=route.split('/',1)[1]
+             if route not in QUICK:
+              a.set('data-atl-context','1')
+              extras.append(html.tostring(a,encoding='unicode'))
+            core=[f'<a data-atl-core="1" href="{esc(href(l,x))}">{esc(t)}</a>' for x,t in zip(QUICK,quick[l])]
+            return m[1]+''.join(core+extras)+m[3]
+           return replace(s,r'(<div class="atl-quick"[^>]*>)(.*?)(</div>)',q)
+          shell_count=0;page_count=0; changed=[]
+          for f in sorted(ROOT.rglob('*.html')):
+           rel=f.relative_to(ROOT).as_posix()
+           if any(x.startswith('.') for x in f.relative_to(ROOT).parts):continue
+           s=f.read_text(errors='strict')
+           if 'data-atl-shell="1"' not in s:continue
+           l=rel.split('/')[0] if rel.split('/')[0] in LANGS[1:] else 'en'
+           assert s.count('data-atl-shell="1"')==1,rel
+           s=shell_patch(s,l,rel);write(f,s);shell_count+=1
+          assert shell_count>=100,(shell_count,'unexpectedly few public pages')
+          # Keep runtime tour-localization logic compatible with the new static links.
+          f=ROOT/'js/atlantis-unified.js';s=f.read_text()
+          def inject_dict(s,name,updater):
+           rx=r'const '+name+r'=(.*?);\s*\n'
+           m=re.search(rx,s);assert m,name
+           o=json.loads(m[1]);updater(o)
+           return s[:m.start(1)]+json.dumps(o,ensure_ascii=False,separators=(',',':'))+s[m.end(1):]
+          def update_ui(o):
+           for l in LANGS:o[l].update(nav[l])
+          def update_routes(o):
+           for k,x in MENU:
+            if x==ADMIN:continue
+            pg=x.split('#')[0];o[pg]={l:p(l,pg) for l in LANGS}
+          s=inject_dict(s,'ATL_SHELL_UI',update_ui);s=inject_dict(s,'ATL_SHELL_ROUTES',update_routes)
+          s=s.replace('if(key==="book"){','if(key==="book"||key==="siteBook"){')
+          write(f,s)
+          f=ROOT/'css/atlantis-unified.css';s=f.read_text()
+          s=re.sub(r'/\* ATLANTIS COMPLETE NAV V2 BEGIN \*/.*?/\* ATLANTIS COMPLETE NAV V2 END \*/\s*','',s,flags=re.S).rstrip()+'\n\n'+(WORK/'nav.css').read_text().strip()+'\n'
+          write(f,s)
+          # Build accessible editorial HTML; retain page canonical, alternate URLs and shared shell/footer.
+          # Use existing, verified repository assets only; graphic covers are decorative and not purported location photos.
+          IMAGES={'abu-dabbab':'assets/images/atlantis-abu-dabbab-960-v1.webp','coral-kingdom':'assets/images/reef-snorkeling.webp','thistlegorm':'assets/images/wreck-trips.webp','luxor':'assets/images/معبد الأقصر عند الغروب.png'}
+          IMAGES={k:v for k,v in IMAGES.items() if (ROOT/v).is_file()}
+          def story_pdf(l,slug):return BASE+p(l,'stories-pdf/'+slug+'.pdf')
+          def btn(url,t,extra=''):return f'<a class="atl-ed-btn {extra}" href="{esc(url)}">{esc(t)}</a>'
+          for l in LANGS:
+           f=path(l,'stories.html');s=f.read_text();u=U[l]; title,headline,desc,explore,feature,all_label,fiction,documentary,fict_badge,doc_badge,read,evidence,experience,back,language,count,minute,editorial=u
+           # Ensure all eight story anchors remain indexable and maintain the original four anchors.
+           d=doc(s)
+           assert len(d.xpath('//*[@data-atl-shell]'))==1 and len(d.xpath('//*[@data-atl-footer]'))==1
+           # Preserve all head metadata and shared assets. Remove previous story stylesheet only.
+           s=re.sub(r'<link\b[^>]*id="atl-editorial-styles"[^>]*>\s*','',s)
+           s=replace(s,r'</head>',lambda m:'<link id="atl-editorial-styles" rel="stylesheet" href="'+BASE+'css/atlantis-stories-v2.css">\n'+m[0])
+           # Set accurate title/description while retaining structured SEO metadata, canonical and hreflang.
+           s=replace(s,r'<title>.*?</title>',lambda m:'<title>'+esc(title+' | Atlantis Tours and Experiences')+'</title>')
+           s=re.sub(r'<meta\b[^>]*\bname="description"[^>]*>',lambda m:'<meta name="description" content="'+esc(desc)+'">',s,count=1)
+           s=re.sub(r'<meta\b[^>]*\bproperty="og:title"[^>]*>',lambda m:'<meta property="og:title" content="'+esc(title+' | Atlantis Tours and Experiences')+'">',s,count=1)
+           s=re.sub(r'<meta\b[^>]*\bproperty="og:description"[^>]*>',lambda m:'<meta property="og:description" content="'+esc(desc)+'">',s,count=1)
+           # Rebuild only the editorial body, preserve the shared shell and complete footer.
+           b=re.search(r'<body\b[^>]*>',s).end()
+           shell_end=re.search(r'(<div class="atl-menu"[^>]*>.*?</div>\s*</div>)',s[b:],re.S).end()+b
+           footer_start=re.search(r'<div class="atl-footer-shell"\s+data-atl-footer="1"',s[shell_end:]).start()+shell_end
+           langlinks=''.join(f'<a href="{href(x,"stories.html")}" lang="{x}" hreflang="{x}"'+(' aria-current="page"' if x==l else '')+'>'+esc(n)+'</a>' for x,n in zip(LANGS,NAMES))
+           cards=[];articles=[]
+           for i,(slug,(kind,tour,color,source,source_title)) in enumerate(T.items(),1):
+            st,teaser,*paragraphs=S[l,slug];assert len(paragraphs)==3
+            mins=max(1,math.ceil(len(' '.join(paragraphs).split())/180))
+            badge=fict_badge if kind=='fiction' else doc_badge
+            img=f'<img src="{BASE+urllib.parse.quote(IMAGES[slug],safe="/")}" alt="" loading="lazy" decoding="async">' if slug in IMAGES else ''
+            pdfbtn=f'<a class="atl-ed-btn" href="{story_pdf(l,slug)}" download="Atlantis-{slug}-{l}.pdf">↓ {esc(DL[l])}</a>'
+            cards.append(f'<article class="atl-ed-card" data-kind="{kind}" style="--ed-accent:{color}"><div class="atl-ed-art">{img}<span class="atl-ed-num" dir="ltr">{i:02}</span></div><div class="atl-ed-cardbody"><span class="atl-ed-topic">{esc(badge)}</span><h3>{esc(st)}</h3><p>{esc(teaser)} · <bdi>{mins}</bdi> {esc(minute)}</p><div class="atl-ed-actions">{btn("#"+slug,read,"gold")}{pdfbtn}</div></div></article>')
+            body=''.join('<p>'+esc(x)+'</p>' for x in paragraphs)
+            articles.append(f'<article class="atl-ed-article" data-kind="{kind}" id="{slug}" style="--ed-accent:{color}"><header><span class="atl-ed-topic"><bdi>{i:02}</bdi> · {esc(badge)}</span><h2>{esc(st)}</h2><p>{esc(teaser)}</p></header><div class="atl-ed-reader">{body}<aside class="atl-ed-evidence"><strong>{esc(evidence)}</strong><a href="{esc(source)}" target="_blank" rel="noopener noreferrer">{esc(source_title)}</a></aside><div class="atl-ed-actions">{btn(href(l,"tours/"+tour),experience,"gold")}{pdfbtn}{btn("#story-collection",back)}</div></div></article>')
+           filters=''.join(f'<button type="button" class="atl-ed-filter" data-kind="{k}" aria-pressed="{str(k=="all").lower()}">{esc(t)}</button>' for k,t in [('all',all_label),('fiction',fiction),('documentary',documentary)])
+           body=f'''<main class="atl-editorial" id="main">
+          <section class="atl-ed-hero"><div class="atl-ed-wrap"><span class="atl-ed-kicker">{esc(editorial)} · {esc(TH[l])}</span><h1>{esc(title)}</h1><p class="atl-ed-deck">{esc(headline)}. {esc(desc)}</p><div class="atl-ed-actions">{btn("#story-collection",explore,"gold")}{btn("#abu-dabbab",feature)}</div></div></section>
+          <nav class="atl-ed-language" aria-label="{esc(language)}"><div class="atl-ed-wrap"><span class="atl-ed-kicker">{esc(language)}</span><div class="atl-ed-lang-list">{langlinks}</div></div></nav>
+          <section class="atl-ed-wrap atl-ed-section" id="story-collection"><div class="atl-ed-head"><div><span class="atl-ed-kicker">{esc(TH[l])}</span><h2>{esc(explore)}</h2><p class="atl-ed-count" aria-live="polite"><bdi id="atl-ed-count-number">8</bdi> / 8 · {esc(count)}</p></div><div class="atl-ed-filters">{filters}</div></div><div class="atl-ed-grid">{''.join(cards)}</div><p class="atl-ed-note">{esc(TH[l])} · {esc(rows("story_ui.psv")[LANGS.index(l)][-1])}</p></section>
+          <section class="atl-ed-wrap atl-ed-section" id="story-reading">{''.join(articles)}</section></main>
+          <script src="{BASE}js/atlantis-stories-v2.js" defer></script>
+          '''
+           s=s[:shell_end]+'\n'+body+s[footer_start:]
+           write(f,s)
+          write(ROOT/'css/atlantis-stories-v2.css',(WORK/'stories.css').read_text())
+          write(ROOT/'js/atlantis-stories-v2.js',(WORK/'stories.js').read_text())
+          # Validate navigation/links for current real tree and all story content, excluding legacy/admin and embedded assistant.
+          for l in LANGS:
+           for route in ['index.html','stories.html','all-tours.html','booking.html','hotels/index.html','tours/airport-and-private-transfers.html']:
+            d=doc(path(l,route).read_text())
+            if route=='index.html':
+             assert len(d.xpath('//*[@id="navLinks"]//a'))==14 and len(d.xpath('//*[@id="atlantisLanguageSelect"]/option'))==10
+             assert d.xpath('//*[@data-i18n="heroCtaSecondary"]/@href')==[href(l,'atlantis-companion.html')]
+             assert d.xpath('//*[@id="atl-thursday-teaser"]/@href')==[href(l,'stories.html')] and TH[l] in label(d.xpath('//*[@id="atl-thursday-teaser"]')[0])
+             continue
+            menu=d.xpath('//*['+cls('atl-menu')+']/a')
+            assert len(menu)==14,(l,route)
+            assert [label(a) for a in menu]==list(nav[l].values()),(l,route)
+            assert len(d.xpath('//*['+cls('atl-quick')+']/a[@data-atl-core="1"]'))==4
+            if route=='stories.html':
+             assert len(d.xpath('//*['+cls('atl-ed-card')+']'))==8
+             assert len(d.xpath('//*['+cls('atl-ed-article')+']'))==8
+             assert len(d.xpath('//*['+cls('atl-ed-lang-list')+']/a'))==10
+             assert len(d.xpath('//a[@download]'))==16
+             assert {a.get('id') for a in d.xpath('//*['+cls('atl-ed-article')+']')}==set(T)
+             assert all(len(label(a))>80 for a in d.xpath('//*['+cls('atl-ed-reader')+']'))
+             assert d.xpath('//link[@rel="canonical"]/@href')==['https://travel-egypt.github.io'+href(l,'stories.html')]
+             assert set(LANGS).issubset(set(d.xpath('//link[@rel="alternate"]/@hreflang')))
+          print(f'PASS: {shell_count} shared-shell pages + 10 homepages; 14 main tabs, 4 common quick links; 80 localized stories with research sources and direct tour links.')
+          ATL_EDITORIAL_8_END
+          cat > "$WORK/pdf.py" <<'ATL_EDITORIAL_9_END'
+          from pathlib import Path
+          from html import escape
+          import sys, fitz, io, re
+          from PIL import Image
+          ROOT=Path(sys.argv[1]);W=Path(__file__).parent
+          def rows(n):return [l.split('|') for l in (W/n).read_text().splitlines() if l]
+          U={r[0]:r[1:] for r in rows('story_ui.psv')}
+          TH=dict(rows('thursday.psv'))
+          T={r[0]:r[1:] for r in rows('topics.psv')}
+          S={(r[0],r[1]):r[2:] for r in rows('stories.psv')}
+          LANGS='en de ru fr pl it es ar cs tr'.split()
+          fontdir=Path('/usr/share/fonts/truetype/noto')
+          assert all((fontdir/x).is_file() for x in ['NotoSans-Regular.ttf','NotoSans-Bold.ttf','NotoNaskhArabic-Regular.ttf','NotoNaskhArabic-Bold.ttf'])
+          archive=fitz.Archive(str(fontdir))
+          base='https://travel-egypt.github.io/hurghada-vacations/'
+          logo=ROOT/'assets/images/atlantis-logo-ui-144-v1.webp'
+          assert logo.is_file()
+          im=Image.open(logo).convert('RGBA');buf=io.BytesIO();im.save(buf,format='PNG')
+          logo_bytes=buf.getvalue()
+          def rgb(s):return tuple(int(s[i:i+2],16)/255 for i in (1,3,5))
+          def e(x):return escape(x,quote=True).replace('\u2011','-').replace('·','/')
+          def box(page,rect,markup,css):
+           spare,scale=page.insert_htmlbox(fitz.Rect(*rect),markup,css=css,archive=archive,scale_low=0.82)
+           assert spare>=0 and scale>=0.82,(rect,spare,scale)
+           return spare
+          # A5 premium mini-edition: dark cover and warm, high-contrast reading page. Fonts embedded; true RTL shaping.
+          w,h=420,595
+          for (lang,slug),(title,teaser,*paragraphs) in S.items():
+           idx=list(T).index(slug)+1
+           kind,tour,color,source,source_title=T[slug]; data=U[lang]
+           direction='rtl' if lang=='ar' else 'ltr'; align='right' if lang=='ar' else 'left'
+           font='Arabic' if lang=='ar' else 'Noto'
+           css=f'''@font-face{{font-family:Noto;src:url(NotoSans-Regular.ttf)}}@font-face{{font-family:Noto;src:url(NotoSans-Bold.ttf);font-weight:bold}}@font-face{{font-family:Arabic;src:url(NotoNaskhArabic-Regular.ttf)}}@font-face{{font-family:Arabic;src:url(NotoNaskhArabic-Bold.ttf);font-weight:bold}}body{{font-family:{font};font-size:11pt;line-height:1.55;direction:{direction};text-align:{align};margin:0}}p{{margin:0 0 9pt}}h1{{font-size:26pt;line-height:1.2;margin:0 0 14pt;font-weight:bold}}strong{{font-weight:bold}}a{{color:#12626a;text-decoration:underline}}'''
+           pdf=fitz.open()
+           page=pdf.new_page(width=w,height=h)
+           page.draw_rect(page.rect,color=None,fill=rgb('#061c29'))
+           page.draw_rect(fitz.Rect(19,19,w-19,h-19),color=rgb('#ba985b'),width=.75)
+           page.draw_rect(fitz.Rect(28,28,w-28,146),color=None,fill=rgb(color))
+           page.insert_image(fitz.Rect(37,41,100,104),stream=logo_bytes,keep_proportion=True)
+           page.insert_text((115,64),'ATLANTIS TOURS',fontname='helv',fontsize=13,color=rgb('#f0ece2'))
+           page.insert_text((115,83),'AND EXPERIENCES',fontname='helv',fontsize=10,color=rgb('#dfb35e'))
+           page.draw_line(fitz.Point(37,160),fitz.Point(w-37,160),color=rgb('#dfb35e'),width=1)
+           badge=data[8] if kind=='fiction' else data[9]
+           # UI fields: title, headline, description, explore, feature, all, fiction, documentary, fiction badge, doc badge, ...
+           markup=f'<div dir="{direction}" lang="{lang}" style="color:#f0ece2"><p style="color:#dfb35e;font-size:11pt">{e(data[0])} &nbsp; / &nbsp; <span dir="ltr">{idx:02}</span></p><h1>{e(title)}</h1><p style="font-size:14pt;color:#bed0d1">{e(teaser)}</p><p style="color:#dfb35e;font-size:10pt">{e(badge)}</p></div>'
+           box(page,(39,191,w-39,452),markup,css)
+           box(page,(39,470,w-39,550),f'<div dir="{direction}" lang="{lang}" style="color:#dfe7e4;font-size:12pt"><p>{e(TH[lang])}</p><p style="color:#dfb35e;font-size:9pt">Atlantis Tours and Experiences · Red Sea · Egypt</p></div>',css)
+           page=pdf.new_page(width=w,height=h)
+           page.draw_rect(page.rect,color=None,fill=rgb('#f1e9db'))
+           page.draw_rect(fitz.Rect(0,0,w,59),color=None,fill=rgb('#0d2e3b'))
+           page.insert_image(fitz.Rect(22,8,64,50),stream=logo_bytes,keep_proportion=True)
+           page.insert_text((77,27),'ATLANTIS TOURS AND EXPERIENCES',fontname='helv',fontsize=10,color=rgb('#f0ece2'))
+           page.insert_text((77,44),'RED SEA CHRONICLES',fontname='helv',fontsize=8,color=rgb('#dfb35e'))
+           article=f'<div dir="{direction}" lang="{lang}" style="color:#233c44"><h1 style="font-size:18pt;color:#123b47">{e(title)}</h1>'+''.join('<p>'+e(x)+'</p>' for x in paragraphs)+f'<div style="padding-top:6pt;border-top:1px solid #b99b70;font-size:9pt"><strong>{e(data[11])}</strong><br/><a href="{e(source)}">{e(source_title)}</a></div><p style="font-size:9pt;margin-top:7pt"><a href="{base+("" if lang=="en" else lang+"/")+"stories.html#"+slug}">{e(data[13])}</a> / <a href="{base+("" if lang=="en" else lang+"/")+"tours/"+tour}">{e(data[12])}</a></p></div>'
+           box(page,(30,78,w-30,552),article,css)
+           page.draw_line(fitz.Point(30,562),fitz.Point(w-30,562),color=rgb('#b99b70'),width=.75)
+           page.insert_text((30,579),'ATLANTIS  /  RED SEA CHRONICLES',fontname='helv',fontsize=8,color=rgb('#49656b'))
+           page.insert_text((w-45,579),'02',fontname='helv',fontsize=9,color=rgb('#49656b'))
+           pdf.set_metadata({'title':title,'author':'Atlantis Tours and Experiences','subject':data[0],'keywords':'Atlantis, Red Sea, Egypt, '+lang})
+           out=ROOT/('' if lang=='en' else lang)/'stories-pdf'/(slug+'.pdf')
+           out.parent.mkdir(parents=True,exist_ok=True)
+           pdf.subset_fonts()
+           pdf.save(out,garbage=4,deflate=True,no_new_id=True)
+           pdf.close()
+           with fitz.open(out) as test:
+            assert len(test)==2 and all(len(p.get_text().strip())>55 for p in test),out
+            assert all(p.rect.width==w and p.rect.height==h for p in test),out
+          print('PASS: 80 branded two-page PDF mini-books, 10 languages with embedded fonts, links and page checks.')
+          ATL_EDITORIAL_9_END
+          cat > "$WORK/validate.py" <<'ATL_EDITORIAL_10_END'
+          from pathlib import Path
+          from lxml import html
+          from urllib.parse import urlsplit, unquote
+          import sys, fitz
+          R=Path(sys.argv[1]);W=Path(__file__).parent
+          langs='en de ru fr pl it es ar cs tr'.split()
+          slugs=[ln.split('|')[0] for ln in (W/'topics.psv').read_text().splitlines() if ln]
+          def xp(cls):return 'contains(concat(" ",normalize-space(@class)," ")," '+cls+' ")'
+          def local(a):
+           u=urlsplit(a.get('href',''))
+           if u.path.startswith('/hurghada-vacations/'):
+            f=R/unquote(u.path.removeprefix('/hurghada-vacations/'))
+            assert f.is_file(),(f,'broken local link')
+          count=0
+          for file in R.rglob('*.html'):
+           if any(x.startswith('.') for x in file.relative_to(R).parts):continue
+           txt=file.read_text()
+           if 'data-atl-shell="1"' not in txt:continue
+           d=html.fromstring(txt)
+           menu=d.xpath('//*['+xp('atl-menu')+']/a')
+           quick=d.xpath('//*['+xp('atl-quick')+']/a[@data-atl-core="1"]')
+           assert len(menu)==14 and len(quick)==4,file
+           assert len({a.get('href') for a in menu})==14,file
+           for a in menu+quick:local(a)
+           count+=1
+          for lang in langs:
+           p=R/('' if lang=='en' else lang)
+           d=html.parse(str(p/'stories.html'))
+           pdf_links=d.xpath('//a[@download]')
+           assert len(pdf_links)==2*len(slugs),lang
+           assert len(set(a.get('href') for a in pdf_links))==len(slugs),lang
+           for a in d.xpath('//main[contains(@class,"atl-editorial")]//a[@href]'):local(a)
+           for slug in slugs:
+            f=p/'stories-pdf'/(slug+'.pdf')
+            assert f.is_file() and 2000<f.stat().st_size<400000,f
+            with fitz.open(f) as doc:
+             assert len(doc)==2 and len(doc[1].get_links())>=3,f
+          print(f'PASS: {count} public internal pages checked; all new navigation targets exist; 10 story collections, {len(slugs)*len(langs)} light downloadable PDFs with embedded links.')
+          ATL_EDITORIAL_10_END
+          python "$WORK/patch.py" "$GITHUB_WORKSPACE"
+          python "$WORK/pdf.py" "$GITHUB_WORKSPACE"
+          python "$WORK/validate.py" "$GITHUB_WORKSPACE"
+          node --check js/atlantis-unified.js
+          node --check js/atlantis-stories-v2.js
+          git diff --check
+      - name: Commit only validated website changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -A -- '*.html' css/atlantis-unified.css css/atlantis-stories-v2.css js/atlantis-unified.js js/atlantis-stories-v2.js ':(glob)**/stories-pdf/*.pdf'
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "Editorial and navigation already up to date."
+          else
+            git config user.name "Atlantis Tours"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish ten-language Atlantis stories, PDF editions and Thursday invitation"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Check the Pages build and deployment in repository Actions."
+          fi
