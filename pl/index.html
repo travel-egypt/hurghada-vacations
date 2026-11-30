@@ -596,9 +596,66 @@ header .brand-name .brand-tagline{display:none!important}
 <link rel="alternate" hreflang="tr" href="https://travel-egypt.github.io/hurghada-vacations/tr/index.html">
 <link rel="alternate" hreflang="x-default" href="https://travel-egypt.github.io/hurghada-vacations/index.html">
 <!-- ATLANTIS SEO END -->
+<style id="atl-premium-nav-v1">
+/* ATLANTIS PREMIUM NAVIGATION V1: scoped to homepage header and new service entry. */
+header .quick-links{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;flex:1 1 auto;min-width:0;overflow:visible!important;padding:0}
+header .quick-links>a{position:relative;display:flex!important;align-items:center;justify-content:center;gap:7px;min-width:0!important;min-height:44px;padding:8px 10px!important;border:1px solid #42626d!important;border-radius:9px!important;background:#102f3d!important;color:#edf0e8!important;font:650 12.5px/1.4 Manrope,"DM Sans",Arial,sans-serif!important;white-space:normal!important;text-align:center;text-decoration:none;overflow-wrap:anywhere;transition:background .18s ease,border-color .18s ease,color .18s ease}
+header .quick-links>a span:first-child{font-size:15px!important;color:#dfb35e;flex:none;line-height:1}
+header .quick-links>a::after{content:"›";flex:none;font-size:18px;line-height:1;color:#d8b873;margin-inline-start:auto}
+html[dir=rtl] header .quick-links>a::after{content:"‹"}
+header .quick-links>a small{font-size:8px!important;white-space:nowrap;background:#174c45;color:#cbf1d9;border:1px solid #527e72;border-radius:5px;padding:2px 4px;letter-spacing:0}
+header .quick-links>a[data-atl-transfer-quick]{background:#172f35!important;border-color:#b28a4e!important;color:#ffe1a3!important}
+header .quick-links>a:hover,header .quick-links>a:focus-visible{background:#1b4551!important;border-color:#dfb35e!important;color:#fff8e9!important}
+header .nav-links{gap:6px!important}
+header .nav-links li{min-width:0}
+header .nav-links a{display:inline-flex!important;align-items:center;justify-content:center;min-height:36px;padding:7px 11px!important;border:1px solid #294b58!important;background:#0b2935!important;border-radius:8px!important;color:#e4eced!important;font:600 12.5px/1.4 Manrope,"DM Sans",Arial,sans-serif!important;letter-spacing:0!important;text-align:center;white-space:normal!important;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease}
+header .nav-links a:hover,header .nav-links a:focus-visible{background:#153d49!important;border-color:#ccab6a!important;color:#ffedc7!important}
+header .nav-links a:is(.active,[aria-current=page]){background:#173d47!important;border-color:#7bb8b8!important;color:#d3f2ee!important}
+header .nav-links a[data-atl-transfer-nav]{background:#18373c!important;border-color:#b28a4e!important;color:#f8d58d!important}
+header .nav-links a.nav-book{background:#dfb35e!important;border-color:#dfb35e!important;color:#092432!important;font-weight:800!important;padding-inline:20px!important}
+header .nav-links a.nav-book:hover{background:#f1cc83!important;color:#092432!important}
+header :is(.quick-links,.nav-links) a:focus-visible{outline:2px solid #f9d183!important;outline-offset:2px}
+html[lang=ar] header :is(.quick-links,.nav-links) a{font-family:Cairo,Manrope,Arial,sans-serif!important;line-height:1.55}
+@media(min-width:1201px){
+  header .navbar.container{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto;gap:7px 16px!important;padding-block:8px!important;min-height:0!important}
+  header .brand{grid-column:1!important;grid-row:1!important;order:initial!important;justify-self:start!important}
+  header .brand-name{font-size:12px!important}
+  header .lang-switcher{grid-column:2!important;grid-row:1!important;order:initial!important;justify-self:end!important}
+  header .nav-links{grid-column:1/-1!important;grid-row:2!important;order:initial!important;width:100%!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;padding:6px 0 1px!important;margin:0!important;border-top:1px solid #294552!important}
+  header .nav-links li{flex:0 1 auto!important;width:auto!important}
+}
+@media(max-width:1200px){
+  header .nav-links.active{display:flex!important;gap:6px!important;padding:10px max(12px,4vw)!important}
+  header .nav-links li{width:100%!important}
+  header .nav-links a{width:100%;justify-content:flex-start;min-height:44px;padding:10px 14px!important;font-size:14px!important}
+  header .nav-links a.nav-book{justify-content:center;margin-top:4px}
+  header .quick-links>a{font-size:12px!important}
+}
+@media(max-width:700px){
+  header .quick-inner{display:block!important;padding:6px 0!important}
+  header .quick-label{display:none!important}
+  header .quick-links{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;overflow:visible!important}
+  header .quick-links>a{min-height:44px;padding:7px 8px!important;font-size:11.5px!important;line-height:1.35!important}
+  header .quick-links>a::after{font-size:16px}
+}
+.atl-home-transfer{padding:20px 0 4px;background:transparent}
+.atl-home-transfer .atl-home-transfer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:clamp(20px,3vw,34px);border:1px solid #8a724e;border-radius:16px;background:linear-gradient(115deg,#173d47,#0b2936 74%);color:#f0ece2;box-shadow:0 8px 24px #00121c33;overflow:hidden}
+.atl-home-transfer .atl-home-transfer-label{display:block;color:#e4bb75;font:700 11px/1.5 Manrope,Arial,sans-serif;letter-spacing:.12em;margin-bottom:6px}
+.atl-home-transfer h2{color:#f2eee5!important;font-family:"DM Serif Display","Playfair Display",Georgia,serif;font-size:clamp(24px,3vw,36px)!important;font-weight:400!important;line-height:1.18;margin:0 0 8px}
+.atl-home-transfer p{color:#c6d8db!important;font:500 14px/1.65 Manrope,Arial,sans-serif;margin:0;max-width:70ch}
+.atl-home-transfer .atl-home-transfer-actions{display:flex;align-items:center;gap:14px}
+.atl-home-transfer .atl-home-transfer-icon{width:76px;height:76px;padding:13px;border:1px solid #64818a;border-radius:14px;background:#102e3a;color:#e4bb75;flex-shrink:0}
+.atl-home-transfer .atl-home-transfer-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;max-width:100%;padding:11px 18px;background:#dfb35e!important;border:1px solid #f0cd8e;color:#061c29!important;border-radius:10px;font:750 13px/1.4 Manrope,Arial,sans-serif;text-align:center;text-decoration:none}
+.atl-home-transfer .atl-home-transfer-cta:hover{background:#f0cd8e!important}
+.atl-home-transfer .atl-home-transfer-cta:focus-visible{outline:2px solid #f9d183;outline-offset:3px}
+html[lang=ar] .atl-home-transfer :is(h2,p,.atl-home-transfer-cta,.atl-home-transfer-label){font-family:Cairo,Manrope,Arial,sans-serif;letter-spacing:0}
+html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-1)}
+@media(max-width:800px){.atl-home-transfer .atl-home-transfer-inner{grid-template-columns:minmax(0,1fr);gap:15px}.atl-home-transfer .atl-home-transfer-icon{display:none}.atl-home-transfer .atl-home-transfer-cta{width:100%}.atl-home-transfer{padding-top:14px}.atl-home-transfer p{font-size:13px}.atl-home-transfer h2{font-size:24px!important}}
+@media(prefers-reduced-motion:reduce){header :is(.quick-links,.nav-links) a{transition:none!important}}
+</style>
 </head>
 <body>
-<header><section aria-label="Quick travel tools" class="quick-access"><div class="container quick-inner"><span class="quick-label" data-i18n="quickLabel">Narzędzia podróżne</span><div class="quick-links"><a href="/hurghada-vacations/pl/features/hurghada-live.html"><span aria-hidden="true">◉</span><span data-i18n="tool3Title">Hurghada Live</span><small data-i18n="liveTag">NA ŻYWO</small></a><a href="/hurghada-vacations/pl/hurghada-price-guide.html"><span aria-hidden="true">▤</span> <span data-i18n="quickPrices">Przewodnik cenowy</span></a><a href="/hurghada-vacations/pl/features/pocket-guide.html"><span aria-hidden="true">◎</span><span data-i18n="tool5Title">Pocket Guide</span></a></div></div></section>
+<header><section aria-label="Quick travel tools" class="quick-access"><div class="container quick-inner"><span class="quick-label" data-i18n="quickLabel">Narzędzia podróżne</span><div class="quick-links"><a href="/hurghada-vacations/pl/features/hurghada-live.html"><span aria-hidden="true">◉</span><span data-i18n="tool3Title">Hurghada Live</span><small data-i18n="liveTag">NA ŻYWO</small></a><a href="/hurghada-vacations/pl/hurghada-price-guide.html"><span aria-hidden="true">▤</span> <span data-i18n="quickPrices">Przewodnik cenowy</span></a><a href="/hurghada-vacations/pl/features/pocket-guide.html"><span aria-hidden="true">◎</span><span data-i18n="tool5Title">Pocket Guide</span></a><a data-atl-transfer-quick="1" href="/hurghada-vacations/pl/tours/airport-and-private-transfers.html"><span aria-hidden="true">↔</span><span>Transfery</span></a></div></div></section>
 <nav class="navbar container">
 <a class="brand" href="https://travel-egypt.github.io/hurghada-vacations/pl/index.html">
 <img alt="Atlantis Tours and Experiences Logo" height="47" onerror="this.style.display='none'" src="/hurghada-vacations/assets/images/atlantis-logo-ui-144-v1.webp" width="47" decoding="async"/>
@@ -620,7 +677,7 @@ header .brand-name .brand-tagline{display:none!important}
 <button aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" id="menuToggle" type="button">☰</button>
 <ul class="nav-links" id="navLinks">
 <li><a aria-current="page" class="active" data-i18n="navHome" href="https://travel-egypt.github.io/hurghada-vacations/pl/index.html">Start</a></li>
-<li><a data-i18n="navTours" href="/hurghada-vacations/pl/all-tours.html">Wycieczki</a></li><li><a data-atl-hotel-nav="1" href="/hurghada-vacations/pl/hotels/index.html">Hotele</a></li><li><a class="atl-price-nav" data-i18n="navPriceList" href="/hurghada-vacations/pl/price-list.html">Cennik</a></li><li><a data-i18n="navOffers" href="/hurghada-vacations/pl/offers.html">Oferty specjalne</a></li>
+<li><a data-i18n="navTours" href="/hurghada-vacations/pl/all-tours.html">Wycieczki</a></li><li><a data-atl-transfer-nav="1" href="/hurghada-vacations/pl/tours/airport-and-private-transfers.html">Transfery</a></li><li><a data-atl-hotel-nav="1" href="/hurghada-vacations/pl/hotels/index.html">Hotele</a></li><li><a class="atl-price-nav" data-i18n="navPriceList" href="/hurghada-vacations/pl/price-list.html">Cennik</a></li><li><a data-i18n="navOffers" href="/hurghada-vacations/pl/offers.html">Oferty specjalne</a></li>
 <li><a data-i18n="navStories" href="/hurghada-vacations/pl/stories.html">Relacje</a></li>
 <li><a data-i18n="navGuide" href="/hurghada-vacations/pl/hurghada.html">Przewodnik Hurghada</a></li>
 <li><a data-i18n="navPrices" href="/hurghada-vacations/pl/hurghada-price-guide.html">Cennik</a></li>
@@ -647,6 +704,15 @@ header .brand-name .brand-tagline{display:none!important}
 </section>
 <section aria-labelledby="atl-ai-title" hidden="" id="atl-ai"><div class="container ai-shell"><div><button aria-label="Close Atlantis Assistant" id="atl-ai-close" type="button">×</button><div class="ai-kicker">ATLANTIS ASSISTANT</div><h2 data-ai="title" id="atl-ai-title">Pytaj o wszystko. Odkrywaj więcej.</h2><p data-ai="intro">Twój asystent w podróży po Egipcie i na co dzień. Osiem języków, bez konta.</p><div class="ai-chips"><button data-ai="q1" data-question="" type="button">Najlepsza wyspa dla rodzin?</button><button data-ai="q2" data-question="" type="button">Zaplanuj dzień w Hurghadzie</button><button data-ai="q3" data-question="" type="button">Opowiedz o starożytnym Egipcie</button></div><p class="ai-privacy" data-ai="privacy">AI może się mylić. Supabase i Groq przetwarzają wiadomości; Cloudflare weryfikuje żądania. Nie podawaj danych wrażliwych. Obowiązują limity dzienne.</p></div><div class="ai-chat"><div class="ai-top"><strong>Atlantis Intelligence</strong><button data-ai="clear" id="atl-ai-clear" type="button">Nowy czat</button></div><div aria-live="polite" id="atl-ai-log" role="log"></div><form id="atl-ai-form"><textarea aria-label="Ask Atlantis Intelligence" id="atl-ai-input" maxlength="2000" placeholder="Ask anything..." required="" rows="2"></textarea><button data-ai="send" id="atl-ai-send" type="submit">Wyślij</button></form><div id="atl-ai-verification"></div><div id="atl-ai-status" role="status"></div></div></div></section><button aria-controls="atl-ai" aria-expanded="false" data-ai="float" id="atl-ai-float" type="button">✦ Zapytaj Atlantis</button>
 <section aria-label="Travel highlights" class="benefits"><div class="container benefits-inner"><span>⌖   <b data-i18n="benefit1">Odbiór z hotelu</b></span><span>♧   <b data-i18n="benefit2">Rejsy i wyspy</b></span><span>◈   <b data-i18n="benefit3">Jasne warunki</b></span><span>◉   <b data-i18n="benefit4">Snorkeling</b></span><span>◇   <b data-i18n="benefit5">Lokalna pomoc</b></span></div></section>
+<!-- ATLANTIS_HOME_TRANSFER_BEGIN -->
+<section class="atl-home-transfer" aria-labelledby="atl-home-transfer-title">
+<div class="container"><div class="atl-home-transfer-inner">
+<div><span class="atl-home-transfer-label">ATLANTIS · LOTNISKO · HOTELE · MIASTA</span><h2 id="atl-home-transfer-title">Transfery prywatne i lotniskowe</h2><p>Prywatny transport z lotniska w Hurghadzie do hotelu, między kurortami i miastami Egiptu. Sprawdź orientacyjne ceny za pojazd i złóż zapytanie bezpośrednio w Atlantis.</p></div>
+<div class="atl-home-transfer-actions"><svg class="atl-home-transfer-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 29l3-9 7-7h14l7 7 3 9v10H7zM11 23h26M7 34h34M15 34h3m12 0h3M12 39v3m24-3v3"/><path d="M12 7h24m-4-4 4 4-4 4"/></svg><a class="atl-home-transfer-cta" href="/hurghada-vacations/pl/tours/airport-and-private-transfers.html">Sprawdź ceny i zamów transfer<span class="atl-home-transfer-arrow" aria-hidden="true">→</span></a></div>
+</div></div>
+</section>
+<!-- ATLANTIS_HOME_TRANSFER_END -->
+
 <section class="section">
 <div class="container">
 <div class="section-header">
