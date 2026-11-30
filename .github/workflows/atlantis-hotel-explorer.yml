@@ -1,6 +1,15 @@
 name: Atlantis Hotel Explorer
 "on":
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Interface upgrade (recommended) or full hotel directory rebuild"
+        type: choice
+        required: true
+        default: interface
+        options:
+          - interface
+          - rebuild
 permissions:
   contents: write
   pages: write
@@ -21,8 +30,10 @@ jobs:
           persist-credentials: true
       - name: Prepare HTML tools
         run: python3 -m pip install lxml
-      - name: Build and validate all multilingual hotel pages
+      - name: Build and validate hotel interface or full directory
         shell: bash
+        env:
+          ATL_HOTEL_MODE: ${{ inputs.mode }}
         run: |
           set -euo pipefail
           WORK="$RUNNER_TEMP/atlantis-hotels"
@@ -562,13 +573,50 @@ jobs:
           .ht-notice{position:sticky;top:12px;z-index:20;padding:11px 14px;background:#1e4d4e;border:1px solid #c0aa70;border-radius:10px;color:#fff!important}
           @media(max-width:740px){.ht-detail-grid{grid-template-columns:1fr;gap:0}.ht-hero{border-radius:18px}.ht-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ht-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.ht-grid{grid-template-columns:1fr}.ht-card .ht-actions{gap:7px}.ht-card .ht-btn{flex:1 1 auto}.ht h1{font-size:clamp(1.75rem,7vw,2.5rem)}}
           @media(max-width:360px){.ht-fields{grid-template-columns:1fr}.ht-area-grid{grid-template-columns:1fr}}
+
+          /* Atlantis Hotel Explorer v2 — shared across ten languages */
+          .ht-filter-hint{color:var(--ht-muted);font-size:.79rem;line-height:1.35}
+          .ht-filter-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+          .ht-filter-chips:empty{display:none}
+          .ht .ht-filter-chip{border-color:#6ba8a4;background:#173e46;color:#e3f2ef!important;font-weight:500}
+          .ht-choose{border-color:#a98d5b}
+          .ht-card-compare-link,.ht-compare-jump{background:#22615e;border-color:#65b0a8;color:#fff!important}
+          .ht-table-wrap .ht-btn{max-width:100%;overflow-wrap:anywhere;font-size:.83rem;padding:8px 9px}
+          .ht-table[data-columns="1"]{min-width:0}
+          .ht-table[data-columns="2"]{min-width:485px}
+          .ht-table[data-columns="3"]{min-width:650px}
+          .ht-table th:first-child{position:sticky;inset-inline-start:0;z-index:1}
+          .ht-table th[scope="row"]{background:#102e3d}
+          .ht-table tbody tr:nth-child(even) td{background:#0b2733}
+          .ht #ht-plan:focus{outline:2px solid var(--ht-gold);outline-offset:2px}
+          @media(max-width:740px){
+           .ht-table th,.ht-table td{padding:8px;font-size:.79rem}
+           .ht-table th:first-child{width:125px}
+           .ht-table-wrap .ht-btn{font-size:.76rem;min-height:40px}
+           .ht-card .ht-choose{flex-basis:100%}
+           .ht-filter-chip{font-size:.79rem}
+          }
           ATL_HOTELS_5_EOF
           cat > "$WORK/hotels.js" <<'ATL_HOTELS_6_EOF'
           (function(){
           "use strict";
           const KEY="atlantis-hotel-explorer-v1",LIMIT=3,CURRENCIES=["EUR","USD","EGP","GBP","PLN","CZK","TRY"];
           function normalize(s){return String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
-          function matches(h,filters){return (!filters.query||normalize(h.search).includes(normalize(filters.query)))&&(!filters.area||h.area===filters.area)&&(!filters.stars||String(h.stars)===filters.stars)&&(!filters.feature||h.features.includes(filters.feature))&&(!filters.savedOnly||filters.saved.includes(h.id));}
+          // Shared interface strings for all ten published languages.
+          const UI={
+           en:["Add a feature","All selected features must be listed","Sort by","Name A–Z","Published stars: high to low","Listed","No hotels selected yet","Remove filter"],
+           de:["Merkmal hinzufügen","Alle gewählten Merkmale müssen aufgeführt sein","Sortieren nach","Name A–Z","Veröffentlichte Sterne: absteigend","Aufgeführt","Noch keine Hotels ausgewählt","Filter entfernen"],
+           ru:["Добавить удобство","Все выбранные удобства должны быть указаны","Сортировка","Название А–Я","Звёзды: по убыванию","Указано","Отели пока не выбраны","Удалить фильтр"],
+           fr:["Ajouter un équipement","Tous les équipements choisis doivent être indiqués","Trier par","Nom A–Z","Étoiles publiées : décroissant","Indiqué","Aucun hôtel sélectionné","Retirer le filtre"],
+           pl:["Dodaj udogodnienie","Wszystkie wybrane udogodnienia muszą być wymienione","Sortuj według","Nazwa A–Z","Gwiazdki: malejąco","Wymieniono","Nie wybrano jeszcze hoteli","Usuń filtr"],
+           it:["Aggiungi un servizio","Tutti i servizi scelti devono essere indicati","Ordina per","Nome A–Z","Stelle pubblicate: decrescente","Indicato","Nessun hotel selezionato","Rimuovi filtro"],
+           es:["Añadir un servicio","Todos los servicios elegidos deben estar indicados","Ordenar por","Nombre A–Z","Estrellas publicadas: descendente","Indicado","Aún no hay hoteles seleccionados","Quitar filtro"],
+           ar:["أضف ميزة","يجب أن تكون جميع المزايا المختارة مذكورة","الترتيب حسب","الاسم أبجديًا","التصنيف المنشور: الأعلى أولًا","مذكورة","لم تختر فنادق بعد","إزالة الفلتر"],
+           cs:["Přidat vybavení","Všechno vybrané vybavení musí být uvedeno","Řadit podle","Název A–Z","Hvězdy: sestupně","Uvedeno","Zatím nejsou vybrány hotely","Odebrat filtr"],
+           tr:["Özellik ekle","Seçili tüm özellikler belirtilmiş olmalıdır","Sırala","Ad A–Z","Yayımlanmış yıldız: azalan","Belirtilmiş","Henüz otel seçilmedi","Filtreyi kaldır"]
+          };
+          function matches(h,filters){return (!filters.query||normalize(h.search).includes(normalize(filters.query)))&&(!filters.area||h.area===filters.area)&&(!filters.stars||String(h.stars)===filters.stars)&&(!filters.feature||h.features.includes(filters.feature))&&(!filters.features||filters.features.every(f=>h.features.includes(f)))&&(!filters.savedOnly||filters.saved.includes(h.id));}
+          function compareHotels(x,y,mode,collator){return (mode==="stars"?y.stars-x.stars:0)||collator.compare(x.name,y.name);}
           function list(x,max){return Array.isArray(x)?[...new Set(x.filter(v=>typeof v==="string"&&/^[a-z0-9-]+$/.test(v)))].slice(0,max):[];}
           function dates(a,b){if(!/^\d{4}-\d{2}-\d{2}$/.test(a)||!/^\d{4}-\d{2}-\d{2}$/.test(b))return 0;const x=new Date(a+"T00:00:00Z"),y=new Date(b+"T00:00:00Z");if(!Number.isFinite(+x)||!Number.isFinite(+y)||x.toISOString().slice(0,10)!==a||y.toISOString().slice(0,10)!==b)return 0;return Math.max(0,(y-x)/86400000);}
           function valid(p){return !!p&&dates(p.arrival,p.departure)>0&&Number.isInteger(p.adults)&&p.adults>=1&&p.adults<=20&&Number.isInteger(p.children)&&p.children>=0&&p.children<=8&&Number.isInteger(p.rooms)&&p.rooms>=1&&p.rooms<=10&&Array.isArray(p.ages)&&p.ages.length===p.children&&p.ages.every(n=>Number.isInteger(n)&&n>=0&&n<=17)&&CURRENCIES.includes(p.currency);}
@@ -577,60 +625,106 @@ jobs:
           function boot(doc,store,fetcher){
            const root=doc.getElementById("hotel-explorer"),config=doc.getElementById("ht-config");if(!root||!config)return;
            const c=JSON.parse(config.textContent),t=c.labels,$=id=>doc.getElementById(id);
+           const ui=UI[c.lang]||UI.en;
            let state=sanitize(null),db=new Map(),visible=24,savedOnly=false,storageError=false;
+           const selectedFeatures=new Set();
+           const cardData=new Map();
+           let sortMode="name",chips,compareJump;
+           const collator=new Intl.Collator(c.lang||"en",{sensitivity:"base",numeric:true});
            const notice=doc.createElement("p");notice.className="ht-notice";notice.setAttribute("role","status");notice.hidden=true;root.prepend(notice);
            function message(str){notice.hidden=false;notice.textContent=str;}
            try{state=sanitize(JSON.parse(store.getItem(KEY)||"{}"));}catch(_){storageError=true;message(t.storage);}
            function persist(){try{store.setItem(KEY,JSON.stringify(state));}catch(_){storageError=true;message(t.storage);}}
            const cards=Array.from(root.querySelectorAll("[data-hotel]"));
            function fromCard(card){return {id:card.dataset.hotel,area:card.dataset.area,stars:+card.dataset.stars,features:card.dataset.features.split(",").filter(Boolean),search:card.dataset.search,name:card.querySelector("h3").textContent.trim()};}
-           cards.forEach(card=>{let h=fromCard(card);db.set(h.id,h);});
+           cards.forEach(card=>{let h=fromCard(card);db.set(h.id,h);cardData.set(card,h);});
            if(c.hotel){const h=root.querySelector("h1");if(h)db.set(c.hotel,{id:c.hotel,name:h.textContent.trim(),area:"",stars:0,features:[]});}
            const href=id=>c.prefix+"hotels/"+id+".html";
            function make(tag,s,cls){const el=doc.createElement(tag);if(s!==undefined)el.textContent=s;if(cls)el.className=cls;return el;}
            function anchor(id,label){const a=make("a",label,"ht-btn");a.href=href(id);return a;}
-           function refreshCards(reset){if(reset)visible=24;const list=cards.filter(card=>matches(fromCard(card),{query:$("ht-search")?.value||"",area:$("ht-area")?.value||"",stars:$("ht-stars")?.value||"",feature:$("ht-feature")?.value||"",savedOnly,saved:state.saved}));
-            if($("ht-grid")){const show=new Set(list.slice(0,visible));cards.forEach(card=>card.hidden=!show.has(card));$("ht-count").textContent=String(list.length);$("ht-empty").hidden=list.length!==0;$("ht-more").hidden=list.length<=visible;}
+           function choiceButton(id){const b=make("button",t.selecthotel,"ht-btn ht-choose");b.type="button";b.dataset.choose=id;return b;}
+           function renderFeatureChips(){
+            if(!chips)return;
+            chips.replaceChildren();
+            for(const f of selectedFeatures){const b=make("button",c.features[f]+" ×","ht-btn ht-filter-chip");b.type="button";b.dataset.removeFeature=f;b.setAttribute("aria-label",ui[7]+": "+c.features[f]);chips.append(b);}
+            const select=$("ht-feature");for(const o of select.options)if(o.value)o.disabled=selectedFeatures.has(o.value);
            }
-           function renderCompare(){const box=$("ht-compare-content");if(!box)return;box.replaceChildren();if(!state.compare.length)return;
+           function enhanceDirectory(){
+            const filter=$("ht-filter"),feature=$("ht-feature");if(!filter||!feature||!$("ht-grid"))return;
+            feature.options[0].textContent=ui[0];
+            const featureLabel=feature.closest("label");
+            const hint=make("small",ui[1],"ht-filter-hint");hint.id="ht-feature-hint";feature.setAttribute("aria-describedby",hint.id);
+            featureLabel.append(hint);
+            chips=make("div",undefined,"ht-filter-chips");chips.setAttribute("role","group");chips.setAttribute("aria-label",t.features);featureLabel.parentElement.after(chips);
+            const sortLabel=make("label",ui[2]),sort=make("select");sort.id="ht-sort";
+            for(const [value,label] of [["name",ui[3]],["stars",ui[4]]]){const option=make("option",label);option.value=value;sort.append(option);}
+            sortLabel.append(sort);featureLabel.parentElement.append(sortLabel);
+            compareJump=make("a",t.compare,"ht-btn ht-compare-jump");compareJump.href="#ht-comparison";compareJump.hidden=true;filter.querySelector(".ht-actions").append(compareJump);
+            for(const card of cards){const actions=card.querySelector(".ht-actions");if(!actions)continue;actions.append(choiceButton(card.dataset.hotel));const link=make("a",t.compare,"ht-btn ht-card-compare-link");link.href="#ht-comparison";link.hidden=true;actions.append(link);}
+            feature.addEventListener("change",()=>{if(feature.value&&c.features[feature.value])selectedFeatures.add(feature.value);feature.value="";renderFeatureChips();refreshCards(true);});
+            sort.addEventListener("change",()=>{sortMode=sort.value;refreshCards(true);});
+           }
+           function refreshCards(reset){
+            if(reset)visible=24;
+            const grid=$("ht-grid");if(!grid)return;
+            const list=cards.filter(card=>matches(cardData.get(card),{query:$("ht-search")?.value||"",area:$("ht-area")?.value||"",stars:$("ht-stars")?.value||"",features:[...selectedFeatures],savedOnly,saved:state.saved}));
+            const compare=(a,b)=>compareHotels(cardData.get(a),cardData.get(b),sortMode,collator);
+            list.sort(compare);
+            // Move only when the visible ordering actually changes.
+            const shown=list.slice(0,visible),show=new Set(shown);
+            cards.forEach(card=>{card.hidden=!show.has(card);});
+            const current=Array.from(grid.children).filter(el=>show.has(el));
+            if(current.some((card,i)=>card!==shown[i])){const fragment=doc.createDocumentFragment();shown.forEach(card=>fragment.append(card));grid.append(fragment);}
+            $("ht-count").textContent=String(list.length);$("ht-empty").hidden=list.length!==0;$("ht-more").hidden=list.length<=visible;
+           }
+           function renderCompare(){const box=$("ht-compare-content");if(!box)return;box.replaceChildren();if(!state.compare.length){box.append(make("p",ui[6]));return;}
            const wrap=make("div",undefined,"ht-table-wrap"),table=make("table",undefined,"ht-table"),thead=make("thead"),header=make("tr");header.append(make("th",t.facts));
+           wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",t.compare);
+           table.dataset.columns=String(state.compare.length);
            state.compare.forEach(id=>{const h=db.get(id);const th=make("th");th.append(anchor(id,h?.name||id));header.append(th);});thead.append(header);table.append(thead);
-           const tbody=make("tbody");const rows=[[t.area,h=>c.areas[h.area]||t.unknown],[t.stars,h=>h.stars?String(h.stars)+" ★":t.unknown],[t.features,h=>h.features?.map(x=>c.features[x]).filter(Boolean).join(" · ")||t.unknown],[t.roomcount,h=>h.rooms?String(h.rooms):t.unknown],[t.airport,h=>h.airport?String(h.airport)+" km":t.unknown]];
+           const tbody=make("tbody");const rows=[[t.area,h=>c.areas[h.area]||t.unknown],[t.stars,h=>h.stars?String(h.stars)+" ★":t.unknown],[t.district,h=>h.district||t.unknown],[t.roomcount,h=>h.rooms?String(h.rooms):t.unknown],[t.airport,h=>h.airport?String(h.airport)+" km":t.unknown]];
+           const features=Object.keys(c.features).filter(f=>state.compare.some(id=>db.get(id)?.features?.includes(f)));
+           for(const f of features)rows.push([c.features[f],h=>h.features?.includes(f)?"✓ "+ui[5]:t.unknown]);
            for(const [label,fn] of rows){const tr=make("tr");const th=make("th",label);th.scope="row";tr.append(th);state.compare.forEach(id=>tr.append(make("td",fn(db.get(id)||{}))));tbody.append(tr);}
+           const choose=make("tr");choose.append(make("th",t.plan));state.compare.forEach(id=>{const td=make("td");td.append(choiceButton(id));choose.append(td);});tbody.append(choose);
            const tr=make("tr");tr.append(make("th",t.remove));state.compare.forEach(id=>{const td=make("td"),b=make("button",t.remove,"ht-btn");b.type="button";b.dataset.compare=id;td.append(b);tr.append(td);});tbody.append(tr);table.append(tbody);wrap.append(table);box.append(wrap);
            }
-           function refresh(){root.querySelectorAll("[data-save]").forEach(b=>{const on=state.saved.includes(b.dataset.save);b.textContent=on?t.saved:t.save;b.setAttribute("aria-pressed",String(on));});
+           function refresh(){renderCompare();root.querySelectorAll("[data-save]").forEach(b=>{const on=state.saved.includes(b.dataset.save);b.textContent=on?t.saved:t.save;b.setAttribute("aria-pressed",String(on));});
            root.querySelectorAll("[data-compare]").forEach(b=>{const on=state.compare.includes(b.dataset.compare);b.setAttribute("aria-pressed",String(on));});
-           root.querySelectorAll("[data-choose]").forEach(b=>{const on=state.hotel===b.dataset.choose;b.textContent=on?t.saved:t.selecthotel;b.setAttribute("aria-pressed",String(on));});
+           root.querySelectorAll("[data-choose]").forEach(b=>{const on=state.hotel===b.dataset.choose;b.textContent=on?t.chosen:t.selecthotel;b.setAttribute("aria-pressed",String(on));});
+           if(compareJump){compareJump.hidden=!state.compare.length;compareJump.textContent=t.compare+" ("+state.compare.length+"/"+LIMIT+")";}
+           for(const card of cards){const a=card.querySelector(".ht-card-compare-link");if(a){a.hidden=!state.compare.includes(card.dataset.hotel);a.textContent=t.compare+" ("+state.compare.length+"/"+LIMIT+")";}}
            const selected=$("ht-chosen");if(selected){selected.replaceChildren();if(state.hotel)selected.append(anchor(state.hotel,db.get(state.hotel)?.name||state.hotel));else selected.textContent=t.none;}
            const search=$("ht-plan-search");if(search){const h=db.get(state.hotel);search.hidden=!(h&&state.plan);if(!search.hidden)search.href=bookingURL(h.name+" "+(c.areas[h.area]||"")+" Egypt",state.plan);else search.removeAttribute("href");}
            if($("ht-detail-dates"))$("ht-detail-dates").textContent=state.plan?state.plan.arrival+" – "+state.plan.departure+" · "+String(dates(state.plan.arrival,state.plan.departure))+" "+t.nights:"";
            if($("ht-booking"))$("ht-booking").href=bookingURL($("ht-booking").dataset.booking,state.plan);
-           renderCompare();refreshCards(false);
+           refreshCards(false);
            }
            function ageInputs(values){const target=$("ht-ages");if(!target)return;const amount=Math.min(8,Math.max(0,Math.floor(Number($("ht-children").value)||0)));const old=values||Array.from(target.querySelectorAll("input")).map(x=>x.value);
            target.replaceChildren();for(let i=0;i<amount;i++){const label=make("label",t.age+" "+String(i+1));const inp=make("input");inp.type="number";inp.min="0";inp.max="17";inp.required=true;inp.inputMode="numeric";inp.value=old[i]??"";label.append(inp);target.append(label);}
            }
            function restorePlan(){if(!$("ht-form"))return;const p=state.plan;$("ht-in").value=p?.arrival||"";$("ht-out").value=p?.departure||"";$("ht-adults").value=p?.adults??2;$("ht-children").value=p?.children??0;$("ht-rooms").value=p?.rooms??1;$("ht-currency").value=p?.currency||"EUR";ageInputs(p?.ages||[]);$("ht-nights").textContent=p?String(dates(p.arrival,p.departure))+" "+t.nights:"";}
-           root.addEventListener("click",event=>{const b=event.target.closest("button");if(!b)return;const id=b.dataset.save||b.dataset.compare||b.dataset.choose;if(id&&!db.has(id)&&!state.compare.includes(id)&&!state.saved.includes(id))return;
+           root.addEventListener("click",event=>{const b=event.target.closest("button");if(!b)return;
+            if(b.dataset.removeFeature){selectedFeatures.delete(b.dataset.removeFeature);renderFeatureChips();refreshCards(true);$("ht-feature")?.focus();return;}
+            const id=b.dataset.save||b.dataset.compare||b.dataset.choose;if(id&&!db.has(id)&&!state.compare.includes(id)&&!state.saved.includes(id))return;
             if(b.dataset.save){state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id].slice(0,500);persist();refresh();}
             if(b.dataset.compare){if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);else if(state.compare.length<LIMIT)state.compare.push(id);else{message(t.comparelimit);return;}persist();refresh();if(c.hotel&&!storageError)message(t.saved+" · "+t.compare);}
-            if(b.dataset.choose){state.hotel=id;persist();refresh();if(!storageError)message(t.saved+" · "+t.plan);}
+            if(b.dataset.choose){state.hotel=id;persist();refresh();if(!storageError)message(t.chosen+" · "+t.plan);const plan=$("ht-plan");if(plan){plan.tabIndex=-1;plan.focus({preventScroll:true});plan.scrollIntoView({block:"start"});}}
            });
-           for(const id of ["ht-search","ht-area","ht-stars","ht-feature"])$(id)?.addEventListener(id==="ht-search"?"input":"change",()=>refreshCards(true));
+           for(const id of ["ht-search","ht-area","ht-stars"])$(id)?.addEventListener(id==="ht-search"?"input":"change",()=>refreshCards(true));
            $("ht-more")?.addEventListener("click",()=>{visible+=24;refreshCards(false);});
            $("ht-saved-only")?.addEventListener("click",()=>{savedOnly=!savedOnly;$("ht-saved-only").setAttribute("aria-pressed",String(savedOnly));refreshCards(true);});
-           $("ht-reset")?.addEventListener("click",()=>{for(const id of ["ht-search","ht-area","ht-stars","ht-feature"])if($(id)&&!$(id).disabled)$(id).value="";savedOnly=false;$("ht-saved-only").setAttribute("aria-pressed","false");refreshCards(true);});
+           $("ht-reset")?.addEventListener("click",()=>{for(const id of ["ht-search","ht-area","ht-stars","ht-feature"])if($(id)&&!$(id).disabled)$(id).value="";savedOnly=false;selectedFeatures.clear();renderFeatureChips();sortMode="name";if($("ht-sort"))$("ht-sort").value="name";$("ht-saved-only").setAttribute("aria-pressed","false");refreshCards(true);});
            $("ht-clear-compare")?.addEventListener("click",()=>{state.compare=[];persist();refresh();});
            $("ht-children")?.addEventListener("change",()=>ageInputs());
            $("ht-clear-plan")?.addEventListener("click",()=>{state.plan=null;state.hotel="";persist();restorePlan();refresh();$("ht-plan-status").textContent=t.clear;});
            $("ht-form")?.addEventListener("submit",event=>{event.preventDefault();const p={arrival:$("ht-in").value,departure:$("ht-out").value,adults:+$("ht-adults").value,children:+$("ht-children").value,rooms:+$("ht-rooms").value,currency:$("ht-currency").value,ages:Array.from($("ht-ages").querySelectorAll("input")).map(x=>x.value===""?NaN:+x.value)};
            if(!valid(p)){$("ht-plan-status").textContent=t.invalid;return;}state.plan=p;persist();refresh();$("ht-plan-status").textContent=storageError?t.storage:t.saved;$("ht-nights").textContent=String(dates(p.arrival,p.departure))+" "+t.nights;});
-           restorePlan();refresh();
+           enhanceDirectory();restorePlan();refresh();
            // Only hotel pages fetch the compact directory; no API credentials or rate requests are made.
            if(fetcher)fetcher(c.dataPath).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1||!Array.isArray(data.hotels))throw Error();for(const h of data.hotels)if(h&&typeof h.id==="string"&&typeof h.name==="string")db.set(h.id,h);state.saved=state.saved.filter(id=>db.has(id));state.compare=state.compare.filter(id=>db.has(id));if(state.hotel&&!db.has(state.hotel))state.hotel="";refresh();}).catch(()=>{});
           }
-          if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL};
+          if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,UI};
           if(typeof document!=="undefined"){let storage;try{storage=window.localStorage;}catch(_){}boot(document,storage,window.fetch?.bind(window));}
           })();
           ATL_HOTELS_6_EOF
@@ -796,7 +890,7 @@ jobs:
               h=parse(path(l,"index.html"))
               require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
               require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
-          
+
           # Validate the published sitemap, all internal file references, unique IDs and syntax.
           xml=ET.parse("sitemap.xml");urls={e.text for e in xml.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
           require(all(BASE+path(l,f) in urls for l in LANGS for f in FAMILIES),"Sitemap missing translated pages")
@@ -835,23 +929,74 @@ jobs:
           require(not errors,"\n".join(errors[:30]))
           print(f"PASS: {checked} HTML files, {len(urls)} sitemap URLs, {js_count} JavaScript syntax checks, 10 languages, {len(db)} real tours, booking/catalog/price-list agreement. No broken static file links or duplicate IDs.")
           ATL_FULL_VALIDATION_EOF
+          cat > "$WORK/test-v2.cjs" <<'ATL_HOTELS_V2_TEST_EOF'
+          const assert=require("node:assert/strict");
+          const fs=require("node:fs");
+          const path=require("node:path");
+          const {matches,compareHotels,UI}=require(path.resolve("js/atlantis-hotels.js"));
+          const db=JSON.parse(fs.readFileSync("data/atlantis-hotels.json","utf8")).hotels;
+          const languages=["en","de","ru","fr","pl","it","es","ar","cs","tr"];
+          assert.deepEqual(Object.keys(UI).sort(),languages.slice().sort());
+          const f={features:["family","waterpark"]};
+          const found=db.filter(h=>matches(h,f));
+          assert(found.length>0&&found.length<db.filter(h=>matches(h,{features:["family"]})).length);
+          assert(found.every(h=>h.features.includes("family")&&h.features.includes("waterpark")));
+          assert.equal(db.filter(h=>matches(h,{features:[]})).length,db.length);
+          assert(!matches({id:"x",features:["family"]},f));
+          const sorted=db.slice().sort((a,b)=>compareHotels(a,b,"stars",new Intl.Collator("en")));
+          assert(sorted.every((h,i)=>i===0||h.stars<=sorted[i-1].stars));
+          assert.equal(sorted.at(-1).stars,0);
+          for(const l of languages){
+           const file=path.join(l==="en"?"":l,"hotels","index.html");
+           const src=fs.readFileSync(file,"utf8");
+           const cfg=JSON.parse(src.match(/<script type="application\/json" id="ht-config">([^]*?)<\/script>/)[1]);
+           assert.equal(cfg.lang,l);
+           assert.equal(UI[l].length,8);
+           for(const key of ["ht-filter","ht-feature","ht-grid","ht-comparison","ht-plan","ht-sort"]) {
+             if(key==="ht-sort") continue; // dynamically added
+             assert(src.includes('id="'+key+'"'),file+": "+key);
+           }
+           assert(src.includes("/js/atlantis-hotels.js"),file);
+           assert(src.includes("/css/atlantis-hotels.css"),file);
+           for(const k of ["compare","comparelimit","chosen","selecthotel","features","district","unknown","facts","plan","remove"])assert(cfg.labels[k],l+":"+k);
+           assert.equal((src.match(/<article class="ht-card" data-hotel=/g)||[]).length,db.length);
+          }
+          console.log("PASS: AND multi-feature matching, star sorting, original directory data and all 10 localized page configurations");
+          ATL_HOTELS_V2_TEST_EOF
+          if [[ "$ATL_HOTEL_MODE" == "interface" ]]; then
+            test -f data/atlantis-hotels.json
+            test -f hotels/index.html
+            cp "$WORK/hotels.js" js/atlantis-hotels.js
+            cp "$WORK/style.css" css/atlantis-hotels.css
+            node --check js/atlantis-hotels.js
+            node "$WORK/test.cjs"
+            node "$WORK/test-v2.cjs"
+            git diff --check
+            exit 0
+          fi
           python3 "$WORK/generate.py"
           node --check js/main.js
           node --check js/atlantis-hotels.js
           node "$WORK/test.cjs"
+          node "$WORK/test-v2.cjs"
           python3 "$WORK/test_notify.py"
           python3 "$WORK/site-validation.py"
           git diff --check
-      - name: Commit only the validated hotel directory and navigation
+      - name: Commit only the validated hotel changes
         shell: bash
+        env:
+          ATL_HOTEL_MODE: ${{ inputs.mode }}
         run: |
           set -euo pipefail
-          paths=(js/main.js js/atlantis-hotels.js css/atlantis-hotels.css data/atlantis-hotels.json sitemap.xml)
-          for lang in en de ru fr pl it es ar cs tr; do
-            prefix=""
-            if [[ "$lang" != "en" ]]; then prefix="$lang/"; fi
-            paths+=("${prefix}hotels/" "${prefix}index.html")
-          done
+          paths=(js/atlantis-hotels.js css/atlantis-hotels.css)
+          if [[ "$ATL_HOTEL_MODE" == "rebuild" ]]; then
+            paths+=(js/main.js data/atlantis-hotels.json sitemap.xml)
+            for lang in en de ru fr pl it es ar cs tr; do
+              prefix=""
+              if [[ "$lang" != "en" ]]; then prefix="$lang/"; fi
+              paths+=("${prefix}hotels/" "${prefix}index.html")
+            done
+          fi
           git add -- "${paths[@]}"
           git diff --cached --check
           if git diff --cached --quiet; then
@@ -859,7 +1004,7 @@ jobs:
           else
             git config user.name "Atlantis Tours"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Publish Atlantis Hotel Explorer in ten languages"
+            git commit -m "Upgrade Atlantis Hotel Explorer in ten languages"
             git push origin HEAD:main
           fi
       - name: Request GitHub Pages deployment
@@ -871,5 +1016,6 @@ jobs:
             echo "::warning::Check GitHub Pages build and deployment. The next step verifies the published sitemap and sample before IndexNow."
           fi
       - name: Notify IndexNow after publication check
+        if: inputs.mode == 'rebuild'
         shell: bash
         run: python3 "$RUNNER_TEMP/atlantis-hotels/notify.py"
