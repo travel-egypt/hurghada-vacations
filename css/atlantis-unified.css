@@ -138,3 +138,27 @@ html.atl-unified .atl-language summary{min-height:44px;display:flex;align-items:
  html.atl-unified .atl-quick a{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){html.atl-unified{scroll-behavior:auto!important}}
+
+/* ATLANTIS LEGACY CONTRAST V1 BEGIN
+   Legacy tour templates mixed light-text body with light surfaces.
+   Scope to existing tour templates; preserve photos and gold/green actions. */
+html.atl-tour main[class$="-story"]{background:var(--atl-bg)!important;color:var(--atl-text)!important}
+html.atl-tour main[class$="-story"] :is(h1,h2,h3,h4,h5,h6,summary){color:var(--atl-text)!important}
+html.atl-tour main[class$="-story"] :is(.tour-summary-box,.tour-feature-video,.includes-grid li,[class$="-feature"],[class$="-note"],[class$="-quote"]:not([class$="-final-quote"]),.tour-meta span){background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+html.atl-tour main[class$="-story"] :is(.tour-summary-box,.tour-feature-video,.includes-grid li,[class$="-feature"],[class$="-note"],[class$="-quote"]:not([class$="-final-quote"]),.tour-meta span) :is(p,li,span,strong,em,small,h2,h3,h4,h5){color:inherit!important}
+html.atl-tour main[class$="-story"] [class$="-hero"]{background-color:#092735!important}
+html.atl-tour main[class$="-story"] [class$="-hero"] :is(h1,p){color:#fff!important;text-shadow:0 2px 8px #000b}
+html.atl-tour main[class$="-story"] [class$="-faq"] :is(p,summary){color:var(--atl-text)!important}
+html.atl-tour main[class$="-story"] [class$="-faq"] details{border-color:var(--atl-border)!important}
+html.atl-tour main[class$="-story"] [class$="-final-quote"]{background:#103746!important;color:#fff!important}
+html.atl-tour main[class$="-story"] [class$="-final-quote"] a{background:var(--atl-gold)!important;color:#071d28!important}
+html.atl-tour .at-master{color:var(--atl-text)!important;background:var(--atl-bg)!important}
+html.atl-tour .at-master :is(h1,h2,h3,h4,.at-kicker){color:var(--atl-text)!important}
+html.atl-tour .at-master .at-kicker,html.atl-tour .at-master .at-price{color:var(--atl-gold)!important}
+html.atl-tour .at-master :is(.at-book,.at-static-book:not(a)){background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+html.atl-tour .at-master .at-book :is(input,select,textarea){background:#092431!important;color:var(--atl-text)!important;border-color:#56818c!important;color-scheme:dark}
+html.atl-tour .at-master .at-book button{background:var(--atl-gold)!important;color:#061c29!important}
+html.atl-tour .at-master a.at-static-book{background:#146a53!important;color:#fff!important}
+html.atl-tour .at-master .at-related a{background:var(--atl-panel)!important;color:var(--atl-text)!important}
+html.atl-tour .at-master a:not(.at-static-book):not(.at-related a):not([class*="btn"]){color:var(--atl-gold)}
+/* ATLANTIS LEGACY CONTRAST V1 END */

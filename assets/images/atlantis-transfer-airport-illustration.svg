@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#123f50"/><stop offset="1" stop-color="#287e8b"/></linearGradient><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#c6a775"/><stop offset="1" stop-color="#876942"/></linearGradient></defs>
+  <rect width="960" height="720" fill="url(#sky)"/><circle cx="785" cy="140" r="70" fill="#eac477"/>
+  <path fill="#5f7876" d="M0 345 150 220 240 285 390 185 550 330 720 205 960 350V500H0Z"/>
+  <path fill="url(#sand)" d="M0 355H960V720H0Z"/><path fill="#294651" d="M0 540 410 390H550L960 540V720H0Z"/>
+  <path d="M480 431V700" stroke="#f4e2b5" stroke-width="8" stroke-dasharray="35 22"/>
+  <path d="M102 460V342L366 286 630 342V460Z" fill="#ddd2b7" stroke="#a18a65" stroke-width="5"/>
+  <path d="M102 342 366 286 630 342Z" fill="#e7c98b"/><path d="M125 360H610V431H125Z" fill="#254754"/>
+  <path stroke="#b6c7cb" stroke-width="6" d="M185 360V431M250 360V431M315 360V431M380 360V431M445 360V431M510 360V431M575 360V431"/>
+  <path fill="#dcccc0" d="M720 440 747 279H771L797 440Z"/><path fill="#1a3642" d="M725 275H794L780 241H739Z"/>
+  <path fill="#f0ece2" d="M692 135 808 104 853 44 875 39 848 105 902 112 925 134 846 136 814 184 793 185 809 143Z"/>
+  <path d="M100 608 139 562H261L315 608 350 618 359 659H70L74 624Z" fill="#d7dde0" stroke="#e9bd71" stroke-width="5"/>
+  <path d="M151 570H201V608H113ZM215 570H257L299 608H215Z" fill="#193c49"/>
+  <circle cx="120" cy="658" r="24" fill="#081c26" stroke="#a6b5b8" stroke-width="7"/><circle cx="305" cy="658" r="24" fill="#081c26" stroke="#a6b5b8" stroke-width="7"/>
+  <text x="48" y="76" font-family="Arial,sans-serif" font-size="35" font-weight="bold" fill="#f5e7c7">HRG · RED SEA</text>
+</svg>
