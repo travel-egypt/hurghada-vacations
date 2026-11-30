@@ -1,0 +1,431 @@
+name: Atlantis Transfer & Contrast Upgrade
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  transfer:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out the current site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Build and test transfers in all ten languages
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/atlantis-transfer"
+          mkdir -p "$WORK"
+          cat > "$WORK/i18n.psv" <<'ATL_TRANSFER_0_END'
+          en|Airport & Private Transfers|Private rides from Hurghada Airport and between resorts and cities. Compare published market rates and request your confirmed Atlantis quote.|Red Sea · Egypt|Plan your transfer|Compare routes|Market price guide|One way · EUR per vehicle|These are observed public market rates, not confirmed Atlantis fares. Exact price, availability, pickup conditions and extras will be confirmed before booking.|From|To|Private car|Minivan|Minibus|1–3 passengers|4–8 passengers|9–15 passengers|Choose a route|Search routes|All routes|Airport & resorts|Intercity|Request a quote|One way|Return (estimate × 2)|Passengers|Pickup date|Pickup time|Flight number (optional)|Hotel / exact pickup and drop-off|Luggage / child seats / requests|Estimated market total|Ask Atlantis on WhatsApp|No payment or confirmed reservation on this page. Send your details to receive a written quotation.|Custom hotel-to-hotel route|Ask for a return or group offer|Travel with family or a larger group? Request a suitable vehicle, luggage allowance and any available return-trip offer.|How it works|Choose a route and vehicle. Send your details. Confirm total price, meeting point, waiting policy and cancellation terms with Atlantis before travelling.|Where are the rates from?|Public operator prices checked 30 Nov 2026. Published starting prices can change. A single amount means one observed offer, not a guaranteed fare. Vehicle illustrations are examples, not a fleet guarantee.|Hurghada Airport (HRG)|Hurghada city|Other / custom|Price on request|Find your ride|Airport to hotel|Hotel to airport|Hotel to hotel / custom|Choose a date and hotel, then send your request.|Private rides for couples, families and groups|Vehicle guide|Availability on request|Departure|Destination|Date|Time|Flight|Notes|Market estimate|Return trip|See sources
+          de|Flughafen- & Privattransfers|Private Fahrten ab Flughafen Hurghada sowie zwischen Ferienorten und Städten. Marktpreise vergleichen und ein verbindliches Atlantis-Angebot anfragen.|Rotes Meer · Ägypten|Transfer planen|Strecken vergleichen|Marktpreisübersicht|Einfache Fahrt · EUR pro Fahrzeug|Dies sind veröffentlichte Marktpreise, keine bestätigten Atlantis-Tarife. Endpreis, Verfügbarkeit, Abholbedingungen und Extras werden vor Buchung bestätigt.|Von|Nach|Privatwagen|Minivan|Kleinbus|1–3 Personen|4–8 Personen|9–15 Personen|Strecke wählen|Strecke suchen|Alle Strecken|Flughafen & Ferienorte|Städteverbindungen|Angebot anfragen|Einfache Fahrt|Hin und zurück (Schätzung × 2)|Personen|Abholdatum|Abholzeit|Flugnummer (optional)|Hotel / genaue Abhol- und Zieladresse|Gepäck / Kindersitze / Wünsche|Geschätzter Marktpreis|Atlantis per WhatsApp fragen|Hier erfolgt keine Zahlung oder verbindliche Buchung. Sende deine Daten für ein schriftliches Angebot.|Individuelle Hoteltransfers|Angebot für Rückfahrt oder Gruppe anfragen|Mit Familie oder Gruppe unterwegs? Frage nach passendem Fahrzeug, Gepäck und einem möglichen Rückfahrtangebot.|So funktioniert es|Strecke und Fahrzeug wählen, Daten senden und vor der Fahrt Gesamtpreis, Treffpunkt, Wartezeit und Stornierung mit Atlantis bestätigen.|Woher stammen die Preise?|Öffentliche Anbieterpreise, geprüft am 30.11.2026. Einstiegspreise können sich ändern. Ein Einzelbetrag entspricht einem beobachteten Angebot, keiner Preisgarantie. Fahrzeugbilder sind Beispiele.|Flughafen Hurghada (HRG)|Stadt Hurghada|Andere / individuell|Preis auf Anfrage|Passende Fahrt finden|Flughafen zum Hotel|Hotel zum Flughafen|Hotel zu Hotel / individuell|Datum und Hotel wählen und Anfrage senden.|Privatfahrten für Paare, Familien und Gruppen|Fahrzeugübersicht|Verfügbarkeit auf Anfrage|Abfahrt|Ziel|Datum|Uhrzeit|Flug|Hinweise|Marktpreisschätzung|Rückfahrt|Quellen anzeigen
+          ru|Трансферы из аэропорта и частные поездки|Частные поездки из аэропорта Хургады, между курортами и городами. Сравните опубликованные цены и запросите подтверждённое предложение Atlantis.|Красное море · Египет|Спланировать трансфер|Сравнить маршруты|Ориентир цен на рынке|В одну сторону · EUR за автомобиль|Это опубликованные рыночные цены, а не подтверждённые тарифы Atlantis. Стоимость, наличие, условия встречи и доплаты подтверждаются до бронирования.|Откуда|Куда|Легковой автомобиль|Минивэн|Микроавтобус|1–3 пассажира|4–8 пассажиров|9–15 пассажиров|Выберите маршрут|Поиск маршрута|Все маршруты|Аэропорт и курорты|Между городами|Запросить цену|В одну сторону|Туда и обратно (оценка × 2)|Пассажиры|Дата поездки|Время поездки|Номер рейса (необязательно)|Отель / точные адреса|Багаж / детские кресла / пожелания|Ориентировочная сумма|Написать Atlantis в WhatsApp|Здесь нет оплаты и подтверждённого бронирования. Отправьте данные для письменного предложения.|Индивидуальный маршрут между отелями|Запросить групповой или обратный трансфер|Путешествуете семьёй или группой? Уточните автомобиль, место для багажа и возможное предложение на обратную поездку.|Как это работает|Выберите маршрут и автомобиль, отправьте данные и подтвердите цену, место встречи, ожидание и условия отмены до поездки.|Откуда взяты цены?|Открытые цены перевозчиков проверены 30.11.2026. Начальные цены могут измениться. Одна сумма — одно найденное предложение, а не гарантия. Изображения автомобилей иллюстративны.|Аэропорт Хургады (HRG)|Хургада|Другой маршрут|Цена по запросу|Подобрать трансфер|Из аэропорта в отель|Из отеля в аэропорт|Между отелями / другой|Выберите дату и отель, затем отправьте запрос.|Частные поездки для пар, семей и групп|Автомобили|Наличие по запросу|Отправление|Назначение|Дата|Время|Рейс|Примечания|Оценка рынка|Обратная поездка|Источники
+          fr|Transferts aéroport et privés|Trajets privés depuis l'aéroport de Hurghada, entre stations et villes. Comparez les tarifs publics et demandez un devis Atlantis confirmé.|Mer Rouge · Égypte|Planifier votre transfert|Comparer les trajets|Guide des prix du marché|Aller simple · EUR par véhicule|Tarifs publics observés, et non tarifs Atlantis confirmés. Le prix final, la disponibilité, la prise en charge et les suppléments sont confirmés avant réservation.|De|À|Voiture privée|Minivan|Minibus|1–3 passagers|4–8 passagers|9–15 passagers|Choisir un trajet|Rechercher un trajet|Tous les trajets|Aéroport et stations|Interurbain|Demander un devis|Aller simple|Aller-retour (estimation × 2)|Passagers|Date de prise en charge|Heure de prise en charge|Numéro de vol (facultatif)|Hôtel / adresses exactes|Bagages / siège enfant / demandes|Total indicatif du marché|Contacter Atlantis sur WhatsApp|Aucun paiement ni réservation confirmée ici. Envoyez les détails pour obtenir un devis écrit.|Trajet personnalisé entre hôtels|Demander une offre aller-retour ou groupe|En famille ou en groupe ? Demandez un véhicule adapté, l'espace bagages et une offre aller-retour éventuelle.|Comment ça marche|Choisissez le trajet et le véhicule, envoyez vos détails et confirmez le prix total, le rendez-vous, l'attente et l'annulation avant le trajet.|D'où viennent les prix ?|Prix publics des opérateurs consultés le 30/11/2026. Les prix de départ peuvent changer. Un montant unique correspond à une offre observée, sans garantie. Images de véhicules illustratives.|Aéroport de Hurghada (HRG)|Ville de Hurghada|Autre / sur mesure|Prix sur demande|Trouver votre trajet|Aéroport vers hôtel|Hôtel vers aéroport|Hôtel à hôtel / personnalisé|Choisissez la date et l'hôtel, puis envoyez la demande.|Trajets privés pour couples, familles et groupes|Types de véhicules|Disponibilité sur demande|Départ|Destination|Date|Heure|Vol|Remarques|Estimation du marché|Retour|Voir les sources
+          pl|Transfery lotniskowe i prywatne|Prywatne przejazdy z lotniska w Hurghadzie oraz między kurortami i miastami. Porównaj ceny rynkowe i poproś Atlantis o potwierdzoną ofertę.|Morze Czerwone · Egipt|Zaplanuj transfer|Porównaj trasy|Ceny rynkowe|W jedną stronę · EUR za pojazd|To opublikowane ceny rynkowe, a nie potwierdzone stawki Atlantis. Cena końcowa, dostępność, odbiór i dodatki są potwierdzane przed rezerwacją.|Z|Do|Samochód prywatny|Minivan|Minibus|1–3 pasażerów|4–8 pasażerów|9–15 pasażerów|Wybierz trasę|Szukaj trasy|Wszystkie trasy|Lotnisko i kurorty|Międzymiastowe|Poproś o wycenę|W jedną stronę|W obie strony (szacunek × 2)|Pasażerowie|Data odbioru|Godzina odbioru|Numer lotu (opcjonalnie)|Hotel / dokładne adresy|Bagaż / foteliki / życzenia|Szacunkowy koszt rynkowy|Zapytaj Atlantis na WhatsApp|Brak płatności i potwierdzonej rezerwacji na tej stronie. Wyślij dane, aby otrzymać pisemną ofertę.|Trasa indywidualna między hotelami|Zapytaj o przejazd powrotny lub grupowy|Podróżujesz z rodziną lub grupą? Zapytaj o pojazd, bagaż i ewentualną ofertę powrotną.|Jak to działa|Wybierz trasę i pojazd, wyślij dane i potwierdź cenę, miejsce spotkania, oczekiwanie i warunki anulowania przed przejazdem.|Skąd pochodzą ceny?|Publiczne ceny przewoźników sprawdzone 30.11.2026. Ceny początkowe mogą się zmienić. Jedna kwota oznacza jedną znalezioną ofertę, bez gwarancji. Ilustracje pojazdów są przykładowe.|Lotnisko Hurghada (HRG)|Hurghada|Indywidualna trasa|Cena na zapytanie|Znajdź przejazd|Z lotniska do hotelu|Z hotelu na lotnisko|Między hotelami / indywidualnie|Wybierz datę i hotel, następnie wyślij zapytanie.|Prywatne przejazdy dla par, rodzin i grup|Rodzaje pojazdów|Dostępność na zapytanie|Wyjazd|Cel|Data|Godzina|Lot|Uwagi|Szacunek rynkowy|Powrót|Źródła
+          it|Transfer aeroportuali e privati|Viaggi privati dall'aeroporto di Hurghada, tra resort e città. Confronta le tariffe pubbliche e chiedi un preventivo confermato ad Atlantis.|Mar Rosso · Egitto|Pianifica il transfer|Confronta le tratte|Guida ai prezzi di mercato|Solo andata · EUR per veicolo|Sono prezzi pubblici rilevati, non tariffe confermate di Atlantis. Prezzo finale, disponibilità, ritiro ed extra saranno confermati prima della prenotazione.|Da|A|Auto privata|Minivan|Minibus|1–3 passeggeri|4–8 passeggeri|9–15 passeggeri|Scegli una tratta|Cerca tratta|Tutte le tratte|Aeroporto e resort|Interurbano|Chiedi un preventivo|Solo andata|Andata e ritorno (stima × 2)|Passeggeri|Data di ritiro|Ora di ritiro|Numero del volo (facoltativo)|Hotel / indirizzi esatti|Bagagli / seggiolini / richieste|Totale indicativo di mercato|Chiedi ad Atlantis su WhatsApp|Nessun pagamento o prenotazione confermata qui. Invia i dati per un preventivo scritto.|Tratta personalizzata tra hotel|Chiedi un'offerta di ritorno o per gruppi|In famiglia o in gruppo? Chiedi un veicolo adatto, spazio bagagli e un'eventuale offerta di ritorno.|Come funziona|Scegli tratta e veicolo, invia i dati e conferma prezzo, punto d'incontro, attesa e cancellazione prima del viaggio.|Da dove vengono i prezzi?|Tariffe pubbliche degli operatori verificate il 30/11/2026. I prezzi iniziali possono cambiare. Un importo singolo è un'offerta osservata, non garantita. Le immagini dei veicoli sono illustrative.|Aeroporto di Hurghada (HRG)|Città di Hurghada|Altro / personalizzato|Prezzo su richiesta|Trova il tuo transfer|Dall'aeroporto all'hotel|Dall'hotel all'aeroporto|Tra hotel / personalizzato|Scegli data e hotel, poi invia la richiesta.|Viaggi privati per coppie, famiglie e gruppi|Tipi di veicoli|Disponibilità su richiesta|Partenza|Destinazione|Data|Ora|Volo|Note|Stima di mercato|Ritorno|Fonti
+          es|Traslados privados y de aeropuerto|Viajes privados desde el aeropuerto de Hurghada y entre complejos y ciudades. Compara tarifas públicas y solicita un presupuesto confirmado de Atlantis.|Mar Rojo · Egipto|Planifica tu traslado|Compara rutas|Guía de precios de mercado|Solo ida · EUR por vehículo|Son precios públicos observados, no tarifas confirmadas de Atlantis. Precio final, disponibilidad, recogida y extras se confirman antes de reservar.|Desde|Hasta|Coche privado|Minivan|Minibús|1–3 pasajeros|4–8 pasajeros|9–15 pasajeros|Elige una ruta|Buscar ruta|Todas las rutas|Aeropuerto y resorts|Interurbano|Solicitar presupuesto|Solo ida|Ida y vuelta (estimación × 2)|Pasajeros|Fecha de recogida|Hora de recogida|Número de vuelo (opcional)|Hotel / direcciones exactas|Equipaje / sillas infantiles / peticiones|Total orientativo de mercado|Consulta Atlantis por WhatsApp|Aquí no se cobra ni se confirma una reserva. Envía tus datos para recibir un presupuesto escrito.|Ruta personalizada entre hoteles|Solicita oferta de regreso o grupo|¿Viajas en familia o grupo? Consulta vehículo, espacio para equipaje y posibles ofertas de ida y vuelta.|Cómo funciona|Elige ruta y vehículo, envía los datos y confirma precio, punto de encuentro, espera y cancelación antes del viaje.|¿De dónde vienen los precios?|Precios públicos de operadores consultados el 30/11/2026. Los precios iniciales pueden cambiar. Una cifra única es una oferta observada, no garantizada. Imágenes ilustrativas de vehículos.|Aeropuerto de Hurghada (HRG)|Ciudad de Hurghada|Otro / personalizado|Precio a consultar|Encuentra tu traslado|Aeropuerto a hotel|Hotel a aeropuerto|Entre hoteles / personalizado|Elige fecha y hotel y envía la solicitud.|Viajes privados para parejas, familias y grupos|Tipos de vehículos|Disponibilidad a consultar|Salida|Destino|Fecha|Hora|Vuelo|Notas|Estimación de mercado|Regreso|Ver fuentes
+          ar|انتقالات المطار والنقل الخاص|انتقالات خاصة من مطار الغردقة وبين المنتجعات والمدن. قارن أسعار السوق المنشورة واطلب عرض سعر مؤكد من أتلانتس.|البحر الأحمر · مصر|خطط لرحلتك|قارن المسارات|دليل أسعار السوق|اتجاه واحد · EUR لكل سيارة|هذه أسعار سوق منشورة وليست أسعار أتلانتس المؤكدة. يتم تأكيد السعر النهائي والتوافر والاستقبال والإضافات قبل الحجز.|من|إلى|سيارة خاصة|ميني فان|ميني باص|1–3 ركاب|4–8 ركاب|9–15 راكبًا|اختر المسار|ابحث عن المسار|كل المسارات|المطار والمنتجعات|بين المدن|اطلب عرض سعر|ذهاب فقط|ذهاب وعودة (تقدير × 2)|الركاب|تاريخ الاستقبال|وقت الاستقبال|رقم الرحلة الجوية (اختياري)|الفندق / عنوان الاستقبال والوصول|الأمتعة / مقاعد الأطفال / الطلبات|إجمالي سعر السوق الاسترشادي|تواصل مع أتلانتس عبر واتساب|لا يتم الدفع أو تأكيد الحجز هنا. أرسل التفاصيل للحصول على عرض مكتوب.|مسار خاص بين الفنادق|اطلب عرضًا للذهاب والعودة أو للمجموعات|تسافر مع العائلة أو مجموعة؟ استفسر عن السيارة المناسبة والأمتعة وأي عرض متاح للعودة.|طريقة العمل|اختر المسار والسيارة وأرسل التفاصيل، ثم أكد السعر ونقطة اللقاء والانتظار وشروط الإلغاء قبل الرحلة.|من أين جاءت الأسعار؟|أسعار منشورة من مزودي النقل تمت مراجعتها بتاريخ 30/11/2026. قد تتغير الأسعار الابتدائية. السعر المفرد يمثل عرضًا واحدًا مرصودًا وليس ضمانًا. رسومات السيارات توضيحية.|مطار الغردقة (HRG)|مدينة الغردقة|وجهة أخرى / خاصة|السعر عند الطلب|اعثر على انتقالك|من المطار إلى الفندق|من الفندق إلى المطار|بين الفنادق / مسار خاص|اختر التاريخ والفندق ثم أرسل الطلب.|انتقالات خاصة للأزواج والعائلات والمجموعات|أنواع السيارات|التوافر عند الطلب|المغادرة|الوجهة|التاريخ|الوقت|الرحلة الجوية|ملاحظات|تقدير السوق|رحلة عودة|عرض المصادر
+          cs|Letištní a soukromé transfery|Soukromé jízdy z letiště v Hurghadě, mezi letovisky a městy. Porovnejte veřejné ceny a vyžádejte si potvrzenou nabídku Atlantis.|Rudé moře · Egypt|Naplánovat transfer|Porovnat trasy|Přehled tržních cen|Jednosměrně · EUR za vozidlo|Jde o veřejné tržní ceny, nikoli potvrzené sazby Atlantis. Konečná cena, dostupnost, vyzvednutí a příplatky se potvrzují před rezervací.|Z|Do|Soukromé auto|Minivan|Minibus|1–3 cestující|4–8 cestujících|9–15 cestujících|Vyberte trasu|Hledat trasu|Všechny trasy|Letiště a letoviska|Meziměstské|Vyžádat nabídku|Jednosměrně|Zpáteční (odhad × 2)|Cestující|Datum vyzvednutí|Čas vyzvednutí|Číslo letu (nepovinné)|Hotel / přesné adresy|Zavazadla / dětské sedačky / požadavky|Orientační tržní cena|Kontaktujte Atlantis na WhatsApp|Zde neprobíhá platba ani potvrzená rezervace. Zašlete údaje pro písemnou nabídku.|Individuální trasa mezi hotely|Vyžádat zpáteční nebo skupinovou nabídku|Cestujete s rodinou či skupinou? Zeptejte se na vhodné vozidlo, zavazadla a případnou zpáteční nabídku.|Jak to funguje|Vyberte trasu a vozidlo, odešlete údaje a potvrďte cenu, místo setkání, čekání a podmínky zrušení před jízdou.|Odkud jsou ceny?|Veřejné ceny dopravců ověřeny 30.11.2026. Výchozí ceny se mohou měnit. Jedna částka představuje jednu nalezenou nabídku, ne záruku. Obrázky vozidel jsou ilustrační.|Letiště Hurghada (HRG)|Město Hurghada|Jiné / individuální|Cena na vyžádání|Najděte svůj transfer|Z letiště do hotelu|Z hotelu na letiště|Mezi hotely / individuální|Vyberte datum a hotel a odešlete poptávku.|Soukromé jízdy pro páry, rodiny a skupiny|Typy vozidel|Dostupnost na vyžádání|Odjezd|Cíl|Datum|Čas|Let|Poznámky|Tržní odhad|Zpáteční cesta|Zdroje
+          tr|Havalimanı ve özel transferler|Hurgada Havalimanı'ndan, tatil bölgeleri ve şehirler arasında özel ulaşım. Yayınlanan fiyatları karşılaştırın ve Atlantis'ten onaylı teklif isteyin.|Kızıldeniz · Mısır|Transferinizi planlayın|Rotaları karşılaştırın|Piyasa fiyat rehberi|Tek yön · araç başına EUR|Bunlar yayınlanmış piyasa fiyatlarıdır, onaylı Atlantis tarifeleri değildir. Son fiyat, müsaitlik, karşılama ve ek hizmetler rezervasyondan önce onaylanır.|Nereden|Nereye|Özel otomobil|Minivan|Minibüs|1–3 yolcu|4–8 yolcu|9–15 yolcu|Rota seçin|Rota ara|Tüm rotalar|Havalimanı ve tatil bölgeleri|Şehirlerarası|Teklif isteyin|Tek yön|Gidiş dönüş (tahmin × 2)|Yolcu|Alış tarihi|Alış saati|Uçuş numarası (isteğe bağlı)|Otel / tam alış ve varış adresleri|Bagaj / çocuk koltuğu / talepler|Tahmini piyasa toplamı|WhatsApp üzerinden Atlantis'e sorun|Burada ödeme veya kesin rezervasyon yapılmaz. Yazılı teklif için bilgileri gönderin.|Oteller arası özel rota|Dönüş veya grup teklifi isteyin|Aile veya grupla mı seyahat ediyorsunuz? Uygun araç, bagaj ve varsa dönüş teklifi hakkında bilgi alın.|Nasıl çalışır?|Rotayı ve aracı seçin, bilgileri gönderin; toplam fiyatı, buluşma noktasını, bekleme ve iptal koşullarını yolculuktan önce onaylayın.|Fiyatlar nereden geliyor?|Halka açık operatör fiyatları 30.11.2026 tarihinde kontrol edildi. Başlangıç fiyatları değişebilir. Tek tutar gözlemlenen bir tekliftir, garanti değildir. Araç çizimleri örnektir.|Hurgada Havalimanı (HRG)|Hurgada şehir merkezi|Diğer / özel|Fiyat talep üzerine|Transferinizi bulun|Havalimanından otele|Otelden havalimanına|Oteller arası / özel|Tarih ve oteli seçip talebinizi gönderin.|Çiftler, aileler ve gruplar için özel ulaşım|Araç türleri|Müsaitlik talep üzerine|Kalkış|Varış|Tarih|Saat|Uçuş|Notlar|Piyasa tahmini|Dönüş|Kaynaklar
+          ATL_TRANSFER_0_END
+          cat > "$WORK/routes.json" <<'ATL_TRANSFER_1_END'
+          [
+          {"id":"hurghada","name":"Hurghada hotels","ar":"فنادق الغردقة","ru":"Отели Хургады","origin":"airport","group":"local","rates":{"sam":[15,20,null],"medo":[15,20,40],"taxi":[[10,13],23,null],"fun":[20,30,null]}},
+          {"id":"gouna","name":"El Gouna","ar":"الجونة","ru":"Эль-Гуна","origin":"airport","group":"local","rates":{"sam":[18,25,null],"medo":[15,25,50],"taxi":[18,28,null],"fun":[25,35,null]}},
+          {"id":"sahl","name":"Sahl Hasheesh","ar":"سهل حشيش","ru":"Сахль-Хашиш","origin":"airport","group":"local","rates":{"sam":[18,25,null],"medo":[15,25,50],"taxi":[18,28,null],"fun":[25,35,null]}},
+          {"id":"makadi","name":"Makadi Bay","ar":"مكادي باي","ru":"Макади-Бей","origin":"airport","group":"local","rates":{"sam":[18,25,null],"medo":[15,25,50],"taxi":[18,28,null],"fun":[25,35,null]}},
+          {"id":"soma","name":"Soma Bay","ar":"سوما باي","ru":"Сома-Бей","origin":"airport","group":"local","rates":{"sam":[25,35,null],"medo":[25,35,65],"taxi":[28,33,null],"fun":[27,37,null]}},
+          {"id":"safaga","name":"Safaga","ar":"سفاجا","ru":"Сафага","origin":"airport","group":"local","rates":{"sam":[25,35,null],"medo":[30,40,80],"taxi":[30,38,null],"fun":[27,37,null]}},
+          {"id":"kalawy","name":"Kalawy / Magic Life","ar":"كالاوي / ماجيك لايف","ru":"Калави / Magic Life","origin":"airport","group":"local","rates":{"sam":[40,60,null],"medo":[40,60,90],"taxi":[40,64,null]}},
+          {"id":"quseir","name":"El Quseir","ar":"القصير","ru":"Эль-Кусейр","origin":"airport","group":"city","rates":{"sam":[55,75,null],"medo":[50,70,100],"taxi":[48,55,null]}},
+          {"id":"portghalib","name":"Port Ghalib","ar":"بورت غالب","ru":"Порт-Галиб","origin":"airport","group":"city","rates":{"taxi":[68,105,null]}},
+          {"id":"marsa","name":"Marsa Alam","ar":"مرسى علم","ru":"Марса-Алам","origin":"airport","group":"city","rates":{"taxi":[88,114,null],"guide":[79,null,null]}},
+          {"id":"rasghareb","name":"Ras Ghareb","ar":"رأس غارب","ru":"Рас-Гариб","origin":"airport","group":"city","rates":{"taxi":[88,119,null]}},
+          {"id":"hamata","name":"Hamata","ar":"حماطة","ru":"Хамата","origin":"airport","group":"city","rates":{"taxi":[108,154,null]}},
+          {"id":"luxor-airport","name":"Luxor","ar":"الأقصر","ru":"Луксор","origin":"airport","group":"city","rates":{"taxi":[120,160,null]}},
+          {"id":"luxor-city","name":"Luxor","ar":"الأقصر","ru":"Луксор","origin":"city","group":"city","rates":{"medo":[125,150,220],"taxi":[130,180,null],"guide":[129,null,null]}},
+          {"id":"cairo","name":"Cairo","ar":"القاهرة","ru":"Каир","origin":"city","group":"city","rates":{"medo":[150,185,280],"taxi":[150,188,null],"guide":[179,null,null]}},
+          {"id":"suez","name":"Suez","ar":"السويس","ru":"Суэц","origin":"city","group":"city","rates":{"taxi":[140,174,null]}},
+          {"id":"qena","name":"Qena","ar":"قنا","ru":"Кена","origin":"city","group":"city","rates":{"taxi":[109,143,null]}},
+          {"id":"custom","name":"","ar":"","ru":"","origin":"custom","group":"custom","rates":{}}
+          ]
+          ATL_TRANSFER_1_END
+          cat > "$WORK/contrast.css" <<'ATL_TRANSFER_2_END'
+          /* ATLANTIS LEGACY CONTRAST V1 BEGIN
+             Legacy tour templates mixed light-text body with light surfaces.
+             Scope to existing tour templates; preserve photos and gold/green actions. */
+          html.atl-tour main[class$="-story"]{background:var(--atl-bg)!important;color:var(--atl-text)!important}
+          html.atl-tour main[class$="-story"] :is(h1,h2,h3,h4,h5,h6,summary){color:var(--atl-text)!important}
+          html.atl-tour main[class$="-story"] :is(.tour-summary-box,.tour-feature-video,.includes-grid li,[class$="-feature"],[class$="-note"],[class$="-quote"]:not([class$="-final-quote"]),.tour-meta span){background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+          html.atl-tour main[class$="-story"] :is(.tour-summary-box,.tour-feature-video,.includes-grid li,[class$="-feature"],[class$="-note"],[class$="-quote"]:not([class$="-final-quote"]),.tour-meta span) :is(p,li,span,strong,em,small,h2,h3,h4,h5){color:inherit!important}
+          html.atl-tour main[class$="-story"] [class$="-hero"]{background-color:#092735!important}
+          html.atl-tour main[class$="-story"] [class$="-hero"] :is(h1,p){color:#fff!important;text-shadow:0 2px 8px #000b}
+          html.atl-tour main[class$="-story"] [class$="-faq"] :is(p,summary){color:var(--atl-text)!important}
+          html.atl-tour main[class$="-story"] [class$="-faq"] details{border-color:var(--atl-border)!important}
+          html.atl-tour main[class$="-story"] [class$="-final-quote"]{background:#103746!important;color:#fff!important}
+          html.atl-tour main[class$="-story"] [class$="-final-quote"] a{background:var(--atl-gold)!important;color:#071d28!important}
+          html.atl-tour .at-master{color:var(--atl-text)!important;background:var(--atl-bg)!important}
+          html.atl-tour .at-master :is(h1,h2,h3,h4,.at-kicker){color:var(--atl-text)!important}
+          html.atl-tour .at-master .at-kicker,html.atl-tour .at-master .at-price{color:var(--atl-gold)!important}
+          html.atl-tour .at-master :is(.at-book,.at-static-book:not(a)){background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important}
+          html.atl-tour .at-master .at-book :is(input,select,textarea){background:#092431!important;color:var(--atl-text)!important;border-color:#56818c!important;color-scheme:dark}
+          html.atl-tour .at-master .at-book button{background:var(--atl-gold)!important;color:#061c29!important}
+          html.atl-tour .at-master a.at-static-book{background:#146a53!important;color:#fff!important}
+          html.atl-tour .at-master .at-related a{background:var(--atl-panel)!important;color:var(--atl-text)!important}
+          html.atl-tour .at-master a:not(.at-static-book):not(.at-related a):not([class*="btn"]){color:var(--atl-gold)}
+          /* ATLANTIS LEGACY CONTRAST V1 END */
+          ATL_TRANSFER_2_END
+          cat > "$WORK/style.css" <<'ATL_TRANSFER_3_END'
+          :root{color-scheme:dark;--tr-bg:#061c29;--tr-panel:#0d2e3b;--tr-ink:#f0ece2;--tr-muted:#c4d8dd;--tr-gold:#e9bd71;--tr-line:#42616b;--tr-green:#146b4c}
+          html.atl-transfer,html.atl-transfer body{background:var(--tr-bg)!important;color:var(--tr-ink)!important;margin:0}
+          .atl-transfer .tr-wrap{max-width:1220px;margin:auto;padding:26px clamp(14px,4vw,42px) 52px;font:500 15px/1.6 Manrope,Arial,sans-serif;box-sizing:border-box}
+          .tr-wrap *, .tr-wrap *::before,.tr-wrap *::after{box-sizing:border-box}
+          .tr-wrap h1,.tr-wrap h2,.tr-wrap h3{margin:0 0 12px;line-height:1.12;color:var(--tr-ink);letter-spacing:-.015em}
+          .tr-wrap h1{font-size:clamp(34px,5vw,64px)}.tr-wrap h2{font-size:clamp(25px,3vw,36px)}.tr-wrap h3{font-size:20px}
+          .tr-wrap p{color:var(--tr-muted);margin:0 0 12px}
+          .tr-hero-new{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:20px;padding:clamp(20px,4vw,48px);background:linear-gradient(130deg,#103746,#092531 70%);border:1px solid var(--tr-line);border-radius:24px;margin-bottom:22px;overflow:hidden}
+          .tr-eyebrow{display:block;font-size:12px;letter-spacing:.13em;font-weight:800;color:var(--tr-gold);margin-bottom:12px}
+          .tr-hero-photo{margin:0;position:relative;min-width:0}.tr-hero-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#163b47;color:var(--tr-ink)}.tr-hero-photo figcaption{font-size:11px;color:var(--tr-muted);margin-top:5px;overflow-wrap:anywhere}.tr-hero-photo a,.tr-source a{color:#90e9ed}
+          .tr-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+          .tr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #dfb35e;border-radius:12px;background:var(--tr-gold);color:#061c29!important;text-decoration:none;font:800 14px/1.35 Manrope,Arial,sans-serif;cursor:pointer;text-align:center;white-space:normal}
+          .tr-btn.sec{background:#143945;color:#f0ece2!important;border-color:#577982}.tr-btn.wa{background:var(--tr-green);color:#fff!important;border-color:#64bb91}.tr-btn:hover{filter:brightness(1.1)}
+          .tr-wrap :is(a,button,input,select,textarea):focus-visible{outline:3px solid #ffd780;outline-offset:3px}
+          .tr-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:18px;align-items:start}
+          .tr-panel{background:var(--tr-panel);border:1px solid var(--tr-line);border-radius:20px;padding:clamp(16px,3vw,26px);margin-bottom:18px;min-width:0;scroll-margin-top:20px}
+          .tr-vehicles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0 0}
+          .tr-vehicle{border:1px solid var(--tr-line);border-radius:15px;padding:12px;background:#103746;color:var(--tr-ink);min-width:0}
+          .tr-vehicle svg{width:100%;height:auto;display:block;margin-bottom:8px}.tr-vehicle p{font-size:13px;margin:0}.tr-vehicle h3{font-size:17px;margin:0 0 4px}
+          .tr-price-info{border-inline-start:4px solid var(--tr-gold);padding:10px 12px;background:#173c45;border-radius:8px;color:var(--tr-ink);font-size:13px;margin:12px 0}
+          .tr-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+          .tr-wrap label{display:block;font-weight:700;color:var(--tr-ink);font-size:13px;min-width:0}
+          .tr-wrap :is(input,select,textarea){width:100%;min-width:0;background:#092431;color:#f0ece2;border:1px solid #63818b;border-radius:9px;font:500 15px/1.4 Manrope,Arial,sans-serif;padding:10px;margin-top:4px;min-height:46px;color-scheme:dark}
+          .tr-wrap input::placeholder,.tr-wrap textarea::placeholder{color:#a9c0c6;opacity:1}.tr-wrap select option{background:#092431;color:#f0ece2}
+          .tr-table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--tr-line);border-radius:11px}
+          .tr-table{border-collapse:collapse;width:100%;font-size:13px;color:var(--tr-ink);min-width:570px;text-align:start}
+          .tr-table th,.tr-table td{padding:11px 8px;border-bottom:1px solid #365563;text-align:start;vertical-align:middle}
+          .tr-table thead{background:#173e4a}.tr-table tbody tr:nth-child(even){background:#113440}.tr-table tbody tr:hover{background:#1b4551}
+          .tr-table small{display:block;color:var(--tr-muted);font-weight:500;font-size:11px}.tr-table .tr-money{white-space:nowrap;color:var(--tr-gold);font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}.tr-table .tr-btn{font-size:12px;padding:8px 10px}
+          .tr-table tr[hidden]{display:none!important}.tr-rows{margin:8px 0;font-size:12px;color:var(--tr-muted)}
+          .tr-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tr-span{grid-column:1/-1}
+          .tr-estimate{background:#113e48;border:1px solid #5d878d;padding:16px;border-radius:13px;margin:15px 0;color:var(--tr-ink)}
+          .tr-estimate output{display:block;font-size:clamp(24px,3vw,34px);font-weight:900;color:var(--tr-gold);line-height:1.25;overflow-wrap:anywhere;unicode-bidi:isolate}
+          .tr-form-note{font-size:12px!important}.tr-submit{width:100%}
+          .tr-source summary{cursor:pointer;color:var(--tr-gold);font-weight:800}.tr-source ul{padding-inline-start:20px}.tr-source li{margin:8px 0}
+          .tr-end{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tr-lang{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}.tr-lang a{color:var(--tr-ink);text-decoration:none;border:1px solid var(--tr-line);border-radius:7px;padding:6px 10px;font-size:12px}.tr-lang a[aria-current=page]{background:var(--tr-gold);color:#061c29;font-weight:900}
+          @media(max-width:900px){.tr-layout,.tr-hero-new{grid-template-columns:minmax(0,1fr)}.tr-hero-photo img{max-height:260px}.tr-end{grid-template-columns:1fr}.tr-wrap h1{font-size:clamp(30px,7vw,49px)}}
+          @media(max-width:520px){.tr-wrap{padding:16px 10px 30px!important}.tr-vehicles{grid-template-columns:1fr}.tr-vehicle{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center}.tr-vehicle svg{margin:0}.tr-filters,.tr-form-grid{grid-template-columns:1fr}.tr-btn{max-width:100%}.tr-panel{padding:14px}.tr-hero-new{padding:18px}}
+          @media(prefers-reduced-motion:reduce){.tr-wrap *{scroll-behavior:auto!important;transition:none!important}}
+          .tr-wrap [hidden]{display:none!important}
+          ATL_TRANSFER_3_END
+          cat > "$WORK/transfer.js" <<'ATL_TRANSFER_4_END'
+          'use strict';
+          (()=>{
+          const f=document.getElementById('tr-form');if(!f)return;
+          const photo=document.getElementById('tr-airport-image');if(photo){const fallback=()=>{photo.src='/hurghada-vacations/assets/images/atlantis-transfer-airport-illustration.svg';document.getElementById('tr-photo-credit').hidden=true;};photo.addEventListener('error',fallback,{once:true});if(photo.complete&&!photo.naturalWidth)fallback();}
+          const data=JSON.parse(document.getElementById('tr-data').textContent);
+          const t=data.ui, routes=data.routes, $=id=>document.getElementById(id);
+          const route=$('tr-route'), dir=$('tr-dir'), vehicle=$('tr-vehicle'), pax=$('tr-pax'), trip=$('tr-trip'), result=$('tr-total');
+          const search=$('tr-search'), group=$('tr-group'), rows=[...document.querySelectorAll('[data-tr-route]')];
+          const fmt=n=>String(n);
+          const price=(r,v,m=1)=>{const a=r?.range?.[v];return !a?t.askPrice:a[0]===a[1]?'€'+fmt(a[0]*m):'€'+fmt(a[0]*m)+'–'+fmt(a[1]*m)};
+          const chosen=()=>routes.find(r=>r.id===route.value);
+          function refresh(){
+           const n=Number(pax.value)||1; const minimum=n<=3?0:n<=8?1:2;
+           for(let i=0;i<3;i++)vehicle.options[i].disabled=i<minimum;
+           if(Number(vehicle.value)<minimum)vehicle.value=String(minimum);
+           const r=chosen();
+           const back=trip.value==='return';$('tr-back-date-wrap').hidden=!back;$('tr-back-time-wrap').hidden=!back;$('tr-back-date').required=back;$('tr-back-time').required=back;$('tr-back-date').min=$('tr-date').value||$('tr-date').min;
+           // Custom and reverse/non-airport trips are quoted individually.
+           if(r?.origin==='custom')dir.value='custom';
+           else if(r?.origin==='city')dir.value='out';
+           else if(dir.value==='custom')dir.value='out';
+           dir.options[1].disabled=r?.origin!=='airport';
+           dir.options[2].disabled=r?.origin!=='custom';
+           result.textContent=(!r||r.origin==='custom'||dir.value==='reverse'||n>15)?t.askPrice:price(r,Number(vehicle.value),trip.value==='return'?2:1);
+          }
+          function filter(){
+           let q=search.value.trim().toLocaleLowerCase(),i=0;
+           rows.forEach(row=>{const visible=(group.value==='all'||row.dataset.group===group.value)&&(!q||row.textContent.toLocaleLowerCase().includes(q));row.hidden=!visible;if(visible)i++;});
+           $('tr-count').textContent=String(i)+' / '+String(rows.length);
+          }
+          search.addEventListener('input',filter);group.addEventListener('change',filter);
+          [route,dir,vehicle,pax,trip].forEach(el=>el.addEventListener('change',refresh));
+          pax.addEventListener('input',refresh);$('tr-date').addEventListener('change',refresh);
+          document.querySelectorAll('[data-tr-select]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();
+           route.value=b.dataset.trSelect;dir.value='out';refresh();route.focus({preventScroll:true});$('tr-planner').scrollIntoView({block:'start',behavior:'auto'});
+          }));
+          const date=$('tr-date');const now=new Date();const y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');date.min=y+'-'+m+'-'+d;
+          f.addEventListener('submit',e=>{
+           e.preventDefault();if(!f.reportValidity())return;
+           const r=chosen();if(!r)return;
+           const reversed=dir.value==='reverse', custom=r.origin==='custom';
+           const msg=['Atlantis Tours & Experiences — '+t.title,t.quote,
+           t.departure+': '+(custom?t.custom:reversed?r.name:r.originName),
+           t.destination+': '+(custom?t.custom:reversed?r.originName:r.name),
+           t.vehicleGuide+': '+vehicle.options[vehicle.selectedIndex].text,
+           t.pax+': '+pax.value,t.date+': '+date.value,t.time+': '+$('tr-time').value,
+           t.flight+': '+($('tr-flight').value||'—'),t.address+': '+$('tr-address').value,
+           t.notes+': '+($('tr-notes').value||'—'),t.returnTrip+': '+trip.options[trip.selectedIndex].text+(trip.value==='return'?' · '+$('tr-back-date').value+' '+$('tr-back-time').value:''),
+           t.market+': '+result.textContent,t.note].join('\n');
+           window.location.href='https://wa.me/201557745501?text='+encodeURIComponent(msg);
+          });
+          refresh();filter();
+          })();
+          ATL_TRANSFER_4_END
+          cat > "$WORK/fallback.svg" <<'ATL_TRANSFER_5_END'
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img">
+            <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#123f50"/><stop offset="1" stop-color="#287e8b"/></linearGradient><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#c6a775"/><stop offset="1" stop-color="#876942"/></linearGradient></defs>
+            <rect width="960" height="720" fill="url(#sky)"/><circle cx="785" cy="140" r="70" fill="#eac477"/>
+            <path fill="#5f7876" d="M0 345 150 220 240 285 390 185 550 330 720 205 960 350V500H0Z"/>
+            <path fill="url(#sand)" d="M0 355H960V720H0Z"/><path fill="#294651" d="M0 540 410 390H550L960 540V720H0Z"/>
+            <path d="M480 431V700" stroke="#f4e2b5" stroke-width="8" stroke-dasharray="35 22"/>
+            <path d="M102 460V342L366 286 630 342V460Z" fill="#ddd2b7" stroke="#a18a65" stroke-width="5"/>
+            <path d="M102 342 366 286 630 342Z" fill="#e7c98b"/><path d="M125 360H610V431H125Z" fill="#254754"/>
+            <path stroke="#b6c7cb" stroke-width="6" d="M185 360V431M250 360V431M315 360V431M380 360V431M445 360V431M510 360V431M575 360V431"/>
+            <path fill="#dcccc0" d="M720 440 747 279H771L797 440Z"/><path fill="#1a3642" d="M725 275H794L780 241H739Z"/>
+            <path fill="#f0ece2" d="M692 135 808 104 853 44 875 39 848 105 902 112 925 134 846 136 814 184 793 185 809 143Z"/>
+            <path d="M100 608 139 562H261L315 608 350 618 359 659H70L74 624Z" fill="#d7dde0" stroke="#e9bd71" stroke-width="5"/>
+            <path d="M151 570H201V608H113ZM215 570H257L299 608H215Z" fill="#193c49"/>
+            <circle cx="120" cy="658" r="24" fill="#081c26" stroke="#a6b5b8" stroke-width="7"/><circle cx="305" cy="658" r="24" fill="#081c26" stroke="#a6b5b8" stroke-width="7"/>
+            <text x="48" y="76" font-family="Arial,sans-serif" font-size="35" font-weight="bold" fill="#f5e7c7">HRG · RED SEA</text>
+          </svg>
+          ATL_TRANSFER_5_END
+          cat > "$WORK/generate.py" <<'ATL_TRANSFER_6_END'
+          from pathlib import Path
+          import html, json, re, sys, shutil
+          P=Path(sys.argv[1]); W=Path(__file__).parent
+          BASE='/hurghada-vacations/'; HOST='https://travel-egypt.github.io'+BASE
+          LANGS='en de ru fr pl it es ar cs tr'.split()
+          KEYS='title desc eyebrow plan compare prices unit note from to car van bus carPax vanPax busPax choose search all local city quote one return pax date time flight address notes total whatsapp disclaimer custom offer offerDesc how howDesc sources sourcesDesc airport cityName other askPrice find arrival departureTrip hotelTrip dateHint heroSub vehicleGuide availability departure destination dateMsg timeMsg flightMsg notesMsg market returnTrip seeSources'.split()
+          assert len(KEYS)==61,(len(KEYS),KEYS)
+          texts={}
+          for line in (W/'i18n.psv').read_text().splitlines():
+              lang,*values=line.split('|')
+              assert len(values)==len(KEYS),(lang,len(values))
+              texts[lang]=dict(zip(KEYS,values))
+          assert list(texts)==LANGS
+          routes=json.loads((W/'routes.json').read_text())
+          assert len(routes)==18 and len({r['id'] for r in routes})==18
+          sources={
+           'sam':('Sam Tours Egypt','https://sam-tours-egypt.com/transfer'),
+           'medo':('Medo Tours','https://www.medotours.com/transport-from-hurghada/'),
+           'taxi':('Taxi Service Hurghada','https://taxiservicehurghada.com/taxi-prices/'),
+           'fun':('Hurghada Fun Tours','https://hurghadafuntours.com/hurghada-airport-transfer/'),
+           'guide':('Hurghada Transfer','https://hurghadatransfer.de/en/hurghada-airport-transfer-prices')}
+          photo='https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Hurghada_International_Airport_terminal.jpg/960px-Hurghada_International_Airport_terminal.jpg'
+          photo_page='https://commons.wikimedia.org/wiki/File:Hurghada_International_Airport_terminal.jpg'
+          photo_rel='assets/images/atlantis-hrg-airport-commons.jpg'
+          esc=lambda s: html.escape(str(s),quote=True)
+          def path(lang):return ('' if lang=='en' else lang+'/')+'tours/airport-and-private-transfers.html'
+          def extract_div(src,cls):
+              m=re.search(r'<div\b[^>]*\bclass=["\']'+re.escape(cls)+r'["\'][^>]*>',src)
+              assert m,cls
+              depth=0
+              for t in re.finditer(r'</?div\b[^>]*>',src[m.start():],re.I):
+                  depth+=-1 if t.group().startswith('</') else 1
+                  if depth==0:return src[m.start():m.start()+t.end()]
+              raise ValueError('Unbalanced '+cls)
+          def rrange(r,i):
+              nums=[]
+              for key,values in r['rates'].items():
+                  assert key in sources and len(values)==3
+                  x=values[i]
+                  if x is None:continue
+                  nums.extend(x if isinstance(x,list) else [x])
+              return [min(nums),max(nums)] if nums else None
+          def money(r,t):
+              if r is None:return esc(t['askPrice'])
+              assert r[0]>0 and r[1]>=r[0]
+              return '€'+str(r[0])+('–'+str(r[1]) if r[1]!=r[0] else '')
+          def vehicle_svg(i):
+              # Original, lightweight, category illustrations; not actual fleet photography.
+              roofs=['M29 62 58 35 119 35 153 62 178 68 186 82 184 93 20 93 18 79 29 62','M15 60 32 24 137 24 174 55 187 69 188 93 17 93 13 70 15 60','M13 43 Q13 23 35 20 L166 20 Q188 23 190 45 L190 93 13 93Z']
+              windows=['M42 59 64 40 92 40 92 59Z M99 40 117 40 140 59 99 59Z','M31 53 40 30 77 30 77 53Z M84 30 132 30 155 53 84 53Z','M22 32H64V58H22Z M72 32H114V58H72Z M122 32H168L179 58H122Z']
+              return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 112" aria-hidden="true" focusable="false"><rect width="205" height="112" rx="12" fill="#092431"/><path stroke="#d2b06f" stroke-width="2" d="M10 100H195" stroke-dasharray="6 5"/><path d="{roofs[i]}" fill="#d7dde0" stroke="#e8c57c" stroke-width="2"/><path d="{windows[i]}" fill="#173e4a"/><path d="M18 80H188" stroke="#a4b3b5" stroke-width="2"/><circle cx="47" cy="92" r="12" fill="#071b27" stroke="#9db2bb" stroke-width="3"/><circle cx="157" cy="92" r="12" fill="#071b27" stroke="#9db2bb" stroke-width="3"/><path d="M178 70H188" stroke="#ffe3a4" stroke-width="5"/></svg>'
+          def page(lang,src):
+              t=texts[lang]; E=lambda k:esc(t[k])
+              prefix='' if lang=='en' else lang+'/'
+              url=HOST+path(lang)
+              alt='\n'.join(f'<link rel="alternate" hreflang="{l}" href="{HOST}{path(l)}">' for l in LANGS)
+              nav=''.join(f'<a href="{BASE}{path(l)}"'+(' aria-current="page"' if l==lang else '')+f' hreflang="{l}" lang="{l}">{l.upper()}</a>' for l in LANGS)
+              route_data=[]
+              for r in routes:
+                  name=r.get(lang) or r['name'] or t['custom']
+                  if r['id']=='hurghada':
+                      name={'de':'Hotels in Hurghada','fr':'Hôtels de Hurghada','pl':'Hotele w Hurghadzie','it':'Hotel a Hurghada','es':'Hoteles en Hurghada','cs':'Hotely v Hurghadě','tr':'Hurgada otelleri'}.get(lang,name)
+                  if r['id']=='cairo':name={'de':'Kairo','fr':'Le Caire','pl':'Kair','it':'Il Cairo','es':'El Cairo','cs':'Káhira','tr':'Kahire'}.get(lang,name)
+                  origin=t['airport'] if r['origin']=='airport' else t['cityName'] if r['origin']=='city' else t['other']
+                  route_data.append({'id':r['id'],'name':name,'origin':r['origin'],'originName':origin,'group':r['group'],'range':[rrange(r,i) for i in range(3)]})
+              table=''.join('<tr data-tr-route="'+r['id']+'" data-group="'+r['group']+'"><th scope="row">'+esc(r['name'])+'<small>'+esc(r['originName'])+'</small></th>'+''.join('<td><span class="tr-money">'+money(x,t)+'</span></td>' for x in r['range'])+'<td><a class="tr-btn sec" href="#tr-planner" data-tr-select="'+r['id']+'">'+E('quote')+'</a></td></tr>' for r in route_data)
+              opts=''.join(f'<option value="{r["id"]}">{esc(r["originName"]+" → "+r["name"] if lang!="ar" else r["originName"]+" ← "+r["name"])}</option>' for r in route_data)
+              vehicles=''.join(f'<article class="tr-vehicle">{vehicle_svg(i)}<div><h3>{E(k)}</h3><p>{E(k+"Pax")}</p></div></article>' for i,k in enumerate(('car','van','bus')))
+              source_links=''.join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(n)} ↗</a></li>' for n,u in sources.values())
+              data=dict(ui=t,routes=route_data)
+              js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+              image=BASE+photo_rel if (P/photo_rel).is_file() else photo
+              quote='https://wa.me/201557745501?text='+__import__('urllib.parse',fromlist=['quote']).quote(t['title']+' — '+t['quote'])
+              head=f'''<!doctype html>
+          <html lang="{lang}" dir="{'rtl' if lang=='ar' else 'ltr'}" class="atl-unified atl-tour atl-transfer">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="atlantis-transfer-page" content="v1">
+          <!-- ATLANTIS SEARCH META BEGIN -->
+          <title>{E('title')} · Hurghada | Atlantis Tours &amp; Experiences</title>
+          <meta name="description" content="{E('desc')}">
+          <meta property="og:title" content="{E('title')} | Atlantis">
+          <meta property="og:description" content="{E('desc')}">
+          <!-- ATLANTIS SEARCH META END -->
+          <meta property="og:type" content="website">
+          <meta property="og:url" content="{url}">
+          <meta property="og:image" content="{HOST}assets/images/atlantis-logo-card-720-v1.webp">
+          <!-- ATLANTIS SEO BEGIN -->
+          <link rel="canonical" href="{url}">
+          {alt}
+          <link rel="alternate" hreflang="x-default" href="{HOST}{path('en')}">
+          <!-- ATLANTIS SEO END -->
+          <link rel="icon" href="{BASE}assets/images/atlantis-logo-icon-96-v1.png">
+          <link rel="stylesheet" href="{BASE}css/atlantis-unified.css">
+          <link rel="stylesheet" href="{BASE}css/atlantis-transfers.css?v=1">
+          <script src="{BASE}js/atlantis-unified.js" defer></script>
+          <script src="{BASE}js/atlantis-transfers.js?v=1" defer></script>
+          <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'WebPage','name':t['title'],'description':t['desc'],'url':url,'inLanguage':lang},ensure_ascii=False).replace('<','\\u003c')}</script>
+          </head>'''
+              main=f'''
+          <main class="tr-wrap" id="main">
+          <nav class="tr-lang" aria-label="Language">{nav}</nav>
+          <section class="tr-hero-new">
+          <div><span class="tr-eyebrow">ATLANTIS · {E('eyebrow')}</span><h1>{E('title')}</h1><p>{E('desc')}</p><p>{E('heroSub')}</p>
+          <div class="tr-actions"><a class="tr-btn" href="#tr-planner">{E('plan')}</a><a class="tr-btn sec" href="#tr-prices">{E('compare')}</a><a class="tr-btn wa" href="{esc(quote)}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
+          <figure class="tr-hero-photo"><img id="tr-airport-image" src="{esc(image)}" alt="{E('airport')}" width="960" height="720" decoding="async" fetchpriority="high" referrerpolicy="no-referrer"><figcaption id="tr-photo-credit">Hurghada Airport (2010) · <a href="{photo_page}" target="_blank" rel="noopener noreferrer">M.M. Minderhoud / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption></figure>
+          </section>
+          <section class="tr-panel"><h2>{E('vehicleGuide')}</h2><p>{E('availability')}</p><div class="tr-vehicles">{vehicles}</div></section>
+          <div class="tr-layout">
+          <section class="tr-panel" id="tr-prices"><span class="tr-eyebrow">{E('unit')}</span><h2>{E('prices')}</h2><div class="tr-price-info">{E('note')} <a href="#tr-sources" style="color:#a2f1f4">{E('seeSources')}</a></div>
+          <div class="tr-filters"><label>{E('search')}<input id="tr-search" type="search" placeholder="{E('search')}" autocomplete="off"></label><label>{E('choose')}<select id="tr-group"><option value="all">{E('all')}</option><option value="local">{E('local')}</option><option value="city">{E('city')}</option><option value="custom">{E('other')}</option></select></label></div>
+          <div id="tr-count" class="tr-rows" aria-live="polite">18 / 18</div>
+          <div class="tr-table-scroll" tabindex="0"><table class="tr-table"><thead><tr><th scope="col">{E('destination')}<small>{E('departure')}</small></th><th scope="col">{E('car')}<small>{E('carPax')}</small></th><th scope="col">{E('van')}<small>{E('vanPax')}</small></th><th scope="col">{E('bus')}<small>{E('busPax')}</small></th><th scope="col">{E('quote')}</th></tr></thead><tbody>{table}</tbody></table></div>
+          </section>
+          <section class="tr-panel" id="tr-planner"><span class="tr-eyebrow">ATLANTIS · {E('find')}</span><h2>{E('plan')}</h2><p>{E('dateHint')}</p>
+          <form id="tr-form"><div class="tr-form-grid">
+          <label class="tr-span">{E('choose')}<select id="tr-route" required><option value="">{E('choose')}</option>{opts}</select></label>
+          <label class="tr-span">{E('from')} / {E('to')}<select id="tr-dir"><option value="out">{E('arrival')} / {E('city')}</option><option value="reverse">{E('departureTrip')}</option><option value="custom">{E('hotelTrip')}</option></select></label>
+          <label>{E('vehicleGuide')}<select id="tr-vehicle"><option value="0">{E('car')} · {E('carPax')}</option><option value="1">{E('van')} · {E('vanPax')}</option><option value="2">{E('bus')} · {E('busPax')}</option></select></label>
+          <label>{E('pax')}<input id="tr-pax" type="number" inputmode="numeric" min="1" max="60" value="1" required></label>
+          <label class="tr-span">{E('returnTrip')}<select id="tr-trip"><option value="one">{E('one')}</option><option value="return">{E('return')}</option></select></label>
+          <label>{E('date')}<input id="tr-date" type="date" required></label>
+          <label>{E('time')}<input id="tr-time" type="time" required></label>
+          <label id="tr-back-date-wrap" hidden>{E('returnTrip')} · {E('date')}<input id="tr-back-date" type="date"></label>
+          <label id="tr-back-time-wrap" hidden>{E('returnTrip')} · {E('time')}<input id="tr-back-time" type="time"></label>
+          <label class="tr-span">{E('flight')}<input id="tr-flight" autocomplete="off" maxlength="30"></label>
+          <label class="tr-span">{E('address')}<textarea id="tr-address" required rows="2" maxlength="450"></textarea></label>
+          <label class="tr-span">{E('notes')}<textarea id="tr-notes" rows="2" maxlength="500"></textarea></label>
+          </div><div class="tr-estimate"><span>{E('total')}</span><output id="tr-total" aria-live="polite">{E('askPrice')}</output><small>{E('note')}</small></div>
+          <button type="submit" class="tr-btn wa tr-submit">{E('whatsapp')}</button><p class="tr-form-note">{E('disclaimer')}</p>
+          </form><noscript><a class="tr-btn wa" href="{esc(quote)}">{E('whatsapp')}</a></noscript>
+          </section></div>
+          <div class="tr-end"><section class="tr-panel"><h2>{E('offer')}</h2><p>{E('offerDesc')}</p><a class="tr-btn" href="#tr-planner">{E('quote')}</a></section><section class="tr-panel"><h2>{E('how')}</h2><p>{E('howDesc')}</p><a class="tr-btn wa" href="{esc(quote)}" target="_blank" rel="noopener noreferrer">{E('whatsapp')}</a></section></div>
+          <section class="tr-panel tr-source" id="tr-sources"><h2>{E('sources')}</h2><p>{E('sourcesDesc')}</p><ul>{source_links}</ul></section>
+          </main>
+          <script type="application/json" id="tr-data">{js}</script>
+          '''
+              return head+'\n<body>\n'+extract_div(src,'atl-shell')+main+extract_div(src,'atl-footer-shell')+'\n</body>\n</html>\n'
+          # Confirm existing URLs and shared shell before changing anything.
+          originals={l:(P/path(l)).read_text() for l in LANGS}
+          sitemap=(P/'sitemap.xml').read_text()
+          assert all(HOST+path(l) in sitemap for l in LANGS), 'Existing sitemap does not list all transfer pages'
+          for l in LANGS:
+              out=page(l,originals[l])
+              assert out.count('data-tr-route=')==18 and out.count('rel="canonical"')==1
+              assert out.count('hreflang=')>=21 and 'wa.me/201557745501' in out and 'atl-footer-shell' in out
+              (P/path(l)).write_text(out)
+          for source,dest in [('style.css','css/atlantis-transfers.css'),('transfer.js','js/atlantis-transfers.js'),('fallback.svg','assets/images/atlantis-transfer-airport-illustration.svg')]:
+              shutil.copyfile(W/source,P/dest)
+          css=P/'css/atlantis-unified.css'
+          old=css.read_text()
+          old=re.sub(r'/\* ATLANTIS LEGACY CONTRAST V1 BEGIN.*?/\* ATLANTIS LEGACY CONTRAST V1 END \*/\s*','',old,flags=re.S).rstrip()
+          css.write_text(old+'\n\n'+(W/'contrast.css').read_text().strip()+'\n')
+          print('PASS: 10 existing localized transfer pages, 17 published-rate routes + custom, shared contrast rules.')
+          ATL_TRANSFER_6_END
+          cat > "$WORK/test.cjs" <<'ATL_TRANSFER_7_END'
+          const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+          const base=process.argv[2],src=fs.readFileSync(path.join(base,'js/atlantis-transfers.js'),'utf-8');
+          const languages='en de ru fr pl it es ar cs tr'.split(' ');
+          for(const lang of languages){
+           const file=path.join(base,lang==='en'?'':lang,'tours/airport-and-private-transfers.html'),h=fs.readFileSync(file,'utf-8');
+           const data=JSON.parse(h.match(/<script type="application\/json" id="tr-data">([^]*?)<\/script>/)[1]);
+           const routes=data.routes;assert.equal(routes.length,18);assert.equal(routes.find(r=>r.id==='hurghada').range[0].join(','),'10,20');assert.equal(h.match(/data-tr-route=/g).length,18);
+           assert(h.includes('dir="'+(lang==='ar'?'rtl':'ltr')+'"'));assert(h.includes('hreflang="tr"'));assert(h.includes('atlantis-transfers.js?v=1'));assert(h.includes('CC BY-SA 3.0'));
+           const elements={};function el(id,value=''){let e={value,options:[],listeners:{},textContent:'',addEventListener(k,fn){this.listeners[k]=fn;},get selectedIndex(){return this.options.findIndex(o=>o.value===this.value)},focus(){},scrollIntoView(){},reportValidity(){return true}};elements[id]=e;return e}
+           const route=el('tr-route','gouna');const dir=el('tr-dir','out');dir.options=['out','reverse','custom'].map(value=>({value,text:value}));
+           const vehicle=el('tr-vehicle','0');vehicle.options=['0','1','2'].map(value=>({value,text:value}));
+           const pax=el('tr-pax','1');const trip=el('tr-trip','one');trip.options=['one','return'].map(value=>({value,text:value}));
+           const form=el('tr-form');const json=el('tr-data');json.textContent=JSON.stringify(data);
+           for (const id of ['tr-total','tr-search','tr-count','tr-date','tr-time','tr-flight','tr-address','tr-notes','tr-planner','tr-back-date-wrap','tr-back-time-wrap','tr-back-date','tr-back-time'])el(id);
+           const group=el('tr-group','all');const rows=routes.map(r=>({dataset:{group:r.group},textContent:r.name,hidden:false}));const buttons=routes.map(r=>({dataset:{trSelect:r.id},addEventListener(k,fn){this.listener=fn}}));
+           const window={location:{href:''}};
+           vm.runInNewContext(src,{document:{getElementById:id=>elements[id],querySelectorAll:s=>s==='[data-tr-route]'?rows:buttons},window,Date,JSON,Number,String,encodeURIComponent});
+           assert.equal(elements['tr-total'].textContent,'€15–25');
+           pax.value='6';pax.listeners.input();assert.equal(vehicle.value,'1');assert.equal(elements['tr-total'].textContent,'€25–35');
+           trip.value='return';trip.listeners.change();assert.equal(elements['tr-total'].textContent,'€50–70');assert.equal(elements['tr-back-date'].required,true);
+           dir.value='reverse';dir.listeners.change();assert.equal(elements['tr-total'].textContent,data.ui.askPrice);
+           route.value='custom';route.listeners.change();assert.equal(dir.value,'custom');assert.equal(elements['tr-total'].textContent,data.ui.askPrice);
+           group.value='city';group.listeners.change();assert.equal(rows.filter(r=>!r.hidden).length,10);
+           buttons[0].listener({preventDefault(){}});assert.equal(route.value,'hurghada');assert.equal(dir.value,'out');
+           elements['tr-date'].value='2026-12-01';elements['tr-time'].value='10:30';elements['tr-address'].value='Test hotel';
+           form.listeners.submit({preventDefault(){}});assert(window.location.href.startsWith('https://wa.me/201557745501?text='));assert(decodeURIComponent(window.location.href).includes('Test hotel'));
+          }
+          console.log('PASS: 10 languages, route options, fare ranges, capacity, return, reverse quote, custom trip, filters and WhatsApp encoding');
+          ATL_TRANSFER_7_END
+          PHOTO=assets/images/atlantis-hrg-airport-commons.jpg
+          if [[ ! -s "$PHOTO" ]]; then
+            if curl --fail --location --max-time 40 --retry 1 --user-agent 'AtlantisToursSite/1.0 (licensed Wikimedia Commons image)' 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Hurghada_International_Airport_terminal.jpg/960px-Hurghada_International_Airport_terminal.jpg?utm_campaign=index&utm_content=thumbnail&utm_source=commons.wikimedia.org' -o "$WORK/airport.jpg" && python3 -c 'import sys; from pathlib import Path; b=Path(sys.argv[1]).read_bytes(); assert b[:3]==bytes([255,216,255]) and 5000<len(b)<2000000' "$WORK/airport.jpg"; then
+              cp "$WORK/airport.jpg" "$PHOTO"
+            else
+              echo "::notice::Wikimedia thumbnail unavailable for local hosting. The verified photo URL and local vector fallback are retained."
+            fi
+          fi
+          python3 "$WORK/generate.py" "$GITHUB_WORKSPACE"
+          node --check js/atlantis-transfers.js
+          node "$WORK/test.cjs" "$GITHUB_WORKSPACE"
+          git diff --check
+      - name: Commit only the validated transfer and contrast files
+        shell: bash
+        run: |
+          set -euo pipefail
+          paths=(css/atlantis-unified.css css/atlantis-transfers.css js/atlantis-transfers.js assets/images/atlantis-transfer-airport-illustration.svg)
+          if [[ -s assets/images/atlantis-hrg-airport-commons.jpg ]]; then
+            paths+=(assets/images/atlantis-hrg-airport-commons.jpg)
+          fi
+          for lang in en de ru fr pl it es ar cs tr; do
+            prefix=""
+            if [[ "$lang" != "en" ]]; then prefix="$lang/"; fi
+            paths+=("${prefix}tours/airport-and-private-transfers.html")
+          done
+          git add -- "${paths[@]}"
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "Transfer upgrade already installed."
+          else
+            git config user.name "Atlantis Tours"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Upgrade private transfers and repair legacy tour contrast"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Check Pages build and deployment in repository Actions."
+          fi
