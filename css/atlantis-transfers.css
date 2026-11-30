@@ -38,3 +38,10 @@ html.atl-transfer,html.atl-transfer body{background:var(--tr-bg)!important;color
 @media(max-width:520px){.tr-wrap{padding:16px 10px 30px!important}.tr-vehicles{grid-template-columns:1fr}.tr-vehicle{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center}.tr-vehicle svg{margin:0}.tr-filters,.tr-form-grid{grid-template-columns:1fr}.tr-btn{max-width:100%}.tr-panel{padding:14px}.tr-hero-new{padding:18px}}
 @media(prefers-reduced-motion:reduce){.tr-wrap *{scroll-behavior:auto!important;transition:none!important}}
 .tr-wrap [hidden]{display:none!important}
+
+/* Direct booking: brand-led, restrained, and clearly actionable. */
+.tr-direct{display:flex;justify-content:space-between;align-items:center;gap:26px;background:linear-gradient(115deg,#173b46,#102d3a 72%);border:1px solid #a48a55;padding:clamp(22px,4vw,42px)}
+.tr-direct h2{font-size:clamp(26px,3.4vw,38px);color:#f0ece2}
+.tr-direct p{max-width:64ch;margin:0;color:#c4d8dd}
+.tr-direct>.tr-btn{flex:0 1 auto;white-space:normal;text-align:center;align-self:center}
+@media(max-width:680px){.tr-direct{flex-direction:column;align-items:flex-start;gap:18px}.tr-direct>.tr-btn{width:100%;align-self:stretch}}
