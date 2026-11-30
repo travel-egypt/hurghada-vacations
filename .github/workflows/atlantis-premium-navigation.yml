@@ -1,0 +1,216 @@
+name: Atlantis Premium Navigation & Transfers
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: atlantis-seo-sync
+  cancel-in-progress: false
+jobs:
+  navigation:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the current website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Upgrade and validate all ten homepage languages
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/atlantis-premium-nav"
+          mkdir -p "$WORK"
+          cat > "$WORK/home.css" <<'ATL_NAVIGATION_0_END'
+          /* ATLANTIS PREMIUM NAVIGATION V1: scoped to homepage header and new service entry. */
+          header .quick-links{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;flex:1 1 auto;min-width:0;overflow:visible!important;padding:0}
+          header .quick-links>a{position:relative;display:flex!important;align-items:center;justify-content:center;gap:7px;min-width:0!important;min-height:44px;padding:8px 10px!important;border:1px solid #42626d!important;border-radius:9px!important;background:#102f3d!important;color:#edf0e8!important;font:650 12.5px/1.4 Manrope,"DM Sans",Arial,sans-serif!important;white-space:normal!important;text-align:center;text-decoration:none;overflow-wrap:anywhere;transition:background .18s ease,border-color .18s ease,color .18s ease}
+          header .quick-links>a span:first-child{font-size:15px!important;color:#dfb35e;flex:none;line-height:1}
+          header .quick-links>a::after{content:"›";flex:none;font-size:18px;line-height:1;color:#d8b873;margin-inline-start:auto}
+          html[dir=rtl] header .quick-links>a::after{content:"‹"}
+          header .quick-links>a small{font-size:8px!important;white-space:nowrap;background:#174c45;color:#cbf1d9;border:1px solid #527e72;border-radius:5px;padding:2px 4px;letter-spacing:0}
+          header .quick-links>a[data-atl-transfer-quick]{background:#172f35!important;border-color:#b28a4e!important;color:#ffe1a3!important}
+          header .quick-links>a:hover,header .quick-links>a:focus-visible{background:#1b4551!important;border-color:#dfb35e!important;color:#fff8e9!important}
+          header .nav-links{gap:6px!important}
+          header .nav-links li{min-width:0}
+          header .nav-links a{display:inline-flex!important;align-items:center;justify-content:center;min-height:36px;padding:7px 11px!important;border:1px solid #294b58!important;background:#0b2935!important;border-radius:8px!important;color:#e4eced!important;font:600 12.5px/1.4 Manrope,"DM Sans",Arial,sans-serif!important;letter-spacing:0!important;text-align:center;white-space:normal!important;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease}
+          header .nav-links a:hover,header .nav-links a:focus-visible{background:#153d49!important;border-color:#ccab6a!important;color:#ffedc7!important}
+          header .nav-links a:is(.active,[aria-current=page]){background:#173d47!important;border-color:#7bb8b8!important;color:#d3f2ee!important}
+          header .nav-links a[data-atl-transfer-nav]{background:#18373c!important;border-color:#b28a4e!important;color:#f8d58d!important}
+          header .nav-links a.nav-book{background:#dfb35e!important;border-color:#dfb35e!important;color:#092432!important;font-weight:800!important;padding-inline:20px!important}
+          header .nav-links a.nav-book:hover{background:#f1cc83!important;color:#092432!important}
+          header :is(.quick-links,.nav-links) a:focus-visible{outline:2px solid #f9d183!important;outline-offset:2px}
+          html[lang=ar] header :is(.quick-links,.nav-links) a{font-family:Cairo,Manrope,Arial,sans-serif!important;line-height:1.55}
+          @media(min-width:1201px){
+            header .navbar.container{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto;gap:7px 16px!important;padding-block:8px!important;min-height:0!important}
+            header .brand{grid-column:1!important;grid-row:1!important;order:initial!important;justify-self:start!important}
+            header .brand-name{font-size:12px!important}
+            header .lang-switcher{grid-column:2!important;grid-row:1!important;order:initial!important;justify-self:end!important}
+            header .nav-links{grid-column:1/-1!important;grid-row:2!important;order:initial!important;width:100%!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;padding:6px 0 1px!important;margin:0!important;border-top:1px solid #294552!important}
+            header .nav-links li{flex:0 1 auto!important;width:auto!important}
+          }
+          @media(max-width:1200px){
+            header .nav-links.active{display:flex!important;gap:6px!important;padding:10px max(12px,4vw)!important}
+            header .nav-links li{width:100%!important}
+            header .nav-links a{width:100%;justify-content:flex-start;min-height:44px;padding:10px 14px!important;font-size:14px!important}
+            header .nav-links a.nav-book{justify-content:center;margin-top:4px}
+            header .quick-links>a{font-size:12px!important}
+          }
+          @media(max-width:700px){
+            header .quick-inner{display:block!important;padding:6px 0!important}
+            header .quick-label{display:none!important}
+            header .quick-links{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;overflow:visible!important}
+            header .quick-links>a{min-height:44px;padding:7px 8px!important;font-size:11.5px!important;line-height:1.35!important}
+            header .quick-links>a::after{font-size:16px}
+          }
+          .atl-home-transfer{padding:20px 0 4px;background:transparent}
+          .atl-home-transfer .atl-home-transfer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:clamp(20px,3vw,34px);border:1px solid #8a724e;border-radius:16px;background:linear-gradient(115deg,#173d47,#0b2936 74%);color:#f0ece2;box-shadow:0 8px 24px #00121c33;overflow:hidden}
+          .atl-home-transfer .atl-home-transfer-label{display:block;color:#e4bb75;font:700 11px/1.5 Manrope,Arial,sans-serif;letter-spacing:.12em;margin-bottom:6px}
+          .atl-home-transfer h2{color:#f2eee5!important;font-family:"DM Serif Display","Playfair Display",Georgia,serif;font-size:clamp(24px,3vw,36px)!important;font-weight:400!important;line-height:1.18;margin:0 0 8px}
+          .atl-home-transfer p{color:#c6d8db!important;font:500 14px/1.65 Manrope,Arial,sans-serif;margin:0;max-width:70ch}
+          .atl-home-transfer .atl-home-transfer-actions{display:flex;align-items:center;gap:14px}
+          .atl-home-transfer .atl-home-transfer-icon{width:76px;height:76px;padding:13px;border:1px solid #64818a;border-radius:14px;background:#102e3a;color:#e4bb75;flex-shrink:0}
+          .atl-home-transfer .atl-home-transfer-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;max-width:100%;padding:11px 18px;background:#dfb35e!important;border:1px solid #f0cd8e;color:#061c29!important;border-radius:10px;font:750 13px/1.4 Manrope,Arial,sans-serif;text-align:center;text-decoration:none}
+          .atl-home-transfer .atl-home-transfer-cta:hover{background:#f0cd8e!important}
+          .atl-home-transfer .atl-home-transfer-cta:focus-visible{outline:2px solid #f9d183;outline-offset:3px}
+          html[lang=ar] .atl-home-transfer :is(h2,p,.atl-home-transfer-cta,.atl-home-transfer-label){font-family:Cairo,Manrope,Arial,sans-serif;letter-spacing:0}
+          html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-1)}
+          @media(max-width:800px){.atl-home-transfer .atl-home-transfer-inner{grid-template-columns:minmax(0,1fr);gap:15px}.atl-home-transfer .atl-home-transfer-icon{display:none}.atl-home-transfer .atl-home-transfer-cta{width:100%}.atl-home-transfer{padding-top:14px}.atl-home-transfer p{font-size:13px}.atl-home-transfer h2{font-size:24px!important}}
+          @media(prefers-reduced-motion:reduce){header :is(.quick-links,.nav-links) a{transition:none!important}}
+          ATL_NAVIGATION_0_END
+          cat > "$WORK/shared.css" <<'ATL_NAVIGATION_1_END'
+          /* ATLANTIS PREMIUM NAVIGATION V1 BEGIN
+             Match the homepage on all pages already using the shared Atlantis header. */
+          .atl-shell .atl-menu{gap:6px!important}
+          .atl-shell .atl-menu>a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 11px;border:1px solid #294b58;border-radius:8px;background:#0b2935;color:#e4eced;font:600 12.5px/1.4 Manrope,Arial,sans-serif;white-space:normal;text-align:center;transition:background .18s ease,border-color .18s ease}
+          .atl-shell .atl-menu>a:hover,.atl-shell .atl-menu>a:focus-visible{background:#153d49;border-color:#ccab6a;color:#ffedc7}
+          .atl-shell .atl-menu>a[aria-current=page]{background:#173d47;border-color:#7bb8b8;color:#d3f2ee}
+          .atl-shell .atl-menu>a.atl-book{background:#dfb35e;border-color:#dfb35e;color:#092432;font-weight:800;padding-inline:20px;border-radius:8px}
+          .atl-shell .atl-menu>a.atl-book:hover{background:#f1cc83;color:#092432}
+          .atl-shell .atl-quick>a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;border:1px solid #42626d;border-radius:9px;background:#102f3d;color:#edf0e8;font:650 12.5px/1.4 Manrope,Arial,sans-serif;text-align:center}
+          .atl-shell .atl-quick>a::after{content:"›";font-size:17px;color:#dfb35e;line-height:1;margin-inline-start:auto}
+          html[dir=rtl] .atl-shell .atl-quick>a::after{content:"‹"}
+          .atl-shell .atl-quick>a:hover,.atl-shell .atl-quick>a:focus-visible{background:#1b4551;border-color:#dfb35e;color:#fff8e9}
+          .atl-shell :is(.atl-menu,.atl-quick) a:focus-visible{outline:2px solid #f9d183;outline-offset:2px}
+          html[lang=ar] .atl-shell :is(.atl-menu,.atl-quick) a{font-family:Cairo,Manrope,Arial,sans-serif}
+          @media(max-width:600px){.atl-shell .atl-menu>a{font-size:11.5px;min-height:40px;padding:7px 9px}.atl-shell .atl-quick>a{font-size:11.5px;min-height:40px;padding:7px 8px}}
+          @media(prefers-reduced-motion:reduce){.atl-shell :is(.atl-menu,.atl-quick) a{transition:none!important}}
+          /* ATLANTIS PREMIUM NAVIGATION V1 END */
+          ATL_NAVIGATION_1_END
+          cat > "$WORK/translations.psv" <<'ATL_NAVIGATION_2_END'
+          en|Transfers|Airport & Private Transfers|Private transportation from Hurghada Airport to your hotel, between resorts and to cities across Egypt. Explore indicative vehicle prices and request your booking directly with Atlantis.|View prices & request a transfer|AIRPORT · HOTELS · INTERCITY
+          de|Transfers|Flughafen- & Privattransfers|Private Fahrten vom Flughafen Hurghada zum Hotel, zwischen Ferienorten und zu Städten in Ägypten. Richtpreise pro Fahrzeug ansehen und direkt bei Atlantis anfragen.|Preise ansehen & Transfer anfragen|FLUGHAFEN · HOTELS · STÄDTE
+          ru|Трансферы|Аэропорт и частные трансферы|Частный транспорт из аэропорта Хургады до отеля, между курортами и городами Египта. Посмотрите ориентировочные цены за автомобиль и отправьте запрос в Atlantis.|Цены и запрос трансфера|АЭРОПОРТ · ОТЕЛИ · ГОРОДА
+          fr|Transferts|Transferts privés et aéroport|Trajets privés depuis l'aéroport de Hurghada vers votre hôtel, entre stations et villes d'Égypte. Consultez les tarifs indicatifs par véhicule et réservez directement auprès d'Atlantis.|Voir les tarifs et demander un transfert|AÉROPORT · HÔTELS · VILLES
+          pl|Transfery|Transfery prywatne i lotniskowe|Prywatny transport z lotniska w Hurghadzie do hotelu, między kurortami i miastami Egiptu. Sprawdź orientacyjne ceny za pojazd i złóż zapytanie bezpośrednio w Atlantis.|Sprawdź ceny i zamów transfer|LOTNISKO · HOTELE · MIASTA
+          it|Transfer|Transfer privati e aeroportuali|Trasporto privato dall'aeroporto di Hurghada al tuo hotel, tra resort e città egiziane. Consulta le tariffe indicative per veicolo e richiedi il transfer direttamente ad Atlantis.|Prezzi e richiesta transfer|AEROPORTO · HOTEL · CITTÀ
+          es|Traslados|Traslados privados y de aeropuerto|Traslados privados desde el aeropuerto de Hurghada a tu hotel, entre resorts y ciudades de Egipto. Consulta precios orientativos por vehículo y solicita tu traslado directamente a Atlantis.|Ver precios y solicitar traslado|AEROPUERTO · HOTELES · CIUDADES
+          ar|الانتقالات|انتقالات المطار والنقل الخاص|انتقالات خاصة من مطار الغردقة إلى الفندق وبين المنتجعات ومدن مصر. اكتشف الأسعار الاسترشادية لكل سيارة واطلب حجزك مباشرة مع أتلانتس.|شاهد الأسعار واطلب الحجز|المطار · الفنادق · المدن
+          cs|Transfery|Letištní a soukromé transfery|Soukromá doprava z letiště v Hurghadě do hotelu, mezi letovisky a městy Egypta. Prohlédněte si orientační ceny za vozidlo a požádejte o transfer přímo u Atlantis.|Zobrazit ceny a vyžádat transfer|LETIŠTĚ · HOTELY · MĚSTA
+          tr|Transferler|Havalimanı ve özel transferler|Hurgada Havalimanı'ndan otelinize, tatil bölgeleri ve Mısır şehirleri arasında özel ulaşım. Araç başına tahmini fiyatları inceleyin ve doğrudan Atlantis'ten transfer isteyin.|Fiyatları görün ve transfer isteyin|HAVALİMANI · OTELLER · ŞEHİRLER
+          ATL_NAVIGATION_2_END
+          cat > "$WORK/patch.py" <<'ATL_NAVIGATION_3_END'
+          from pathlib import Path
+          from html import escape
+          import re, sys
+          P=Path(sys.argv[1]); W=Path(__file__).parent
+          L='en de ru fr pl it es ar cs tr'.split()
+          data={}
+          for line in (W/'translations.psv').read_text().splitlines():
+           lang,*items=line.split('|'); assert len(items)==5;data[lang]=items
+          assert list(data)==L
+          css=(W/'home.css').read_text().strip()
+          def prefix(l):return '' if l=='en' else l+'/'
+          def dest(l): return '/hurghada-vacations/'+prefix(l)+'tours/airport-and-private-transfers.html'
+          def patch(s,l):
+              # Only remove previous blocks owned by this workflow.
+              s=re.sub(r'<!-- ATLANTIS_HOME_TRANSFER_BEGIN -->.*?<!-- ATLANTIS_HOME_TRANSFER_END -->\s*','',s,flags=re.S)
+              s=re.sub(r'<li>\s*<a\b[^>]*data-atl-transfer-nav="1"[^>]*>.*?</a>\s*</li>','',s,flags=re.S)
+              s=re.sub(r'<a\b[^>]*data-atl-transfer-quick="1"[^>]*>.*?</a>','',s,flags=re.S)
+              s=re.sub(r'<style id="atl-premium-nav-v1">.*?</style>\s*','',s,flags=re.S)
+              name,title,desc,cta,label=map(escape,data[l]);url=dest(l)
+              quick=f'<a data-atl-transfer-quick="1" href="{url}"><span aria-hidden="true">↔</span><span>{name}</span></a>'
+              # Quick access row already contains three tools. Append a fourth as a real localized link.
+              pattern=r'(<div class="quick-links">)(.*?)(</div>)'
+              s,n=re.subn(pattern,lambda m:m[1]+m[2]+quick+m[3],s,count=1,flags=re.S)
+              assert n==1,(l,'quick access missing')
+              nav=f'<li><a data-atl-transfer-nav="1" href="{url}">{name}</a></li>'
+              pattern=r'(<li>\s*<a\b[^>]*data-i18n="navTours"[^>]*>.*?</a>\s*</li>)'
+              s,n=re.subn(pattern,lambda m:m[0]+nav,s,count=1,flags=re.S)
+              assert n==1,(l,'tours menu missing')
+              # Standalone service entry below the existing benefit strip: no existing category card changes.
+              car='<svg class="atl-home-transfer-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 29l3-9 7-7h14l7 7 3 9v10H7zM11 23h26M7 34h34M15 34h3m12 0h3M12 39v3m24-3v3"/><path d="M12 7h24m-4-4 4 4-4 4"/></svg>'
+              band=f'''<!-- ATLANTIS_HOME_TRANSFER_BEGIN -->
+          <section class="atl-home-transfer" aria-labelledby="atl-home-transfer-title">
+          <div class="container"><div class="atl-home-transfer-inner">
+          <div><span class="atl-home-transfer-label">ATLANTIS · {label}</span><h2 id="atl-home-transfer-title">{title}</h2><p>{desc}</p></div>
+          <div class="atl-home-transfer-actions">{car}<a class="atl-home-transfer-cta" href="{url}">{cta}<span class="atl-home-transfer-arrow" aria-hidden="true">→</span></a></div>
+          </div></div>
+          </section>
+          <!-- ATLANTIS_HOME_TRANSFER_END -->
+          '''
+              # Use the stable class marker, independent of a translated aria-label.
+              pattern=r'(<section\b[^>]*class="benefits"[^>]*>.*?</section>)'
+              s,n=re.subn(pattern,lambda m:m[0]+'\n'+band,s,count=1,flags=re.S)
+              assert n==1,(l,'benefits missing')
+              s,n=re.subn(r'</head>',lambda m:'<style id="atl-premium-nav-v1">\n'+css+'\n</style>\n'+m[0],s,count=1,flags=re.I)
+              assert n==1,(l,'head missing')
+              assert s.count('data-atl-transfer-nav="1"')==1
+              assert s.count('data-atl-transfer-quick="1"')==1
+              assert s.count('ATLANTIS_HOME_TRANSFER_BEGIN')==1
+              assert s.count('href="'+url+'"')==3,(l,'expected three links')
+              return s
+          changes={}
+          for l in L:
+              home=P/prefix(l)/'index.html'; assert home.is_file()
+              target=P/prefix(l)/'tours/airport-and-private-transfers.html'; assert target.is_file(),str(target)
+              old=home.read_text()
+              new=patch(old,l)
+              assert patch(new,l)==new,(l,'non-idempotent')
+              # Verify existing navigational anchors and other live sections stay present.
+              for token in ['data-i18n="navHome"','data-i18n="navTours"','data-atl-hotel-nav="1"','data-i18n="navTools"','data-i18n="heroCtaPrimary"','id="digital-tools"','ATLANTIS_HOTEL_CARD_BEGIN']:
+                  assert old.count(token)==new.count(token),(l,token)
+              old_links=re.findall(r'<a\b[^>]*href="([^"]+)"',old)
+              new_links=re.findall(r'<a\b[^>]*href="([^"]+)"',new)
+              from collections import Counter
+              assert not (Counter(old_links)-Counter(new_links)),(l,'lost link')
+              changes[home]=new
+          shared=P/'css/atlantis-unified.css'; assert shared.is_file()
+          old=shared.read_text()
+          fresh=re.sub(r'/\* ATLANTIS PREMIUM NAVIGATION V1 BEGIN.*?/\* ATLANTIS PREMIUM NAVIGATION V1 END \*/\s*','',old,flags=re.S).rstrip()+'\n\n'+(W/'shared.css').read_text().strip()+'\n'
+          changes[shared]=fresh
+          for f,new in changes.items(): f.write_text(new)
+          print('PASS: 10 localized homepage links, 4 quick tabs, main-menu transfer link, direct-booking section, no previous links removed; shared header style updated.')
+          ATL_NAVIGATION_3_END
+          python3 "$WORK/patch.py" "$GITHUB_WORKSPACE"
+          git diff --check
+      - name: Commit only validated navigation and homepage updates
+        shell: bash
+        run: |
+          set -euo pipefail
+          paths=(index.html css/atlantis-unified.css)
+          for lang in de ru fr pl it es ar cs tr; do
+            paths+=("${lang}/index.html")
+          done
+          git add -- "${paths[@]}"
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "Premium navigation already installed."
+          else
+            git config user.name "Atlantis Tours"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Link private transfers and polish navigation in ten languages"
+            git push origin HEAD:main
+          fi
+      - name: Request Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "::warning::Check the Pages build and deployment in repository Actions."
+          fi
