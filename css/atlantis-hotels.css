@@ -54,3 +54,26 @@
 .ht-notice{position:sticky;top:12px;z-index:20;padding:11px 14px;background:#1e4d4e;border:1px solid #c0aa70;border-radius:10px;color:#fff!important}
 @media(max-width:740px){.ht-detail-grid{grid-template-columns:1fr;gap:0}.ht-hero{border-radius:18px}.ht-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ht-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.ht-grid{grid-template-columns:1fr}.ht-card .ht-actions{gap:7px}.ht-card .ht-btn{flex:1 1 auto}.ht h1{font-size:clamp(1.75rem,7vw,2.5rem)}}
 @media(max-width:360px){.ht-fields{grid-template-columns:1fr}.ht-area-grid{grid-template-columns:1fr}}
+
+/* Atlantis Hotel Explorer v2 — shared across ten languages */
+.ht-filter-hint{color:var(--ht-muted);font-size:.79rem;line-height:1.35}
+.ht-filter-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.ht-filter-chips:empty{display:none}
+.ht .ht-filter-chip{border-color:#6ba8a4;background:#173e46;color:#e3f2ef!important;font-weight:500}
+.ht-choose{border-color:#a98d5b}
+.ht-card-compare-link,.ht-compare-jump{background:#22615e;border-color:#65b0a8;color:#fff!important}
+.ht-table-wrap .ht-btn{max-width:100%;overflow-wrap:anywhere;font-size:.83rem;padding:8px 9px}
+.ht-table[data-columns="1"]{min-width:0}
+.ht-table[data-columns="2"]{min-width:485px}
+.ht-table[data-columns="3"]{min-width:650px}
+.ht-table th:first-child{position:sticky;inset-inline-start:0;z-index:1}
+.ht-table th[scope="row"]{background:#102e3d}
+.ht-table tbody tr:nth-child(even) td{background:#0b2733}
+.ht #ht-plan:focus{outline:2px solid var(--ht-gold);outline-offset:2px}
+@media(max-width:740px){
+ .ht-table th,.ht-table td{padding:8px;font-size:.79rem}
+ .ht-table th:first-child{width:125px}
+ .ht-table-wrap .ht-btn{font-size:.76rem;min-height:40px}
+ .ht-card .ht-choose{flex-basis:100%}
+ .ht-filter-chip{font-size:.79rem}
+}
