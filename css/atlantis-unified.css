@@ -192,7 +192,7 @@ html[lang=ar] .atl-shell :is(.atl-menu,.atl-quick) a{font-family:Cairo,Manrope,A
 /* ATLANTIS COMPLETE NAV V2 END */
 
 /* Customer-first navigation: keep management access out of the public menu, not removed from the site. */
-.atl-menu>a[data-atl-key="siteDashboard"]{display:none!important}
+.atl-menu>a[data-atl-key="siteDashboard"],.atl-menu>a[href^="https://atlantis-admin.m47199563.workers.dev/"]{display:none!important}
 .atl-compact-actions{display:none}
 @media(max-width:700px){
  html.atl-unified .atl-shell.atl-compact-ready{display:flex;flex-direction:column}
