@@ -85,19 +85,21 @@ window.ATLANTIS_TOURS = [
     "id": "cairo-day-trip",
     "title": "Cairo Day Trip",
     "desc": "Travel from Hurghada to Cairo for a full-day excursion visiting the Giza Pyramids and historic landmarks according to your confirmed itinerary and transport arrangement.",
-    "image": "https://www.falconadventure.com/uploads/tourGallery/gallery/201821135035516.jpg",
+    "image": "assets/images/tour-covers/giza-pyramids.webp",
     "category": "culture",
     "href": "tours/cairo-day-trip.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "imageCredit": "CivArmy"
   },
   {
     "id": "airport-and-private-transfers",
     "title": "Airport & Private Transfers",
     "desc": "Arrange point-to-point vehicle transfers between Hurghada Airport, hotels, and Red Sea or regional destinations according to your flight, route, and vehicle choice.",
-    "image": "https://www.deluxetravelegypt.com/wp-content/uploads/2026/10/private-transfer-red-sea-road-700x500.jpg",
+    "image": "assets/images/atlantis-hrg-airport-commons.jpg",
     "category": "transfers",
     "href": "tours/airport-and-private-transfers.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "imageCredit": "M.M. Minderhoud"
   },
   {
     "id": "aswan-trip",
@@ -140,7 +142,7 @@ window.ATLANTIS_TOURS = [
     "id": "jeep-desert-safari",
     "title": "Jeep Desert Safari",
     "desc": "Explore the Eastern Desert from Hurghada by 4x4 jeep, travelling through desert trails, rocky hills, and open mountain landscapes with stops confirmed in your selected package.",
-    "image": "logo.png",
+    "image": "assets/images/موكب أتلانتس في جبال الصحراء.png",
     "category": "desert",
     "href": "tours/jeep-desert-safari.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
@@ -167,7 +169,7 @@ window.ATLANTIS_TOURS = [
     "id": "luxor-day-trip",
     "title": "Luxor Day Trip",
     "desc": "Travel from Hurghada to Luxor for a full-day historical excursion exploring ancient Egyptian temples and landmarks along the Nile. Exact stops, timing, and inclusions follow the confirmed itinerary.",
-    "image": "logo.png",
+    "image": "assets/images/معبد الأقصر عند الغروب.png",
     "category": "culture",
     "href": "tours/luxor-day-trip.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
@@ -488,7 +490,8 @@ window.ATLANTIS_TOURS = [
     "detail": "Confirm certification, recent dives and medical fitness with the dive centre.",
     "category": "diving",
     "href": "tours/marsaalam-shark-diving.html",
-    "image": ""
+    "image": "assets/images/tour-covers/marsaalam-shark-diving.webp",
+    "imageCredit": "Derek Keats"
   },
   {
     "id": "abu-simbel",
@@ -497,7 +500,8 @@ window.ATLANTIS_TOURS = [
     "detail": "Discover the rock-cut temples of Ramses II and Nefertari at Abu Simbel.",
     "category": "culture",
     "href": "tours/abu-simbel.html",
-    "image": ""
+    "image": "assets/images/tour-covers/abu-simbel.webp",
+    "imageCredit": "Arian Zwegers"
   },
   {
     "id": "alexandria-city-tour",
@@ -506,7 +510,8 @@ window.ATLANTIS_TOURS = [
     "detail": "Discover Egypt’s Mediterranean heritage.",
     "category": "culture",
     "href": "tours/alexandria-city-tour.html",
-    "image": ""
+    "image": "assets/images/tour-covers/alexandria-city-tour.webp",
+    "imageCredit": "Rebeccananonof"
   },
   {
     "id": "giza-pyramids",
@@ -515,7 +520,8 @@ window.ATLANTIS_TOURS = [
     "detail": "Explore the Giza plateau and its ancient royal monuments.",
     "category": "culture",
     "href": "tours/giza-pyramids.html",
-    "image": ""
+    "image": "assets/images/tour-covers/giza-pyramids.webp",
+    "imageCredit": "CivArmy"
   },
   {
     "id": "cairo-museums",
@@ -524,6 +530,7 @@ window.ATLANTIS_TOURS = [
     "detail": "Discover ancient Egyptian collections in Cairo and Giza.",
     "category": "culture",
     "href": "tours/cairo-museums.html",
-    "image": ""
+    "image": "assets/images/tour-covers/cairo-museums.webp",
+    "imageCredit": "Roland Unger"
   }
 ];

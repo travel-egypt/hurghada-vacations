@@ -485,6 +485,10 @@
     );
 
     tile(cover, 0);
+    if (t.imageCredit) {
+      const creditLink = add(master, "a", "at-gallery-count", ({"en":"Photo credit","de":"Bildnachweis","ru":"Автор фото","fr":"Crédit photo","pl":"Autor zdjęcia","it":"Crediti foto","es":"Crédito de foto","ar":"حقوق الصورة","cs":"Autor fotografie","tr":"Fotoğraf kredisi"}[lang] || "Photo credit") + ": " + t.imageCredit);
+      creditLink.href = new URL("photo-credits.html#" + encodeURIComponent(t.id), root).href;
+    }
 
 
 
