@@ -29,10 +29,11 @@ window.ATLANTIS_TOURS = [
     "id": "mahmya-island",
     "title": "Giftun Island National Park – Mahmya Beach",
     "desc": "A full-day Red Sea escape combining island beach time, coral reef exploration and a relaxing boat journey.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/02010%2005712%20Mahmya%20Island.jpg",
+    "image": "assets/images/tour-covers/mahmya-island.webp",
     "category": "islands",
     "href": "tours/mahmya-island.html",
-    "detail": "Pickup from your hotel to the boat; two snorkeling stops; shuttle boat to the island; lunch on board and unlimited drinks; return to your hotel around 16:00. Order and timing depend on sea conditions."
+    "detail": "Pickup from your hotel to the boat; two snorkeling stops; shuttle boat to the island; lunch on board and unlimited drinks; return to your hotel around 16:00. Order and timing depend on sea conditions.",
+    "imageCredit": "Silar"
   },
   {
     "id": "abu-dabbab-bay",
@@ -67,10 +68,11 @@ window.ATLANTIS_TOURS = [
     "id": "paradise-island",
     "title": "Paradise Island",
     "desc": "Cruise across the Red Sea to Paradise Island for beach time and open-water views. Swimming and snorkeling stops depend on the confirmed programme and sea conditions.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/02010%2005709%20Paradise%20Island%20Makadi.jpg",
+    "image": "assets/images/tour-covers/paradise-island.webp",
     "category": "islands",
     "href": "tours/paradise-island.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "imageCredit": "Silar"
   },
   {
     "id": "quad-bike-safari",
@@ -105,10 +107,11 @@ window.ATLANTIS_TOURS = [
     "id": "aswan-trip",
     "title": "Aswan Trip",
     "desc": "Explore Aswan’s Nile setting, historic temples, and landmarks according to a confirmed schedule and transport plan. Exact stops, duration, and inclusions depend on your selected programme.",
-    "image": "https://d3rr2gvhjw0wwy.cloudfront.net/uploads/activity_headers/40630/2000x2000-0-70-8f19758248f845e5e1c70429c1fd1fa1.jpg",
+    "image": "assets/images/tour-covers/aswan-trip.webp",
     "category": "culture",
     "href": "tours/aswan-trip.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "imageCredit": "Vyacheslav Argenberg"
   },
   {
     "id": "bedouin-village-experience",
@@ -123,20 +126,22 @@ window.ATLANTIS_TOURS = [
     "id": "dolphin-watching-boat-trip",
     "title": "Dolphin Watching Boat Trip",
     "desc": "Head out onto the Red Sea by boat to watch for wild dolphins in their natural habitat. Sightings are never guaranteed, and all marine wildlife guidelines apply.",
-    "image": "https://egyptra.pro/img.php?src=uploads%2Fproducts%2Fimg_3a7ce13d32b47962.webp&w=800&q=72",
+    "image": "assets/images/tour-covers/dolphin-watching-boat-trip.webp",
     "category": "sea",
     "href": "tours/dolphin-watching-boat-trip.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
-    "price": 50
+    "price": 50,
+    "imageCredit": "Ad Meskens"
   },
   {
     "id": "hurghada-city-tour",
     "title": "Hurghada City Tour",
     "desc": "Discover local neighbourhoods, waterfront areas and everyday city life in Hurghada on a guided sightseeing route. Exact stops, durations and visits depend on the selected itinerary.",
-    "image": "https://fantasia-tours.com/wp-content/uploads/2025/04/IMG-20250406-WA0094.jpg",
+    "image": "assets/images/tour-covers/hurghada-city-tour.webp",
     "category": "city",
     "href": "tours/hurghada-city-tour.html",
-    "detail": "Explore El Mina Mosque, the fish garden or aquarium, local bazaars, markets and the port area. Confirm opening hours, admission fees and the final route before booking."
+    "detail": "Explore El Mina Mosque, the fish garden or aquarium, local bazaars, markets and the port area. Confirm opening hours, admission fees and the final route before booking.",
+    "imageCredit": "Szombat78"
   },
   {
     "id": "jeep-desert-safari",
@@ -196,10 +201,11 @@ window.ATLANTIS_TOURS = [
     "id": "private-boat---yacht-trips",
     "title": "Private Boat & Yacht Trips",
     "desc": "Enjoy a private boat or yacht reserved for your group. Discuss your preferred route, duration and activities—such as cruising, swimming or snorkeling—before departure.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hurghada_Marina_for_yachts.jpg",
+    "image": "assets/images/tour-covers/private-boat---yacht-trips.webp",
     "category": "private",
     "href": "tours/private-boat---yacht-trips.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "imageCredit": "1stTam3r"
   },
   {
     "id": "semi-submarine-and-glass-bottom-boat",
