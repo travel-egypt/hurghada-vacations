@@ -88,7 +88,23 @@ jobs:
           def el(parent,tag,text=None,attrs=None):
               e=etree.SubElement(parent,tag,attrib=attrs or {});e.text=text;return e
           def esc(s):return escape(s,quote=True)
+          def seo_title(value,limit=60):
+              value=normalized(value)
+              if len(value)<=limit:return value
+              suffix=" | Atlantis"
+              has_brand=value.endswith(suffix)
+              base=value[:-len(suffix)] if has_brand else value
+              cutoff=limit-len(suffix) if has_brand else limit
+              part=base[:cutoff].rsplit(" ",1)[0].rstrip(" ,.;:—-")
+              return (part or base[:cutoff]).rstrip()+(suffix if has_brand else "")
+          def seo_desc(value,limit=155):
+              value=normalized(value)
+              if len(value)<=limit:return value
+              part=value[:limit].rsplit(" ",1)[0].rstrip(" ,;:—-")
+              return part if part.endswith((".","!","?","؟")) else part+"."
           def metadata(title,desc):
+              title=seo_title(title)
+              desc=seo_desc(desc)
               return f'<title>{esc(title)}</title>\n<meta name="description" content="{esc(desc)}">\n<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n'
           def topic_title(l,i):
               t=TITLES[l][i]
@@ -145,10 +161,21 @@ jobs:
               main_desc=ui[2] if isprice else ui[3]
               desc=TITLES[l][i]+". "+main_desc
               if not isprice:desc=title+". "+main_desc
+              existing_title=""
+              existing_path=rel(l,key)
+              if (ROOT/existing_path).is_file():
+                  previous=parse(existing_path)
+                  previous_title=normalized((previous.xpath("//head/title/text()") or [""])[0])
+                  previous_desc=old_desc(previous)
+                  # Preserve editorial search snippets when they are already concise.
+                  if previous_title and len(previous_title)<=60:existing_title=previous_title
+                  if 70<=len(previous_desc)<=155:desc=previous_desc
+              search_title=existing_title or seo_title(suff(title))
+              desc=seo_desc(desc)
               root=html.Element("html",lang=l,dir="rtl" if l=="ar" else "ltr",attrib={"class":"atl-unified atl-topic"})
               head=el(root,"head");el(head,"meta",attrs={"charset":"utf-8"});el(head,"meta",attrs={"name":"viewport","content":"width=device-width,initial-scale=1"})
-              el(head,"title",suff(title));el(head,"meta",attrs={"name":"description","content":desc})
-              el(head,"meta",attrs={"property":"og:title","content":suff(title)});el(head,"meta",attrs={"property":"og:description","content":desc});el(head,"meta",attrs={"property":"og:url","content":absurl(l,key)})
+              el(head,"title",search_title);el(head,"meta",attrs={"name":"description","content":desc})
+              el(head,"meta",attrs={"property":"og:title","content":search_title});el(head,"meta",attrs={"property":"og:description","content":desc});el(head,"meta",attrs={"property":"og:url","content":absurl(l,key)})
               el(head,"meta",attrs={"name":"atlantis-generated-topic","content":"v1"})
               for href in ["https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap",PREFIX+"css/atlantis-unified.css",PREFIX+"css/atlantis-topics.css"]:
                   el(head,"link",attrs={"rel":"stylesheet","href":href})
