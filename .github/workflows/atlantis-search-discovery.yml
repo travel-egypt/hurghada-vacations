@@ -273,16 +273,20 @@ jobs:
               for j,key in enumerate(CORE_KEYS):
                   p=rel(l,key);d=parse(p);desc=old_desc(d)
                   req(desc,"Missing core description: "+p)
-                  if j in (3,4):desc=CORE[l][j]+". "+UI[l][2 if j==3 else 3]
-                  patch_meta(p,suff(CORE[l][j]),desc)
+                  if j in (3,4) and len(desc)<70:desc=CORE[l][j]+". "+UI[l][2 if j==3 else 3]
+                  current_title=normalized((d.xpath("//head/title/text()") or [""])[0])
+                  title=current_title if 20<=len(current_title)<=60 else suff(CORE[l][j])
+                  patch_meta(p,title,desc)
               for t in db:
                   p=rel(l,t["href"]);d=parse(p);title_name=t["title"] if l=="en" else normalized(d.xpath("//main//h1")[0].text_content())
                   if t["category"]=="courses" and " · " in title_name:title_name=title_name.split(" · ",1)[0]
                   title=suff(title_name+" — "+CORE[l][CATEGORIES[t["category"]]])
+                  current_title=normalized((d.xpath("//head/title/text()") or [""])[0])
+                  if 20<=len(current_title)<=60:title=current_title
                   desc=old_desc(d)
                   req(desc,"Missing existing tour description: "+p)
                   # Keep tour-specific source description, avoiding generic keyword repetition.
-                  if len(desc)<115 and UI[l][17] not in desc:desc=desc.rstrip(".")+". "+UI[l][17]
+                  if len(desc)<70 and UI[l][17] not in desc:desc=desc.rstrip(".")+". "+UI[l][17]
                   patch_meta(p,title,desc)
           write("css/atlantis-topics.css",TOPIC_CSS)
           write("js/atlantis-topic.js",TOPIC_JS)
