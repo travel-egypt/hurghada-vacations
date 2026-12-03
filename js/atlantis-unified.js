@@ -66,3 +66,20 @@ const ATL_SHELL_ROUTES={"all-tours.html":{"en":"all-tours.html","de":"de/all-tou
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ready,{once:true});else ready();
 })();
+
+
+/* Atlantis Analytics — Google Analytics 4 (shared across website languages/pages). */
+;(function () {
+  "use strict";
+  if (window.__ATLANTIS_GA4_LOADED__) return;
+  window.__ATLANTIS_GA4_LOADED__ = true;
+  var measurementId = "G-YDRN4NZWJR";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", measurementId);
+  var analyticsScript = document.createElement("script");
+  analyticsScript.async = true;
+  analyticsScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+  (document.head || document.documentElement).appendChild(analyticsScript);
+})();
