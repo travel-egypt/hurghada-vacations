@@ -27,6 +27,7 @@ const ATL_SHELL_ROUTES={"all-tours.html":{"en":"all-tours.html","de":"de/all-tou
   const waLabels={"en":"Chat on WhatsApp","de":"WhatsApp-Chat","ru":"Чат в WhatsApp","fr":"Chat WhatsApp","pl":"Czat WhatsApp","it":"Chat WhatsApp","es":"Chat por WhatsApp","ar":"تواصل عبر واتساب","cs":"Chat WhatsApp","tr":"WhatsApp sohbeti"};
   const menuLabels={"en":"Menu","de":"Menü","ru":"Меню","fr":"Menu","pl":"Menu","it":"Menu","es":"Menú","ar":"القائمة","cs":"Menu","tr":"Menü"};
   const menu=shell.querySelector(".atl-menu"), quick=shell.querySelector(".atl-quick"), brand=shell.querySelector(".atl-brand-row");
+  if(menu) for (const link of menu.querySelectorAll("a")) { if (link.href.startsWith("https://atlantis-admin.m47199563.workers.dev/")) { link.hidden=true; link.style.setProperty("display","none","important"); } }
   if(menu&&quick&&brand&&!shell.querySelector(".atl-compact-actions")){
     menu.id="atl-customer-menu"; quick.id="atl-customer-tools";
     const row=document.createElement("nav");row.className="atl-compact-actions";row.setAttribute("aria-label",menuLabels[lang]||"Navigation");
