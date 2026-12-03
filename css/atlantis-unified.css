@@ -190,3 +190,22 @@ html[lang=ar] .atl-shell :is(.atl-menu,.atl-quick) a{font-family:Cairo,Manrope,A
 @media(max-width:600px){html.atl-unified .atl-shell .atl-quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}html.atl-unified .atl-shell .atl-menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important}html.atl-unified .atl-shell .atl-menu>a{min-height:44px;font-size:11px;padding:6px 4px}html.atl-unified .atl-shell .atl-menu>a[data-atl-key="siteBook"]{grid-column:span 2}}
 @media(max-width:360px){html.atl-unified .atl-shell .atl-menu{grid-template-columns:repeat(2,minmax(0,1fr))}html.atl-unified .atl-shell .atl-menu>a[data-atl-key="siteBook"]{grid-column:auto}}
 /* ATLANTIS COMPLETE NAV V2 END */
+
+/* Customer-first navigation: keep management access out of the public menu, not removed from the site. */
+.atl-menu>a[data-atl-key="siteDashboard"]{display:none!important}
+.atl-compact-actions{display:none}
+@media(max-width:700px){
+ html.atl-unified .atl-shell.atl-compact-ready{display:flex;flex-direction:column}
+ .atl-shell.atl-compact-ready .atl-brand-row{order:0;gap:7px;padding:8px 12px}
+ .atl-shell.atl-compact-ready .atl-compact-actions{order:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 10px 9px}
+ .atl-shell.atl-compact-ready .atl-compact-actions>*{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #42626d;border-radius:8px;background:#102f3d;color:#eaf0e9;font:650 11px/1.3 Manrope,Arial,sans-serif;text-align:center;padding:6px 3px;overflow-wrap:anywhere;text-decoration:none;cursor:pointer}
+ .atl-shell.atl-compact-ready .atl-compact-actions .atl-mobile-book{background:#dfb35e;color:#092432;border-color:#dfb35e;font-weight:800}
+ .atl-shell.atl-compact-ready .atl-compact-actions .atl-mobile-wa{background:#11683e;color:#fff;border-color:#68ba8c}
+ .atl-shell.atl-compact-ready .atl-compact-actions>*:focus-visible{outline:2px solid #f9d183;outline-offset:2px}
+ .atl-shell.atl-compact-ready .atl-quick{order:2}
+ .atl-shell.atl-compact-ready .atl-menu{order:3}
+ html.atl-unified .atl-shell.atl-compact-ready:not(.atl-nav-open)>.atl-quick,html.atl-unified .atl-shell.atl-compact-ready:not(.atl-nav-open)>.atl-menu{display:none!important}
+ html.atl-unified .atl-shell.atl-compact-ready.atl-nav-open>.atl-quick,html.atl-unified .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important}
+ html.atl-unified .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu>a[data-atl-key="siteBook"]{grid-column:auto}
+}
+@media(max-width:350px){.atl-shell.atl-compact-ready .atl-compact-actions>*{font-size:10px}}

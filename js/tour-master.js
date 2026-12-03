@@ -485,6 +485,8 @@
     );
 
     tile(cover, 0);
+    if (['jeep-desert-safari','luxor-day-trip'].includes(t.id)) add(master,"p","at-gallery-count",({"en":"Illustrative image","de":"Illustration","ru":"Иллюстрация","fr":"Image illustrative","pl":"Ilustracja","it":"Immagine illustrativa","es":"Imagen ilustrativa","ar":"صورة توضيحية","cs":"Ilustrační obrázek","tr":"Temsili görsel"}[lang]||"Illustrative image"));
+
     if (t.imageCredit) {
       const creditLink = add(master, "a", "at-gallery-count", ({"en":"Photo credit","de":"Bildnachweis","ru":"Автор фото","fr":"Crédit photo","pl":"Autor zdjęcia","it":"Crediti foto","es":"Crédito de foto","ar":"حقوق الصورة","cs":"Autor fotografie","tr":"Fotoğraf kredisi"}[lang] || "Photo credit") + ": " + t.imageCredit);
       creditLink.href = new URL("photo-credits.html#" + encodeURIComponent(t.id), root).href;

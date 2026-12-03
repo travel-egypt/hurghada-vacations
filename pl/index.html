@@ -654,6 +654,16 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 @media(prefers-reduced-motion:reduce){header :is(.quick-links,.nav-links) a{transition:none!important}}
 </style>
 <style id="atl-thursday-style">#atl-thursday-teaser{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto 8px;width:min(1160px,calc(100% - 30px));padding:11px 15px;min-height:44px;text-decoration:none;text-align:center;color:#f4eddc!important;background:#103746;border:1px solid #a8894f;border-radius:12px;font-size:clamp(13px,2.5vw,15px);line-height:1.5;font-weight:650}#atl-thursday-teaser strong{color:#dfb35e!important}#atl-thursday-teaser:focus-visible,#atl-thursday-teaser:hover{border-color:#ffd98f;outline-offset:3px}</style>
+<style id="atlantis-conversion-polish">
+.hero .hero-actions{display:flex;flex-wrap:wrap;gap:9px}
+.hero-actions .atl-whatsapp-cta{background:#11683e!important;color:#fff!important;border-color:#68ba8c!important}
+.hero-actions .atl-whatsapp-cta:hover,.hero-actions .atl-whatsapp-cta:focus-visible{background:#168750!important}
+.hero .atl-enquiry-note{font-size:12px!important;line-height:1.55!important;color:#d3e1e2!important;max-width:530px;margin:12px 0 0}
+.cinematic-categories .cat-card>.atl-home-credit,.cinematic-categories .cat-card>.atl-home-illustration{position:absolute;inset-block-start:8px;inset-inline-end:8px;z-index:5;max-width:calc(100% - 16px);padding:4px 7px!important;border-radius:5px;background:#041925d9;color:#f0eee8!important;font:500 10px/1.35 Manrope,Arial,sans-serif!important;text-decoration:none}
+.cinematic-categories .cat-card>.atl-home-credit:focus-visible{outline:2px solid #dfb35e;outline-offset:2px}
+@media(max-width:700px){header .quick-links{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;scrollbar-width:thin;padding-bottom:3px}header .quick-links>a{flex:0 0 auto!important;min-width:104px!important;min-height:40px!important;padding:6px 8px!important}header .quick-links>a::after{display:none}.hero .hero-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px}.hero .hero-actions .main-button{grid-column:1/-1;min-height:46px}.hero .hero-actions a{min-height:44px!important}.hero .atl-enquiry-note{font-size:11px!important;margin-top:10px}}
+@media(max-width:360px){.hero .hero-actions a{font-size:10.5px!important;padding-inline:5px!important}}
+</style>
 </head>
 <body>
 <header><section aria-label="Quick travel tools" class="quick-access"><div class="container quick-inner"><span class="quick-label" data-i18n="quickLabel">Narzędzia podróżne</span><div class="quick-links"><a href="/hurghada-vacations/pl/features/hurghada-live.html"><span aria-hidden="true">◉</span><span data-i18n="tool3Title">Hurghada Live</span><small data-i18n="liveTag">NA ŻYWO</small></a><a href="/hurghada-vacations/pl/hurghada-price-guide.html"><span aria-hidden="true">▤</span> <span data-i18n="quickPrices">Przewodnik cenowy</span></a><a href="/hurghada-vacations/pl/features/pocket-guide.html"><span aria-hidden="true">◎</span><span data-i18n="tool5Title">Pocket Guide</span></a><a data-atl-transfer-quick="1" href="/hurghada-vacations/pl/tours/airport-and-private-transfers.html"><span aria-hidden="true">↔</span><span>Transfery</span></a></div></div></section>
@@ -685,7 +695,7 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 <li><a data-i18n="navTools" href="https://travel-egypt.github.io/hurghada-vacations/pl/index.html#digital-tools">Narzędzia</a></li>
 <li><a data-i18n="navCompanion" href="/hurghada-vacations/pl/atlantis-companion.html">Asystent</a></li>
 <li><a data-i18n="navContact" href="/hurghada-vacations/pl/contact.html">Kontakt</a></li>
-<li><a href="https://atlantis-admin.m47199563.workers.dev/" rel="noopener noreferrer" target="_blank">Panel administracyjny</a></li>
+
 <li><a class="nav-book" data-i18n="navBookNow" href="/hurghada-vacations/pl/booking.html">Rezerwuj</a></li>
 </ul>
 </nav>
@@ -700,8 +710,10 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 <p data-i18n="heroDesc">Wyspy · Snorkeling i nurkowanie · Safari pustynne · Wycieczki po Egipcie</p>
 <div class="hero-actions">
 <a class="main-button" data-i18n="heroCtaPrimary" href="/hurghada-vacations/pl/all-tours.html">Zobacz Wszystkie Wycieczki</a>
-<a class="ghost-button" data-i18n="heroCtaSecondary" href="/hurghada-vacations/pl/atlantis-companion.html">Asystent</a>
+<a class="ghost-button" href="/hurghada-vacations/pl/stories.html">Biblioteka cyfrowa</a>
+<a class="ghost-button atl-whatsapp-cta" href="https://wa.me/201557745501">Czat WhatsApp</a>
 </div>
+<p class="atl-enquiry-note">Wybierz atrakcję, zapytaj o dostępność i potwierdź ostateczną cenę bezpośrednio z nami. Wysłanie zapytania nie wymaga płatności.</p>
 </div>
 </div>
 </section>
@@ -730,7 +742,7 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 <h3 data-i18n="cat1Title">Wyspy Giftun i Wypady Morskie</h3>
 <a class="card-link" data-i18n="cat1Link" href="/hurghada-vacations/pl/tours/mahmya-island.html">Zobacz Rejsy na Wyspy →</a>
 </div>
-<a href="/hurghada-vacations/photo-credits.html#mahmya-island" style="display:block;font-size:.68rem;padding:0 10px 7px;opacity:.8">Autor zdjęcia: Silar</a></article>
+<a href="/hurghada-vacations/photo-credits.html#mahmya-island" style="display:block;font-size:.68rem;padding:0 10px 7px;opacity:.8" class="atl-home-credit">Autor zdjęcia: Silar</a></article>
 <article class="cat-card">
 <img alt="Rafa koralowa i życie morskie Morza Czerwonego" data-i18n-alt="cat2ImgAlt" decoding="async" loading="lazy" src="/hurghada-vacations/assets/images/atlantis-abu-dabbab-480-v1.webp" srcset="/hurghada-vacations/assets/images/atlantis-abu-dabbab-480-v1.webp 480w, /hurghada-vacations/assets/images/atlantis-abu-dabbab-960-v1.webp 960w" sizes="(max-width:700px) 48vw, (max-width:1250px) 32vw, 22vw" width="1365" height="768"/>
 <div class="cat-body">
@@ -744,8 +756,8 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 <h3 data-i18n="newDesert">Przygody na pustyni</h3>
 <a class="card-link" data-i18n="newExplore" href="/hurghada-vacations/pl/tours/quad-bike-safari.html">Odkryj →</a>
 </div>
-</article>
-<article class="cat-card"><img alt="Atlantis Egypt excursions" decoding="async" loading="lazy" src="/hurghada-vacations/assets/images/tour-covers/giza-pyramids.webp" width="960" height="720"/><div class="cat-body"><h3 data-i18n="newEgypt">Wycieczki po Egipcie</h3><a class="card-link" data-i18n="newExplore" href="/hurghada-vacations/pl/all-tours.html">Odkryj →</a></div><a href="/hurghada-vacations/photo-credits.html#giza-pyramids" style="display:block;font-size:.68rem;padding:0 10px 7px;opacity:.8">Autor zdjęcia: CivArmy</a></article><article class="cat-card"><img alt="Hurghada city and marina" decoding="async" loading="lazy" src="/hurghada-vacations/assets/images/tour-covers/hurghada-city-tour.webp" width="960" height="720"/><div class="cat-body"><h3 data-i18n="newCity">Wycieczka po Hurghadzie</h3><a class="card-link" data-i18n="newExplore" href="/hurghada-vacations/pl/hurghada.html">Odkryj →</a></div><a href="/hurghada-vacations/photo-credits.html#hurghada-city-tour" style="display:block;font-size:.68rem;padding:0 10px 7px;opacity:.8">Autor zdjęcia: Szombat78</a></article></div>
+<span class="atl-home-illustration">Ilustracja</span></article>
+<article class="cat-card"><img alt="Atlantis Egypt excursions" decoding="async" loading="lazy" src="/hurghada-vacations/assets/images/tour-covers/giza-pyramids.webp" width="960" height="720"/><div class="cat-body"><h3 data-i18n="newEgypt">Wycieczki po Egipcie</h3><a class="card-link" data-i18n="newExplore" href="/hurghada-vacations/pl/all-tours.html">Odkryj →</a></div><a href="/hurghada-vacations/photo-credits.html#giza-pyramids" style="display:block;font-size:.68rem;padding:0 10px 7px;opacity:.8" class="atl-home-credit">Autor zdjęcia: CivArmy</a></article><article class="cat-card"><img alt="Hurghada city and marina" decoding="async" loading="lazy" src="/hurghada-vacations/assets/images/tour-covers/hurghada-city-tour.webp" width="960" height="720"/><div class="cat-body"><h3 data-i18n="newCity">Wycieczka po Hurghadzie</h3><a class="card-link" data-i18n="newExplore" href="/hurghada-vacations/pl/hurghada.html">Odkryj →</a></div><a href="/hurghada-vacations/photo-credits.html#hurghada-city-tour" style="display:block;font-size:.68rem;padding:0 10px 7px;opacity:.8" class="atl-home-credit">Autor zdjęcia: Szombat78</a></article></div>
 </div>
 </section>
 <section class="section section-alt" id="digital-tools">

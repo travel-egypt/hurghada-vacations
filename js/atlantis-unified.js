@@ -21,6 +21,28 @@ const ATL_SHELL_ROUTES={"all-tours.html":{"en":"all-tours.html","de":"de/all-tou
     slot.appendChild(control);
    }
   }
+  // Compact, accessible customer navigation on phone-sized screens. No-JS pages keep the full navigation.
+  const lang=langCodes.includes(document.documentElement.lang)?document.documentElement.lang:"en";
+  const labels=ATL_SHELL_UI[lang]||ATL_SHELL_UI.en;
+  const waLabels={"en":"Chat on WhatsApp","de":"WhatsApp-Chat","ru":"Чат в WhatsApp","fr":"Chat WhatsApp","pl":"Czat WhatsApp","it":"Chat WhatsApp","es":"Chat por WhatsApp","ar":"تواصل عبر واتساب","cs":"Chat WhatsApp","tr":"WhatsApp sohbeti"};
+  const menuLabels={"en":"Menu","de":"Menü","ru":"Меню","fr":"Menu","pl":"Menu","it":"Menu","es":"Menú","ar":"القائمة","cs":"Menu","tr":"Menü"};
+  const menu=shell.querySelector(".atl-menu"), quick=shell.querySelector(".atl-quick"), brand=shell.querySelector(".atl-brand-row");
+  if(menu&&quick&&brand&&!shell.querySelector(".atl-compact-actions")){
+    menu.id="atl-customer-menu"; quick.id="atl-customer-tools";
+    const row=document.createElement("nav");row.className="atl-compact-actions";row.setAttribute("aria-label",menuLabels[lang]||"Navigation");
+    function action(text,url,cls){const a=document.createElement("a");a.textContent=text;a.href=url;if(cls)a.className=cls;row.appendChild(a);return a;}
+    const suffix=lang==="en"?"":lang+"/";
+    action(labels.siteTours,prefix+suffix+"all-tours.html","");
+    action(labels.siteBook,prefix+suffix+"booking.html","atl-mobile-book");
+    action("WhatsApp","https://wa.me/201557745501","atl-mobile-wa").setAttribute("aria-label",waLabels[lang]||"Chat on WhatsApp");
+    const toggle=document.createElement("button");toggle.type="button";toggle.className="atl-menu-toggle";toggle.textContent="☰ "+(menuLabels[lang]||"Menu");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-controls",menu.id+" "+quick.id);row.appendChild(toggle);
+    const setOpen=open=>{shell.classList.toggle("atl-nav-open",open);toggle.setAttribute("aria-expanded",String(open));toggle.textContent=(open?"× ":"☰ ")+(menuLabels[lang]||"Menu");};
+    toggle.addEventListener("click",()=>setOpen(toggle.getAttribute("aria-expanded")!=="true"));
+    shell.addEventListener("keydown",e=>{if(e.key==="Escape"&&toggle.getAttribute("aria-expanded")==="true"){setOpen(false);toggle.focus();}});
+    menu.addEventListener("click",e=>{if(e.target.closest("a"))setOpen(false);});
+    quick.addEventListener("click",e=>{if(e.target.closest("a"))setOpen(false);});
+    brand.insertAdjacentElement("afterend",row);shell.classList.add("atl-compact-ready");
+  }
   if(isTour){
    const lang=langCodes.includes(document.documentElement.lang)?document.documentElement.lang:"en";
    const t=ATL_SHELL_UI[lang]||ATL_SHELL_UI.en;
