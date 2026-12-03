@@ -641,6 +641,12 @@
   }
 
   // =====================================
+  const extraFromStatic = old.querySelector('[data-atl-seo-enrichment="de"]');
+  if (extraFromStatic) {
+    extraFromStatic.remove();
+    left.append(extraFromStatic);
+  }
+
   // PRESERVE ORIGINAL TOUR CONTENT
   // =====================================
 
