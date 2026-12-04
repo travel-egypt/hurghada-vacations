@@ -217,3 +217,49 @@
   analyticsScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
   (document.head || document.documentElement).appendChild(analyticsScript);
 })();
+
+/* Atlantis interaction analytics V1 — intent only; no form values or WhatsApp message content. */
+;(function installAtlantisEvents(window, document, location) {
+  "use strict";
+  if (window.__ATLANTIS_EVENTS_V1__) return;
+  window.__ATLANTIS_EVENTS_V1__ = true;
+  const root = "/hurghada-vacations/";
+  const pagePath = location.pathname;
+  const route = pagePath.startsWith(root) ? pagePath.slice(root.length).replace(/^(?:de|ru|fr|pl|it|es|ar|cs|tr)\//, "") : "";
+  const pageType = /^tours\/[^/]+\.html$/.test(route) ? "tour" : route === "booking.html" ? "booking" : route === "stories.html" ? "stories" : route === "all-tours.html" ? "catalog" : /^(?:index\.html)?$/.test(route) ? "home" : "other";
+  const lang = /^(en|de|ru|fr|pl|it|es|ar|cs|tr)$/.test(document.documentElement.lang) ? document.documentElement.lang : "en";
+  function emit(name) {
+    if (window.navigator && (window.navigator.globalPrivacyControl === true || window.navigator.doNotTrack === "1")) return;
+    if (typeof window.gtag !== "function") return;
+    try { window.gtag("event", name, { atl_page_type: pageType, atl_language: lang, page_location: location.origin + pagePath, transport_type: "beacon" }); } catch (_) {}
+  }
+  function bookingForm(form) {
+    return !!form && (form.id === "bookingForm" || (pageType === "tour" && form.tagName === "FORM"));
+  }
+  const started = new WeakSet();
+  function start(event) {
+    const form = event.target && event.target.form;
+    if (!bookingForm(form) || started.has(form)) return;
+    started.add(form);
+    emit("atl_booking_start");
+  }
+  document.addEventListener("input", start, true);
+  document.addEventListener("change", start, true);
+  document.addEventListener("submit", function (event) {
+    const form = event.target;
+    if (!bookingForm(form) || !form.checkValidity()) return;
+    emit("atl_booking_submit_intent");
+  }, true);
+  document.addEventListener("click", function (event) {
+    const target = event.target;
+    const link = target && typeof target.closest === "function" ? target.closest("a[href]") : null;
+    if (!link) return;
+    // HTMLAnchorElement exposes the resolved URL without reading or sending message text.
+    if (link.protocol === "whatsapp:" || (link.protocol === "https:" && /^(?:wa\.me|(?:api|web)\.whatsapp\.com)$/.test(link.hostname))) { emit("atl_whatsapp_click"); return; }
+    if (link.origin !== location.origin || !link.pathname.startsWith(root)) return;
+    const dest = link.pathname.slice(root.length).replace(/^(?:de|ru|fr|pl|it|es|ar|cs|tr)\//, "");
+    if (dest === "booking.html" && pageType !== "booking") emit("atl_booking_open");
+    else if (/^tours\/[^/]+\.html$/.test(dest)) emit("atl_tour_open");
+    else if (dest === "stories.html" && pageType !== "stories") emit("atl_story_open");
+  }, true);
+})(window, document, location);
