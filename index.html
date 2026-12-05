@@ -685,6 +685,33 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 #atlantis-red-sea-film .film-link:hover,#atlantis-red-sea-film .film-link:focus-visible{color:#83dce7}
 @media(max-width:600px){#atlantis-red-sea-film .film-frame{border-radius:12px}#atlantis-red-sea-film .film-foot{margin-top:10px}}
 </style>
+<!-- ATLANTIS_CINEMA_PREVIEW_BEGIN -->
+<script>if(new URLSearchParams(location.search).get("cinema")==="1")document.documentElement.classList.add("atl-cinema-preview");</script>
+<style id="atlantis-cinema-preview">
+html.atl-cinema-preview .hero{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;padding:0!important;min-height:max(450px,calc(100vh - var(--atl-preview-header,180px)))!important;min-height:max(450px,calc(100svh - var(--atl-preview-header,180px)))!important}
+html.atl-cinema-preview .hero::before{inset:0!important;height:100%!important;background-size:cover!important;background-position:center!important}
+html.atl-cinema-preview .hero::after{inset:0!important;height:100%!important;z-index:0!important;background:linear-gradient(90deg,rgba(1,16,26,.83),rgba(1,19,29,.58) 35%,rgba(1,19,29,.10) 79%),linear-gradient(0deg,rgba(2,21,30,.55),transparent 45%)!important;pointer-events:none}
+html.atl-cinema-preview .hero>.container{position:relative;z-index:1;width:90%}
+html.atl-cinema-preview .hero-content{max-width:645px;padding:66px 0 58px}
+html.atl-cinema-preview .hero h1{font-size:clamp(3rem,6vw,5.7rem)!important;font-style:normal;text-shadow:0 2px 20px #00171daa}
+html.atl-cinema-preview .hero p{text-shadow:0 1px 4px #00151b}
+html.atl-cinema-preview .hero .atl-cinema-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s ease}
+html.atl-cinema-preview .hero .atl-cinema-video.is-visible{opacity:1}
+html.atl-cinema-preview .atl-cinema-control{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 14px;min-height:44px;background:#042332b8;color:#fff9e9;border:1px solid #e0d3b99c;border-radius:30px;font-size:12px;cursor:pointer}
+html.atl-cinema-preview .atl-cinema-control:hover{background:#103d4d}
+html.atl-cinema-preview[dir=rtl] .hero::after{background:linear-gradient(270deg,rgba(1,16,26,.83),rgba(1,19,29,.58) 35%,rgba(1,19,29,.10) 79%),linear-gradient(0deg,rgba(2,21,30,.55),transparent 45%)!important}
+@media(max-width:700px){
+ html.atl-cinema-preview .hero{align-items:flex-end;min-height:max(380px,calc(100vh - var(--atl-preview-header,145px)))!important;min-height:max(380px,calc(100svh - var(--atl-preview-header,145px)))!important}
+ html.atl-cinema-preview .hero::after,html.atl-cinema-preview[dir=rtl] .hero::after{background:linear-gradient(0deg,rgba(2,20,30,.96) 0%,rgba(2,20,30,.78) 37%,rgba(2,20,30,.13) 80%)!important}
+ html.atl-cinema-preview .hero>.container{width:calc(100% - 32px)}
+ html.atl-cinema-preview .hero-content{padding:55px 0 23px;max-width:none}
+ html.atl-cinema-preview .hero h1{font-size:clamp(2.45rem,9vw,4rem)!important;line-height:1.05!important}
+ html.atl-cinema-preview .hero p{color:#e1e8e7!important}
+ html.atl-cinema-preview .atl-cinema-control{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){html.atl-cinema-preview .hero .atl-cinema-video{transition:none!important}}
+</style>
+<!-- ATLANTIS_CINEMA_PREVIEW_END -->
 </head>
 <body>
 <header><section aria-label="Quick travel tools" class="quick-access"><div class="container quick-inner"><span class="quick-label" data-i18n="quickLabel">YOUR TRAVEL ESSENTIALS</span><div class="quick-links"><a href="features/hurghada-live.html"><span aria-hidden="true">◉</span><span data-i18n="tool3Title">Hurghada Live</span><small data-i18n="liveTag">LIVE</small></a><a href="hurghada-price-guide.html"><span aria-hidden="true">▤</span> <span data-i18n="quickPrices">Price Guide</span></a><a href="features/pocket-guide.html"><span aria-hidden="true">◎</span><span data-i18n="tool5Title">Pocket Guide</span></a><a data-atl-transfer-quick="1" href="/hurghada-vacations/tours/airport-and-private-transfers.html"><span aria-hidden="true">↔</span><span>Transfers</span></a></div></div></section>
@@ -739,6 +766,44 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 </div>
 </div>
 </section>
+<!-- ATLANTIS_CINEMA_PREVIEW_RUNTIME_BEGIN -->
+<script>
+(function(){
+  if(!document.documentElement.classList.contains("atl-cinema-preview"))return;
+  const hero=document.querySelector(".hero"),copy=hero&&hero.querySelector(".hero-content"),header=document.querySelector("body>header");
+  if(!hero||!copy||!header)return;
+  function measure(){hero.style.setProperty("--atl-preview-header",Math.ceil(header.getBoundingClientRect().height)+"px")}
+  measure();if("ResizeObserver" in window)new ResizeObserver(measure).observe(header);
+  else window.addEventListener("resize",measure,{passive:true});
+  const video=document.createElement("video");video.className="atl-cinema-video";video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.preload="none";
+  video.setAttribute("muted","");video.setAttribute("playsinline","");video.setAttribute("aria-hidden","true");video.tabIndex=-1;
+  hero.prepend(video);
+  const btn=document.createElement("button");btn.type="button";btn.className="atl-cinema-control";btn.textContent="▶  Play background film";copy.appendChild(btn);
+  const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const network=navigator.connection;
+  let requested=false,visible=true,userPaused=false,started=false,failed=false;
+  function label(){btn.textContent=video.paused?"▶  Play background film":"Ⅱ  Pause background film"}
+  function pause(){video.pause();label()}
+  function start(){
+    if(failed||!visible||document.hidden)return;
+    if(!requested){
+      requested=true;
+      video.src="/hurghada-vacations/assets/videos/atlantis-red-sea-in-motion-2026-12-04.mp4";
+    }
+    const p=video.play();if(p&&p.catch)p.catch(()=>{label()});
+  }
+  video.addEventListener("playing",()=>{started=true;video.classList.add("is-visible");label()});
+  video.addEventListener("pause",label);
+  video.addEventListener("error",()=>{failed=true;video.classList.remove("is-visible");btn.textContent="Film unavailable · static image shown";btn.disabled=true});
+  btn.addEventListener("click",()=>{if(video.paused){userPaused=false;start()}else{userPaused=true;pause()}});
+  if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)pause();else if(started&&!userPaused&&!motion.matches&&!document.hidden)start()},{threshold:0.05}).observe(hero);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else if(started&&visible&&!userPaused&&!motion.matches)start()});
+  if(motion.addEventListener)motion.addEventListener("change",e=>{if(e.matches)pause()});
+  function autoPlay(){if(!userPaused&&!motion.matches&&navigator.onLine!==false&&!(network&&(network.saveData||/^(slow-2g|2g|3g)$/.test(network.effectiveType))))start()}
+  if(document.readyState==="complete")setTimeout(autoPlay,500);else window.addEventListener("load",()=>setTimeout(autoPlay,500),{once:true});
+})();
+</script>
+<!-- ATLANTIS_CINEMA_PREVIEW_RUNTIME_END -->
 <section aria-labelledby="atl-ai-title" hidden="" id="atl-ai"><div class="container ai-shell"><div><button aria-label="Close Atlantis Assistant" id="atl-ai-close" type="button">×</button><div class="ai-kicker">ATLANTIS ASSISTANT</div><h2 data-ai="title" id="atl-ai-title">Ask anything. Explore more.</h2><p data-ai="intro">Your intelligent companion for Egypt, travel and everyday questions. Eight languages, no account required.</p><div class="ai-chips"><button data-ai="q1" data-question="" type="button">Best island for families?</button><button data-ai="q2" data-question="" type="button">Plan a day in Hurghada</button><button data-ai="q3" data-question="" type="button">Tell me about ancient Egypt</button></div><p class="ai-privacy" data-ai="privacy">AI can make mistakes. Messages are processed by Supabase and Groq; Cloudflare verifies requests. Do not share sensitive information. Daily limits apply.</p></div><div class="ai-chat"><div class="ai-top"><strong>Atlantis Intelligence</strong><button data-ai="clear" id="atl-ai-clear" type="button">New chat</button></div><div aria-live="polite" id="atl-ai-log" role="log"></div><form id="atl-ai-form"><textarea aria-label="Ask Atlantis Intelligence" id="atl-ai-input" maxlength="2000" placeholder="Ask anything..." required="" rows="2"></textarea><button data-ai="send" id="atl-ai-send" type="submit">Send</button></form><div id="atl-ai-verification"></div><div id="atl-ai-status" role="status"></div></div></div></section><button aria-controls="atl-ai" aria-expanded="false" data-ai="float" id="atl-ai-float" type="button">✦ Ask Atlantis AI</button>
 <section aria-label="Travel highlights" class="benefits"><div class="container benefits-inner"><span>⌖   <b data-i18n="benefit1">Hotel pickup options</b></span><span>♧   <b data-i18n="benefit2">Boat &amp; island trips</b></span><span>◈   <b data-i18n="benefit3">Clear trip inclusions</b></span><span>◉   <b data-i18n="benefit4">Snorkeling adventures</b></span><span>◇   <b data-i18n="benefit5">Local booking support</b></span></div></section>
 <!-- ATLANTIS_HOME_TRANSFER_BEGIN -->
