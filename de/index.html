@@ -685,6 +685,20 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 #atlantis-red-sea-film .film-link:hover,#atlantis-red-sea-film .film-link:focus-visible{color:#83dce7}
 @media(max-width:600px){#atlantis-red-sea-film .film-frame{border-radius:12px}#atlantis-red-sea-film .film-foot{margin-top:10px}}
 </style>
+<style id="atlantis-stories-hero-style">
+.hero.atl-stories-hero>.container{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:clamp(24px,4vw,54px);align-items:center}
+.hero.atl-stories-hero .atl-hero-episode{min-width:0;max-width:550px;margin:32px 0;padding:14px 16px 12px;border:1px solid rgba(179,225,230,.30);border-radius:16px;background:rgba(3,24,36,.93);box-shadow:0 16px 40px #00121e50}
+.atl-hero-episode .atl-ep-kicker{font:600 10px/1.3 Lato,sans-serif;letter-spacing:.12em;color:#e3bd77;margin-bottom:6px}
+.hero .atl-hero-episode h2{font-family:"Playfair Display",serif;font-size:clamp(17px,1.85vw,24px);line-height:1.25;font-weight:500;color:#f5efe5;margin:0 0 10px}
+.hero .atl-hero-episode p{font-size:12px!important;line-height:1.45;color:#d8e5e7;margin:8px 0 10px}
+.atl-hero-episode .film-frame{aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#041a29;border:1px solid #669ba45c}
+.atl-hero-episode video{display:block;width:100%;height:100%;object-fit:contain;background:#041a29}
+.atl-hero-episode .film-foot{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap;font-size:11px;color:#d3e1e4}
+.atl-hero-episode .film-link{color:#e7c78e;text-decoration:none;border-bottom:1px solid currentColor;padding:3px 0}
+.atl-hero-episode .film-link:hover,.atl-hero-episode .film-link:focus-visible{color:#fff}
+@media(max-width:860px){.hero.atl-stories-hero>.container{display:block}.hero.atl-stories-hero .atl-hero-episode{max-width:640px;margin:0 auto 24px}.hero.atl-stories-hero .hero-content{padding-bottom:24px}}
+@media(max-width:700px){.hero.atl-stories-hero .atl-hero-episode{padding:12px;margin:0 0 20px;border-radius:12px}.hero.atl-stories-hero .hero-content{padding-bottom:16px}.hero .atl-hero-episode h2{font-size:18px}}
+</style>
 </head>
 <body>
 <header><section aria-label="Quick travel tools" class="quick-access"><div class="container quick-inner"><span class="quick-label" data-i18n="quickLabel">Ihre Reisehelfer</span><div class="quick-links"><a href="/hurghada-vacations/de/features/hurghada-live.html"><span aria-hidden="true">◉</span><span data-i18n="tool3Title">Hurghada Live</span><small data-i18n="liveTag">LIVE</small></a><a href="/hurghada-vacations/de/hurghada-price-guide.html"><span aria-hidden="true">▤</span> <span data-i18n="quickPrices">Preisführer</span></a><a href="/hurghada-vacations/de/features/pocket-guide.html"><span aria-hidden="true">◎</span><span data-i18n="tool5Title">Pocket Guide</span></a><a data-atl-transfer-quick="1" href="/hurghada-vacations/de/tours/airport-and-private-transfers.html"><span aria-hidden="true">↔</span><span>Transfers</span></a></div></div></section>
@@ -723,7 +737,7 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 <a id="atl-thursday-teaser" href="/hurghada-vacations/de/stories.html"><strong>Chroniken des Roten Meeres</strong><span>Jeden Donnerstag eine neue Geschichte</span><span aria-hidden="true">↗</span></a>
 
 </header>
-<section class="hero">
+<section class="hero atl-stories-hero">
 <div class="container">
 <div class="hero-content">
 <div class="eyebrow" data-i18n="heroEyebrow">ENTDECKEN · SCHNORCHELN · ENTSPANNEN</div>
@@ -736,6 +750,19 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 </div>
 <p class="atl-enquiry-note">Wählen Sie Ihr Erlebnis, fragen Sie nach Verfügbarkeit und bestätigen Sie den Endpreis direkt mit uns. Für die Anfrage ist keine Zahlung nötig.</p>
 </div>
+
+<!-- ATLANTIS_STORIES_EP01_BEGIN -->
+<div class="atl-hero-episode" id="atlantis-stories-ep01" aria-labelledby="atl-episode-01">
+<h2 id="atl-episode-01">Atlantis Stories · Folge 01 — Ein Tag am Roten Meer</h2>
+
+<div class="film-frame"><video controls playsinline preload="none" width="1280" height="720" poster="/hurghada-vacations/assets/images/atlantis-stories-ep01-2026-12-06.webp" aria-labelledby="atl-episode-01">
+<source src="/hurghada-vacations/assets/videos/atlantis-stories-ep01-2026-12-06.mp4" type="video/mp4"/>
+<a href="/hurghada-vacations/assets/videos/atlantis-stories-ep01-2026-12-06.mp4">Folge 1 ansehen (28 Sekunden)</a>
+</video></div>
+<p>Vom ersten Licht über Hurghada bis zum farbenfrohen Leben unter den Wellen – eine filmische Reise durch das Rote Meer.</p>
+<div class="film-foot"><span class="film-runtime">00:28 · HD</span><a class="film-link" href="/hurghada-vacations/de/all-tours.html">Unsere Ausflüge entdecken</a></div>
+</div>
+<!-- ATLANTIS_STORIES_EP01_END -->
 </div>
 </section>
 <section aria-labelledby="atl-ai-title" hidden="" id="atl-ai"><div class="container ai-shell"><div><button aria-label="Close Atlantis Assistant" id="atl-ai-close" type="button">×</button><div class="ai-kicker">ATLANTIS ASSISTANT</div><h2 data-ai="title" id="atl-ai-title">Frag alles. Entdecke mehr.</h2><p data-ai="intro">Dein intelligenter Begleiter für Ägypten, Reisen und Alltagsfragen. Acht Sprachen, ohne Konto.</p><div class="ai-chips"><button data-ai="q1" data-question="" type="button">Beste Insel für Familien?</button><button data-ai="q2" data-question="" type="button">Plane einen Tag in Hurghada</button><button data-ai="q3" data-question="" type="button">Erzähl mir vom alten Ägypten</button></div><p class="ai-privacy" data-ai="privacy">KI kann Fehler machen. Supabase und Groq verarbeiten Nachrichten; Cloudflare prüft Anfragen. Keine sensiblen Daten teilen. Tageslimits gelten.</p></div><div class="ai-chat"><div class="ai-top"><strong>Atlantis Intelligence</strong><button data-ai="clear" id="atl-ai-clear" type="button">Neuer Chat</button></div><div aria-live="polite" id="atl-ai-log" role="log"></div><form id="atl-ai-form"><textarea aria-label="Ask Atlantis Intelligence" id="atl-ai-input" maxlength="2000" placeholder="Ask anything..." required="" rows="2"></textarea><button data-ai="send" id="atl-ai-send" type="submit">Senden</button></form><div id="atl-ai-verification"></div><div id="atl-ai-status" role="status"></div></div></div></section><button aria-controls="atl-ai" aria-expanded="false" data-ai="float" id="atl-ai-float" type="button">✦ Atlantis KI fragen</button>
