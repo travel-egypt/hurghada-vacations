@@ -29,14 +29,14 @@
 <p>Les montants présentés ici servent de référence pour votre demande. Ils ne constituent ni une réservation confirmée ni une promesse de réduction. Les dates, le nombre de participants, la catégorie des billets, les prestations incluses et la disponibilité peuvent modifier le tarif final. Demandez toujours une confirmation écrite avant d'organiser votre journée.</p>
 <p>Pour obtenir une proposition adaptée, indiquez les excursions qui vous intéressent, les dates souhaitées, le nombre d'adultes et d'enfants et le nom de votre hôtel. Notre équipe pourra vérifier les possibilités et préciser les conditions applicables. Vous pouvez également consulter <a href="/fr/all-tours.html">toutes nos excursions à Hurghada</a> pour choisir les activités à combiner.</p>
 </section>
-<label for="guests">Nombre de personnes</label><select id="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option></select><p><small>Prix par personne si applicable. Confirmez les remises et la disponibilité avant réservation.</small></p><div id="offers" class="offers"></div><p><a href="/fr/price-list.html">Voir la liste des prix →</a></p></main><script src="js/tours-data.js"></script><script src="/js/atlantis-catalog-locales.js"></script><script>const ATL_PACKAGES=[["p1",["tours/hula-hula-island.html","tours/eden-island.html"]],["p2",["tours/orange-bay.html","tours/hula-hula-island.html"]],["p3",["tours/orange-bay.html","tours/eden-island.html"]],["p4",["tours/hula-hula-island.html","tours/quad-bike-safari.html"]],["p5",["tours/abu-dabbab-bay.html","tours/orange-bay.html"]],["p6",["tours/orange-bay.html","tours/hula-hula-island.html","tours/quad-bike-safari.html"]],["p7",["tours/orange-bay.html","tours/hula-hula-island.html","tours/eden-island.html"]],["p8",["tours/aswan-trip.html","tours/hurghada-city-tour.html"]]];
+<label for="guests">Nombre de personnes</label><select id="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option></select><p><small>Prix par personne si applicable. Confirmez les remises et la disponibilité avant réservation.</small></p><div id="offers" class="offers"></div><p><a href="/fr/price-list.html">Voir la liste des prix →</a></p></main><script src="/js/tour-pricing-ui.js"></script><script src="js/tours-data.js"></script><script src="/js/atlantis-catalog-locales.js"></script><script>const ATL_PACKAGES=[["p1",["tours/hula-hula-island.html","tours/eden-island.html"]],["p2",["tours/orange-bay.html","tours/hula-hula-island.html"]],["p3",["tours/orange-bay.html","tours/eden-island.html"]],["p4",["tours/hula-hula-island.html","tours/quad-bike-safari.html"]],["p5",["tours/abu-dabbab-bay.html","tours/orange-bay.html"]],["p6",["tours/orange-bay.html","tours/hula-hula-island.html","tours/quad-bike-safari.html"]],["p7",["tours/orange-bay.html","tours/hula-hula-island.html","tours/eden-island.html"]],["p8",["tours/aswan-trip.html","tours/hurghada-city-tour.html"]]];
 const ATL_OFFER_UI={"from": "À partir de", "standard": "total standard", "request": "Prix du forfait sur demande", "discount": "Demandez votre remise groupée", "enquire": "Demander cette offre", "p1": "Deux escapades insulaires", "p2": "Duo d’îles", "p3": "Découverte des îles", "p4": "Mer et désert", "p5": "Tortues et îles", "p6": "Trilogie Atlantis", "p7": "Collection d’îles", "p8": "Égypte ancienne", "noPrice": "Prix sur demande"};
 const ATL_OFFER_LANG="fr";
 (() => {
 const byHref=new Map((window.ATLANTIS_TOURS||[]).map(t=>[t.href,t]));
 const T=ATL_OFFER_UI,root=document.getElementById("offers"),guests=document.getElementById("guests");
 const label=t=>window.ATLANTIS_TOUR_LOCALES?.[ATL_OFFER_LANG]?.[t.id]?.[0]||t.title;
-const price=t=>typeof t.price==="number"?((t.fromPrice||t.from)?T.from+" ":"")+"€"+t.price:T.noPrice;
+const price=t=>window.ATLANTIS_PRICE?.summary(t,ATL_OFFER_LANG)||(Number.isFinite(t.price)?"€"+t.price:T.noPrice);
 function element(tag,txt,cls){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
 function render(){
  root.replaceChildren();
@@ -46,10 +46,10 @@ function render(){
   const title=T[key],article=element("article",null,"offer"),left=element("div"),right=element("div");
   left.append(element("h2",title));
   for(const t of items){const p=element("p"),a=element("a",label(t));a.href="/"+(ATL_OFFER_LANG==="en"?"":ATL_OFFER_LANG+"/")+t.href;p.append(a," · "+price(t));left.append(p);}
-  const fixed=items.every(t=>typeof t.price==="number"&&!t.fromPrice&&!t.from);
+  const fixed=items.every(t=>Number.isFinite(t.price)&&t.priceUnit==="person");
   const n=Math.max(1,Number(guests.value)||1);
   const total=fixed?items.reduce((sum,t)=>sum+t.price,0)*n:null;
-  right.append(element("div",fixed?"€"+total+" · "+T.standard:T.request,"amount"),element("p",T.discount));
+  right.append(element("div",fixed?T.from+" €"+total+" · "+T.standard:T.request,"amount"),element("p",T.discount));
   const a=element("a",T.enquire,"action");a.href="https://wa.me/201557745501?text="+encodeURIComponent("Hello Atlantis, I would like a package quote for "+title+": "+items.map(label).join(" + ")+" for "+n+" guests. Please confirm the discounted total and availability.");
   right.append(a);article.append(left,right);root.append(article);
  }

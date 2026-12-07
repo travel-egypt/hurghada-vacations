@@ -409,39 +409,39 @@ button, .btn, a.button, .book-link, .main-button, .cta-button {
 
 
 
-<option value="Dolphin House Snorkeling">Dolphin House Snorkeling</option>
+<option value="Dolphin House Snorkeling">Dolphin House Snorkeling · Od €35 / za dospělého</option>
 </optgroup>
 
 <optgroup label="Vodní sporty">
 
-<option value="Windsurfing">Windsurfing</option>
+<option value="Windsurfing">Windsurfing · Od €35 / za účastníka</option>
 
-<option value="Banana Boat &amp; Sofa Ride">Banana Boat &amp; Sofa Ride</option>
-<option value="Jet Ski Adventure">Jet Ski Adventure</option>
-<option value="Stand-Up Paddleboarding &amp; Kayaking">Stand-Up Paddleboarding &amp; Kayaking</option>
+<option value="Banana Boat &amp; Sofa Ride">Banana Boat &amp; Sofa Ride · Od €20 / za účastníka</option>
+<option value="Jet Ski Adventure">Jet Ski Adventure · Od €30 / za účastníka</option>
+<option value="Stand-Up Paddleboarding &amp; Kayaking">Stand-Up Paddleboarding &amp; Kayaking · Od €15 / za účastníka</option>
 </optgroup>
 <optgroup label="Poušť a dobrodružství">
 
 
 
 
-<option value="Desert Sunset &amp; Stargazing">Desert Sunset &amp; Stargazing</option>
-<option value="Horse Riding Experience">Horse Riding Experience</option>
+<option value="Desert Sunset &amp; Stargazing">Desert Sunset &amp; Stargazing · Od €40 / za dospělého</option>
+<option value="Horse Riding Experience">Horse Riding Experience · Od €30 / za dospělého</option>
 </optgroup>
 <optgroup label="Město a výlety po Egyptě">
 
-<option value="Hurghada Marina &amp; Waterfront">Hurghada Marina &amp; Waterfront</option>
-<option value="El Dahar Old Town &amp; Local Markets">El Dahar Old Town &amp; Local Markets</option>
-<option value="El Halaqa Fish Market Visit">El Halaqa Fish Market Visit</option>
+<option value="Hurghada Marina &amp; Waterfront">Hurghada Marina &amp; Waterfront · Od €15 / za dospělého</option>
+<option value="El Dahar Old Town &amp; Local Markets">El Dahar Old Town &amp; Local Markets · Od €15 / za dospělého</option>
+<option value="El Halaqa Fish Market Visit">El Halaqa Fish Market Visit · Od €15 / za dospělého</option>
 
 
-<option value="West Bank of Luxor">West Bank of Luxor</option>
+<option value="West Bank of Luxor">West Bank of Luxor · Od €90 / za dospělého</option>
 
 
-<option value="Dendera &amp; Abydos Temples">Dendera &amp; Abydos Temples</option>
+<option value="Dendera &amp; Abydos Temples">Dendera &amp; Abydos Temples · Od €115 / za dospělého</option>
 </optgroup>
 <option value="Other / Help me choose">Jiné / pomozte mi vybrat</option>
-</select>
+</select><div id="atl-book-price" hidden style="margin-top:10px;font-size:.9em"><p id="atl-book-rate" aria-live="polite"></p><label for="atl-book-tier" id="atl-tier-label" hidden>Preferovaná služba</label><select id="atl-book-tier" name="serviceTier" hidden></select><p id="atl-book-vip" hidden style="font-size:.9em"></p><small>Orientační počáteční ceny v EUR. Termín, skupina, oblast vyzvednutí, služby, vstupné či vybavení a dostupnost potvrdíme písemně před rezervací. VIP volitelně dle dostupnosti.</small></div>
 </div>
 <div class="field">
 <label for="date">Preferovaný termín *</label>
@@ -557,7 +557,7 @@ button, .btn, a.button, .book-link, .main-button, .cta-button {
       © <span id="year">2026</span> Atlantis Tours and Experiences. All Rights Reserved.
     </div>
 </footer>
-<script>
+<script src="/js/tour-pricing-ui.js"></script><script src="/js/tours-data.js"></script><script>
     const bookingForm = document.getElementById('bookingForm');
     const dateInput = document.getElementById('date');
     const tourSelect = document.getElementById('tour');
@@ -602,6 +602,19 @@ button, .btn, a.button, .book-link, .main-button, .cta-button {
       this.textContent = isOpen ? '×' : '☰';
     });
 
+
+    const priceApi = window.ATLANTIS_PRICE, priceLang = "cs";
+    const pricePanel = document.getElementById('atl-book-price'), rate = document.getElementById('atl-book-rate'), tier = document.getElementById('atl-book-tier'), tierLabel = document.getElementById('atl-tier-label'), vipNote=document.getElementById('atl-book-vip');
+    function selectedTourPrice() { return priceApi?.bookingGet(tourSelect.selectedOptions[0]?.dataset.atlTour,tourSelect.value); }
+    function syncBookingPrice() {
+      const x=selectedTourPrice(), same=x&&pricePanel.dataset.tour===x.id, previous=tier.value;
+      pricePanel.hidden=!x; if(!x){tier.hidden=tierLabel.hidden=vipNote.hidden=true;return;}
+      pricePanel.dataset.tour=x.id;rate.textContent=priceApi.summary(x,priceLang); if(x.id==='Jet Ski Adventure')rate.textContent+=' · 15 min'; if(x.id==='Windsurfing')rate.textContent+=' · 1 h';
+      const has=!!x.pricing?.vip;tier.hidden=tierLabel.hidden=vipNote.hidden=!has;
+      tier.replaceChildren(new Option(priceApi.word('standard',priceLang),'standard'));
+      if(has){tier.add(new Option(priceApi.word('privateOption',priceLang),'vip'));vipNote.textContent=priceApi.premium(x,priceLang);if(same&&previous==='vip'||params.get('tier')==='vip'&&!same)tier.value='vip';}
+    }
+    tourSelect.addEventListener('change',syncBookingPrice); syncBookingPrice();
     bookingForm.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!bookingForm.reportValidity()) return;
@@ -617,6 +630,8 @@ button, .btn, a.button, .book-link, .main-button, .cta-button {
         'Phone / WhatsApp: ' + value('phone'),
         'Hotel: ' + (value('hotel') || 'Not provided'),
         'Experience: ' + value('tour'),
+        'Estimated starting rate: ' + (priceApi?.summary(selectedTourPrice(),'en')||'On request'),
+        'Service: ' + (selectedTourPrice()?.pricing?.vip && tier.value==='vip' ? priceApi.premium(selectedTourPrice(),'en'):'Standard'),
         'Preferred date: ' + value('date'),
         'Guests: ' + value('people'),
         'Preferred contact: ' + value('contactMethod'),

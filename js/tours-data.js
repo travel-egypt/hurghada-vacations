@@ -23,7 +23,28 @@ window.ATLANTIS_TOURS = [
       "assets/videos/Orange.mp4",
       "assets/videos/orange-bay/13f4d064-d446-44e7-8ee4-6e960a34d10d.mp4"
     ],
-    "coverVideo": ""
+    "coverVideo": "",
+    "price": 30,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 30,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 30,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "premiumBoat",
+        "amount": 20,
+        "unit": "person",
+        "base": 30
+      }
+    }
   },
   {
     "id": "mahmya-island",
@@ -33,7 +54,27 @@ window.ATLANTIS_TOURS = [
     "category": "islands",
     "href": "tours/mahmya-island.html",
     "detail": "Pickup from your hotel to the boat; two snorkeling stops; shuttle boat to the island; lunch on board and unlimited drinks; return to your hotel around 16:00. Order and timing depend on sea conditions.",
-    "imageCredit": "Silar"
+    "imageCredit": "Silar",
+    "price": 85,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 85,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 85,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "privateTransfer",
+        "amount": 15,
+        "unit": "vehicle"
+      }
+    }
   },
   {
     "id": "abu-dabbab-bay",
@@ -42,7 +83,34 @@ window.ATLANTIS_TOURS = [
     "image": "assets/images/AbuDabab.jpeg",
     "category": "snorkeling",
     "href": "tours/abu-dabbab-bay.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 65,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 65,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 65,
+          "unit": "person"
+        },
+        {
+          "key": "twoPersonPrivate",
+          "amount": 120,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "twoPersonPrivate",
+        "amount": 55,
+        "unit": "person",
+        "base": 65,
+        "minimum": 2
+      }
+    }
   },
   {
     "id": "hula-hula-island",
@@ -52,7 +120,27 @@ window.ATLANTIS_TOURS = [
     "category": "islands",
     "href": "tours/hula-hula-island.html",
     "detail": "Pickup from your hotel to the boat; two snorkeling stops; shuttle boat to the island; lunch on board and unlimited drinks; return to your hotel around 16:00. Order and timing depend on sea conditions.",
-    "price": 40
+    "price": 30,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 30,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 30,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "premiumBoat",
+        "amount": 15,
+        "unit": "person",
+        "base": 30
+      }
+    }
   },
   {
     "id": "eden-island",
@@ -62,7 +150,27 @@ window.ATLANTIS_TOURS = [
     "category": "islands",
     "href": "tours/eden-island.html",
     "detail": "Pickup from your hotel to the boat; two snorkeling stops; shuttle boat to the island; lunch on board and unlimited drinks; return to your hotel around 16:00. Order and timing depend on sea conditions.",
-    "price": 40
+    "price": 55,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 55,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 55,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "premiumBoat",
+        "amount": 15,
+        "unit": "person",
+        "base": 55
+      }
+    }
   },
   {
     "id": "paradise-island",
@@ -72,7 +180,28 @@ window.ATLANTIS_TOURS = [
     "category": "islands",
     "href": "tours/paradise-island.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
-    "imageCredit": "Silar"
+    "imageCredit": "Silar",
+    "price": 50,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 50,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 50,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "premiumBoat",
+        "amount": 15,
+        "unit": "person",
+        "base": 50
+      }
+    }
   },
   {
     "id": "quad-bike-safari",
@@ -81,7 +210,28 @@ window.ATLANTIS_TOURS = [
     "image": "https://egyptra.pro/img.php?src=uploads%2Fproducts%2Fimg_0c36e7a70534b2cb.webp&w=740&h=555&crop=1&q=72",
     "category": "desert",
     "href": "tours/quad-bike-safari.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 25,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 25,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 25,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "privateGuide",
+        "amount": 10,
+        "unit": "person",
+        "base": 25
+      }
+    }
   },
   {
     "id": "cairo-day-trip",
@@ -91,7 +241,33 @@ window.ATLANTIS_TOURS = [
     "category": "culture",
     "href": "tours/cairo-day-trip.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
-    "imageCredit": "CivArmy"
+    "imageCredit": "CivArmy",
+    "price": 80,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 80,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "sharedBus",
+          "amount": 80,
+          "unit": "person"
+        },
+        {
+          "key": "twoPersonPrivate",
+          "amount": 155,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "smallGroup",
+        "amount": 20,
+        "unit": "person",
+        "base": 80
+      }
+    }
   },
   {
     "id": "airport-and-private-transfers",
@@ -101,7 +277,22 @@ window.ATLANTIS_TOURS = [
     "category": "transfers",
     "href": "tours/airport-and-private-transfers.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
-    "imageCredit": "M.M. Minderhoud"
+    "imageCredit": "M.M. Minderhoud",
+    "price": 15,
+    "fromPrice": true,
+    "priceUnit": "vehicle",
+    "from": true,
+    "pricing": {
+      "price": 15,
+      "unit": "vehicle",
+      "rows": [
+        {
+          "key": "airportCar",
+          "amount": 15,
+          "unit": "vehicle"
+        }
+      ]
+    }
   },
   {
     "id": "aswan-trip",
@@ -111,7 +302,22 @@ window.ATLANTIS_TOURS = [
     "category": "culture",
     "href": "tours/aswan-trip.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
-    "imageCredit": "Vyacheslav Argenberg"
+    "imageCredit": "Vyacheslav Argenberg",
+    "price": 285,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 285,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "twoDays",
+          "amount": 285,
+          "unit": "person"
+        }
+      ]
+    }
   },
   {
     "id": "bedouin-village-experience",
@@ -120,7 +326,29 @@ window.ATLANTIS_TOURS = [
     "image": "https://egyptra.pro/uploads/products/product_m29803--urghada-edouin-inner-how-with-639_68528fa35cfbd.webp",
     "category": "desert",
     "href": "tours/bedouin-village-experience.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 27,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 27,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 27,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "privateJeep",
+        "amount": 28,
+        "unit": "person",
+        "base": 27,
+        "minimum": 2
+      }
+    }
   },
   {
     "id": "dolphin-watching-boat-trip",
@@ -130,8 +358,28 @@ window.ATLANTIS_TOURS = [
     "category": "sea",
     "href": "tours/dolphin-watching-boat-trip.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
-    "price": 50,
-    "imageCredit": "Ad Meskens"
+    "price": 35,
+    "imageCredit": "Ad Meskens",
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 35,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 35,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "premiumBoat",
+        "amount": 15,
+        "unit": "person",
+        "base": 35
+      }
+    }
   },
   {
     "id": "hurghada-city-tour",
@@ -141,7 +389,29 @@ window.ATLANTIS_TOURS = [
     "category": "city",
     "href": "tours/hurghada-city-tour.html",
     "detail": "Explore El Mina Mosque, the fish garden or aquarium, local bazaars, markets and the port area. Confirm opening hours, admission fees and the final route before booking.",
-    "imageCredit": "Szombat78"
+    "imageCredit": "Szombat78",
+    "price": 15,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 15,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 15,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "privateGuide",
+        "amount": 15,
+        "unit": "person",
+        "base": 15,
+        "minimum": 2
+      }
+    }
   },
   {
     "id": "jeep-desert-safari",
@@ -150,7 +420,29 @@ window.ATLANTIS_TOURS = [
     "image": "assets/images/موكب أتلانتس في جبال الصحراء.png",
     "category": "desert",
     "href": "tours/jeep-desert-safari.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 25,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 25,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 25,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "privateJeep",
+        "amount": 30,
+        "unit": "person",
+        "base": 25,
+        "minimum": 2
+      }
+    }
   },
   {
     "id": "kitesurfing",
@@ -159,7 +451,41 @@ window.ATLANTIS_TOURS = [
     "image": "assets/images/Kitesurfing3.jpeg",
     "category": "water",
     "href": "tours/kitesurfing.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 125,
+    "fromPrice": true,
+    "priceUnit": "session",
+    "from": true,
+    "pricing": {
+      "price": 125,
+      "unit": "session",
+      "rows": [
+        {
+          "key": "kite",
+          "amount": 125,
+          "unit": "session",
+          "n": 3
+        },
+        {
+          "key": "kite",
+          "amount": 220,
+          "unit": "session",
+          "n": 6
+        },
+        {
+          "key": "kite",
+          "amount": 310,
+          "unit": "session",
+          "n": 9
+        },
+        {
+          "key": "kite",
+          "amount": 395,
+          "unit": "session",
+          "n": 12
+        }
+      ]
+    }
   },
   {
     "id": "kitesurfing-and-windsurfing",
@@ -168,7 +494,59 @@ window.ATLANTIS_TOURS = [
     "image": "assets/images/Kitesurfing4.jpeg",
     "category": "water",
     "href": "tours/kitesurfing-and-windsurfing.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 35,
+    "fromPrice": true,
+    "priceUnit": "session",
+    "from": true,
+    "pricing": {
+      "price": 35,
+      "unit": "session",
+      "rows": [
+        {
+          "key": "wind",
+          "amount": 35,
+          "unit": "session",
+          "n": 1
+        },
+        {
+          "key": "wind",
+          "amount": 60,
+          "unit": "session",
+          "n": 2
+        },
+        {
+          "key": "wind",
+          "amount": 155,
+          "unit": "session",
+          "n": 6
+        },
+        {
+          "key": "kite",
+          "amount": 125,
+          "unit": "session",
+          "n": 3
+        },
+        {
+          "key": "kite",
+          "amount": 220,
+          "unit": "session",
+          "n": 6
+        },
+        {
+          "key": "kite",
+          "amount": 310,
+          "unit": "session",
+          "n": 9
+        },
+        {
+          "key": "kite",
+          "amount": 395,
+          "unit": "session",
+          "n": 12
+        }
+      ]
+    }
   },
   {
     "id": "luxor-day-trip",
@@ -177,7 +555,33 @@ window.ATLANTIS_TOURS = [
     "image": "assets/images/معبد الأقصر عند الغروب.png",
     "category": "culture",
     "href": "tours/luxor-day-trip.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 75,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 75,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "sharedBus",
+          "amount": 75,
+          "unit": "person"
+        },
+        {
+          "key": "twoPersonPrivate",
+          "amount": 145,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "smallGroup",
+        "amount": 20,
+        "unit": "person",
+        "base": 75
+      }
+    }
   },
   {
     "id": "magawish-island",
@@ -186,7 +590,28 @@ window.ATLANTIS_TOURS = [
     "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Il%20mare%20d%27Egitto%20-%20panoramio.jpg",
     "category": "islands",
     "href": "tours/magawish-island.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 35,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 35,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 35,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "premiumBoat",
+        "amount": 15,
+        "unit": "person",
+        "base": 35
+      }
+    }
   },
   {
     "id": "parasailing",
@@ -195,7 +620,27 @@ window.ATLANTIS_TOURS = [
     "image": "https://www.redsea-world.pl/wp-content/uploads/2023/05/Parasailing-Hurghada-741x1024.jpg",
     "category": "water",
     "href": "tours/parasailing.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 25,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 25,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 25,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "privateTransfer",
+        "amount": 10,
+        "unit": "vehicle"
+      }
+    }
   },
   {
     "id": "private-boat---yacht-trips",
@@ -205,7 +650,33 @@ window.ATLANTIS_TOURS = [
     "category": "private",
     "href": "tours/private-boat---yacht-trips.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
-    "imageCredit": "1stTam3r"
+    "imageCredit": "1stTam3r",
+    "price": 175,
+    "fromPrice": true,
+    "priceUnit": "boat",
+    "from": true,
+    "pricing": {
+      "price": 175,
+      "unit": "boat",
+      "rows": [
+        {
+          "key": "speedboat",
+          "amount": 175,
+          "unit": "boat"
+        },
+        {
+          "key": "fullBoat",
+          "amount": 300,
+          "unit": "boat"
+        }
+      ],
+      "vip": {
+        "key": "premiumYacht",
+        "amount": 150,
+        "unit": "boat",
+        "base": 300
+      }
+    }
   },
   {
     "id": "semi-submarine-and-glass-bottom-boat",
@@ -214,7 +685,27 @@ window.ATLANTIS_TOURS = [
     "image": "https://sharmhurghadaexcursions.com/images/gallery/18486b8a240fb3ec1506576f1cb035f2.jpg",
     "category": "sea",
     "href": "tours/semi-submarine-and-glass-bottom-boat.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 22,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 22,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 22,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "privateTransfer",
+        "amount": 10,
+        "unit": "vehicle"
+      }
+    }
   },
   {
     "id": "spider-buggy-safari",
@@ -223,7 +714,27 @@ window.ATLANTIS_TOURS = [
     "image": "https://www.moment-tour.com/photos/excursions/spider-car-hurghada_lg.jpg",
     "category": "desert",
     "href": "tours/spider-buggy-safari.html",
-    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking."
+    "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
+    "price": 45,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 45,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 45,
+          "unit": "person"
+        },
+        {
+          "key": "privateBuggy",
+          "amount": 110,
+          "unit": "vehicle"
+        }
+      ]
+    }
   },
   {
     "id": "bubble-maker",
@@ -233,9 +744,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/bubble-maker.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 95,
-    "fromPrice": false,
-    "from": false
+    "price": 85,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 85,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 85,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "discover-scuba",
@@ -246,8 +770,21 @@ window.ATLANTIS_TOURS = [
     "href": "tours/discover-scuba.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
     "price": 120,
-    "fromPrice": false,
-    "from": false
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 120,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 120,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "scuba-diver",
@@ -257,9 +794,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/scuba-diver.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 235,
-    "fromPrice": false,
-    "from": false
+    "price": 315,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 315,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 315,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "open-water-referral",
@@ -269,9 +819,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/open-water-referral.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 235,
-    "fromPrice": false,
-    "from": false
+    "price": 280,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 280,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 280,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "open-water",
@@ -281,9 +844,28 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/open-water.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 375,
-    "fromPrice": false,
-    "from": false
+    "price": 420,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 420,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 420,
+          "unit": "course"
+        }
+      ],
+      "vip": {
+        "key": "privateInstructor",
+        "amount": 60,
+        "unit": "course",
+        "base": 420
+      },
+      "note": "coursesNote"
+    }
   },
   {
     "id": "open-water-upgrade",
@@ -293,9 +875,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/open-water-upgrade.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 235,
-    "fromPrice": false,
-    "from": false
+    "price": 330,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 330,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 330,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "adventure-diver",
@@ -305,9 +900,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/adventure-diver.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 175,
-    "fromPrice": false,
-    "from": false
+    "price": 265,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 265,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 265,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "advanced-open-water",
@@ -317,9 +925,28 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/advanced-open-water.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 215,
-    "fromPrice": false,
-    "from": false
+    "price": 320,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 320,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 320,
+          "unit": "course"
+        }
+      ],
+      "vip": {
+        "key": "privateInstructor",
+        "amount": 40,
+        "unit": "course",
+        "base": 320
+      },
+      "note": "coursesNote"
+    }
   },
   {
     "id": "emergency-first-response",
@@ -329,9 +956,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/emergency-first-response.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 120,
-    "fromPrice": false,
-    "from": false
+    "price": 160,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 160,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 160,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "rescue-diver",
@@ -341,9 +981,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/rescue-diver.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 370,
-    "fromPrice": false,
-    "from": false
+    "price": 400,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 400,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 400,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "divemaster",
@@ -353,9 +1006,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/divemaster.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 650,
-    "fromPrice": false,
-    "from": false
+    "price": 900,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 900,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 900,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "nitrox",
@@ -365,9 +1031,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/nitrox.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 120,
-    "fromPrice": false,
-    "from": false
+    "price": 180,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 180,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 180,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "drift-diver",
@@ -377,9 +1056,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/drift-diver.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 175,
-    "fromPrice": false,
-    "from": false
+    "price": 250,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 250,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 250,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "buoyancy",
@@ -389,9 +1081,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/buoyancy.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 175,
-    "fromPrice": false,
-    "from": false
+    "price": 230,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 230,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 230,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "deep-diver",
@@ -401,9 +1106,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/deep-diver.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 230,
-    "fromPrice": false,
-    "from": false
+    "price": 290,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 290,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 290,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "night-diver",
@@ -413,9 +1131,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/night-diver.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 230,
-    "fromPrice": false,
-    "from": false
+    "price": 270,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 270,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 270,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "wreck-diver",
@@ -425,9 +1156,22 @@ window.ATLANTIS_TOURS = [
     "category": "courses",
     "href": "tours/wreck-diver.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 230,
-    "fromPrice": false,
-    "from": false
+    "price": 290,
+    "fromPrice": true,
+    "from": true,
+    "priceUnit": "course",
+    "pricing": {
+      "price": 290,
+      "unit": "course",
+      "rows": [
+        {
+          "key": "courseTotal",
+          "amount": 290,
+          "unit": "course"
+        }
+      ],
+      "note": "coursesNote"
+    }
   },
   {
     "id": "daily-diving",
@@ -437,9 +1181,68 @@ window.ATLANTIS_TOURS = [
     "category": "diving",
     "href": "tours/daily-diving.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 70,
+    "price": 60,
     "fromPrice": true,
-    "from": true
+    "from": true,
+    "priceUnit": "person",
+    "pricing": {
+      "price": 60,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "dayDives",
+          "amount": 60,
+          "unit": "person",
+          "n": 1,
+          "d": 2
+        },
+        {
+          "key": "dayDives",
+          "amount": 115,
+          "unit": "person",
+          "n": 2,
+          "d": 4
+        },
+        {
+          "key": "dayDives",
+          "amount": 165,
+          "unit": "person",
+          "n": 3,
+          "d": 6
+        },
+        {
+          "key": "dayDives",
+          "amount": 250,
+          "unit": "person",
+          "n": 5,
+          "d": 10
+        },
+        {
+          "key": "dayDives",
+          "amount": 340,
+          "unit": "person",
+          "n": 7,
+          "d": 14
+        },
+        {
+          "key": "dayDives",
+          "amount": 470,
+          "unit": "person",
+          "n": 10,
+          "d": 20
+        },
+        {
+          "key": "rental",
+          "amount": 20,
+          "unit": "day"
+        }
+      ],
+      "vip": {
+        "key": "privateGuide",
+        "amount": 60,
+        "unit": "guideDay"
+      }
+    }
   },
   {
     "id": "intro-diving",
@@ -449,9 +1252,26 @@ window.ATLANTIS_TOURS = [
     "category": "diving",
     "href": "tours/intro-diving.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 60,
+    "price": 50,
     "fromPrice": true,
-    "from": true
+    "from": true,
+    "priceUnit": "person",
+    "pricing": {
+      "price": 50,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "oneDive",
+          "amount": 50,
+          "unit": "person"
+        },
+        {
+          "key": "twoDives",
+          "amount": 65,
+          "unit": "person"
+        }
+      ]
+    }
   },
   {
     "id": "wreck-trips",
@@ -461,9 +1281,36 @@ window.ATLANTIS_TOURS = [
     "category": "diving",
     "href": "tours/wreck-trips.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 120,
+    "price": 125,
     "fromPrice": true,
-    "from": true
+    "from": true,
+    "priceUnit": "person",
+    "pricing": {
+      "price": 125,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "Salem Express",
+          "amount": 125,
+          "unit": "person"
+        },
+        {
+          "key": "Abu Nuhas",
+          "amount": 140,
+          "unit": "person"
+        },
+        {
+          "key": "Thistlegorm",
+          "amount": 175,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "privateGuide",
+        "amount": 60,
+        "unit": "guideDay"
+      }
+    }
   },
   {
     "id": "special-dives",
@@ -473,9 +1320,56 @@ window.ATLANTIS_TOURS = [
     "category": "diving",
     "href": "tours/special-dives.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
-    "price": 50,
+    "price": 45,
     "fromPrice": true,
-    "from": true
+    "from": true,
+    "priceUnit": "person",
+    "pricing": {
+      "price": 45,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "checkDive",
+          "amount": 45,
+          "unit": "person"
+        },
+        {
+          "key": "halfOne",
+          "amount": 45,
+          "unit": "person"
+        },
+        {
+          "key": "halfTwo",
+          "amount": 75,
+          "unit": "person"
+        },
+        {
+          "key": "nightDive",
+          "amount": 60,
+          "unit": "person"
+        },
+        {
+          "key": "earlyDive",
+          "amount": 60,
+          "unit": "person"
+        },
+        {
+          "key": "reviewOne",
+          "amount": 65,
+          "unit": "person"
+        },
+        {
+          "key": "reviewTwo",
+          "amount": 85,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "privateGuide",
+        "amount": 60,
+        "unit": "guideDay"
+      }
+    }
   },
   {
     "id": "reef-snorkeling",
@@ -487,7 +1381,45 @@ window.ATLANTIS_TOURS = [
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
     "price": 35,
     "fromPrice": true,
-    "from": true
+    "from": true,
+    "priceUnit": "person",
+    "pricing": {
+      "price": 35,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "standard",
+          "amount": 35,
+          "unit": "person"
+        },
+        {
+          "key": "child6to9",
+          "amount": 20,
+          "unit": "child"
+        },
+        {
+          "key": "under6",
+          "amount": 0,
+          "unit": "child"
+        },
+        {
+          "key": "nonDiveAdult",
+          "amount": 25,
+          "unit": "person"
+        },
+        {
+          "key": "nonDiveChild",
+          "amount": 15,
+          "unit": "child"
+        }
+      ],
+      "vip": {
+        "key": "premiumBoat",
+        "amount": 15,
+        "unit": "person",
+        "base": 35
+      }
+    }
   },
   {
     "id": "marsaalam-shark-diving",
@@ -497,7 +1429,27 @@ window.ATLANTIS_TOURS = [
     "category": "diving",
     "href": "tours/marsaalam-shark-diving.html",
     "image": "assets/images/tour-covers/marsaalam-shark-diving.webp",
-    "imageCredit": "Derek Keats"
+    "imageCredit": "Derek Keats",
+    "price": 230,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 230,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "threeDives",
+          "amount": 230,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "privateGuide",
+        "amount": 60,
+        "unit": "guideDay"
+      }
+    }
   },
   {
     "id": "abu-simbel",
@@ -507,7 +1459,22 @@ window.ATLANTIS_TOURS = [
     "category": "culture",
     "href": "tours/abu-simbel.html",
     "image": "assets/images/tour-covers/abu-simbel.webp",
-    "imageCredit": "Arian Zwegers"
+    "imageCredit": "Arian Zwegers",
+    "price": 310,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 310,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "twoDays",
+          "amount": 310,
+          "unit": "person"
+        }
+      ]
+    }
   },
   {
     "id": "alexandria-city-tour",
@@ -517,7 +1484,22 @@ window.ATLANTIS_TOURS = [
     "category": "culture",
     "href": "tours/alexandria-city-tour.html",
     "image": "assets/images/tour-covers/alexandria-city-tour.webp",
-    "imageCredit": "Rebeccananonof"
+    "imageCredit": "Rebeccananonof",
+    "price": 275,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 275,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "twoDays",
+          "amount": 275,
+          "unit": "person"
+        }
+      ]
+    }
   },
   {
     "id": "giza-pyramids",
@@ -527,7 +1509,28 @@ window.ATLANTIS_TOURS = [
     "category": "culture",
     "href": "tours/giza-pyramids.html",
     "image": "assets/images/tour-covers/giza-pyramids.webp",
-    "imageCredit": "CivArmy"
+    "imageCredit": "CivArmy",
+    "price": 80,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 80,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "sharedBus",
+          "amount": 80,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "smallGroup",
+        "amount": 20,
+        "unit": "person",
+        "base": 80
+      }
+    }
   },
   {
     "id": "cairo-museums",
@@ -537,6 +1540,27 @@ window.ATLANTIS_TOURS = [
     "category": "culture",
     "href": "tours/cairo-museums.html",
     "image": "assets/images/tour-covers/cairo-museums.webp",
-    "imageCredit": "Roland Unger"
+    "imageCredit": "Roland Unger",
+    "price": 95,
+    "fromPrice": true,
+    "priceUnit": "person",
+    "from": true,
+    "pricing": {
+      "price": 95,
+      "unit": "person",
+      "rows": [
+        {
+          "key": "sharedBus",
+          "amount": 95,
+          "unit": "person"
+        }
+      ],
+      "vip": {
+        "key": "smallGroup",
+        "amount": 20,
+        "unit": "person",
+        "base": 95
+      }
+    }
   }
 ];
