@@ -1,24 +1,24 @@
 {
-  "id": "/hurghada-vacations/features/travel-wallet.html",
+  "id": "/features/travel-wallet.html",
   "name": "Atlantis · Seyahat cüzdanı",
   "short_name": "Seyahat cüzdanı",
   "description": "Hurgada harcamalarınızı planlayın, para birimlerini dönüştürün ve tatil masraflarınızı tek bir yerde takip edin.",
   "lang": "tr",
   "dir": "ltr",
-  "start_url": "/hurghada-vacations/tr/features/travel-wallet.html",
-  "scope": "/hurghada-vacations/",
+  "start_url": "/tr/features/travel-wallet.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#061c29",
   "theme_color": "#061c29",
   "icons": [
     {
-      "src": "/hurghada-vacations/assets/pwa/wallet-192.png",
+      "src": "/assets/pwa/wallet-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/hurghada-vacations/assets/pwa/wallet-512.png",
+      "src": "/assets/pwa/wallet-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

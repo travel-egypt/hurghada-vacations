@@ -3,7 +3,7 @@
  const $=id=>document.getElementById(id);
  const t=JSON.parse($("wallet-translations").textContent);
  const saveButton=$("wallet-offline-save"),installButton=$("wallet-install"),status=$("wallet-offline-status"),instructions=$("wallet-install-instructions");
- const base="/hurghada-vacations/",supported="serviceWorker" in navigator&&window.isSecureContext;
+ const base="/",supported="serviceWorker" in navigator&&window.isSecureContext;
  let prompt=null,prepared=false,busy=false;
  const installed=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
  const show=text=>{status.textContent=text||""};

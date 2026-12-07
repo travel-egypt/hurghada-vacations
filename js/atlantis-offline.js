@@ -2,7 +2,7 @@ const ATL_OFFLINE_LABELS={"en":["Download both guides in 10 languages","Preparin
 /* Atlantis guide offline manager: no expensive site-wide precache. */
 (() => {
   "use strict";
-  const base="/hurghada-vacations/";
+  const base="/";
   const box=document.querySelector("[data-atl-offline]");
   if(!box)return;
   const button=box.querySelector("button"),status=box.querySelector("[role=status]");

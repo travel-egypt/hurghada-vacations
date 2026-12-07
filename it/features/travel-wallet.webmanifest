@@ -1,24 +1,24 @@
 {
-  "id": "/hurghada-vacations/features/travel-wallet.html",
+  "id": "/features/travel-wallet.html",
   "name": "Atlantis · Portafoglio di viaggio",
   "short_name": "Portafoglio di viaggio",
   "description": "Pianifica le spese a Hurghada, converti le valute e tieni traccia dei costi della vacanza in un unico posto.",
   "lang": "it",
   "dir": "ltr",
-  "start_url": "/hurghada-vacations/it/features/travel-wallet.html",
-  "scope": "/hurghada-vacations/",
+  "start_url": "/it/features/travel-wallet.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#061c29",
   "theme_color": "#061c29",
   "icons": [
     {
-      "src": "/hurghada-vacations/assets/pwa/wallet-192.png",
+      "src": "/assets/pwa/wallet-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/hurghada-vacations/assets/pwa/wallet-512.png",
+      "src": "/assets/pwa/wallet-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

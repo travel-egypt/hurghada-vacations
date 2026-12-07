@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const PACK_KEY = "atlantis_pack_checked_v1";
 
   const I18N = ATL_COMPANION_I18N;
-  const BASE = "/hurghada-vacations/";
+  const BASE = "/";
   let currentLang = document.documentElement.lang;
   if (!Object.prototype.hasOwnProperty.call(I18N,currentLang)) currentLang="en";
   function localePath(page) {

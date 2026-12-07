@@ -1,29 +1,29 @@
 {
-  "id": "/hurghada-vacations/features/pocket-guide.html",
+  "id": "/features/pocket-guide.html",
   "name": "Atlantis · Pocket Guide",
   "short_name": "Pocket Guide",
   "lang": "en",
   "dir": "ltr",
-  "start_url": "/hurghada-vacations/features/pocket-guide.html",
-  "scope": "/hurghada-vacations/",
+  "start_url": "/features/pocket-guide.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#071e2c",
   "theme_color": "#071e2c",
   "icons": [
     {
-      "src": "/hurghada-vacations/assets/pwa/pocket-192.png",
+      "src": "/assets/pwa/pocket-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/hurghada-vacations/assets/pwa/pocket-512.png",
+      "src": "/assets/pwa/pocket-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/hurghada-vacations/pocket-guide-icon.svg",
+      "src": "/pocket-guide-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

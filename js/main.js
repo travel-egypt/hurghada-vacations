@@ -5,7 +5,7 @@
     "use strict";
     if (window.__ATLANTIS_NAVIGATION_V2__) return;
     window.__ATLANTIS_NAVIGATION_V2__ = true;
-    const BASE = "/hurghada-vacations/";
+    const BASE = "/";
     const LANGUAGES = [
         ["en","English"],["de","Deutsch"],["ru","Русский"],["fr","Français"],
         ["pl","Polski"],["it","Italiano"],["es","Español"],["ar","العربية"],
@@ -223,7 +223,7 @@
   "use strict";
   if (window.__ATLANTIS_EVENTS_V1__) return;
   window.__ATLANTIS_EVENTS_V1__ = true;
-  const root = "/hurghada-vacations/";
+  const root = "/";
   const pagePath = location.pathname;
   const route = pagePath.startsWith(root) ? pagePath.slice(root.length).replace(/^(?:de|ru|fr|pl|it|es|ar|cs|tr)\//, "") : "";
   const pageType = /^tours\/[^/]+\.html$/.test(route) ? "tour" : route === "booking.html" ? "booking" : route === "stories.html" ? "stories" : route === "all-tours.html" ? "catalog" : /^(?:index\.html)?$/.test(route) ? "home" : "other";

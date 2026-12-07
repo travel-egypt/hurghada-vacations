@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const f=document.getElementById('tr-form');if(!f)return;
-const photo=document.getElementById('tr-airport-image');if(photo){const fallback=()=>{photo.src='/hurghada-vacations/assets/images/atlantis-transfer-airport-illustration.svg';document.getElementById('tr-photo-credit').hidden=true;};photo.addEventListener('error',fallback,{once:true});if(photo.complete&&!photo.naturalWidth)fallback();}
+const photo=document.getElementById('tr-airport-image');if(photo){const fallback=()=>{photo.src='/assets/images/atlantis-transfer-airport-illustration.svg';document.getElementById('tr-photo-credit').hidden=true;};photo.addEventListener('error',fallback,{once:true});if(photo.complete&&!photo.naturalWidth)fallback();}
 const data=JSON.parse(document.getElementById('tr-data').textContent);
 const t=data.ui, routes=data.routes, $=id=>document.getElementById(id);
 const route=$('tr-route'), dir=$('tr-dir'), vehicle=$('tr-vehicle'), pax=$('tr-pax'), trip=$('tr-trip'), result=$('tr-total');
