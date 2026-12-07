@@ -699,6 +699,23 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 @media(max-width:860px){.hero.atl-stories-hero>.container{display:block}.hero.atl-stories-hero .atl-hero-episode{max-width:640px;margin:0 auto 24px}.hero.atl-stories-hero .hero-content{padding-bottom:24px}}
 @media(max-width:700px){.hero.atl-stories-hero .atl-hero-episode{padding:12px;margin:0 0 20px;border-radius:12px}.hero.atl-stories-hero .hero-content{padding-bottom:16px}.hero .atl-hero-episode h2{font-size:18px}}
 </style>
+
+<style id="atl-flagship-film-style">
+.atl-flagship .atl-ep-kicker{margin:0 0 7px}
+.atl-flagship .film-frame{position:relative}
+.atl-flagship .atl-film-play{position:relative;display:block;width:100%;height:100%;color:#fff;overflow:hidden;background:#041a29}
+.atl-flagship .atl-film-play img{display:block;width:100%;height:100%;object-fit:cover}
+.atl-flagship .atl-film-play:focus-visible{outline:3px solid #e8b967;outline-offset:-4px}
+.atl-flagship .atl-film-play-label{display:flex;align-items:center;gap:9px;position:absolute;inset:auto auto 12px 12px;padding:8px 13px;border-radius:40px;background:#031d30eb;border:1px solid #e8b967;color:#fff;font-size:12px;font-weight:700;line-height:1.4;box-shadow:0 4px 12px #0006}
+html[dir="rtl"] .atl-flagship .atl-film-play-label{left:auto;right:12px}
+.atl-flagship .atl-film-play-label span{font-size:15px;color:#e8b967}
+.atl-flagship .film-frame iframe{display:block;width:100%;height:100%;border:0;background:#041a29}
+.atl-stories-archive{padding:32px 0;background:#031d30;color:#f5efe5}
+.atl-stories-archive .atl-hero-episode{max-width:640px;width:90%;margin:0 auto;padding:16px 18px;border:1px solid #b3e1e64d;border-radius:16px;background:#062c43}
+.atl-stories-archive .atl-hero-episode h2{font:500 clamp(18px,2vw,24px)/1.3 "Playfair Display",serif;color:#f5efe5;margin:0 0 12px}
+.atl-stories-archive .atl-hero-episode p{font-size:13px;line-height:1.5;color:#d8e5e7;margin:12px 0}
+@media(max-width:700px){.atl-stories-archive{padding:22px 0}.atl-stories-archive .atl-hero-episode{padding:12px}.atl-flagship .atl-film-play-label{font-size:11px;padding:7px 11px}}
+</style>
 </head>
 <body>
 <header><section aria-label="Quick travel tools" class="quick-access"><div class="container quick-inner"><span class="quick-label" data-i18n="quickLabel">Seyahat araçlarınız</span><div class="quick-links"><a href="/tr/features/hurghada-live.html"><span aria-hidden="true">◉</span><span data-i18n="tool3Title">Hurghada Live</span><small data-i18n="liveTag">CANLI</small></a><a href="/tr/hurghada-price-guide.html"><span aria-hidden="true">▤</span> <span data-i18n="quickPrices">Fiyat rehberi</span></a><a href="/tr/features/pocket-guide.html"><span aria-hidden="true">◎</span><span data-i18n="tool5Title">Cep rehberi</span></a><a data-atl-transfer-quick="1" href="/tr/tours/airport-and-private-transfers.html"><span aria-hidden="true">↔</span><span>Transferler</span></a></div></div></section>
@@ -751,6 +768,20 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 <p class="atl-enquiry-note">Deneyiminizi seçin, müsaitliği sorun ve son fiyatı doğrudan bizimle teyit edin. Talep göndermek için ödeme gerekmez.</p>
 </div>
 
+<!-- ATLANTIS_FLAGSHIP_FILM_BEGIN -->
+<div class="atl-hero-episode atl-flagship" id="atlantis-flagship-film" aria-labelledby="atl-flagship-title">
+<p class="atl-ep-kicker">RESMÎ FİLMİMİZ</p>
+<h2 id="atl-flagship-title">Mısır — ufkun ötesinde</h2>
+<div class="film-frame"><a class="atl-film-play" href="https://www.youtube.com/watch?v=NPwbTxUgvm4" aria-label="Filmimizi izle" target="_blank" rel="noopener">
+<img src="/assets/images/atlantis-egypt-beyond-horizon.webp" alt="Mısır — ufkun ötesinde" width="1280" height="720" loading="eager" decoding="async"/>
+<span class="atl-film-play-label"><span aria-hidden="true">▶</span> Filmimizi izle</span></a></div>
+<p>Kahire ve Nil'den çöl ve Kızıldeniz'e uzanan bir yolculuk. Mısır'ı üç sinematik dakikada keşfedin.</p>
+<div class="film-foot"><span class="film-runtime">3:00 · Full HD · İngilizce altyazı</span><a class="film-link" href="https://www.youtube.com/watch?v=NPwbTxUgvm4" target="_blank" rel="noopener">YouTube'da izle</a></div>
+</div>
+<!-- ATLANTIS_FLAGSHIP_FILM_END -->
+</div>
+</section>
+<section class="atl-stories-archive" aria-label="Önceki Atlantis filmi">
 <!-- ATLANTIS_STORIES_EP01_BEGIN -->
 <div class="atl-hero-episode" id="atlantis-stories-ep01" aria-labelledby="atl-episode-01">
 <h2 id="atl-episode-01">Atlantis Stories · Bölüm 01 — Kızıldeniz’de Bir Gün</h2>
@@ -763,8 +794,16 @@ html[dir=rtl] .atl-home-transfer-cta .atl-home-transfer-arrow{transform:scaleX(-
 <div class="film-foot"><span class="film-runtime">00:28 · HD</span><a class="film-link" href="/tr/all-tours.html">Turlarımızı keşfedin</a></div>
 </div>
 <!-- ATLANTIS_STORIES_EP01_END -->
-</div>
 </section>
+<script id="atl-flagship-film-runtime">
+(function(){var link=document.querySelector("#atlantis-flagship-film .atl-film-play");if(!link)return;
+link.addEventListener("click",function(event){if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+event.preventDefault();var frame=link.parentNode,player=document.createElement("iframe");
+player.title=link.getAttribute("aria-label");player.src="https://www.youtube-nocookie.com/embed/NPwbTxUgvm4?autoplay=1&rel=0";
+player.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";player.allowFullscreen=true;
+player.referrerPolicy="strict-origin-when-cross-origin";player.setAttribute("loading","lazy");frame.replaceChildren(player);player.focus();});})();
+</script>
+
 <section aria-labelledby="atl-ai-title" hidden="" id="atl-ai"><div class="container ai-shell"><div><button aria-label="Close Atlantis Assistant" id="atl-ai-close" type="button">×</button><div class="ai-kicker">ATLANTIS ASSISTANT</div><h2 data-ai="title" id="atl-ai-title">Her şeyi sorun. Daha fazlasını keşfedin.</h2><p data-ai="intro">Mısır, seyahat ve günlük sorular için akıllı yardımcınız. Hesap gerekmez.</p><div class="ai-chips"><button data-ai="q1" data-question="" type="button">Aileler için en iyi ada hangisi?</button><button data-ai="q2" data-question="" type="button">Hurgada’da bir gün planlayın</button><button data-ai="q3" data-question="" type="button">Antik Mısır hakkında bilgi ver</button></div><p class="ai-privacy" data-ai="privacy">Yapay zekâ hata yapabilir. Mesajlar Supabase ve Groq tarafından işlenir; Cloudflare istekleri doğrular. Hassas bilgi paylaşmayın. Günlük sınırlar geçerlidir.</p></div><div class="ai-chat"><div class="ai-top"><strong>Atlantis Intelligence</strong><button data-ai="clear" id="atl-ai-clear" type="button">Yeni sohbet</button></div><div aria-live="polite" id="atl-ai-log" role="log"></div><form id="atl-ai-form"><textarea aria-label="Ask Atlantis Intelligence" id="atl-ai-input" maxlength="2000" placeholder="Ask anything..." required="" rows="2"></textarea><button data-ai="send" id="atl-ai-send" type="submit">Gönder</button></form><div id="atl-ai-verification"></div><div id="atl-ai-status" role="status"></div></div></div></section><button aria-controls="atl-ai" aria-expanded="false" data-ai="float" id="atl-ai-float" type="button">✦ Atlantis AI’ya sorun</button>
 <section aria-label="Travel highlights" class="benefits"><div class="container benefits-inner"><span>⌖   <b data-i18n="benefit1">Otelden alınma seçeneği</b></span><span>♧   <b data-i18n="benefit2">Tekne ve ada turları</b></span><span>◈   <b data-i18n="benefit3">Açıkça belirtilen hizmetler</b></span><span>◉   <b data-i18n="benefit4">Şnorkelli yüzme maceraları</b></span><span>◇   <b data-i18n="benefit5">Yerel rezervasyon desteği</b></span></div></section>
 <!-- ATLANTIS_HOME_TRANSFER_BEGIN -->
