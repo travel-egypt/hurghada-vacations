@@ -38,8 +38,8 @@ jobs:
           import xml.etree.ElementTree as ET
           
           ROOT=Path.cwd()
-          BASE="https://travel-egypt.github.io/hurghada-vacations/"
-          PREFIX="/hurghada-vacations/"
+          BASE="https://atlantistoursegypt.com/"
+          PREFIX="/"
           LANGS=["en","de","ru","fr","pl","it","es","ar","cs","tr"]
           NAMES=["English","Deutsch","Русский","Français","Polski","Italiano","Español","العربية","Čeština","Türkçe"]
           LANG_LABELS={s.lower():l for l,s in zip(LANGS,NAMES)}|{l:l for l in LANGS}
@@ -196,7 +196,7 @@ jobs:
           HREF=re.compile(r'''(?i)(?<![\w:-])href\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)''')
           TAG_RE=re.compile(r"<[^>]*>")
           def to_site_path(url):
-              if url.netloc!="travel-egypt.github.io" or not url.path.startswith(PREFIX):return None
+              if url.netloc!="atlantistoursegypt.com" or not url.path.startswith(PREFIX):return None
               path=unquote(url.path[len(PREFIX):])
               if not path:return "index.html"
               if path.endswith("/"):path+="index.html"

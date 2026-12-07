@@ -272,7 +272,7 @@ jobs:
           ROOT=Path(sys.argv[1]).resolve(); WORK=Path(__file__).parent
           LANGS='en de ru fr pl it es ar cs tr'.split()
           NAMES=['English','Deutsch','Русский','Français','Polski','Italiano','Español','العربية','Čeština','Türkçe']
-          BASE='/hurghada-vacations/'
+          BASE='/'
           ADMIN='https://atlantis-admin.m47199563.workers.dev/'
           MENU=[('siteHome','index.html'),('siteTours','all-tours.html'),('siteTransfer','tours/airport-and-private-transfers.html'),('siteHotels','hotels/index.html'),('sitePriceList','price-list.html'),('siteOffers','offers.html'),('siteStories','stories.html'),('siteGuide','hurghada.html'),('sitePrices','hurghada-price-guide.html'),('siteTools','index.html#digital-tools'),('siteCompanion','atlantis-companion.html'),('siteContact','contact.html'),('siteDashboard',ADMIN),('siteBook','booking.html')]
           QUICK=['features/hurghada-live.html','hurghada-price-guide.html','features/pocket-guide.html','tours/airport-and-private-transfers.html']
@@ -474,7 +474,7 @@ jobs:
              assert len(d.xpath('//a[@download]'))==16
              assert {a.get('id') for a in d.xpath('//*['+cls('atl-ed-article')+']')}==set(T)
              assert all(len(label(a))>80 for a in d.xpath('//*['+cls('atl-ed-reader')+']'))
-             assert d.xpath('//link[@rel="canonical"]/@href')==['https://travel-egypt.github.io'+href(l,'stories.html')]
+             assert d.xpath('//link[@rel="canonical"]/@href')==['https://atlantistoursegypt.com'+href(l,'stories.html')]
              assert set(LANGS).issubset(set(d.xpath('//link[@rel="alternate"]/@hreflang')))
           print(f'PASS: {shell_count} shared-shell pages + 10 homepages; 14 main tabs, 4 common quick links; 80 localized stories with research sources and direct tour links.')
           ATL_EDITORIAL_8_END
@@ -493,7 +493,7 @@ jobs:
           fontdir=Path('/usr/share/fonts/truetype/noto')
           assert all((fontdir/x).is_file() for x in ['NotoSans-Regular.ttf','NotoSans-Bold.ttf','NotoNaskhArabic-Regular.ttf','NotoNaskhArabic-Bold.ttf'])
           archive=fitz.Archive(str(fontdir))
-          base='https://travel-egypt.github.io/hurghada-vacations/'
+          base='https://atlantistoursegypt.com/'
           logo=ROOT/'assets/images/atlantis-logo-ui-144-v1.webp'
           assert logo.is_file()
           im=Image.open(logo).convert('RGBA');buf=io.BytesIO();im.save(buf,format='PNG')
@@ -559,8 +559,8 @@ jobs:
           def xp(cls):return 'contains(concat(" ",normalize-space(@class)," ")," '+cls+' ")'
           def local(a):
            u=urlsplit(a.get('href',''))
-           if u.path.startswith('/hurghada-vacations/'):
-            f=R/unquote(u.path.removeprefix('/hurghada-vacations/'))
+           if u.path.startswith('/'):
+            f=R/unquote(u.path.removeprefix('/'))
             assert f.is_file(),(f,'broken local link')
           count=0
           for file in R.rglob('*.html'):

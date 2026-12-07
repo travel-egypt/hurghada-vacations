@@ -96,7 +96,7 @@ jobs:
           from html import escape
           import re,json
           LANGS="en de ru fr pl it es ar cs tr".split()
-          PREFIX="/hurghada-vacations/"
+          PREFIX="/"
           LABELS={row.split("|")[0]:row.split("|")[1:] for row in LABEL_PSV.splitlines() if row.strip()}
           assert set(LABELS)==set(LANGS) and all(len(v)==6 for v in LABELS.values())
           def req(ok,msg):
@@ -185,7 +185,7 @@ jobs:
               req(len(doc.xpath('//output[@id="eurRateValue" or @id="usdRateValue"]'))==2,"Read-only rates missing: "+p)
               req(len(doc.xpath('//time[@id="eurRateDate" or @id="usdRateDate"]'))==2,"Rate dates missing: "+p)
               req(len(doc.xpath('//*[@id="atlFxStatus"]'))==1,"Rate status missing")
-              req(len(doc.xpath('//script[@src="/hurghada-vacations/js/atlantis-exchange-rates.js"]'))==1,"Central currency script missing: "+p)
+              req(len(doc.xpath('//script[@src="/js/atlantis-exchange-rates.js"]'))==1,"Central currency script missing: "+p)
               req(not re.search("[٠-٩۰-۹]",raw.decode("utf-8")),"Arabic digits remain: "+p)
               req("numberingSystem:\"latn\"" in raw.decode("utf-8"),"International digit formatter missing")
               req("atlantis_price_guide_manual_rates" not in raw.decode("utf-8"),"Manual overrides still active")

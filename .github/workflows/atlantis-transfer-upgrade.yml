@@ -137,7 +137,7 @@ jobs:
           'use strict';
           (()=>{
           const f=document.getElementById('tr-form');if(!f)return;
-          const photo=document.getElementById('tr-airport-image');if(photo){const fallback=()=>{photo.src='/hurghada-vacations/assets/images/atlantis-transfer-airport-illustration.svg';document.getElementById('tr-photo-credit').hidden=true;};photo.addEventListener('error',fallback,{once:true});if(photo.complete&&!photo.naturalWidth)fallback();}
+          const photo=document.getElementById('tr-airport-image');if(photo){const fallback=()=>{photo.src='/assets/images/atlantis-transfer-airport-illustration.svg';document.getElementById('tr-photo-credit').hidden=true;};photo.addEventListener('error',fallback,{once:true});if(photo.complete&&!photo.naturalWidth)fallback();}
           const data=JSON.parse(document.getElementById('tr-data').textContent);
           const t=data.ui, routes=data.routes, $=id=>document.getElementById(id);
           const route=$('tr-route'), dir=$('tr-dir'), vehicle=$('tr-vehicle'), pax=$('tr-pax'), trip=$('tr-trip'), result=$('tr-total');
@@ -210,7 +210,7 @@ jobs:
           from pathlib import Path
           import html, json, re, sys, shutil
           P=Path(sys.argv[1]); W=Path(__file__).parent
-          BASE='/hurghada-vacations/'; HOST='https://travel-egypt.github.io'+BASE
+          BASE='/'; HOST='https://atlantistoursegypt.com'+BASE
           LANGS='en de ru fr pl it es ar cs tr'.split()
           KEYS='title desc eyebrow plan compare prices unit note from to car van bus carPax vanPax busPax choose search all local city quote one return pax date time flight address notes total whatsapp disclaimer custom offer offerDesc how howDesc sources sourcesDesc airport cityName other askPrice find arrival departureTrip hotelTrip dateHint heroSub vehicleGuide availability departure destination dateMsg timeMsg flightMsg notesMsg market returnTrip seeSources'.split()
           assert len(KEYS)==61,(len(KEYS),KEYS)

@@ -204,7 +204,7 @@ jobs:
            const $=id=>document.getElementById(id);
            const t=JSON.parse($("wallet-translations").textContent);
            const saveButton=$("wallet-offline-save"),installButton=$("wallet-install"),status=$("wallet-offline-status"),instructions=$("wallet-install-instructions");
-           const base="/hurghada-vacations/",supported="serviceWorker" in navigator&&window.isSecureContext;
+           const base="/",supported="serviceWorker" in navigator&&window.isSecureContext;
            let prompt=null,prepared=false,busy=false;
            const installed=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
            const show=text=>{status.textContent=text||""};
@@ -291,7 +291,7 @@ jobs:
           from urllib.parse import urlsplit
           from xml.etree import ElementTree as ET
           ROOT=Path.cwd();HERE=Path(__file__).resolve().parent
-          BASE="https://travel-egypt.github.io/hurghada-vacations/";PREFIX="/hurghada-vacations/"
+          BASE="https://atlantistoursegypt.com/";PREFIX="/"
           LANGS="en de ru fr pl it es ar cs tr".split();KEY="features/travel-wallet.html"
           EXTRA={r["lang"]:{k:v for k,v in r.items() if k!="lang"} for r in csv.DictReader((HERE/"extra.tsv").read_text().splitlines(),delimiter="|")}
           def require(ok,msg):
@@ -543,7 +543,7 @@ jobs:
           ATL_WALLET_V2_6_EOF
           cat > "$WORK/worker-test.cjs" <<'ATL_WALLET_V2_7_EOF'
           const fs=require("fs"),vm=require("vm"),assert=require("node:assert/strict");
-          const base="https://travel-egypt.github.io/hurghada-vacations/",data=new Map(),handlers={},network=[],deleted=[];
+          const base="https://atlantistoursegypt.com/",data=new Map(),handlers={},network=[],deleted=[];
           let online=true,fail=new Set();
           class MockCache{
            constructor(){this.m=new Map()}
@@ -598,7 +598,7 @@ jobs:
            for(const l of "en de ru fr pl it es ar cs tr".split(" ")){
             const pre=l==="en"?"":l+"/";
             const r=await request(pre+"features/travel-wallet.html?offline=1");assert.equal(r.status,200);assert.match(await r.text(),/wallet-offline-save/);
-            const m=await request(pre+"features/travel-wallet.webmanifest","manifest","cors");assert.equal(m.status,200);assert.equal((await m.json()).start_url,"/hurghada-vacations/"+pre+"features/travel-wallet.html");
+            const m=await request(pre+"features/travel-wallet.webmanifest","manifest","cors");assert.equal(m.status,200);assert.equal((await m.json()).start_url,"/"+pre+"features/travel-wallet.html");
             const g=await request(pre+"features/pocket-guide.html");assert.equal(g.status,200);
            }
            for(const k of ["js/atlantis-wallet.js","js/atlantis-wallet-pwa.js","js/atlantis-exchange-rates.js","js/main.js","js/atlantis-unified.js","css/atlantis-unified.css","css/atlantis-wallet.css","assets/pwa/wallet-192.png","assets/pwa/wallet-512.png","assets/images/atlantis-logo-ui-144-v1.webp"]){
@@ -641,7 +641,7 @@ jobs:
           from urllib.parse import urljoin, urlsplit, unquote
           import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
           ROOT=Path.cwd()
-          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          BASE="https://atlantistoursegypt.com/"
           LANGS="en de ru fr pl it es ar cs tr".split()
           FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
           def path(l,key):return ("" if l=="en" else l+"/")+key
@@ -697,9 +697,9 @@ jobs:
               require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
               require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
               for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
-                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
-              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
-              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+                  require(a.get("href")=="/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
               h=parse(path(l,"index.html"))
               require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
               require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
@@ -724,8 +724,8 @@ jobs:
                       v=e.get("src") if e.get("src") is not None else e.get("href")
                       if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
                       u=urlsplit(urljoin(base,v))
-                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
-                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if u.netloc!="atlantistoursegypt.com" or not u.path.startswith("/"):continue
+                      target=unquote(u.path.removeprefix("/"))
                       if not target or target.endswith("/"):target+="index.html"
                       if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
                   for i,e in enumerate(d.xpath('//script[not(@src)]')):

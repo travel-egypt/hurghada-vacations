@@ -58,8 +58,8 @@ jobs:
           from html import escape
           import json,re,sys,collections
           from urllib.parse import urlencode
-          BASE="https://travel-egypt.github.io/hurghada-vacations/"
-          PREFIX="/hurghada-vacations/"
+          BASE="https://atlantistoursegypt.com/"
+          PREFIX="/"
           LANGS="en de ru fr pl it es ar cs tr".split()
           def parse_psv(s,n):
               d={x.split("|")[0]:x.split("|")[1:] for x in s.splitlines() if x.strip() and not x.startswith("#")}
@@ -117,7 +117,7 @@ jobs:
                   src,n=re.subn(r'<!-- ATLANTIS TOPIC DIRECTORY BEGIN -->[\s\S]*?<!-- ATLANTIS TOPIC DIRECTORY END -->\n?',lambda _:nav,src,count=1)
               else:src,n=re.subn(r'<main\b[^>]*>',lambda z:z[0]+"\n"+nav,src,count=1,flags=re.I)
               req(n==1,"No main in "+p)
-              if 'href="/hurghada-vacations/css/atlantis-topics.css"' not in src:
+              if 'href="/css/atlantis-topics.css"' not in src:
                   src=src.replace("</head>",'<link rel="stylesheet" href="'+PREFIX+'css/atlantis-topics.css">\n</head>',1)
               write(p,src)
           def patch_meta(p,title,desc):
@@ -308,8 +308,8 @@ jobs:
           import xml.etree.ElementTree as ET
           
           ROOT=Path.cwd()
-          BASE="https://travel-egypt.github.io/hurghada-vacations/"
-          PREFIX="/hurghada-vacations/"
+          BASE="https://atlantistoursegypt.com/"
+          PREFIX="/"
           LANGS=["en","de","ru","fr","pl","it","es","ar","cs","tr"]
           NAMES=["English","Deutsch","Русский","Français","Polski","Italiano","Español","العربية","Čeština","Türkçe"]
           LANG_LABELS={s.lower():l for l,s in zip(LANGS,NAMES)}|{l:l for l in LANGS}
@@ -473,7 +473,7 @@ jobs:
           HREF=re.compile(r'''(?i)(?<![\w:-])href\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)''')
           TAG_RE=re.compile(r"<[^>]*>")
           def to_site_path(url):
-              if url.netloc!="travel-egypt.github.io" or not url.path.startswith(PREFIX):return None
+              if url.netloc!="atlantistoursegypt.com" or not url.path.startswith(PREFIX):return None
               path=unquote(url.path[len(PREFIX):])
               if not path:return "index.html"
               if path.endswith("/"):path+="index.html"
@@ -593,8 +593,8 @@ jobs:
           from pathlib import Path
           from lxml import html
           import collections,json,re,subprocess,sys,xml.etree.ElementTree as ET
-          BASE="https://travel-egypt.github.io/hurghada-vacations/"
-          PREFIX="/hurghada-vacations/"
+          BASE="https://atlantistoursegypt.com/"
+          PREFIX="/"
           LANGS="en de ru fr pl it es ar cs tr".split()
           SITEMAP="{http://www.sitemaps.org/schemas/sitemap/0.9}"
           def need(test,msg):
@@ -674,7 +674,7 @@ jobs:
           from urllib.parse import urljoin, urlsplit, unquote
           import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
           ROOT=Path.cwd()
-          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          BASE="https://atlantistoursegypt.com/"
           LANGS="en de ru fr pl it es ar cs tr".split()
           FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
           def path(l,key):return ("" if l=="en" else l+"/")+key
@@ -730,9 +730,9 @@ jobs:
               require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
               require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
               for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
-                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
-              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
-              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+                  require(a.get("href")=="/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
               h=parse(path(l,"index.html"))
               require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
               require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
@@ -757,8 +757,8 @@ jobs:
                       v=e.get("src") if e.get("src") is not None else e.get("href")
                       if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
                       u=urlsplit(urljoin(base,v))
-                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
-                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if u.netloc!="atlantistoursegypt.com" or not u.path.startswith("/"):continue
+                      target=unquote(u.path.removeprefix("/"))
                       if not target or target.endswith("/"):target+="index.html"
                       if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
                   for i,e in enumerate(d.xpath('//script[not(@src)]')):

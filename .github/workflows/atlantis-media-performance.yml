@@ -33,8 +33,8 @@ jobs:
           from collections import Counter
           import hashlib,io,math,re,json
           LANGS="en de ru fr pl it es ar cs tr".split()
-          BASE="https://travel-egypt.github.io/hurghada-vacations/"
-          PREFIX="/hurghada-vacations/"
+          BASE="https://atlantistoursegypt.com/"
+          PREFIX="/"
           DIR="assets/images/"
           SMALL=DIR+"atlantis-logo-ui-144-v1.webp"
           LARGE=DIR+"atlantis-logo-card-720-v1.webp"
@@ -93,7 +93,7 @@ jobs:
           def resolve(raw,base):
               if not raw:return None
               u=urlsplit(urljoin(base,raw))
-              if u.scheme in ("http","https") and u.netloc=="travel-egypt.github.io" and u.path.startswith(PREFIX):
+              if u.scheme in ("http","https") and u.netloc=="atlantistoursegypt.com" and u.path.startswith(PREFIX):
                   return unquote(u.path[len(PREFIX):])
               return None
           def attr(raw,name,value):
@@ -164,7 +164,7 @@ jobs:
               if home:
                   # Change only the actual background image URLs in CSS; do not modify
                   # crop, gradient, typography, dimensions, OG images or content.
-                  src=re.sub(r"url\((['\"])(?:/hurghada-vacations/)?assets/images/atlantis-hero\.webp\1\)",lambda m:"url("+m[1]+PREFIX+HERO+m[1]+")",src)
+                  src=re.sub(r"url\((['\"])(?:/)?assets/images/atlantis-hero\.webp\1\)",lambda m:"url("+m[1]+PREFIX+HERO+m[1]+")",src)
                   require(PREFIX+HERO in src,"Missing homepage hero: "+path)
               if path in {(l+"/" if l!="en" else "")+"all-tours.html" for l in LANGS}:
                   oldjs="im.src=x.image;"
@@ -226,8 +226,8 @@ jobs:
           from PIL import Image
           from collections import Counter
           import subprocess,re,json,hashlib,xml.etree.ElementTree as ET
-          BASE="https://travel-egypt.github.io/hurghada-vacations/"
-          PREFIX="/hurghada-vacations/"
+          BASE="https://atlantistoursegypt.com/"
+          PREFIX="/"
           DIR="assets/images/"
           LANGS="en de ru fr pl it es ar cs tr".split()
           SMALL=DIR+"atlantis-logo-ui-144-v1.webp";LARGE=DIR+"atlantis-logo-card-720-v1.webp";ICON=DIR+"atlantis-logo-icon-96-v1.png";HERO=DIR+"atlantis-hero-fast-v1.webp"
@@ -237,7 +237,7 @@ jobs:
           def old(p):return subprocess.check_output(["git","show","HEAD:"+p])
           def resolve(raw,base):
               u=urlsplit(urljoin(base,raw or ""))
-              if u.netloc=="travel-egypt.github.io" and u.path.startswith(PREFIX):return unquote(u.path[len(PREFIX):])
+              if u.netloc=="atlantistoursegypt.com" and u.path.startswith(PREFIX):return unquote(u.path[len(PREFIX):])
               return None
           def doc(b):return html.fromstring(b)
           def visible(d):return [" ".join(x.split()) for x in d.xpath("//body//text()[not(ancestor::script or ancestor::style or ancestor::template)]") if x.strip()]
@@ -311,7 +311,7 @@ jobs:
         run: |
           node - <<'ATL_OFFLINE_TEST'
           const fs=require('fs'),vm=require('vm'),assert=require('assert');
-          const base='https://travel-egypt.github.io/hurghada-vacations/';
+          const base='https://atlantistoursegypt.com/';
           const src=fs.readFileSync("service-worker.js","utf8");
           const data=new Map(),handlers={},network=[],deletions=[];
           let online=true;
@@ -400,7 +400,7 @@ jobs:
           from urllib.parse import urljoin, urlsplit, unquote
           import json,re,subprocess,tempfile,collections,xml.etree.ElementTree as ET
           ROOT=Path.cwd()
-          BASE="https://travel-egypt.github.io/hurghada-vacations/"
+          BASE="https://atlantistoursegypt.com/"
           LANGS="en de ru fr pl it es ar cs tr".split()
           FAMILIES=["index.html","all-tours.html","booking.html","contact.html","stories.html","hurghada.html","hurghada-price-guide.html","features/pocket-guide.html","features/hurghada-live.html","features/red-sea-live.html","price-list.html","offers.html","atlantis-companion.html"]
           def path(l,key):return ("" if l=="en" else l+"/")+key
@@ -456,9 +456,9 @@ jobs:
               require(all((e.text_content().strip()==data[e.get("data-i18n")]) for e in d.xpath('//*[@data-i18n]')),"Missing localized static content: "+l)
               require(len(d.xpath('//*[@data-atl-lang and @hreflang]'))==10,"Companion selector incomplete: "+l)
               for a in d.xpath('//*[@data-atl-lang and @hreflang]'):
-                  require(a.get("href")=="/hurghada-vacations/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
-              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/hurghada-vacations/"+path(l,"booking.html")],"Booking link wrong: "+l)
-              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/hurghada-vacations/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
+                  require(a.get("href")=="/"+path(a.get("data-atl-lang"),"atlantis-companion.html"),"Bad locale destination: "+p)
+              require(d.xpath('//*[@id="bookPlanLink"]/@href') == ["/"+path(l,"booking.html")],"Booking link wrong: "+l)
+              require(all((ROOT/unquote(urlsplit(s["tourUrl"]).path.removeprefix("/"))).is_file() for s in data["spots"]),"Companion spot link missing: "+l)
               h=parse(path(l,"index.html"))
               require(all("EN/DE" not in a.text_content() and "EN / DE" not in a.text_content() for a in h.xpath('//*[@data-i18n="tool1Badge" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"]')),"Stale homepage Companion label: "+l)
               require(all(urlsplit(urljoin(BASE+path(l,"index.html"),a.get("href"))).path.endswith("/"+path(l,"atlantis-companion.html")) for a in h.xpath('//*[@data-i18n="tool1Btn" or @data-i18n="navCompanion" or @data-i18n="footerCompanionDE"][@href]')),"Homepage Companion link wrong: "+l)
@@ -483,8 +483,8 @@ jobs:
                       v=e.get("src") if e.get("src") is not None else e.get("href")
                       if not v or v.startswith(("#","data:","javascript:","mailto:","tel:")):continue
                       u=urlsplit(urljoin(base,v))
-                      if u.netloc!="travel-egypt.github.io" or not u.path.startswith("/hurghada-vacations/"):continue
-                      target=unquote(u.path.removeprefix("/hurghada-vacations/"))
+                      if u.netloc!="atlantistoursegypt.com" or not u.path.startswith("/"):continue
+                      target=unquote(u.path.removeprefix("/"))
                       if not target or target.endswith("/"):target+="index.html"
                       if not (ROOT/target).is_file():errors.append(f"Missing internal file: {name} -> {target}")
                   for i,e in enumerate(d.xpath('//script[not(@src)]')):

@@ -125,7 +125,7 @@ jobs:
           assert list(data)==L
           css=(W/'home.css').read_text().strip()
           def prefix(l):return '' if l=='en' else l+'/'
-          def dest(l): return '/hurghada-vacations/'+prefix(l)+'tours/airport-and-private-transfers.html'
+          def dest(l): return '/'+prefix(l)+'tours/airport-and-private-transfers.html'
           def patch(s,l):
               # Only remove previous blocks owned by this workflow.
               s=re.sub(r'<!-- ATLANTIS_HOME_TRANSFER_BEGIN -->.*?<!-- ATLANTIS_HOME_TRANSFER_END -->\s*','',s,flags=re.S)
