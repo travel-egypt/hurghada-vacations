@@ -54,3 +54,10 @@ html[dir=rtl] .hero.atl-film-hero::after{background:linear-gradient(270deg,rgba(
 @media(max-width:350px){.hero.atl-film-hero .hero-content{padding:32px 0 20px!important}.hero.atl-film-hero h1{font-size:32px!important}}
 @media(prefers-reduced-motion:reduce){.atl-film-trigger .atl-play-ring{transition:none}}
 .hero.atl-film-hero .atl-film-error-link{display:inline-block;margin:0 0 14px;color:#ffda9e;text-decoration:underline;font-size:12px}.hero.atl-film-hero .atl-film-error-link[hidden]{display:none!important}
+
+/* Full-screen cinema mode; stay above the sticky navigation and all page widgets. */
+.hero.atl-film-hero.is-film-open{z-index:2147483000!important;overflow:visible!important}
+.hero.atl-film-hero.is-film-open .atl-film-stage{position:fixed!important;inset:0!important;width:100%;height:100vh;height:100dvh;z-index:2147483000;overscroll-behavior:contain}
+html:has(.atl-film-hero.is-film-open),body:has(.atl-film-hero.is-film-open){overflow:hidden!important;overscroll-behavior:none}
+.hero.atl-film-hero.is-film-open .atl-film-bar{padding-top:max(8px,env(safe-area-inset-top));padding-inline-start:max(12px,env(safe-area-inset-left));padding-inline-end:max(12px,env(safe-area-inset-right))}
+.hero.atl-film-hero.is-film-open .atl-film-player{padding-bottom:env(safe-area-inset-bottom)}
