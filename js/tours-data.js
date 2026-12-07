@@ -390,17 +390,17 @@ window.ATLANTIS_TOURS = [
     "href": "tours/hurghada-city-tour.html",
     "detail": "Explore El Mina Mosque, the fish garden or aquarium, local bazaars, markets and the port area. Confirm opening hours, admission fees and the final route before booking.",
     "imageCredit": "Szombat78",
-    "price": 15,
+    "price": 25,
     "fromPrice": true,
     "priceUnit": "person",
     "from": true,
     "pricing": {
-      "price": 15,
+      "price": 25,
       "unit": "person",
       "rows": [
         {
           "key": "standard",
-          "amount": 15,
+          "amount": 25,
           "unit": "person"
         }
       ],
@@ -408,7 +408,7 @@ window.ATLANTIS_TOURS = [
         "key": "privateGuide",
         "amount": 15,
         "unit": "person",
-        "base": 15,
+        "base": 25,
         "minimum": 2
       }
     }
