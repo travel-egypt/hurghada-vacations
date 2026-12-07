@@ -10,24 +10,33 @@ jobs:
   check:
     if: github.ref == 'refs/heads/domain-check-atlantis'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Inspect Pages settings and public DNS
+      - name: Check domain binding, TLS, old redirect and key pages
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '{build_type,source,cname,html_url,https_enforced,status}' || true
-          expected="$(printf '%s\n' 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153 | sort)"
-          actual="$(dig +short +time=5 +tries=2 atlantistoursegypt.com A | sort -u)"
-          cname="$(dig +short +time=5 +tries=2 www.atlantistoursegypt.com CNAME)"
-          echo "A records:"; printf '%s\n' "$actual"
-          echo "WWW CNAME: $cname"
-          txt="$(dig +short +time=5 +tries=2 _github-pages-challenge-travel-egypt.atlantistoursegypt.com TXT)"
-          echo "GitHub verification TXT present: $([ -n "$txt" ] && echo yes || echo no)"
-          test "$actual" = "$expected"
-          test "$cname" = 'travel-egypt.github.io.'
-          test -n "$txt"
-          echo "DNS ready"
-          curl -fsS --max-time 20 -o /dev/null -w 'Current site HTTP %{http_code}\n' https://travel-egypt.github.io/hurghada-vacations/
+          domain=atlantistoursegypt.com
+          ready=0
+          for attempt in {1..18}; do
+            echo "Check $attempt"
+            gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '{build_type,source,cname,html_url,https_enforced,status}' || true
+            if curl -fsSL --max-time 15 "https://$domain/" -o /tmp/atlantis-home.html && grep -Fq 'https://atlantistoursegypt.com/' /tmp/atlantis-home.html; then
+              ready=1
+              break
+            fi
+            sleep 10
+          done
+          test "$ready" = 1
+          for path in / /all-tours.html /booking.html /contact.html /de/index.html /features/pocket-guide.html /hurghada-price-guide.html /sitemap.xml /robots.txt /js/atlantis-unified.js /css/atlantis-unified.css /assets/images/atlantis-hero-fast-v1.webp; do
+            curl -fsSL --max-time 20 -o /dev/null -w "%{http_code} %{url_effective}\n" "https://$domain$path"
+          done
+          old="$(curl -fsSL --max-time 20 -o /dev/null -w '%{url_effective}' 'https://travel-egypt.github.io/hurghada-vacations/all-tours.html')"
+          www="$(curl -fsSL --max-time 20 -o /dev/null -w '%{url_effective}' 'https://www.atlantistoursegypt.com/')"
+          echo "Old catalog link resolves to $old"
+          echo "WWW resolves to $www"
+          test "$old" = "https://$domain/all-tours.html"
+          test "$www" = "https://$domain/"
+          echo "HTTPS and key public routes passed."
