@@ -1852,7 +1852,11 @@ let currentLang = "tr";
 
   document.querySelectorAll(".lang-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      const target=btn.getAttribute("data-lang"); if(target!=="tr"){try{localStorage.setItem("atlantis_lang",target);}catch(e){} location.href="https://atlantistoursegypt.com/"+(target==="en"?"":target+"/index.html");return;} applyLanguage("tr");
+      const target = btn.getAttribute("data-lang");
+      if (!["en","de","ru","fr","pl","it","es","ar","cs","tr"].includes(target)) return;
+      if (target === currentLang) return;
+      try { localStorage.setItem("atlantis_lang", target); } catch (e) {}
+      location.assign("/" + (target === "en" ? "" : target + "/index.html") + location.search + location.hash);
     });
   });
 
@@ -1888,8 +1892,10 @@ let currentLang = "tr";
  const selector=document.getElementById('atlantisLanguageSelect');
  if(!selector)return;
  selector.addEventListener('change',function(){
-  const button=document.querySelector('.lang-btn[data-lang="'+selector.value+'"]');
-  if(button)button.click();
+  const target=selector.value;
+  if (!["en","de","ru","fr","pl","it","es","ar","cs","tr"].includes(target)||target===document.documentElement.lang) return;
+  try { localStorage.setItem("atlantis_lang",target); } catch(e) {}
+  location.assign("/"+(target==="en"?"":target+"/index.html")+location.search+location.hash);
  });
  const sync=function(){const active=document.querySelector('.lang-btn.active');if(active)selector.value=active.dataset.lang;};
  document.querySelectorAll('.lang-btn').forEach(function(button){button.addEventListener('click',sync);});

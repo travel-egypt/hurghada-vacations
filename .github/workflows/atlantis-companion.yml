@@ -181,6 +181,10 @@ jobs:
               if (["ArrowUp"''','''  window.addEventListener("keydown", function (e) {
               if (e.target && (e.target.isContentEditable || /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName))) return;
               if (["ArrowUp"''')
+          engine=replace_once(engine,'      setLanguage(btn.dataset.lang);','''      const target=btn.dataset.lang;
+                if (!Object.prototype.hasOwnProperty.call(I18N,target)||target===currentLang) return;
+                try { localStorage.setItem(LANG_KEY,target); } catch (e) {}
+                location.assign(BASE+(target==="en"?"":target+"/")+"atlantis-companion.html"+location.search+location.hash);''')
           assert 'const I18N = ATL_COMPANION_I18N' in engine
           assert 'opts.morning' not in engine
           write('js/atlantis-companion-locales.js','/* '+MARK+' - ten complete language dictionaries */\nconst ATL_COMPANION_I18N='+compact(d)+';')

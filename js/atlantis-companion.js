@@ -663,7 +663,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".lang-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      setLanguage(btn.dataset.lang);
+      const target=btn.dataset.lang;
+      if (!Object.prototype.hasOwnProperty.call(I18N,target)||target===currentLang) return;
+      try { localStorage.setItem(LANG_KEY,target); } catch (e) {}
+      location.assign(BASE+(target==="en"?"":target+"/")+"atlantis-companion.html"+location.search+location.hash);
     });
   });
 

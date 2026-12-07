@@ -144,7 +144,7 @@ jobs:
           if "const displayTitle=" not in root_js:
               token="function renderTours(){"
               if token not in root_js:raise SystemExit("Catalog renderer not recognized")
-              extra="const displayTitle=x=>window.ATLANTIS_TOUR_LOCALES?.[lang]?.[x.id]?.[0]||cairoTranslations[x.id]?.[lang]?.[0]||x.title;const displayDesc=x=>window.ATLANTIS_TOUR_LOCALES?.[lang]?.[x.id]?.[1]||cairoTranslations[x.id]?.[lang]?.[1]||x.desc||x.title;const catalogTourHref=x=>x.href+(lang==='en'?'':'?lang='+lang);const catalogLang=()=>{const p=location.pathname.split('/').filter(Boolean);const l=p[1];return translations[l]?l:'en'};"
+              extra="const displayTitle=x=>window.ATLANTIS_TOUR_LOCALES?.[lang]?.[x.id]?.[0]||cairoTranslations[x.id]?.[lang]?.[0]||x.title;const displayDesc=x=>window.ATLANTIS_TOUR_LOCALES?.[lang]?.[x.id]?.[1]||cairoTranslations[x.id]?.[lang]?.[1]||x.desc||x.title;const catalogTourHref=x=>'/'+(lang==='en'?'':lang+'/')+x.href;const catalogLang=()=>{const l=location.pathname.split('/').filter(Boolean)[0];return Object.prototype.hasOwnProperty.call(translations,l)?l:'en'};"
               root_js=root_js.replace(token,extra+token,1)
               root_js=root_js.replace("clean(x.title+' '+x.desc+' '+x.category)","clean(displayTitle(x)+' '+displayDesc(x)+' '+x.title+' '+categoryName(x.category))")
               root_js=root_js.replace("cairoTranslations[x.id]?.[lang]?.[0]||x.title);","displayTitle(x));").replace("cairoTranslations[x.id]?.[lang]?.[1]||x.desc||x.title);","displayDesc(x));")
@@ -194,7 +194,7 @@ jobs:
               for tour in db:
                   title,desc=locales.get(l,{}).get(tour["id"],[tour["title"],tour.get("desc",tour["title"])])
                   card=add(grid,"article",**{"class":"tour-card","id":"tour-"+tour["id"]})
-                  tourlink=href(tour["href"])+("?lang="+l if l!="en" else "")
+                  tourlink=href(path(l,tour["href"]))
                   image=tour.get("image")
                   if image and (ROOT/image).is_file():
                       media=add(card,"a",**{"class":"tour-image","href":tourlink})
