@@ -1,0 +1,36 @@
+/* Atlantis native MP4 cinema. Film data is requested only after the visitor clicks. */
+(function(){
+"use strict";
+const hero=document.getElementById("atlantis-flagship-film");if(!hero||!hero.classList.contains("atl-film-hero"))return;
+const trigger=hero.querySelector(".atl-film-trigger"),stage=hero.querySelector(".atl-film-stage"),mount=hero.querySelector(".atl-film-player"),close=hero.querySelector(".atl-film-close"),status=hero.querySelector(".atl-film-status"),header=document.querySelector("body>header"),copy=hero.querySelector(".hero-content");
+const words={"en":{"kicker":"OUR OFFICIAL FILM","title":"Egypt — Beyond the Horizon","description":"Journey from Cairo and Giza to the desert and Red Sea. Discover Egypt in our two-minute film.","runtime":"2:02 · Full HD · English subtitles","close":"Pause & return to cover","error":"The film could not load. Please try again.","resume":"Resume the film","play":"Play the film"},"ar":{"kicker":"فيلمنا الرسمي","title":"مصر — ما وراء الأفق","description":"رحلة من القاهرة والجيزة إلى الصحراء والبحر الأحمر. اكتشف مصر في فيلمنا الذي يستغرق دقيقتين.","runtime":"٢:٠٢ · Full HD · ترجمة إنجليزية","close":"إيقاف مؤقت والعودة للغلاف","error":"تعذر تحميل الفيلم. حاول مرة أخرى.","resume":"استكمل الفيلم","play":"شاهد الفيلم"},"de":{"kicker":"UNSER OFFIZIELLER FILM","title":"Ägypten — jenseits des Horizonts","description":"Eine Reise von Kairo und Gizeh in die Wüste und ans Rote Meer. Entdecken Sie Ägypten in zwei Minuten.","runtime":"2:02 · Full HD · englische Untertitel","close":"Pausieren & zurück zum Titelbild","error":"Der Film konnte nicht geladen werden. Bitte erneut versuchen.","resume":"Film fortsetzen","play":"Film ansehen"},"ru":{"kicker":"НАШ ОФИЦИАЛЬНЫЙ ФИЛЬМ","title":"Египет — за горизонтом","description":"Путешествие от Каира и Гизы до пустыни и Красного моря. Откройте Египет за две минуты.","runtime":"2:02 · Full HD · английские субтитры","close":"Пауза и возврат к обложке","error":"Не удалось загрузить фильм. Попробуйте снова.","resume":"Продолжить фильм","play":"Смотреть фильм"},"fr":{"kicker":"NOTRE FILM OFFICIEL","title":"Égypte — au-delà de l’horizon","description":"Un voyage du Caire et de Gizeh au désert et à la mer Rouge. Découvrez l’Égypte en deux minutes.","runtime":"2:02 · Full HD · sous-titres anglais","close":"Pause et retour à l’affiche","error":"Le film n’a pas pu être chargé. Réessayez.","resume":"Reprendre le film","play":"Regarder le film"},"pl":{"kicker":"NASZ OFICJALNY FILM","title":"Egipt — poza horyzontem","description":"Podróż z Kairu i Gizy na pustynię i nad Morze Czerwone. Odkryj Egipt w dwie minuty.","runtime":"2:02 · Full HD · angielskie napisy","close":"Wstrzymaj i wróć do okładki","error":"Nie udało się załadować filmu. Spróbuj ponownie.","resume":"Wznów film","play":"Obejrzyj film"},"it":{"kicker":"IL NOSTRO FILM UFFICIALE","title":"Egitto — oltre l’orizzonte","description":"Un viaggio dal Cairo e Giza al deserto e al Mar Rosso. Scopri l'Egitto in due minuti.","runtime":"2:02 · Full HD · sottotitoli in inglese","close":"Pausa e torna alla copertina","error":"Impossibile caricare il film. Riprova.","resume":"Riprendi il film","play":"Guarda il film"},"cs":{"kicker":"NÁŠ OFICIÁLNÍ FILM","title":"Egypt — za obzorem","description":"Cesta z Káhiry a Gízy až k poušti a Rudému moři. Objevte Egypt za dvě minuty.","runtime":"2:02 · Full HD · anglické titulky","close":"Pozastavit a zpět na obálku","error":"Film se nepodařilo načíst. Zkuste to znovu.","resume":"Pokračovat ve filmu","play":"Přehrát film"},"tr":{"kicker":"RESMÎ FİLMİMİZ","title":"Mısır — ufkun ötesinde","description":"Kahire ve Gize'den çöl ve Kızıldeniz'e uzanan bir yolculuk. Mısır'ı iki dakikada keşfedin.","runtime":"2:02 · Full HD · İngilizce altyazı","close":"Duraklat ve kapağa dön","error":"Film yüklenemedi. Lütfen tekrar deneyin.","resume":"Filme devam et","play":"Filmi izle"},"es":{"kicker":"NUESTRA PELÍCULA OFICIAL","title":"Egipto — más allá del horizonte","description":"Un viaje desde El Cairo y Guiza hasta el desierto y el mar Rojo. Descubre Egipto en dos minutos.","runtime":"2:02 · Full HD · subtítulos en inglés","close":"Pausar y volver a la portada","error":"No se pudo cargar la película. Inténtalo de nuevo.","resume":"Continuar el vídeo","play":"Ver el vídeo"}};
+let player=null,open=false,played=false,resumeAt=0,error=false;
+function dict(){return words[document.documentElement.lang.split("-")[0]]||words.en}
+function translate(){const w=dict();hero.querySelectorAll("[data-atl-film]").forEach(el=>{const k=el.dataset.atlFilm;if(w[k])el.textContent=k==="play"&&resumeAt>0?w.resume:w[k]});if(error)status.textContent=w.error;if(player)player.setAttribute("aria-label",w.title)}
+function measure(){if(header)hero.style.setProperty("--atl-film-header",Math.ceil(header.getBoundingClientRect().height)+"px")}
+measure();if(header&&"ResizeObserver" in window)new ResizeObserver(measure).observe(header);else window.addEventListener("resize",measure,{passive:true});
+if("MutationObserver" in window)new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});translate();
+function returnToCover({remember=true,focus=true,failed=false}={}){
+ if(!open)return;open=false;
+ const v=player;player=null;
+ if(v){if(remember&&played&&Number.isFinite(v.currentTime))resumeAt=v.currentTime;if(!remember)resumeAt=0;v.pause();v.removeAttribute("src");v.load();v.remove()}
+ played=false;
+ mount.replaceChildren();stage.hidden=true;hero.classList.remove("is-film-open");trigger.setAttribute("aria-expanded","false");copy.removeAttribute("inert");
+ error=failed;status.textContent=failed?dict().error:"";translate();if(focus&&!document.hidden)trigger.focus({preventScroll:true});
+}
+function launch(event){
+ if(event)event.preventDefault();if(open)return;
+ open=true;played=false;error=false;status.textContent="";stage.hidden=false;hero.classList.add("is-film-open");copy.setAttribute("inert","");trigger.setAttribute("aria-expanded","true");
+ const v=document.createElement("video");player=v;v.controls=true;v.playsInline=true;v.preload="none";v.setAttribute("aria-label",dict().title);v.setAttribute("controlsList","nodownload noremoteplayback");
+ v.addEventListener("loadedmetadata",()=>{if(player===v&&resumeAt>0){try{v.currentTime=Math.min(resumeAt,Math.max(0,v.duration-.2))}catch(e){}}});
+ v.addEventListener("playing",()=>{if(player===v)played=true});
+ v.addEventListener("pause",()=>{if(player===v&&played&&!v.ended&&!v.seeking)returnToCover()});
+ v.addEventListener("ended",()=>{if(player===v)returnToCover({remember:false})});
+ v.addEventListener("error",()=>{if(player===v)returnToCover({failed:true})});
+ mount.replaceChildren(v);v.src="/assets/videos/atlantis-egypt-beyond-the-horizon-2min.mp4";v.play().catch(()=>{});close.focus({preventScroll:true});
+}
+trigger.addEventListener("click",launch);close.addEventListener("click",()=>returnToCover());
+document.addEventListener("keydown",e=>{if(open&&e.key==="Escape")returnToCover()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&open)returnToCover({focus:false})});
+window.addEventListener("pagehide",()=>{if(open)returnToCover({focus:false})});
+})();
