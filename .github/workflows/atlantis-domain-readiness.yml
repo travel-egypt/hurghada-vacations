@@ -1,0 +1,33 @@
+name: Atlantis domain readiness check
+"on":
+  push:
+    branches: [domain-check-atlantis]
+    paths: ['.github/workflows/atlantis-domain-readiness.yml']
+permissions:
+  contents: read
+  pages: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/domain-check-atlantis'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect Pages settings and public DNS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '{build_type,source,cname,html_url,https_enforced,status}' || true
+          expected="$(printf '%s\n' 185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153 | sort)"
+          actual="$(dig +short +time=5 +tries=2 atlantistoursegypt.com A | sort -u)"
+          cname="$(dig +short +time=5 +tries=2 www.atlantistoursegypt.com CNAME)"
+          echo "A records:"; printf '%s\n' "$actual"
+          echo "WWW CNAME: $cname"
+          txt="$(dig +short +time=5 +tries=2 _github-pages-challenge-travel-egypt.atlantistoursegypt.com TXT)"
+          echo "GitHub verification TXT present: $([ -n "$txt" ] && echo yes || echo no)"
+          test "$actual" = "$expected"
+          test "$cname" = 'travel-egypt.github.io.'
+          test -n "$txt"
+          echo "DNS ready"
+          curl -fsS --max-time 20 -o /dev/null -w 'Current site HTTP %{http_code}\n' https://travel-egypt.github.io/hurghada-vacations/
