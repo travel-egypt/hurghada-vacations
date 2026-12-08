@@ -66,3 +66,6 @@
   function init(){render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
+/* Site-wide watermark: keep media independent of the shared contact footer. */
+;(function(){if(window.__ATLANTIS_MEDIA_WATERMARK__||document.getElementById("atl-media-watermark-loader"))return;const s=document.createElement("script");s.id="atl-media-watermark-loader";const cur=document.currentScript;s.src=cur&&cur.src?new URL("atlantis-watermark.js",cur.src).href:"/js/atlantis-watermark.js";s.async=true;document.head.appendChild(s);})();
