@@ -12,6 +12,7 @@
   const bgSelector = '[style*="url("], [class*="hero"], [class*="banner"], [class*="cover"], [class*="photo"], [class*="image"], [class*="media"], [class*="thumb"], [class*="slide"], [class*="visual"], [class*="gallery"], [class*="card"], [class*="bg"]';
   const ui = '[data-atl-watermark-off],#atl-contact-network, .atl-shell, .atl-footer-shell, .brand, .atl-brand-seal, .site-logo, .logo, .leaflet-container, .mapboxgl-map';
   const badges = new Map();
+  const permanentlyStamped = new Set(/* ATL_LEGACY_WM_PATHS */ []);
   const style = document.createElement("style");
   style.textContent = '.atl-wm-badge{position:absolute!important;display:block!important;box-sizing:border-box!important;pointer-events:none!important;user-select:none!important;z-index:3!important;opacity:.65!important;background:transparent url("' + logo + '") center/contain no-repeat!important;filter:drop-shadow(0 1px 2px rgba(0,20,30,.65));margin:0!important;padding:0!important;border:0!important;transform:none!important;overflow:hidden!important}.atl-film-cover>.atl-wm-badge{z-index:1!important}.atl-wm-badge[hidden]{display:none!important}';
   document.head.appendChild(style);
@@ -39,6 +40,8 @@
   }
   function embedded(src) {
     // These media sets already carry the actual Atlantis seal on their pixels.
+    let pathname = ""; try { pathname = decodeURIComponent(new URL(src, document.baseURI).pathname).replace(/^\//, ""); } catch (_) {}
+    if (permanentlyStamped.has(pathname)) return true;
     return /\/(?:cairo-20261208|paradise-20261208|abu-dabbab-20261208)\/|atlantis-(?:stories-ep01|red-sea-cinematic|red-sea-in-motion|egypt-beyond)/i.test(src);
   }
   function remove(el) {
@@ -73,7 +76,7 @@
     // Retain existing burned-in branding when it is fully visible; restore it when a cover crop hides it.
     let left = rect.left, top = rect.top, w = rect.width, h = rect.height;
     const nw = el.naturalWidth || el.videoWidth, nh = el.naturalHeight || el.videoHeight;
-    const crop = !!(nw && nh && cs.objectFit === "cover" && Math.abs(nw / nh - w / h) > .12);
+    const crop = !!(nw && nh && cs.objectFit === "cover" && (1 - Math.min((nw / nh) / (w / h), (w / h) / (nw / nh))) / 2 > .095);
     if (media && embedded(src) && !crop && !(el.tagName === "IMG" && /atl-film-cover/.test(el.parentElement?.className || ""))) { remove(el); return; }
     if (media && /abu-dabbab-20261208\/(?:turtle-seagrass|turtle-facing-camera|turtle-surface)\.webp/.test(src) && el.parentElement?.matches('.at-media-grid button,.dabbab-gallery button') && document.querySelector('[data-atl-abu-watermark]')) { remove(el); return; }
     if (media && nw && nh && (cs.objectFit === "contain" || cs.objectFit === "scale-down")) {
