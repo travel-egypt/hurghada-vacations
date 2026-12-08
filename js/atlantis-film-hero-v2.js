@@ -7,7 +7,7 @@ const words={"en":{"kicker":"OUR OFFICIAL FILM","title":"Egypt — Beyond the Ho
 let player=null,open=false,played=false,resumeAt=0,error=false;
 function dict(){return words[document.documentElement.lang.split("-")[0]]||words.en}
 function translate(){const w=dict();hero.querySelectorAll("[data-atl-film]").forEach(el=>{const k=el.dataset.atlFilm;if(w[k])el.textContent=k==="play"&&resumeAt>0?w.resume:w[k]});if(error)status.textContent=w.error;if(player)player.setAttribute("aria-label",w.title)}
-function measure(){if(header)hero.style.setProperty("--atl-film-header",Math.ceil(header.getBoundingClientRect().height)+"px")}
+function measure(){if(header){const height=Math.ceil(header.getBoundingClientRect().height)+"px";hero.style.setProperty("--atl-film-header",height);const brand=document.getElementById("atlantis-brand-entrance");if(brand)brand.style.setProperty("--atl-brand-header",height)}}
 measure();if(header&&"ResizeObserver" in window)new ResizeObserver(measure).observe(header);else window.addEventListener("resize",measure,{passive:true});
 if("MutationObserver" in window)new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});translate();
 function returnToCover({remember=true,focus=true,failed=false}={}){

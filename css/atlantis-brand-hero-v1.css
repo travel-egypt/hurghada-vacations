@@ -1,0 +1,59 @@
+/* Atlantis brand entrance — original vector artwork and the official logo, no video or photo download. */
+.atl-brand-hero{
+ position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;
+ width:100%;min-height:max(390px,calc(100vh - var(--atl-brand-header,155px)));
+ min-height:max(390px,calc(100svh - var(--atl-brand-header,155px)));
+ padding:clamp(35px,7vh,84px) 22px!important;
+ color:#f9f4ea;background:#061725;text-align:center;
+ border-bottom:1px solid #bda36c43;
+}
+.atl-brand-backdrop{position:absolute;inset:-3%;z-index:-2;pointer-events:none;background:url("/assets/images/atlantis-brand-entrance-v1.svg") center/cover no-repeat;animation:atl-brand-drift 7.5s cubic-bezier(.18,.65,.3,1) both}
+.atl-brand-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 42%,#8ed1d012 0%,transparent 47%),linear-gradient(180deg,#020a121a,transparent 28%,transparent 72%,#020a125c);pointer-events:none}
+.atl-brand-hero::after{content:"";position:absolute;inset:14px;z-index:-1;border:1px solid #bda36c22;pointer-events:none}
+.atl-brand-center{display:flex;flex-direction:column;align-items:center;gap:clamp(26px,5vh,48px);max-width:100%;position:relative}
+.atl-brand-seal{
+ box-sizing:border-box;position:relative;display:grid;place-items:center;
+ width:clamp(205px,min(39vw,49svh),440px);aspect-ratio:1;
+ margin:0!important;padding:5px;border-radius:50%;
+ background:linear-gradient(135deg,#fff0ce,#b89048 34%,#fff7e4 52%,#c9a565 74%,#81602d);
+ box-shadow:0 0 0 1px #e5c47d90,0 18px 80px #010b14ad,0 0 78px #74adba25;
+ animation:atl-brand-reveal 1.7s cubic-bezier(.15,.8,.25,1) both;
+}
+.atl-brand-seal::before,.atl-brand-seal::after{content:"";position:absolute;pointer-events:none;border-radius:50%}
+.atl-brand-seal::before{inset:-14px;border:1px solid #e4c7857a;box-shadow:0 0 24px #8dc4c01a}
+.atl-brand-seal::after{inset:-29px;border:1px solid #91c5c62c;box-shadow:inset 0 0 38px #b9d6d30b}
+.atl-brand-seal img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#fff}
+.atl-brand-entry-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;
+ font:600 13px/1.3 'Manrope','DM Sans',system-ui,sans-serif;
+ padding:11px 23px;border-radius:50px;color:#f9e4bb!important;background:#041b29ba;
+ text-decoration:none!important;border:1px solid #d6b777a3;
+ transition:background .2s,color .2s,border-color .2s;box-shadow:0 8px 24px #01091048;
+ animation:atl-brand-button-in 1s .55s ease-out both;
+}
+.atl-brand-entry-link svg{width:16px;height:16px;flex:0 0 16px}
+html[dir=rtl] .atl-brand-entry-link svg{transform:scaleX(-1)}
+.atl-brand-entry-link:hover{background:#dfbd7c;color:#061725!important;border-color:#f3d69c}
+.atl-brand-entry-link:focus-visible{outline:2px solid #ffe1a9;outline-offset:4px}
+@keyframes atl-brand-drift{from{transform:scale(1.065) translate(0,1%);opacity:.85}to{transform:scale(1) translate(0,0);opacity:1}}
+@keyframes atl-brand-reveal{from{transform:translateY(9px) scale(.965);opacity:.78}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes atl-brand-button-in{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ .atl-brand-hero{min-height:max(340px,calc(100svh - var(--atl-brand-header,145px)));padding:36px 18px!important}
+ .atl-brand-hero::after{inset:8px}.atl-brand-backdrop{background-position:50% 50%}
+ .atl-brand-center{gap:30px}.atl-brand-seal{width:clamp(180px,61vw,285px);padding:4px}
+ .atl-brand-seal::before{inset:-10px}.atl-brand-seal::after{inset:-20px}
+ .atl-brand-entry-link{font-size:12px;min-height:44px;padding:10px 20px}
+}
+@media(max-width:700px) and (max-height:660px){.atl-brand-hero{min-height:max(290px,calc(100svh - var(--atl-brand-header,145px)));padding:29px 16px!important}.atl-brand-seal{width:clamp(150px,48vw,210px)}.atl-brand-center{gap:23px}}
+@media(min-width:701px) and (max-height:630px){.atl-brand-hero{min-height:max(320px,calc(100svh - var(--atl-brand-header,155px)));padding:28px 22px!important}.atl-brand-seal{width:clamp(190px,42svh,280px)}.atl-brand-center{gap:24px}}
+@media(prefers-reduced-motion:reduce){.atl-brand-backdrop,.atl-brand-seal,.atl-brand-entry-link{animation:none!important;transition:none!important}}
+/* The previous introductory film is still available on demand, in the film collection below the tours. */
+.hero.atl-film-hero.atl-film-archive{width:min(1120px,calc(100% - 36px));margin:35px auto 26px!important;min-height:370px!important;border-radius:16px;border:1px solid #ae986850;scroll-margin-top:var(--atl-film-header,154px)}
+.hero.atl-film-hero.atl-film-archive>.container{width:calc(100% - 64px)!important}
+.hero.atl-film-hero.atl-film-archive .hero-content{padding:36px 0!important}
+.hero.atl-film-hero.atl-film-archive h2{font:400 clamp(32px,4.2vw,55px)/1.08 'Playfair Display',Georgia,serif!important;color:#fff9ef;letter-spacing:-.025em;margin:0 0 14px;text-shadow:0 2px 18px #0008;max-width:660px;text-wrap:balance}
+.hero.atl-film-hero.atl-film-archive .atl-film-description{font-size:14px!important}
+.hero.atl-film-hero.atl-film-archive .atl-film-trigger .atl-play-ring{width:50px;height:50px;flex-basis:50px}
+.hero.atl-film-hero.atl-film-archive .atl-film-trigger{margin-bottom:13px}
+@media(max-width:700px){.hero.atl-film-hero.atl-film-archive{width:calc(100% - 24px);margin:24px auto 15px!important;min-height:330px!important;border-radius:12px}.hero.atl-film-hero.atl-film-archive>.container{width:calc(100% - 32px)!important}.hero.atl-film-hero.atl-film-archive .hero-content{padding:28px 0 22px!important}.hero.atl-film-hero.atl-film-archive h2{font-size:clamp(28px,8vw,42px)!important}}
