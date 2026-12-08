@@ -4,8 +4,10 @@ Official website for Atlantis Tours & Experiences — Hurghada, Egypt.
 
 **Website:** https://atlantistoursegypt.com/
 
-## Ownership and attribution
+## Ownership and licensing
 
-© 2026 Atlantis Tours & Experiences. Rights in Atlantis-owned brand identity, logos, original photographs, videos, and other original commercial content are reserved to the extent not otherwise licensed. The repository's existing software license is described in `LICENSE`; it does not imply endorsement, permission to impersonate Atlantis, or rights in third-party brands or materials. Please respect the original license and attribution requirements of third-party content.
+© 2026 Atlantis Tours & Experiences. Original additions and modifications first published by the rights holder from December 8, 2026 under the new notice are **all rights reserved**, subject to applicable law and GitHub's Terms of Service. See [LICENSE](LICENSE).
+
+Rights already granted under MIT for previously licensed releases and materials are unchanged; the original text is preserved in [LICENSE-MIT-LEGACY.txt](LICENSE-MIT-LEGACY.txt). Third-party content remains governed by its respective licenses and attribution requirements. Rights in Atlantis-owned brand identity, logos, original photographs, videos, and other original commercial content are reserved to the extent not otherwise licensed.
 
 For licensing or media-use inquiries, contact info@atlantistoursegypt.com.
