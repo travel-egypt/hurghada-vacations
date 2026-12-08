@@ -110,6 +110,104 @@ window.ATLANTIS_TOURS = [
         "base": 65,
         "minimum": 2
       }
+    },
+    "gallery": [
+      "assets/images/abu-dabbab-20261208/turtle-seagrass.webp",
+      "assets/images/abu-dabbab-20261208/turtle-facing-camera.webp",
+      "assets/images/abu-dabbab-20261208/turtle-surface.webp",
+      "assets/images/abu-dabbab-20261208/turtle-reef.webp",
+      "assets/images/abu-dabbab-20261208/moray-eel.webp",
+      "assets/images/abu-dabbab-20261208/coral-reef.webp",
+      "assets/images/AbuDabab1.jpeg",
+      "assets/images/AbuDabab2.jpeg",
+      "assets/images/AbuDabab3.jpeg",
+      "assets/images/AbuDabab4.jpeg",
+      "assets/images/AbuDabab5.jpeg",
+      "assets/images/AbuDabab6.jpeg",
+      "assets/images/AbuDabab7.jpeg",
+      "assets/images/AbuDabab8.jpeg",
+      "assets/images/AbuDabab9.jpeg",
+      "assets/images/AbuDabab10.jpeg",
+      "assets/images/AbuDabab11.jpeg",
+      "assets/images/AbuDabab12.jpeg",
+      "assets/images/AbuDabab13.jpeg",
+      "assets/images/AbuDabab14.jpeg",
+      "assets/images/AbuDabab15.jpeg",
+      "assets/images/AbuDabab16.jpeg"
+    ],
+    "mediaCaptions": {
+      "assets/images/abu-dabbab-20261208/turtle-seagrass.webp": {
+        "en": "Sea turtle swimming above the seagrass in clear Red Sea water.",
+        "ar": "سلحفاة بحرية تسبح فوق الحشائش البحرية في مياه البحر الأحمر الصافية.",
+        "de": "Eine Meeresschildkröte schwimmt über dem Seegras im klaren Roten Meer.",
+        "ru": "Морская черепаха плывёт над морской травой в прозрачной воде Красного моря.",
+        "fr": "Une tortue marine nage au-dessus des herbiers dans les eaux limpides de la mer Rouge.",
+        "pl": "Żółw morski płynie nad trawą morską w przejrzystej wodzie Morza Czerwonego.",
+        "it": "Tartaruga marina che nuota sopra le praterie marine nelle acque limpide del Mar Rosso.",
+        "es": "Una tortuga marina nada sobre las praderas marinas en las aguas cristalinas del mar Rojo.",
+        "cs": "Mořská želva plave nad mořskou trávou v průzračné vodě Rudého moře.",
+        "tr": "Kızıldeniz’in berrak sularında deniz çayırlarının üzerinde yüzen deniz kaplumbağası."
+      },
+      "assets/images/abu-dabbab-20261208/turtle-facing-camera.webp": {
+        "en": "A sea turtle facing the camera just below the surface.",
+        "ar": "سلحفاة بحرية تتجه نحو الكاميرا أسفل سطح الماء مباشرة.",
+        "de": "Eine Meeresschildkröte blickt knapp unter der Wasseroberfläche zur Kamera.",
+        "ru": "Морская черепаха прямо под поверхностью воды, обращённая к камере.",
+        "fr": "Une tortue marine fait face à l’objectif juste sous la surface.",
+        "pl": "Żółw morski zwrócony w stronę aparatu tuż pod powierzchnią wody.",
+        "it": "Una tartaruga marina di fronte alla fotocamera appena sotto la superficie.",
+        "es": "Una tortuga marina mira a la cámara justo debajo de la superficie.",
+        "cs": "Mořská želva míří k fotoaparátu těsně pod hladinou.",
+        "tr": "Su yüzeyinin hemen altında kameraya doğru bakan deniz kaplumbağası."
+      },
+      "assets/images/abu-dabbab-20261208/turtle-surface.webp": {
+        "en": "A sea turtle at the surface with boats on the horizon.",
+        "ar": "سلحفاة بحرية عند سطح الماء، وتظهر القوارب في الأفق.",
+        "de": "Eine Meeresschildkröte an der Oberfläche, mit Booten am Horizont.",
+        "ru": "Морская черепаха у поверхности воды, на горизонте видны лодки.",
+        "fr": "Une tortue marine à la surface, avec des bateaux à l’horizon.",
+        "pl": "Żółw morski przy powierzchni wody, łodzie na horyzoncie.",
+        "it": "Una tartaruga marina in superficie, con barche all’orizzonte.",
+        "es": "Una tortuga marina en la superficie, con embarcaciones en el horizonte.",
+        "cs": "Mořská želva na hladině, s loděmi na obzoru.",
+        "tr": "Su yüzeyindeki deniz kaplumbağası ve ufuktaki tekneler."
+      },
+      "assets/images/abu-dabbab-20261208/turtle-reef.webp": {
+        "en": "A sea turtle gliding above a coral reef in blue water.",
+        "ar": "سلحفاة بحرية تنساب فوق الشعاب المرجانية في المياه الزرقاء.",
+        "de": "Eine Meeresschildkröte gleitet im blauen Wasser über ein Korallenriff.",
+        "ru": "Морская черепаха скользит над коралловым рифом в голубой воде.",
+        "fr": "Une tortue marine évolue au-dessus d’un récif corallien dans l’eau bleue.",
+        "pl": "Żółw morski sunie nad rafą koralową w błękitnej wodzie.",
+        "it": "Una tartaruga marina scivola sopra una barriera corallina nell’acqua azzurra.",
+        "es": "Una tortuga marina se desliza sobre un arrecife de coral en aguas azules.",
+        "cs": "Mořská želva se v modré vodě vznáší nad korálovým útesem.",
+        "tr": "Mavi sularda mercan resifinin üzerinde süzülen deniz kaplumbağası."
+      },
+      "assets/images/abu-dabbab-20261208/moray-eel.webp": {
+        "en": "A spotted moray eel among the coral formations.",
+        "ar": "ثعبان موراي مرقط بين تكوينات الشعاب المرجانية.",
+        "de": "Eine gefleckte Muräne zwischen Korallenformationen.",
+        "ru": "Пятнистая мурена среди коралловых образований.",
+        "fr": "Une murène tachetée parmi les formations coralliennes.",
+        "pl": "Cętkowana murena wśród formacji koralowych.",
+        "it": "Una murena maculata tra le formazioni coralline.",
+        "es": "Una morena moteada entre las formaciones de coral.",
+        "cs": "Skvrnitá muréna mezi korálovými útvary.",
+        "tr": "Mercan oluşumları arasında benekli bir müren."
+      },
+      "assets/images/abu-dabbab-20261208/coral-reef.webp": {
+        "en": "Colourful corals and small reef fish in the Red Sea.",
+        "ar": "شعاب مرجانية متعددة الألوان وأسماك صغيرة في البحر الأحمر.",
+        "de": "Bunte Korallen und kleine Rifffische im Roten Meer.",
+        "ru": "Разноцветные кораллы и маленькие рифовые рыбы Красного моря.",
+        "fr": "Des coraux colorés et de petits poissons récifaux en mer Rouge.",
+        "pl": "Kolorowe koralowce i małe ryby rafowe w Morzu Czerwonym.",
+        "it": "Coralli colorati e piccoli pesci di barriera nel Mar Rosso.",
+        "es": "Corales multicolores y pequeños peces de arrecife en el mar Rojo.",
+        "cs": "Pestrobarevné korály a malé útesové ryby v Rudém moři.",
+        "tr": "Kızıldeniz’de renkli mercanlar ve küçük resif balıkları."
+      }
     }
   },
   {
