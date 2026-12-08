@@ -148,6 +148,10 @@
   ]);
 
   const videos = uniqueMedia([t.coverVideo, ...videoGallery]);
+  const mediaLabels = new Map(Object.entries(t.mediaCaptions || {}).map(([key, labels]) => [url(key), labels]));
+  const mediaPosters = new Map(Object.entries(t.mediaPosters || {}).map(([key, poster]) => [url(key), url(poster)]));
+  const mediaCaption = src => mediaLabels.get(src)?.[lang] || mediaLabels.get(src)?.en || "";
+
 
   // =====================================
   // PAGE DESIGN
@@ -205,6 +209,23 @@
       background: #061c29;
       aspect-ratio: 16/9;
       object-fit: contain;
+    }
+
+    .at-video-grid.at-captioned-media {
+      grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+      align-items: start;
+    }
+
+    .at-captioned-media figure { margin: 0; min-width: 0; }
+    .at-captioned-media video { aspect-ratio: 9/16; max-height: 440px; object-fit: contain; }
+    .at-media-caption { font-size: .88rem; line-height: 1.5; padding: 7px 3px; overflow-wrap: anywhere; }
+    .at-dialog-caption { margin: 9px 0; font-size: .94rem; line-height: 1.5; text-align: center; }
+    @media(max-width: 560px) {
+      .at-video-grid.at-captioned-media { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      .at-captioned-media video { max-height: 350px; }
+    }
+    @media(max-width: 340px) {
+      .at-video-grid.at-captioned-media { grid-template-columns: 1fr; }
     }
 
     .at-gallery-count {
@@ -332,6 +353,9 @@
   const big = add(dialog, "img");
 
   big.alt = displayTitle(t);
+  const photoCaption = add(dialog, "p", "at-dialog-caption");
+  photoCaption.hidden = true;
+  photoCaption.setAttribute("aria-live", "polite");
 
   const counter = add(
     dialog,
@@ -355,6 +379,10 @@
     big.classList.remove("at-zoomed");
     big.hidden = false;
     big.src = pics[idx];
+    const description = mediaCaption(pics[idx]);
+    big.alt = description || displayTitle(t);
+    photoCaption.textContent = description;
+    photoCaption.hidden = !description;
 
     counter.textContent =
       (idx + 1) + " / " + pics.length;
@@ -452,7 +480,7 @@
 
     button.setAttribute(
       "aria-label",
-      tr("Open photo ") + (i + 1)
+      mediaCaption(pics[i]) || tr("Open photo ") + (i + 1)
     );
 
     const image = add(button, "img");
@@ -460,7 +488,7 @@
     image.src = pics[i];
 
     image.alt =
-      displayTitle(t) + " — " + tr("Open photo ") + (i + 1);
+      mediaCaption(pics[i]) || displayTitle(t) + " — " + tr("Open photo ") + (i + 1);
 
     image.loading = parent.classList.contains("at-cover") && i === 0
       ? "eager"
@@ -616,8 +644,20 @@
       "at-video-grid"
     );
 
+    if (mediaLabels.size) {
+      grid.classList.add("at-captioned-media");
+      if (t.mediaNote?.[lang] || t.mediaNote?.en) {
+        const note = e("p", "at-media-caption", t.mediaNote[lang] || t.mediaNote.en);
+        section.insertBefore(note, grid);
+      }
+      // Put separately playable clips ahead of the long image gallery.
+      const priorGallery = left.querySelector(".at-media-section");
+      if (priorGallery && priorGallery !== section) left.insertBefore(section, priorGallery);
+    }
     videos.forEach(src => {
-      const video = add(grid, "video");
+      const description = mediaCaption(src);
+      const holder = description ? add(grid, "figure") : grid;
+      const video = add(holder, "video");
 
       video.controls = true;
 
@@ -626,13 +666,15 @@
       video.playsInline = true;
 
       video.src = src;
-      if (pics[0]) video.poster = pics[0];
+      if (mediaPosters.has(src)) video.poster = mediaPosters.get(src);
+      else if (pics[0]) video.poster = pics[0];
+      if (description) add(holder, "figcaption", "at-media-caption", description);
       video.addEventListener("play", () => master.querySelectorAll("video").forEach(v => { if(v !== video) v.pause(); }));
       video.addEventListener("error", () => { video.hidden = true; add(grid,"p",null,tr("Video unavailable")); }, {once:true});
 
       video.setAttribute(
         "aria-label",
-        displayTitle(t) + " · " + tr("Experience Videos")
+        description || displayTitle(t) + " · " + tr("Experience Videos")
       );
     });
   }
