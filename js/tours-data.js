@@ -112,12 +112,12 @@ window.ATLANTIS_TOURS = [
       }
     },
     "gallery": [
-      "assets/images/abu-dabbab-20261208/turtle-seagrass.webp",
-      "assets/images/abu-dabbab-20261208/turtle-facing-camera.webp",
-      "assets/images/abu-dabbab-20261208/turtle-surface.webp",
-      "assets/images/abu-dabbab-20261208/turtle-reef.webp",
-      "assets/images/abu-dabbab-20261208/moray-eel.webp",
-      "assets/images/abu-dabbab-20261208/coral-reef.webp",
+      "assets/images/abu-dabbab-20261208/turtle-seagrass.webp?v=atlantis-wm2",
+      "assets/images/abu-dabbab-20261208/turtle-facing-camera.webp?v=atlantis-wm2",
+      "assets/images/abu-dabbab-20261208/turtle-surface.webp?v=atlantis-wm2",
+      "assets/images/abu-dabbab-20261208/turtle-reef.webp?v=atlantis-wm2",
+      "assets/images/abu-dabbab-20261208/moray-eel.webp?v=atlantis-wm2",
+      "assets/images/abu-dabbab-20261208/coral-reef.webp?v=atlantis-wm2",
       "assets/images/AbuDabab1.jpeg",
       "assets/images/AbuDabab2.jpeg",
       "assets/images/AbuDabab3.jpeg",
@@ -136,7 +136,7 @@ window.ATLANTIS_TOURS = [
       "assets/images/AbuDabab16.jpeg"
     ],
     "mediaCaptions": {
-      "assets/images/abu-dabbab-20261208/turtle-seagrass.webp": {
+      "assets/images/abu-dabbab-20261208/turtle-seagrass.webp?v=atlantis-wm2": {
         "en": "Sea turtle swimming above the seagrass in clear Red Sea water.",
         "ar": "سلحفاة بحرية تسبح فوق الحشائش البحرية في مياه البحر الأحمر الصافية.",
         "de": "Eine Meeresschildkröte schwimmt über dem Seegras im klaren Roten Meer.",
@@ -148,7 +148,7 @@ window.ATLANTIS_TOURS = [
         "cs": "Mořská želva plave nad mořskou trávou v průzračné vodě Rudého moře.",
         "tr": "Kızıldeniz’in berrak sularında deniz çayırlarının üzerinde yüzen deniz kaplumbağası."
       },
-      "assets/images/abu-dabbab-20261208/turtle-facing-camera.webp": {
+      "assets/images/abu-dabbab-20261208/turtle-facing-camera.webp?v=atlantis-wm2": {
         "en": "A sea turtle facing the camera just below the surface.",
         "ar": "سلحفاة بحرية تتجه نحو الكاميرا أسفل سطح الماء مباشرة.",
         "de": "Eine Meeresschildkröte blickt knapp unter der Wasseroberfläche zur Kamera.",
@@ -160,7 +160,7 @@ window.ATLANTIS_TOURS = [
         "cs": "Mořská želva míří k fotoaparátu těsně pod hladinou.",
         "tr": "Su yüzeyinin hemen altında kameraya doğru bakan deniz kaplumbağası."
       },
-      "assets/images/abu-dabbab-20261208/turtle-surface.webp": {
+      "assets/images/abu-dabbab-20261208/turtle-surface.webp?v=atlantis-wm2": {
         "en": "A sea turtle at the surface with boats on the horizon.",
         "ar": "سلحفاة بحرية عند سطح الماء، وتظهر القوارب في الأفق.",
         "de": "Eine Meeresschildkröte an der Oberfläche, mit Booten am Horizont.",
@@ -172,7 +172,7 @@ window.ATLANTIS_TOURS = [
         "cs": "Mořská želva na hladině, s loděmi na obzoru.",
         "tr": "Su yüzeyindeki deniz kaplumbağası ve ufuktaki tekneler."
       },
-      "assets/images/abu-dabbab-20261208/turtle-reef.webp": {
+      "assets/images/abu-dabbab-20261208/turtle-reef.webp?v=atlantis-wm2": {
         "en": "A sea turtle gliding above a coral reef in blue water.",
         "ar": "سلحفاة بحرية تنساب فوق الشعاب المرجانية في المياه الزرقاء.",
         "de": "Eine Meeresschildkröte gleitet im blauen Wasser über ein Korallenriff.",
@@ -184,7 +184,7 @@ window.ATLANTIS_TOURS = [
         "cs": "Mořská želva se v modré vodě vznáší nad korálovým útesem.",
         "tr": "Mavi sularda mercan resifinin üzerinde süzülen deniz kaplumbağası."
       },
-      "assets/images/abu-dabbab-20261208/moray-eel.webp": {
+      "assets/images/abu-dabbab-20261208/moray-eel.webp?v=atlantis-wm2": {
         "en": "A spotted moray eel among the coral formations.",
         "ar": "ثعبان موراي مرقط بين تكوينات الشعاب المرجانية.",
         "de": "Eine gefleckte Muräne zwischen Korallenformationen.",
@@ -196,7 +196,7 @@ window.ATLANTIS_TOURS = [
         "cs": "Skvrnitá muréna mezi korálovými útvary.",
         "tr": "Mercan oluşumları arasında benekli bir müren."
       },
-      "assets/images/abu-dabbab-20261208/coral-reef.webp": {
+      "assets/images/abu-dabbab-20261208/coral-reef.webp?v=atlantis-wm2": {
         "en": "Colourful corals and small reef fish in the Red Sea.",
         "ar": "شعاب مرجانية متعددة الألوان وأسماك صغيرة في البحر الأحمر.",
         "de": "Bunte Korallen und kleine Rifffische im Roten Meer.",
