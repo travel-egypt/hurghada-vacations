@@ -129,3 +129,6 @@ const ATL_SHELL_ROUTES={"all-tours.html":{"en":"all-tours.html","de":"de/all-tou
     else if (dest === "stories.html" && pageType !== "stories") emit("atl_story_open");
   }, true);
 })(window, document, location);
+
+/* Official Atlantis contact network */
+(function(){if(window.__ATLANTIS_CONTACT_NETWORK__||document.getElementById("atl-contact-network-loader"))return;const s=document.createElement("script");s.id="atl-contact-network-loader";const cur=document.currentScript;s.src=cur&&cur.src?new URL("atlantis-contact-links.js",cur.src).href:"/js/atlantis-contact-links.js";s.async=true;document.head.appendChild(s);})();

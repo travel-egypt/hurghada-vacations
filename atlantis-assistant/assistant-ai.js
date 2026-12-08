@@ -494,3 +494,6 @@
     console.info("[Atlantis V5] AI controller loaded.");
 
 })();
+
+/* Official Atlantis contact network */
+(function(){if(window.__ATLANTIS_CONTACT_NETWORK__||document.getElementById("atl-contact-network-loader"))return;const s=document.createElement("script");s.id="atl-contact-network-loader";const cur=document.currentScript;s.src=cur&&cur.src?new URL("../js/atlantis-contact-links.js",cur.src).href:"/js/atlantis-contact-links.js";s.async=true;document.head.appendChild(s);})();
