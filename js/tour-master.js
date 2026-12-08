@@ -211,21 +211,39 @@
       object-fit: contain;
     }
 
-    .at-video-grid.at-captioned-media {
-      grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+    .at-master.at-has-captioned-media .at-video-grid.at-captioned-media {
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr)) !important;
       align-items: start;
     }
+
+    .at-master.at-has-captioned-media .at-media-grid {
+      grid-template-columns: repeat(auto-fit,minmax(150px,1fr)) !important;
+      align-items: start;
+    }
+    .at-master.at-has-captioned-media .at-media-grid button {
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+    .at-master.at-has-captioned-media .at-media-grid img {
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+    .at-master.at-has-captioned-media .atl-source-media { display: none !important; }
 
     .at-captioned-media figure { margin: 0; min-width: 0; }
     .at-captioned-media video { aspect-ratio: 9/16; max-height: 440px; object-fit: contain; }
     .at-media-caption { font-size: .88rem; line-height: 1.5; padding: 7px 3px; overflow-wrap: anywhere; }
     .at-dialog-caption { margin: 9px 0; font-size: .94rem; line-height: 1.5; text-align: center; }
     @media(max-width: 560px) {
-      .at-video-grid.at-captioned-media { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      .at-master.at-has-captioned-media .at-video-grid.at-captioned-media,
+      .at-master.at-has-captioned-media .at-media-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px; }
       .at-captioned-media video { max-height: 350px; }
     }
     @media(max-width: 340px) {
-      .at-video-grid.at-captioned-media { grid-template-columns: 1fr; }
+      .at-master.at-has-captioned-media .at-video-grid.at-captioned-media { grid-template-columns: 1fr !important; }
     }
 
     .at-gallery-count {
@@ -306,6 +324,7 @@
   document.head.append(style);
 
   const master = e("main", "at-master");
+  if (mediaLabels.size) master.classList.add("at-has-captioned-media");
   if (localized) { document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; }
   master.lang = lang;
   master.dir = lang === "ar" ? "rtl" : "ltr";
@@ -722,6 +741,7 @@
     });
   }
 
+  if (mediaLabels.size) old.querySelectorAll(".atl-source-media").forEach(section => section.remove());
   old.querySelectorAll("[data-atl-pricing]").forEach(section=>section.remove());
   const legacy = e("div", "at-legacy");
   while (old.firstChild) legacy.append(old.firstChild);
