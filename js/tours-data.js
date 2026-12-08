@@ -176,11 +176,10 @@ window.ATLANTIS_TOURS = [
     "id": "paradise-island",
     "title": "Paradise Island",
     "desc": "Cruise across the Red Sea to Paradise Island for beach time and open-water views. Swimming and snorkeling stops depend on the confirmed programme and sea conditions.",
-    "image": "assets/images/tour-covers/paradise-island.webp",
+    "image": "assets/images/paradise-20261208/paradise-island-cover.webp",
     "category": "islands",
     "href": "tours/paradise-island.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
-    "imageCredit": "Silar",
     "price": 50,
     "fromPrice": true,
     "priceUnit": "person",
@@ -201,6 +200,138 @@ window.ATLANTIS_TOURS = [
         "unit": "person",
         "base": 50
       }
+    },
+    "gallery": [
+      "assets/images/paradise-20261208/paradise-island-cover.webp"
+    ],
+    "videos": [
+      "assets/videos/paradise-20261208/paradise-island-approach.mp4",
+      "assets/videos/paradise-20261208/red-sea-yacht.mp4",
+      "assets/videos/paradise-20261208/beach-shade-and-sea.mp4",
+      "assets/videos/paradise-20261208/palm-shelter-view.mp4",
+      "assets/videos/paradise-20261208/beach-foam-celebration.mp4",
+      "assets/videos/paradise-20261208/foam-party-on-the-beach.mp4",
+      "assets/videos/paradise-20261208/beach-entertainment.mp4"
+    ],
+    "coverVideo": "",
+    "mediaCaptions": {
+      "assets/images/paradise-20261208/paradise-island-cover.webp": {
+        "en": "Paradise Island’s sign and clear turquoise sea, a still from the arrival video.",
+        "ar": "لافتة جزيرة بارادايس والمياه الفيروزية الصافية، لقطة ثابتة من فيديو الوصول.",
+        "de": "Das Schild von Paradise Island und das klare türkisfarbene Meer, ein Standbild aus dem Ankunftsvideo.",
+        "ru": "Название острова Парадайз и прозрачное бирюзовое море — кадр из видео прибытия.",
+        "fr": "L’enseigne de Paradise Island et la mer turquoise limpide, image extraite de la vidéo d’arrivée.",
+        "pl": "Napis Paradise Island i przejrzyste turkusowe morze, kadr z filmu z dopłynięcia.",
+        "it": "L’insegna di Paradise Island e il mare turchese limpido, un fotogramma del video di arrivo.",
+        "es": "El cartel de Paradise Island y el mar turquesa cristalino, un fotograma del vídeo de llegada.",
+        "cs": "Nápis Paradise Island a průzračné tyrkysové moře, snímek z videa příjezdu.",
+        "tr": "Paradise Island tabelası ve berrak turkuaz deniz, varış videosundan bir kare."
+      },
+      "assets/videos/paradise-20261208/paradise-island-approach.mp4": {
+        "en": "Approaching Paradise Island by boat, passing the clear turquoise water, jetty and island sign.",
+        "ar": "الاقتراب من جزيرة بارادايس بالقارب وسط المياه الفيروزية الصافية، مع ظهور المرسى ولافتة الجزيرة.",
+        "de": "Die Anfahrt nach Paradise Island mit dem Boot, vorbei an klarem türkisfarbenem Wasser, dem Steg und dem Inselschild.",
+        "ru": "Подход к острову Парадайз на лодке: прозрачная бирюзовая вода, причал и название острова.",
+        "fr": "L’approche de Paradise Island en bateau, entre eau turquoise cristalline, ponton et enseigne de l’île.",
+        "pl": "Dopływanie łodzią do Paradise Island: przejrzysta turkusowa woda, pomost i napis wyspy.",
+        "it": "L’avvicinamento a Paradise Island in barca, tra acqua turchese cristallina, pontile e insegna dell’isola.",
+        "es": "La llegada a Paradise Island en barco, entre aguas turquesas cristalinas, el muelle y el cartel de la isla.",
+        "cs": "Příjezd lodí k Paradise Island kolem průzračné tyrkysové vody, mola a nápisu ostrova.",
+        "tr": "Berrak turkuaz sular, iskele ve ada tabelası eşliğinde tekneyle Paradise Island'a yaklaşma."
+      },
+      "assets/videos/paradise-20261208/red-sea-yacht.mp4": {
+        "en": "A white yacht cruising across the Red Sea, filmed from another boat.",
+        "ar": "يخت أبيض يبحر في البحر الأحمر، في لقطة من مركب آخر.",
+        "de": "Eine weiße Yacht auf dem Roten Meer, von einem anderen Boot aus gefilmt.",
+        "ru": "Белая яхта на Красном море, снятая с другого судна.",
+        "fr": "Un yacht blanc navigue sur la mer Rouge, filmé depuis un autre bateau.",
+        "pl": "Biały jacht płynący po Morzu Czerwonym, sfilmowany z innej łodzi.",
+        "it": "Uno yacht bianco in navigazione sul Mar Rosso, ripreso da un’altra barca.",
+        "es": "Un yate blanco navegando por el mar Rojo, filmado desde otra embarcación.",
+        "cs": "Bílá jachta plující po Rudém moři, natočená z jiné lodi.",
+        "tr": "Başka bir tekneden çekilen, Kızıldeniz'de seyreden beyaz bir yat."
+      },
+      "assets/videos/paradise-20261208/beach-shade-and-sea.mp4": {
+        "en": "Shaded beach seating beneath palm-frond parasols, with the turquoise Red Sea beyond.",
+        "ar": "جلسات شاطئية تحت مظلات من سعف النخيل وخلفها مياه البحر الأحمر الفيروزية.",
+        "de": "Schattige Strandplätze unter Palmblattschirmen mit Blick auf das türkisfarbene Rote Meer.",
+        "ru": "Места для отдыха под пальмовыми зонтиками с видом на бирюзовое Красное море.",
+        "fr": "Des places ombragées sous des parasols en palmes, face à la mer Rouge turquoise.",
+        "pl": "Zacienione miejsca na plaży pod palmowymi parasolami z widokiem na turkusowe Morze Czerwone.",
+        "it": "Sedute all’ombra di ombrelloni di palma con vista sul Mar Rosso turchese.",
+        "es": "Asientos a la sombra de sombrillas de palma frente al mar Rojo turquesa.",
+        "cs": "Stinná místa na pláži pod palmovými slunečníky s výhledem na tyrkysové Rudé moře.",
+        "tr": "Palmiye yapraklı şemsiyelerin altında, turkuaz Kızıldeniz manzaralı gölgeli plaj oturma alanları."
+      },
+      "assets/videos/paradise-20261208/palm-shelter-view.mp4": {
+        "en": "A closer view of the palm-frond shelters and comfortable beach seating overlooking the sea.",
+        "ar": "لقطة أقرب لمظلات سعف النخيل وجلسات الشاطئ المطلة على البحر.",
+        "de": "Ein näherer Blick auf die Palmblattschirme und gemütlichen Sitzplätze mit Meerblick.",
+        "ru": "Ближе к пальмовым навесам и уютным местам для отдыха с видом на море.",
+        "fr": "Vue rapprochée des abris en palmes et des sièges de plage face à la mer.",
+        "pl": "Zbliżenie palmowych zadaszeń i wygodnych miejsc wypoczynku z widokiem na morze.",
+        "it": "Una vista ravvicinata dei ripari in palma e delle comode sedute sulla spiaggia affacciata sul mare.",
+        "es": "Vista cercana de los refugios de palma y los cómodos asientos de playa frente al mar.",
+        "cs": "Bližší pohled na palmové přístřešky a pohodlné posezení u moře.",
+        "tr": "Palmiye yapraklı gölgeliklere ve deniz manzaralı rahat plaj oturma alanlarına yakından bakış."
+      },
+      "assets/videos/paradise-20261208/beach-foam-celebration.mp4": {
+        "en": "A lively foam celebration on the sandy beach at Paradise Island.",
+        "ar": "أجواء احتفالية بالفوم على شاطئ جزيرة بارادايس الرملي.",
+        "de": "Eine lebhafte Schaumparty am Sandstrand von Paradise Island.",
+        "ru": "Весёлая пенная вечеринка на песчаном пляже острова Парадайз.",
+        "fr": "Une fête de mousse animée sur la plage de sable de Paradise Island.",
+        "pl": "Wesoła impreza w pianie na piaszczystej plaży Paradise Island.",
+        "it": "Una vivace festa della schiuma sulla spiaggia sabbiosa di Paradise Island.",
+        "es": "Una animada fiesta de espuma en la playa de arena de Paradise Island.",
+        "cs": "Veselá pěnová párty na písečné pláži Paradise Island.",
+        "tr": "Paradise Island'ın kumlu plajında eğlenceli bir köpük partisi."
+      },
+      "assets/videos/paradise-20261208/foam-party-on-the-beach.mp4": {
+        "en": "Bubbles and foam filling the beach during an outdoor entertainment activity.",
+        "ar": "فقاعات ورغوة تملأ الشاطئ خلال نشاط ترفيهي في الهواء الطلق.",
+        "de": "Blasen und Schaum erfüllen den Strand bei einem Unterhaltungsprogramm im Freien.",
+        "ru": "Пузырьки и пена заполняют пляж во время развлекательной программы на свежем воздухе.",
+        "fr": "Des bulles et de la mousse recouvrent la plage lors d’une animation en plein air.",
+        "pl": "Bąbelki i piana wypełniają plażę podczas zabawy na świeżym powietrzu.",
+        "it": "Bolle e schiuma sulla spiaggia durante un’attività di intrattenimento all’aperto.",
+        "es": "Burbujas y espuma llenan la playa durante una actividad de entretenimiento al aire libre.",
+        "cs": "Bubliny a pěna zaplňují pláž při venkovní zábavě.",
+        "tr": "Açık hava eğlencesi sırasında plajı kaplayan baloncuklar ve köpük."
+      },
+      "assets/videos/paradise-20261208/beach-entertainment.mp4": {
+        "en": "Outdoor beach entertainment and dancing beside the island’s wooden facilities.",
+        "ar": "فقرات ترفيهية ورقص على الشاطئ بجوار المنشآت الخشبية في الجزيرة.",
+        "de": "Unterhaltung und Tanz am Strand neben den Holzbauten der Insel.",
+        "ru": "Развлечения и танцы на пляже рядом с деревянными постройками острова.",
+        "fr": "Animations et danse sur la plage près des installations en bois de l’île.",
+        "pl": "Zabawa i taniec na plaży obok drewnianych obiektów na wyspie.",
+        "it": "Intrattenimento e balli sulla spiaggia accanto alle strutture in legno dell’isola.",
+        "es": "Entretenimiento y baile en la playa junto a las instalaciones de madera de la isla.",
+        "cs": "Zábava a tanec na pláži u dřevěných ostrovních staveb.",
+        "tr": "Adanın ahşap tesislerinin yanında plaj eğlencesi ve dans."
+      }
+    },
+    "mediaPosters": {
+      "assets/videos/paradise-20261208/paradise-island-approach.mp4": "assets/images/paradise-20261208/paradise-island-approach-poster.webp",
+      "assets/videos/paradise-20261208/red-sea-yacht.mp4": "assets/images/paradise-20261208/red-sea-yacht-poster.webp",
+      "assets/videos/paradise-20261208/beach-shade-and-sea.mp4": "assets/images/paradise-20261208/beach-shade-and-sea-poster.webp",
+      "assets/videos/paradise-20261208/palm-shelter-view.mp4": "assets/images/paradise-20261208/palm-shelter-view-poster.webp",
+      "assets/videos/paradise-20261208/beach-foam-celebration.mp4": "assets/images/paradise-20261208/beach-foam-celebration-poster.webp",
+      "assets/videos/paradise-20261208/foam-party-on-the-beach.mp4": "assets/images/paradise-20261208/foam-party-on-the-beach-poster.webp",
+      "assets/videos/paradise-20261208/beach-entertainment.mp4": "assets/images/paradise-20261208/beach-entertainment-poster.webp"
+    },
+    "mediaNote": {
+      "en": "Real footage from Paradise Island. Beach activities, entertainment and boat arrangements depend on the confirmed programme and conditions.",
+      "ar": "لقطات حقيقية من جزيرة بارادايس. تتحدد الأنشطة الشاطئية والترفيه وترتيبات المركب حسب البرنامج المؤكد والظروف.",
+      "de": "Echte Aufnahmen von Paradise Island. Strandaktivitäten, Unterhaltung und Bootsarrangements hängen vom bestätigten Programm und den Bedingungen ab.",
+      "ru": "Реальные кадры острова Парадайз. Пляжные развлечения, активности и организация лодочной поездки зависят от подтверждённой программы и условий.",
+      "fr": "Images réelles de Paradise Island. Les activités de plage, animations et modalités du bateau dépendent du programme confirmé et des conditions.",
+      "pl": "Autentyczne nagrania z Paradise Island. Atrakcje plażowe, rozrywka i organizacja rejsu zależą od potwierdzonego programu i warunków.",
+      "it": "Filmati reali di Paradise Island. Attività in spiaggia, intrattenimento e organizzazione della barca dipendono dal programma confermato e dalle condizioni.",
+      "es": "Imágenes reales de Paradise Island. Las actividades de playa, el entretenimiento y los servicios del barco dependen del programa confirmado y las condiciones.",
+      "cs": "Skutečné záběry z Paradise Island. Plážové aktivity, zábava a organizace plavby závisí na potvrzeném programu a podmínkách.",
+      "tr": "Paradise Island’dan gerçek görüntüler. Plaj aktiviteleri, eğlence ve tekne düzenlemeleri onaylanan programa ve koşullara bağlıdır."
     }
   },
   {
