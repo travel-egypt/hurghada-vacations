@@ -25,7 +25,8 @@ jobs:
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
           INDEXNOW_KEY: '43564b0da1f145f6b0163ae81bffc7fa'
-          INITIAL_URLS: '["https://atlantistoursegypt.com/","https://atlantistoursegypt.com/travel-inspiration.html","https://atlantistoursegypt.com/all-tours.html","https://atlantistoursegypt.com/ar/","https://atlantistoursegypt.com/ar/all-tours.html","https://atlantistoursegypt.com/cs/","https://atlantistoursegypt.com/cs/all-tours.html","https://atlantistoursegypt.com/de/","https://atlantistoursegypt.com/de/all-tours.html","https://atlantistoursegypt.com/es/","https://atlantistoursegypt.com/es/all-tours.html","https://atlantistoursegypt.com/fr/","https://atlantistoursegypt.com/fr/all-tours.html","https://atlantistoursegypt.com/it/","https://atlantistoursegypt.com/it/all-tours.html","https://atlantistoursegypt.com/pl/","https://atlantistoursegypt.com/pl/all-tours.html","https://atlantistoursegypt.com/ru/","https://atlantistoursegypt.com/ru/all-tours.html","https://atlantistoursegypt.com/tr/","https://atlantistoursegypt.com/tr/all-tours.html"]'
+          INITIAL_URLS: '["https://atlantistoursegypt.com/","https://atlantistoursegypt.com/travel-inspiration.html","https://atlantistoursegypt.com/all-tours.html","https://atlantistoursegypt.com/ar/index.html","https://atlantistoursegypt.com/ar/all-tours.html","https://atlantistoursegypt.com/cs/index.html","https://atlantistoursegypt.com/cs/all-tours.html","https://atlantistoursegypt.com/de/index.html","https://atlantistoursegypt.com/de/all-tours.html","https://atlantistoursegypt.com/es/index.html","https://atlantistoursegypt.com/es/all-tours.html","https://atlantistoursegypt.com/fr/index.html","https://atlantistoursegypt.com/fr/all-tours.html","https://atlantistoursegypt.com/it/index.html","https://atlantistoursegypt.com/it/all-tours.html","https://atlantistoursegypt.com/pl/index.html","https://atlantistoursegypt.com/pl/all-tours.html","https://atlantistoursegypt.com/ru/index.html","https://atlantistoursegypt.com/ru/all-tours.html","https://atlantistoursegypt.com/tr/index.html","https://atlantistoursegypt.com/tr/all-tours.html"]'
+          LOCALE_CANONICAL_BOOTSTRAP_V2: '["https://atlantistoursegypt.com/ar/index.html","https://atlantistoursegypt.com/cs/index.html","https://atlantistoursegypt.com/de/index.html","https://atlantistoursegypt.com/es/index.html","https://atlantistoursegypt.com/fr/index.html","https://atlantistoursegypt.com/it/index.html","https://atlantistoursegypt.com/pl/index.html","https://atlantistoursegypt.com/ru/index.html","https://atlantistoursegypt.com/tr/index.html"]'
         shell: bash
         run: |
           set -euo pipefail
@@ -79,6 +80,9 @@ jobs:
               old = subprocess.run(['git','cat-file','-e',BEFORE+':'+WORKFLOW],capture_output=True)
               if old.returncode != 0:
                   for url in json.loads(os.environ['INITIAL_URLS']):
+                      changes.setdefault(url, b'')
+              elif b'LOCALE_CANONICAL_BOOTSTRAP_V2' not in git('show', BEFORE+':'+WORKFLOW):
+                  for url in json.loads(os.environ['LOCALE_CANONICAL_BOOTSTRAP_V2']):
                       changes.setdefault(url, b'')
           elif os.environ['EVENT'] == 'workflow_dispatch':
               # Manual runs are for the initial confirmed changes, not the full sitemap.
