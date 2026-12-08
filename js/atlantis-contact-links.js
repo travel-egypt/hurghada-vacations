@@ -1,3 +1,5 @@
+/* Shared device-language entry point. */
+;(function(){if(window.__ATLANTIS_LANGUAGE_V1__||document.getElementById("atl-language-loader")||document.querySelector('script[src$="/js/atlantis-language.js"]'))return;const s=document.createElement("script");s.id="atl-language-loader";s.src="/js/atlantis-language.js";s.async=true;document.head.appendChild(s);})();
 /* Atlantis official contact network — one accessible set of links for every public page. */
 (function () {
   "use strict";

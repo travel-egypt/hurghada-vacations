@@ -1,3 +1,5 @@
+/* Shared device-language entry point. */
+;(function(){if(window.__ATLANTIS_LANGUAGE_V1__||document.getElementById("atl-language-loader")||document.querySelector('script[src$="/js/atlantis-language.js"]'))return;const s=document.createElement("script");s.id="atl-language-loader";s.src="/js/atlantis-language.js";s.async=true;document.head.appendChild(s);})();
 /* ATLANTIS TOURS AND EXPERIENCES — Navigation & premium transitions V2.
    Routes are derived from the checked GitHub file inventory.
    The optional SEO sync workflow refreshes this map from the actual repository. */
@@ -164,6 +166,9 @@
         if(!codes.has(lang))return;
         const target=languageTarget(lang);
         if(!target)return;
+        // Explicit language selections take precedence over automatic device matching.
+        try { localStorage.setItem("atlantis_language_choice_v1",lang); } catch (_) {}
+        try { sessionStorage.setItem("atlantis_language_choice_v1",lang); } catch (_) {}
         event.preventDefault();event.stopImmediatePropagation();
         if(lang===pathLang){syncSelector();return;}
         try{localStorage.setItem("atlantis_lang",lang);}catch(_){}

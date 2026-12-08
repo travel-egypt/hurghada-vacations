@@ -9,12 +9,12 @@ const prefix=(l)=>l==="en"?"":l+"/";
 const url=(p)=>new URL(p,SCOPE).href;
 const guidePages=(l)=>[prefix(l)+"features/pocket-guide.html",prefix(l)+"hurghada-price-guide.html"];
 const manifests=(l)=>[prefix(l)+"manifest.webmanifest",prefix(l)+"atlantis-price-guide.webmanifest"];
-const CORE=["js/atlantis-contact-links.js","js/atlantis-exchange-rates.js","css/atlantis-unified.css","js/atlantis-unified.js","js/atlantis-offline.js","assets/images/atlantis-logo-ui-144-v1.webp","assets/images/atlantis-logo-card-720-v1.webp","assets/images/atlantis-logo-icon-96-v1.png","features/atlantis-guide-icon.svg","pocket-guide-icon.svg","assets/pwa/pocket-192.png","assets/pwa/pocket-512.png","assets/pwa/price-192.png","assets/pwa/price-512.png","js/main.js"];
+const CORE=["js/atlantis-language.js","js/atlantis-contact-links.js","js/atlantis-exchange-rates.js","css/atlantis-unified.css","js/atlantis-unified.js","js/atlantis-offline.js","assets/images/atlantis-logo-ui-144-v1.webp","assets/images/atlantis-logo-card-720-v1.webp","assets/images/atlantis-logo-icon-96-v1.png","features/atlantis-guide-icon.svg","pocket-guide-icon.svg","assets/pwa/pocket-192.png","assets/pwa/pocket-512.png","assets/pwa/price-192.png","assets/pwa/price-512.png","js/main.js"];
 const ALL=[...CORE,...LANGS.flatMap(l=>[...guidePages(l),...manifests(l)])];
 /* ATL_WALLET_OFFLINE_V2 */
 const walletPages=l=>[prefix(l)+"features/travel-wallet.html",prefix(l)+"features/travel-wallet.webmanifest"];
 const WALLET_SPECIFIC=["js/atlantis-wallet.js","js/atlantis-wallet-pwa.js","css/atlantis-wallet.css","assets/pwa/wallet-192.png","assets/pwa/wallet-512.png",...LANGS.flatMap(walletPages)];
-const WALLET_ALL=["js/atlantis-contact-links.js",...WALLET_SPECIFIC,"js/atlantis-exchange-rates.js","js/main.js","css/atlantis-unified.css","js/atlantis-unified.js","assets/images/atlantis-logo-ui-144-v1.webp","assets/images/atlantis-logo-icon-96-v1.png"];
+const WALLET_ALL=["js/atlantis-language.js","js/atlantis-contact-links.js",...WALLET_SPECIFIC,"js/atlantis-exchange-rates.js","js/main.js","css/atlantis-unified.css","js/atlantis-unified.js","assets/images/atlantis-logo-ui-144-v1.webp","assets/images/atlantis-logo-icon-96-v1.png"];
 const walletOnly=new Set(WALLET_SPECIFIC.map(url)),walletURLs=new Set(WALLET_ALL.map(url));
 const walletMarker=url("__atlantis_wallet_offline_v2_ready__");
 const essential=new Set([...ALL,...WALLET_ALL,"logo.png"].map(url));
@@ -46,6 +46,8 @@ async function ready(paths){const c=await caches.open(CACHE);return (await Promi
 self.addEventListener("install",e=>e.waitUntil((async()=>{
  // Only small shared resources. A failed file does not prevent worker installation.
  await saveFiles(CORE);
+ // Refresh the new router and its shared loaders without invalidating saved offline guides/wallets.
+ await saveFiles(["js/atlantis-language.js","js/main.js","js/atlantis-unified.js","js/atlantis-contact-links.js"],true);
  await self.skipWaiting();
 })()));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
