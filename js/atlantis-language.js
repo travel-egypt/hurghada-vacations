@@ -37,8 +37,12 @@
   }, true);
   document.addEventListener("change", event => {
     const el = event.target;
-    if (!el || el.tagName !== "SELECT" || !["atlantisLanguageSelect","lang","langSelect","languageSelect"].includes(el.id)) return;
-    if (el.id === "lang" && location.pathname.startsWith("/atlantis-assistant/")) return; // chat language is not a site language selection
+    if (!el || el.tagName !== "SELECT") return;
+    if (location.pathname.startsWith("/atlantis-assistant/") || (el.closest && el.closest("form"))) return; // chat/booking language fields aren't site preferences
+    const known = ["atlantisLanguageSelect","lang","langSelect","languageSelect"].includes(el.id);
+    const options = Array.from(el.options || []).map(option => valid(option.value));
+    const localePicker = options.length >= 3 && options.every(Boolean) && options.includes("en");
+    if (!known && !localePicker) return;
     const code = valid(el.value);
     if (code) remember(code);
   }, true);
