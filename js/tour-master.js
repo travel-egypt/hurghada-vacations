@@ -235,6 +235,20 @@
 
     .at-captioned-media figure { margin: 0; min-width: 0; }
     .at-captioned-media video { aspect-ratio: 9/16; max-height: 440px; object-fit: contain; }
+    /* Paradise footage is portrait; preserve the full vertical frame instead of
+       applying the general landscape tour-video sizing. */
+    .at-master.at-has-captioned-media .at-video-grid.at-captioned-media video[src*="/paradise-20261208/"] {
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 9 / 20 !important;
+      max-height: 480px !important;
+      object-fit: contain !important;
+    }
+    @media (max-width: 560px) {
+      .at-master.at-has-captioned-media .at-video-grid.at-captioned-media video[src*="/paradise-20261208/"] {
+        max-height: 350px !important;
+      }
+    }
     .at-media-caption { font-size: .88rem; line-height: 1.5; padding: 7px 3px; overflow-wrap: anywhere; }
     .at-dialog-caption { margin: 9px 0; font-size: .94rem; line-height: 1.5; text-align: center; }
     @media(max-width: 560px) {
