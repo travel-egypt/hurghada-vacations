@@ -48,18 +48,19 @@
   }, true);
   function matchLanding() {
     if (navigator.onLine === false) return;
-    // A locale-specific URL, history navigation or refresh should stay exactly as requested.
-    if (pathLanguage(location.pathname) !== "en" || valid(document.documentElement.lang) !== "en") return;
+    const pageLanguage = pathLanguage(location.pathname);
+    if (valid(document.documentElement.lang) !== pageLanguage) return;
     let navigation;
     try { navigation = performance.getEntriesByType("navigation")[0]; } catch (_) {}
     if (navigation && ["reload","back_forward"].includes(navigation.type)) return;
     let internal = null;
     try { if (document.referrer) { const from = new URL(document.referrer); if (from.origin === location.origin) internal = from; } } catch (_) {}
+    // Keep localized navigation inside the site. Older links to English pages
+    // can still inherit the language of the previous page.
+    if (internal && pageLanguage !== "en") return;
     const saved = preferred();
-    // On internal navigation retain the language of the previous localised page
-    // if a legacy link pointed to English, but never override an explicit English selection.
     const choice = internal ? (saved === "en" ? "en" : pathLanguage(internal.pathname)) : (saved || deviceLanguage());
-    if (choice === "en") return;
+    if (choice === pageLanguage) return;
     // Only follow an explicitly declared same-page language alternate; never guess a path.
     const alternate = Array.from(document.querySelectorAll('link[rel="alternate"][hreflang][href]'))
       .find(link => normalise(link.getAttribute("hreflang")) === choice);
@@ -68,6 +69,10 @@
     try { destination = new URL(alternate.getAttribute("href"), location.href); } catch (_) { return; }
     if (destination.origin !== location.origin || !/^https?:$/.test(destination.protocol) ||
         pathLanguage(destination.pathname) !== choice || destination.pathname === location.pathname) return;
+    // A redirect to English can carry the original localized page as its referrer.
+    // Treat home-page URLs with and without index.html as equivalent.
+    const pagePath = path => path.replace(/\/index\.html$/, "/");
+    if (internal && pagePath(internal.pathname) === pagePath(destination.pathname)) return;
     destination.search = location.search;
     destination.hash = location.hash;
     // Guard against a bad alternate or an unexpected server redirect loop.
