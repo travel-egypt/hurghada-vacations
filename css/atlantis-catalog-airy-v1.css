@@ -1,4 +1,4 @@
-/* Atlantis catalog — calm, photo-first layout. Only all-tours pages load this sheet. */
+/* Atlantis catalog — calm, photo-first layout. The homepage also uses the shared compact navigation below. */
 html.atl-catalog .atl-catalog-intro {
   display:block; min-height:0!important; background:var(--atl-bg)!important; overflow:visible;
 }
@@ -19,7 +19,16 @@ html.atl-catalog .atl-catalog-toolbar {
   display:grid; align-items:stretch; gap:10px; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) auto;
   grid-template-areas:"search filters saved" "enquiry enquiry enquiry"; margin-bottom:14px;
 }
+html.atl-catalog .atl-catalog-toolbar:has(#clearFilters:not([hidden])) {
+  grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) auto auto;
+  grid-template-areas:"search filters saved reset" "enquiry enquiry enquiry enquiry";
+}
 html.atl-catalog .atl-catalog-toolbar .tools {display:contents}
+html.atl-catalog #clearFilters {
+  grid-area:reset; min-width:0; min-height:48px; margin:0; padding:8px 12px;
+  white-space:normal; overflow-wrap:anywhere; border-radius:8px; line-height:1.3;
+}
+html.atl-catalog #clearFilters[hidden] {display:none!important}
 html.atl-catalog .atl-catalog-toolbar #filters {grid-area:filters; margin:0; display:block; min-width:0}
 html.atl-catalog .atl-category-select {
   display:block; width:100%; min-width:0; color-scheme:dark; min-height:48px; padding:10px 12px;
@@ -65,55 +74,66 @@ html.atl-catalog .two-col {gap:24px;margin-top:54px}
 html.atl-catalog .panel {padding:24px}
 html.atl-catalog .faq,html.atl-catalog .cta {margin-top:48px}
 /* Same menu content, collapsed by default instead of a wall of buttons. */
-html.atl-catalog .atl-shell.atl-catalog-nav-ready {display:flex;flex-direction:column}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-brand-row {
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready {display:flex;flex-direction:column}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-brand-row {
   order:0;flex-wrap:nowrap;justify-content:flex-start;gap:12px;padding:10px max(16px,3vw);
 }
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-brand-link {flex:1;min-width:0}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-language {margin-inline-start:auto}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-catalog-nav-toggle {
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-brand-link {flex:1;min-width:0}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-language {margin-inline-start:auto}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-catalog-nav-toggle {
   flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:22px;line-height:1;border:1px solid var(--atl-border);border-radius:8px;color:var(--atl-text);background:transparent;cursor:pointer;
 }
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-catalog-sub-actions {order:3}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready:not(.atl-nav-open)>:is(.atl-quick,.atl-menu,.atl-catalog-sub-actions) {display:none!important}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-menu,
-html.atl-catalog .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-quick {
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-catalog-sub-actions {order:3}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready:not(.atl-nav-open)>:is(.atl-quick,.atl-menu,.atl-catalog-sub-actions) {display:none!important}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-menu,
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-quick {
   display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:4px!important;padding:10px max(16px,3vw);order:1;background:transparent;
 }
-html.atl-catalog .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-quick {order:2;border-block:1px solid var(--atl-border)}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready :is(.atl-menu,.atl-quick)>a {
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-quick {order:2;border-block:1px solid var(--atl-border)}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready :is(.atl-menu,.atl-quick)>a {
   background:transparent!important;border:0!important;min-height:44px;padding:7px 8px!important;
   color:var(--atl-text)!important;display:flex;align-items:center;justify-content:flex-start;text-align:start;font-size:13px;
 }
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-menu>a[aria-current=page],
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-menu>a[data-atl-key=siteBook] {color:var(--atl-gold)!important}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-quick>a::after {display:none}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-menu>a[hidden],
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-menu>a[data-atl-key=siteDashboard],
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-menu>a[href^="https://atlantis-admin.m47199563.workers.dev/"] {display:none!important}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-catalog-sub-actions {display:flex;padding:4px max(16px,3vw) 12px;gap:0}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-catalog-sub-actions>a:not(.atl-mobile-wa) {display:none}
-html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-catalog-sub-actions>a.atl-mobile-wa {background:transparent!important;color:#a9eed1!important;border:0;padding:8px;min-height:44px;font-size:13px}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-menu>a[aria-current=page],
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-menu>a[data-atl-key=siteBook] {color:var(--atl-gold)!important}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-quick>a::after {display:none}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-menu>a[hidden],
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-menu>a[data-atl-key=siteDashboard],
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-menu>a[href^="https://atlantis-admin.m47199563.workers.dev/"] {display:none!important}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-catalog-sub-actions {display:flex;padding:4px max(16px,3vw) 12px;gap:0}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-catalog-sub-actions>a:not(.atl-mobile-wa) {display:none}
+html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-catalog-sub-actions>a.atl-mobile-wa {background:transparent!important;color:#a9eed1!important;border:0;padding:8px;min-height:44px;font-size:13px}
 @media(max-width:700px){
  html.atl-catalog .atl-catalog-photo {height:clamp(170px,48vw,260px)}
  html.atl-catalog .atl-catalog-intro .container,html.atl-catalog .main.container {width:calc(100% - 32px)}
  html.atl-catalog .atl-catalog-intro .hero-content {padding:24px 0 8px}
  html.atl-catalog .atl-catalog-intro h1 {font-size:clamp(24px,6.4vw,32px)!important}
  html.atl-catalog .main {padding-top:12px}
- html.atl-catalog .atl-catalog-toolbar {grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"search search" "filters saved" "enquiry enquiry";gap:9px;margin-bottom:12px}
+ html.atl-catalog .atl-catalog-toolbar {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"search search" "filters saved" "enquiry enquiry";gap:9px;margin-bottom:12px}
+ html.atl-catalog .atl-catalog-toolbar:has(#clearFilters:not([hidden])) {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:"search search" "filters filters" "saved reset" "enquiry enquiry";
+ }
  html.atl-catalog .atl-catalog-summary {margin:4px 0 20px}
- html.atl-catalog #experiences .grid {grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+ html.atl-catalog #experiences .grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 12px!important}
  html.atl-catalog #experiences .grid>.tour-card .tour-image {max-height:none!important}
  html.atl-catalog #experiences .grid>.tour-card .card-body {padding:14px 1px 0!important}
- html.atl-catalog #experiences .grid>.tour-card h3 {font-size:22px!important}
+ html.atl-catalog #experiences .grid>.tour-card h3 {font-size:clamp(15px,4vw,20px)!important;overflow-wrap:anywhere}
+ html.atl-catalog #experiences .grid>.tour-card .card-bottom {gap:4px;align-items:flex-start}
+ html.atl-catalog #experiences .grid>.tour-card .view-link {min-height:44px;display:flex;align-items:center;overflow-wrap:anywhere}
+ html.atl-catalog #experiences .grid>.tour-card .price-note {font-size:13px}
  html.atl-catalog #experiences .grid>.tour-card .card-body p {
    display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; font-size:13px!important;
  }
- html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-brand-row {gap:8px;padding:9px 12px}
- html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-brand-link {font-size:11px;line-height:1.3}
- html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-language {min-width:52px}
- html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-language summary {padding:8px}
- html.atl-catalog .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-menu,
- html.atl-catalog .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-quick {grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 12px}
- html.atl-catalog .atl-shell.atl-catalog-nav-ready .atl-menu>a[data-atl-key=siteBook] {grid-column:auto}
+ html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-brand-row {gap:8px;padding:9px 12px}
+ html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-brand-link {font-size:11px;line-height:1.3}
+ html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-language {min-width:52px}
+ html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-language summary {padding:8px}
+ html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-menu,
+ html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready.atl-nav-open>.atl-quick {grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 12px}
+ html:is(.atl-catalog,.atl-home-page) .atl-shell.atl-catalog-nav-ready .atl-menu>a[data-atl-key=siteBook] {grid-column:auto}
+}
+
+@media(max-width:340px){
+ html.atl-catalog #experiences .grid {grid-template-columns:minmax(0,1fr)!important}
 }
