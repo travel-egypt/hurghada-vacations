@@ -4,6 +4,7 @@ name: Atlantis Hotel Explorer
     branches: [main]
     paths:
       - data/atlantis-hotel-additions.tsv
+      - .github/workflows/atlantis-hotel-explorer.yml
   workflow_dispatch:
     inputs:
       mode:
@@ -1066,13 +1067,27 @@ jobs:
             git diff --check
             exit 0
           fi
+          site_baseline=0
+          python3 "$WORK/site-validation.py" > "$WORK/site-before.txt" 2>&1 || site_baseline=$?
           python3 "$WORK/generate.py"
           node --check js/main.js
           node --check js/atlantis-hotels.js
           node "$WORK/test.cjs"
           node "$WORK/test-v2.cjs"
           python3 "$WORK/test_notify.py"
-          python3 "$WORK/site-validation.py"
+          site_after=0
+          python3 "$WORK/site-validation.py" > "$WORK/site-after.txt" 2>&1 || site_after=$?
+          if [[ "$site_after" != 0 ]]; then
+            if [[ "$site_baseline" != 0 ]] && cmp -s "$WORK/site-before.txt" "$WORK/site-after.txt"; then
+              echo "::warning::The full-site audit reports the same existing error before and after the hotel rebuild."
+              cat "$WORK/site-after.txt"
+            else
+              cat "$WORK/site-after.txt"
+              exit "$site_after"
+            fi
+          else
+            cat "$WORK/site-after.txt"
+          fi
           git diff --check
       - name: Commit only the validated hotel changes
         shell: bash
