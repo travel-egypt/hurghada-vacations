@@ -1,0 +1,15 @@
+.atl-site-tour{margin:clamp(14px,3vw,26px) auto;max-width:980px;padding-inline:15px;scroll-margin-top:90px}
+.atl-site-tour details{background:#102b3a;color:#f5f3ea;border:1px solid #42606d;border-radius:14px;overflow:hidden}
+.atl-site-tour summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;cursor:pointer;list-style:none}
+.atl-site-tour summary::-webkit-details-marker{display:none}
+.atl-site-tour summary:focus-visible{outline:3px solid #ffde8a;outline-offset:-4px}
+.atl-site-tour summary img{height:48px;width:36px;object-fit:cover;object-position:center;border-radius:5px}
+.atl-site-tour summary strong,.atl-site-tour summary small{display:block}
+.atl-site-tour summary strong{font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.25}
+.atl-site-tour summary small{color:#e3d8bd;margin-top:3px}
+.atl-site-tour .atl-site-tour-play{margin-inline-start:auto;flex:none;color:#10202a;background:#f3cc76;border-radius:50%;display:grid;place-items:center;width:34px;height:34px;font-size:13px}
+.atl-site-tour details[open] .atl-site-tour-play{transform:rotate(90deg)}
+.atl-site-tour .atl-site-tour-player{display:grid;justify-items:center;padding:8px 12px 16px;background:#081c28}
+.atl-site-tour video{display:block;width:min(100%,375px);height:auto;max-height:74vh;aspect-ratio:9/16;background:#081c28;object-fit:contain}
+.atl-site-tour noscript a{display:inline-block;color:#f3cc76;margin-top:10px}
+.atl-site-tour .atl-site-tour-fallback{display:inline-block;color:#f3cc76;margin-top:10px;font-size:.9rem;text-underline-offset:3px}
