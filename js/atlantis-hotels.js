@@ -38,6 +38,9 @@ function comparisonURL(dataURL,ids) {
  return url.href;
 }
 function matches(h,filters){return (!filters.query||normalize(h.search).includes(normalize(filters.query)))&&(!filters.area||h.area===filters.area)&&(!filters.district||h.district===filters.district)&&(!filters.stars||String(h.stars)===filters.stars)&&(!filters.feature||h.features.includes(filters.feature))&&(!filters.features||filters.features.every(f=>h.features.includes(f)))&&(!filters.savedOnly||filters.saved.includes(h.id));}
+function districtOptions(hotels,area,collator){
+ return [...new Set(hotels.filter(h=>!area||h.area===area).map(h=>h.district).filter(Boolean))].sort(collator.compare);
+}
 function compareHotels(x,y,mode,collator){return (mode==="stars"?y.stars-x.stars:0)||collator.compare(x.name,y.name);}
 function list(x,max){return Array.isArray(x)?[...new Set(x.filter(v=>typeof v==="string"&&/^[a-z0-9-]+$/.test(v)))].slice(0,max):[];}
 function dates(a,b){if(!/^\d{4}-\d{2}-\d{2}$/.test(a)||!/^\d{4}-\d{2}-\d{2}$/.test(b))return 0;const x=new Date(a+"T00:00:00Z"),y=new Date(b+"T00:00:00Z");if(!Number.isFinite(+x)||!Number.isFinite(+y)||x.toISOString().slice(0,10)!==a||y.toISOString().slice(0,10)!==b)return 0;return Math.max(0,(y-x)/86400000);}
@@ -94,6 +97,14 @@ function boot(doc,store,fetcher){
   });
   box.before(fields,actions);
  }
+ function updateDistricts(){
+  if(!districtSelect)return;
+  const selected=districtSelect.value;
+  const districts=districtOptions([...cardData.values()],$("ht-area")?.value||"",collator);
+  districtSelect.replaceChildren(option("",t.all),...districts.map(d=>option(d,d)));
+  districtSelect.value=districts.includes(selected)?selected:"";
+  districtSelect.disabled=!districts.length;
+ }
  function enhanceDirectory(){
   const filter=$("ht-filter"),feature=$("ht-feature");if(!filter||!feature||!$("ht-grid"))return;
   feature.options[0].textContent=ui[0];
@@ -104,11 +115,10 @@ function boot(doc,store,fetcher){
   const sortLabel=make("label",ui[2]),sort=make("select");sort.id="ht-sort";
   for(const [value,label] of [["name",ui[3]],["stars",ui[4]]]){const option=make("option",label);option.value=value;sort.append(option);}
   sortLabel.append(sort);featureLabel.parentElement.append(sortLabel);
-  const districts=[...new Set([...cardData.values()].map(h=>h.district).filter(Boolean))].sort(collator.compare);
-  if(districts.length){
+  if([...cardData.values()].some(h=>h.district)){
    const label=make("label",t.district);districtSelect=make("select");districtSelect.id="ht-district";
-   districtSelect.append(option("",t.all),...districts.map(d=>option(d,d)));
    label.append(districtSelect);featureLabel.parentElement.append(label);
+   updateDistricts();
    districtSelect.addEventListener("change",()=>refreshCards(true));
   }
   compareJump=make("a",t.compare,"ht-btn ht-compare-jump");compareJump.href="#ht-comparison";compareJump.hidden=true;filter.querySelector(".ht-actions").append(compareJump);
@@ -187,10 +197,11 @@ function boot(doc,store,fetcher){
   if(b.dataset.compare){if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);else if(state.compare.length<LIMIT)state.compare.push(id);else{message(t.comparelimit);return;}persist();refresh();if(c.hotel&&!storageError)message(t.saved+" · "+t.compare);}
   if(b.dataset.choose){state.hotel=id;persist();refresh();if(!storageError)message(t.chosen+" · "+t.plan);const plan=$("ht-plan");if(plan){plan.tabIndex=-1;plan.focus({preventScroll:true});plan.scrollIntoView({block:"start"});}}
  });
- for(const id of ["ht-search","ht-area","ht-stars"])$(id)?.addEventListener(id==="ht-search"?"input":"change",()=>refreshCards(true));
+ for(const id of ["ht-search","ht-stars"])$(id)?.addEventListener(id==="ht-search"?"input":"change",()=>refreshCards(true));
+ $("ht-area")?.addEventListener("change",()=>{updateDistricts();refreshCards(true);});
  $("ht-more")?.addEventListener("click",()=>{visible+=24;refreshCards(false);});
  $("ht-saved-only")?.addEventListener("click",()=>{savedOnly=!savedOnly;$("ht-saved-only").setAttribute("aria-pressed",String(savedOnly));refreshCards(true);});
- $("ht-reset")?.addEventListener("click",()=>{for(const id of ["ht-search","ht-area","ht-stars","ht-feature","ht-district"])if($(id)&&!$(id).disabled)$(id).value="";savedOnly=false;selectedFeatures.clear();renderFeatureChips();sortMode="name";if($("ht-sort"))$("ht-sort").value="name";$("ht-saved-only").setAttribute("aria-pressed","false");refreshCards(true);});
+ $("ht-reset")?.addEventListener("click",()=>{for(const id of ["ht-search","ht-area","ht-stars","ht-feature","ht-district"])if($(id)&&!$(id).disabled)$(id).value="";savedOnly=false;selectedFeatures.clear();renderFeatureChips();updateDistricts();sortMode="name";if($("ht-sort"))$("ht-sort").value="name";$("ht-saved-only").setAttribute("aria-pressed","false");refreshCards(true);});
  $("ht-clear-compare")?.addEventListener("click",()=>{state.compare=[];persist();refresh();});
  $("ht-children")?.addEventListener("change",()=>ageInputs());
  $("ht-clear-plan")?.addEventListener("click",()=>{state.plan=null;state.hotel="";persist();restorePlan();refresh();$("ht-plan-status").textContent=t.clear;});
@@ -200,6 +211,6 @@ function boot(doc,store,fetcher){
  // Only hotel pages fetch the compact directory; no API credentials or rate requests are made.
  if(fetcher)fetcher(c.dataPath).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1||!Array.isArray(data.hotels))throw Error();for(const h of data.hotels)if(h&&typeof h.id==="string"&&typeof h.name==="string")db.set(h.id,h);state.saved=state.saved.filter(id=>db.has(id));state.compare=state.compare.filter(id=>db.has(id));if(state.hotel&&!db.has(state.hotel))state.hotel="";refresh();}).catch(()=>{});
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,sharedComparison,comparisonURL,UI};
+if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI};
 if(typeof document!=="undefined"){let storage;try{storage=window.localStorage;}catch(_){}boot(document,storage,window.fetch?.bind(window));}
 })();

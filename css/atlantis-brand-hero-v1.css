@@ -57,3 +57,14 @@ html[dir=rtl] .atl-brand-entry-link svg{transform:scaleX(-1)}
 .hero.atl-film-hero.atl-film-archive .atl-film-trigger .atl-play-ring{width:50px;height:50px;flex-basis:50px}
 .hero.atl-film-hero.atl-film-archive .atl-film-trigger{margin-bottom:13px}
 @media(max-width:700px){.hero.atl-film-hero.atl-film-archive{width:calc(100% - 24px);margin:24px auto 15px!important;min-height:330px!important;border-radius:12px}.hero.atl-film-hero.atl-film-archive>.container{width:calc(100% - 32px)!important}.hero.atl-film-hero.atl-film-archive .hero-content{padding:28px 0 22px!important}.hero.atl-film-hero.atl-film-archive h2{font-size:clamp(28px,8vw,42px)!important}}
+
+/* Keep the brand entrance compact enough to reach the planning sections sooner. */
+html.atl-home-page .atl-brand-hero {min-height:clamp(300px,56svh,520px)}
+html.atl-home-page .atl-brand-seal {width:clamp(152px,min(42vw,34svh),320px)}
+html.atl-home-page #digital-tools {scroll-margin-block-start:16px}
+@media(min-width:701px) and (max-width:1250px){
+ html.atl-home-page .cinematic-categories {grid-template-columns:repeat(6,minmax(0,1fr))}
+ html.atl-home-page .cinematic-categories .cat-card {grid-column:span 2}
+ html.atl-home-page .cinematic-categories .cat-card:nth-last-child(2) {grid-column:2/span 2}
+ html.atl-home-page .cinematic-categories .cat-card:last-child {grid-column:4/span 2}
+}

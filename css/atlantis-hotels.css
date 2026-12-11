@@ -77,3 +77,8 @@
  .ht-card .ht-choose{flex-basis:100%}
  .ht-filter-chip{font-size:.79rem}
 }
+
+#ht-filter .ht-fields {grid-template-columns:repeat(3,minmax(0,1fr))}
+#ht-filter .ht-fields label {min-width:0}
+@media(max-width:740px){#ht-filter .ht-fields {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:310px){#ht-filter .ht-fields {grid-template-columns:minmax(0,1fr)}}
