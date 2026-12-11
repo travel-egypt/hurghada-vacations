@@ -55,9 +55,9 @@
     if (navigation && ["reload","back_forward"].includes(navigation.type)) return;
     let internal = null;
     try { if (document.referrer) { const from = new URL(document.referrer); if (from.origin === location.origin) internal = from; } } catch (_) {}
-    // Keep localized navigation inside the site. Older links to English pages
-    // can still inherit the language of the previous page.
-    if (internal && pageLanguage !== "en") return;
+    // Keep explicitly localized landing URLs in the requested language.
+    // Older links to English pages can still inherit the language of the previous page.
+    if (pageLanguage !== "en") return;
     const saved = preferred();
     const choice = internal ? (saved === "en" ? "en" : pathLanguage(internal.pathname)) : (saved || deviceLanguage());
     if (choice === pageLanguage) return;
