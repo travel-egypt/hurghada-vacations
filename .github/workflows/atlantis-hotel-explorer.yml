@@ -316,7 +316,7 @@ jobs:
            return f'''<title>{e(title)} | Atlantis</title>
           <meta name="description" content="{e(desc)}">
           <meta name="robots" content="index,follow,max-image-preview:large">
-          <meta name="atlantis-hotel-revision" content="hotels-v1">
+          <meta name="atlantis-hotel-revision" content="hotels-v3">
           <link rel="canonical" href="{canonical}">
           {alt}
           <link rel="alternate" hreflang="x-default" href="{BASE+k}">
@@ -869,7 +869,7 @@ jobs:
                   if url==BASE+"sitemap.xml":
                       found={v.text for v in ET.fromstring(text).iter("{"+NS+"}loc")}
                       return set(URLS).issubset(found)
-                  return '<meta name="atlantis-hotel-revision" content="hotels-v1">' in text and ('<link rel="canonical" href="'+url+'">') in text
+                  return '<meta name="atlantis-hotel-revision" content="hotels-v3">' in text and ('<link rel="canonical" href="'+url+'">') in text
               except Exception:return False
           def verify_live(attempts=8):
               for attempt in range(attempts):
@@ -898,7 +898,7 @@ jobs:
           import notify as n
           from urllib.parse import urlsplit
           p=n.payload()
-          assert len(p["urlList"])==len(set(p["urlList"]))==880
+          assert len(p["urlList"])==len(set(p["urlList"]))==len(n.KEYS)*len(n.LANGS)
           assert all(urlsplit(u).netloc==p["host"] and u.startswith(n.BASE) for u in p["urlList"])
           assert p["keyLocation"]==n.BASE+p["key"]+".txt"
           assert len(set(n.SAMPLE))==30 and set(n.SAMPLE)<set(n.URLS)
@@ -906,7 +906,7 @@ jobs:
           def mock(url):
               if url==n.KEY_LOCATION:return n.INDEX_KEY+"\n"
               if url==n.BASE+"sitemap.xml":return '<urlset xmlns="'+n.NS+'">'+''.join('<url><loc>'+u+'</loc></url>' for u in n.URLS)+'</urlset>'
-              return '<meta name="atlantis-hotel-revision" content="hotels-v1"><link rel="canonical" href="'+url+'">'
+              return '<meta name="atlantis-hotel-revision" content="hotels-v3"><link rel="canonical" href="'+url+'">'
           n.fetch=mock
           assert n.verify_live(1)
           n.fetch=lambda url:"custom 404"
