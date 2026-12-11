@@ -10,6 +10,7 @@
     if (row && menu) {
       mobile = source.cloneNode(true);
       mobile.classList.add("atl-plan-tools-mobile");
+      mobile.removeAttribute("id");
       row.append(mobile);
       shell.classList.add("atl-tools-ready");
       mobile.addEventListener("toggle", () => {
@@ -18,6 +19,13 @@
       menu.addEventListener("click", () => { if (menu.getAttribute("aria-expanded") === "true") mobile.open = false; });
     }
     const instances = [source, mobile].filter(Boolean);
+    function openAnchoredTools() {
+      if (window.location.hash !== "#digital-tools") return;
+      const current = instances.find(control => control.getClientRects().length);
+      if (current) current.open = true;
+    }
+    window.addEventListener("hashchange", openAnchoredTools);
+    openAnchoredTools();
     document.addEventListener("click", event => {
       for (const control of instances) if (control.open && !control.contains(event.target)) control.open = false;
     });
