@@ -1,0 +1,36 @@
+/* Featured travel-planning links on the Atlantis homepages. */
+.atl-plan-feature { padding: clamp(30px, 5vw, 66px) 0; }
+.atl-plan-feature .atl-plan-head { max-width: 54ch; margin-block-end: 18px; }
+.atl-plan-feature .atl-plan-head h2 { margin: 0 0 6px; color: #f6efe2; font-size: clamp(1.55rem, 4vw, 2.25rem); line-height: 1.15; }
+.atl-plan-feature .atl-plan-head p { margin: 0; color: #c0d6dc; }
+.atl-plan-feature .atl-plan-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.atl-plan-feature a.atl-plan-card { display: grid; grid-template-columns: 3rem minmax(0,1fr); align-items: start; gap: 12px; min-width: 0; padding: clamp(16px, 3vw, 26px); border-radius: 16px; border: 1px solid #527680; background: linear-gradient(140deg,#163a49,#0c2736); color: #f6efe2; text-decoration: none; overflow-wrap: anywhere; }
+.atl-plan-feature a.atl-plan-card:hover { border-color: #eac781; background: linear-gradient(140deg,#204858,#112f3f); }
+.atl-plan-feature a.atl-plan-card:focus-visible { outline: 3px solid #f0cd85; outline-offset: 3px; }
+.atl-plan-feature .atl-plan-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 12px; color: #f0cd85; background: #244b55; }
+.atl-plan-feature .atl-plan-icon svg { width: 1.55rem; height: 1.55rem; }
+.atl-plan-feature .atl-plan-card h3 { margin: 1px 0 6px; color: #f6efe2; font-size: clamp(1.03rem, 2.3vw, 1.3rem); line-height: 1.25; }
+.atl-plan-feature .atl-plan-card p { margin: 0 0 12px; color: #c8dce1; font-size: .96rem; line-height: 1.5; }
+.atl-plan-feature .atl-plan-action { display: inline-flex; align-items: center; gap: .5em; color: #f0cd85; font-weight: 750; }
+.atl-plan-feature .atl-plan-arrow:dir(rtl) { display: inline-block; transform: scaleX(-1); }
+@media (max-width: 620px) { .atl-plan-feature .atl-plan-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Separate travel tools disclosure in the homepage header. */
+.atl-plan-tools { position: relative; flex: none; color: #f8efda; }
+.atl-plan-tools summary { list-style: none; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; min-height:44px; padding:5px 11px; border:1px solid #c8a85e; border-radius:8px; background:#173644; color:#ffe2a0; font-weight:750; text-align:center; }
+.atl-plan-tools summary::-webkit-details-marker { display:none; }
+.atl-plan-tools summary:focus-visible,.atl-plan-tools-panel a:focus-visible { outline:2px solid #f9d183; outline-offset:2px; }
+.atl-plan-tools-panel { position:absolute; isolation:isolate; z-index:305; inset-inline-end:0; top:calc(100% + 5px); width:min(84vw,23rem); max-height:65vh; overflow:auto; border:1px solid #617b80; border-radius:12px; background:#102f3d; box-shadow:0 12px 28px #0008; padding:7px; }
+.atl-plan-tools-panel a { display:flex; align-items:center; min-height:44px; padding:8px 11px; border-radius:7px; color:#f7f0e1; text-align:start; text-decoration:none; }
+.atl-plan-tools-panel a:nth-child(-n+2) { background:#1d4451; color:#ffe2a0; font-weight:750; }
+.atl-plan-tools-panel a+a { margin-top:3px; }
+.atl-plan-tools-panel a:hover { background:#2b5260; }
+.atl-plan-tools-mobile { display:none; }
+@media(max-width:700px) {
+ .atl-shell.atl-tools-ready .atl-brand-row>.atl-plan-tools { display:none; }
+ .atl-shell.atl-tools-ready .atl-compact-actions { grid-template-columns:repeat(6,minmax(0,1fr)); }
+ .atl-shell.atl-tools-ready .atl-compact-actions>a { grid-column:span 2; }
+ .atl-shell.atl-tools-ready .atl-compact-actions>.atl-menu-toggle,.atl-shell.atl-tools-ready .atl-compact-actions>.atl-plan-tools-mobile { grid-column:span 3; }
+ .atl-shell.atl-tools-ready .atl-compact-actions>.atl-plan-tools-mobile { display:block; padding:0; border:0; background:none; overflow-wrap:normal; }
+ .atl-plan-tools-mobile summary { width:100%; padding-inline:5px; }
+}
