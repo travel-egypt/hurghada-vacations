@@ -1809,7 +1809,11 @@ window.ATLANTIS_TOURS = [
       "assets/images/trip-galleries/hurghada-mosque.webp",
       "assets/images/trip-galleries/hurghada-fishmarket.webp",
       "assets/images/trip-galleries/hurghada-dahar-bazaar.webp",
-      "assets/images/trip-galleries/hurghada-coptic-church.webp"
+      "assets/images/trip-galleries/hurghada-coptic-church.webp",
+      "assets/images/trip-galleries/hurghada-old-port.webp",
+      "assets/images/trip-galleries/hurghada-dahar-produce.webp",
+      "assets/images/trip-galleries/hurghada-sheraton-street.webp",
+      "assets/images/trip-galleries/hurghada-juice-shop.webp"
     ],
     "mediaCaptions": {
       "assets/images/trip-galleries/hurghada-marina.webp": {
@@ -1883,6 +1887,54 @@ window.ATLANTIS_TOURS = [
         "ar": "الكنيسة القبطية في الدهار، صورة أرشيفية (٢٠١٢)",
         "cs": "Koptský kostel v El Daharu, archiv (2012)",
         "tr": "El Dahar’daki Kıpti kilisesi, arşiv (2012)"
+      },
+      "assets/images/trip-galleries/hurghada-old-port.webp": {
+        "en": "Boats in Hurghada port (archive · 2004)",
+        "de": "Boote im Hafen von Hurghada (Archiv · 2004)",
+        "ru": "Лодки в порту Хургады (архив · 2004)",
+        "fr": "Bateaux dans le port de Hurghada (archive · 2004)",
+        "pl": "Łodzie w porcie w Hurghadzie (archiwum · 2004)",
+        "it": "Barche nel porto di Hurghada (archivio · 2004)",
+        "es": "Barcos en el puerto de Hurgada (archivo · 2004)",
+        "ar": "مراكب في ميناء الغردقة (أرشيف · ٢٠٠٤)",
+        "cs": "Lodě v přístavu v Hurghadě (archiv · 2004)",
+        "tr": "Hurgada limanında tekneler (arşiv · 2004)"
+      },
+      "assets/images/trip-galleries/hurghada-dahar-produce.webp": {
+        "en": "Fruit and vegetable shop in El Dahar (archive · 2008)",
+        "de": "Obst- und Gemüseladen in El Dahar (Archiv · 2008)",
+        "ru": "Овощная лавка в Эль-Дахаре (архив · 2008)",
+        "fr": "Marchand de fruits et légumes à El Dahar (archive · 2008)",
+        "pl": "Sklep z owocami i warzywami w El Dahar (archiwum · 2008)",
+        "it": "Negozio di frutta e verdura a El Dahar (archivio · 2008)",
+        "es": "Frutería en El Dahar (archivo · 2008)",
+        "ar": "محل فاكهة وخضار في الدهار (أرشيف · ٢٠٠٨)",
+        "cs": "Obchod s ovocem a zeleninou v El Daharu (archiv · 2008)",
+        "tr": "El Dahar’da meyve sebze dükkânı (arşiv · 2008)"
+      },
+      "assets/images/trip-galleries/hurghada-sheraton-street.webp": {
+        "en": "Sheraton Street, Hurghada (2025)",
+        "de": "Sheraton-Straße, Hurghada (2025)",
+        "ru": "Улица Шератон, Хургада (2025)",
+        "fr": "Rue Sheraton, Hurghada (2025)",
+        "pl": "Ulica Sheraton w Hurghadzie (2025)",
+        "it": "Via Sheraton a Hurghada (2025)",
+        "es": "Calle Sheraton, Hurgada (2025)",
+        "ar": "شارع الشيراتون في الغردقة (٢٠٢٥)",
+        "cs": "Ulice Sheraton v Hurghadě (2025)",
+        "tr": "Sheraton Caddesi, Hurgada (2025)"
+      },
+      "assets/images/trip-galleries/hurghada-juice-shop.webp": {
+        "en": "Juice shop in Hurghada (2026)",
+        "de": "Saftladen in Hurghada (2026)",
+        "ru": "Магазин соков в Хургаде (2026)",
+        "fr": "Boutique de jus à Hurghada (2026)",
+        "pl": "Sklep z sokami w Hurghadzie (2026)",
+        "it": "Negozio di succhi a Hurghada (2026)",
+        "es": "Tienda de zumos en Hurgada (2026)",
+        "ar": "محل عصير في الغردقة (٢٠٢٦)",
+        "cs": "Obchod s džusy v Hurghadě (2026)",
+        "tr": "Hurgada’da meyve suyu dükkânı (2026)"
       }
     }
   },
@@ -2122,10 +2174,88 @@ window.ATLANTIS_TOURS = [
         "ar": "طريق الكباش عند معبد الأقصر (٢٠١٩)",
         "cs": "Alej sfing u Luxorského chrámu (2019)",
         "tr": "Luksor Tapınağı’ndaki Sfenks Yolu (2019)"
+      },
+      "assets/images/trip-galleries/luxor-hypostyle.webp": {
+        "en": "Great Hypostyle Hall, Karnak (2026)",
+        "de": "Großer Säulensaal von Karnak (2026)",
+        "ru": "Большой гипостильный зал Карнака (2026)",
+        "fr": "Grande salle hypostyle de Karnak (2026)",
+        "pl": "Wielka Sala Hypostylowa w Karnaku (2026)",
+        "it": "Grande sala ipostila di Karnak (2026)",
+        "es": "Gran sala hipóstila de Karnak (2026)",
+        "ar": "بهو الأعمدة الكبرى في الكرنك (٢٠٢٦)",
+        "cs": "Velká hypostylová síň v Karnaku (2026)",
+        "tr": "Karnak Büyük Hipostil Salonu (2026)"
+      },
+      "assets/images/trip-galleries/luxor-valley-landscape.webp": {
+        "en": "Tomb corridor, Valley of the Kings (2025)",
+        "de": "Grabkorridor im Tal der Könige (2025)",
+        "ru": "Коридор гробницы в Долине царей (2025)",
+        "fr": "Couloir d’une tombe dans la vallée des Rois (2025)",
+        "pl": "Korytarz grobowca w Dolinie Królów (2025)",
+        "it": "Corridoio di una tomba nella Valle dei Re (2025)",
+        "es": "Corredor de una tumba en el Valle de los Reyes (2025)",
+        "ar": "ممر إحدى مقابر وادي الملوك (٢٠٢٥)",
+        "cs": "Chodba hrobky v Údolí králů (2025)",
+        "tr": "Krallar Vadisi’nde bir mezar koridoru (2025)"
+      },
+      "assets/images/trip-galleries/luxor-temple-pylon.webp": {
+        "en": "Entrance to Luxor Temple (archive · 2012)",
+        "de": "Eingang zum Luxor-Tempel (Archiv · 2012)",
+        "ru": "Вход в Луксорский храм (архив · 2012)",
+        "fr": "Entrée du temple de Louxor (archive · 2012)",
+        "pl": "Wejście do świątyni w Luksorze (archiwum · 2012)",
+        "it": "Ingresso del tempio di Luxor (archivio · 2012)",
+        "es": "Entrada al templo de Lúxor (archivo · 2012)",
+        "ar": "مدخل معبد الأقصر (أرشيف · ٢٠١٢)",
+        "cs": "Vstup do Luxorského chrámu (archiv · 2012)",
+        "tr": "Luksor Tapınağı’nın girişi (arşiv · 2012)"
+      },
+      "assets/images/trip-galleries/luxor-valley-panorama.webp": {
+        "en": "Panorama of the Valley of the Kings (archive · 2007)",
+        "de": "Panorama des Tals der Könige (Archiv · 2007)",
+        "ru": "Панорама Долины царей (архив · 2007)",
+        "fr": "Panorama de la vallée des Rois (archive · 2007)",
+        "pl": "Panorama Doliny Królów (archiwum · 2007)",
+        "it": "Panorama della Valle dei Re (archivio · 2007)",
+        "es": "Panorámica del Valle de los Reyes (archivo · 2007)",
+        "ar": "بانوراما وادي الملوك (أرشيف · ٢٠٠٧)",
+        "cs": "Panorama Údolí králů (archiv · 2007)",
+        "tr": "Krallar Vadisi panoraması (arşiv · 2007)"
+      },
+      "assets/images/trip-galleries/luxor-sacred-lake.webp": {
+        "en": "Sacred Lake at Karnak (archive · 2019)",
+        "de": "Heiliger See von Karnak (Archiv · 2019)",
+        "ru": "Священное озеро в Карнаке (архив · 2019)",
+        "fr": "Lac sacré de Karnak (archive · 2019)",
+        "pl": "Święte jezioro w Karnaku (archiwum · 2019)",
+        "it": "Lago sacro di Karnak (archivio · 2019)",
+        "es": "Lago sagrado de Karnak (archivo · 2019)",
+        "ar": "البحيرة المقدسة في الكرنك (أرشيف · ٢٠١٩)",
+        "cs": "Posvátné jezero v Karnaku (archiv · 2019)",
+        "tr": "Karnak’taki Kutsal Göl (arşiv · 2019)"
+      },
+      "assets/images/trip-galleries/luxor-sunset-felucca.webp": {
+        "en": "Felucca on the Nile at sunset, Luxor (2025)",
+        "de": "Feluke auf dem Nil bei Sonnenuntergang, Luxor (2025)",
+        "ru": "Фелука на Ниле на закате, Луксор (2025)",
+        "fr": "Félouque sur le Nil au coucher du soleil, Louxor (2025)",
+        "pl": "Feluka na Nilu o zachodzie słońca, Luksor (2025)",
+        "it": "Feluca sul Nilo al tramonto, Luxor (2025)",
+        "es": "Faluca en el Nilo al atardecer, Lúxor (2025)",
+        "ar": "فلوكة على النيل وقت الغروب في الأقصر (٢٠٢٥)",
+        "cs": "Felúka na Nilu při západu slunce v Luxoru (2025)",
+        "tr": "Gün batımında Nil’de feluka, Luksor (2025)"
       }
     },
     "galleryAdditions": [
-      "assets/images/trip-galleries/luxor-sphinx-avenue.webp"
+      "assets/images/trip-galleries/luxor-sphinx-avenue.webp",
+      "assets/images/trip-galleries/luxor-hypostyle.webp",
+      "assets/images/trip-galleries/luxor-valley-landscape.webp",
+      "assets/images/trip-galleries/luxor-temple-pylon.webp",
+      "assets/images/trip-galleries/luxor-valley-panorama.webp",
+      "assets/images/trip-galleries/luxor-sacred-lake.webp",
+      "assets/images/trip-galleries/luxor-sunset-felucca.webp"
     ]
   },
   {
