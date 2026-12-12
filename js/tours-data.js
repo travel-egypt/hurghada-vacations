@@ -2433,7 +2433,25 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/training-egypt-kit.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/training-egypt-kit.webp": {
+        "en": "Example: Checking scuba equipment beside a pool in Hurghada (2008)",
+        "de": "Beispiel: Kontrolle der Tauchausrüstung am Schwimmbecken in Hurghada (2008)",
+        "ru": "Пример: Проверка снаряжения у бассейна в Хургаде (2008)",
+        "fr": "Exemple: Vérification du matériel près d’une piscine à Hurghada (2008)",
+        "pl": "Przykład: Sprawdzanie sprzętu nurkowego przy basenie w Hurghadzie (2008)",
+        "it": "Esempio: Controllo dell’attrezzatura a bordo piscina a Hurghada (2008)",
+        "es": "Ejemplo: Revisión del equipo junto a una piscina en Hurgada (2008)",
+        "ar": "صورة توضيحية: مراجعة عدة الغوص جنب حمام سباحة في الغردقة (2008)",
+        "cs": "Ukázka: Kontrola potápěčské výstroje u bazénu v Hurghadě (2008)",
+        "tr": "Örnek: Hurgada’da havuz başında dalış ekipmanı kontrolü (2008)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "scuba-diver",
@@ -2626,7 +2644,38 @@ window.ATLANTIS_TOURS = [
         "base": 320
       },
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/nav-dive-compass.webp",
+      "assets/images/trip-galleries/nav-computer.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/nav-dive-compass.webp": {
+        "en": "Example: Diver using a compass underwater (2011)",
+        "de": "Beispiel: Taucher mit Kompass unter Wasser (2011)",
+        "ru": "Пример: Дайвер с компасом под водой (2011)",
+        "fr": "Exemple: Plongeur utilisant un compas sous l’eau (2011)",
+        "pl": "Przykład: Nurek korzystający z kompasu pod wodą (2011)",
+        "it": "Esempio: Sub con bussola sott’acqua (2011)",
+        "es": "Ejemplo: Buceador usando una brújula bajo el agua (2011)",
+        "ar": "صورة توضيحية: غواص بيستخدم بوصلة تحت الميّه (2011)",
+        "cs": "Ukázka: Potápěč používá pod vodou kompas (2011)",
+        "tr": "Örnek: Su altında pusula kullanan dalgıç (2011)"
+      },
+      "assets/images/trip-galleries/nav-computer.webp": {
+        "en": "Example: Dive computer in compass mode (2018)",
+        "de": "Beispiel: Tauchcomputer im Kompassmodus (2018)",
+        "ru": "Пример: Дайв-компьютер в режиме компаса (2018)",
+        "fr": "Exemple: Ordinateur de plongée en mode compas (2018)",
+        "pl": "Przykład: Komputer nurkowy w trybie kompasu (2018)",
+        "it": "Esempio: Computer subacqueo in modalità bussola (2018)",
+        "es": "Ejemplo: Ordenador de buceo en modo brújula (2018)",
+        "ar": "صورة توضيحية: كمبيوتر غوص في وضع البوصلة (2018)",
+        "cs": "Ukázka: Potápěčský počítač v režimu kompasu (2018)",
+        "tr": "Örnek: Pusula modundaki dalış bilgisayarı (2018)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "emergency-first-response",
@@ -2813,7 +2862,38 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/drift-surface-buoy.webp",
+      "assets/images/trip-galleries/drift-underwater-buoy.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/drift-surface-buoy.webp": {
+        "en": "Example: Surface marker buoy viewed from below (2019)",
+        "de": "Beispiel: Oberflächenmarkierungsboje von unten (2019)",
+        "ru": "Пример: Сигнальный буй на поверхности, вид снизу (2019)",
+        "fr": "Exemple: Bouée de signalisation vue d’en dessous (2019)",
+        "pl": "Przykład: Bojka powierzchniowa widziana od dołu (2019)",
+        "it": "Esempio: Boa di segnalazione vista dal basso (2019)",
+        "es": "Ejemplo: Boya de señalización vista desde abajo (2019)",
+        "ar": "صورة توضيحية: عوامة تحديد موقع الغواص من تحت سطح الميّه (2019)",
+        "cs": "Ukázka: Signalizační bóje z pohledu zespodu (2019)",
+        "tr": "Örnek: Alttan görülen yüzey işaret şamandırası (2019)"
+      },
+      "assets/images/trip-galleries/drift-underwater-buoy.webp": {
+        "en": "Example: Diver preparing a marker buoy, Cape Town (2010)",
+        "de": "Beispiel: Taucher bereitet eine Markierungsboje vor, Kapstadt (2010)",
+        "ru": "Пример: Дайвер готовит сигнальный буй, Кейптаун (2010)",
+        "fr": "Exemple: Plongeur préparant une bouée, Le Cap (2010)",
+        "pl": "Przykład: Nurek przygotowuje bojkę, Kapsztad (2010)",
+        "it": "Esempio: Sub prepara una boa, Città del Capo (2010)",
+        "es": "Ejemplo: Buceador prepara una boya, Ciudad del Cabo (2010)",
+        "ar": "صورة توضيحية: غواص بيجهز عوامة تحديد الموقع، كيب تاون (2010)",
+        "cs": "Ukázka: Potápěč připravuje bóji, Kapské Město (2010)",
+        "tr": "Örnek: İşaret şamandırasını hazırlayan dalgıç, Cape Town (2010)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "buoyancy",
@@ -3163,7 +3243,25 @@ window.ATLANTIS_TOURS = [
           "unit": "person"
         }
       ]
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/introductory-boat-kit.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/introductory-boat-kit.webp": {
+        "en": "Example: Scuba equipment on an Egyptian dive boat (2008)",
+        "de": "Beispiel: Tauchausrüstung auf einem ägyptischen Tauchboot (2008)",
+        "ru": "Пример: Снаряжение на египетском дайв-боте (2008)",
+        "fr": "Exemple: Matériel de plongée sur un bateau en Égypte (2008)",
+        "pl": "Przykład: Sprzęt nurkowy na egipskiej łodzi (2008)",
+        "it": "Esempio: Attrezzatura subacquea su una barca egiziana (2008)",
+        "es": "Ejemplo: Equipo de buceo a bordo de una embarcación egipcia (2008)",
+        "ar": "صورة توضيحية: عدة الغوص على مركب في مصر (2008)",
+        "cs": "Ukázka: Potápěčská výstroj na egyptské lodi (2008)",
+        "tr": "Örnek: Mısır’da bir dalış teknesindeki ekipman (2008)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "wreck-trips",
