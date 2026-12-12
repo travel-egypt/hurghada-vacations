@@ -82,3 +82,12 @@
 #ht-filter .ht-fields label {min-width:0}
 @media(max-width:740px){#ht-filter .ht-fields {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:310px){#ht-filter .ht-fields {grid-template-columns:minmax(0,1fr)}}
+
+/* Licensed hotel photos: lazy-loaded and visually separate from hotel facts. */
+.ht-hotel-photo{margin:0 0 .75rem;min-width:0}
+.ht-hotel-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:rgba(127,127,127,.12);border-radius:.65rem}
+.ht-hotel-photo figcaption{margin-top:.35rem;line-height:1.4;font-size:.8rem;font-weight:400;overflow-wrap:anywhere}
+.ht-hotel-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:1rem;max-width:56rem}
+.ht-table .ht-hotel-photo{max-width:14rem}
+.ht-differences[hidden]{display:none!important}
+.ht-differences[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
