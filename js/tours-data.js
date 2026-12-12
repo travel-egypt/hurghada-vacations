@@ -2408,7 +2408,25 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/bubblemaker-scuba-mask.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/bubblemaker-scuba-mask.webp": {
+        "en": "Example: Example of a basic scuba mask (2007)",
+        "de": "Beispiel: Beispiel einer einfachen Tauchmaske (2007)",
+        "ru": "Пример: Пример простой маски для дайвинга (2007)",
+        "fr": "Exemple: Exemple de masque de plongée simple (2007)",
+        "pl": "Przykład: Przykład podstawowej maski nurkowej (2007)",
+        "it": "Esempio: Esempio di maschera subacquea di base (2007)",
+        "es": "Ejemplo: Ejemplo de máscara básica de buceo (2007)",
+        "ar": "صورة توضيحية: مثال لشكل ماسك غوص بسيط (2007)",
+        "cs": "Ukázka: Ukázka základní potápěčské masky (2007)",
+        "tr": "Örnek: Temel dalış maskesi örneği (2007)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "discover-scuba",
@@ -2476,7 +2494,25 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/scuba-pool-drill.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/scuba-pool-drill.webp": {
+        "en": "Example: Scuba skills practice in a pool (2011)",
+        "de": "Beispiel: Üben von Tauchfertigkeiten im Schwimmbad (2011)",
+        "ru": "Пример: Отработка навыков погружения в бассейне (2011)",
+        "fr": "Exemple: Exercice de plongée en piscine (2011)",
+        "pl": "Przykład: Ćwiczenie umiejętności nurkowych w basenie (2011)",
+        "it": "Esempio: Esercizi subacquei in piscina (2011)",
+        "es": "Ejemplo: Práctica de habilidades de buceo en piscina (2011)",
+        "ar": "صورة توضيحية: تمرين مهارات الغوص في حمام سباحة (2011)",
+        "cs": "Ukázka: Procvičování potápěčských dovedností v bazénu (2011)",
+        "tr": "Örnek: Havuzda dalış becerileri alıştırması (2011)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "open-water-referral",
@@ -2501,7 +2537,25 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/referral-open-water.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/referral-open-water.webp": {
+        "en": "Example: Open-water course at Ko Rang, Thailand (2019)",
+        "de": "Beispiel: Freiwasserkurs bei Ko Rang, Thailand (2019)",
+        "ru": "Пример: Курс в открытой воде у Ко-Ранга, Таиланд (2019)",
+        "fr": "Exemple: Cours en milieu naturel à Ko Rang, Thaïlande (2019)",
+        "pl": "Przykład: Kurs na wodach otwartych przy Ko Rang, Tajlandia (2019)",
+        "it": "Esempio: Corso in acque libere a Ko Rang, Thailandia (2019)",
+        "es": "Ejemplo: Curso en aguas abiertas en Ko Rang, Tailandia (2019)",
+        "ar": "صورة توضيحية: تدريب في مياه مفتوحة عند كو رانج في تايلاند (2019)",
+        "cs": "Ukázka: Výcvik na otevřené vodě u Ko Rang, Thajsko (2019)",
+        "tr": "Örnek: Tayland, Ko Rang’da açık su eğitimi (2019)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "open-water",
@@ -2588,7 +2642,38 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/upgrade-open-water-skills.webp",
+      "assets/images/trip-galleries/upgrade-boat-ladder.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/upgrade-open-water-skills.webp": {
+        "en": "Example: Divers practising skills in confined water (2011)",
+        "de": "Beispiel: Taucher üben Fertigkeiten im begrenzten Wasser (2011)",
+        "ru": "Пример: Дайверы отрабатывают навыки в закрытой воде (2011)",
+        "fr": "Exemple: Plongeurs pratiquant en milieu protégé (2011)",
+        "pl": "Przykład: Nurkowie ćwiczą umiejętności w wodach ograniczonych (2011)",
+        "it": "Esempio: Sub si esercitano in acque confinate (2011)",
+        "es": "Ejemplo: Buceadores practicando en aguas confinadas (2011)",
+        "ar": "صورة توضيحية: غواصين بيتمرنوا على المهارات في حمام سباحة (2011)",
+        "cs": "Ukázka: Potápěči procvičují dovednosti v uzavřené vodě (2011)",
+        "tr": "Örnek: Sınırlı suda beceri çalışması yapan dalgıçlar (2011)"
+      },
+      "assets/images/trip-galleries/upgrade-boat-ladder.webp": {
+        "en": "Example: Diver returning to a dive boat (2020)",
+        "de": "Beispiel: Taucher kehrt ins Tauchboot zurück (2020)",
+        "ru": "Пример: Дайвер возвращается на дайв-бот (2020)",
+        "fr": "Exemple: Plongeur remontant sur le bateau (2020)",
+        "pl": "Przykład: Nurek wracający na łódź nurkową (2020)",
+        "it": "Esempio: Sub che risale sulla barca (2020)",
+        "es": "Ejemplo: Buceador regresando a la embarcación (2020)",
+        "ar": "صورة توضيحية: غواص راجع لمركب الغوص (2020)",
+        "cs": "Ukázka: Potápěč se vrací na potápěčskou loď (2020)",
+        "tr": "Örnek: Dalış teknesine dönen dalgıç (2020)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "adventure-diver",
@@ -2613,7 +2698,25 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/adventure-reef-diver.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/adventure-reef-diver.webp": {
+        "en": "Example: Diver over a reef off Sharm el-Sheikh (2004)",
+        "de": "Beispiel: Taucher über einem Riff vor Scharm el-Scheich (2004)",
+        "ru": "Пример: Дайвер над рифом у Шарм-эш-Шейха (2004)",
+        "fr": "Exemple: Plongeur au-dessus d’un récif au large de Charm el-Cheikh (2004)",
+        "pl": "Przykład: Nurek nad rafą u wybrzeży Szarm el-Szejk (2004)",
+        "it": "Esempio: Sub sopra una barriera al largo di Sharm el-Sheikh (2004)",
+        "es": "Ejemplo: Buceador sobre un arrecife frente a Sharm el-Sheij (2004)",
+        "ar": "صورة توضيحية: غواص فوق شعاب مرجانية قرب شرم الشيخ (2004)",
+        "cs": "Ukázka: Potápěč nad útesem u Šarm aš-Šajchu (2004)",
+        "tr": "Örnek: Şarm El-Şeyh açıklarında resif üzerinde dalgıç (2004)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "advanced-open-water",
@@ -2756,7 +2859,25 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/rescue-practice.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/rescue-practice.webp": {
+        "en": "Example: Simulated diver rescue in a swimming pool (2011)",
+        "de": "Beispiel: Simulierte Taucherrettung im Schwimmbad (2011)",
+        "ru": "Пример: Имитация спасения дайвера в бассейне (2011)",
+        "fr": "Exemple: Simulation de sauvetage en piscine (2011)",
+        "pl": "Przykład: Symulacja ratowania nurka w basenie (2011)",
+        "it": "Esempio: Simulazione di soccorso in piscina (2011)",
+        "es": "Ejemplo: Simulacro de rescate de un buceador en piscina (2011)",
+        "ar": "صورة توضيحية: تمرين محاكاة لإنقاذ غواص في حمام سباحة (2011)",
+        "cs": "Ukázka: Nácvik záchrany potápěče v bazénu (2011)",
+        "tr": "Örnek: Havuzda dalgıç kurtarma tatbikatı (2011)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "divemaster",
@@ -2781,7 +2902,25 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/divemaster-planning.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/divemaster-planning.webp": {
+        "en": "Example: Divers talking through their work before entering the water",
+        "de": "Beispiel: Taucher besprechen ihren Einsatz vor dem Einstieg",
+        "ru": "Пример: Дайверы обсуждают работу перед погружением",
+        "fr": "Exemple: Plongeurs discutant de leur travail avant la mise à l’eau",
+        "pl": "Przykład: Nurkowie omawiają pracę przed wejściem do wody",
+        "it": "Esempio: Sub che discutono il lavoro prima di entrare in acqua",
+        "es": "Ejemplo: Buceadores comentan su trabajo antes de entrar al agua",
+        "ar": "صورة توضيحية: غواصين بيتناقشوا قبل ما ينزلوا الميّه",
+        "cs": "Ukázka: Potápěči probírají práci před vstupem do vody",
+        "tr": "Örnek: Suya girmeden önce işlerini konuşan dalgıçlar"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "nitrox",
@@ -2974,7 +3113,38 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/deep-depth-gauges.webp",
+      "assets/images/trip-galleries/deep-dive-monitor.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/deep-depth-gauges.webp": {
+        "en": "Example: Analog depth and pressure gauges (2007)",
+        "de": "Beispiel: Analoge Tiefen- und Druckmesser (2007)",
+        "ru": "Пример: Аналоговые глубиномер и манометр (2007)",
+        "fr": "Exemple: Profondimètre et manomètre analogiques (2007)",
+        "pl": "Przykład: Analogowy głębokościomierz i manometr (2007)",
+        "it": "Esempio: Profondimetro e manometro analogici (2007)",
+        "es": "Ejemplo: Profundímetro y manómetro analógicos (2007)",
+        "ar": "صورة توضيحية: عداد عمق وعداد ضغط للغوص (2007)",
+        "cs": "Ukázka: Analogový hloubkoměr a tlakoměr (2007)",
+        "tr": "Örnek: Analog derinlik ve basınç göstergeleri (2007)"
+      },
+      "assets/images/trip-galleries/deep-dive-monitor.webp": {
+        "en": "Example: Dive computer display (2018)",
+        "de": "Beispiel: Anzeige eines Tauchcomputers (2018)",
+        "ru": "Пример: Экран дайв-компьютера (2018)",
+        "fr": "Exemple: Écran d’un ordinateur de plongée (2018)",
+        "pl": "Przykład: Wyświetlacz komputera nurkowego (2018)",
+        "it": "Esempio: Display di un computer subacqueo (2018)",
+        "es": "Ejemplo: Pantalla de un ordenador de buceo (2018)",
+        "ar": "صورة توضيحية: شاشة كمبيوتر غوص (2018)",
+        "cs": "Ukázka: Displej potápěčského počítače (2018)",
+        "tr": "Örnek: Dalış bilgisayarı ekranı (2018)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "night-diver",
@@ -3415,7 +3585,25 @@ window.ATLANTIS_TOURS = [
         "amount": 60,
         "unit": "guideDay"
       }
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/special-underwater-camera.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/special-underwater-camera.webp": {
+        "en": "Example: Diver with an underwater camera at St John’s Reefs (2011)",
+        "de": "Beispiel: Taucher mit Unterwasserkamera an den St.-John’s-Riffen (2011)",
+        "ru": "Пример: Дайвер с подводной камерой у рифов Сент-Джонс (2011)",
+        "fr": "Exemple: Plongeur avec appareil photo aux récifs de St John’s (2011)",
+        "pl": "Przykład: Nurek z aparatem podwodnym przy rafach St John’s (2011)",
+        "it": "Esempio: Sub con fotocamera subacquea a St John’s Reefs (2011)",
+        "es": "Ejemplo: Buceador con cámara submarina en los arrecifes de St John’s (2011)",
+        "ar": "صورة توضيحية: غواص بكاميرا تحت الميّه في شعاب سانت جونز (2011)",
+        "cs": "Ukázka: Potápěč s podvodní kamerou u útesů St John’s (2011)",
+        "tr": "Örnek: St John’s resiflerinde sualtı kameralı dalgıç (2011)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "reef-snorkeling",
