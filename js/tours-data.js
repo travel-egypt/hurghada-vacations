@@ -74,6 +74,36 @@ window.ATLANTIS_TOURS = [
         "amount": 15,
         "unit": "vehicle"
       }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/mahmya-yacht.webp",
+      "assets/images/trip-galleries/mahmya-shore.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/mahmya-yacht.webp": {
+        "en": "Boat off Mahmya (2010)",
+        "ar": "قارب قبالة شاطئ محمية (٢٠١٠)",
+        "de": "Boot vor Mahmya (2010)",
+        "fr": "Bateau au large de Mahmya (2010)",
+        "it": "Barca al largo di Mahmya (2010)",
+        "es": "Barco frente a Mahmya (2010)",
+        "pl": "Łódź przy Mahmya (2010)",
+        "cs": "Loď u Mahmye (2010)",
+        "ru": "Лодка у пляжа Махмья (2010)",
+        "tr": "Mahmya açıklarında tekne (2010)"
+      },
+      "assets/images/trip-galleries/mahmya-shore.webp": {
+        "en": "Mahmya beach (2006)",
+        "ar": "شاطئ محمية (٢٠٠٦)",
+        "de": "Strand von Mahmya (2006)",
+        "fr": "Plage de Mahmya (2006)",
+        "it": "Spiaggia di Mahmya (2006)",
+        "es": "Playa de Mahmya (2006)",
+        "pl": "Plaża Mahmya (2006)",
+        "cs": "Pláž Mahmya (2006)",
+        "ru": "Пляж Махмья (2006)",
+        "tr": "Mahmya plajı (2006)"
+      }
     }
   },
   {
@@ -1499,13 +1529,56 @@ window.ATLANTIS_TOURS = [
         "base": 20,
         "minimum": 2
       }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/hurghada-marina.webp",
+      "assets/images/trip-galleries/hurghada-promenade.webp",
+      "assets/images/trip-galleries/hurghada-mosque.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/hurghada-marina.webp": {
+        "en": "Hurghada Marina district (2026)",
+        "ar": "منطقة مارينا الغردقة (٢٠٢٦)",
+        "de": "Viertel der Marina von Hurghada (2026)",
+        "fr": "Quartier de la marina d’Hurghada (2026)",
+        "it": "Zona della marina di Hurghada (2026)",
+        "es": "Zona de la marina de Hurghada (2026)",
+        "pl": "Okolica mariny w Hurghadzie (2026)",
+        "cs": "Čtvrť u mariny v Hurghadě (2026)",
+        "ru": "Район марины Хургады (2026)",
+        "tr": "Hurgada Marina bölgesi (2026)"
+      },
+      "assets/images/trip-galleries/hurghada-promenade.webp": {
+        "en": "Hurghada Marina Boulevard",
+        "ar": "ممشى مارينا الغردقة",
+        "de": "Boulevard der Marina von Hurghada",
+        "fr": "Promenade de la marina d’Hurghada",
+        "it": "Passeggiata della marina di Hurghada",
+        "es": "Paseo de la marina de Hurghada",
+        "pl": "Bulwar mariny w Hurghadzie",
+        "cs": "Promenáda v marině Hurghady",
+        "ru": "Променад марины Хургады",
+        "tr": "Hurgada Marina Bulvarı"
+      },
+      "assets/images/trip-galleries/hurghada-mosque.webp": {
+        "en": "El Mina Mosque from the waterfront",
+        "ar": "مسجد الميناء من الواجهة البحرية",
+        "de": "El-Mina-Moschee vom Ufer aus",
+        "fr": "Mosquée El Mina vue du front de mer",
+        "it": "Moschea El Mina dal lungomare",
+        "es": "Mezquita El Mina desde el paseo marítimo",
+        "pl": "Meczet El Mina od strony nabrzeża",
+        "cs": "Mešita El Mina z nábřeží",
+        "ru": "Мечеть Эль-Мина с набережной",
+        "tr": "Sahil tarafından El Mina Camii"
+      }
     }
   },
   {
     "id": "jeep-desert-safari",
     "title": "Jeep Desert Safari",
     "desc": "Explore the Eastern Desert from Hurghada by 4x4 jeep, travelling through desert trails, rocky hills, and open mountain landscapes with stops confirmed in your selected package.",
-    "image": "assets/images/موكب أتلانتس في جبال الصحراء.png",
+    "image": "assets/images/trip-galleries/jeep-hurghada.webp",
     "category": "desert",
     "href": "tours/jeep-desert-safari.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
@@ -1529,6 +1602,36 @@ window.ATLANTIS_TOURS = [
         "unit": "person",
         "base": 25,
         "minimum": 2
+      }
+    },
+    "imageCredit": "E v Schoonhoven",
+    "gallery": [
+      "assets/images/trip-galleries/desert-hurghada.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/jeep-hurghada.webp": {
+        "en": "4×4 in the Hurghada desert (2015)",
+        "ar": "سيارة دفع رباعي في صحراء الغردقة (٢٠١٥)",
+        "de": "Geländewagen in Hurghadas Wüste (2015)",
+        "fr": "4×4 dans le désert d’Hurghada (2015)",
+        "it": "Fuoristrada nel deserto di Hurghada (2015)",
+        "es": "Todoterreno en el desierto de Hurghada (2015)",
+        "pl": "Samochód terenowy na pustyni koło Hurghady (2015)",
+        "cs": "Terénní vůz v poušti u Hurghady (2015)",
+        "ru": "Внедорожник в пустыне Хургады (2015)",
+        "tr": "Hurgada çölünde 4×4 (2015)"
+      },
+      "assets/images/trip-galleries/desert-hurghada.webp": {
+        "en": "Rocky desert landscape near Hurghada",
+        "ar": "طبيعة صخرية في الصحراء قرب الغردقة",
+        "de": "Steinige Wüstenlandschaft bei Hurghada",
+        "fr": "Paysage désertique rocheux près d’Hurghada",
+        "it": "Paesaggio del deserto roccioso vicino a Hurghada",
+        "es": "Paisaje desértico rocoso cerca de Hurghada",
+        "pl": "Skalista pustynia koło Hurghady",
+        "cs": "Skalnatá poušť u Hurghady",
+        "ru": "Каменистая пустыня близ Хургады",
+        "tr": "Hurgada yakınlarında kayalık çöl"
       }
     }
   },
