@@ -57,3 +57,51 @@ f.addEventListener('submit',e=>{
 });
 refresh();filter();
 })();
+
+/* The transfer planner uses a dedicated page, not the shared excursion renderer. */
+(() => {
+  const hero = document.querySelector('.tr-hero-new');
+  if (!hero || document.querySelector('.tr-photos')) return;
+  const language = document.documentElement.lang.split('-')[0];
+  const labels = {
+    en:['Airport photo gallery','Photo credits'],
+    ar:['معرض صور المطار','حقوق الصور'],
+    de:['Fotogalerie des Flughafens','Bildnachweise'],
+    fr:['Galerie de photos de l’aéroport','Crédits des photos'],
+    it:['Galleria fotografica dell’aeroporto','Crediti delle foto'],
+    es:['Galería de fotos del aeropuerto','Créditos de las fotos'],
+    pl:['Galeria zdjęć lotniska','Autorzy zdjęć'],
+    cs:['Fotogalerie letiště','Autoři fotografií'],
+    ru:['Фотогалерея аэропорта','Авторы фотографий'],
+    tr:['Havalimanı fotoğraf galerisi','Fotoğraf kaynakları']
+  };
+  const photoRows = [{"src": "/assets/images/trip-galleries/real-airport23.webp", "caption": {"en": "Hurghada airport entrance at night (2023)", "de": "Flughafeneingang Hurghada bei Nacht (2023)", "ru": "Вход в аэропорт Хургады ночью (2023)", "fr": "Entrée de l’aéroport d’Hurghada de nuit (2023)", "pl": "Wejście na lotnisko w Hurghadzie nocą (2023)", "it": "Ingresso dell’aeroporto di Hurghada di notte (2023)", "es": "Entrada nocturna del aeropuerto de Hurgada (2023)", "ar": "مدخل مطار الغردقة ليلًا (٢٠٢٣)", "cs": "Vstup na letiště v Hurghadě v noci (2023)", "tr": "Hurgada Havalimanı girişi, gece (2023)"}, "width": 1200, "height": 900}, {"src": "/assets/images/trip-galleries/real-airport14.webp", "caption": {"en": "Hurghada airport apron (2015 archive)", "de": "Vorfeld des Flughafens Hurghada (Archiv, 2015)", "ru": "Перрон аэропорта Хургады (архив, 2015)", "fr": "Aire de trafic de l’aéroport d’Hurghada (archive, 2015)", "pl": "Płyta lotniska w Hurghadzie (archiwum, 2015)", "it": "Piazzale dell’aeroporto di Hurghada (archivio, 2015)", "es": "Plataforma del aeropuerto de Hurgada (archivo, 2015)", "ar": "ساحة الطائرات بمطار الغردقة (أرشيف، ٢٠١٥)", "cs": "Odbavovací plocha letiště v Hurghadě (archiv, 2015)", "tr": "Hurgada Havalimanı apronu (arşiv, 2015)"}, "width": 1200, "height": 720}];
+  const section = document.createElement('section');
+  section.className = 'tr-photos';
+  const heading = document.createElement('h2');
+  heading.textContent = (labels[language] || labels.en)[0];
+  const grid = document.createElement('div');
+  grid.className = 'tr-photos-grid';
+  for (const {src,caption,width,height} of photoRows) {
+    const link = document.createElement('a');
+    link.className = 'tr-photos-tile';
+    link.href = src;
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = caption[language] || caption.en;
+    img.width = width;
+    img.height = height;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const name = document.createElement('span');
+    name.textContent = img.alt;
+    link.append(img,name);
+    grid.append(link);
+  }
+  const credit = document.createElement('a');
+  credit.className='tr-photos-credit';
+  credit.href='/photo-credits.html#airport-and-private-transfers';
+  credit.textContent=(labels[language] || labels.en)[1];
+  section.append(heading,grid,credit);
+  hero.after(section);
+})();

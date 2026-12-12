@@ -45,3 +45,11 @@ html.atl-transfer,html.atl-transfer body{background:var(--tr-bg)!important;color
 .tr-direct p{max-width:64ch;margin:0;color:#c4d8dd}
 .tr-direct>.tr-btn{flex:0 1 auto;white-space:normal;text-align:center;align-self:center}
 @media(max-width:680px){.tr-direct{flex-direction:column;align-items:flex-start;gap:18px}.tr-direct>.tr-btn{width:100%;align-self:stretch}}
+
+.atl-transfer .tr-photos{margin:20px 0;padding:clamp(14px,3vw,24px);background:var(--tr-panel);border:1px solid var(--tr-line);border-radius:18px}
+.atl-transfer .tr-photos h2{margin:0 0 12px;font-size:clamp(18px,3vw,24px)}
+.atl-transfer .tr-photos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.atl-transfer .tr-photos-tile{display:block;overflow:hidden;border:1px solid var(--tr-line);border-radius:12px;color:var(--tr-ink)}
+.atl-transfer .tr-photos-tile img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.atl-transfer .tr-photos-tile span{display:block;padding:8px 12px}
+.atl-transfer .tr-photos-credit{display:inline-block;color:var(--tr-gold);margin-top:10px}
