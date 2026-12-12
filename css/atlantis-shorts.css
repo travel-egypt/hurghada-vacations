@@ -1,0 +1,20 @@
+/* Discoverable, non-autoplaying Atlantis Shorts. The existing site-tour card is unchanged. */
+.atl-shorts-section{background:#0b222e;color:#f4efe4;border-block:1px solid #45616a;scroll-margin-top:6rem;padding:clamp(2.5rem,6vw,5rem) 0}
+.atl-shorts-section .wrap{max-width:72rem}
+.atl-shorts-section h2,.atl-shorts-section h3{font-family:var(--serif,Georgia,serif);font-weight:500;line-height:1.15;color:#f4efe4}
+.atl-shorts-section h2{font-size:clamp(2rem,5vw,3rem);margin:0 0 .7rem}
+.atl-shorts-section h3{font-size:clamp(1.27rem,3vw,1.75rem);margin:.1rem 0 .55rem}
+.atl-shorts-intro,.atl-shorts-card p{color:#c5d5d7}
+.atl-shorts-intro{margin:0 0 1.6rem}
+.atl-shorts-grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.atl-shorts-card{display:grid;gap:.75rem;align-content:start;justify-items:start;background:linear-gradient(147deg,#143440,#102633);padding:clamp(.9rem,3vw,1.7rem);border:1px solid #41616a;border-radius:1rem}
+.atl-shorts-media{display:block;background:#09141f;max-inline-size:min(100%,17rem);inline-size:100%;block-size:auto;aspect-ratio:9/16;border-radius:.7rem;justify-self:center}
+.atl-shorts-card p{margin:0}
+.atl-shorts-card .atl-shorts-audio{font-size:.86rem;color:#f2d6a0}
+.atl-shorts-card a,.atl-shorts-credit summary{color:#f2d6a0;text-decoration:underline;text-underline-offset:.18em}
+.atl-shorts-card a:focus-visible,.atl-shorts-credit summary:focus-visible,.atl-shorts-home-link:focus-visible{outline:2px solid #f2d6a0;outline-offset:3px}
+.atl-shorts-credit{border-top:1px solid #45616a;font-size:.81rem;padding-top:.65rem;color:#d0dde0;margin-top:.35rem;width:100%}
+.atl-shorts-credit summary{cursor:pointer}
+.atl-shorts-credit ul{padding-inline-start:1.2rem}
+.atl-site-tour .atl-shorts-home-link{display:inline-block;color:inherit;margin:.45rem .35rem 0;text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:640px){.atl-shorts-grid{grid-template-columns:1fr}}
