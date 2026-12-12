@@ -1360,11 +1360,11 @@ window.ATLANTIS_TOURS = [
     "id": "aswan-trip",
     "title": "Aswan Trip",
     "desc": "Explore Aswan’s Nile setting, historic temples, and landmarks according to a confirmed schedule and transport plan. Exact stops, duration, and inclusions depend on your selected programme.",
-    "image": "assets/images/tour-covers/aswan-trip.webp",
+    "image": "assets/images/trip-covers/aswan-cover.webp",
     "category": "culture",
     "href": "tours/aswan-trip.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
-    "imageCredit": "Vyacheslav Argenberg",
+    "imageCredit": "Osama Hamed",
     "price": 285,
     "fromPrice": true,
     "priceUnit": "person",
@@ -1379,6 +1379,32 @@ window.ATLANTIS_TOURS = [
           "unit": "person"
         }
       ]
+    },
+    "mediaCaptions": {
+      "assets/images/trip-galleries/aswan-dam.webp": {
+        "en": "Aswan High Dam",
+        "ar": "السد العالي في أسوان",
+        "de": "Assuan-Hochdamm",
+        "fr": "Haut barrage d’Assouan",
+        "it": "Diga alta di Assuan",
+        "es": "Presa alta de Asuán",
+        "pl": "Wysoka Tama Asuańska",
+        "cs": "Vysoká Asuánská přehrada",
+        "ru": "Асуанская плотина",
+        "tr": "Asvan Yüksek Barajı"
+      },
+      "assets/images/trip-galleries/aswan-obelisk.webp": {
+        "en": "Unfinished Obelisk",
+        "ar": "المسلة الناقصة",
+        "de": "Unvollendeter Obelisk",
+        "fr": "Obélisque inachevé",
+        "it": "Obelisco incompiuto",
+        "es": "Obelisco inacabado",
+        "pl": "Niedokończony obelisk",
+        "cs": "Nedokončený obelisk",
+        "ru": "Незаконченный обелиск",
+        "tr": "Bitmemiş Dikilitaş"
+      }
     }
   },
   {
@@ -1614,7 +1640,7 @@ window.ATLANTIS_TOURS = [
     "id": "luxor-day-trip",
     "title": "Luxor Day Trip",
     "desc": "Travel from Hurghada to Luxor for a full-day historical excursion exploring ancient Egyptian temples and landmarks along the Nile. Exact stops, timing, and inclusions follow the confirmed itinerary.",
-    "image": "assets/images/معبد الأقصر عند الغروب.png",
+    "image": "assets/images/trip-covers/luxor-cover.webp",
     "category": "culture",
     "href": "tours/luxor-day-trip.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
@@ -1642,6 +1668,33 @@ window.ATLANTIS_TOURS = [
         "amount": 20,
         "unit": "person",
         "base": 75
+      }
+    },
+    "imageCredit": "AXP Photography",
+    "mediaCaptions": {
+      "assets/images/trip-galleries/luxor-memnon.webp": {
+        "en": "Colossus of Memnon",
+        "ar": "أحد تمثالي ممنون",
+        "de": "Memnonkoloss",
+        "fr": "Un colosse de Memnon",
+        "it": "Un colosso di Memnone",
+        "es": "Un coloso de Memnón",
+        "pl": "Jeden z Kolosów Memnona",
+        "cs": "Jeden z Memnonových kolosů",
+        "ru": "Один из колоссов Мемнона",
+        "tr": "Memnon Heykelleri’nden biri"
+      },
+      "assets/images/trip-galleries/luxor-kings-tomb.webp": {
+        "en": "Painted tomb interior, Valley of the Kings",
+        "ar": "نقوش داخل مقبرة بوادي الملوك",
+        "de": "Bemaltes Grab im Tal der Könige",
+        "fr": "Tombe peinte dans la vallée des Rois",
+        "it": "Tomba dipinta nella Valle dei Re",
+        "es": "Tumba pintada en el Valle de los Reyes",
+        "pl": "Malowane wnętrze grobowca w Dolinie Królów",
+        "cs": "Malovaná hrobka v Údolí králů",
+        "ru": "Росписи гробницы в Долине царей",
+        "tr": "Krallar Vadisi’nde resimli mezar"
       }
     }
   },
@@ -2520,8 +2573,8 @@ window.ATLANTIS_TOURS = [
     "detail": "Discover the rock-cut temples of Ramses II and Nefertari at Abu Simbel.",
     "category": "culture",
     "href": "tours/abu-simbel.html",
-    "image": "assets/images/tour-covers/abu-simbel.webp",
-    "imageCredit": "Arian Zwegers",
+    "image": "assets/images/trip-galleries/abu-simbel-main.webp",
+    "imageCredit": "Tito Zzzz",
     "price": 310,
     "fromPrice": true,
     "priceUnit": "person",
@@ -2536,6 +2589,56 @@ window.ATLANTIS_TOURS = [
           "unit": "person"
         }
       ]
+    },
+    "mediaCaptions": {
+      "assets/images/trip-galleries/abu-simbel-main.webp": {
+        "en": "Great Temple of Abu Simbel",
+        "ar": "المعبد الكبير في أبو سمبل",
+        "de": "Großer Tempel von Abu Simbel",
+        "fr": "Grand temple d’Abou Simbel",
+        "it": "Tempio maggiore di Abu Simbel",
+        "es": "Gran templo de Abu Simbel",
+        "pl": "Wielka świątynia w Abu Simbel",
+        "cs": "Velký chrám v Abú Simbelu",
+        "ru": "Большой храм Абу-Симбела",
+        "tr": "Ebu Simbel Büyük Tapınağı"
+      },
+      "assets/images/trip-galleries/abu-simbel-statues.webp": {
+        "en": "Statues of Ramesses II",
+        "ar": "تماثيل رمسيس الثاني",
+        "de": "Statuen Ramses’ II.",
+        "fr": "Statues de Ramsès II",
+        "it": "Statue di Ramses II",
+        "es": "Estatuas de Ramsés II",
+        "pl": "Posągi Ramzesa II",
+        "cs": "Sochy Ramesse II.",
+        "ru": "Статуи Рамсеса II",
+        "tr": "II. Ramses heykelleri"
+      },
+      "assets/images/trip-galleries/abu-simbel-small-temple.webp": {
+        "en": "Small Temple of Hathor and Nefertari",
+        "ar": "معبد حتحور ونفرتاري الصغير",
+        "de": "Kleiner Tempel der Hathor und Nefertari",
+        "fr": "Petit temple d’Hathor et de Néfertari",
+        "it": "Tempio minore di Hathor e Nefertari",
+        "es": "Templo menor de Hathor y Nefertari",
+        "pl": "Mała świątynia Hathor i Nefertari",
+        "cs": "Malý chrám Hathory a Nefertari",
+        "ru": "Малый храм Хатхор и Нефертари",
+        "tr": "Hathor ve Nefertari Küçük Tapınağı"
+      },
+      "assets/images/trip-galleries/abu-simbel-carvings.webp": {
+        "en": "Carvings at Abu Simbel",
+        "ar": "نقوش أبو سمبل",
+        "de": "Reliefs in Abu Simbel",
+        "fr": "Reliefs d’Abou Simbel",
+        "it": "Rilievi di Abu Simbel",
+        "es": "Relieves de Abu Simbel",
+        "pl": "Reliefy w Abu Simbel",
+        "cs": "Reliéfy v Abú Simbelu",
+        "ru": "Рельефы Абу-Симбела",
+        "tr": "Ebu Simbel kabartmaları"
+      }
     }
   },
   {
@@ -2545,8 +2648,8 @@ window.ATLANTIS_TOURS = [
     "detail": "Discover Egypt’s Mediterranean heritage.",
     "category": "culture",
     "href": "tours/alexandria-city-tour.html",
-    "image": "assets/images/tour-covers/alexandria-city-tour.webp",
-    "imageCredit": "Rebeccananonof",
+    "image": "assets/images/trip-galleries/alexandria-qaitbay.webp",
+    "imageCredit": "Muhammed Fatih Beki",
     "price": 275,
     "fromPrice": true,
     "priceUnit": "person",
@@ -2561,6 +2664,44 @@ window.ATLANTIS_TOURS = [
           "unit": "person"
         }
       ]
+    },
+    "mediaCaptions": {
+      "assets/images/trip-galleries/alexandria-qaitbay.webp": {
+        "en": "Citadel of Qaitbay",
+        "ar": "قلعة قايتباي",
+        "de": "Zitadelle von Qaitbay",
+        "fr": "Citadelle de Qaitbay",
+        "it": "Cittadella di Qaitbay",
+        "es": "Ciudadela de Qaitbay",
+        "pl": "Cytadela Kajtbeja",
+        "cs": "Citadela Kajtbáj",
+        "ru": "Цитадель Кайт-Бей",
+        "tr": "Kayıtbay Kalesi"
+      },
+      "assets/images/trip-galleries/alexandria-corniche.webp": {
+        "en": "Alexandria Corniche",
+        "ar": "كورنيش الإسكندرية",
+        "de": "Uferpromenade von Alexandria",
+        "fr": "Corniche d’Alexandrie",
+        "it": "Lungomare di Alessandria",
+        "es": "Paseo marítimo de Alejandría",
+        "pl": "Nadmorska promenada Aleksandrii",
+        "cs": "Alexandrijská pobřežní promenáda",
+        "ru": "Набережная Александрии",
+        "tr": "İskenderiye sahil yolu"
+      },
+      "assets/images/trip-galleries/alexandria-catacombs.webp": {
+        "en": "Kom el Shoqafa catacombs",
+        "ar": "مقابر كوم الشقافة",
+        "de": "Katakomben von Kom el-Shoqafa",
+        "fr": "Catacombes de Kom el-Chougafa",
+        "it": "Catacombe di Kom el-Shoqafa",
+        "es": "Catacumbas de Kom el Shoqafa",
+        "pl": "Katakumby Kom el-Szukafa",
+        "cs": "Katakomby Kom el-Šukáfa",
+        "ru": "Катакомбы Ком-эш-Шукафа",
+        "tr": "Kom eş-Şukafa yeraltı mezarları"
+      }
     }
   },
   {
@@ -2780,8 +2921,8 @@ window.ATLANTIS_TOURS = [
     "detail": "Discover ancient Egyptian collections in Cairo and Giza.",
     "category": "culture",
     "href": "tours/cairo-museums.html",
-    "image": "assets/images/tour-covers/cairo-museums.webp",
-    "imageCredit": "Roland Unger",
+    "image": "assets/images/trip-galleries/cairo-gem-cover.webp",
+    "imageCredit": "George Wang",
     "price": 95,
     "fromPrice": true,
     "priceUnit": "person",
@@ -2801,6 +2942,56 @@ window.ATLANTIS_TOURS = [
         "amount": 20,
         "unit": "person",
         "base": 95
+      }
+    },
+    "mediaCaptions": {
+      "assets/images/trip-galleries/cairo-gem-cover.webp": {
+        "en": "Grand Egyptian Museum, Giza",
+        "ar": "المتحف المصري الكبير، الجيزة",
+        "de": "Grand Egyptian Museum, Gizeh",
+        "fr": "Grand Musée égyptien, Gizeh",
+        "it": "Grande Museo Egizio, Giza",
+        "es": "Gran Museo Egipcio, Guiza",
+        "pl": "Wielkie Muzeum Egipskie, Giza",
+        "cs": "Velké egyptské muzeum, Gíza",
+        "ru": "Большой Египетский музей, Гиза",
+        "tr": "Büyük Mısır Müzesi, Gize"
+      },
+      "assets/images/trip-galleries/cairo-nmec.webp": {
+        "en": "National Museum of Egyptian Civilization, Fustat",
+        "ar": "المتحف القومي للحضارة المصرية، الفسطاط",
+        "de": "Nationalmuseum der ägyptischen Zivilisation, Fustat",
+        "fr": "Musée national de la civilisation égyptienne, Fostat",
+        "it": "Museo Nazionale della Civiltà Egizia, Fustat",
+        "es": "Museo Nacional de la Civilización Egipcia, Fustat",
+        "pl": "Narodowe Muzeum Cywilizacji Egipskiej, Fustat",
+        "cs": "Národní muzeum egyptské civilizace, Fustát",
+        "ru": "Национальный музей египетской цивилизации, Фустат",
+        "tr": "Mısır Medeniyeti Ulusal Müzesi, Fustat"
+      },
+      "assets/images/trip-galleries/cairo-tahrir-museum.webp": {
+        "en": "Egyptian Museum, Tahrir Square",
+        "ar": "المتحف المصري، ميدان التحرير",
+        "de": "Ägyptisches Museum am Tahrir-Platz",
+        "fr": "Musée égyptien, place Tahrir",
+        "it": "Museo Egizio, piazza Tahrir",
+        "es": "Museo Egipcio, plaza Tahrir",
+        "pl": "Muzeum Egipskie, plac Tahrir",
+        "cs": "Egyptské muzeum, náměstí Tahrír",
+        "ru": "Египетский музей, площадь Тахрир",
+        "tr": "Mısır Müzesi, Tahrir Meydanı"
+      },
+      "assets/images/trip-galleries/cairo-gem-interior.webp": {
+        "en": "Pyramid view from the Grand Egyptian Museum",
+        "ar": "إطلالة على الأهرامات من المتحف المصري الكبير",
+        "de": "Pyramidenblick aus dem Grand Egyptian Museum",
+        "fr": "Vue sur les pyramides depuis le Grand Musée égyptien",
+        "it": "Vista sulle piramidi dal Grande Museo Egizio",
+        "es": "Vista de las pirámides desde el Gran Museo Egipcio",
+        "pl": "Widok na piramidy z Wielkiego Muzeum Egipskiego",
+        "cs": "Výhled na pyramidy z Velkého egyptského muzea",
+        "ru": "Вид на пирамиды из Большого Египетского музея",
+        "tr": "Büyük Mısır Müzesi’nden piramit manzarası"
       }
     }
   }
