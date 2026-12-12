@@ -144,7 +144,8 @@
 
   const pics = uniqueMedia([
     t.image,
-    ...gallery
+    ...gallery,
+    ...(Array.isArray(t.galleryAdditions) ? t.galleryAdditions : [])
   ]);
 
   const videos = uniqueMedia([t.coverVideo, ...videoGallery]);
