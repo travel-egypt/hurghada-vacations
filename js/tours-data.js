@@ -1718,7 +1718,8 @@ window.ATLANTIS_TOURS = [
     "gallery": [
       "assets/images/trip-galleries/dolphin-hurghada-jb2.webp",
       "assets/images/trip-galleries/dolphin-hurghada-pod.webp",
-      "assets/images/trip-galleries/dolphin-hurghada-single.webp"
+      "assets/images/trip-galleries/dolphin-hurghada-single.webp",
+      "assets/images/trip-galleries/recent-dolphins-hurghada.webp"
     ],
     "mediaCaptions": {
       "assets/images/trip-galleries/dolphin-hurghada-jb2.webp": {
@@ -1756,6 +1757,18 @@ window.ATLANTIS_TOURS = [
         "cs": "Delfín skákavý v Rudém moři u Hurghady (2006)",
         "ru": "Афалина в Красном море у Хургады (2006)",
         "tr": "Hurgada yakınlarında Kızıldeniz’de şişe burunlu yunus (2006)"
+      },
+      "assets/images/trip-galleries/recent-dolphins-hurghada.webp": {
+        "en": "Wild dolphins off Hurghada",
+        "de": "Wilde Delfine vor Hurghada",
+        "ru": "Дикие дельфины у Хургады",
+        "fr": "Dauphins sauvages au large de Hurghada",
+        "pl": "Dzikie delfiny u wybrzeży Hurghady",
+        "it": "Delfini selvatici al largo di Hurghada",
+        "es": "Delfines salvajes frente a Hurgada",
+        "ar": "دلافين برّية قبالة الغردقة",
+        "cs": "Volně žijící delfíni u Hurghady",
+        "tr": "Hurgada açıklarında yabani yunuslar"
       }
     }
   },
@@ -1793,7 +1806,10 @@ window.ATLANTIS_TOURS = [
     "gallery": [
       "assets/images/trip-galleries/hurghada-marina.webp",
       "assets/images/trip-galleries/hurghada-promenade.webp",
-      "assets/images/trip-galleries/hurghada-mosque.webp"
+      "assets/images/trip-galleries/hurghada-mosque.webp",
+      "assets/images/trip-galleries/hurghada-fishmarket.webp",
+      "assets/images/trip-galleries/hurghada-dahar-bazaar.webp",
+      "assets/images/trip-galleries/hurghada-coptic-church.webp"
     ],
     "mediaCaptions": {
       "assets/images/trip-galleries/hurghada-marina.webp": {
@@ -1831,6 +1847,42 @@ window.ATLANTIS_TOURS = [
         "cs": "Mešita El Mina z nábřeží",
         "ru": "Мечеть Эль-Мина с набережной",
         "tr": "Sahil tarafından El Mina Camii"
+      },
+      "assets/images/trip-galleries/hurghada-fishmarket.webp": {
+        "en": "Hurghada fish market entrance (2026)",
+        "de": "Eingang zum Fischmarkt in Hurghada (2026)",
+        "ru": "Вход на рыбный рынок Хургады (2026)",
+        "fr": "Entrée du marché aux poissons de Hurghada (2026)",
+        "pl": "Wejście na targ rybny w Hurghadzie (2026)",
+        "it": "Ingresso del mercato del pesce di Hurghada (2026)",
+        "es": "Entrada del mercado de pescado de Hurgada (2026)",
+        "ar": "مدخل سوق السمك في الغردقة (٢٠٢٦)",
+        "cs": "Vstup na rybí trh v Hurghadě (2026)",
+        "tr": "Hurgada balık pazarı girişi (2026)"
+      },
+      "assets/images/trip-galleries/hurghada-dahar-bazaar.webp": {
+        "en": "El Dahar bazaar street in Hurghada, archive (2004)",
+        "de": "Basarstraße in El Dahar, Hurghada, Archiv (2004)",
+        "ru": "Улица базара в Эль-Дахаре, Хургада, архив (2004)",
+        "fr": "Rue du souk à El Dahar, Hurghada, archive (2004)",
+        "pl": "Ulica bazarowa w El Dahar, Hurghada, archiwum (2004)",
+        "it": "Via del bazar a El Dahar, Hurghada, archivio (2004)",
+        "es": "Calle del bazar de El Dahar en Hurgada, archivo (2004)",
+        "ar": "شارع البازار في الدهار، الغردقة، صورة أرشيفية (٢٠٠٤)",
+        "cs": "Ulice bazaru v El Daharu, Hurghada, archiv (2004)",
+        "tr": "Hurgada El Dahar çarşı sokağı, arşiv (2004)"
+      },
+      "assets/images/trip-galleries/hurghada-coptic-church.webp": {
+        "en": "Coptic church in El Dahar, archive (2012)",
+        "de": "Koptische Kirche in El Dahar, Archiv (2012)",
+        "ru": "Коптская церковь в Эль-Дахаре, архив (2012)",
+        "fr": "Église copte à El Dahar, archive (2012)",
+        "pl": "Kościół koptyjski w El Dahar, archiwum (2012)",
+        "it": "Chiesa copta a El Dahar, archivio (2012)",
+        "es": "Iglesia copta en El Dahar, archivo (2012)",
+        "ar": "الكنيسة القبطية في الدهار، صورة أرشيفية (٢٠١٢)",
+        "cs": "Koptský kostel v El Daharu, archiv (2012)",
+        "tr": "El Dahar’daki Kıpti kilisesi, arşiv (2012)"
       }
     }
   },
@@ -3658,7 +3710,8 @@ window.ATLANTIS_TOURS = [
     "gallery": [
       "assets/images/trip-galleries/reef-hurghada-coral.webp",
       "assets/images/trip-galleries/reef-makadi-butterflyfish.webp",
-      "assets/images/trip-galleries/reef-hurghada-surface.webp"
+      "assets/images/trip-galleries/reef-hurghada-surface.webp",
+      "assets/images/trip-galleries/snorkeling-reef-galante.webp"
     ],
     "mediaCaptions": {
       "assets/images/trip-galleries/reef-hurghada-snorkel.webp": {
@@ -3708,6 +3761,18 @@ window.ATLANTIS_TOURS = [
         "cs": "Šnorchlování na hladině u Hurghady (2011)",
         "ru": "Снорклинг у поверхности возле Хургады (2011)",
         "tr": "Hurgada yakınlarında yüzeyde şnorkel (2011)"
+      },
+      "assets/images/trip-galleries/snorkeling-reef-galante.webp": {
+        "en": "Reef fish among corals, Hurghada",
+        "de": "Rifffische zwischen Korallen, Hurghada",
+        "ru": "Рифовые рыбы среди кораллов, Хургада",
+        "fr": "Poissons au milieu des coraux, Hurghada",
+        "pl": "Ryby rafowe wśród koralowców, Hurghada",
+        "it": "Pesci di barriera tra i coralli, Hurghada",
+        "es": "Peces entre los corales, Hurgada",
+        "ar": "سمك الشعاب وسط المرجان في الغردقة",
+        "cs": "Rybky mezi korály, Hurghada",
+        "tr": "Hurgada’da mercanların arasında resif balıkları"
       }
     }
   },
@@ -4267,7 +4332,100 @@ window.ATLANTIS_TOURS = [
         "cs": "Výhled na pyramidy z Velkého egyptského muzea",
         "ru": "Вид на пирамиды из Большого Египетского музея",
         "tr": "Büyük Mısır Müzesi’nden piramit manzarası"
+      },
+      "assets/images/trip-galleries/gem-grand-staircase.webp": {
+        "en": "Grand Staircase, Grand Egyptian Museum (2026)",
+        "de": "Große Treppe im Großen Ägyptischen Museum (2026)",
+        "ru": "Большая лестница Большого Египетского музея (2026)",
+        "fr": "Grand escalier du Grand Musée égyptien (2026)",
+        "pl": "Wielkie Schody w Wielkim Muzeum Egipskim (2026)",
+        "it": "Grande Scalinata del Grande Museo Egizio (2026)",
+        "es": "Gran Escalera del Gran Museo Egipcio (2026)",
+        "ar": "الدرج العظيم في المتحف المصري الكبير (٢٠٢٦)",
+        "cs": "Velké schodiště ve Velkém egyptském muzeu (2026)",
+        "tr": "Büyük Mısır Müzesi’nin Büyük Merdiveni (2026)"
+      },
+      "assets/images/trip-galleries/gem-ramses-colossus.webp": {
+        "en": "Ramesses II statue in the Grand Egyptian Museum atrium (2026)",
+        "de": "Statue Ramses’ II. im Atrium des Großen Ägyptischen Museums (2026)",
+        "ru": "Статуя Рамсеса II в атриуме Большого Египетского музея (2026)",
+        "fr": "Statue de Ramsès II dans l’atrium du Grand Musée égyptien (2026)",
+        "pl": "Posąg Ramzesa II w atrium Wielkiego Muzeum Egipskiego (2026)",
+        "it": "Statua di Ramses II nell’atrio del Grande Museo Egizio (2026)",
+        "es": "Estatua de Ramsés II en el atrio del Gran Museo Egipcio (2026)",
+        "ar": "تمثال رمسيس الثاني في البهو العظيم بالمتحف المصري الكبير (٢٠٢٦)",
+        "cs": "Socha Ramesse II. v atriu Velkého egyptského muzea (2026)",
+        "tr": "Büyük Mısır Müzesi’nin giriş salonunda II. Ramses heykeli (2026)"
+      },
+      "assets/images/trip-galleries/gem-khufu-boat.webp": {
+        "en": "Khufu’s solar boat at the Grand Egyptian Museum (2026)",
+        "de": "Sonnenbarke des Cheops im Großen Ägyptischen Museum (2026)",
+        "ru": "Солнечная ладья Хеопса в Большом Египетском музее (2026)",
+        "fr": "Barque solaire de Khéops au Grand Musée égyptien (2026)",
+        "pl": "Barka słoneczna Cheopsa w Wielkim Muzeum Egipskim (2026)",
+        "it": "Barca solare di Cheope al Grande Museo Egizio (2026)",
+        "es": "Barca solar de Keops en el Gran Museo Egipcio (2026)",
+        "ar": "مركب خوفو في المتحف المصري الكبير (٢٠٢٦)",
+        "cs": "Chufuova sluneční bárka ve Velkém egyptském muzeu (2026)",
+        "tr": "Büyük Mısır Müzesi’nde Keops’un güneş teknesi (2026)"
+      },
+      "assets/images/trip-galleries/gem-tut-mask.webp": {
+        "en": "Tutankhamun’s gold mask at the Grand Egyptian Museum (2025)",
+        "de": "Goldmaske des Tutanchamun im Großen Ägyptischen Museum (2025)",
+        "ru": "Золотая маска Тутанхамона в Большом Египетском музее (2025)",
+        "fr": "Masque d’or de Toutânkhamon au Grand Musée égyptien (2025)",
+        "pl": "Złota maska Tutanchamona w Wielkim Muzeum Egipskim (2025)",
+        "it": "Maschera d’oro di Tutankhamon al Grande Museo Egizio (2025)",
+        "es": "Máscara de oro de Tutankamón en el Gran Museo Egipcio (2025)",
+        "ar": "قناع توت عنخ آمون الذهبي في المتحف المصري الكبير (٢٠٢٥)",
+        "cs": "Zlatá maska Tutanchamona ve Velkém egyptském muzeu (2025)",
+        "tr": "Büyük Mısır Müzesi’nde Tutankhamun’un altın maskesi (2025)"
+      },
+      "assets/images/trip-galleries/gem-tut-shrines.webp": {
+        "en": "Tutankhamun’s gilded shrines at the Grand Egyptian Museum (2026)",
+        "de": "Vergoldete Schreine des Tutanchamun im Großen Ägyptischen Museum (2026)",
+        "ru": "Позолоченные святилища Тутанхамона в Большом Египетском музее (2026)",
+        "fr": "Chapelles dorées de Toutânkhamon au Grand Musée égyptien (2026)",
+        "pl": "Złocone kaplice Tutanchamona w Wielkim Muzeum Egipskim (2026)",
+        "it": "Sacelli dorati di Tutankhamon al Grande Museo Egizio (2026)",
+        "es": "Capillas doradas de Tutankamón en el Gran Museo Egipcio (2026)",
+        "ar": "المقاصير المذهّبة لتوت عنخ آمون في المتحف المصري الكبير (٢٠٢٦)",
+        "cs": "Pozlacené schrány Tutanchamona ve Velkém egyptském muzeu (2026)",
+        "tr": "Büyük Mısır Müzesi’nde Tutankhamun’un altın kaplama sandukaları (2026)"
+      },
+      "assets/images/trip-galleries/nmec-ancient-hall.webp": {
+        "en": "Ancient Egyptian collection at the Museum of Egyptian Civilization (2026)",
+        "de": "Altägyptische Sammlung im Nationalmuseum der ägyptischen Zivilisation (2026)",
+        "ru": "Древнеегипетская коллекция Национального музея египетской цивилизации (2026)",
+        "fr": "Collection égyptienne antique au Musée national de la civilisation égyptienne (2026)",
+        "pl": "Zbiory starożytnego Egiptu w Muzeum Cywilizacji Egipskiej (2026)",
+        "it": "Collezione dell’antico Egitto al Museo della civiltà egizia (2026)",
+        "es": "Colección del antiguo Egipto en el Museo de la Civilización Egipcia (2026)",
+        "ar": "قسم مصر القديمة في المتحف القومي للحضارة المصرية (٢٠٢٦)",
+        "cs": "Sbírka starověkého Egypta v Muzeu egyptské civilizace (2026)",
+        "tr": "Mısır Medeniyeti Müzesi’nde Antik Mısır koleksiyonu (2026)"
+      },
+      "assets/images/trip-galleries/tahrir-museum-hall.webp": {
+        "en": "Egyptian Museum interior, Tahrir Square archive (2015)",
+        "de": "Innenraum des Ägyptischen Museums am Tahrir-Platz, Archiv (2015)",
+        "ru": "Интерьер Египетского музея на площади Тахрир, архив (2015)",
+        "fr": "Intérieur du Musée égyptien de la place Tahrir, archive (2015)",
+        "pl": "Wnętrze Muzeum Egipskiego przy placu Tahrir, archiwum (2015)",
+        "it": "Interni del Museo Egizio di piazza Tahrir, archivio (2015)",
+        "es": "Interior del Museo Egipcio de la plaza Tahrir, archivo (2015)",
+        "ar": "المتحف المصري بالتحرير من الداخل، صورة أرشيفية (٢٠١٥)",
+        "cs": "Interiér Egyptského muzea na náměstí Tahrír, archiv (2015)",
+        "tr": "Tahrir Meydanı’ndaki Mısır Müzesi’nin içi, arşiv (2015)"
       }
-    }
+    },
+    "galleryAdditions": [
+      "assets/images/trip-galleries/gem-grand-staircase.webp",
+      "assets/images/trip-galleries/gem-ramses-colossus.webp",
+      "assets/images/trip-galleries/gem-khufu-boat.webp",
+      "assets/images/trip-galleries/gem-tut-mask.webp",
+      "assets/images/trip-galleries/gem-tut-shrines.webp",
+      "assets/images/trip-galleries/nmec-ancient-hall.webp",
+      "assets/images/trip-galleries/tahrir-museum-hall.webp"
+    ]
   }
 ];
