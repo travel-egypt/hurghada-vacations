@@ -27,6 +27,22 @@ const SHARE={
  cs:["Zkopírovat odkaz na srovnání","Odkaz zkopírován","Vyberte hotel k porovnání","Zdroj"],
  tr:["Karşılaştırma bağlantısını kopyala","Bağlantı kopyalandı","Karşılaştırmak için otel seçin","Kaynak"]
 };
+// Hotel detail values and controls are localized consistently across the directory.
+const DETAILS={
+ en:["Show differences only","No different values found in the available data.","Beach type","Meal plan","Heated pool","Distance to Hurghada Marina","Guest policy","Private sandy beach","All-inclusive available","Family-friendly","Adults only","Hotel photos","Official hotel website","Photo","Resized for web","Some pools heated in winter","Private shallow sandy beach","Private beach lagoon"],
+ ar:["اعرض الاختلافات بس","مفيش اختلافات ظاهرة في البيانات المتاحة.","نوع الشاطئ","نظام الوجبات","حمّام سباحة مدفّى","المسافة لمارينا الغردقة","مين يناسبه الفندق","شاطئ رملي خاص","إقامة شاملة متاحة","مناسب للعائلات","للكبار فقط","صور الفندق","الموقع الرسمي للفندق","صورة","مصغّرة للويب","بعض الحمّامات تُدفّى شتاءً","شاطئ رملي خاص بمياه ضحلة","لاجون بشاطئ خاص"],
+ de:["Nur Unterschiede anzeigen","Keine unterschiedlichen Angaben gefunden.","Strandtyp","Verpflegung","Beheizter Pool","Entfernung zur Marina Hurghada","Gästeprofil","Privater Sandstrand","All-inclusive verfügbar","Familienfreundlich","Nur für Erwachsene","Hotelfotos","Offizielle Hotelwebsite","Foto","Für das Web verkleinert","Einige Pools im Winter beheizt","Privater, flacher Sandstrand","Private Strandlagune"],
+ ru:["Только различия","В доступных данных различий нет.","Тип пляжа","Питание","Бассейн с подогревом","Расстояние до марины Хургады","Для кого","Частный песчаный пляж","Доступно «всё включено»","Для семей","Только для взрослых","Фото отеля","Официальный сайт отеля","Фото","Уменьшено для веба","Некоторые бассейны подогреваются зимой","Частный мелководный песчаный пляж","Лагуна с частным пляжем"],
+ fr:["Afficher uniquement les différences","Aucune différence dans les données disponibles.","Type de plage","Formule de repas","Piscine chauffée","Distance de la marina d’Hurghada","Type de clientèle","Plage privée de sable","Tout compris disponible","Adapté aux familles","Réservé aux adultes","Photos de l’hôtel","Site officiel de l’hôtel","Photo","Redimensionnée pour le Web","Certaines piscines sont chauffées en hiver","Plage privée de sable peu profonde","Lagon avec plage privée"],
+ pl:["Pokaż tylko różnice","Brak różnic w dostępnych danych.","Rodzaj plaży","Wyżywienie","Podgrzewany basen","Odległość do mariny w Hurghadzie","Dla kogo","Prywatna piaszczysta plaża","Dostępne all inclusive","Dla rodzin","Tylko dla dorosłych","Zdjęcia hotelu","Oficjalna strona hotelu","Zdjęcie","Zmniejszono do publikacji","Niektóre baseny są podgrzewane zimą","Prywatna piaszczysta plaża z płycizną","Laguna z prywatną plażą"],
+ it:["Mostra solo le differenze","Nessuna differenza nei dati disponibili.","Tipo di spiaggia","Trattamento","Piscina riscaldata","Distanza dalla marina di Hurghada","Ospiti","Spiaggia privata di sabbia","All inclusive disponibile","Adatto alle famiglie","Solo adulti","Foto dell’hotel","Sito ufficiale dell’hotel","Foto","Ridimensionata per il web","Alcune piscine sono riscaldate in inverno","Spiaggia privata sabbiosa con fondale basso","Laguna con spiaggia privata"],
+ es:["Ver solo diferencias","No se encontraron diferencias en los datos disponibles.","Tipo de playa","Régimen de comidas","Piscina climatizada","Distancia al puerto deportivo de Hurghada","Tipo de huésped","Playa privada de arena","Todo incluido disponible","Para familias","Solo adultos","Fotos del hotel","Sitio oficial del hotel","Foto","Redimensionada para la web","Algunas piscinas se climatizan en invierno","Playa privada de arena y poca profundidad","Laguna con playa privada"],
+ cs:["Zobrazit pouze rozdíly","V dostupných údajích nejsou rozdíly.","Typ pláže","Stravování","Vyhřívaný bazén","Vzdálenost od mariny v Hurghadě","Pro koho","Soukromá písečná pláž","K dispozici all inclusive","Pro rodiny","Pouze pro dospělé","Fotografie hotelu","Oficiální web hotelu","Fotografie","Zmenšeno pro web","Některé bazény se v zimě vyhřívají","Soukromá mělká písečná pláž","Laguna se soukromou pláží"],
+ tr:["Yalnızca farkları göster","Mevcut verilerde fark bulunamadı.","Plaj türü","Yemek konsepti","Isıtmalı havuz","Hurgada Marina’ya uzaklık","Misafir profili","Özel kum plaj","Her şey dahil seçeneği","Ailelere uygun","Yalnızca yetişkinler","Otel fotoğrafları","Otelin resmî sitesi","Fotoğraf","Web için küçültüldü","Bazı havuzlar kışın ısıtılır","Sığ sulu özel kum plaj","Özel plajlı lagün"]
+};
+function visibleRows(rows,hotels,only){
+ return only&&hotels.length>1?rows.filter(([,read])=>new Set(hotels.map(read)).size>1):rows;
+}
 function sharedComparison(url) {
  const value=new URL(url).searchParams.get("compare");
  return value===null?null:list(value.split(","),LIMIT);
@@ -50,7 +66,8 @@ function bookingURL(query,p){const u=new URL("https://www.booking.com/searchresu
 function boot(doc,store,fetcher){
  const root=doc.getElementById("hotel-explorer"),config=doc.getElementById("ht-config");if(!root||!config)return;
  const c=JSON.parse(config.textContent),t=c.labels,$=id=>doc.getElementById(id);
- const ui=UI[c.lang]||UI.en, share=SHARE[c.lang]||SHARE.en;
+ const ui=UI[c.lang]||UI.en, share=SHARE[c.lang]||SHARE.en, detail=DETAILS[c.lang]||DETAILS.en;
+ let onlyDifferences=false, differencesToggle;
  let state=sanitize(null),db=new Map(),visible=24,savedOnly=false,storageError=false;
  const selectedFeatures=new Set();
  const cardData=new Map();
@@ -95,6 +112,10 @@ function boot(doc,store,fetcher){
    try{await doc.defaultView.navigator.clipboard.writeText(url);message(share[1]);}
    catch(_){copyField.value=url;copyField.hidden=false;copyField.focus();copyField.select();}
   });
+  differencesToggle=make("button",detail[0],"ht-btn ht-differences");differencesToggle.type="button";differencesToggle.hidden=true;
+  differencesToggle.setAttribute("aria-controls","ht-compare-content");differencesToggle.setAttribute("aria-pressed","false");
+  differencesToggle.addEventListener("click",()=>{onlyDifferences=!onlyDifferences;differencesToggle.setAttribute("aria-pressed",String(onlyDifferences));renderCompare();});
+  actions.append(differencesToggle);
   box.before(fields,actions);
  }
  function updateDistricts(){
@@ -139,26 +160,66 @@ function boot(doc,store,fetcher){
   if(current.some((card,i)=>card!==shown[i])){const fragment=doc.createDocumentFragment();shown.forEach(card=>fragment.append(card));grid.append(fragment);}
   $("ht-count").textContent=String(list.length);$("ht-empty").hidden=list.length!==0;$("ht-more").hidden=list.length<=visible;
  }
+ function external(url,label){
+  if(typeof url!=="string"||!url.startsWith("https://"))return null;
+  const a=make("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;
+ }
+ function photo(h,p){
+  if(!p||!/^\/assets\/images\/hotels\/[a-z0-9-]+\.webp$/.test(p.path))return null;
+  const f=make("figure",undefined,"ht-hotel-photo"),img=make("img");img.loading="lazy";img.decoding="async";img.alt=h.name;
+  img.width=p.width;img.height=p.height;img.src=p.path;
+  img.addEventListener("error",()=>f.remove(),{once:true});f.append(img);
+  const caption=make("figcaption",detail[13]+": "+p.author+" · "+p.year+" · ");
+  const source=external(p.source,p.license);if(source)caption.append(source);
+  const licence=external(p.licenseUrl," ↗");if(licence){licence.setAttribute("aria-label",p.license);caption.append(licence);}
+  caption.append(" · "+detail[14]);f.append(caption);return f;
+ }
+ function specialFacts(h){
+  const d=h.details||{}, policy=d.policy||(h.features?.includes("adult")?"adult":h.features?.includes("family")?"family":"");
+  return [({"sandy-private":detail[7],"sandy-shallow":detail[16],"private-lagoon":detail[17]})[d.beach]||t.unknown,d.meals==="all-inclusive"?detail[8]:t.unknown,d.heated==="winter"?detail[15]:d.heated===true?"✓ "+ui[5]:t.unknown,
+   Number.isFinite(d.marinaKm)&&d.marinaKm>0?d.marinaKm+" km":t.unknown,policy==="adult"?detail[10]:policy==="family"?detail[9]:t.unknown];
+ }
+ function showHotelDetail(){
+  if(!c.hotel)return;
+  const h=db.get(c.hotel),panel=$("ht-rates");if(!h||!panel)return;
+  if(h.photos?.length){
+   const gallery=make("section",undefined,"ht-panel");gallery.append(make("h2",detail[11]));
+   const images=make("div",undefined,"ht-hotel-gallery");
+   for(const p of h.photos){const f=photo(h,p);if(f)images.append(f);}
+   if(images.children.length){gallery.append(images);panel.before(gallery);}
+  }
+  const facts=specialFacts(h),list=make("dl",undefined,"ht-facts");const section=make("section",undefined,"ht-panel");
+  facts.forEach((value,i)=>{const div=make("div");div.append(make("dt",detail[i+2]),make("dd",value));list.append(div);});
+  if(h.details||facts.some(value=>value!==t.unknown)){section.append(make("h2",t.facts),list);
+   const links=make("div",undefined,"ht-actions");
+   const a=external(h.details?.official,detail[12]);if(a)links.append(a);
+   for(const [i,url] of (h.details?.sources||[]).entries()){const ref=external(url,share[3]+" "+(i+1));if(ref)links.append(ref);}
+   section.append(links);panel.before(section);}
+ }
  function renderCompare(){const box=$("ht-compare-content");if(!box)return;box.replaceChildren();if(!state.compare.length){box.append(make("p",ui[6]));return;}
  const wrap=make("div",undefined,"ht-table-wrap"),table=make("table",undefined,"ht-table"),thead=make("thead"),header=make("tr");header.append(make("th",t.facts));
  wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",t.compare);
  table.dataset.columns=String(state.compare.length);
- state.compare.forEach(id=>{const h=db.get(id);const th=make("th");th.append(anchor(id,h?.name||id));header.append(th);});thead.append(header);table.append(thead);
+ state.compare.forEach(id=>{const h=db.get(id);const th=make("th");th.scope="col";if(h?.photos?.length){const f=photo(h,h.photos[0]);if(f)th.append(f);}th.append(anchor(id,h?.name||id));header.append(th);});thead.append(header);table.append(thead);
  const tbody=make("tbody"), hotels=state.compare.map(id=>db.get(id)||{});
  const rows=[[t.area,h=>c.areas[h.area]||t.unknown]];
  const facts=[[t.district,"district",String],[t.stars,"stars",v=>v+" ★"],[t.airport,"airport",v=>v+" km"],[t.roomcount,"rooms",String]];
  for(const [label,key,format] of facts)if(hotels.some(h=>h[key]))rows.push([label,h=>h[key]?format(h[key]):t.unknown]);
- const features=Object.keys(c.features).filter(f=>hotels.some(h=>h.features?.includes(f)));
+ for(let i=0;i<5;i++)rows.push([detail[i+2],h=>specialFacts(h)[i]]);
+ const keyFeatures=["waterpark","kidsclub","pool","beach"];
+ const features=Object.keys(c.features).filter(f=>keyFeatures.includes(f)||hotels.some(h=>h.features?.includes(f)));
  const count=f=>hotels.filter(h=>h.features?.includes(f)).length;
  features.sort((a,b)=>Number(selectedFeatures.has(b))-Number(selectedFeatures.has(a))||count(a)-count(b));
  for(const f of features)rows.push([c.features[f],h=>h.features?.includes(f)?"✓ "+ui[5]:t.unknown]);
- for(const [label,fn] of rows){const tr=make("tr");const th=make("th",label);th.scope="row";tr.append(th);state.compare.forEach(id=>tr.append(make("td",fn(db.get(id)||{}))));tbody.append(tr);}
+ const shown=visibleRows(rows,hotels,onlyDifferences);
+ if(!shown.length){const tr=make("tr"),td=make("td",detail[1]);td.colSpan=hotels.length+1;tr.append(td);tbody.append(tr);}
+ for(const [label,fn] of shown){const tr=make("tr");const th=make("th",label);th.scope="row";tr.append(th);state.compare.forEach(id=>tr.append(make("td",fn(db.get(id)||{}))));tbody.append(tr);}
  if(hotels.some(h=>h.source)){
   const tr=make("tr"),th=make("th",share[3]);th.scope="row";tr.append(th);
   for(const h of hotels){
    const td=make("td");
-   if(typeof h.source==="string"&&h.source.startsWith("https://")){
-    const a=make("a",share[3]);a.href=h.source;a.target="_blank";a.rel="noopener noreferrer";td.append(a);
+   if(typeof (h.details?.official||h.source)==="string"&&(h.details?.official||h.source).startsWith("https://")){
+    const a=make("a",share[3]);a.href=h.details?.official||h.source;a.target="_blank";a.rel="noopener noreferrer";td.append(a);
    }else td.textContent=t.unknown;
    tr.append(td);
   }
@@ -173,6 +234,7 @@ function boot(doc,store,fetcher){
   hotelSelect.replaceChildren(option("",share[2]),...available.map(h=>option(h.id,h.name+" · "+(c.areas[h.area]||""))));
   hotelSelect.disabled=state.compare.length>=LIMIT;
   copyButton.hidden=state.compare.length<2;
+  differencesToggle.hidden=state.compare.length<2;
   copyField.hidden=true;
  }
  renderCompare();root.querySelectorAll("[data-save]").forEach(b=>{const on=state.saved.includes(b.dataset.save);b.textContent=on?t.saved:t.save;b.setAttribute("aria-pressed",String(on));});
@@ -209,8 +271,10 @@ function boot(doc,store,fetcher){
  if(!valid(p)){$("ht-plan-status").textContent=t.invalid;return;}state.plan=p;persist();refresh();$("ht-plan-status").textContent=storageError?t.storage:t.saved;$("ht-nights").textContent=String(dates(p.arrival,p.departure))+" "+t.nights;});
  enhanceDirectory();comparisonControls();restorePlan();refresh();
  // Only hotel pages fetch the compact directory; no API credentials or rate requests are made.
- if(fetcher)fetcher(c.dataPath).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1||!Array.isArray(data.hotels))throw Error();for(const h of data.hotels)if(h&&typeof h.id==="string"&&typeof h.name==="string")db.set(h.id,h);state.saved=state.saved.filter(id=>db.has(id));state.compare=state.compare.filter(id=>db.has(id));if(state.hotel&&!db.has(state.hotel))state.hotel="";refresh();}).catch(()=>{});
+ if(fetcher)fetcher(c.dataPath).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1||!Array.isArray(data.hotels))throw Error();for(const h of data.hotels)if(h&&typeof h.id==="string"&&typeof h.name==="string")db.set(h.id,h);state.saved=state.saved.filter(id=>db.has(id));state.compare=state.compare.filter(id=>db.has(id));if(state.hotel&&!db.has(state.hotel))state.hotel="";
+ for(const card of cards){const h=db.get(card.dataset.hotel);if(h?.photos?.length){const f=photo(h,h.photos[0]);if(f)card.prepend(f);}}
+ showHotelDetail();refresh();}).catch(()=>{});
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI};
+if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI,DETAILS,visibleRows};
 if(typeof document!=="undefined"){let storage;try{storage=window.localStorage;}catch(_){}boot(document,storage,window.fetch?.bind(window));}
 })();
