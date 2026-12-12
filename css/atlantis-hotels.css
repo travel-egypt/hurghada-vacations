@@ -92,3 +92,36 @@
 .ht-differences[hidden]{display:none!important}
 .ht-differences[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
 .ht-compare-note{font-size:.875rem;margin:.5rem 0 .75rem}
+
+/* Property profiles: locally hosted hotel photography, never decorative stock imagery. */
+.ht-profile .ht-hotel{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;margin-bottom:14px}
+.ht-profile .ht-hotel h1{max-inline-size:17ch;font-size:clamp(2.35rem,6.9vw,5rem);line-height:1.05;letter-spacing:-.02em}
+.ht-profile .ht-hotel .ht-kicker{max-inline-size:100%;width:fit-content;padding:.35rem .65rem;background:#102f3d;border:1px solid #8a744e;border-radius:999px;text-transform:none;letter-spacing:.035em}
+.ht-profile .ht-hotel.ht-profile-no-photo{background:radial-gradient(ellipse at 85% 5%,#245363 0%,#102c38 46%,#061c29 100%);min-height:0}
+.ht-profile .ht-hotel.ht-profile-has-photo{min-height:clamp(400px,55vw,645px);background:#0b2535}
+.ht-profile-cover,.ht-profile-has-photo::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ht-profile-cover{object-fit:cover;object-position:center;z-index:-2}
+.ht-profile-has-photo::after{content:"";z-index:-1;background:linear-gradient(0deg,#071824 6%,#071824eb 24%,#07182485 59%,#07182422 100%)}
+.ht-profile .ht-profile-disclosure,.ht-profile .ht-profile-photo-note{font-size:.84rem;max-inline-size:58ch;margin:.75rem 0 0}
+.ht-profile .ht-profile-photo-note{padding-inline-start:.75rem;border-inline-start:2px solid var(--ht-gold)}
+.ht-profile .ht-profile-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem}
+.ht-profile-nav a{display:inline-flex;align-items:center;min-height:44px;border-radius:999px;padding:.25rem .85rem;background:#122f3d;border:1px solid #526576;text-decoration:none;font-weight:650;font-size:.87rem}
+.ht-profile-nav a:hover,.ht-profile-nav a:focus-visible{background:#224553}
+.ht-profile-gallery{margin-bottom:1rem}
+.ht-photo-open{display:block;position:relative;width:100%;margin:0;border:0;padding:0;cursor:zoom-in;background:transparent}
+.ht-photo-open:focus-visible{outline-offset:-4px}
+.ht-profile .ht-photo-dialog{max-inline-size:min(94vw,990px);max-block-size:94dvh;overflow:auto;padding:1rem;border-radius:16px;background:#09212f;color:var(--ht-text);border:1px solid var(--ht-border)}
+.ht-photo-dialog::backdrop{background:rgba(2,12,20,.88)}
+.ht-photo-dialog figure{margin:0}
+.ht-photo-dialog img{max-inline-size:100%;max-block-size:73dvh;width:auto;height:auto;display:block;margin:auto;object-fit:contain}
+.ht-photo-dialog figcaption{padding-top:.6rem}
+.ht-photo-dialog .ht-photo-close{margin:0 0 .6rem}
+.ht-profile-section .ht-profile-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+.ht-profile-section .ht-profile-item{border:1px solid var(--ht-border);border-radius:12px;padding:.9rem;background:#092633;overflow-wrap:anywhere}
+.ht-profile-section .ht-profile-item p{margin:.3rem 0 0}
+.ht-profile .ht-profile-empty{font-size:.85rem;border-inline-start:2px solid var(--ht-gold);padding-inline-start:.75rem;margin:1rem 0 0}
+@media(max-width:550px){.ht-profile .ht-hotel{padding:1.1rem}.ht-profile .ht-actions .ht-wa{flex-basis:100%}.ht-profile .ht-hotel.ht-profile-has-photo{min-height:400px}}
+.ht-profile .ht-profile-section{grid-column:1/-1;margin-bottom:0}
+.ht-profile .ht-detail-grid{gap:clamp(.5rem,2vw,1.1rem);margin-bottom:1.1rem}
+.ht-profile .ht-detail-grid>.ht-panel{margin-bottom:0}
+@media(min-width:741px){.ht-profile #ht-rates{grid-column:2;grid-row:1}}

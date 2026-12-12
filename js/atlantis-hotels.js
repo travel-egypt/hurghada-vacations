@@ -49,8 +49,9 @@ function sharedComparison(url) {
  const value=new URL(url).searchParams.get("compare");
  return value===null?null:list(value.split(","),LIMIT);
 }
-function comparisonURL(dataURL,ids) {
- const url=new URL("../hotels/index.html",dataURL);
+function comparisonURL(dataURL,ids,lang="en") {
+ const prefix=lang!=="en"&&Object.hasOwn(UI,lang)?lang+"/":"";
+ const url=new URL("../"+prefix+"hotels/index.html",dataURL);
  url.searchParams.set("compare",list(ids,LIMIT).join(","));
  url.hash="ht-comparison";
  return url.href;
@@ -65,11 +66,44 @@ function dates(a,b){if(!/^\d{4}-\d{2}-\d{2}$/.test(a)||!/^\d{4}-\d{2}-\d{2}$/.te
 function valid(p){return !!p&&dates(p.arrival,p.departure)>0&&Number.isInteger(p.adults)&&p.adults>=1&&p.adults<=20&&Number.isInteger(p.children)&&p.children>=0&&p.children<=8&&Number.isInteger(p.rooms)&&p.rooms>=1&&p.rooms<=10&&Array.isArray(p.ages)&&p.ages.length===p.children&&p.ages.every(n=>Number.isInteger(n)&&n>=0&&n<=17)&&CURRENCIES.includes(p.currency);}
 function sanitize(o){o=o&&typeof o==="object"?o:{};const hotel=typeof o.hotel==="string"&&/^[a-z0-9-]+$/.test(o.hotel)?o.hotel:"";return {saved:list(o.saved,500),compare:list(o.compare,LIMIT),hotel,plan:valid(o.plan)?o.plan:null};}
 function bookingURL(query,p){const u=new URL("https://www.booking.com/searchresults.html");u.searchParams.set("ss",query);if(valid(p)){for(const [k,v] of Object.entries({checkin:p.arrival,checkout:p.departure,group_adults:p.adults,group_children:p.children,no_rooms:p.rooms,selected_currency:p.currency}))u.searchParams.set(k,String(v));p.ages.forEach(age=>u.searchParams.append("age",String(age)));}return u.href;}
+const PROFILE_UI={
+ en:["Independent hotel guide by Atlantis","Overview","Rooms & suites","Facilities","Dining","Before you book","Ask Atlantis on WhatsApp","Hotel photos are not yet available in this guide.","We only publish details we can verify. Check current room options, inclusions and availability with the provider.","This is an independent travel guide, not the hotel's official website. Atlantis can help with experiences and transfers.","Hotel photo","Close","Detailed information","View hotel"],
+ ar:["دليل فنادق مستقل من أتلانتس","نظرة عامة","الغرف والأجنحة","المرافق","المطاعم والوجبات","قبل الحجز","اسأل أتلانتس على واتساب","صور الفندق مش متاحة في دليلنا لسه.","بنعرض المعلومات اللي قدرنا نتحقق منها بس. اتأكد من أنواع الغرف والخدمات المشمولة والتوافر الحالي مع المزوّد.","ده دليل سفر مستقل، مش الموقع الرسمي للفندق. أتلانتس ممكن تساعدك في الرحلات والانتقالات.","صورة الفندق","إغلاق","تفاصيل الإقامة","شوف الفندق"],
+ de:["Unabhängiger Hotelführer von Atlantis","Überblick","Zimmer & Suiten","Ausstattung","Gastronomie","Vor der Buchung","Atlantis per WhatsApp fragen","In diesem Reiseführer sind noch keine Hotelfotos verfügbar.","Wir veröffentlichen nur überprüfbare Angaben. Bitte prüfen Sie verfügbare Zimmer, Leistungen und Termine beim Anbieter.","Dies ist ein unabhängiger Reiseführer, nicht die offizielle Hotelwebsite. Atlantis hilft bei Ausflügen und Transfers.","Hotelfoto","Schließen","Details zum Aufenthalt","Hotel ansehen"],
+ ru:["Независимый путеводитель Atlantis","Обзор","Номера и люксы","Удобства","Питание","Перед бронированием","Спросить Atlantis в WhatsApp","В этом путеводителе пока нет фотографий отеля.","Мы публикуем только проверяемые сведения. Уточняйте доступность, категории номеров и включённые услуги у поставщика.","Это независимый путеводитель, а не официальный сайт отеля. Atlantis помогает с экскурсиями и трансферами.","Фото отеля","Закрыть","Подробности проживания","Посмотреть отель"],
+ fr:["Guide hôtelier indépendant d’Atlantis","Aperçu","Chambres et suites","Équipements","Restauration","Avant de réserver","Écrire à Atlantis sur WhatsApp","Les photos de cet hôtel ne sont pas encore disponibles dans notre guide.","Nous publions uniquement des informations vérifiables. Vérifiez les chambres, les prestations et la disponibilité auprès du prestataire.","Ce guide est indépendant du site officiel de l’hôtel. Atlantis peut vous aider à organiser excursions et transferts.","Photo de l’hôtel","Fermer","Détails du séjour","Voir l’hôtel"],
+ pl:["Niezależny przewodnik hotelowy Atlantis","Informacje ogólne","Pokoje i apartamenty","Udogodnienia","Wyżywienie","Przed rezerwacją","Zapytaj Atlantis na WhatsAppie","W przewodniku nie ma jeszcze zdjęć tego hotelu.","Publikujemy tylko informacje, które możemy zweryfikować. Sprawdź u dostawcy dostępność, kategorie pokoi i świadczenia.","To niezależny przewodnik, nie oficjalna strona hotelu. Atlantis może pomóc z wycieczkami i transferami.","Zdjęcie hotelu","Zamknij","Szczegóły pobytu","Zobacz hotel"],
+ it:["Guida indipendente agli hotel di Atlantis","Panoramica","Camere e suite","Servizi","Ristorazione","Prima di prenotare","Chiedi ad Atlantis su WhatsApp","Le foto di questo hotel non sono ancora disponibili nella guida.","Pubblichiamo solo informazioni verificabili. Verifica camere, servizi inclusi e disponibilità con il fornitore.","Questa guida è indipendente e non è il sito ufficiale dell’hotel. Atlantis può aiutarti con escursioni e trasferimenti.","Foto dell’hotel","Chiudi","Dettagli del soggiorno","Vedi l’hotel"],
+ es:["Guía hotelera independiente de Atlantis","Información general","Habitaciones y suites","Instalaciones","Restauración","Antes de reservar","Pregunta a Atlantis por WhatsApp","En esta guía aún no hay fotos del hotel.","Solo publicamos datos que podemos verificar. Consulta al proveedor las opciones de habitación, los servicios incluidos y la disponibilidad.","Esta guía es independiente; no es el sitio oficial del hotel. Atlantis puede ayudarte con excursiones y traslados.","Foto del hotel","Cerrar","Detalles de la estancia","Ver hotel"],
+ cs:["Nezávislý hotelový průvodce Atlantis","Přehled","Pokoje a apartmá","Vybavení","Stravování","Před rezervací","Napište Atlantis přes WhatsApp","Fotografie tohoto hotelu v průvodci zatím nejsou.","Zveřejňujeme jen ověřitelné údaje. Pokoje, zahrnuté služby a dostupnost si ověřte u poskytovatele.","Toto je nezávislý průvodce, ne oficiální web hotelu. Atlantis vám může pomoci s výlety a transfery.","Fotografie hotelu","Zavřít","Podrobnosti pobytu","Zobrazit hotel"],
+ tr:["Atlantis bağımsız otel rehberi","Genel bakış","Odalar ve süitler","Olanaklar","Yeme içme","Rezervasyondan önce","WhatsApp’ta Atlantis’e sorun","Bu otelin fotoğrafları henüz rehberde yok.","Yalnızca doğrulayabildiğimiz bilgileri yayınlıyoruz. Oda seçeneklerini, dahil olan hizmetleri ve müsaitliği sağlayıcıdan teyit edin.","Bu bağımsız bir gezi rehberidir, otelin resmî sitesi değildir. Atlantis, geziler ve transferler konusunda yardımcı olabilir.","Otel fotoğrafı","Kapat","Konaklama ayrıntıları","Oteli incele"]
+};
+const PROFILE_SECTIONS=["rooms","facilities","dining","tips"];
+// Original locally licensed files predate the per-property naming convention.
+const PROFILE_LEGACY_PHOTOS={
+ "hurghada-marriott-beach":["marriott.webp","marriott-island.webp"],
+ "jaz-aquamarine":["jaz.webp"],
+ "sunrise-garden-beach":["garden.webp"],
+ "sunrise-mamlouk-palace":["mamlouk.webp"]
+};
+function isPropertyPhoto(h,p){
+ const prefix="/assets/images/hotels/";
+ if(!p||typeof p.path!=="string"||!p.path.startsWith(prefix)||!/^https:\/\//.test(p.source)||!p.license)return false;
+ const name=p.path.slice(prefix.length);
+ return /^[a-z0-9-]+\.webp$/.test(name)&&(!p.hotelId||p.hotelId===h.id)&&(name.startsWith(h.id+"-")||(PROFILE_LEGACY_PHOTOS[h.id]||[]).includes(name));
+}
+function profileEntries(profile,key,lang) {
+ const clean=items=>Array.isArray(items)?items.slice(0,20).filter(item=>item&&typeof item.name==="string"&&item.name.trim()):[];
+ const local=clean(profile?.translations?.[lang]?.[key]);
+ return local.length?{items:local,lang}:{items:clean(profile?.[key]),lang:"en"};
+}
+
 function boot(doc,store,fetcher){
  const root=doc.getElementById("hotel-explorer"),config=doc.getElementById("ht-config");if(!root||!config)return;
  const c=JSON.parse(config.textContent),t=c.labels,$=id=>doc.getElementById(id);
  const ui=UI[c.lang]||UI.en, share=SHARE[c.lang]||SHARE.en, detail=DETAILS[c.lang]||DETAILS.en;
  const precise=PRECISION[c.lang]||PRECISION.en;
+ const profileUI=PROFILE_UI[c.lang]||PROFILE_UI.en;
  let onlyDifferences=false, differencesToggle;
  let state=sanitize(null),db=new Map(),visible=24,savedOnly=false,storageError=false;
  const selectedFeatures=new Set();
@@ -111,7 +145,7 @@ function boot(doc,store,fetcher){
   copyField=make("input");copyField.type="url";copyField.readOnly=true;copyField.hidden=true;copyField.dir="ltr";
   copyField.setAttribute("aria-label",share[0]);fields.append(copyField);
   copyButton.addEventListener("click",async()=>{
-   const url=comparisonURL(new URL(c.dataPath,doc.location.href),state.compare);
+   const url=comparisonURL(new URL(c.dataPath,doc.location.href),state.compare,c.lang);
    try{await doc.defaultView.navigator.clipboard.writeText(url);message(share[1]);}
    catch(_){copyField.value=url;copyField.hidden=false;copyField.focus();copyField.select();}
   });
@@ -182,6 +216,113 @@ function boot(doc,store,fetcher){
   return [({"sandy-private":detail[7],"sandy-shallow":detail[16],"private-lagoon":detail[17],"private":precise[0],"private-access":precise[1],"sandy":precise[2]})[d.beach]||(/^shuttle-(600|900)$/.test(d.beach)?precise[8]+" · "+d.beach.slice(8)+" m":t.unknown),d.meals==="all-inclusive"?detail[8]:d.meals==="full-board"?precise[3]:d.meals==="meals-confirmed"?(MEALS_CONFIRMED[c.lang]||MEALS_CONFIRMED.en):t.unknown,d.heated==="winter"?detail[15]:d.heated==="seasonal"?precise[10]:d.heated==="kids"?precise[5]:d.heated===true?"✓ "+ui[5]:t.unknown,
    Number.isFinite(d.marinaKm)&&d.marinaKm>0?d.marinaKm+" km":t.unknown,policy==="adult16-couples"?precise[9]:policy==="adult16"?precise[4]:policy==="adult18"?precise[7]:policy==="adult"?detail[10]:policy==="family"?detail[9]:t.unknown];
  }
+ function renderProfile(h,overview,panel){
+  const hero=root.querySelector(".ht-hero.ht-hotel");
+  const actions=hero?.querySelector(".ht-actions");
+  if(!hero||!overview||!panel)return;
+  root.classList.add("ht-profile");
+  overview.id="ht-overview";
+  hero.querySelector(".ht-kicker").textContent=profileUI[0];
+  const disclosure=make("p",profileUI[9],"ht-profile-disclosure");
+  hero.append(disclosure);
+  const wa=root.querySelector('a[href^="https://wa.me/201557745501?"]');
+  if(wa&&actions){
+   const copy=wa.cloneNode(false);
+   copy.textContent=profileUI[6];
+   copy.className="ht-btn ht-wa";
+   actions.prepend(copy);
+  }
+  const nav=make("nav",undefined,"ht-profile-nav");
+  nav.setAttribute("aria-label",profileUI[12]);
+  const link=(id,label)=>{
+   const a=make("a",label);
+   a.href="#"+id;
+   nav.append(a);
+  };
+  const gallery=make("section",undefined,"ht-panel ht-profile-gallery");
+  gallery.id="ht-photos";
+  const images=make("div",undefined,"ht-hotel-gallery");
+  const dialog=make("dialog",undefined,"ht-photo-dialog");
+  dialog.setAttribute("aria-label",detail[11]);
+  if(typeof dialog.showModal==="function"){
+   const close=make("button",profileUI[11],"ht-btn ht-photo-close");
+   close.type="button";
+   close.addEventListener("click",()=>dialog.close());
+   dialog.append(close);
+   root.append(dialog);
+  }
+  const approved=Array.isArray(h.photos)?h.photos.filter(p=>isPropertyPhoto(h,p)):[];
+  for(const [i,p] of approved.slice(0,24).entries()){
+   const f=photo(h,p);
+   if(!f)continue;
+   const img=f.querySelector("img");
+   img.alt=p.alt || h.name+" · "+profileUI[10]+" "+(i+1);
+   if(dialog.isConnected){
+    const btn=make("button",undefined,"ht-photo-open");
+    btn.type="button";
+    img.replaceWith(btn);
+    btn.append(img);
+    btn.addEventListener("click",()=>{
+     const figure=f.cloneNode(false);
+     const large=img.cloneNode();
+     large.loading="eager";
+     figure.append(large,f.querySelector("figcaption").cloneNode(true));
+     dialog.querySelector("figure")?.remove();
+     dialog.append(figure);
+     dialog.showModal();
+    });
+   }
+   images.append(f);
+  }
+  if(images.children.length){
+   gallery.append(make("h2",detail[11]),images);
+   hero.after(gallery);
+   const img=images.querySelector("img").cloneNode();
+   img.alt="";
+   img.loading="eager";
+   img.fetchPriority="high";
+   img.className="ht-profile-cover";
+   img.addEventListener("error",()=>{
+    img.remove();
+    hero.classList.remove("ht-profile-has-photo");
+   },{once:true});
+   hero.prepend(img);
+   hero.classList.add("ht-profile-has-photo");
+   link(gallery.id,detail[11]);
+  }else{
+   hero.classList.add("ht-profile-no-photo");
+   const empty=make("p",profileUI[7],"ht-profile-photo-note");
+   hero.append(empty);
+  }
+  link(overview.id,profileUI[1]);
+  const populated=PROFILE_SECTIONS.map(key=>profileEntries(h.profile,key,c.lang));
+  const sections=doc.createDocumentFragment();
+  populated.forEach(({items,lang},i)=>{
+   if(!items.length)return;
+   const section=make("section",undefined,"ht-panel ht-profile-section");
+   section.id="ht-profile-"+PROFILE_SECTIONS[i];
+   section.append(make("h2",profileUI[2+i]));
+   const list=make("ul",undefined,"ht-profile-items");
+   list.lang=lang;
+   list.dir=lang==="ar"?"rtl":"ltr";
+   for(const item of items){
+    const li=make("li",undefined,"ht-profile-item");
+    li.append(make("strong",item.name));
+    if(typeof item.detail==="string"&&item.detail.trim())li.append(make("p",item.detail));
+    list.append(li);
+   }
+   section.append(list);
+   sections.append(section);
+   link(section.id,profileUI[2+i]);
+  });
+  panel.before(sections);
+  if(!populated.some(section=>section.items.length)){
+   const note=make("p",profileUI[8],"ht-profile-empty");
+   overview.append(note);
+  }
+  link(panel.id,panel.querySelector("h2")?.textContent||profileUI[5]);
+  hero.after(nav);
+ }
  function showHotelDetail(){
   if(!c.hotel)return;
   const h=db.get(c.hotel),panel=$("ht-rates");if(!h||!panel)return;
@@ -193,30 +334,29 @@ function boot(doc,store,fetcher){
     if(row){row.querySelector("dd").textContent=value;return;}
     const div=make("div");div.append(make("dt",label),make("dd",value));list.append(div);
    };
+   set(t.district,h.district);
    set(t.stars,h.stars>0?h.stars+" ★":null);set(t.airport,h.airport>0?h.airport+" km":null);set(t.roomcount,h.rooms>0?String(h.rooms):null);
    const tags=published?.querySelector(".ht-tags");if(tags)tags.replaceChildren(...h.features.filter(f=>c.features[f]).map(f=>make("span",c.features[f])));
-   const time=published?.querySelector("time");if(time){time.dateTime=h.details.reviewed;time.textContent=h.details.reviewed;}
+   const time=published?.querySelector("time");
+   if(time){time.dateTime=h.details.reviewed;time.textContent=h.details.reviewed;}
+   const heroSummary=root.querySelector(".ht-hero.ht-hotel > p");
+   if(heroSummary&&h.district&&!heroSummary.hasAttribute('data-ht-verified-intro'))heroSummary.textContent=[h.district,h.stars>0?h.stars+" ★":""].filter(Boolean).join(" · ");
    const old=published?.querySelector('.ht-actions a[href^="https:"]');if(old&&h.details.official)old.href=h.details.official;
   }
-  if(h.photos?.length){
-   const gallery=make("section",undefined,"ht-panel");gallery.append(make("h2",detail[11]));
-   const images=make("div",undefined,"ht-hotel-gallery");
-   for(const p of h.photos){const f=photo(h,p);if(f)images.append(f);}
-   if(images.children.length){gallery.append(images);panel.before(gallery);}
-  }
+  renderProfile(h,root.querySelector(".ht-detail-grid .ht-panel"),panel);
   const facts=specialFacts(h),list=make("dl",undefined,"ht-facts");const section=make("section",undefined,"ht-panel");
-  facts.forEach((value,i)=>{const div=make("div");div.append(make("dt",detail[i+2]),make("dd",value));list.append(div);});
-  if(h.details||facts.some(value=>value!==t.unknown)){section.append(make("h2",t.facts),list);
+  facts.forEach((value,i)=>{if(value===t.unknown)return;const div=make("div");div.append(make("dt",detail[i+2]),make("dd",value));list.append(div);});
+  if(h.details||list.children.length){section.append(make("h2",t.facts));if(list.children.length)section.append(list);
    const links=make("div",undefined,"ht-actions");
    const a=external(h.details?.official,detail[12]);if(a)links.append(a);
    for(const [i,url] of (h.details?.sources||[]).entries()){const ref=external(url,share[3]+" "+(i+1));if(ref)links.append(ref);}
-   section.append(links);panel.before(section);}
+   section.append(links);section.classList.add("ht-profile-section");$("ht-overview")?.after(section);}
  }
  function renderCompare(){const box=$("ht-compare-content");if(!box)return;box.replaceChildren();if(!state.compare.length){box.append(make("p",ui[6]));return;}
  const wrap=make("div",undefined,"ht-table-wrap"),table=make("table",undefined,"ht-table"),thead=make("thead"),header=make("tr");header.append(make("th",t.facts));
  wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",t.compare);
  table.dataset.columns=String(state.compare.length);
- state.compare.forEach(id=>{const h=db.get(id);const th=make("th");th.scope="col";if(h?.photos?.length){const f=photo(h,h.photos[0]);if(f)th.append(f);}th.append(anchor(id,h?.name||id));header.append(th);});thead.append(header);table.append(thead);
+ state.compare.forEach(id=>{const h=db.get(id);const th=make("th");th.scope="col";if(Array.isArray(h?.photos)){const f=photo(h,h.photos.find(p=>isPropertyPhoto(h,p)));if(f)th.append(f);}th.append(anchor(id,h?.name||id));header.append(th);});thead.append(header);table.append(thead);
  const tbody=make("tbody"), hotels=state.compare.map(id=>db.get(id)||{});
  const rows=[[t.area,h=>c.areas[h.area]||t.unknown]];
  const facts=[[t.district,"district",String],[t.stars,"stars",v=>v+" ★"],[t.airport,"airport",v=>v+" km"],[t.roomcount,"rooms",String]];
@@ -296,11 +436,13 @@ function boot(doc,store,fetcher){
    const rating=card.querySelector(".ht-card-top [dir=ltr]");if(rating&&h.details?.reviewed&&h.stars>0)rating.textContent=h.stars+" ★";
    const tags=card.querySelector(".ht-tags");if(tags&&h.details?.reviewed)tags.replaceChildren(...h.features.filter(f=>c.features[f]).map(f=>make("span",c.features[f])));
   }
-  if(h.photos?.length){const f=photo(h,h.photos[0]);if(f)card.prepend(f);}
+  if(Array.isArray(h.photos)){const f=photo(h,h.photos.find(p=>isPropertyPhoto(h,p)));if(f)card.prepend(f);}
+  const profileLink=card.querySelector(".ht-actions a.ht-primary");
+  if(profileLink)profileLink.textContent=profileUI[13];
  }
  refreshCards(false);
  showHotelDetail();refresh();}).catch(()=>{});
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI,DETAILS,visibleRows};
+if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI,DETAILS,visibleRows,isPropertyPhoto,profileEntries};
 if(typeof document!=="undefined"){let storage;try{storage=window.localStorage;}catch(_){}boot(document,storage,window.fetch?.bind(window));}
 })();
