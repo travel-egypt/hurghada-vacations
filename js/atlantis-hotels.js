@@ -40,6 +40,7 @@ const DETAILS={
  cs:["Zobrazit pouze rozdíly","V dostupných údajích nejsou rozdíly.","Typ pláže","Stravování","Vyhřívaný bazén","Vzdálenost od mariny v Hurghadě","Pro koho","Soukromá písečná pláž","K dispozici all inclusive","Pro rodiny","Pouze pro dospělé","Fotografie hotelu","Oficiální web hotelu","Fotografie","Zmenšeno pro web","Některé bazény se v zimě vyhřívají","Soukromá mělká písečná pláž","Laguna se soukromou pláží"],
  tr:["Yalnızca farkları göster","Mevcut verilerde fark bulunamadı.","Plaj türü","Yemek konsepti","Isıtmalı havuz","Hurgada Marina’ya uzaklık","Misafir profili","Özel kum plaj","Her şey dahil seçeneği","Ailelere uygun","Yalnızca yetişkinler","Otel fotoğrafları","Otelin resmî sitesi","Fotoğraf","Web için küçültüldü","Bazı havuzlar kışın ısıtılır","Sığ sulu özel kum plaj","Özel plajlı lagün"]
 };
+const PRECISION={"en":["Private beach","Access to a private beach","Sandy beach","Full board available","Adults only (16+)","Heated children’s pool","Published meal plans may vary by room and travel dates. “Not confirmed” does not mean the feature is unavailable.","Adults only (18+)","Sandy beach by shuttle","Couples only (16+)","Seasonally heated pool"],"ar":["شاطئ خاص","دخول لشاطئ خاص","شاطئ رملي","إقامة كاملة متاحة","للكبار فقط (من ١٦ سنة)","حمّام أطفال مدفّى","نظام الوجبات ممكن يختلف حسب الغرفة وتاريخ السفر. «غير مؤكد» مش معناها إن الخدمة مش موجودة.","للكبار فقط (من ١٨ سنة)","شاطئ رملي بأتوبيس الفندق","للأزواج فقط (من ١٦ سنة)","حمّام يُدفّى حسب الموسم"],"de":["Privatstrand","Zugang zu einem Privatstrand","Sandstrand","Vollpension verfügbar","Nur für Erwachsene (ab 16)","Beheiztes Kinderbecken","Verpflegung kann je nach Zimmer und Reisedatum variieren. „Nicht bestätigt“ bedeutet nicht, dass die Leistung fehlt.","Nur für Erwachsene (ab 18)","Sandstrand per Shuttle","Nur für Paare (ab 16)","Saisonal beheizter Pool"],"ru":["Частный пляж","Доступ на частный пляж","Песчаный пляж","Доступен полный пансион","Только для гостей от 16 лет","Детский бассейн с подогревом","Питание может зависеть от номера и дат. «Не подтверждено» не означает, что услуги нет.","Только для гостей от 18 лет","До песчаного пляжа на шаттле","Только для пар от 16 лет","Бассейн с сезонным подогревом"],"fr":["Plage privée","Accès à une plage privée","Plage de sable","Pension complète disponible","Réservé aux 16 ans et plus","Piscine pour enfants chauffée","La formule peut varier selon la chambre et les dates. « Non confirmé » ne signifie pas indisponible.","Réservé aux 18 ans et plus","Plage de sable en navette","Réservé aux couples (16 ans et plus)","Piscine chauffée selon la saison"],"pl":["Prywatna plaża","Dostęp do prywatnej plaży","Piaszczysta plaża","Dostępne pełne wyżywienie","Tylko dla gości od 16 lat","Podgrzewany basen dla dzieci","Wyżywienie może zależeć od pokoju i dat. „Niepotwierdzone” nie znaczy, że usługa jest niedostępna.","Tylko dla gości od 18 lat","Dojazd busem na piaszczystą plażę","Tylko dla par (od 16 lat)","Basen podgrzewany sezonowo"],"it":["Spiaggia privata","Accesso a una spiaggia privata","Spiaggia di sabbia","Pensione completa disponibile","Solo ospiti dai 16 anni","Piscina riscaldata per bambini","Il trattamento può variare in base alla camera e alle date. «Non confermato» non significa indisponibile.","Solo ospiti dai 18 anni","Spiaggia di sabbia raggiungibile in navetta","Solo coppie (dai 16 anni)","Piscina riscaldata in stagione"],"es":["Playa privada","Acceso a una playa privada","Playa de arena","Pensión completa disponible","Solo huéspedes de 16 años o más","Piscina infantil climatizada","El régimen puede variar según la habitación y las fechas. «No confirmado» no significa que el servicio no exista.","Solo huéspedes de 18 años o más","Playa de arena con traslado","Solo parejas (16 años o más)","Piscina climatizada según la temporada"],"cs":["Soukromá pláž","Přístup na soukromou pláž","Písečná pláž","Plná penze k dispozici","Pouze pro hosty od 16 let","Vyhřívaný dětský bazén","Stravování se může lišit podle pokoje a termínu. „Nepotvrzeno“ neznamená, že služba není dostupná.","Pouze pro hosty od 18 let","Písečná pláž dostupná kyvadlovou dopravou","Pouze páry (od 16 let)","Bazén s vyhříváním podle sezóny"],"tr":["Özel plaj","Özel plaja erişim","Kum plaj","Tam pansiyon seçeneği","Yalnızca 16 yaş ve üzeri","Isıtmalı çocuk havuzu","Yemek planı odaya ve tarihe göre değişebilir. “Doğrulanmadı” bu hizmetin olmadığı anlamına gelmez.","Yalnızca 18 yaş ve üzeri","Servisle ulaşılan kum plaj","Yalnızca çiftler (16 yaş ve üzeri)","Sezonluk ısıtmalı havuz"]};
 function visibleRows(rows,hotels,only){
  return only&&hotels.length>1?rows.filter(([,read])=>new Set(hotels.map(read)).size>1):rows;
 }
@@ -67,6 +68,7 @@ function boot(doc,store,fetcher){
  const root=doc.getElementById("hotel-explorer"),config=doc.getElementById("ht-config");if(!root||!config)return;
  const c=JSON.parse(config.textContent),t=c.labels,$=id=>doc.getElementById(id);
  const ui=UI[c.lang]||UI.en, share=SHARE[c.lang]||SHARE.en, detail=DETAILS[c.lang]||DETAILS.en;
+ const precise=PRECISION[c.lang]||PRECISION.en;
  let onlyDifferences=false, differencesToggle;
  let state=sanitize(null),db=new Map(),visible=24,savedOnly=false,storageError=false;
  const selectedFeatures=new Set();
@@ -176,12 +178,25 @@ function boot(doc,store,fetcher){
  }
  function specialFacts(h){
   const d=h.details||{}, policy=d.policy||(h.features?.includes("adult")?"adult":h.features?.includes("family")?"family":"");
-  return [({"sandy-private":detail[7],"sandy-shallow":detail[16],"private-lagoon":detail[17]})[d.beach]||t.unknown,d.meals==="all-inclusive"?detail[8]:t.unknown,d.heated==="winter"?detail[15]:d.heated===true?"✓ "+ui[5]:t.unknown,
-   Number.isFinite(d.marinaKm)&&d.marinaKm>0?d.marinaKm+" km":t.unknown,policy==="adult"?detail[10]:policy==="family"?detail[9]:t.unknown];
+  return [({"sandy-private":detail[7],"sandy-shallow":detail[16],"private-lagoon":detail[17],"private":precise[0],"private-access":precise[1],"sandy":precise[2]})[d.beach]||(/^shuttle-(600|900)$/.test(d.beach)?precise[8]+" · "+d.beach.slice(8)+" m":t.unknown),d.meals==="all-inclusive"?detail[8]:d.meals==="full-board"?precise[3]:t.unknown,d.heated==="winter"?detail[15]:d.heated==="seasonal"?precise[10]:d.heated==="kids"?precise[5]:d.heated===true?"✓ "+ui[5]:t.unknown,
+   Number.isFinite(d.marinaKm)&&d.marinaKm>0?d.marinaKm+" km":t.unknown,policy==="adult16-couples"?precise[9]:policy==="adult16"?precise[4]:policy==="adult18"?precise[7]:policy==="adult"?detail[10]:policy==="family"?detail[9]:t.unknown];
  }
  function showHotelDetail(){
   if(!c.hotel)return;
   const h=db.get(c.hotel),panel=$("ht-rates");if(!h||!panel)return;
+  if(h.details?.reviewed){
+   const published=root.querySelector(".ht-detail-grid .ht-panel"),list=published?.querySelector(".ht-facts");
+   const set=(label,value)=>{
+    if(!value||!list)return;
+    const row=[...list.children].find(el=>el.querySelector("dt")?.textContent===label);
+    if(row){row.querySelector("dd").textContent=value;return;}
+    const div=make("div");div.append(make("dt",label),make("dd",value));list.append(div);
+   };
+   set(t.stars,h.stars>0?h.stars+" ★":null);set(t.airport,h.airport>0?h.airport+" km":null);set(t.roomcount,h.rooms>0?String(h.rooms):null);
+   const tags=published?.querySelector(".ht-tags");if(tags)tags.replaceChildren(...h.features.filter(f=>c.features[f]).map(f=>make("span",c.features[f])));
+   const time=published?.querySelector("time");if(time){time.dateTime=h.details.reviewed;time.textContent=h.details.reviewed;}
+   const old=published?.querySelector('.ht-actions a[href^="https:"]');if(old&&h.details.official)old.href=h.details.official;
+  }
   if(h.photos?.length){
    const gallery=make("section",undefined,"ht-panel");gallery.append(make("h2",detail[11]));
    const images=make("div",undefined,"ht-hotel-gallery");
@@ -226,7 +241,7 @@ function boot(doc,store,fetcher){
   tbody.append(tr);
  }
  const choose=make("tr");choose.append(make("th",t.plan));state.compare.forEach(id=>{const td=make("td");td.append(choiceButton(id));choose.append(td);});tbody.append(choose);
- const tr=make("tr");tr.append(make("th",t.remove));state.compare.forEach(id=>{const td=make("td"),b=make("button",t.remove,"ht-btn");b.type="button";b.dataset.compare=id;td.append(b);tr.append(td);});tbody.append(tr);table.append(tbody);wrap.append(table);box.append(wrap);
+ const tr=make("tr");tr.append(make("th",t.remove));state.compare.forEach(id=>{const td=make("td"),b=make("button",t.remove,"ht-btn");b.type="button";b.dataset.compare=id;td.append(b);tr.append(td);});tbody.append(tr);table.append(tbody);wrap.append(table);box.append(make("p",precise[6],"ht-compare-note"),wrap);
  }
  function refresh(){
  if(hotelSelect){
@@ -272,7 +287,17 @@ function boot(doc,store,fetcher){
  enhanceDirectory();comparisonControls();restorePlan();refresh();
  // Only hotel pages fetch the compact directory; no API credentials or rate requests are made.
  if(fetcher)fetcher(c.dataPath).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1||!Array.isArray(data.hotels))throw Error();for(const h of data.hotels)if(h&&typeof h.id==="string"&&typeof h.name==="string")db.set(h.id,h);state.saved=state.saved.filter(id=>db.has(id));state.compare=state.compare.filter(id=>db.has(id));if(state.hotel&&!db.has(state.hotel))state.hotel="";
- for(const card of cards){const h=db.get(card.dataset.hotel);if(h?.photos?.length){const f=photo(h,h.photos[0]);if(f)card.prepend(f);}}
+ for(const card of cards){
+  const h=db.get(card.dataset.hotel);if(!h)continue;
+  const data=cardData.get(card);
+  if(data&&Array.isArray(h.features)){
+   data.features=h.features;data.stars=h.stars||0;
+   const rating=card.querySelector(".ht-card-top [dir=ltr]");if(rating&&h.details?.reviewed&&h.stars>0)rating.textContent=h.stars+" ★";
+   const tags=card.querySelector(".ht-tags");if(tags&&h.details?.reviewed)tags.replaceChildren(...h.features.filter(f=>c.features[f]).map(f=>make("span",c.features[f])));
+  }
+  if(h.photos?.length){const f=photo(h,h.photos[0]);if(f)card.prepend(f);}
+ }
+ refreshCards(false);
  showHotelDetail();refresh();}).catch(()=>{});
 }
 if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI,DETAILS,visibleRows};

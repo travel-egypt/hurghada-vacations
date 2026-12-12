@@ -91,3 +91,4 @@
 .ht-table .ht-hotel-photo{max-width:14rem}
 .ht-differences[hidden]{display:none!important}
 .ht-differences[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
+.ht-compare-note{font-size:.875rem;margin:.5rem 0 .75rem}
