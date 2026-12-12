@@ -466,7 +466,7 @@ window.ATLANTIS_TOURS = [
     "id": "quad-bike-safari",
     "title": "Quad Bike Safari",
     "desc": "Follow a guided quad-bike route through the desert around Hurghada. The experience starts with equipment preparation and a safety briefing; the route and pace are set by the operator.",
-    "image": "https://egyptra.pro/img.php?src=uploads%2Fproducts%2Fimg_0c36e7a70534b2cb.webp&w=740&h=555&crop=1&q=72",
+    "image": "assets/images/trip-galleries/quad-abdel-samie.webp",
     "category": "desert",
     "href": "tours/quad-bike-safari.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
@@ -489,6 +489,36 @@ window.ATLANTIS_TOURS = [
         "amount": 10,
         "unit": "person",
         "base": 25
+      }
+    },
+    "imageCredit": "Mostafa Abdel Samie",
+    "gallery": [
+      "assets/images/trip-galleries/quad-almondox.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/quad-abdel-samie.webp": {
+        "en": "Quad bikes in the Hurghada desert (2010)",
+        "ar": "رحلة كواد في صحراء الغردقة (٢٠١٠)",
+        "de": "Quads in Hurghadas Wüste (2010)",
+        "fr": "Quads dans le désert d’Hurghada (2010)",
+        "it": "Quad nel deserto di Hurghada (2010)",
+        "es": "Quads en el desierto de Hurghada (2010)",
+        "pl": "Quady na pustyni w Hurghadzie (2010)",
+        "cs": "Čtyřkolky v poušti u Hurghady (2010)",
+        "ru": "Квадроциклы в пустыне Хургады (2010)",
+        "tr": "Hurgada çölünde ATV’ler (2010)"
+      },
+      "assets/images/trip-galleries/quad-almondox.webp": {
+        "en": "Quad bikes at a desert staging area near Hurghada (2012)",
+        "ar": "مركبات الكواد في نقطة انطلاق صحراوية قرب الغردقة (٢٠١٢)",
+        "de": "Quads am Treffpunkt in der Wüste bei Hurghada (2012)",
+        "fr": "Quads au point de départ dans le désert près d’Hurghada (2012)",
+        "it": "Quad al punto di partenza nel deserto vicino a Hurghada (2012)",
+        "es": "Quads en el punto de salida del desierto cerca de Hurghada (2012)",
+        "pl": "Quady w punkcie startu na pustyni koło Hurghady (2012)",
+        "cs": "Čtyřkolky na výchozím místě v poušti u Hurghady (2012)",
+        "ru": "Квадроциклы на стоянке в пустыне близ Хургады (2012)",
+        "tr": "Hurgada yakınlarında çöldeki buluşma noktasında ATV’ler (2012)"
       }
     }
   },
@@ -1835,7 +1865,7 @@ window.ATLANTIS_TOURS = [
     "id": "parasailing",
     "title": "Parasailing",
     "desc": "Lift off above Red Sea waters towed by a dedicated parasailing boat after a safety briefing and harness fitting. Flight duration, setup, and timing depend on wind, sea conditions, and your confirmed booking.",
-    "image": "https://www.redsea-world.pl/wp-content/uploads/2023/05/Parasailing-Hurghada-741x1024.jpg",
+    "image": "assets/images/trip-galleries/parasailing-hurghada.webp",
     "category": "water",
     "href": "tours/parasailing.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
@@ -1857,6 +1887,37 @@ window.ATLANTIS_TOURS = [
         "key": "privateTransfer",
         "amount": 10,
         "unit": "vehicle"
+      }
+    },
+    "imageCredit": "Myousry6666",
+    "gallery": [
+      "assets/images/trip-galleries/hurghada-red-sea-2023.webp"
+    ],
+    "coverFit": "contain",
+    "mediaCaptions": {
+      "assets/images/trip-galleries/parasailing-hurghada.webp": {
+        "en": "Parasailing above Hurghada’s Red Sea (2010)",
+        "ar": "باراسيلينج فوق البحر الأحمر في الغردقة (٢٠١٠)",
+        "de": "Parasailing über dem Roten Meer bei Hurghada (2010)",
+        "fr": "Parachute ascensionnel au-dessus de la mer Rouge à Hurghada (2010)",
+        "it": "Parasailing sul Mar Rosso a Hurghada (2010)",
+        "es": "Parasailing sobre el mar Rojo en Hurghada (2010)",
+        "pl": "Parasailing nad Morzem Czerwonym w Hurghadzie (2010)",
+        "cs": "Parasailing nad Rudým mořem u Hurghady (2010)",
+        "ru": "Парасейлинг над Красным морем у Хургады (2010)",
+        "tr": "Hurgada’da Kızıldeniz üzerinde parasailing (2010)"
+      },
+      "assets/images/trip-galleries/hurghada-red-sea-2023.webp": {
+        "en": "Red Sea coast in Hurghada (2023)",
+        "ar": "ساحل البحر الأحمر في الغردقة (٢٠٢٣)",
+        "de": "Rotmeerküste von Hurghada (2023)",
+        "fr": "Côte de la mer Rouge à Hurghada (2023)",
+        "it": "Costa del Mar Rosso a Hurghada (2023)",
+        "es": "Costa del mar Rojo en Hurghada (2023)",
+        "pl": "Wybrzeże Morza Czerwonego w Hurghadzie (2023)",
+        "cs": "Pobřeží Rudého moře u Hurghady (2023)",
+        "ru": "Берег Красного моря в Хургаде (2023)",
+        "tr": "Hurgada’da Kızıldeniz kıyısı (2023)"
       }
     }
   },
@@ -1900,7 +1961,7 @@ window.ATLANTIS_TOURS = [
     "id": "semi-submarine-and-glass-bottom-boat",
     "title": "Semi-Submarine & Glass Bottom Boat",
     "desc": "View Red Sea coral and marine life through underwater viewing windows or glass panels on a coastal excursion suited to families and non-swimmers, subject to sea conditions.",
-    "image": "https://sharmhurghadaexcursions.com/images/gallery/18486b8a240fb3ec1506576f1cb035f2.jpg",
+    "image": "assets/images/trip-galleries/glass-boat-makadi.webp",
     "category": "sea",
     "href": "tours/semi-submarine-and-glass-bottom-boat.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
@@ -1922,6 +1983,49 @@ window.ATLANTIS_TOURS = [
         "key": "privateTransfer",
         "amount": 10,
         "unit": "vehicle"
+      }
+    },
+    "imageCredit": "Kora27",
+    "gallery": [
+      "assets/images/trip-galleries/makadi-reef.webp",
+      "assets/images/trip-galleries/makadi-anemonefish.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/glass-boat-makadi.webp": {
+        "en": "Glass-bottom boat in Makadi Bay (2017)",
+        "ar": "قارب بقاع زجاجي في خليج مكادي (٢٠١٧)",
+        "de": "Glasbodenboot in der Makadi Bay (2017)",
+        "fr": "Bateau à fond de verre dans la baie de Makadi (2017)",
+        "it": "Barca con fondo di vetro nella baia di Makadi (2017)",
+        "es": "Barco con fondo de cristal en la bahía de Makadi (2017)",
+        "pl": "Łódź ze szklanym dnem w zatoce Makadi (2017)",
+        "cs": "Loď se skleněným dnem v zátoce Makadi (2017)",
+        "ru": "Лодка со стеклянным дном в бухте Макади (2017)",
+        "tr": "Makadi Körfezi’nde cam tabanlı tekne (2017)"
+      },
+      "assets/images/trip-galleries/makadi-reef.webp": {
+        "en": "Coral and reef fish in Makadi Bay",
+        "ar": "شعاب مرجانية وأسماك في خليج مكادي",
+        "de": "Korallen und Rifffische in der Makadi Bay",
+        "fr": "Coraux et poissons de récif dans la baie de Makadi",
+        "it": "Coralli e pesci di barriera nella baia di Makadi",
+        "es": "Corales y peces de arrecife en la bahía de Makadi",
+        "pl": "Korale i ryby rafowe w zatoce Makadi",
+        "cs": "Koráli a útesové ryby v zátoce Makadi",
+        "ru": "Кораллы и рифовые рыбы в бухте Макади",
+        "tr": "Makadi Körfezi’nde mercan ve resif balıkları"
+      },
+      "assets/images/trip-galleries/makadi-anemonefish.webp": {
+        "en": "Red Sea anemonefish in Makadi Bay",
+        "ar": "سمكة المهرج في خليج مكادي",
+        "de": "Rotmeer-Anemonenfisch in der Makadi Bay",
+        "fr": "Poisson-clown de la mer Rouge dans la baie de Makadi",
+        "it": "Pesce pagliaccio del Mar Rosso nella baia di Makadi",
+        "es": "Pez payaso del mar Rojo en la bahía de Makadi",
+        "pl": "Błazenek z Morza Czerwonego w zatoce Makadi",
+        "cs": "Klaun rudomořský v zátoce Makadi",
+        "ru": "Рыба-клоун Красного моря в бухте Макади",
+        "tr": "Makadi Körfezi’nde Kızıldeniz palyaço balığı"
       }
     }
   },
