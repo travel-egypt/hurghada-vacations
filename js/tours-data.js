@@ -2484,7 +2484,38 @@ window.ATLANTIS_TOURS = [
         "base": 420
       },
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/open-water-pool.webp",
+      "assets/images/trip-galleries/open-water-mask.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/open-water-pool.webp": {
+        "en": "Example: Pool scuba practice (2007)",
+        "de": "Beispiel: Tauchübung im Schwimmbad (2007)",
+        "ru": "Пример: Тренировка с аквалангом в бассейне (2007)",
+        "fr": "Exemple: Exercice de plongée en piscine (2007)",
+        "pl": "Przykład: Ćwiczenia nurkowe w basenie (2007)",
+        "it": "Esempio: Pratica subacquea in piscina (2007)",
+        "es": "Ejemplo: Práctica de buceo en piscina (2007)",
+        "ar": "صورة توضيحية: تدريب غوص في حمام سباحة (2007)",
+        "cs": "Ukázka: Nácvik potápění v bazénu (2007)",
+        "tr": "Örnek: Havuzda tüplü dalış antrenmanı (2007)"
+      },
+      "assets/images/trip-galleries/open-water-mask.webp": {
+        "en": "Example: Mask-clearing exercise (2011)",
+        "de": "Beispiel: Übung zum Ausblasen der Maske (2011)",
+        "ru": "Пример: Упражнение по очистке маски от воды (2011)",
+        "fr": "Exemple: Exercice de vidage du masque (2011)",
+        "pl": "Przykład: Ćwiczenie oczyszczania maski z wody (2011)",
+        "it": "Esempio: Esercizio di svuotamento della maschera (2011)",
+        "es": "Ejemplo: Ejercicio de vaciado de la máscara (2011)",
+        "ar": "صورة توضيحية: تمرين تفريغ الميّه من الماسك (2011)",
+        "cs": "Ukázka: Nácvik vylévání vody z masky (2011)",
+        "tr": "Örnek: Maske boşaltma alıştırması (2011)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "open-water-upgrade",
@@ -2590,7 +2621,38 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/first-aid-aed.webp",
+      "assets/images/trip-galleries/first-aid-cpr.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/first-aid-aed.webp": {
+        "en": "Example: First-aid manikin and AED trainer (2026)",
+        "de": "Beispiel: Erste-Hilfe-Puppe und AED-Übungsgerät (2026)",
+        "ru": "Пример: Манекен первой помощи и учебный АНД (2026)",
+        "fr": "Exemple: Mannequin de secourisme et défibrillateur d’entraînement (2026)",
+        "pl": "Przykład: Manekin pierwszej pomocy i szkoleniowe AED (2026)",
+        "it": "Esempio: Manichino di primo soccorso e DAE da addestramento (2026)",
+        "es": "Ejemplo: Maniquí de primeros auxilios y DEA de entrenamiento (2026)",
+        "ar": "صورة توضيحية: دمية تدريب إسعافات وجهاز صدمات تدريبي (2026)",
+        "cs": "Ukázka: Figurína první pomoci a trenažér AED (2026)",
+        "tr": "Örnek: İlk yardım mankeni ve AED eğitim cihazı (2026)"
+      },
+      "assets/images/trip-galleries/first-aid-cpr.webp": {
+        "en": "Example: Resuscitation practice on a manikin (2008)",
+        "de": "Beispiel: Wiederbelebungsübung an einer Puppe (2008)",
+        "ru": "Пример: Тренировка реанимации на манекене (2008)",
+        "fr": "Exemple: Exercice de réanimation sur mannequin (2008)",
+        "pl": "Przykład: Ćwiczenie resuscytacji na manekinie (2008)",
+        "it": "Esempio: Rianimazione simulata su manichino (2008)",
+        "es": "Ejemplo: Práctica de reanimación en un maniquí (2008)",
+        "ar": "صورة توضيحية: تدريب إنعاش على دمية (2008)",
+        "cs": "Ukázka: Nácvik resuscitace na figuríně (2008)",
+        "tr": "Örnek: Manken üzerinde canlandırma eğitimi (2008)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "rescue-diver",
@@ -2665,7 +2727,38 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/nitrox-cylinder.webp",
+      "assets/images/trip-galleries/nitrox-analyzer.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/nitrox-cylinder.webp": {
+        "en": "Example: Labelled nitrox cylinder (2008)",
+        "de": "Beispiel: Gekennzeichnete Nitrox-Flasche (2008)",
+        "ru": "Пример: Баллон с маркировкой Nitrox (2008)",
+        "fr": "Exemple: Bouteille de nitrox étiquetée (2008)",
+        "pl": "Przykład: Oznakowana butla z nitroksem (2008)",
+        "it": "Esempio: Bombola di nitrox con etichetta (2008)",
+        "es": "Ejemplo: Botella de nitrox etiquetada (2008)",
+        "ar": "صورة توضيحية: أسطوانة نيتروكس عليها بياناتها (2008)",
+        "cs": "Ukázka: Označená lahev s nitroxem (2008)",
+        "tr": "Örnek: Etiketli nitroks tüpü (2008)"
+      },
+      "assets/images/trip-galleries/nitrox-analyzer.webp": {
+        "en": "Example: Nitrox analysis station (2007)",
+        "de": "Beispiel: Nitrox-Analysestation (2007)",
+        "ru": "Пример: Станция анализа Nitrox (2007)",
+        "fr": "Exemple: Poste d’analyse du nitrox (2007)",
+        "pl": "Przykład: Stanowisko do analizy nitroksu (2007)",
+        "it": "Esempio: Postazione di analisi del nitrox (2007)",
+        "es": "Ejemplo: Estación de análisis de nitrox (2007)",
+        "ar": "صورة توضيحية: محطة فحص خليط النيتروكس (2007)",
+        "cs": "Ukázka: Stanice pro analýzu nitroxu (2007)",
+        "tr": "Örnek: Nitroks analiz istasyonu (2007)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "drift-diver",
