@@ -2861,7 +2861,38 @@ window.ATLANTIS_TOURS = [
         "amount": 60,
         "unit": "guideDay"
       }
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/real-divebon1.webp",
+      "assets/images/trip-galleries/real-divelion.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/real-divebon1.webp": {
+        "en": "Divers at a boat’s entry platform · Hurghada (2008)",
+        "de": "Taucher an der Einstiegsplattform · Hurghada (2008)",
+        "ru": "Дайверы у платформы лодки · Хургада (2008)",
+        "fr": "Plongeurs sur la plateforme du bateau · Hurghada (2008)",
+        "pl": "Nurkowie na platformie łodzi · Hurghada (2008)",
+        "it": "Sub sulla piattaforma della barca · Hurghada (2008)",
+        "es": "Buceadores en la plataforma del barco · Hurgada (2008)",
+        "ar": "غواصون عند منصة النزول من المركب · الغردقة (2008)",
+        "cs": "Potápěči na plošině lodi · Hurghada (2008)",
+        "tr": "Teknenin dalış platformundaki dalgıçlar · Hurgada (2008)"
+      },
+      "assets/images/trip-galleries/real-divelion.webp": {
+        "en": "Lionfish on a reef · Hurghada (2004)",
+        "de": "Feuerfisch am Riff · Hurghada (2004)",
+        "ru": "Крылатка на рифе · Хургада (2004)",
+        "fr": "Poisson-lion sur un récif · Hurghada (2004)",
+        "pl": "Skrzydlica na rafie · Hurghada (2004)",
+        "it": "Pesce leone sulla barriera · Hurghada (2004)",
+        "es": "Pez león en un arrecife · Hurgada (2004)",
+        "ar": "سمكة الأسد على الشعاب · الغردقة (2004)",
+        "cs": "Perutýn na útesu · Hurghada (2004)",
+        "tr": "Resifte aslan balığı · Hurgada (2004)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "intro-diving",
@@ -3180,7 +3211,64 @@ window.ATLANTIS_TOURS = [
         "amount": 60,
         "unit": "guideDay"
       }
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/real-marsashark.webp",
+      "assets/images/trip-galleries/real-marsareef.webp",
+      "assets/images/trip-galleries/real-marsaturtle.webp",
+      "assets/images/trip-galleries/real-marsacoral.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/real-marsashark.webp": {
+        "en": "Oceanic whitetip shark · Elphinstone Reef (2016)",
+        "de": "Weißspitzen-Hochseehai · Elphinstone-Riff (2016)",
+        "ru": "Длиннокрылая акула · риф Эльфинстоун (2016)",
+        "fr": "Requin océanique · récif d’Elphinstone (2016)",
+        "pl": "Żarłacz białopłetwy · rafa Elphinstone (2016)",
+        "it": "Squalo longimano · barriera di Elphinstone (2016)",
+        "es": "Tiburón oceánico de puntas blancas · arrecife Elphinstone (2016)",
+        "ar": "قرش محيطي أبيض الأطراف · شعاب إلفينستون (2016)",
+        "cs": "Žralok dlouhoploutvý · útes Elphinstone (2016)",
+        "tr": "Okyanus beyaz yüzgeçli köpek balığı · Elphinstone Resifi (2016)"
+      },
+      "assets/images/trip-galleries/real-marsareef.webp": {
+        "en": "Reef slope · Elphinstone Reef (2011)",
+        "de": "Riffhang · Elphinstone-Riff (2011)",
+        "ru": "Склон рифа · риф Эльфинстоун (2011)",
+        "fr": "Pente du récif · récif d’Elphinstone (2011)",
+        "pl": "Zbocze rafy · rafa Elphinstone (2011)",
+        "it": "Pendio della barriera · barriera di Elphinstone (2011)",
+        "es": "Ladera del arrecife · arrecife Elphinstone (2011)",
+        "ar": "منحدر الشعاب · شعاب إلفينستون (2011)",
+        "cs": "Svah útesu · útes Elphinstone (2011)",
+        "tr": "Resif yamacı · Elphinstone Resifi (2011)"
+      },
+      "assets/images/trip-galleries/real-marsaturtle.webp": {
+        "en": "Hawksbill turtle · Elphinstone Reef (2011)",
+        "de": "Echte Karettschildkröte · Elphinstone-Riff (2011)",
+        "ru": "Черепаха бисса · риф Эльфинстоун (2011)",
+        "fr": "Tortue imbriquée · récif d’Elphinstone (2011)",
+        "pl": "Żółw szylkretowy · rafa Elphinstone (2011)",
+        "it": "Tartaruga embricata · barriera di Elphinstone (2011)",
+        "es": "Tortuga carey · arrecife Elphinstone (2011)",
+        "ar": "سلحفاة صقرية المنقار · شعاب إلفينستون (2011)",
+        "cs": "Kareta pravá · útes Elphinstone (2011)",
+        "tr": "Atmaca gagalı deniz kaplumbağası · Elphinstone Resifi (2011)"
+      },
+      "assets/images/trip-galleries/real-marsacoral.webp": {
+        "en": "Red soft coral · Elphinstone Reef (2011)",
+        "de": "Rote Weichkoralle · Elphinstone-Riff (2011)",
+        "ru": "Красный мягкий коралл · риф Эльфинстоун (2011)",
+        "fr": "Corail mou rouge · récif d’Elphinstone (2011)",
+        "pl": "Czerwony koral miękki · rafa Elphinstone (2011)",
+        "it": "Corallo molle rosso · barriera di Elphinstone (2011)",
+        "es": "Coral blando rojo · arrecife Elphinstone (2011)",
+        "ar": "مرجان لين أحمر · شعاب إلفينستون (2011)",
+        "cs": "Červený měkký korál · útes Elphinstone (2011)",
+        "tr": "Kırmızı yumuşak mercan · Elphinstone Resifi (2011)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "abu-simbel",
