@@ -1510,7 +1510,38 @@ window.ATLANTIS_TOURS = [
           "unit": "vehicle"
         }
       ]
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/real-airport23.webp",
+      "assets/images/trip-galleries/real-airport14.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/real-airport23.webp": {
+        "en": "Hurghada airport entrance at night (2023)",
+        "de": "Flughafeneingang Hurghada bei Nacht (2023)",
+        "ru": "Вход в аэропорт Хургады ночью (2023)",
+        "fr": "Entrée de l’aéroport d’Hurghada de nuit (2023)",
+        "pl": "Wejście na lotnisko w Hurghadzie nocą (2023)",
+        "it": "Ingresso dell’aeroporto di Hurghada di notte (2023)",
+        "es": "Entrada nocturna del aeropuerto de Hurgada (2023)",
+        "ar": "مدخل مطار الغردقة ليلًا (٢٠٢٣)",
+        "cs": "Vstup na letiště v Hurghadě v noci (2023)",
+        "tr": "Hurgada Havalimanı girişi, gece (2023)"
+      },
+      "assets/images/trip-galleries/real-airport14.webp": {
+        "en": "Hurghada airport apron (2015 archive)",
+        "de": "Vorfeld des Flughafens Hurghada (Archiv, 2015)",
+        "ru": "Перрон аэропорта Хургады (архив, 2015)",
+        "fr": "Aire de trafic de l’aéroport d’Hurghada (archive, 2015)",
+        "pl": "Płyta lotniska w Hurghadzie (archiwum, 2015)",
+        "it": "Piazzale dell’aeroporto di Hurghada (archivio, 2015)",
+        "es": "Plataforma del aeropuerto de Hurgada (archivo, 2015)",
+        "ar": "ساحة الطائرات بمطار الغردقة (أرشيف، ٢٠١٥)",
+        "cs": "Odbavovací plocha letiště v Hurghadě (archiv, 2015)",
+        "tr": "Hurgada Havalimanı apronu (arşiv, 2015)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "aswan-trip",
@@ -1567,7 +1598,7 @@ window.ATLANTIS_TOURS = [
     "id": "bedouin-village-experience",
     "title": "Bedouin Village Experience",
     "desc": "Spend time in a desert setting learning about Bedouin traditions, hospitality and desert life. Included activities, refreshments and meals depend on the selected programme.",
-    "image": "https://egyptra.pro/uploads/products/product_m29803--urghada-edouin-inner-how-with-639_68528fa35cfbd.webp",
+    "image": "assets/images/trip-galleries/real-bedouin1.webp",
     "category": "desert",
     "href": "tours/bedouin-village-experience.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
@@ -1592,7 +1623,52 @@ window.ATLANTIS_TOURS = [
         "base": 27,
         "minimum": 2
       }
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/real-bedouin2.webp",
+      "assets/images/trip-galleries/real-bedouin3.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/real-bedouin1.webp": {
+        "en": "Bedouin village near Hurghada (2004 archive)",
+        "de": "Beduinendorf bei Hurghada (Archiv, 2004)",
+        "ru": "Деревня бедуинов у Хургады (архив, 2004)",
+        "fr": "Village bédouin près d’Hurghada (archive, 2004)",
+        "pl": "Wioska beduińska koło Hurghady (archiwum, 2004)",
+        "it": "Villaggio beduino vicino a Hurghada (archivio, 2004)",
+        "es": "Poblado beduino cerca de Hurgada (archivo, 2004)",
+        "ar": "قرية بدوية قرب الغردقة (أرشيف، ٢٠٠٤)",
+        "cs": "Beduínská vesnice u Hurghady (archiv, 2004)",
+        "tr": "Hurgada yakınında Bedevi köyü (arşiv, 2004)"
+      },
+      "assets/images/trip-galleries/real-bedouin2.webp": {
+        "en": "Sunset over a Bedouin settlement near Hurghada (2004 archive)",
+        "de": "Sonnenuntergang über einer Beduinensiedlung bei Hurghada (Archiv, 2004)",
+        "ru": "Закат над поселением бедуинов у Хургады (архив, 2004)",
+        "fr": "Coucher de soleil sur un village bédouin près d’Hurghada (archive, 2004)",
+        "pl": "Zachód słońca nad osadą beduińską koło Hurghady (archiwum, 2004)",
+        "it": "Tramonto su un villaggio beduino vicino a Hurghada (archivio, 2004)",
+        "es": "Atardecer sobre un poblado beduino cerca de Hurgada (archivo, 2004)",
+        "ar": "غروب فوق تجمع بدوي قرب الغردقة (أرشيف، ٢٠٠٤)",
+        "cs": "Západ slunce nad beduínskou osadou u Hurghady (archiv, 2004)",
+        "tr": "Hurgada yakınında Bedevi yerleşiminde gün batımı (arşiv, 2004)"
+      },
+      "assets/images/trip-galleries/real-bedouin3.webp": {
+        "en": "Bedouin village at night, Hurghada area (2009 archive)",
+        "de": "Beduinendorf nachts, Raum Hurghada (Archiv, 2009)",
+        "ru": "Ночь в деревне бедуинов, район Хургады (архив, 2009)",
+        "fr": "Village bédouin de nuit, région d’Hurghada (archive, 2009)",
+        "pl": "Wioska beduińska nocą, okolice Hurghady (archiwum, 2009)",
+        "it": "Villaggio beduino di notte, zona di Hurghada (archivio, 2009)",
+        "es": "Poblado beduino de noche, zona de Hurgada (archivo, 2009)",
+        "ar": "قرية بدوية ليلًا في منطقة الغردقة (أرشيف، ٢٠٠٩)",
+        "cs": "Beduínská vesnice v noci, oblast Hurghady (archiv, 2009)",
+        "tr": "Hurgada bölgesinde gece Bedevi köyü (arşiv, 2009)"
+      }
+    },
+    "imageCredit": "lienyuan lee",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:The_Village_of_Bedouins_%E8%B2%9D%E7%9D%A3%E5%9B%A0%E4%BA%BA%E6%9D%91%E8%90%BD_-_panoramio.jpg",
+    "galleryCreditOnly": true
   },
   {
     "id": "dolphin-watching-boat-trip",
@@ -2112,7 +2188,38 @@ window.ATLANTIS_TOURS = [
         "unit": "boat",
         "base": 300
       }
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/real-yacht23.webp",
+      "assets/images/trip-galleries/real-yacht26.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/real-yacht23.webp": {
+        "en": "Hurghada Marina from above (2023)",
+        "de": "Jachthafen Hurghada von oben (2023)",
+        "ru": "Марина Хургады с высоты (2023)",
+        "fr": "La marina d’Hurghada vue du ciel (2023)",
+        "pl": "Marina w Hurghadzie z góry (2023)",
+        "it": "La marina di Hurghada dall’alto (2023)",
+        "es": "Vista aérea de la marina de Hurgada (2023)",
+        "ar": "مارينا الغردقة من فوق (٢٠٢٣)",
+        "cs": "Hurghadská marina z výšky (2023)",
+        "tr": "Hurgada Marina, havadan (2023)"
+      },
+      "assets/images/trip-galleries/real-yacht26.webp": {
+        "en": "Gardens and boats at Hurghada Marina (2026)",
+        "de": "Gärten und Boote im Jachthafen Hurghada (2026)",
+        "ru": "Сады и лодки в марине Хургады (2026)",
+        "fr": "Jardins et bateaux à la marina d’Hurghada (2026)",
+        "pl": "Ogrody i łodzie w marinie w Hurghadzie (2026)",
+        "it": "Giardini e barche alla marina di Hurghada (2026)",
+        "es": "Jardines y barcos en la marina de Hurgada (2026)",
+        "ar": "الحدائق والمراكب في مارينا الغردقة (٢٠٢٦)",
+        "cs": "Zahrady a lodě v hurghadské marině (2026)",
+        "tr": "Hurgada Marina’da bahçeler ve tekneler (2026)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "semi-submarine-and-glass-bottom-boat",
@@ -2190,7 +2297,7 @@ window.ATLANTIS_TOURS = [
     "id": "spider-buggy-safari",
     "title": "Spider Buggy Safari",
     "desc": "Drive desert tracks in an open-style spider buggy after a vehicle and safety briefing. The vehicle, route, passenger setup and stops depend on the selected package.",
-    "image": "https://www.moment-tour.com/photos/excursions/spider-car-hurghada_lg.jpg",
+    "image": "assets/images/trip-galleries/real-buggy-crop.webp",
     "category": "desert",
     "href": "tours/spider-buggy-safari.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
@@ -2213,7 +2320,40 @@ window.ATLANTIS_TOURS = [
           "unit": "vehicle"
         }
       ]
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/real-desert1.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/real-buggy-crop.webp": {
+        "en": "Example of a side-by-side buggy in Hurghada",
+        "de": "Beispiel eines Side-by-Side-Buggys in Hurghada",
+        "ru": "Пример двухместного багги в Хургаде",
+        "fr": "Exemple de buggy côte à côte à Hurghada",
+        "pl": "Przykładowy buggy z siedzeniami obok siebie w Hurghadzie",
+        "it": "Esempio di buggy con sedili affiancati a Hurghada",
+        "es": "Ejemplo de buggy con asientos en paralelo en Hurgada",
+        "ar": "مثال لعربية باجي بمقعدين جنب بعض في الغردقة",
+        "cs": "Ukázka buginy se sedadly vedle sebe v Hurghadě",
+        "tr": "Hurgada’da yan yana koltuklu buggy örneği"
+      },
+      "assets/images/trip-galleries/real-desert1.webp": {
+        "en": "Rocky desert landscape near Hurghada (2004 archive)",
+        "de": "Felsige Wüstenlandschaft bei Hurghada (Archiv, 2004)",
+        "ru": "Каменистая пустыня у Хургады (архив, 2004)",
+        "fr": "Désert rocheux près d’Hurghada (archive, 2004)",
+        "pl": "Skalista pustynia koło Hurghady (archiwum, 2004)",
+        "it": "Deserto roccioso vicino a Hurghada (archivio, 2004)",
+        "es": "Desierto rocoso cerca de Hurgada (archivo, 2004)",
+        "ar": "الصحراء الصخرية قرب الغردقة (أرشيف، ٢٠٠٤)",
+        "cs": "Skalnatá poušť u Hurghady (archiv, 2004)",
+        "tr": "Hurgada yakınlarında kayalık çöl (arşiv, 2004)"
+      }
+    },
+    "imageCredit": "Paulo Veloso",
+    "imageCreditUrl": "https://www.pexels.com/photo/a-man-in-a-white-shirt-and-a-bandana-stands-next-to-a-red-atv-27894856/",
+    "coverFit": "contain",
+    "galleryCreditOnly": true
   },
   {
     "id": "bubble-maker",
