@@ -1591,8 +1591,23 @@ window.ATLANTIS_TOURS = [
         "cs": "Nedokončený obelisk",
         "ru": "Незаконченный обелиск",
         "tr": "Bitmemiş Dikilitaş"
+      },
+      "assets/images/trip-galleries/aswan-nubian-house.webp": {
+        "en": "Nubian house in Gharb Sohail, Aswan (2013)",
+        "de": "Nubisches Haus in Gharb Sohail, Assuan (2013)",
+        "ru": "Нубийский дом в Гарб-Сохейле, Асуан (2013)",
+        "fr": "Maison nubienne à Gharb Sohail, Assouan (2013)",
+        "pl": "Dom nubijski w Gharb Sohail, Asuan (2013)",
+        "it": "Casa nubiana a Gharb Sohail, Assuan (2013)",
+        "es": "Casa nubia en Gharb Sohail, Asuán (2013)",
+        "ar": "بيت نوبي في غرب سهيل، أسوان (٢٠١٣)",
+        "cs": "Núbijský dům v Gharb Sohailu, Asuán (2013)",
+        "tr": "Asvan, Gharb Sohail’de bir Nübye evi (2013)"
       }
-    }
+    },
+    "galleryAdditions": [
+      "assets/images/trip-galleries/aswan-nubian-house.webp"
+    ]
   },
   {
     "id": "bedouin-village-experience",
@@ -2043,8 +2058,23 @@ window.ATLANTIS_TOURS = [
         "cs": "Malovaná hrobka v Údolí králů",
         "ru": "Росписи гробницы в Долине царей",
         "tr": "Krallar Vadisi’nde resimli mezar"
+      },
+      "assets/images/trip-galleries/luxor-sphinx-avenue.webp": {
+        "en": "Avenue of the Sphinxes at Luxor Temple (2019)",
+        "de": "Sphingenallee am Luxor-Tempel (2019)",
+        "ru": "Аллея сфинксов у Луксорского храма (2019)",
+        "fr": "Allée des sphinx au temple de Louxor (2019)",
+        "pl": "Aleja Sfinksów przy Świątyni Luksorskiej (2019)",
+        "it": "Viale delle Sfingi presso il tempio di Luxor (2019)",
+        "es": "Avenida de las Esfinges junto al templo de Luxor (2019)",
+        "ar": "طريق الكباش عند معبد الأقصر (٢٠١٩)",
+        "cs": "Alej sfing u Luxorského chrámu (2019)",
+        "tr": "Luksor Tapınağı’ndaki Sfenks Yolu (2019)"
       }
-    }
+    },
+    "galleryAdditions": [
+      "assets/images/trip-galleries/luxor-sphinx-avenue.webp"
+    ]
   },
   {
     "id": "magawish-island",
@@ -3554,8 +3584,23 @@ window.ATLANTIS_TOURS = [
         "cs": "Reliéfy v Abú Simbelu",
         "ru": "Рельефы Абу-Симбела",
         "tr": "Ebu Simbel kabartmaları"
+      },
+      "assets/images/trip-galleries/abu-simbel-both-temples.webp": {
+        "en": "Great and Small temples in one view, Abu Simbel (2023)",
+        "de": "Großer und kleiner Tempel von Abu Simbel in einer Ansicht (2023)",
+        "ru": "Большой и Малый храмы Абу-Симбела в одном кадре (2023)",
+        "fr": "Les deux temples d’Abou Simbel dans un même cadre (2023)",
+        "pl": "Wielka i Mała Świątynia w Abu Simbel w jednym kadrze (2023)",
+        "it": "Il Tempio Grande e il Tempio Piccolo di Abu Simbel insieme (2023)",
+        "es": "Los templos Grande y Pequeño de Abu Simbel en una misma vista (2023)",
+        "ar": "المعبد الكبير والمعبد الصغير في لقطة واحدة، أبو سمبل (٢٠٢٣)",
+        "cs": "Velký a Malý chrám v Abú Simbelu v jednom pohledu (2023)",
+        "tr": "Ebu Simbel’de Büyük ve Küçük tapınaklar bir arada (2023)"
       }
-    }
+    },
+    "galleryAdditions": [
+      "assets/images/trip-galleries/abu-simbel-both-temples.webp"
+    ]
   },
   {
     "id": "alexandria-city-tour",
@@ -3617,8 +3662,36 @@ window.ATLANTIS_TOURS = [
         "cs": "Katakomby Kom el-Šukáfa",
         "ru": "Катакомбы Ком-эш-Шукафа",
         "tr": "Kom eş-Şukafa yeraltı mezarları"
+      },
+      "assets/images/trip-galleries/alex-library-facade.webp": {
+        "en": "Facade of the Bibliotheca Alexandrina (2026)",
+        "de": "Fassade der Bibliotheca Alexandrina (2026)",
+        "ru": "Фасад Александрийской библиотеки (2026)",
+        "fr": "Façade de la Bibliotheca Alexandrina (2026)",
+        "pl": "Fasada Biblioteki Aleksandryjskiej (2026)",
+        "it": "Facciata della Biblioteca Alessandrina (2026)",
+        "es": "Fachada de la Biblioteca de Alejandría (2026)",
+        "ar": "واجهة مكتبة الإسكندرية (٢٠٢٦)",
+        "cs": "Průčelí Alexandrijské knihovny (2026)",
+        "tr": "İskenderiye Kütüphanesi’nin cephesi (2026)"
+      },
+      "assets/images/trip-galleries/alex-amphitheatre.webp": {
+        "en": "Roman amphitheatre in Alexandria (2017)",
+        "de": "Römisches Amphitheater in Alexandria (2017)",
+        "ru": "Римский амфитеатр Александрии (2017)",
+        "fr": "Amphithéâtre romain d’Alexandrie (2017)",
+        "pl": "Rzymski amfiteatr w Aleksandrii (2017)",
+        "it": "Anfiteatro romano di Alessandria (2017)",
+        "es": "Anfiteatro romano de Alejandría (2017)",
+        "ar": "المسرح الروماني في الإسكندرية (٢٠١٧)",
+        "cs": "Římský amfiteátr v Alexandrii (2017)",
+        "tr": "İskenderiye Roma Amfitiyatrosu (2017)"
       }
-    }
+    },
+    "galleryAdditions": [
+      "assets/images/trip-galleries/alex-library-facade.webp",
+      "assets/images/trip-galleries/alex-amphitheatre.webp"
+    ]
   },
   {
     "id": "giza-pyramids",
