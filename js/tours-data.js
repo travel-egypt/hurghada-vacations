@@ -298,6 +298,50 @@ window.ATLANTIS_TOURS = [
         "unit": "person",
         "base": 55
       }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/eden-swings.webp",
+      "assets/images/trip-galleries/eden-shade.webp",
+      "assets/images/trip-galleries/eden-heart.webp"
+    ],
+    "imageCredit": "Atlantis Tours and Experiences",
+    "mediaCaptions": {
+      "assets/images/trip-galleries/eden-swings.webp": {
+        "en": "Beach swings at Eden Island",
+        "ar": "مراجيح الشاطئ في جزيرة إيدن",
+        "de": "Strandschaukeln auf Eden Island",
+        "fr": "Balançoires sur la plage d’Eden Island",
+        "it": "Altalene sulla spiaggia di Eden Island",
+        "es": "Columpios en la playa de Eden Island",
+        "pl": "Huśtawki na plaży Eden Island",
+        "cs": "Houpačky na pláži ostrova Eden",
+        "ru": "Качели на пляже острова Эден",
+        "tr": "Eden Adası plajındaki salıncaklar"
+      },
+      "assets/images/trip-galleries/eden-shade.webp": {
+        "en": "Thatched beach umbrellas on Eden Island",
+        "ar": "مظلات القش على شاطئ إيدن",
+        "de": "Strohsonnenschirme am Strand von Eden Island",
+        "fr": "Parasols en paille sur Eden Island",
+        "it": "Ombrelloni di paglia sulla spiaggia di Eden Island",
+        "es": "Sombrillas de paja en la playa de Eden Island",
+        "pl": "Słomiane parasole na plaży Eden Island",
+        "cs": "Slaměné slunečníky na pláži ostrova Eden",
+        "ru": "Соломенные зонты на пляже острова Эден",
+        "tr": "Eden Adası plajında hasır şemsiyeler"
+      },
+      "assets/images/trip-galleries/eden-heart.webp": {
+        "en": "Heart-shaped photo spot at Eden Island",
+        "ar": "ركن تصوير بشكل قلب في جزيرة إيدن",
+        "de": "Herzförmiger Fotopunkt auf Eden Island",
+        "fr": "Coin photo en forme de cœur sur Eden Island",
+        "it": "Angolo fotografico a forma di cuore su Eden Island",
+        "es": "Rincón para fotos en forma de corazón en Eden Island",
+        "pl": "Miejsce do zdjęć w kształcie serca na Eden Island",
+        "cs": "Fotomísto ve tvaru srdce na ostrově Eden",
+        "ru": "Фотозона в форме сердца на острове Эден",
+        "tr": "Eden Adası’nda kalp şeklinde fotoğraf noktası"
+      }
     }
   },
   {
@@ -1579,6 +1623,49 @@ window.ATLANTIS_TOURS = [
         "unit": "person",
         "base": 35
       }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/dolphin-hurghada-jb2.webp",
+      "assets/images/trip-galleries/dolphin-hurghada-pod.webp",
+      "assets/images/trip-galleries/dolphin-hurghada-single.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/dolphin-hurghada-jb2.webp": {
+        "en": "Dolphin fins above the Red Sea near Hurghada (2008)",
+        "ar": "زعانف دلافين على سطح البحر قرب الغردقة (٢٠٠٨)",
+        "de": "Delfinflossen im Roten Meer bei Hurghada (2008)",
+        "fr": "Ailerons de dauphins près d’Hurghada (2008)",
+        "it": "Pinne di delfini vicino a Hurghada (2008)",
+        "es": "Aletas de delfines cerca de Hurghada (2008)",
+        "pl": "Płetwy delfinów u wybrzeży Hurghady (2008)",
+        "cs": "Delfíní ploutve u břehů Hurghady (2008)",
+        "ru": "Плавники дельфинов у Хургады (2008)",
+        "tr": "Hurgada yakınlarında yunus yüzgeçleri (2008)"
+      },
+      "assets/images/trip-galleries/dolphin-hurghada-pod.webp": {
+        "en": "Bottlenose dolphin pod underwater near Hurghada",
+        "ar": "مجموعة دلافين تحت المياه قرب الغردقة",
+        "de": "Eine Gruppe Großer Tümmler unter Wasser bei Hurghada",
+        "fr": "Groupe de grands dauphins sous l’eau près d’Hurghada",
+        "it": "Gruppo di tursiopi sott’acqua vicino a Hurghada",
+        "es": "Grupo de delfines mulares bajo el agua cerca de Hurghada",
+        "pl": "Stado butlonosów pod wodą koło Hurghady",
+        "cs": "Skupina delfínů skákavých pod hladinou u Hurghady",
+        "ru": "Группа афалин под водой у Хургады",
+        "tr": "Hurgada yakınlarında su altında şişe burunlu yunus sürüsü"
+      },
+      "assets/images/trip-galleries/dolphin-hurghada-single.webp": {
+        "en": "Bottlenose dolphin in the Red Sea near Hurghada (2006)",
+        "ar": "دولفين قاروري الأنف في البحر الأحمر قرب الغردقة (٢٠٠٦)",
+        "de": "Großer Tümmler im Roten Meer bei Hurghada (2006)",
+        "fr": "Grand dauphin en mer Rouge près d’Hurghada (2006)",
+        "it": "Tursiope nel Mar Rosso vicino a Hurghada (2006)",
+        "es": "Delfín mular en el mar Rojo cerca de Hurghada (2006)",
+        "pl": "Butlonos w Morzu Czerwonym koło Hurghady (2006)",
+        "cs": "Delfín skákavý v Rudém moři u Hurghady (2006)",
+        "ru": "Афалина в Красном море у Хургады (2006)",
+        "tr": "Hurgada yakınlarında Kızıldeniz’de şişe burunlu yunus (2006)"
+      }
     }
   },
   {
@@ -1910,6 +1997,24 @@ window.ATLANTIS_TOURS = [
         "amount": 15,
         "unit": "person",
         "base": 35
+      }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/magawish-digr.webp"
+    ],
+    "galleryCreditOnly": true,
+    "mediaCaptions": {
+      "assets/images/trip-galleries/magawish-digr.webp": {
+        "en": "Magawish Island, archival view (2004)",
+        "ar": "جزيرة مجاويش، صورة أرشيفية (٢٠٠٤)",
+        "de": "Insel Magawish, Archivaufnahme (2004)",
+        "fr": "Île de Magawish, photo d’archives (2004)",
+        "it": "Isola di Magawish, foto d’archivio (2004)",
+        "es": "Isla de Magawish, foto de archivo (2004)",
+        "pl": "Wyspa Magawish, zdjęcie archiwalne (2004)",
+        "cs": "Ostrov Magawish, archivní pohled (2004)",
+        "ru": "Остров Магавиш, архивный снимок (2004)",
+        "tr": "Magawish Adası, arşiv görüntüsü (2004)"
       }
     }
   },
