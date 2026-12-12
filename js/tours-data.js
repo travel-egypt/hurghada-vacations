@@ -330,7 +330,10 @@ window.ATLANTIS_TOURS = [
       }
     },
     "gallery": [
-      "assets/images/paradise-20261208/paradise-island-cover.webp"
+      "assets/images/trip-galleries/paradise-approach.webp",
+      "assets/images/trip-galleries/paradise-yacht.webp",
+      "assets/images/trip-galleries/paradise-shade.webp",
+      "assets/images/trip-galleries/paradise-foam.webp"
     ],
     "videos": [
       "assets/videos/paradise-20261208/paradise-island-approach.mp4",
@@ -438,6 +441,54 @@ window.ATLANTIS_TOURS = [
         "es": "Entretenimiento y baile en la playa junto a las instalaciones de madera de la isla.",
         "cs": "Zábava a tanec na pláži u dřevěných ostrovních staveb.",
         "tr": "Adanın ahşap tesislerinin yanında plaj eğlencesi ve dans."
+      },
+      "assets/images/trip-galleries/paradise-approach.webp": {
+        "en": "Approaching Paradise Island",
+        "ar": "الاقتراب من جزيرة بارادايس",
+        "de": "Anfahrt zur Paradise Island",
+        "fr": "Arrivée vers Paradise Island",
+        "it": "Arrivo verso Paradise Island",
+        "es": "Llegada a Paradise Island",
+        "pl": "Podejście do wyspy Paradise Island",
+        "cs": "Příjezd k ostrovu Paradise",
+        "ru": "Подход к острову Парадайз",
+        "tr": "Paradise Adası’na yaklaşırken"
+      },
+      "assets/images/trip-galleries/paradise-yacht.webp": {
+        "en": "A boat on the Red Sea, Paradise Island trip",
+        "ar": "قارب على البحر الأحمر في رحلة بارادايس",
+        "de": "Boot auf dem Roten Meer, Paradise-Island-Ausflug",
+        "fr": "Bateau en mer Rouge, excursion à Paradise Island",
+        "it": "Barca sul Mar Rosso, escursione a Paradise Island",
+        "es": "Barco en el mar Rojo, excursión a Paradise Island",
+        "pl": "Łódź na Morzu Czerwonym, wycieczka na Paradise Island",
+        "cs": "Loď na Rudém moři při výletu na Paradise",
+        "ru": "Лодка в Красном море на экскурсии к Парадайзу",
+        "tr": "Paradise Adası gezisinde Kızıldeniz’de tekne"
+      },
+      "assets/images/trip-galleries/paradise-shade.webp": {
+        "en": "Beach shade on Paradise Island",
+        "ar": "مظلات الشاطئ في جزيرة بارادايس",
+        "de": "Schattendächer am Strand von Paradise Island",
+        "fr": "Abris de plage sur Paradise Island",
+        "it": "Ripari ombreggiati sulla spiaggia di Paradise Island",
+        "es": "Sombras en la playa de Paradise Island",
+        "pl": "Zadaszenia na plaży Paradise Island",
+        "cs": "Stínění na pláži ostrova Paradise",
+        "ru": "Навесы на пляже острова Парадайз",
+        "tr": "Paradise Adası plajındaki gölgelikler"
+      },
+      "assets/images/trip-galleries/paradise-foam.webp": {
+        "en": "Foam celebration from a previous visit",
+        "ar": "لحظة من فقرة الفوم في زيارة سابقة",
+        "de": "Schaumspaß bei einem früheren Besuch",
+        "fr": "Animation mousse lors d’une visite précédente",
+        "it": "Animazione con la schiuma durante una visita precedente",
+        "es": "Actividad de espuma de una visita anterior",
+        "pl": "Zabawa w pianie podczas wcześniejszej wizyty",
+        "cs": "Pěnová zábava při dřívější návštěvě",
+        "ru": "Пенное развлечение во время прошлой поездки",
+        "tr": "Önceki bir geziden köpük etkinliği"
       }
     },
     "mediaPosters": {
@@ -460,7 +511,8 @@ window.ATLANTIS_TOURS = [
       "es": "Imágenes reales de Paradise Island. Las actividades de playa, el entretenimiento y los servicios del barco dependen del programa confirmado y las condiciones.",
       "cs": "Skutečné záběry z Paradise Island. Plážové aktivity, zábava a organizace plavby závisí na potvrzeném programu a podmínkách.",
       "tr": "Paradise Island’dan gerçek görüntüler. Plaj aktiviteleri, eğlence ve tekne düzenlemeleri onaylanan programa ve koşullara bağlıdır."
-    }
+    },
+    "imageCredit": "Atlantis Tours and Experiences"
   },
   {
     "id": "quad-bike-safari",
@@ -2599,7 +2651,7 @@ window.ATLANTIS_TOURS = [
     "id": "wreck-trips",
     "title": "Wreck Diving Trips",
     "desc": "Each listed trip includes two dives. Explore suitable wreck sites according to certification, experience and sea conditions.",
-    "image": "assets/images/wreck-trips.webp",
+    "image": "assets/images/trip-galleries/wreck-salem-structure.webp",
     "category": "diving",
     "href": "tours/wreck-trips.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
@@ -2631,6 +2683,62 @@ window.ATLANTIS_TOURS = [
         "key": "privateGuide",
         "amount": 60,
         "unit": "guideDay"
+      }
+    },
+    "imageCredit": "Thomei08",
+    "gallery": [
+      "assets/images/trip-galleries/wreck-salem-diver.webp",
+      "assets/images/trip-galleries/wreck-heaven-one.webp",
+      "assets/images/trip-galleries/wreck-salem-view.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/wreck-salem-structure.webp": {
+        "en": "Salem Express wreck, Red Sea",
+        "ar": "حطام سالم إكسبريس، البحر الأحمر",
+        "de": "Wrack der Salem Express, Rotes Meer",
+        "fr": "Épave du Salem Express, mer Rouge",
+        "it": "Relitto del Salem Express, Mar Rosso",
+        "es": "Pecio del Salem Express, mar Rojo",
+        "pl": "Wrak Salem Express, Morze Czerwone",
+        "cs": "Vrak Salem Express, Rudé moře",
+        "ru": "Затонувший Salem Express, Красное море",
+        "tr": "Salem Express batığı, Kızıldeniz"
+      },
+      "assets/images/trip-galleries/wreck-salem-diver.webp": {
+        "en": "Divers beside the Salem Express wreck",
+        "ar": "غواصون بجوار حطام سالم إكسبريس",
+        "de": "Taucher am Wrack der Salem Express",
+        "fr": "Plongeurs près de l’épave du Salem Express",
+        "it": "Subacquei accanto al relitto del Salem Express",
+        "es": "Buceadores junto al pecio del Salem Express",
+        "pl": "Nurkowie przy wraku Salem Express",
+        "cs": "Potápěči u vraku Salem Express",
+        "ru": "Дайверы рядом с затонувшим Salem Express",
+        "tr": "Salem Express batığının yanında dalgıçlar"
+      },
+      "assets/images/trip-galleries/wreck-heaven-one.webp": {
+        "en": "Heaven One wreck, Abu Dabbab",
+        "ar": "حطام هيفن وان، أبو دباب",
+        "de": "Wrack der Heaven One, Abu Dabbab",
+        "fr": "Épave du Heaven One, Abou Dabbab",
+        "it": "Relitto di Heaven One, Abu Dabbab",
+        "es": "Pecio de Heaven One, Abu Dabbab",
+        "pl": "Wrak Heaven One, Abu Dabbab",
+        "cs": "Vrak Heaven One, Abú Dabbáb",
+        "ru": "Затонувший Heaven One, Абу-Даббаб",
+        "tr": "Heaven One batığı, Abu Dabbab"
+      },
+      "assets/images/trip-galleries/wreck-salem-view.webp": {
+        "en": "Above the Salem Express wreck",
+        "ar": "من فوق حطام سالم إكسبريس",
+        "de": "Blick von oben auf die Salem Express",
+        "fr": "Vue du dessus de l’épave du Salem Express",
+        "it": "Vista dall’alto del relitto del Salem Express",
+        "es": "Vista cenital del pecio del Salem Express",
+        "pl": "Widok z góry na wrak Salem Express",
+        "cs": "Pohled shora na vrak Salem Express",
+        "ru": "Вид сверху на затонувший Salem Express",
+        "tr": "Salem Express batığına yukarıdan bakış"
       }
     }
   },
@@ -2697,7 +2805,7 @@ window.ATLANTIS_TOURS = [
     "id": "reef-snorkeling",
     "title": "Red Sea Snorkeling",
     "desc": "Age-based pricing. Explore shallow reef habitats from the surface, with site selection subject to sea conditions.",
-    "image": "assets/images/reef-snorkeling.webp",
+    "image": "assets/images/trip-galleries/reef-hurghada-snorkel.webp",
     "category": "snorkeling",
     "href": "tours/reef-snorkeling.html",
     "detail": "Before booking, confirm the schedule, eligibility, instructor or guide, equipment, transfers and any certification or marine fees with Atlantis. Medical screening may be required for scuba activities.",
@@ -2740,6 +2848,62 @@ window.ATLANTIS_TOURS = [
         "amount": 15,
         "unit": "person",
         "base": 35
+      }
+    },
+    "imageCredit": "Aligatorek",
+    "gallery": [
+      "assets/images/trip-galleries/reef-hurghada-coral.webp",
+      "assets/images/trip-galleries/reef-makadi-butterflyfish.webp",
+      "assets/images/trip-galleries/reef-hurghada-surface.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/reef-hurghada-snorkel.webp": {
+        "en": "Snorkelers off Hurghada (2008)",
+        "ar": "سنوركلينج قبالة الغردقة (٢٠٠٨)",
+        "de": "Schnorchler vor Hurghada (2008)",
+        "fr": "Snorkeling au large d’Hurghada (2008)",
+        "it": "Snorkeling al largo di Hurghada (2008)",
+        "es": "Esnórquel frente a Hurghada (2008)",
+        "pl": "Snorkeling u wybrzeży Hurghady (2008)",
+        "cs": "Šnorchlování u Hurghady (2008)",
+        "ru": "Снорклинг у Хургады (2008)",
+        "tr": "Hurgada açıklarında şnorkel (2008)"
+      },
+      "assets/images/trip-galleries/reef-hurghada-coral.webp": {
+        "en": "Coral reef close-up, Hurghada",
+        "ar": "لقطة قريبة لشعاب الغردقة",
+        "de": "Nahaufnahme eines Korallenriffs bei Hurghada",
+        "fr": "Gros plan sur un récif corallien à Hurghada",
+        "it": "Dettaglio di una barriera corallina a Hurghada",
+        "es": "Primer plano de un arrecife en Hurghada",
+        "pl": "Zbliżenie rafy koralowej w Hurghadzie",
+        "cs": "Detail korálového útesu u Hurghady",
+        "ru": "Коралловый риф Хургады крупным планом",
+        "tr": "Hurgada mercan resifinden yakın görünüm"
+      },
+      "assets/images/trip-galleries/reef-makadi-butterflyfish.webp": {
+        "en": "Butterflyfish on a Makadi Bay reef",
+        "ar": "أسماك الفراشة على شعاب خليج مكادي",
+        "de": "Falterfische am Riff in der Makadi Bay",
+        "fr": "Poissons-papillons sur un récif de Makadi",
+        "it": "Pesci farfalla sulla barriera della baia di Makadi",
+        "es": "Peces mariposa en un arrecife de la bahía de Makadi",
+        "pl": "Szczeciozęby na rafie zatoki Makadi",
+        "cs": "Klipky na útesu v zátoce Makadi",
+        "ru": "Рыбы-бабочки на рифе бухты Макади",
+        "tr": "Makadi Körfezi resifinde kelebek balıkları"
+      },
+      "assets/images/trip-galleries/reef-hurghada-surface.webp": {
+        "en": "Snorkeling on the Red Sea surface near Hurghada (2011)",
+        "ar": "سنوركلينج على سطح البحر الأحمر قرب الغردقة (٢٠١١)",
+        "de": "Schnorcheln an der Oberfläche bei Hurghada (2011)",
+        "fr": "Snorkeling en surface près d’Hurghada (2011)",
+        "it": "Snorkeling in superficie vicino a Hurghada (2011)",
+        "es": "Esnórquel en superficie cerca de Hurghada (2011)",
+        "pl": "Snorkeling przy powierzchni koło Hurghady (2011)",
+        "cs": "Šnorchlování na hladině u Hurghady (2011)",
+        "ru": "Снорклинг у поверхности возле Хургады (2011)",
+        "tr": "Hurgada yakınlarında yüzeyde şnorkel (2011)"
       }
     }
   },
