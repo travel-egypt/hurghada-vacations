@@ -519,6 +519,10 @@
     const image = add(button, "img");
 
     image.src = pics[i];
+    if (i === 0 && t.coverFit === "contain") {
+      image.style.objectFit = "contain";
+      button.style.backgroundColor = "#031d30";
+    }
 
     image.alt =
       mediaCaption(pics[i]) || displayTitle(t) + " — " + tr("Open photo ") + (i + 1);
