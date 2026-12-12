@@ -2715,7 +2715,38 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/ramada-diver.webp",
+      "assets/images/trip-galleries/fanus-diver.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/ramada-diver.webp": {
+        "en": "Diver photographing coral without touching it · Gota Abu Ramada (2011)",
+        "de": "Taucher fotografiert Korallen, ohne sie zu berühren · Gota Abu Ramada (2011)",
+        "ru": "Дайвер фотографирует коралл, не касаясь его · Gota Abu Ramada (2011)",
+        "fr": "Plongeur photographiant le corail sans le toucher · Gota Abu Ramada (2011)",
+        "pl": "Nurek fotografuje koral bez dotykania · Gota Abu Ramada (2011)",
+        "it": "Sub fotografa il corallo senza toccarlo · Gota Abu Ramada (2011)",
+        "es": "Buceador fotografía el coral sin tocarlo · Gota Abu Ramada (2011)",
+        "ar": "غواص بيصور المرجان من غير ما يلمسه · جوتا أبو رمادة (2011)",
+        "cs": "Potápěč fotografuje korál bez dotyku · Gota Abu Ramada (2011)",
+        "tr": "Mercana dokunmadan fotoğraf çeken dalgıç · Gota Abu Ramada (2011)"
+      },
+      "assets/images/trip-galleries/fanus-diver.webp": {
+        "en": "Diver next to the reef · Fanous East (2011)",
+        "de": "Taucher neben dem Riff · Fanous East (2011)",
+        "ru": "Дайвер рядом с рифом · Fanous East (2011)",
+        "fr": "Plongeur à côté du récif · Fanous East (2011)",
+        "pl": "Nurek obok rafy · Fanous East (2011)",
+        "it": "Sub accanto alla barriera · Fanous East (2011)",
+        "es": "Buceador junto al arrecife · Fanous East (2011)",
+        "ar": "غواص بجوار الشعاب المرجانية · شرق شعاب الفانوس (2011)",
+        "cs": "Potápěč vedle útesu · Fanous East (2011)",
+        "tr": "Resifin yanında dalgıç · Fanous East (2011)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "deep-diver",
@@ -2765,7 +2796,38 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/night-fanus-crab.webp",
+      "assets/images/trip-galleries/night-lionfish.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/night-fanus-crab.webp": {
+        "en": "Hermit crab seen on a night dive · West Fanus (2010)",
+        "de": "Einsiedlerkrebs bei einem Nachttauchgang · West Fanus (2010)",
+        "ru": "Рак-отшельник на ночном погружении · West Fanus (2010)",
+        "fr": "Bernard-l’ermite observé en plongée de nuit · West Fanus (2010)",
+        "pl": "Pustelnik podczas nurkowania nocnego · West Fanus (2010)",
+        "it": "Paguro osservato durante un’immersione notturna · West Fanus (2010)",
+        "es": "Cangrejo ermitaño visto en un buceo nocturno · West Fanus (2010)",
+        "ar": "سرطان ناسك ظهر في غوص ليلي · غرب شعاب الفانوس (2010)",
+        "cs": "Poustevníček pozorovaný při nočním ponoru · West Fanus (2010)",
+        "tr": "Gece dalışında görülen keşiş yengeci · West Fanus (2010)"
+      },
+      "assets/images/trip-galleries/night-lionfish.webp": {
+        "en": "Lionfish, an example of nocturnal wildlife · Egyptian Red Sea (2018)",
+        "de": "Feuerfisch, ein Beispiel für nachtaktive Tiere · Egyptian Red Sea (2018)",
+        "ru": "Крылатка, пример ночного животного · Egyptian Red Sea (2018)",
+        "fr": "Poisson-lion, exemple de faune nocturne · Egyptian Red Sea (2018)",
+        "pl": "Skrzydlica, przykład nocnej fauny · Egyptian Red Sea (2018)",
+        "it": "Pesce leone, esempio di fauna notturna · Egyptian Red Sea (2018)",
+        "es": "Pez león, ejemplo de fauna nocturna · Egyptian Red Sea (2018)",
+        "ar": "سمكة الأسد، مثال لكائنات تنشط بالليل · البحر الأحمر في مصر (2018)",
+        "cs": "Perutýn jako příklad noční fauny · Egyptian Red Sea (2018)",
+        "tr": "Gece etkin canlılara bir örnek: aslan balığı · Egyptian Red Sea (2018)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "wreck-diver",
@@ -2790,7 +2852,51 @@ window.ATLANTIS_TOURS = [
         }
       ],
       "note": "coursesNote"
-    }
+    },
+    "gallery": [
+      "assets/images/trip-galleries/wreck-giannis-d.webp",
+      "assets/images/trip-galleries/wreck-carnatic.webp",
+      "assets/images/trip-galleries/wreck-chrisoula-k.webp"
+    ],
+    "mediaCaptions": {
+      "assets/images/trip-galleries/wreck-giannis-d.webp": {
+        "en": "Diver by the bow of Giannis D · Abu Nuhas (2017)",
+        "de": "Taucher am Bug der Giannis D · Abu Nuhas (2017)",
+        "ru": "Дайвер у носа Giannis D · Abu Nuhas (2017)",
+        "fr": "Plongeur près de la proue du Giannis D · Abu Nuhas (2017)",
+        "pl": "Nurek przy dziobie Giannis D · Abu Nuhas (2017)",
+        "it": "Sub vicino alla prua del Giannis D · Abu Nuhas (2017)",
+        "es": "Buceador junto a la proa del Giannis D · Abu Nuhas (2017)",
+        "ar": "غواص عند مقدمة حطام جيانيس دي · أبو النحاس (2017)",
+        "cs": "Potápěč u přídě vraku Giannis D · Abu Nuhas (2017)",
+        "tr": "Giannis D’nin pruvasında dalgıç · Abu Nuhas (2017)"
+      },
+      "assets/images/trip-galleries/wreck-carnatic.webp": {
+        "en": "Divers beside the Carnatic wreck · Abu Nuhas (2017)",
+        "de": "Taucher am Wrack der Carnatic · Abu Nuhas (2017)",
+        "ru": "Дайверы у обломков Carnatic · Abu Nuhas (2017)",
+        "fr": "Plongeurs près de l’épave du Carnatic · Abu Nuhas (2017)",
+        "pl": "Nurkowie przy wraku Carnatic · Abu Nuhas (2017)",
+        "it": "Sub accanto al relitto del Carnatic · Abu Nuhas (2017)",
+        "es": "Buceadores junto al pecio del Carnatic · Abu Nuhas (2017)",
+        "ar": "غواصون بجوار حطام كارناتيك · أبو النحاس (2017)",
+        "cs": "Potápěči u vraku Carnatic · Abu Nuhas (2017)",
+        "tr": "Carnatic batığının yanında dalgıçlar · Abu Nuhas (2017)"
+      },
+      "assets/images/trip-galleries/wreck-chrisoula-k.webp": {
+        "en": "Cargo deck of the Chrisoula K wreck · Abu Nuhas (2017)",
+        "de": "Ladedeck des Wracks Chrisoula K · Abu Nuhas (2017)",
+        "ru": "Грузовая палуба затонувшего Chrisoula K · Abu Nuhas (2017)",
+        "fr": "Pont de chargement de l’épave du Chrisoula K · Abu Nuhas (2017)",
+        "pl": "Pokład ładunkowy wraku Chrisoula K · Abu Nuhas (2017)",
+        "it": "Ponte di carico del relitto Chrisoula K · Abu Nuhas (2017)",
+        "es": "Cubierta de carga del pecio Chrisoula K · Abu Nuhas (2017)",
+        "ar": "سطح الشحن في حطام كريسولا كيه · أبو النحاس (2017)",
+        "cs": "Nákladní paluba vraku Chrisoula K · Abu Nuhas (2017)",
+        "tr": "Chrisoula K batığının yük güvertesi · Abu Nuhas (2017)"
+      }
+    },
+    "galleryCreditOnly": true
   },
   {
     "id": "daily-diving",
@@ -2864,7 +2970,8 @@ window.ATLANTIS_TOURS = [
     },
     "gallery": [
       "assets/images/trip-galleries/real-divebon1.webp",
-      "assets/images/trip-galleries/real-divelion.webp"
+      "assets/images/trip-galleries/real-divelion.webp",
+      "assets/images/trip-galleries/ramada-school.webp"
     ],
     "mediaCaptions": {
       "assets/images/trip-galleries/real-divebon1.webp": {
@@ -2890,6 +2997,18 @@ window.ATLANTIS_TOURS = [
         "ar": "سمكة الأسد على الشعاب · الغردقة (2004)",
         "cs": "Perutýn na útesu · Hurghada (2004)",
         "tr": "Resifte aslan balığı · Hurgada (2004)"
+      },
+      "assets/images/trip-galleries/ramada-school.webp": {
+        "en": "School of masked butterflyfish · Gota Abu Ramada (2011)",
+        "de": "Schwarm von Masken-Falterfischen · Gota Abu Ramada (2011)",
+        "ru": "Стайка масковых рыб-бабочек · Gota Abu Ramada (2011)",
+        "fr": "Banc de poissons-papillons masqués · Gota Abu Ramada (2011)",
+        "pl": "Ławica ryb motyli maskowych · Gota Abu Ramada (2011)",
+        "it": "Banco di pesci farfalla mascherati · Gota Abu Ramada (2011)",
+        "es": "Banco de peces mariposa enmascarados · Gota Abu Ramada (2011)",
+        "ar": "سرب من أسماك الفراشة المقنّعة · جوتا أبو رمادة (2011)",
+        "cs": "Hejno klipků maskovaných · Gota Abu Ramada (2011)",
+        "tr": "Maskeli kelebek balığı sürüsü · Gota Abu Ramada (2011)"
       }
     },
     "galleryCreditOnly": true
