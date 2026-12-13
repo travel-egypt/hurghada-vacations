@@ -1,0 +1,14 @@
+.atl-hear-egypt{color-scheme:dark;width:min(100% - 2rem,58rem);margin:1.25rem auto 0;color:#fff8eb;background:#0e2030;border:1px solid #314b5a;border-radius:1.2rem;scroll-margin-top:7rem;overflow:hidden}
+.atl-hear-egypt__head{align-items:center;display:grid;grid-template-columns:3rem minmax(0,1fr) 2.25rem;gap:.9rem;padding:.78rem 1rem;cursor:pointer;list-style:none}
+.atl-hear-egypt__head::-webkit-details-marker{display:none}
+.atl-hear-egypt__head:focus-visible{outline:2px solid #f8d298;outline-offset:-4px}
+.atl-hear-egypt__thumb{width:3rem;height:3.65rem;object-fit:cover;object-position:center 35%;border-radius:.5rem;background:#284e61}
+.atl-hear-egypt__label strong{display:block;color:#fff8eb;font-size:clamp(1.12rem,3.5vw,1.45rem);line-height:1.16}
+.atl-hear-egypt__label small{display:block;margin-top:.24rem;color:#b9d0da;font-size:.84rem;line-height:1.35}
+.atl-hear-egypt__toggle{color:#ffdda6;width:2.2rem;height:2.2rem;display:grid;place-items:center;border:1px solid #987b55;border-radius:50%;font-size:.85rem}
+.atl-hear-egypt[dir=rtl] .atl-hear-egypt__toggle{direction:ltr}
+.atl-hear-egypt details[open] .atl-hear-egypt__toggle svg{transform:rotate(90deg)}
+.atl-hear-egypt__panel{display:grid;justify-items:center;gap:.75rem;border-top:1px solid #314b5a;padding:1.05rem .85rem;color:#cbe0e7;text-align:center}
+.atl-hear-egypt__panel video{display:block;width:min(100%,39rem);height:auto;aspect-ratio:16 / 9;border-radius:.8rem;background:#08121c;color:#fff}
+.atl-hear-egypt__panel a{color:#ffdda6;text-decoration:underline;text-underline-offset:.2em}
+.atl-hear-egypt__panel small{font-size:.72rem}
