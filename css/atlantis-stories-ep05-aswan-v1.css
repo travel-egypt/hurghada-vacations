@@ -1,0 +1,10 @@
+/* Atlantis Stories, Episode 05, on the Aswan tour. */
+.atl-aswan-ep05{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(10rem,15rem);align-items:center;gap:clamp(.85rem,3vw,2rem);margin:1.6rem 0;padding:clamp(1rem,3vw,1.75rem);border:1px solid #3f5260;border-radius:1.1rem;background:#0d1c28;color:#f8f3e9;scroll-margin-top:7rem}
+.atl-aswan-ep05__kicker{margin:0 0 .4rem;color:#f1ca83;font-size:.8rem;font-weight:700;letter-spacing:.085em}
+.atl-aswan-ep05__text h2{margin:.15rem 0 .45rem;color:#fff8ed;font-size:clamp(1.35rem,4vw,2rem);line-height:1.16}
+.atl-aswan-ep05__text p:not(.atl-aswan-ep05__kicker){margin:.45rem 0;color:#e1e9ec;line-height:1.5}
+.atl-aswan-ep05__text small{color:#b9cdd4}
+.atl-aswan-ep05__text a{display:inline-block;margin-top:.7rem;color:#ffdd9d;text-decoration:underline;text-underline-offset:.18em}
+.atl-aswan-ep05__text a:focus-visible,.atl-aswan-ep05 video:focus-visible{outline:2px solid #ffdd9d;outline-offset:3px}
+.atl-aswan-ep05 video{display:block;width:100%;height:auto;aspect-ratio:9 / 16;border-radius:.7rem;background:#0a1620;object-fit:contain;color-scheme:dark}
+@media(max-width:600px){.atl-aswan-ep05{grid-template-columns:1fr}.atl-aswan-ep05 video{width:min(100%,13rem);justify-self:center}}
