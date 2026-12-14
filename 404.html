@@ -1,5 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head>
+<!-- Recover a legacy shared Orange Bay URL without affecting other missing pages. -->
+<script>
+if (location.pathname === "/tours/orange-bay.htmlAtlantis") {
+  location.replace("/tours/orange-bay.html" + location.search + location.hash);
+}
+</script>
 <!-- Atlantis Tours GA4 analytics -->
 <script>
 (function () {
