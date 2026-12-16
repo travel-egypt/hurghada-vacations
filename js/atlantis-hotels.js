@@ -206,7 +206,7 @@ function boot(doc,store,fetcher){
   const f=make("figure",undefined,"ht-hotel-photo"),img=make("img");img.loading="lazy";img.decoding="async";img.alt=h.name;
   img.width=p.width;img.height=p.height;img.src=p.path;
   img.addEventListener("error",()=>f.remove(),{once:true});f.append(img);
-  const caption=make("figcaption",detail[13]+": "+p.author+" · "+p.year+" · ");
+  const caption=make("figcaption",detail[13]+": "+p.author+(p.year?" · "+p.year:"")+" · ");
   const source=external(p.source,p.license);if(source)caption.append(source);
   const licence=external(p.licenseUrl," ↗");if(licence){licence.setAttribute("aria-label",p.license);caption.append(licence);}
   caption.append(" · "+detail[14]);f.append(caption);return f;
