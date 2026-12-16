@@ -93,7 +93,11 @@ function isPropertyPhoto(h,p){
  return /^[a-z0-9-]+\.webp$/.test(name)&&(!p.hotelId||p.hotelId===h.id)&&(name.startsWith(h.id+"-")||(PROFILE_LEGACY_PHOTOS[h.id]||[]).includes(name));
 }
 function profileEntries(profile,key,lang) {
- const clean=items=>Array.isArray(items)?items.slice(0,20).filter(item=>item&&typeof item.name==="string"&&item.name.trim()):[];
+ const clean=items=>Array.isArray(items)?items.filter(item=>{
+  if(!item||typeof item.name!=="string"||!item.name.trim())return false;
+  const detail=typeof item.detail==="string"?item.detail.trim():"";
+  return [...item.name.trim()].length>1||[...detail].length>1;
+ }):[];
  const local=clean(profile?.translations?.[lang]?.[key]);
  return local.length?{items:local,lang}:{items:clean(profile?.[key]),lang:"en"};
 }
@@ -101,6 +105,13 @@ function profileEntries(profile,key,lang) {
 function boot(doc,store,fetcher){
  const root=doc.getElementById("hotel-explorer"),config=doc.getElementById("ht-config");if(!root||!config)return;
  const c=JSON.parse(config.textContent),t=c.labels,$=id=>doc.getElementById(id);
+ // Unknown values are not hotel facts. Leave missing fields out of the detail view.
+ if(c.hotel){
+  for(const row of root.querySelectorAll(".ht-detail-grid .ht-facts > div")){
+   const value=row.querySelector("dd")?.textContent?.trim();
+   if(!value||value===t.unknown||value==="—"||value==="–")row.remove();
+  }
+ }
  const ui=UI[c.lang]||UI.en, share=SHARE[c.lang]||SHARE.en, detail=DETAILS[c.lang]||DETAILS.en;
  const precise=PRECISION[c.lang]||PRECISION.en;
  const profileUI=PROFILE_UI[c.lang]||PROFILE_UI.en;
@@ -316,10 +327,6 @@ function boot(doc,store,fetcher){
    link(section.id,profileUI[2+i]);
   });
   panel.before(sections);
-  if(!populated.some(section=>section.items.length)){
-   const note=make("p",profileUI[8],"ht-profile-empty");
-   overview.append(note);
-  }
   link(panel.id,panel.querySelector("h2")?.textContent||profileUI[5]);
   hero.after(nav);
  }
@@ -346,11 +353,20 @@ function boot(doc,store,fetcher){
   renderProfile(h,root.querySelector(".ht-detail-grid .ht-panel"),panel);
   const facts=specialFacts(h),list=make("dl",undefined,"ht-facts");const section=make("section",undefined,"ht-panel");
   facts.forEach((value,i)=>{if(value===t.unknown)return;const div=make("div");div.append(make("dt",detail[i+2]),make("dd",value));list.append(div);});
-  if(h.details||list.children.length){section.append(make("h2",t.facts));if(list.children.length)section.append(list);
-   const links=make("div",undefined,"ht-actions");
-   const a=external(h.details?.official,detail[12]);if(a)links.append(a);
-   for(const [i,url] of (h.details?.sources||[]).entries()){const ref=external(url,share[3]+" "+(i+1));if(ref)links.append(ref);}
-   section.append(links);section.classList.add("ht-profile-section");$("ht-overview")?.after(section);}
+  const links=make("div",undefined,"ht-actions");
+  const seen=new Set();
+  const a=external(h.details?.official,detail[12]);
+  if(a){links.append(a);seen.add(a.href);}
+  for(const url of h.details?.sources||[]){
+   const ref=external(url,share[3]+" "+(links.children.length+1));
+   if(ref&&!seen.has(ref.href)){links.append(ref);seen.add(ref.href);}
+  }
+  if(list.children.length||links.children.length){
+   section.append(make("h2",t.facts));
+   if(list.children.length)section.append(list);
+   if(links.children.length)section.append(links);
+   section.classList.add("ht-profile-section");$("ht-overview")?.after(section);
+  }
  }
  function renderCompare(){const box=$("ht-compare-content");if(!box)return;box.replaceChildren();if(!state.compare.length){box.append(make("p",ui[6]));return;}
  const wrap=make("div",undefined,"ht-table-wrap"),table=make("table",undefined,"ht-table"),thead=make("thead"),header=make("tr");header.append(make("th",t.facts));
@@ -367,7 +383,8 @@ function boot(doc,store,fetcher){
  const count=f=>hotels.filter(h=>h.features?.includes(f)).length;
  features.sort((a,b)=>Number(selectedFeatures.has(b))-Number(selectedFeatures.has(a))||count(a)-count(b));
  for(const f of features)rows.push([c.features[f],h=>h.features?.includes(f)?"✓ "+ui[5]:t.unknown]);
- const shown=visibleRows(rows,hotels,onlyDifferences);
+ const knownRows=rows.filter(([,read])=>hotels.some(h=>read(h)!==t.unknown));
+ const shown=visibleRows(knownRows,hotels,onlyDifferences);
  if(!shown.length){const tr=make("tr"),td=make("td",detail[1]);td.colSpan=hotels.length+1;tr.append(td);tbody.append(tr);}
  for(const [label,fn] of shown){const tr=make("tr");const th=make("th",label);th.scope="row";tr.append(th);state.compare.forEach(id=>tr.append(make("td",fn(db.get(id)||{}))));tbody.append(tr);}
  if(hotels.some(h=>h.source)){
