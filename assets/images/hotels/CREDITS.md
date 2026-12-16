@@ -48,3 +48,11 @@ Each resized WebP retains the indicated license; these image files are not cover
 - `stella-beach-makadi-main-pool.webp` — Stella Beach Resort & Spa, Orient Hotels & Resorts ([official property](<https://orienthg.com/hotels/stella-beach>)); used by Atlantis with the rightsholder’s written permission; resized without cropping and encoded for web.
 - `stella-gardens-makadi-architecture.webp` — Stella Gardens Resort & Spa, Orient Hotels & Resorts ([official property](<https://orienthg.com/hotels/stella-gardens>)); used by Atlantis with the rightsholder’s written permission; resized without cropping and encoded for web.
 - `stella-gardens-makadi-main-pool.webp` — Stella Gardens Resort & Spa, Orient Hotels & Resorts ([official property](<https://orienthg.com/hotels/stella-gardens>)); used by Atlantis with the rightsholder’s written permission; resized without cropping and encoded for web.
+
+### Credence Hospitality Developments
+
+- `serry-beach-resort-official-beach.webp` — Credence Hospitality Developments ([official property website](https://www.theserry.com/)); used with permission on Atlantis Tours and Experiences, resized and encoded for web.
+- `serry-beach-resort-official-pool.webp` — Credence Hospitality Developments ([official property website](https://www.theserry.com/)); used with permission on Atlantis Tours and Experiences, resized and encoded for web.
+- `sindbad-club-official-aqua-park.webp` — Credence Hospitality Developments ([official property website](https://sindbadclub.com/)); used with permission on Atlantis Tours and Experiences, resized and encoded for web.
+- `sindbad-club-official-pool.webp` — Credence Hospitality Developments ([official property website](https://sindbadclub.com/)); used with permission on Atlantis Tours and Experiences, resized and encoded for web.
+- `sindbad-club-official-beach.webp` — Credence Hospitality Developments ([official property website](https://sindbadclub.com/)); used with permission on Atlantis Tours and Experiences, resized and encoded for web.
