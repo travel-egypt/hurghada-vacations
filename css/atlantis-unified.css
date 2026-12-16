@@ -195,7 +195,7 @@ html[lang=ar] .atl-shell :is(.atl-menu,.atl-quick) a{font-family:Cairo,Manrope,A
 .atl-menu>a[data-atl-key="siteDashboard"],.atl-menu>a[href^="https://atlantis-admin.m47199563.workers.dev/"]{display:none!important}
 .atl-compact-actions{display:none}
 @media(max-width:700px){
- html.atl-unified .atl-shell.atl-compact-ready{display:flex;flex-direction:column}
+ html:is(.atl-unified,.atl-home-page) .atl-shell.atl-compact-ready{display:flex;flex-direction:column}
  .atl-shell.atl-compact-ready .atl-brand-row{order:0;gap:7px;padding:8px 12px}
  .atl-shell.atl-compact-ready .atl-compact-actions{order:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 10px 9px}
  .atl-shell.atl-compact-ready .atl-compact-actions>*{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #42626d;border-radius:8px;background:#102f3d;color:#eaf0e9;font:650 11px/1.3 Manrope,Arial,sans-serif;text-align:center;padding:6px 3px;overflow-wrap:anywhere;text-decoration:none;cursor:pointer}
@@ -204,8 +204,88 @@ html[lang=ar] .atl-shell :is(.atl-menu,.atl-quick) a{font-family:Cairo,Manrope,A
  .atl-shell.atl-compact-ready .atl-compact-actions>*:focus-visible{outline:2px solid #f9d183;outline-offset:2px}
  .atl-shell.atl-compact-ready .atl-quick{order:2}
  .atl-shell.atl-compact-ready .atl-menu{order:3}
- html.atl-unified .atl-shell.atl-compact-ready:not(.atl-nav-open)>.atl-quick,html.atl-unified .atl-shell.atl-compact-ready:not(.atl-nav-open)>.atl-menu{display:none!important}
- html.atl-unified .atl-shell.atl-compact-ready.atl-nav-open>.atl-quick,html.atl-unified .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important}
- html.atl-unified .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu>a[data-atl-key="siteBook"]{grid-column:auto}
+ html:is(.atl-unified,.atl-home-page) .atl-shell.atl-compact-ready:not(.atl-nav-open)>.atl-quick,html:is(.atl-unified,.atl-home-page) .atl-shell.atl-compact-ready:not(.atl-nav-open)>.atl-menu{display:none!important}
+ html:is(.atl-unified,.atl-home-page) .atl-shell.atl-compact-ready.atl-nav-open>.atl-quick,html:is(.atl-unified,.atl-home-page) .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important}
+ html:is(.atl-unified,.atl-home-page) .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu>a[data-atl-key="siteBook"]{grid-column:auto}
 }
 @media(max-width:350px){.atl-shell.atl-compact-ready .atl-compact-actions>*{font-size:10px}}
+
+/* Shared day palette. Keep high-contrast, dark overlays on photos and videos. */
+html[data-atl-home-appearance="day"]{
+ --atl-bg:#f5f3ea;--atl-header:#fdf9ef;--atl-panel:#fffaf0;--atl-panel2:#e7f1ee;
+ --atl-text:#113846;--atl-muted:#365460;--atl-border:#9eb8b5;--atl-gold:#79531b;--atl-sea:#17656a;
+ --atl-focus:#79531b;--atl-cta:#e6bd71;color-scheme:light;
+ background:var(--atl-bg)!important;color:var(--atl-text)!important;
+}
+html[data-atl-home-appearance="day"] body{background:var(--atl-bg)!important;color:var(--atl-text)!important}
+html[data-atl-home-appearance="day"]:is(.atl-home-page,.atl-unified){
+ --paper:var(--atl-panel);--sand:var(--atl-bg);--sand-soft:var(--atl-panel);--sand-deep:var(--atl-panel2);
+ --ink:var(--atl-text);--muted:var(--atl-muted);--line:var(--atl-border);--light:var(--atl-panel);
+ --surface:var(--atl-panel);--text:var(--atl-text);
+}
+html[data-atl-home-appearance="day"] .atl-shell .atl-quick{background:var(--atl-panel2)}
+html[data-atl-home-appearance="day"] .atl-shell :is(.atl-quick>a,.atl-menu>a:not(.atl-book),.atl-language summary,.atl-offline-save){
+ background:var(--atl-panel);color:var(--atl-text);border-color:var(--atl-border);
+}
+html[data-atl-home-appearance="day"] .atl-shell :is(.atl-menu>a:not(.atl-book),.atl-quick>a,.atl-language li a):is(:hover,:focus-visible,[aria-current="page"]){
+ background:var(--atl-panel2);color:var(--atl-text);border-color:#729c94;
+}
+html[data-atl-home-appearance="day"] .atl-shell .atl-quick>a::after{color:var(--atl-gold)}
+html[data-atl-home-appearance="day"] .atl-shell .atl-offline-status{color:var(--atl-muted)}
+html[data-atl-home-appearance="day"] .atl-shell .atl-compact-actions>:not(.atl-mobile-wa):not(.atl-mobile-book){
+ background:var(--atl-panel);color:var(--atl-text);border-color:var(--atl-border);
+}
+html[data-atl-home-appearance="day"] .atl-shell :is(a,button,summary):focus-visible{outline-color:var(--atl-focus)}
+html[data-atl-home-appearance="day"] :is(.atl-menu>a.atl-book,.atl-shell .atl-action:not(.atl-action-wa)){background:var(--atl-cta);color:#092432}
+html[data-atl-home-appearance="day"]:is(.atl-booking,.atl-list,.atl-offers,.atl-weather,.atl-catalog,.atl-tour) :is(.field input,.field select,.field textarea,#search,#guests,.city-search input,.atl-category-select,.at-master .at-book input,.at-master .at-book select,.at-master .at-book textarea){
+ background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important;color-scheme:light;
+}
+html[data-atl-home-appearance="day"].atl-booking :is(.secure-tag,.whatsapp-link){color:#185940!important}
+html[data-atl-home-appearance="day"].atl-tour .at-master .at-book button,
+html[data-atl-home-appearance="day"].atl-tour main[class$="-story"] [class$="-final-quote"] a{background:var(--atl-cta)!important;color:#092432!important}
+html[data-atl-home-appearance="day"].atl-tour main[class$="-story"] [class$="-hero"] :is(h1,p){color:#fff!important}
+html[data-atl-home-appearance="day"].atl-stories .language-bar button.active{background:var(--atl-cta);color:#092432}
+
+/* Keep text readable on the light surfaces and high-intent actions. */
+html[data-atl-home-appearance="day"] footer:not(.atl-footer-shell){
+ background:var(--atl-header)!important;color:var(--atl-text)!important;border-color:var(--atl-border)!important;
+}
+html[data-atl-home-appearance="day"] footer:not(.atl-footer-shell) :is(h2,h3,p,small,span,a:not(.atl-action-wa)):not(.wa-float *){
+ color:var(--atl-muted)!important;
+}
+html[data-atl-home-appearance="day"].atl-home-page .cta .ghost-button{
+ color:var(--atl-text)!important;border-color:#67847f;background:var(--atl-panel);
+}
+html[data-atl-home-appearance="day"].atl-home-page .cta .main-button{background:var(--atl-cta);color:#092432}
+html[data-atl-home-appearance="day"].atl-catalog :is(.atl-browse-head,.atl-catalog-summary,.panel,.cta) :is(p,small,.offline-note span){color:var(--atl-muted)!important}
+html[data-atl-home-appearance="day"].atl-catalog #tour-categories :is(h2,.atl-category-all,summary){color:var(--atl-text)!important}
+html[data-atl-home-appearance="day"].atl-booking .atl-booking-email{color:var(--atl-sea)!important}
+html[data-atl-home-appearance="day"].atl-contact .social{background:var(--atl-panel);border-color:var(--atl-border)}
+html[data-atl-home-appearance="day"].atl-contact .eyebrow{color:var(--atl-gold)}
+html[data-atl-home-appearance="day"].atl-weather .cta-section{background:var(--atl-panel2)!important;color:var(--atl-text)!important}
+html[data-atl-home-appearance="day"].atl-weather .cta-section p{color:var(--atl-muted)!important}
+html[data-atl-home-appearance="day"].atl-pocket :is(.category,.info-card,.emergency){background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border)}
+html[data-atl-home-appearance="day"].atl-pocket .category.selected{background:var(--atl-panel2)!important;border-color:#67847f}
+html[data-atl-home-appearance="day"].atl-pocket :is(.category .cat-name,.info-card span,.emergency p,.count){color:var(--atl-text)!important}
+html[data-atl-home-appearance="day"].atl-pocket :is(.wa-float,.btn-wa){background:#11683e!important;color:#fff!important}
+html[data-atl-home-appearance="day"].atl-pocket .section-heading h2{color:var(--atl-text)!important}
+html[data-atl-home-appearance="day"].atl-pocket .section-heading p{color:var(--atl-muted)!important}
+html[data-atl-home-appearance="day"].atl-price :is(.result-count,.price-table a,.notice a,td a,.status){color:var(--atl-sea)!important}
+html[data-atl-home-appearance="day"].atl-price :is(h2,.status-tariff,.status-thirdparty){color:var(--atl-gold)!important}
+html[data-atl-home-appearance="day"].atl-price :is(.btn:not(.primary),th){
+ background:var(--atl-panel2)!important;color:var(--atl-text)!important;border-color:var(--atl-border);
+}
+html[data-atl-home-appearance="day"] #atl-contact-network{
+ background:var(--atl-panel)!important;color:var(--atl-text)!important;border-color:var(--atl-border);
+}
+html[data-atl-home-appearance="day"] #atl-contact-network :is(a,.atl-cn-row span){
+ background:var(--atl-panel2)!important;color:var(--atl-text)!important;border-color:var(--atl-border);
+}
+html[data-atl-home-appearance="day"] #atl-contact-network .atl-cn-title{color:var(--atl-text)!important}
+html[data-atl-home-appearance="day"].atl-home-page .main-button{
+ background:var(--atl-cta)!important;color:#092432!important;border-color:#9c762d!important;
+}
+html[data-atl-home-appearance="day"].atl-pocket :is(.info-card h3,.emergency h3,.category .cat-count){color:var(--atl-text)!important}
+html[data-atl-home-appearance="day"] footer :is(.payment-chips span,.social-chips span,.social-chips a){
+ background:var(--atl-panel2)!important;color:var(--atl-text)!important;border-color:var(--atl-border);
+}

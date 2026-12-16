@@ -135,7 +135,13 @@ function boot(doc,store,fetcher){
  function message(str){notice.hidden=false;notice.textContent=str;}
  try{state=sanitize(JSON.parse(store.getItem(KEY)||"{}"));}catch(_){storageError=true;message(t.storage);}
  function persist(){try{store.setItem(KEY,JSON.stringify(state));}catch(_){storageError=true;message(t.storage);}}
- const cards=Array.from(root.querySelectorAll("[data-hotel]"));
+ // Ignore repeat renderings of the same catalog ID; similarly named hotels are distinct.
+ const seenHotelCards=new Set();
+ const cards=Array.from(root.querySelectorAll("#ht-grid > .ht-card[data-hotel]")).filter(card=>{
+  const id=card.dataset.hotel;
+  if(!id||seenHotelCards.has(id)){card.remove();return false;}
+  seenHotelCards.add(id);return true;
+ });
  function fromCard(card){return {id:card.dataset.hotel,area:card.dataset.area,stars:+card.dataset.stars,features:card.dataset.features.split(",").filter(Boolean),district:card.dataset.district||"",search:card.dataset.search,name:card.querySelector("h3").textContent.trim()};}
  cards.forEach(card=>{let h=fromCard(card);db.set(h.id,h);cardData.set(card,h);});
  const requested=$("ht-comparison")?sharedComparison(doc.location.href):null;
