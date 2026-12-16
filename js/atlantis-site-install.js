@@ -30,20 +30,3 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup, {once:true});
   else setup();
 })();
-
-(() => {
-  "use strict";
-  const buttons = [...document.querySelectorAll("[data-atl-home-theme]")];
-  if (!buttons.length) return;
-  const key = "atlantis_home_appearance";
-  function apply(mode) {
-    document.documentElement.dataset.atlHomeAppearance = mode;
-    for (const btn of buttons) btn.setAttribute("aria-pressed", String(btn.dataset.atlHomeTheme === mode));
-  }
-  try { apply(localStorage.getItem(key) === "day" ? "day" : "night"); } catch (_) { apply("night"); }
-  for (const btn of buttons) btn.addEventListener("click", () => {
-    const mode = btn.dataset.atlHomeTheme === "day" ? "day" : "night";
-    apply(mode);
-    try { localStorage.setItem(key, mode); } catch (_) {}
-  });
-})();

@@ -2,7 +2,7 @@
 (function(){
  "use strict";
  function compact(){
-  const shell=document.querySelector(".atl-shell.atl-compact-ready");
+  const shell=document.querySelector(".atl-shell.atl-compact-ready:not(.atl-consistent-nav)");
   if(!shell||shell.classList.contains("atl-catalog-nav-ready"))return;
   const brand=shell.querySelector(".atl-brand-row"), actions=shell.querySelector(".atl-compact-actions"), toggle=actions&&actions.querySelector(".atl-menu-toggle");
   if(!brand||!toggle)return;
