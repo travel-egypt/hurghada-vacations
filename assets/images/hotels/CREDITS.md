@@ -56,3 +56,8 @@ Each resized WebP retains the indicated license; these image files are not cover
 - `sindbad-club-official-aqua-park.webp` — Credence Hospitality Developments ([official property website](https://sindbadclub.com/)); used with permission on Atlantis Tours and Experiences, resized and encoded for web.
 - `sindbad-club-official-pool.webp` — Credence Hospitality Developments ([official property website](https://sindbadclub.com/)); used with permission on Atlantis Tours and Experiences, resized and encoded for web.
 - `sindbad-club-official-beach.webp` — Credence Hospitality Developments ([official property website](https://sindbadclub.com/)); used with permission on Atlantis Tours and Experiences, resized and encoded for web.
+
+### MinaMark Beach Resort & Spa
+
+- `minamark-resort-official-pools.webp` — MinaMark Beach Resort & Spa ([official gallery](https://minamark.com/gallery/)); used with permission on Atlantis Tours and Experiences, resized and encoded for web.
+- `minamark-resort-official-family-room.webp` — MinaMark Beach Resort & Spa ([official gallery](https://minamark.com/gallery/)); used with permission on Atlantis Tours and Experiences, resized and encoded for web.
