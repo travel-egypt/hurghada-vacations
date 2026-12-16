@@ -102,6 +102,7 @@ function profileEntries(profile,key,lang) {
  return local.length?{items:local,lang}:{items:clean(profile?.[key]),lang:"en"};
 }
 
+const BOOKING_CHILD_POLICY={en:"Children & age policy",ar:"الأطفال وسياسة السن",de:"Kinder und Altersregeln",fr:"Enfants et conditions d’âge",es:"Niños y política de edad",it:"Bambini e limiti di età",pl:"Dzieci i zasady dotyczące wieku",cs:"Děti a pravidla pro věk",ru:"Дети и возрастные ограничения",tr:"Çocuklar ve yaş kuralları"};
 const BOOKING_FIELDS=["beach","pools","kids","dining","meals"];
 function bookingFacts(h,key,lang){
  const d=h?.bookingComparison;
@@ -360,7 +361,7 @@ function boot(doc,store,fetcher){
    const old=published?.querySelector('.ht-actions a[href^="https:"]');if(old&&h.details.official)old.href=h.details.official;
   }
   renderProfile(h,root.querySelector(".ht-detail-grid .ht-panel"),panel);
-  const bookingLabels=[detail[2],c.features.pool,c.features.kidsclub,profileUI[4],detail[3]];
+  const bookingLabels=[detail[2],c.features.pool,BOOKING_CHILD_POLICY[c.lang]||BOOKING_CHILD_POLICY.en,profileUI[4],detail[3]];
   const highlights=BOOKING_FIELDS.map(key=>bookingFacts(h,key,c.lang));
   if(highlights.some(Boolean)){
    const sec=make("section",undefined,"ht-panel ht-profile-section"),dl=make("dl",undefined,"ht-facts");
@@ -407,7 +408,7 @@ function boot(doc,store,fetcher){
   });tbody.append(tr);
  };
  if(!onlyDifferences||n<2||new Set(hotels.map(h=>h.area)).size>1)appendRow(t.area,h=>c.areas[h.area]?{value:c.areas[h.area],lang:c.lang}:null);
- const bookingLabels=[detail[2],c.features.pool,c.features.kidsclub,profileUI[4],detail[3]];
+ const bookingLabels=[detail[2],c.features.pool,BOOKING_CHILD_POLICY[c.lang]||BOOKING_CHILD_POLICY.en,profileUI[4],detail[3]];
  const bookingRows=BOOKING_FIELDS.map((key,i)=>[bookingLabels[i],h=>bookingFacts(h,key,c.lang)]).filter(([,fn])=>hotels.some(h=>fn(h)));
  if(bookingRows.length){
   const caption=make("tr"),th=make("th","Booking.com");th.colSpan=n+1;caption.append(th);tbody.append(caption);
