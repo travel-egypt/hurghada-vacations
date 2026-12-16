@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://atlantistoursegypt.com/sitemap.xml
 Sitemap: https://atlantistoursegypt.com/sitemap-markets.xml
+Sitemap: https://atlantistoursegypt.com/sitemap-hotels-additions.xml
