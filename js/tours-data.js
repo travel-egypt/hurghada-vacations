@@ -114,17 +114,17 @@ window.ATLANTIS_TOURS = [
     "category": "snorkeling",
     "href": "tours/abu-dabbab-bay.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
-    "price": 65,
+    "price": 75,
     "fromPrice": true,
     "priceUnit": "person",
     "from": true,
     "pricing": {
-      "price": 65,
+      "price": 75,
       "unit": "person",
       "rows": [
         {
           "key": "standard",
-          "amount": 65,
+          "amount": 75,
           "unit": "person"
         },
         {
@@ -135,9 +135,9 @@ window.ATLANTIS_TOURS = [
       ],
       "vip": {
         "key": "twoPersonPrivate",
-        "amount": 55,
+        "amount": 45,
         "unit": "person",
-        "base": 65,
+        "base": 75,
         "minimum": 2
       }
     },
