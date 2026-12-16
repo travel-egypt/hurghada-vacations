@@ -102,6 +102,15 @@ function profileEntries(profile,key,lang) {
  return local.length?{items:local,lang}:{items:clean(profile?.[key]),lang:"en"};
 }
 
+const BOOKING_FIELDS=["beach","pools","kids","dining","meals"];
+function bookingFacts(h,key,lang){
+ const d=h?.bookingComparison;
+ if(!d||typeof d.source!=="string"||!/^https:\/\/www\.booking\.com\/hotel\/eg\/[a-z0-9-]+\.html$/.test(d.source)||!BOOKING_FIELDS.includes(key))return null;
+ const v=d.fields?.[key];
+ if(typeof v?.[lang]==="string"&&v[lang].trim())return {value:v[lang],lang,source:d.source};
+ return typeof v?.en==="string"&&v.en.trim()?{value:v.en,lang:"en",source:d.source}:null;
+}
+function bookingCount(h,lang){return BOOKING_FIELDS.slice(0,4).filter(k=>bookingFacts(h,k,lang)).length;}
 function boot(doc,store,fetcher){
  const root=doc.getElementById("hotel-explorer"),config=doc.getElementById("ht-config");if(!root||!config)return;
  const c=JSON.parse(config.textContent),t=c.labels,$=id=>doc.getElementById(id);
@@ -351,6 +360,20 @@ function boot(doc,store,fetcher){
    const old=published?.querySelector('.ht-actions a[href^="https:"]');if(old&&h.details.official)old.href=h.details.official;
   }
   renderProfile(h,root.querySelector(".ht-detail-grid .ht-panel"),panel);
+  const bookingLabels=[detail[2],c.features.pool,c.features.kidsclub,profileUI[4],detail[3]];
+  const highlights=BOOKING_FIELDS.map(key=>bookingFacts(h,key,c.lang));
+  if(highlights.some(Boolean)){
+   const sec=make("section",undefined,"ht-panel ht-profile-section"),dl=make("dl",undefined,"ht-facts");
+   sec.append(make("h2","Booking.com"));
+   highlights.forEach((entry,i)=>{
+    if(!entry)return;
+    const row=make("div"),dd=make("dd",entry.value);dd.lang=entry.lang;
+    dd.dir=entry.lang==="ar"?"rtl":"ltr";row.append(make("dt",bookingLabels[i]),dd);dl.append(row);
+   });
+   sec.append(dl,external(highlights.find(Boolean).source,"Booking.com"));
+   const overview=$("ht-overview");
+   if(overview)overview.after(sec);
+  }
   const facts=specialFacts(h),list=make("dl",undefined,"ht-facts");const section=make("section",undefined,"ht-panel");
   facts.forEach((value,i)=>{if(value===t.unknown)return;const div=make("div");div.append(make("dt",detail[i+2]),make("dd",value));list.append(div);});
   const links=make("div",undefined,"ht-actions");
@@ -374,7 +397,34 @@ function boot(doc,store,fetcher){
  table.dataset.columns=String(state.compare.length);
  state.compare.forEach(id=>{const h=db.get(id);const th=make("th");th.scope="col";if(Array.isArray(h?.photos)){const f=photo(h,h.photos.find(p=>isPropertyPhoto(h,p)));if(f)th.append(f);}th.append(anchor(id,h?.name||id));header.append(th);});thead.append(header);table.append(thead);
  const tbody=make("tbody"), hotels=state.compare.map(id=>db.get(id)||{});
- const rows=[[t.area,h=>c.areas[h.area]||t.unknown]];
+ const n=hotels.length, allReviewed=hotels.every(h=>bookingCount(h,c.lang)===4);
+ const appendRow=(label,read)=>{
+  const tr=make("tr"),th=make("th",label);th.scope="row";tr.append(th);
+  hotels.forEach(h=>{const td=make("td"),entry=read(h);
+   if(entry){td.textContent=entry.value;td.lang=entry.lang||c.lang;td.dir=td.lang==="ar"?"rtl":"ltr";}
+   else td.textContent=t.unknown;
+   tr.append(td);
+  });tbody.append(tr);
+ };
+ if(!onlyDifferences||n<2||new Set(hotels.map(h=>h.area)).size>1)appendRow(t.area,h=>c.areas[h.area]?{value:c.areas[h.area],lang:c.lang}:null);
+ const bookingLabels=[detail[2],c.features.pool,c.features.kidsclub,profileUI[4],detail[3]];
+ const bookingRows=BOOKING_FIELDS.map((key,i)=>[bookingLabels[i],h=>bookingFacts(h,key,c.lang)]).filter(([,fn])=>hotels.some(h=>fn(h)));
+ if(bookingRows.length){
+  const caption=make("tr"),th=make("th","Booking.com");th.colSpan=n+1;caption.append(th);tbody.append(caption);
+  const shownBooking=bookingRows.filter(([,fn])=>!onlyDifferences||n<2||new Set(hotels.map(h=>fn(h)?.value||"")).size>1);
+  for(const [label,fn] of shownBooking)appendRow(label,fn);
+  const links=make("tr"),label=make("th",share[3]);label.scope="row";links.append(label);
+  for(const h of hotels){
+   const td=make("td"),r=BOOKING_FIELDS.map(k=>bookingFacts(h,k,c.lang)).find(Boolean);
+   if(r)td.append(external(r.source,"Booking.com"));
+   else td.textContent=t.unknown;
+   links.append(td);
+  }
+  tbody.append(links);
+ }
+ if(!allReviewed){
+ if(bookingRows.length){const tr=make("tr"),th=make("th",t.facts);th.colSpan=n+1;tr.append(th);tbody.append(tr);}
+ const rows=[];
  const facts=[[t.district,"district",String],[t.stars,"stars",v=>v+" ★"],[t.airport,"airport",v=>v+" km"],[t.roomcount,"rooms",String]];
  for(const [label,key,format] of facts)if(hotels.some(h=>h[key]))rows.push([label,h=>h[key]?format(h[key]):t.unknown]);
  for(let i=0;i<5;i++)rows.push([detail[i+2],h=>specialFacts(h)[i]]);
@@ -398,13 +448,16 @@ function boot(doc,store,fetcher){
   }
   tbody.append(tr);
  }
+ }
  const choose=make("tr");choose.append(make("th",t.plan));state.compare.forEach(id=>{const td=make("td");td.append(choiceButton(id));choose.append(td);});tbody.append(choose);
  const tr=make("tr");tr.append(make("th",t.remove));state.compare.forEach(id=>{const td=make("td"),b=make("button",t.remove,"ht-btn");b.type="button";b.dataset.compare=id;td.append(b);tr.append(td);});tbody.append(tr);table.append(tbody);wrap.append(table);box.append(make("p",precise[6],"ht-compare-note"),wrap);
  }
  function refresh(){
  if(hotelSelect){
-  const available=[...db.values()].filter(h=>!state.compare.includes(h.id)).sort((a,b)=>collator.compare(a.name,b.name));
-  hotelSelect.replaceChildren(option("",share[2]),...available.map(h=>option(h.id,h.name+" · "+(c.areas[h.area]||""))));
+  const available=[...db.values()].filter(h=>!state.compare.includes(h.id));
+  const reviewed=h=>bookingCount(h,c.lang)===4;
+  available.sort((a,b)=>Number(reviewed(b))-Number(reviewed(a))||collator.compare(a.name,b.name));
+  hotelSelect.replaceChildren(option("",share[2]),...available.map(h=>option(h.id,h.name+" · "+(c.areas[h.area]||"")+(reviewed(h)?" · Booking.com":""))));
   hotelSelect.disabled=state.compare.length>=LIMIT;
   copyButton.hidden=state.compare.length<2;
   differencesToggle.hidden=state.compare.length<2;
@@ -460,6 +513,6 @@ function boot(doc,store,fetcher){
  refreshCards(false);
  showHotelDetail();refresh();}).catch(()=>{});
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI,DETAILS,visibleRows,isPropertyPhoto,profileEntries};
+if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI,DETAILS,visibleRows,isPropertyPhoto,profileEntries,bookingFacts,bookingCount};
 if(typeof document!=="undefined"){let storage;try{storage=window.localStorage;}catch(_){}boot(document,storage,window.fetch?.bind(window));}
 })();
