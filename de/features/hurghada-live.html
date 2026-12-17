@@ -676,14 +676,27 @@
 .temperature,.hour-temp,.stat-value,.sea-card-value,.difference span{unicode-bidi:isolate;direction:ltr}
 @media(max-width:760px){.nav-right{width:100%;justify-content:space-between}.topbar{gap:10px}.lang-switch a{padding:6px 9px}.temperature{font-size:clamp(32px,9vw,58px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Weather-to-trip links: readable without scripts and accessible by keyboard. */
+.weather-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.2rem}
+.weather-jump a{border:1px solid #89d8e3;border-radius:999px;padding:.45rem .8rem;color:#fff;background:#09334b;font-size:.875rem;font-weight:700;text-decoration:none}
+.weather-jump a:hover{text-decoration:underline}
+#stundenwetter,#meer,#ausflug-ideen{scroll-margin-top:7rem}
+.weather-trip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:.75rem;max-width:58rem;padding:0;margin:1.25rem auto 0}
+.weather-trip-grid a{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1rem;border:1px solid #b7d5df;border-radius:14px;background:#f3fbfd;color:#123c50;text-decoration:none}
+.weather-trip-grid a:hover{border-color:#087088}
+.weather-trip-grid strong,.weather-trip-more a{text-decoration:underline;text-underline-offset:.17em}
+.weather-trip-grid span{font-size:.92rem;line-height:1.5}
+.weather-trip-more{text-align:center;margin:1rem 0 0}
+.weather-jump a:focus-visible,.weather-trip-grid a:focus-visible,.weather-trip-more a:focus-visible{outline:3px solid #b96800;outline-offset:3px}
+@media(max-width:620px){.weather-trip-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <meta property="og:url" content="https://atlantistoursegypt.com/de/features/hurghada-live.html"><meta property="og:type" content="website"><link rel="icon" type="image/png" href="/assets/images/atlantis-logo-icon-96-v1.png" sizes="96x96"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" data-atl-shared="1"><link rel="stylesheet" href="/css/atlantis-unified.css" data-atl-shared="1"><script src="/js/atlantis-unified.js" defer data-atl-shared="1"></script>
 <!-- ATLANTIS SEARCH META BEGIN -->
-<title>Wetter Hurghada heute: Vorhersage &amp; Rotes Meer | Atlantis</title>
-<meta name="description" content="Aktuelles Wetter in Hurghada: stündliche Vorhersage, Wind, Wellen und Wassertemperatur am Roten Meer. Dazu passende Boots- und Land-Ausflüge ab Hurghada.">
-<meta property="og:title" content="Wetter Hurghada heute: Vorhersage &amp; Rotes Meer | Atlantis">
-<meta property="og:description" content="Bevor Sie Ihre Koffer packen, entdecken Sie das aktuelle Wetter in Hurghada. Vergleichen Sie Ihr lokales Wetter mit der Sonne am Roten Meer.">
+<title>Wetter Hurghada heute: Wind, Wellen &amp; Wassertemperatur | Atlantis</title>
+<meta name="description" content="Wetter in Hurghada heute und stündlich: Luft- und Wassertemperatur, Wind und Wellen am Roten Meer. Dazu Tipps für Boots- und Landausflüge.">
+<meta property="og:title" content="Wetter Hurghada heute: Wind, Wellen &amp; Wassertemperatur | Atlantis">
+<meta property="og:description" content="Wetter in Hurghada heute und stündlich: Luft- und Wassertemperatur, Wind und Wellen am Roten Meer. Dazu Tipps für Boots- und Landausflüge.">
 <!-- ATLANTIS SEARCH META END -->
 
 <!-- ATLANTIS SEO BEGIN -->
@@ -727,15 +740,20 @@
     <div class="hero-content">
       <div class="eyebrow" data-i18n="eyebrow">IHR FENSTER ZUM ROTEN MEER</div>
 
-      <h1 data-i18n="heroTitle">Hurghada, <span>genau jetzt.</span></h1>
+      <h1 data-i18n="heroTitle">Wetter Hurghada heute: <span>Wind, Wellen und Wassertemperatur</span></h1>
 
-      <p class="hero-description" data-i18n="heroDesc">Bevor Sie Ihre Koffer packen, entdecken Sie das aktuelle Wetter in Hurghada. Vergleichen Sie Ihr lokales Wetter mit der Sonne am Roten Meer.</p>
+      <p class="hero-description" data-i18n="heroDesc">Prüfen Sie das Wetter in Hurghada heute, die stündliche Vorhersage und die Bedingungen am Roten Meer. Temperatur, Wind und Wellen helfen bei der Planung Ihres Ausflugs.</p>
 
       <div class="hero-meta">
         <span>☀️ <span data-i18n="weatherLive">Aktuelles Wetter</span></span>
         <span>🌊 <span data-i18n="seaLive">Bedingungen am Roten Meer</span></span>
         <span>📍 Hurghada · ÄGYPTEN</span>
       </div>
+      <nav class="weather-jump" aria-label="Auf dieser Seite">
+        <a href="#stundenwetter">Stündliche Vorhersage</a>
+        <a href="#meer">Wassertemperatur &amp; Wellen</a>
+        <a href="#ausflug-ideen">Ausflüge vergleichen</a>
+      </nav>
     </div>
   </section>
 
@@ -836,7 +854,7 @@
       </div>
     </section>
 
-    <section class="section hourly-section">
+    <section class="section hourly-section" id="stundenwetter">
       <div class="container">
         <div class="section-heading">
           <div class="section-kicker" data-i18n="hourlyKicker">DIE NÄCHSTEN STUNDEN</div>
@@ -850,7 +868,7 @@
       </div>
     </section>
 
-    <section class="section sea-section">
+    <section class="section sea-section" id="meer">
       <div class="container">
         <div class="section-heading">
           <div class="section-kicker" data-i18n="marineKicker">DER BERICHT VOM ROTEN MEER</div>
@@ -902,17 +920,19 @@
       <a href="/de/features/red-sea-live.html" class="marine-link">Detaillierte Meeresvorhersage →</a></div>
     </section>
 
-    <section class="section" aria-labelledby="ausflug-ideen">
+    <section class="section weather-trip-section" aria-labelledby="ausflug-ideen">
       <div class="container">
         <div class="section-heading">
-          <h2 id="ausflug-ideen">Welcher Ausflug passt zu Ihrem Urlaub in Hurghada?</h2>
-          <p class="section-description">Vergleichen Sie einen Tag auf dem Roten Meer mit einem Kulturtrip an Land. Öffnen Sie den jeweiligen Ausflug, um das Programm anzusehen und Verfügbarkeit und Gesamtpreis anzufragen.</p>
+          <h2 id="ausflug-ideen">Ausflüge ab Hurghada: aufs Meer oder an Land?</h2>
+          <p class="section-description">Für eine Bootstour zählen neben Sonne und Temperatur auch Wind und Wellen. Die Werte oben sind eine Orientierung für Hurghada, keine Freigabe für eine bestimmte Route. Ob Ihre Tour stattfindet, bestätigt der Veranstalter vor Ort.</p>
         </div>
-        <ul>
-          <li><a class="marine-link" href="/de/tours/orange-bay.html">Orange Bay: Bootsausflug und Schnorcheln</a></li>
-          <li><a class="marine-link" href="/de/tours/luxor-day-trip.html">Luxor: Tagesausflug ab Hurghada</a></li>
-          <li><a class="marine-link" href="/de/tours/cairo-day-trip.html">Kairo: Tagesausflug ab Hurghada</a></li>
+        <ul class="weather-trip-grid">
+          <li><a href="/de/tours/orange-bay.html"><strong>Orange Bay: Bootsfahrt und Schnorcheln</strong><span>Inselzeit und Schnorchelstopps. Fragen Sie nach dem Ablauf am Reisetag.</span></a></li>
+          <li><a href="/de/tours/abu-dabbab-bay.html"><strong>Abu Dabbab: Schnorcheln bei Marsa Alam</strong><span>Sandbucht und Seegraswiesen. Sichtungen von Schildkröten sind nicht garantiert.</span></a></li>
+          <li><a href="/de/tours/jeep-desert-safari.html"><strong>Jeep-Safari: die Wüste ab Hurghada</strong><span>Eine Alternative an Land. Prüfen Sie Programm und Abholung vorab.</span></a></li>
+          <li><a href="/de/tours/luxor-day-trip.html"><strong>Luxor: Tempel und Geschichte</strong><span>Der Tagesausflug führt nach Luxor. Prüfen Sie, welche Besichtigungen enthalten sind.</span></a></li>
         </ul>
+        <p class="weather-trip-more">Lieber zu den Pyramiden? Zum <a href="/de/tours/cairo-day-trip.html">Tagesausflug nach Kairo und Gizeh</a>.</p>
       </div>
     </section>
 
@@ -942,7 +962,7 @@
   <script>
 const LANG="de";
 const LOCALE="de-DE";
-const TEXT={"live":"AKTUELLE BEDINGUNGEN","eyebrow":"IHR FENSTER ZUM ROTEN MEER","heroTitle":"Hurghada, <span>genau jetzt.<\/span>","heroDesc":"Bevor Sie Ihre Koffer packen, entdecken Sie das aktuelle Wetter in Hurghada. Vergleichen Sie Ihr lokales Wetter mit der Sonne am Roten Meer.","weatherLive":"Aktuelles Wetter","seaLive":"Bedingungen am Roten Meer","compareKicker":"DER WETTERVERGLEICH","compareTitle":"Ihre Stadt vs. Hurghada","compareDesc":"Vergleichen Sie das aktuelle Wetter in Ihrer gewählten Stadt mit der Küste des Roten Meeres.","yourLocation":"IHR STANDORT","humidity":"Luftfeuchtigkeit","wind":"Wind","localTime":"Ortszeit","differenceTitle":"Der Temperaturunterschied","differenceLabel":"TEMPERATURUNTERSCHIED","warmer":"Hurghada ist wärmer als Ihre Stadt.","cooler":"Hurghada ist kühler als Ihre Stadt.","same":"Beide Orte haben fast die gleiche Temperatur.","hourlyKicker":"DIE NÄCHSTEN STUNDEN","hourlyTitle":"Hurghada, Stunde für Stunde","hourlyDesc":"Die nächsten Stunden in Hurghadas Ortszeit.","loadingForecast":"Stündliche Vorhersage wird geladen...","marineKicker":"DER BERICHT VOM ROTEN MEER","marineTitle":"Wie ist das Meer heute?","marineDesc":"Geschätzte Meeresoberflächentemperatur, Wellenhöhe, Wellenperiode und Wellenrichtung.","seaBannerTitle":"Das Rote Meer ruft.","seaBannerDesc":"Ein kleiner Einblick vor Ihrem nächsten Abenteuer.","seaTemp":"Wassertemperatur","seaTempNote":"Oberflächenwasser","waveHeight":"Wellenhöhe","waveHeightNote":"Geschätzte Wellenhöhe","wavePeriod":"Wellenperiode","wavePeriodNote":"Zeit zwischen den Wellen","waveDirection":"Wellenrichtung","waveDirectionNote":"Richtung in Grad","marineNote":"Die Meeresinformationen basieren auf Vorhersagemodellen und dienen nur als allgemeine Orientierung. Die tatsächlichen Bedingungen können sich ändern. Befolgen Sie immer die Hinweise Ihres Kapitäns und die örtlichen Sicherheitsanweisungen.","ctaKicker":"IHR ERLEBNIS AM ROTEN MEER BEGINNT HIER","ctaTitle":"Das Wetter sieht interessant aus. Und das Abenteuer?","ctaDesc":"Entdecken Sie unvergessliche Erlebnisse in Hurghada – von kristallklarem Wasser bis zu außergewöhnlichen Abenteuern am Roten Meer.","ctaButton":"UNSERE ERLEBNISSE ENTDECKEN","footerText":"Entdecken Sie das Außergewöhnliche · Hurghada, Ägypten","feels":"Gefühlt wie","clear":"Klarer Himmel","mainlyClear":"Überwiegend klar","partlyCloudy":"Teilweise bewölkt","cloudy":"Bewölkt","fog":"Nebel","drizzle":"Nieselregen","rain":"Regen","snow":"Schnee","showers":"Regenschauer","storm":"Gewitter","rainChance":"Regen","loading":"Wird geladen…","weatherUnavailable":"Wetterdaten nicht verfügbar","cityUnavailable":"Ihr Standort konnte nicht erkannt werden","timeUnavailable":"--:--","updated":"Wetterdaten aktualisiert:","noHourly":"Die stündliche Vorhersage ist derzeit nicht verfügbar.","marineUnavailable":"Die Meeresvorhersage ist vorübergehend nicht verfügbar.","locationError":"Ihr ungefährer Standort konnte nicht ermittelt werden. Wählen Sie Ihre Stadt manuell.","city":"Hurghada","country":"ÄGYPTEN · ROTES MEER","citySearch":"Wählen Sie Ihre Stadt","cityPlaceholder":"Stadtname","searchButton":"Suchen","cityResults":"Ergebnis auswählen","noCity":"Keine Städte gefunden.","searchError":"Die Stadtsuche ist vorübergehend nicht verfügbar.","finding":"Ihre Stadt wird ermittelt…","waiting":"Warten auf Wetterdaten…","privacy":"Ungefährer Standort per IP oder Stadt manuell wählen.","redSeaLink":"Detaillierte Meeresvorhersage","waMsg":"Hallo Atlantis! Ich möchte Informationen zu Ihren Ausflügen in Hurghada.","dataCredit":"Meeres- und Wettervorhersagedaten:","brandSub":"Entdecken Sie das Außergewöhnliche","language":"Sprache wählen","location":"Hurghada · ÄGYPTEN"};
+const TEXT={"live":"AKTUELLE BEDINGUNGEN","eyebrow":"IHR FENSTER ZUM ROTEN MEER","heroTitle":"Wetter Hurghada heute: <span>Wind, Wellen und Wassertemperatur<\/span>","heroDesc":"Prüfen Sie das Wetter in Hurghada heute, die stündliche Vorhersage und die Bedingungen am Roten Meer. Temperatur, Wind und Wellen helfen bei der Planung Ihres Ausflugs.","weatherLive":"Aktuelles Wetter","seaLive":"Bedingungen am Roten Meer","compareKicker":"DER WETTERVERGLEICH","compareTitle":"Ihre Stadt vs. Hurghada","compareDesc":"Vergleichen Sie das aktuelle Wetter in Ihrer gewählten Stadt mit der Küste des Roten Meeres.","yourLocation":"IHR STANDORT","humidity":"Luftfeuchtigkeit","wind":"Wind","localTime":"Ortszeit","differenceTitle":"Der Temperaturunterschied","differenceLabel":"TEMPERATURUNTERSCHIED","warmer":"Hurghada ist wärmer als Ihre Stadt.","cooler":"Hurghada ist kühler als Ihre Stadt.","same":"Beide Orte haben fast die gleiche Temperatur.","hourlyKicker":"DIE NÄCHSTEN STUNDEN","hourlyTitle":"Hurghada, Stunde für Stunde","hourlyDesc":"Die nächsten Stunden in Hurghadas Ortszeit.","loadingForecast":"Stündliche Vorhersage wird geladen...","marineKicker":"DER BERICHT VOM ROTEN MEER","marineTitle":"Wie ist das Meer heute?","marineDesc":"Geschätzte Meeresoberflächentemperatur, Wellenhöhe, Wellenperiode und Wellenrichtung.","seaBannerTitle":"Das Rote Meer ruft.","seaBannerDesc":"Ein kleiner Einblick vor Ihrem nächsten Abenteuer.","seaTemp":"Wassertemperatur","seaTempNote":"Oberflächenwasser","waveHeight":"Wellenhöhe","waveHeightNote":"Geschätzte Wellenhöhe","wavePeriod":"Wellenperiode","wavePeriodNote":"Zeit zwischen den Wellen","waveDirection":"Wellenrichtung","waveDirectionNote":"Richtung in Grad","marineNote":"Die Meeresinformationen basieren auf Vorhersagemodellen und dienen nur als allgemeine Orientierung. Die tatsächlichen Bedingungen können sich ändern. Befolgen Sie immer die Hinweise Ihres Kapitäns und die örtlichen Sicherheitsanweisungen.","ctaKicker":"IHR ERLEBNIS AM ROTEN MEER BEGINNT HIER","ctaTitle":"Das Wetter sieht interessant aus. Und das Abenteuer?","ctaDesc":"Entdecken Sie unvergessliche Erlebnisse in Hurghada – von kristallklarem Wasser bis zu außergewöhnlichen Abenteuern am Roten Meer.","ctaButton":"UNSERE ERLEBNISSE ENTDECKEN","footerText":"Entdecken Sie das Außergewöhnliche · Hurghada, Ägypten","feels":"Gefühlt wie","clear":"Klarer Himmel","mainlyClear":"Überwiegend klar","partlyCloudy":"Teilweise bewölkt","cloudy":"Bewölkt","fog":"Nebel","drizzle":"Nieselregen","rain":"Regen","snow":"Schnee","showers":"Regenschauer","storm":"Gewitter","rainChance":"Regen","loading":"Wird geladen…","weatherUnavailable":"Wetterdaten nicht verfügbar","cityUnavailable":"Ihr Standort konnte nicht erkannt werden","timeUnavailable":"--:--","updated":"Wetterdaten aktualisiert:","noHourly":"Die stündliche Vorhersage ist derzeit nicht verfügbar.","marineUnavailable":"Die Meeresvorhersage ist vorübergehend nicht verfügbar.","locationError":"Ihr ungefährer Standort konnte nicht ermittelt werden. Wählen Sie Ihre Stadt manuell.","city":"Hurghada","country":"ÄGYPTEN · ROTES MEER","citySearch":"Wählen Sie Ihre Stadt","cityPlaceholder":"Stadtname","searchButton":"Suchen","cityResults":"Ergebnis auswählen","noCity":"Keine Städte gefunden.","searchError":"Die Stadtsuche ist vorübergehend nicht verfügbar.","finding":"Ihre Stadt wird ermittelt…","waiting":"Warten auf Wetterdaten…","privacy":"Ungefährer Standort per IP oder Stadt manuell wählen.","redSeaLink":"Detaillierte Meeresvorhersage","waMsg":"Hallo Atlantis! Ich möchte Informationen zu Ihren Ausflügen in Hurghada.","dataCredit":"Meeres- und Wettervorhersagedaten:","brandSub":"Entdecken Sie das Außergewöhnliche","language":"Sprache wählen","location":"Hurghada · ÄGYPTEN"};
 "use strict";
 const HURGHADA = {latitude:27.2579,longitude:33.8116,timezone:"Africa/Cairo"};
 const el=id=>document.getElementById(id);
