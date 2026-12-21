@@ -21,5 +21,18 @@
   const get=id=>(window.ATLANTIS_TOURS||[]).find(x=>x.id===id);
   const bookingGet=(id,name)=>{ const t=get(id); if(t)return t;const x=extras[name];return x?(x.alias?get(x.alias):{...x,id:name,title:name,fromPrice:true}):null;};
   const rows=(t,lang='en')=>(t?.pricing?.rows||[]).map(row=>amount(row,lang));
-  window.ATLANTIS_PRICE={word,summary,premium,get,bookingGet,rows};
+function luxorBookingChoices(t, lang) {
+  if (t?.id !== 'luxor-day-trip' || lang !== 'de') return null;
+  const coach = t.pricing?.rows?.find(row => row.key === 'sharedBus');
+  const vip = t.pricing?.vip;
+  const privateRide = t.pricing?.rows?.find(row => row.key === 'twoPersonPrivate');
+  if (!coach || !vip || !privateRide || ![coach.amount, vip.base, vip.amount, privateRide.amount].every(Number.isFinite)) return null;
+  const detail = (label, amount, unit, locale) => label+' · '+word('from',locale)+' €'+amount+' / '+word(unit,locale);
+  return [
+    {value:'standard', label:detail('Reisebus',coach.amount,coach.unit,'de'), draft:detail('Shared coach',coach.amount,coach.unit,'en')},
+    {value:'vip', label:detail('Kleingruppe im Minivan (VIP)',vip.base+vip.amount,vip.unit,'de'), draft:detail('VIP small-group minivan',vip.base+vip.amount,vip.unit,'en')},
+    {value:'private', label:detail('Privatfahrt (mind. 2 Erwachsene)',privateRide.amount,privateRide.unit,'de'), draft:detail('Private tour (min. 2 adults)',privateRide.amount,privateRide.unit,'en')}
+  ];
+}
+  window.ATLANTIS_PRICE={word,summary,premium,get,bookingGet,rows,luxorBookingChoices};
 })();
