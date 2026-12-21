@@ -557,7 +557,7 @@ button, .btn, a.button, .book-link, .main-button, .cta-button {
       © <span id="year">2026</span> Atlantis Tours and Experiences. All Rights Reserved.
     </div>
 </footer>
-<script src="/js/tour-pricing-ui.js"></script><script src="/js/tours-data.js"></script><script>
+<script src="/js/tour-pricing-ui.js?v=luxor-services-1"></script><script src="/js/tours-data.js"></script><script>
     const bookingForm = document.getElementById('bookingForm');
     const dateInput = document.getElementById('date');
     const tourSelect = document.getElementById('tour');
@@ -612,7 +612,13 @@ button, .btn, a.button, .book-link, .main-button, .cta-button {
       pricePanel.dataset.tour=x.id;rate.textContent=priceApi.summary(x,priceLang); if(x.id==='Jet Ski Adventure')rate.textContent+=' · 15 min'; if(x.id==='Windsurfing')rate.textContent+=' · 1 h';
       const has=!!x.pricing?.vip;tier.hidden=tierLabel.hidden=vipNote.hidden=!has;
       tier.replaceChildren(new Option(priceApi.word('standard',priceLang),'standard'));
-      if(has){tier.add(new Option(priceApi.word('privateOption',priceLang),'vip'));vipNote.textContent=priceApi.premium(x,priceLang);if(same&&previous==='vip'||params.get('tier')==='vip'&&!same)tier.value='vip';}
+      const choices = priceApi.luxorBookingChoices?.(x,priceLang);
+      if(choices){
+        tier.replaceChildren(...choices.map(o=>new Option(o.label,o.value)));
+        const preferred=same?previous:params.get('tier');
+        tier.value=choices.some(o=>o.value===preferred)?preferred:'standard';
+        vipNote.hidden=true;
+      } else if(has){tier.add(new Option(priceApi.word('privateOption',priceLang),'vip'));vipNote.textContent=priceApi.premium(x,priceLang);if(same&&previous==='vip'||params.get('tier')==='vip'&&!same)tier.value='vip';}
     }
     tourSelect.addEventListener('change',syncBookingPrice); syncBookingPrice();
     bookingForm.addEventListener('submit', function (event) {
@@ -621,6 +627,8 @@ button, .btn, a.button, .book-link, .main-button, .cta-button {
 
       const data = new FormData(bookingForm);
       const value = key => (data.get(key) || '').toString().trim();
+      const pricing=selectedTourPrice();
+      const luxorService=priceApi?.luxorBookingChoices?.(pricing,priceLang)?.find(o=>o.value===tier.value);
       const message = [
         'Hello Atlantis Tours and Experiences! I would like to make a booking enquiry.',
         '',
@@ -630,8 +638,8 @@ button, .btn, a.button, .book-link, .main-button, .cta-button {
         'Phone / WhatsApp: ' + value('phone'),
         'Hotel: ' + (value('hotel') || 'Not provided'),
         'Experience: ' + value('tour'),
-        'Estimated starting rate: ' + (priceApi?.summary(selectedTourPrice(),'en')||'On request'),
-        'Service: ' + (selectedTourPrice()?.pricing?.vip && tier.value==='vip' ? priceApi.premium(selectedTourPrice(),'en'):'Standard'),
+        ...(!luxorService ? ['Estimated starting rate: ' + (priceApi?.summary(pricing,'en')||'On request')] : []),
+        'Service: ' + (luxorService?.draft || (pricing?.pricing?.vip && tier.value==='vip' ? priceApi.premium(pricing,'en'):'Standard')),
         'Preferred date: ' + value('date'),
         'Guests: ' + value('people'),
         'Preferred contact: ' + value('contactMethod'),
