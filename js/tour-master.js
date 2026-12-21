@@ -878,7 +878,17 @@
   adults.value=String(Math.min(99,Math.max(1,Math.floor(Number(params.get('guests'))||2))));children.value='0';
 
   let tier=null;
-  if(priceApi && t.pricing?.vip){
+  const luxorChoices=priceApi?.luxorBookingChoices?.(t,lang);
+  if(luxorChoices){
+    tier=choice(form,priceApi.word('service',lang),'serviceTier');
+    luxorChoices.forEach(o=>option(tier,o.value,o.label));
+    const preferred=params.get('tier');
+    tier.value=luxorChoices.some(o=>o.value===preferred)?preferred:'standard';
+    const validateAdults=()=>tier.setCustomValidity(tier.value==='private'&&Number(adults.value)<2?'Die Privatfahrt ist ab zwei Erwachsenen buchbar.':'');
+    adults.addEventListener('change',validateAdults);
+    tier.addEventListener('change',validateAdults);
+    validateAdults();
+  } else if(priceApi && t.pricing?.vip){
     tier=choice(form,priceApi.word('service',lang),'serviceTier');
     option(tier,'standard',priceApi.word('standard',lang)+' · '+priceApi.summary(t,lang));
     option(tier,'vip',priceApi.premium(t,lang));
@@ -931,8 +941,8 @@
       "Hello Atlantis Tours and Experiences",
       "",
       "Experience: " + t.title,
-      "Estimated standard rate: " + price,
-      "Service: " + (tier?.value==="vip" ? priceApi.premium(t,"en") : "Standard"),
+      ...(!luxorChoices ? ["Estimated standard rate: " + price] : []),
+      "Service: " + (luxorChoices?.find(o=>o.value===tier.value)?.draft || (tier?.value==="vip" ? priceApi.premium(t,"en") : "Standard")),
       tr("Travel date") + ": " + date.value,
       tr("Adults") + ": " + adults.value,
       tr("Children") + ": " + children.value,
