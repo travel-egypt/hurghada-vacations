@@ -3708,7 +3708,11 @@ window.ATLANTIS_TOURS = [
         "ru": "Вид сверху на затонувший Salem Express",
         "tr": "Salem Express batığına yukarıdan bakış"
       }
-    }
+    },
+    "videos": [
+      "assets/videos/studio-e9c91289-02d7-4793-9100-b5eaa9fd83b0.mp4"
+    ],
+    "coverVideo": ""
   },
   {
     "id": "special-dives",
