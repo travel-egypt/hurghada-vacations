@@ -271,33 +271,42 @@ function boot(doc,store,fetcher){
   const images=make("div",undefined,"ht-hotel-gallery");
   const dialog=make("dialog",undefined,"ht-photo-dialog");
   dialog.setAttribute("aria-label",detail[11]);
+  const galleryItems=[];
+  let activePhoto=0, touchStart=null;
+  const navigationLabels=({en:["Previous photo","Next photo"],de:["Vorheriges Foto","Nächstes Foto"],ar:["الصورة السابقة","الصورة التالية"],fr:["Photo précédente","Photo suivante"],es:["Foto anterior","Foto siguiente"],it:["Foto precedente","Foto successiva"],ru:["Предыдущее фото","Следующее фото"],pl:["Poprzednie zdjęcie","Następne zdjęcie"],cs:["Předchozí fotografie","Další fotografie"],tr:["Önceki fotoğraf","Sonraki fotoğraf"]})[c.lang]||["Previous photo","Next photo"];
+  const previous=make("button","‹","ht-btn"),next=make("button","›","ht-btn"),counter=make("span");
+  previous.type=next.type="button";previous.setAttribute("aria-label",navigationLabels[0]);next.setAttribute("aria-label",navigationLabels[1]);counter.setAttribute("aria-live","polite");
+  function selectPhoto(index){
+   if(!galleryItems.length)return;
+   activePhoto=(index+galleryItems.length)%galleryItems.length;
+   const {f,img}=galleryItems[activePhoto];
+   const figure=f.cloneNode(false),large=img.cloneNode();
+   large.loading="eager";large.style.touchAction="pan-y";
+   figure.append(large,f.querySelector("figcaption").cloneNode(true));
+   dialog.querySelector("figure")?.remove();dialog.append(figure);
+   counter.textContent=(activePhoto+1)+" / "+galleryItems.length;
+   previous.disabled=next.disabled=galleryItems.length<2;
+  }
   if(typeof dialog.showModal==="function"){
    const close=make("button",profileUI[11],"ht-btn ht-photo-close");
-   close.type="button";
-   close.addEventListener("click",()=>dialog.close());
-   dialog.append(close);
-   root.append(dialog);
+   close.type="button";close.addEventListener("click",()=>dialog.close());
+   const controls=make("div",undefined,"ht-actions");controls.append(previous,counter,next);
+   previous.addEventListener("click",()=>selectPhoto(activePhoto-1));next.addEventListener("click",()=>selectPhoto(activePhoto+1));
+   dialog.addEventListener("keydown",event=>{if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();selectPhoto(activePhoto+(event.key==="ArrowRight"?1:-1));}});
+   dialog.addEventListener("touchstart",event=>{touchStart=event.touches.length===1&&event.target.tagName==="IMG"?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;},{passive:true});
+   dialog.addEventListener("touchend",event=>{if(!touchStart||!event.changedTouches.length)return;const dx=event.changedTouches[0].clientX-touchStart.x,dy=event.changedTouches[0].clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)selectPhoto(activePhoto+(dx<0?1:-1));},{passive:true});
+   dialog.append(close,controls);root.append(dialog);
   }
   const approved=Array.isArray(h.photos)?h.photos.filter(p=>isPropertyPhoto(h,p)):[];
-  for(const [i,p] of approved.slice(0,24).entries()){
-   const f=photo(h,p);
-   if(!f)continue;
-   const img=f.querySelector("img");
-   img.alt=p.alt || h.name+" · "+profileUI[10]+" "+(i+1);
+  const paths=new Set();
+  for(const [i,p] of approved.entries()){
+   if(paths.has(p.path))continue;
+   const f=photo(h,p);if(!f)continue;paths.add(p.path);
+   const img=f.querySelector("img");img.alt=p.alt || h.name+" · "+profileUI[10]+" "+(i+1);
    if(dialog.isConnected){
-    const btn=make("button",undefined,"ht-photo-open");
-    btn.type="button";
-    img.replaceWith(btn);
-    btn.append(img);
-    btn.addEventListener("click",()=>{
-     const figure=f.cloneNode(false);
-     const large=img.cloneNode();
-     large.loading="eager";
-     figure.append(large,f.querySelector("figcaption").cloneNode(true));
-     dialog.querySelector("figure")?.remove();
-     dialog.append(figure);
-     dialog.showModal();
-    });
+    const index=galleryItems.length;galleryItems.push({f,img});
+    const btn=make("button",undefined,"ht-photo-open");btn.type="button";img.replaceWith(btn);btn.append(img);
+    btn.addEventListener("click",()=>{selectPhoto(index);dialog.showModal();});
    }
    images.append(f);
   }
