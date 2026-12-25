@@ -305,10 +305,11 @@ function boot(doc,store,fetcher){
   }
   return credit;
  }
- function photo(h,p,withCredit=true){
+ function photo(h,p,withCredit=true,defer=false){
   if(!p||!/^\/assets\/images\/hotels\/[a-z0-9-]+\.webp$/.test(p.path))return null;
   const f=make("figure",undefined,"ht-hotel-photo"),img=make("img");img.loading="lazy";img.decoding="async";img.alt=p.alt||h.name;
-  img.width=p.width;img.height=p.height;img.src=p.path;
+  img.width=p.width;img.height=p.height;
+  if(defer)img.dataset.htSrc=p.path;else img.src=p.path;
   img.addEventListener("error",()=>f.remove(),{once:true});f.append(img);
   if(withCredit)f.append(photoCredits([p],true));return f;
  }
@@ -348,6 +349,23 @@ function boot(doc,store,fetcher){
   const dialog=make("dialog",undefined,"ht-photo-dialog");
   dialog.setAttribute("aria-label",detail[11]);
   const galleryItems=[];
+  // A browser's native lazy-loading margin can prefetch dozens of full-sized
+  // photos on a long gallery. Defer only the profile grid until near the
+  // viewport. Keep one observer per gallery; unsupported browsers retain
+  // native lazy loading. The cover and lightbox always use the full image.
+  const Observer=doc.defaultView?.IntersectionObserver;
+  let galleryObserver=null;
+  function activateGridImage(img){
+   const path=img.dataset.htSrc;
+   if(!path)return;
+   img.src=path;delete img.dataset.htSrc;
+   galleryObserver?.unobserve(img);
+  }
+  if(typeof Observer==="function"){
+   try{galleryObserver=new Observer(entries=>{
+    for(const entry of entries)if(entry.isIntersecting)activateGridImage(entry.target);
+   },{rootMargin:"300px 0px"});}catch(_){galleryObserver=null;}
+  }
   let activePhoto=0, touchStart=null;
   const navigationLabels=({en:["Previous photo","Next photo"],de:["Vorheriges Foto","Nächstes Foto"],ar:["الصورة السابقة","الصورة التالية"],fr:["Photo précédente","Photo suivante"],es:["Foto anterior","Foto siguiente"],it:["Foto precedente","Foto successiva"],ru:["Предыдущее фото","Следующее фото"],pl:["Poprzednie zdjęcie","Następne zdjęcie"],cs:["Předchozí fotografie","Další fotografie"],tr:["Önceki fotoğraf","Sonraki fotoğraf"]})[c.lang]||["Previous photo","Next photo"];
   const previous=make("button","‹","ht-btn"),next=make("button","›","ht-btn"),counter=make("span");
@@ -355,9 +373,10 @@ function boot(doc,store,fetcher){
   function selectPhoto(index){
    if(!galleryItems.length)return;
    activePhoto=(index+galleryItems.length)%galleryItems.length;
-   const {f,img}=galleryItems[activePhoto];
+   const {f,img,path}=galleryItems[activePhoto];
    const figure=f.cloneNode(false),large=img.cloneNode();
-   large.loading="eager";large.style.touchAction="pan-y";
+   large.removeAttribute("data-ht-src");large.loading="eager";large.src=path;
+   large.style.touchAction="pan-y";
    figure.append(large);
    dialog.querySelector("figure")?.remove();dialog.append(figure);
    counter.textContent=(activePhoto+1)+" / "+galleryItems.length;
@@ -387,11 +406,12 @@ function boot(doc,store,fetcher){
   const paths=new Set(),shownPhotos=[];
   for(const [i,p] of approved.entries()){
    if(paths.has(p.path))continue;
-   const f=photo(h,p,false);if(!f)continue;paths.add(p.path);shownPhotos.push(p);
+   const f=photo(h,p,false,!!galleryObserver);if(!f)continue;paths.add(p.path);shownPhotos.push(p);
    const img=f.querySelector("img");img.alt=p.alt || h.name+" · "+profileUI[10]+" "+(i+1);
    if(dialog.isConnected){
-    const index=galleryItems.length;galleryItems.push({f,img});
+    const index=galleryItems.length;galleryItems.push({f,img,path:p.path});
     const btn=make("button",undefined,"ht-photo-open");btn.type="button";img.replaceWith(btn);btn.append(img);
+    btn.addEventListener("focus",()=>activateGridImage(img));
     btn.addEventListener("click",()=>{selectPhoto(index);dialog.showModal();});
    }
    images.append(f);
@@ -402,10 +422,15 @@ function boot(doc,store,fetcher){
    const credits=photoCredits(shownPhotos);credits.id="ht-gallery-credits";gallery.setAttribute("aria-describedby",credits.id);
    gallery.append(make("h2",detail[11]),images,credits);
    hero.after(gallery);
+   if(galleryObserver){
+    for(const pending of images.querySelectorAll("img[data-ht-src]"))galleryObserver.observe(pending);
+   }
    const img=images.querySelector("img").cloneNode();
+   img.removeAttribute("data-ht-src");
    img.alt="";
    img.loading="eager";
    img.fetchPriority="high";
+   img.src=shownPhotos[0].path;
    img.className="ht-profile-cover";
    img.addEventListener("error",()=>{
     img.remove();
