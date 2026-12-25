@@ -377,7 +377,7 @@ const roomWords="غرفه|الغرفه|غرف|الغرف|اوضه|room|rooms|zim
 const facilityWords="شاطئ|مسبح|حمام سباحه|بيسين|اكوا بارك|مرافق|beach|pool|aquapark|facilities|strand|schwimmbad|plage|piscine|playa|piscina|basen|пляж|бассейн|havuz";
 const cache=new Map();
 async function fetchDoc(path,type="html"){
- if(!/^\/(?:[a-z]{2}\/)?(?:all-tours\.html|tours\/[a-z0-9-]+\.html|data\/atlantis-hotels\.json)$/.test(path))throw Error("path");
+ if(!/^\/(?:[a-z]{2}\/)?(?:all-tours\.html|tours\/[a-z0-9-]+\.html|data\/atlantis-hotels\.json|js\/atlantis-faq-bank\.json|hurghada-price-guide\.html)$/.test(path))throw Error("path");
  if(cache.has(path))return cache.get(path);
  const work=(async()=>{const c=new AbortController(),timer=setTimeout(()=>c.abort(),9000);try{const response=await fetch(path,{signal:c.signal,credentials:"same-origin",cache:"no-cache"});if(!response.ok)throw Error("unavailable");if(type==="json")return await response.json();return new DOMParser().parseFromString(await response.text(),"text/html");}finally{clearTimeout(timer)}})();
  cache.set(path,work);try{return await work}catch(e){cache.delete(path);throw e}
@@ -424,6 +424,143 @@ function intent(q){
  if(any(q,cruiseWords))return {text:t[14],links:[booking(),target(t[2],root+"all-tours.html?category=culture#experiences"),wa()]};
  return null
 }
+/* Expanded multilingual customer FAQ. Compact question templates + source-backed answer plans.
+ * Fetch the FAQ index only on first question; no additional homepage requests.
+ * Prices and hotel facts always read the existing current Atlantis source. */
+const moreHotelAliases={
+"desert-rose-resort":"ديزرت روز|دزرت روز|desert rose","jaz-aquamarine":"جاز اكوا مارين|جاز اكوامارين|aquamarine","jaz-bluemarine":"جاز بلو مارين|bluemarine","jaz-makadi-oasis":"جاز مكادي اواسيس|جاز مكادي اويسس|makadi oasis","jaz-makadina":"جاز مكادينا|makadina","jaz-elite-asteria":"جاز اليت استيريا|جاز ايليت استيريا|asteria","jaz-soma-beach":"جاز سوما بيتش","jaz-makadi-saraya":"جاز مكادي سرايا|جاز سرايا","jaz-saraya-palms":"جاز سرايا بالمز","jaz-palmariva":"جاز بالماريفا","jaz-casa-del-mar-resort":"جاز كازا ديل مار ريزورت","jaz-elite-casa-del-mar-beach":"جاز اليت كازا ديل مار بيتش","kempinski-soma-bay":"كمبنسكي|كمبينسكي|كيمبنسكي|kempinski","hilton-hurghada-plaza":"هيلتون بلازا|هيلتون الغردقه بلازا","hurghada-marriott-beach":"ماريوت الغردقه|ماريوت بيتش|hurghada marriott","cleopatra-luxury-makadi":"كليوباترا لاكشري مكادي","cleopatra-luxury-adults":"كليوباترا لاكشري بيتش للكبار","rixos-premium-magawish":"ريكسوس مجاويش|ريكسوس بريميوم","robinson-soma-bay":"روبنسون سوما باي","sindbad-club":"سندباد|سندباد كلوب","serry-beach-resort":"سيري بيتش|سيري ريزورت","steigenberger-aldau-beach":"شتايجنبرجر الدو|شتايجن برجر الداو|ستيجنبرجر الداو|aldau beach","steigenberger-aqua-magic":"شتايجنبرجر اكوا ماجيك|اكوا ماجيك","steigenberger-pure-lifestyle":"شتايجنبرجر بيور لايف ستايل|pure lifestyle","pickalbatros-dana-beach":"دانا بيتش|دانا بيتش الباتروس","pickalbatros-jungle-aqua-park":"جانجل اكوا بارك|نيفرلاند جانجل|jungle aqua park","pickalbatros-aqua-vista":"اكوا فيستا|الباتروس اكوا فيستا","pickalbatros-aqua-blu":"اكوا بلو|الباتروس اكوا بلو","pickalbatros-citadel":"الباتروس سيتادل|سيتادل|citadel","pickalbatros-white-beach":"وايت بيتش|الباتروس وايت بيتش","pickalbatros-alf-leila":"الف ليله وليله|الف ليلة وليلة","pickalbatros-water-valley":"ووتر فالي|water valley","pickalbatros-palace":"الباتروس بالاس","beach-albatros":"بيتش الباتروس|الباتروس بيتش","golden-beach-resort":"جولدن بيتش|غولدن بيتش","baron-palace-sahl-hasheesh":"بارون بالاس|بارون سهل حشيش","fort-arabesque":"فورت ارابيسك|فورت ارابيسك مكادي","premier-le-reve":"بريمير لو ريف|لو ريف","pyramisa-sahl-hasheesh":"بيراميزا سهل حشيش","old-palace-sahl-hasheesh":"اولد بالاس|اولد بالاس سهل حشيش","meraki-hurghada":"ميراكي|ميراكى","mirage-bay":"ميراج باي|ميراج اكوا بارك","caribbean-world-soma":"كاريبيان وورلد|كاريبيان سوما","movenpick-soma":"موفنبيك سوما باي","movenpick-el-gouna":"موفنبيك الجونه","palm-royale-soma":"بالم رويال|بالم رويال سوما","bel-air-azur":"بيل اير ازور|بيل اير","arabia-azur":"ارابيا ازور|عربيه ازور","arabella-azur":"ارابيلا ازور","giftun-azur":"جفتون ازور","pharaoh-azur":"فرعون ازور","caves-beach":"كيفز بيتش|كيفز","regina-resort-hurghada":"ريجينا|ريجينا ريزورت","bella-vista-hurghada":"بيلا فيستا","bellagio-beach":"بيلاجيو بيتش|بيلاجيو","continental-hurghada":"كونتيننتال الغردقه|كونتيننتال","sunny-days-el-palacio":"صني دايز بالاسيو|ال بالاسيو","sunny-days-palma-de-mirette":"صني دايز بالما ديميريت|بالما دي ميريت","royal-lagoons":"رويال لاجونز","seagull-beach-resort":"سي جل|سيجال|seagull","king-tut-aqua-park":"كينج توت اكوا بارك","sphinx-aqua-park":"سفينكس اكوا بارك","amc-royal":"ايه ام سي رويال|ام سي رويال","amarina-abu-soma":"امارينا ابو سوما","new-eagles-zahabia":"نيو ايجلز دهبيه|نيو ايجلز زهبيه","lamera-hotel":"لاميرا|لا ميرا","le-pacha-resort":"لو باشا|لو باشا ريزورت","sunrise-alma-bay":"صن رايز الما باي",
+};
+const allHotelAliases={...hotelsAlias,...moreHotelAliases};
+const noName=new Set("hotel hotels resort spa beach aqua park waterpark club royal hurghada makadi bay soma el gouna sahl hasheesh egypt red sea by and the in of hotelu resortu отель отели отеля фندق الفندق منتجع الغردقه مكادي خليج باي".split(" "));
+const words=s=>norm(s).split(" ").filter(Boolean);
+function arabicStem(s){return s.replace(/^(?:وال|بال|فال|كال|لل|ال)(?=[\u0600-\u06ff]{3,})/u,"");}
+function smartContains(q,term){const w=words(term);if(!w.length)return false;const a=words(q);if(matches(q,term))return true;const b=a.map(arabicStem),c=w.map(arabicStem);return b.some((_,i)=>c.every((v,k)=>b[i+k]===v))}
+function smartScore(q,term){const w=words(term);if(!w.length)return 0;if(smartContains(q,term))return 12+w.join("").length+w.length*5;return 0}
+function matchBankGeneral(q,bank){
+ let best=null;const locale=bank.general[lang]||bank.general.en;
+ const priorities=['contact','payment','cancel','cruise','arrival','transfer','sim','language','wallet','stay','prices','weather','markets','offers','planner','compare','diving','snorkel','safari','islands','culture','hotels','child','private','available','booking','services','stories','safety','thanks','app'];
+ for(const loc of [lang,'ar','en',...Object.keys(bank.general)].filter((x,i,a)=>a.indexOf(x)===i)){
+  for(const [id,row] of Object.entries(bank.general[loc]||{})){
+   if(!locale[id])continue;for(const term of row.phrases){let score=smartScore(q,term);if(!score)continue;
+    if(id==='thanks'&&words(q).length>4)continue;
+    score+=loc===lang?2:0;
+    if(!best||score>best.score||(score===best.score&&priorities.indexOf(id)<priorities.indexOf(best.id)))best={id,score,row:locale[id]};
+   }
+  }
+ }return best;
+}
+function rankedEntities(q,list,aliases,allowPartial=true){
+ const seen=[];const qwords=words(q).map(arabicStem);
+ for(const e of list){if(!e.id||!e.title)continue;
+  const names=[e.title,e.id.replace(/-/g," "),...(aliases[e.id]||"").split("|")].filter(Boolean);
+  let score=0;
+  for(const name of names){const n=norm(name),a=words(n);const distinctive=a.filter(x=>!noName.has(x)&&x.length>=3);
+   if(n.length>=4&&distinctive.length&&smartContains(q,n))score=Math.max(score,50+n.length+a.length*6);
+   if(allowPartial){const meaningful=distinctive.filter(x=>qwords.includes(arabicStem(x)));if(meaningful.length>=2)score=Math.max(score,26+meaningful.length*11+meaningful.join("").length*.5);
+   else if(meaningful.length===1&&distinctive.length===1&&meaningful[0].length>=6&&!noName.has(meaningful[0]))score=Math.max(score,22+meaningful[0].length)}
+  }
+  if(score)seen.push({...e,score});
+ }
+ return seen.sort((a,b)=>b.score-a.score);
+}
+function pickEntity(list){if(!list.length)return null;if(list[1]&&list[0].score===list[1].score)return null;return list[0]}
+function questionType(q,bank,kind){
+ const priority=kind==="hotel"?['checkin','dining','rooms','facilities','location','restrictions','price','booking','child']:['price','includes','child','pickup','equipment','program','private','booking'];
+ const matchesList=[];
+ for(const id of priority){const max=Math.max(0,...(bank.signals[id]||'').split('|').map(x=>smartScore(q,x)));if(max)matchesList.push({id,max});}
+ // Explicit rate questions outrank generic words in the property/activity name.
+ if(matchesList.some(x=>x.id==='price'))return 'price';
+ if(kind==="hotel"){if(matchesList.some(x=>x.id==='checkin'))return 'checkin';if(matchesList.some(x=>x.id==='dining')&&any(q,diningWords))return 'dining'}
+ return matchesList.sort((a,b)=>b.max-a.max||priority.indexOf(a.id)-priority.indexOf(b.id))[0]?.id||null;
+}
+const confirmFacts={
+ar:["لو التفاصيل المطلوبة مش مذكورة صراحة في المصدر، هنراجعها مع المشغّل بدل ما نفتي فيها.","لو بتسأل على سعر الطفل أو السن المناسب أو مكان الاستلام أو المعدات بالتحديد، ابعت العدد والعمر والفندق والتاريخ. نأكدها قبل الحجز.","اختار تاريخك وعدد الأشخاص وأعمار الأطفال والفندق وهنراجع التوفر والسعر النهائي."],
+en:["If that exact detail is not stated in the source, our team will check it with the operator rather than guess.","Send guest numbers, ages, hotel and date for exact child pricing, pickup, equipment or eligibility.","Send date, guests, children's ages and hotel for availability and a final written quote."],
+de:["Wenn das Detail nicht ausdrücklich veröffentlicht ist, prüfen wir es beim Anbieter, statt zu raten.","Nenne Personen, Alter, Hotel und Datum für Kinderpreis, Abholung, Ausrüstung oder Teilnahmebedingungen.","Sende Datum, Personen, Kinderalter und Hotel für Verfügbarkeit und Endpreis."],
+fr:["Si le détail exact n’est pas publié, nous le vérifierons auprès de l’opérateur.","Indiquez personnes, âges, hôtel et date pour tarif enfant, transfert, matériel ou conditions.","Indiquez date, voyageurs, âges des enfants et hôtel pour le prix et la disponibilité."],
+es:["Si el detalle exacto no está publicado, lo confirmaremos con el operador sin inventar.","Indica personas, edades, hotel y fecha para tarifa infantil, recogida, equipo o requisitos.","Indica fecha, viajeros, edades de niños y hotel para precio y disponibilidad."],
+it:["Se il dettaglio non è pubblicato lo confermeremo con l’operatore.","Indica persone, età, hotel e data per tariffa bambini, transfer, attrezzatura o requisiti.","Indica data, viaggiatori, età bambini e hotel per prezzo e disponibilità."],
+pl:["Jeśli szczegół nie jest opublikowany, potwierdzimy go z organizatorem zamiast zgadywać.","Podaj osoby, wiek, hotel i datę dla cen dzieci, odbioru, sprzętu i warunków.","Podaj datę, osoby, wiek dzieci i hotel dla ceny i dostępności."],
+cs:["Pokud detail není zveřejněn, ověříme jej u organizátora místo odhadu.","Uveďte osoby, věk, hotel a datum pro dětské ceny, odvoz, vybavení nebo podmínky.","Uveďte termín, hosty, věk dětí a hotel pro cenu a dostupnost."],
+ru:["Если точная информация не опубликована, уточним её у оператора.","Укажите число гостей, возраст, отель и дату для детского тарифа, трансфера, снаряжения и условий.","Укажите дату, гостей, возраст детей и отель для цены и наличия."],
+tr:["Kesin ayrıntı yayımlanmamışsa operatörle doğrularız.","Çocuk fiyatı, transfer, ekipman veya koşullar için kişi, yaş, otel ve tarihi belirtin.","Fiyat ve müsaitlik için tarih, kişi, çocuk yaşları ve oteli belirtin."]};
+const cf=confirmFacts[lang]||confirmFacts.en;
+const sectionWords={price:"price|prices|pricing|tarif|precio|prezzo|preise|cena|ceny|цены|fiyat|اسعار|سعر|الاسعار",includes:"included|includes|leistungen|compris|incluye|incluso|zawiera|zahrnuto|включено|dahil|المشمول|شامل",before:"before|booking|confirm|vor buchung|reservation|antes|prima|przed|pred|перед|onay|قبل الحجز",program:"programme|program|typical|duration|ablauf|durée|itinerario|programma|trwa|программа|programı|البرنامج|مده",equipment:"bring|equipment|mitbringen|apporter|llevar|portare|zabrac|vzit|взять|getirmek|ماذا تحضر|معدات",faq:"faq|frequently|questions|fragen|preguntas|domande|pytania|dotazy|вопросы|sorular|الاسئله الشائعه"};
+function sectionMatch(s,key){return sectionWords[key].split('|').some(term=>norm(s.name).includes(norm(term)))}
+function sourceParts(block){return (block?sections(block):[]).filter(x=>x.body.length)}
+async function targetedTour(entry,q,kind){
+ const page=await fetchDoc(entry.path), title=text(page.querySelector("h1"))||entry.title;
+ const p=page.querySelector(".at-program[data-atl-pricing]"),prog=[...page.querySelectorAll(".at-program")].find(e=>!e.hasAttribute("data-atl-pricing")&&e.querySelector(".at-steps"))||page.querySelector(".tour-summary-box"),all=sourceParts(prog);
+ const result=[title];const priceText=p?sourceParts(p).map(s=>s.name+": "+s.body.join("\n")).join("\n"):text(page.querySelector(".at-book .at-price"));
+ const append=(s)=>{if(s&&!result.includes(s))result.push(s)};
+ if(!kind||kind==="price"||kind==="child"||kind==="private"||kind==="includes")append(priceText.slice(0,950));
+ const relevant=kind==="includes"?["includes","before"]:kind==="program"?["program","before"]:kind==="pickup"?["program","includes","before"]:kind==="equipment"?["equipment","includes","before"]:kind==="child"||kind==="private"?["before","faq"]:kind==="booking"?["before"]:["program","includes","before"];
+ for(const k of relevant){for(const section of all.filter(s=>sectionMatch(s,k)).slice(0,1))append(section.name+": "+section.body.join("\n").slice(0,800))}
+ // If the source uses a different structure, include its published trip summary rather than invent details.
+ if(result.length===1||(!all.some(s=>relevant.some(k=>sectionMatch(s,k)))&&kind!=="price")){for(const s of all.slice(0,2))append(s.name+": "+s.body.join("\n").slice(0,550))}
+ if(["booking","price","child","private"].includes(kind))append(cf[2]);
+ if(["pickup","equipment","child","private","includes"].includes(kind))append(cf[1]);
+ if(result.length===1)append(cf[0]);append(t[10]);
+ return {text:result.join("\n\n"),links:[target(t[2]+" · "+title,entry.path),...(kind==="booking"||kind==="private"?[booking()]:[]),wa()],subject:entry};
+}
+async function targetedHotel(item,q,kind){
+ const payload=await fetchDoc("/data/atlantis-hotels.json","json"),h=payload.hotels.find(x=>x.id===item.id);if(!h)return null;
+ const p=h.profile||{},v=p.translations?.[lang]||(lang==="en"?p:null),result=[h.name];
+ if(h.district)result.push(h.district);
+ if(kind==="price"||kind==="booking"){result.push(t[6]);if(kind==="price"){if(any(q,diningWords))kind="dining";else if(any(q,facilityWords))kind="facilities";else if(any(q,roomWords))kind="rooms";}}
+ if(v&&kind!=="price"&&kind!=="booking"){const mapping={rooms:["rooms"],dining:["dining"],facilities:["facilities"],location:["tips"],checkin:["tips"],restrictions:["tips"],child:["facilities","rooms"]};
+ const keys=mapping[kind]||["rooms","facilities","dining","tips"];
+ let found=0;
+ for(const key of keys){let rows=(v[key]||[]).filter(r=>r.name&&r.detail);
+ if(kind==="checkin")rows=rows.filter(r=>/check|arriv|depart|anreis|abreis|incheck|entrada|salida|zameld|wymeld|prijezd|odjezd|заезд|выезд|giriş|çıkış|الوصول|المغادره|تسجيل/i.test(norm(r.name+" "+r.detail)));
+ if(kind==="location")rows=rows.filter(r=>/locat|airport|distanc|lage|flughafen|emplacement|aeroport|ubicacion|aeropuerto|posizione|aeroporto|lokalizacj|lotnisk|poloha|letist|район|аэропорт|konum|havaliman|موقع|مطار|مسافه/i.test(norm(r.name+" "+r.detail)));
+ for(const r of rows.slice(0,keys.length===1?4:keys.length===2?2:1)){result.push(clean(r.name)+": "+clean(r.detail));found++}
+ }
+ if(!found)result.push(cf[0]);
+ }else if(!v&&kind!=="price"&&kind!=="booking")result.push(cf[0]);
+ if(["child","restrictions","checkin"].includes(kind))result.push(cf[0]);
+ result.push(t[11]);return {text:[...new Set(result)].join("\n\n"),links:[target(t[2]+" · "+h.name,root+"hotels/"+h.id+".html"),...(kind==="booking"||kind==="price"?[booking()]:[]),wa()],subject:{hotel:h.id}};
+}
+const goods={
+water:"مياه|ميه|ميه معدنيه|ماء|water|wasser|eau|agua|acqua|woda|voda|вода|su",milk:"لبن|حليب|milk|milch|lait|leche|latte|mleko|mleko|молоко|sut",bread:"عيش|خبز|bread|brot|pain|pan|pane|chleb|chleb|хлеб|ekmek",rice:"رز|ارز|rice|reis|riz|arroz|riso|ryz|ryze|рис|pirinc",sugar:"سكر|sugar|zucker|sucre|azucar|zucchero|cukier|cukr|сахар|seker",egg:"بيض|بيضه|egg|eggs|eier|oeufs|huevos|uova|jajka|vejce|яйца|yumurta",tomato:"طماطم|بندوره|tomato|tomaten|tomate|pomodoro|pomidor|rajce|помидор|domates",potato:"بطاطس|بطاطا|potato|kartoffel|pomme de terre|patata|ziemniak|brambor|картофель|patates",onion:"بصل|onion|zwiebel|oignon|cebolla|cipolla|cebula|cibule|лук|sogan",banana:"موز|banana|banane|platano|banan|банан|muz",apple:"تفاح|apple|apfel|pomme|manzana|mela|jablko|яблоко|elma",mango:"مانجو|مانجا|mango|манго",chicken:"فراخ|دجاج|chicken|huhn|poulet|pollo|kurczak|kure|курица|tavuk",beef:"لحم|لحمه|beef|rindfleisch|boeuf|carne|wołowina|hovezi|говядина|dana",falafel:"طعميه|فلافل|falafel|фалафель",koshary:"كشري|koshary|koshari|кошари",shawarma:"شاورما|shawarma|schawarma|шаурма",fins:"زعانف|زعنفة|fins|flossen|palmes|aletas|pinne|pletwy|плавники|palet",mask:"ماسك غوص|ماسك سنوركل|نظاره غوص|diving mask|snorkel mask|tauchmaske|masque plongee|mascara buceo|mask sub|маска для дайвинга",sunscreen:"واقي شمس|صن بلوك|sunblock|sunscreen|sonnencreme|creme solaire|protector solar|crema solare|солнцезащитный крем|gunes kremi",taxi:"تاكسي|تكسي|taxi|такси",tourist_sim:"شريحه سياحيه|tourist sim|sim tourist|touristen sim",yogurt:"زبادي|yogurt|joghurt|yaourt|yoghurt|jogurt|йогурт|yogurt",juice:"عصير|juice|saft|jus|zumo|succo|sok|сок|meyve suyu"};
+async function itemPrices(q,bank){
+ if(!smartContains(q,"كم")&&!any(q,priceWords)&&!(bank.signals.price||"").split("|").some(x=>smartContains(q,x)))return null;
+ const choices=Object.entries(goods).map(([key,terms])=>({key,score:Math.max(0,...terms.split("|").map(x=>smartScore(q,x)))})).filter(x=>x.score).sort((a,b)=>b.score-a.score);if(!choices.length)return null;
+ const doc=await fetchDoc(root+"hurghada-price-guide.html"),els=[...doc.querySelectorAll('tr[data-key]')].filter(e=>e.getAttribute("data-key")===choices[0].key);
+ if(!els.length)return null;const out=[];for(const e of els.slice(0,4)){const name=text(e.querySelector('th[scope="row"]')),unit=text(e.querySelector(".unit")),price=text(e.querySelector(".price.original .price-value")||e.querySelector(".price.original")),when=text(e.querySelector(".source time"));
+ if(price&&price!=="—")out.push([name,unit,price,when].filter(Boolean).join(" · "))}
+ if(!out.length)return null;let row=bank.general[lang]?.prices||bank.general.en.prices;
+ return {text:out.join("\n")+"\n\n"+row.answer,links:[target(t[2],root+"hurghada-price-guide.html"),wa()]};
+}
+function generalResult(row){return {text:row.answer,links:[target(t[2],root+row.path),...(row.path==="contact.html"?[]:[wa()]),...(row.path==="contact.html"?[wa()]:[])]}}
+async function expandedAnswer(question,last){
+ let bank;try{bank=await fetchDoc("/js/atlantis-faq-bank.json","json")}catch{return null}
+ if(!bank?.entities||!bank?.general)return null;
+ const q=norm(question),g=matchBankGeneral(q,bank);if(!q)return null;
+ const locale=bank.general[lang]||bank.general.en,hr=rankedEntities(q,bank.entities.hotels,allHotelAliases),tr=rankedEntities(q,bank.entities.tours,alias);
+ const h=pickEntity(hr),trip=pickEntity(tr);
+ const transferIntent=g?.id==="transfer";
+ const compare=any(q,"فرق|الفرق|قارن|مقارنه|اختار بين|احسن من|compare|difference|versus|vs|vergleich|unterschied|difference entre|comparer|diferencia|comparar|differenza|confronta|porownaj|roznica|porovnat|rozdil|сравнить|разница|karsilastir|fark");
+ if(compare){const set=(hr.length>=2&&hr[1].score>=50)?hr.slice(0,2):tr.length>=2&&tr[1].score>=50?tr.slice(0,2):null;
+ if(set){try{const useHotels=set[0].category===undefined;const result=await Promise.all(set.map(x=>useHotels?targetedHotel(x,q,questionType(q,bank,"hotel")):targetedTour({...x,path:root+"tours/"+x.id+".html"},q,questionType(q,bank,"tour")||"price")));if(result.every(Boolean))return {text:result.map(x=>x.text).join("\n\n"),links:[...result.flatMap(x=>x.links.filter(a=>!a.url.startsWith("https://wa.me/"))),wa()]};}catch{}}
+ }
+ if(trip&&(!h||transferIntent||trip.score>h.score+10)){try{return await targetedTour({...trip,path:root+"tours/"+trip.id+".html"},q,questionType(q,bank,"tour"))}catch{return null}}
+ if(h){try{return await targetedHotel(h,q,questionType(q,bank,"hotel"))}catch{return null}}
+ // A short follow-up about price, rooms, meals, pickup etc. refers to the latest named service.
+ const kt=questionType(q,bank,"tour"),kh=questionType(q,bank,"hotel");
+ if(last&&words(q).length<=8&&!smartContains(q,"unknown")&&!smartContains(q,"غير معروف")&&!smartContains(q,"فندق")&&!smartContains(q,"hotel")&&(!g||['child','available','booking'].includes(g.id))){
+  if(last.path&&kt){try{return await targetedTour(last,q,kt)}catch{}}
+  if(last.hotel&&kh){try{return await targetedHotel({id:last.hotel},q,kh)}catch{}}
+ }
+ // Select a current, source-backed item when the customer asks for a local product price.
+ try{const localPrice=await itemPrices(q,bank);if(localPrice)return localPrice}catch{}
+ if(hr.length>=2&&hr[0].score===hr[1].score&&g?.id!=="compare"){const rows=hr.slice(0,3);return {text:locale.compare.answer,links:rows.map(x=>target(x.title,root+"hotels/"+x.id+".html"))}}
+ if(g)return generalResult(g.row);
+ if(any(q,hotelWords)){const result=generalResult(locale.hotels);if(any(q,priceWords))result.text=t[6]+"\n\n"+result.text;return result;}
+ if(any(q,priceWords))return generalResult(locale.prices);
+ return null;
+}
+
 function init(){
  const panel=document.querySelector("#atl-ai"),form=document.querySelector("#atl-ai-form"),input=document.querySelector("#atl-ai-input"),send=document.querySelector("#atl-ai-send"),log=document.querySelector("#atl-ai-log"),status=document.querySelector("#atl-ai-status"),clear=document.querySelector("#atl-ai-clear");
  if(!panel||!form||!input||!send||!log||!clear||!status||form.dataset.localGuide)return;
@@ -442,6 +579,7 @@ function init(){
  }
  const fallback=()=>({text:t[5],links:[target(t[7],root+"index.html#atl-home-services"),wa()]});
  async function answer(question){
+  const enhanced=await expandedAnswer(question,last);if(enhanced)return enhanced;
   const q=norm(question);if(!q)return fallback();
   const special=intent(q);if(special)return special;
   const hotelLikely=any(q,hotelWords)||Object.values(hotelsAlias).some(v=>any(q,v));
