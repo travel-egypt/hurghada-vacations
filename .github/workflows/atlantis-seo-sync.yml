@@ -282,6 +282,19 @@ jobs:
               if len(groups.get("index.html",{}))<2:
                   raise SystemExit("Not running: multiple localized homepages must exist.")
               paths={p:(key,l) for key,vs in groups.items() for l,p in vs.items()}
+              # Fail closed before editing HTML, sitemap or route data. This legacy
+              # generator intentionally scans only common pages, tours and the
+              # assistant; the live sitemap also contains hotels, guides and other
+              # public routes. Removing those canonical URLs is not a sync.
+              existing_sitemap=ROOT/"sitemap.xml"
+              if existing_sitemap.is_file():
+                  current=ET.parse(existing_sitemap).getroot()
+                  current_urls={node.text for node in current.findall(f".//{{{NS}}}loc") if node.text}
+                  proposed_urls={page_url(p) for p in paths}
+                  dropped=sorted(current_urls-proposed_urls)
+                  if dropped:
+                      sample="\n".join("  "+u for u in dropped[:10])
+                      raise SystemExit(f"SEO sync stopped before editing: would remove {len(dropped)} existing canonical URLs. Update and validate the generator before dispatch. Examples:\n{sample}")
               for key,variants in groups.items():
                   if key in COMMON and key not in ["price-list.html","offers.html","atlantis-companion.html"]:
                       missing=[l for l in LANGS if l not in variants]
