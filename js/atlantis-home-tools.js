@@ -181,6 +181,31 @@ html[data-atl-home-appearance="night"] #atl-home-services{--as-bg:#0c2633;--as-i
 @media(max-width:1100px){#atl-home-services .as-rail{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(135px,26vw,190px);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:inline proximity;scrollbar-width:thin}#atl-home-services .as-rail>li{scroll-snap-align:start;min-width:0}#atl-home-services .as-swipe{display:block}#atl-home-services .as-items{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){#atl-home-services .as-wrap{width:94%}#atl-home-services .as-rail{grid-auto-columns:clamp(125px,41vw,165px);gap:8px}#atl-home-services .as-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#atl-home-services .as-items>li:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 9px)/2);justify-self:center}#atl-home-services .as-panel-actions>.as-more{flex:1 1 100%}#atl-home-services .as-service-title{font-size:.82rem;min-height:3.4rem}#atl-home-services .as-item-title{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){#atl-home-services .as-service,#atl-home-services .as-item{transition:none}}
+
+/* Homepage only: existing accessible menu is collapsed on all screen sizes.
+   Retain every navigation link and the original Travel Tools disclosure. */
+html.atl-home-page .atl-shell.atl-compact-ready:not(.atl-nav-open) > :is(.atl-quick,.atl-menu){display:none!important}
+html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions > a:not(.atl-mobile-book):not(.atl-mobile-wa){display:none!important}
+@media(min-width:701px){
+ html.atl-home-page .atl-shell.atl-compact-ready{display:flex;flex-direction:column}
+ html.atl-home-page .atl-shell.atl-compact-ready .atl-brand-row{order:0}
+ html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions{order:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(94%,540px);margin-inline:auto;padding:0 0 10px}
+ html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions > :is(a,button){min-width:0;min-height:44px;border:1px solid var(--atl-border);border-radius:8px;background:var(--atl-panel2);color:var(--atl-text);font:700 13px/1.25 Manrope,Arial,sans-serif;display:flex;justify-content:center;align-items:center;text-align:center;padding:6px 10px;cursor:pointer;overflow-wrap:anywhere}
+ html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions .atl-mobile-book{background:#dfb35e;color:#092432;border-color:#dfb35e;font-weight:800}
+ html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions .atl-mobile-wa{background:#11683e;color:#fff;border-color:#68ba8c}
+ html.atl-home-page .atl-shell.atl-compact-ready .atl-quick{order:2}
+ html.atl-home-page .atl-shell.atl-compact-ready .atl-menu{order:3}
+ html.atl-home-page .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important}
+ html.atl-home-page .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu>a{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--atl-border);border-radius:8px;padding:8px}
+ html.atl-home-page .atl-shell.atl-compact-ready.atl-nav-open>.atl-quick{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+@media(max-width:700px){
+ html.atl-home-page .atl-shell.atl-compact-ready.atl-tools-ready .atl-compact-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html.atl-home-page .atl-shell.atl-compact-ready.atl-tools-ready .atl-compact-actions > :is(a,.atl-menu-toggle,.atl-plan-tools-mobile){grid-column:auto}
+}
+@media(max-width:480px){
+ html.atl-home-page .atl-shell.atl-compact-ready.atl-tools-ready .atl-compact-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 `;
   const el=(tag,cls,text)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
   const svgPaths={
