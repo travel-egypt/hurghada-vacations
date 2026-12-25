@@ -23864,25 +23864,32 @@
       "name": "Shams Prestige Abu Soma Resort",
       "area": "safaga",
       "district": "Abu Soma",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "allinclusive",
         "adult",
         "beach",
-        "pool"
+        "pool",
+        "spa",
+        "diving",
+        "watersport",
+        "seaview"
       ],
       "rooms": 67,
       "airport": 48,
       "source": "https://shamshotels.com/shams-prestige/",
       "details": {
         "official": "https://shamshotels.com/shams-prestige/",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-25",
         "beach": "private",
-        "policy": "adult",
-        "heated": true,
+        "policy": "adult18",
+        "heated": "seasonal",
         "sources": [
           "https://shamshotels.com/Shams_Prestige_Fact_Sheet.pdf",
-          "https://shamshotels.com/shams-prestige/dining/"
+          "https://shamshotels.com/shams-prestige/our-rooms/",
+          "https://shamshotels.com/shams-prestige/dining/",
+          "https://www.booking.com/hotel/eg/shams-prestige.html",
+          "https://www.tui.com/hotels/shams-prestige-abu-soma-232019/hotelinformation/"
         ],
         "meals": "all-inclusive"
       },
@@ -23890,41 +23897,57 @@
         "rooms": [
           {
             "name": "Standard Room",
-            "detail": "36 m²; partial sea view."
+            "detail": "36 m²; third row, ground floor, partial sea view; up to two adults."
           },
           {
             "name": "Superior Room",
-            "detail": "63 m² including a 27 m² terrace with a Jacuzzi."
+            "detail": "63 m² total including 27 m² terrace (36 m² interior by subtraction), Jacuzzi, sea or side-sea view; up to two adults."
           },
           {
             "name": "Superior Beachfront Room",
-            "detail": "63 m² including a 24 m² terrace with a Jacuzzi; direct sea view."
+            "detail": "63 m² total including 24 m² terrace (39 m² interior by subtraction), direct sea view, king bed and Jacuzzi; renovated June 2024, up to two adults."
           }
         ],
         "facilities": [
           {
-            "name": "Private beach and outdoor pool",
-            "detail": "The hotel lists a private beach and a heated outdoor pool."
+            "name": "Beach and pool",
+            "detail": "Private sandy beach and heated outdoor infinity pool. Confirm seasonal heating and operating conditions."
           },
           {
-            "name": "Spa",
-            "detail": "Treatments are available at extra cost."
+            "name": "Spa and relaxation",
+            "detail": "Spa treatments for an additional fee. Ramps are listed, but accessible-room information conflicts; confirm specific accessibility needs."
+          },
+          {
+            "name": "Diving and sport",
+            "detail": "Diving, snorkelling and water sports are offered; some sports, fitness and entertainment facilities are at neighboring Shams properties. Confirm access and extra charges."
           }
         ],
         "dining": [
           {
-            "name": "Oasis",
-            "detail": "Main restaurant with terrace."
+            "name": "Oasis Restaurant & Terrace",
+            "detail": "Breakfast, lunch and dinner; buffet and à la carte dining. Special diets on request, subject to confirmation."
           },
           {
-            "name": "Horizon",
-            "detail": "Rooftop lounge. The hotel also lists a poolside bar."
+            "name": "Horizon and Poolside bar",
+            "detail": "Rooftop lounge with sea views and poolside drinks; hours may change."
+          },
+          {
+            "name": "All-inclusive terms",
+            "detail": "The hotel fact sheet lists meals, snacks, selected alcoholic and non-alcoholic drinks and à la carte dining. Confirm the specific booked plan and voucher; no blanket nationality-based rule is verified."
           }
         ],
         "tips": [
           {
-            "name": "Adults only",
-            "detail": "The factsheet lists a maximum of two adults per room for the three categories above."
+            "name": "Adults-only policy",
+            "detail": "Current operator lists minimum age 18, maximum two adults per room. Confirm actual booking conditions."
+          },
+          {
+            "name": "Arrival and departure",
+            "detail": "48 km from Hurghada Airport, approximately 45 minutes by car; check-in 14:00, checkout noon. Early arrival/late departure and meal access subject to availability and possible fees."
+          },
+          {
+            "name": "Room amenities",
+            "detail": "Terrace, individual A/C, Wi-Fi, minibar with water, safe, walk-in shower and coffee station are listed. Exact amenities depend on category."
           }
         ],
         "translations": {
@@ -23932,41 +23955,521 @@
             "rooms": [
               {
                 "name": "غرفة ستاندرد",
-                "detail": "٣٦ م²؛ إطلالة جزئية على البحر."
+                "detail": "٣٦ م²؛ في الصف الثالث بالطابق الأرضي مع إطلالة جزئية على البحر، بحد أقصى شخصان بالغان."
               },
               {
                 "name": "غرفة سوبيريور",
-                "detail": "٦٣ م² تشمل تراس ٢٧ م² بجاكوزي."
+                "detail": "٦٣ م² إجماليًا تشمل تراس ٢٧ م² (٣٦ م² داخلية بالحساب)، جاكوزي وإطلالة بحرية أو جانبية؛ بحد أقصى شخصان بالغان."
               },
               {
-                "name": "سوبيريور على الشاطئ",
-                "detail": "٦٣ م² تشمل تراس ٢٤ م² بجاكوزي، وإطلالة مباشرة على البحر."
+                "name": "غرفة سوبيريور على الشاطئ",
+                "detail": "٦٣ م² إجماليًا تشمل تراس ٢٤ م² (٣٩ م² داخلية بالحساب)، إطلالة بحر مباشرة وسرير كينغ وجاكوزي؛ تجديد يونيو ٢٠٢٤، بحد أقصى شخصان بالغان."
               }
             ],
             "facilities": [
               {
-                "name": "شاطئ خاص ومسبح خارجي",
-                "detail": "الفندق يذكر شاطئًا خاصًا ومسبحًا خارجيًا مدفّأً."
+                "name": "الشاطئ والمسبح",
+                "detail": "شاطئ رملي خاص ومسبح إنفينيتي خارجي مدفأ. تحقق من تشغيل التدفئة موسميًا."
               },
               {
-                "name": "السبا",
-                "detail": "العلاجات بتكلفة إضافية."
+                "name": "السبا والاسترخاء",
+                "detail": "علاجات السبا برسوم إضافية. توجد منحدرات، لكن معلومات الغرف المهيأة للإتاحة متضاربة؛ تحقق من احتياجاتك المحددة."
+              },
+              {
+                "name": "الغوص والرياضة",
+                "detail": "تتوفر أنشطة الغوص والسنوركل والرياضات المائية؛ بعض مرافق الرياضة واللياقة والترفيه في فنادق شمس المجاورة. تحقق من إمكانية الدخول والرسوم."
               }
             ],
             "dining": [
               {
-                "name": "أواسيس",
-                "detail": "المطعم الرئيسي وبه تراس."
+                "name": "مطعم أواسيس والتراس",
+                "detail": "الإفطار والغداء والعشاء، بنظام البوفيه وقائمة الطعام. خيارات غذائية خاصة عند الطلب وبعد التأكيد."
               },
               {
-                "name": "هورايزن",
-                "detail": "لاونج على السطح، ويوجد أيضًا بار بجوار المسبح."
+                "name": "هورايزن وبار المسبح",
+                "detail": "لاونج على السطح بإطلالة بحرية ومشروبات بجوار المسبح؛ المواعيد قد تتغير."
+              },
+              {
+                "name": "شروط الإقامة الشاملة",
+                "detail": "يذكر ملف الفندق الوجبات والوجبات الخفيفة ومشروبات كحولية وغير كحولية مختارة وقائمة الطعام ضمن النظام الشامل. تحقق من الباقة وقسيمة الحجز؛ لم تثبت قاعدة موحدة حسب الجنسية."
               }
             ],
             "tips": [
               {
                 "name": "للبالغين فقط",
-                "detail": "حسب الفاكت شيت، الحد الأقصى شخصان بالغان لكل غرفة من الأنواع المذكورة."
+                "detail": "يذكر المشغل الحالي حدًا أدنى ١٨ عامًا، وبحد أقصى شخصان بالغان بكل غرفة. تحقق من شروط الحجز."
+              },
+              {
+                "name": "الوصول والمغادرة",
+                "detail": "٤٨ كم من مطار الغردقة، نحو ٤٥ دقيقة بالسيارة؛ الوصول ١٤:٠٠ والمغادرة ظهرًا. الوصول المبكر والمغادرة المتأخرة والوجبات حسب التوافر وقد تكون برسوم."
+              },
+              {
+                "name": "تجهيزات الغرف",
+                "detail": "تراس وتكييف بتحكم فردي وواي فاي وميني بار به مياه وخزنة ودش ومحطة للقهوة. تختلف التفاصيل حسب الفئة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Standardzimmer",
+                "detail": "36 m²; dritte Reihe, Erdgeschoss, teilweiser Meerblick; bis zwei Erwachsene."
+              },
+              {
+                "name": "Superior-Zimmer",
+                "detail": "63 m² gesamt inklusive 27 m² Terrasse (rechnerisch 36 m² innen), Whirlpool, Meer- oder seitlicher Meerblick; bis zwei Erwachsene."
+              },
+              {
+                "name": "Superior-Beachfront-Zimmer",
+                "detail": "63 m² gesamt inklusive 24 m² Terrasse (rechnerisch 39 m² innen), direkter Meerblick, Kingsize-Bett und Whirlpool; Renovierung Juni 2024, bis zwei Erwachsene."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pool",
+                "detail": "Privater Sandstrand und beheizbarer Infinity-Außenpool. Saisonale Beheizung und Betrieb bestätigen."
+              },
+              {
+                "name": "Spa und Entspannung",
+                "detail": "Spa-Anwendungen gegen Gebühr. Rampen sind angegeben, barrierefreie Zimmer widersprüchlich; konkrete Bedürfnisse vorab klären."
+              },
+              {
+                "name": "Tauchen und Sport",
+                "detail": "Tauchen, Schnorcheln und Wassersport; manche Sport-, Fitness- und Unterhaltungsangebote befinden sich in benachbarten Shams-Hotels. Zugang und Kosten bestätigen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Oasis Restaurant & Terrasse",
+                "detail": "Frühstück, Mittag- und Abendessen; Buffet und à la carte. Sonderkost auf Anfrage und Bestätigung."
+              },
+              {
+                "name": "Horizon und Poolbar",
+                "detail": "Dachlounge mit Meerblick und Getränke am Pool; Zeiten können sich ändern."
+              },
+              {
+                "name": "All-inclusive-Leistungen",
+                "detail": "Laut Hotelfaktenblatt Mahlzeiten, Snacks, ausgewählte alkoholische und alkoholfreie Getränke sowie À-la-carte-Angebote. Gebuchten Tarif und Voucher prüfen; keine pauschale Nationalitätsregel bestätigt."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Nur Erwachsene",
+                "detail": "Der aktuelle Veranstalter nennt Mindestalter 18, maximal zwei Erwachsene pro Zimmer. Buchungsbedingungen bestätigen."
+              },
+              {
+                "name": "An- und Abreise",
+                "detail": "48 km vom Flughafen Hurghada, etwa 45 Autominuten; Check-in 14 Uhr, Check-out 12 Uhr. Frühanreise, Spätabreise und Verpflegungszugang nach Verfügbarkeit, ggf. gegen Gebühr."
+              },
+              {
+                "name": "Zimmerausstattung",
+                "detail": "Terrasse, individuell regelbare Klimaanlage, WLAN, Minibar mit Wasser, Safe, begehbare Dusche und Kaffeestation. Ausstattung je nach Kategorie."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambre Standard",
+                "detail": "36 m² ; troisième rangée, rez-de-chaussée, vue mer partielle ; deux adultes maximum."
+              },
+              {
+                "name": "Chambre Superior",
+                "detail": "63 m² au total dont terrasse de 27 m² (36 m² intérieurs par soustraction), jacuzzi et vue mer directe ou latérale ; deux adultes maximum."
+              },
+              {
+                "name": "Chambre Superior Front de mer",
+                "detail": "63 m² au total dont terrasse de 24 m² (39 m² intérieurs par soustraction), vue mer directe, lit king-size et jacuzzi ; rénovée en juin 2024, deux adultes maximum."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscine",
+                "detail": "Plage privée de sable et piscine à débordement extérieure chauffée. Vérifier le chauffage saisonnier et les conditions."
+              },
+              {
+                "name": "Spa et détente",
+                "detail": "Soins du spa payants. Des rampes sont mentionnées, mais les indications sur les chambres accessibles divergent ; confirmer les besoins spécifiques."
+              },
+              {
+                "name": "Plongée et sport",
+                "detail": "Plongée, snorkeling et sports nautiques ; certains équipements sportifs, de fitness et d'animation sont dans les établissements Shams voisins. Confirmer accès et frais."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurant Oasis et terrasse",
+                "detail": "Petit-déjeuner, déjeuner et dîner ; buffet et à la carte. Régimes particuliers sur demande et confirmation."
+              },
+              {
+                "name": "Horizon et bar de piscine",
+                "detail": "Salon sur le toit avec vue mer et boissons au bord de la piscine ; horaires susceptibles de changer."
+              },
+              {
+                "name": "Formules tout compris",
+                "detail": "Selon la fiche officielle, repas, en-cas, sélection de boissons alcoolisées et non alcoolisées et service à la carte. Vérifier le tarif et le bon ; aucune règle générale selon la nationalité n'est confirmée."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Réservé aux adultes",
+                "detail": "L'opérateur actuel indique un âge minimum de 18 ans et deux adultes maximum par chambre. Confirmer les conditions."
+              },
+              {
+                "name": "Arrivée et départ",
+                "detail": "À 48 km de l'aéroport d'Hurghada, environ 45 minutes en voiture ; arrivée 14 h, départ midi. Arrivée anticipée, départ tardif et repas selon disponibilité et éventuels suppléments."
+              },
+              {
+                "name": "Équipement de chambre",
+                "detail": "Terrasse, climatisation individuelle, Wi-Fi, minibar avec eau, coffre, douche à l'italienne et cafetière ; équipement selon catégorie."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitación Estándar",
+                "detail": "36 m²; tercera fila, planta baja, vistas parciales al mar; hasta dos adultos."
+              },
+              {
+                "name": "Habitación Superior",
+                "detail": "63 m² totales, terraza de 27 m² (36 m² interiores por diferencia), jacuzzi y vistas directas o laterales al mar; hasta dos adultos."
+              },
+              {
+                "name": "Habitación Superior Frente al Mar",
+                "detail": "63 m² totales, terraza de 24 m² (39 m² interiores por diferencia), vistas directas al mar, cama king y jacuzzi; renovada en junio de 2024, hasta dos adultos."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscina",
+                "detail": "Playa privada de arena y piscina infinita exterior climatizada. Confirmar calefacción estacional y condiciones."
+              },
+              {
+                "name": "Spa y relax",
+                "detail": "Tratamientos de spa con suplemento. Se indican rampas pero la información sobre habitaciones accesibles discrepa; confirmar necesidades."
+              },
+              {
+                "name": "Buceo y deporte",
+                "detail": "Buceo, snorkel y deportes acuáticos; algunas instalaciones deportivas, de fitness y entretenimiento están en hoteles Shams vecinos. Confirmar acceso y coste."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurante Oasis y terraza",
+                "detail": "Desayuno, almuerzo y cena; bufé y a la carta. Dietas especiales bajo petición y confirmación."
+              },
+              {
+                "name": "Horizon y bar de piscina",
+                "detail": "Salón en azotea con vistas al mar y bebidas junto a la piscina; horarios variables."
+              },
+              {
+                "name": "Todo incluido",
+                "detail": "La ficha oficial incluye comidas, aperitivos, determinadas bebidas alcohólicas y no alcohólicas y servicio a la carta. Confirmar tarifa y bono; no hay regla general por nacionalidad verificada."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Solo adultos",
+                "detail": "El operador actual indica mínimo 18 años y dos adultos por habitación. Confirmar condiciones."
+              },
+              {
+                "name": "Llegada y salida",
+                "detail": "48 km del aeropuerto de Hurghada, unos 45 minutos en coche; entrada a las 14:00 y salida al mediodía. Entrada temprana, salida tardía y acceso a comidas sujetos a disponibilidad y posibles cargos."
+              },
+              {
+                "name": "Equipamiento de habitación",
+                "detail": "Terraza, aire acondicionado individual, Wi-Fi, minibar con agua, caja fuerte, ducha a ras y estación de café; según categoría."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camera Standard",
+                "detail": "36 m²; terza fila, piano terra, vista mare parziale; massimo due adulti."
+              },
+              {
+                "name": "Camera Superior",
+                "detail": "63 m² totali, di cui terrazza 27 m² (36 m² interni per differenza), jacuzzi e vista mare o laterale; massimo due adulti."
+              },
+              {
+                "name": "Camera Superior Fronte Mare",
+                "detail": "63 m² totali, di cui terrazza 24 m² (39 m² interni per differenza), vista mare diretta, letto king-size e jacuzzi; rinnovata a giugno 2024, massimo due adulti."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscina",
+                "detail": "Spiaggia privata di sabbia e piscina a sfioro esterna riscaldata. Verificare il riscaldamento stagionale e le condizioni."
+              },
+              {
+                "name": "Spa e relax",
+                "detail": "Trattamenti spa a pagamento. Sono indicate rampe, ma le informazioni sulle camere accessibili sono discordanti; confermare esigenze specifiche."
+              },
+              {
+                "name": "Immersioni e sport",
+                "detail": "Immersioni, snorkeling e sport acquatici; alcuni servizi sportivi, fitness e di intrattenimento negli hotel Shams vicini. Verificare accesso e costi."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorante Oasis e terrazza",
+                "detail": "Colazione, pranzo e cena; buffet e à la carte. Diete particolari su richiesta e conferma."
+              },
+              {
+                "name": "Horizon e bar piscina",
+                "detail": "Lounge sul tetto con vista mare e bevande a bordo piscina; gli orari possono variare."
+              },
+              {
+                "name": "Formule all inclusive",
+                "detail": "La scheda ufficiale include pasti, snack, alcune bevande alcoliche e analcoliche e servizio à la carte. Verificare tariffa e voucher; nessuna regola generale per nazionalità confermata."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Solo adulti",
+                "detail": "L'operatore attuale indica minimo 18 anni e due adulti per camera. Confermare condizioni."
+              },
+              {
+                "name": "Arrivo e partenza",
+                "detail": "48 km dall'aeroporto di Hurghada, circa 45 minuti in auto; check-in alle 14, check-out a mezzogiorno. Arrivo anticipato, partenza tardiva e pasti soggetti a disponibilità ed eventuali costi."
+              },
+              {
+                "name": "Dotazioni delle camere",
+                "detail": "Terrazza, climatizzazione individuale, Wi-Fi, minibar con acqua, cassaforte, doccia a filo pavimento e angolo caffè; secondo categoria."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokój Standard",
+                "detail": "36 m²; trzeci rząd, parter, częściowy widok na morze; maks. dwoje dorosłych."
+              },
+              {
+                "name": "Pokój Superior",
+                "detail": "63 m² łącznie z tarasem 27 m² (36 m² wewnątrz), jacuzzi i widok na morze lub boczny; maks. dwoje dorosłych."
+              },
+              {
+                "name": "Pokój Superior Beachfront",
+                "detail": "63 m² łącznie z tarasem 24 m² (39 m² wewnątrz), bezpośredni widok na morze, łóżko king-size i jacuzzi; odnowiony w czerwcu 2024, maks. dwoje dorosłych."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i basen",
+                "detail": "Prywatna piaszczysta plaża i podgrzewany odkryty basen typu infinity. Potwierdzić sezonowe ogrzewanie i warunki."
+              },
+              {
+                "name": "Spa i relaks",
+                "detail": "Zabiegi spa za opłatą. Wskazano podjazdy, lecz informacje o pokojach dostępnych są sprzeczne; potwierdzić potrzeby."
+              },
+              {
+                "name": "Nurkowanie i sport",
+                "detail": "Nurkowanie, snorkeling i sporty wodne; niektóre obiekty sportowe, fitness i rozrywka w sąsiednich hotelach Shams. Sprawdzić dostęp i opłaty."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracja Oasis i taras",
+                "detail": "Śniadanie, lunch i kolacja; bufet i à la carte. Diety specjalne na życzenie i po potwierdzeniu."
+              },
+              {
+                "name": "Horizon i bar przy basenie",
+                "detail": "Salon na dachu z widokiem na morze i napoje przy basenie; godziny mogą się zmienić."
+              },
+              {
+                "name": "Pakiet all inclusive",
+                "detail": "Według karty hotelu obejmuje posiłki, przekąski, wybrane napoje alkoholowe i bezalkoholowe oraz dania à la carte. Sprawdzić taryfę i voucher; brak potwierdzonej ogólnej reguły narodowościowej."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Tylko dla dorosłych",
+                "detail": "Aktualny organizator podaje wiek minimum 18 lat, maks. dwoje dorosłych w pokoju. Potwierdzić warunki."
+              },
+              {
+                "name": "Przyjazd i wyjazd",
+                "detail": "48 km od lotniska w Hurghadzie, około 45 minut jazdy; zameldowanie 14:00, wymeldowanie w południe. Wcześniejsze przyjazdy, późne wyjazdy i posiłki zależne od dostępności i ewentualnych opłat."
+              },
+              {
+                "name": "Wyposażenie pokoju",
+                "detail": "Taras, indywidualna klimatyzacja, Wi-Fi, minibar z wodą, sejf, prysznic i zestaw do kawy; zgodnie z kategorią."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoj Standard",
+                "detail": "36 m²; třetí řada, přízemí, částečný výhled na moře; nejvýše dva dospělí."
+              },
+              {
+                "name": "Pokoj Superior",
+                "detail": "63 m² celkem včetně terasy 27 m² (36 m² uvnitř výpočtem), vířivka a výhled na moře nebo boční výhled; nejvýše dva dospělí."
+              },
+              {
+                "name": "Pokoj Superior Beachfront",
+                "detail": "63 m² celkem včetně terasy 24 m² (39 m² uvnitř výpočtem), přímý výhled na moře, postel king-size a vířivka; renovován v červnu 2024, nejvýše dva dospělí."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazén",
+                "detail": "Soukromá písečná pláž a vyhřívaný venkovní infinity bazén. Ověřit sezónní vyhřívání a podmínky."
+              },
+              {
+                "name": "Spa a relaxace",
+                "detail": "Spa procedury za poplatek. Uvádějí se rampy, ale informace o bezbariérových pokojích se rozcházejí; ověřit konkrétní potřeby."
+              },
+              {
+                "name": "Potápění a sport",
+                "detail": "Potápění, šnorchlování a vodní sporty; některé sportovní, fitness a zábavní služby v sousedních hotelech Shams. Ověřit přístup a cenu."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace Oasis a terasa",
+                "detail": "Snídaně, obědy a večeře; bufet a à la carte. Speciální strava na vyžádání a po potvrzení."
+              },
+              {
+                "name": "Horizon a bar u bazénu",
+                "detail": "Střešní salonek s výhledem na moře a nápoje u bazénu; provozní doba se může měnit."
+              },
+              {
+                "name": "Tarify all inclusive",
+                "detail": "Podle hotelového listu jídla, občerstvení, vybrané alkoholické a nealkoholické nápoje a à la carte. Ověřit tarif a voucher; obecné pravidlo podle národnosti nebylo potvrzeno."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pouze pro dospělé",
+                "detail": "Aktuální cestovní kancelář uvádí minimum 18 let a nejvýše dva dospělé na pokoj. Potvrdit podmínky."
+              },
+              {
+                "name": "Příjezd a odjezd",
+                "detail": "48 km od letiště Hurghada, asi 45 minut jízdy; check-in 14:00, check-out v poledne. Časný příjezd, pozdní odjezd a strava podle dostupnosti a případných poplatků."
+              },
+              {
+                "name": "Vybavení pokoje",
+                "detail": "Terasa, individuální klimatizace, Wi-Fi, minibar s vodou, trezor, sprcha a kávový koutek; podle kategorie."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номер Standard",
+                "detail": "36 м²; третий ряд, первый этаж, частичный вид на море; не более двух взрослых."
+              },
+              {
+                "name": "Номер Superior",
+                "detail": "63 м² всего, включая террасу 27 м² (36 м² внутри по расчёту), джакузи и вид на море или боковой; не более двух взрослых."
+              },
+              {
+                "name": "Номер Superior Beachfront",
+                "detail": "63 м² всего, включая террасу 24 м² (39 м² внутри по расчёту), прямой вид на море, кровать king-size и джакузи; обновлён в июне 2024 года, не более двух взрослых."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейн",
+                "detail": "Собственный песчаный пляж и подогреваемый открытый бассейн infinity. Уточните сезонный подогрев и условия."
+              },
+              {
+                "name": "Спа и отдых",
+                "detail": "Спа-процедуры платные. Указаны пандусы, но сведения о доступных номерах расходятся; уточните необходимые условия."
+              },
+              {
+                "name": "Дайвинг и спорт",
+                "detail": "Дайвинг, сноркелинг и водные виды спорта; некоторые спортивные, фитнес- и развлекательные услуги находятся в соседних отелях Shams. Уточняйте доступ и стоимость."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ресторан Oasis и терраса",
+                "detail": "Завтрак, обед и ужин; шведский стол и à la carte. Особые диеты по запросу и подтверждению."
+              },
+              {
+                "name": "Horizon и бар у бассейна",
+                "detail": "Лаунж на крыше с видом на море и напитки у бассейна; часы работы могут меняться."
+              },
+              {
+                "name": "Тарифы «всё включено»",
+                "detail": "По официальной памятке отеля включены питание, закуски, отдельные алкогольные и безалкогольные напитки, à la carte. Уточните тариф и ваучер; общее правило по национальности не подтверждено."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Только для взрослых",
+                "detail": "Текущий туроператор указывает минимальный возраст 18 лет и до двух взрослых в номере. Уточните условия."
+              },
+              {
+                "name": "Заезд и выезд",
+                "detail": "48 км от аэропорта Хургады, около 45 минут на машине; заезд с 14:00, выезд в полдень. Ранний заезд, поздний выезд и питание зависят от наличия и возможной доплаты."
+              },
+              {
+                "name": "Оснащение номера",
+                "detail": "Терраса, индивидуальный кондиционер, Wi-Fi, мини-бар с водой, сейф, душевая и кофейный уголок; в зависимости от категории."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Standart oda",
+                "detail": "36 m²; üçüncü sıra, zemin kat, kısmi deniz manzarası; en fazla iki yetişkin."
+              },
+              {
+                "name": "Superior oda",
+                "detail": "27 m² teras dahil 63 m² toplam (hesapla 36 m² iç alan), jakuzi ve deniz veya yandan deniz manzarası; en fazla iki yetişkin."
+              },
+              {
+                "name": "Superior Beachfront oda",
+                "detail": "24 m² teras dahil 63 m² toplam (hesapla 39 m² iç alan), doğrudan deniz manzarası, king yatak ve jakuzi; Haziran 2024'te yenilendi, en fazla iki yetişkin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuz",
+                "detail": "Özel kumlu plaj ve ısıtmalı açık sonsuzluk havuzu. Sezonluk ısıtma ve koşulları doğrulayın."
+              },
+              {
+                "name": "Spa ve dinlenme",
+                "detail": "Spa uygulamaları ek ücretlidir. Rampalar belirtilir fakat erişilebilir oda bilgisi çelişkilidir; ihtiyaçlarınızı doğrulayın."
+              },
+              {
+                "name": "Dalış ve spor",
+                "detail": "Dalış, şnorkel ve su sporları; bazı spor, fitness ve eğlence olanakları komşu Shams otellerindedir. Erişim ve ücretleri doğrulayın."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Oasis restoran ve teras",
+                "detail": "Kahvaltı, öğle ve akşam yemeği; açık büfe ve à la carte. Özel beslenme talepleri onaya tabidir."
+              },
+              {
+                "name": "Horizon ve havuz barı",
+                "detail": "Deniz manzaralı çatı salonu ve havuz kenarında içecekler; saatler değişebilir."
+              },
+              {
+                "name": "Her şey dahil koşulları",
+                "detail": "Otelin bilgi formunda yemekler, atıştırmalıklar, seçili alkollü ve alkolsüz içecekler ve à la carte yer alır. Tarife ve rezervasyon belgesini doğrulayın; milliyete dayalı genel kural teyit edilmemiştir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Yalnızca yetişkinler",
+                "detail": "Güncel tur operatörü minimum 18 yaş ve oda başına en fazla iki yetişkin belirtir. Rezervasyon koşullarını doğrulayın."
+              },
+              {
+                "name": "Giriş ve çıkış",
+                "detail": "Hurghada Havalimanı'na 48 km, yaklaşık 45 dakika araçla; giriş 14:00, çıkış öğlen. Erken giriş, geç çıkış ve yemek erişimi müsaitliğe ve olası ek ücrete bağlıdır."
+              },
+              {
+                "name": "Oda olanakları",
+                "detail": "Teras, kişisel klima, Wi-Fi, su içeren minibar, kasa, duş ve kahve alanı; kategoriye göre değişir."
               }
             ]
           }
@@ -23993,7 +24496,1039 @@
             "ar": "بوفيه فطار في مطعم Terrace"
           }
         }
-      }
+      },
+      "photos": [
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-overview.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – resort pool and landscaped grounds",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-012-sandy-beach-and-sun-shelters.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Shams Prestige Abu Soma Resort – sandy beach and sun shelters",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-039-garden-and-beachfront-view.webp",
+          "width": 1440,
+          "height": 961,
+          "alt": "Shams Prestige Abu Soma Resort – garden and beachfront view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-007-outdoor-pool-and-loungers.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – outdoor pool and loungers",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-107-superior-beachfront-room-bed-and-beachfron.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room bed and beachfront window",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-106-superior-beachfront-room-wide-interior.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room wide interior",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-084-superior-beachfront-room-terrace-with-jacu.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room terrace with Jacuzzi",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-095-superior-beachfront-room-terrace-seating-a.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room terrace seating and Jacuzzi",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-067-superior-room-king-bed-and-sitting-area.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room king bed and sitting area",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-069-superior-room-twin-beds.webp",
+          "width": 1440,
+          "height": 961,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room twin beds",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-115-standard-room-twin-beds-and-interior.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Standard Room twin beds and interior",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-116-standard-room-bathroom-vanity-and-shower.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Standard Room bathroom vanity and shower",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-138-oasis-terrace-dining-and-sea-view.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis terrace dining and sea view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-154-horizon-rooftop-lounge-sea-view.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Horizon rooftop lounge sea view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-045-lobby-seating-and-windows.webp",
+          "width": 1440,
+          "height": 961,
+          "alt": "Shams Prestige Abu Soma Resort – lobby seating and windows",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-002-resort-exterior-and-entrance.webp",
+          "width": 1440,
+          "height": 961,
+          "alt": "Shams Prestige Abu Soma Resort – resort exterior and entrance",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-125-poolside-bar.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Poolside bar",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-019-beach-cabanas.webp",
+          "width": 1280,
+          "height": 853,
+          "alt": "Shams Prestige Abu Soma Resort – beach cabanas",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-034-beach-umbrellas-and-loungers.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – beach umbrellas and loungers",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-001-resort-entrance.webp",
+          "width": 1440,
+          "height": 953,
+          "alt": "Shams Prestige Abu Soma Resort – resort entrance",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-003-pool-and-palm-lined-loungers.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – pool and palm-lined loungers",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-005-infinity-pool-loungers-at-sunset.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – infinity pool loungers at sunset",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-009-infinity-pool-water-and-coastal-view.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – infinity pool water and coastal view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-011-pool-and-loungers-looking-toward-the-sea.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – pool and loungers looking toward the sea",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-016-seaside-dining-presentation.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – seaside dining presentation",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-017-drinks-and-food-by-the-sea.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – drinks and food by the sea",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-018-outdoor-dining-presentation.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – outdoor dining presentation",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-020-poolside-drink-and-food-presentation.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – poolside drink and food presentation",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-022-garden-pathway.webp",
+          "width": 680,
+          "height": 510,
+          "alt": "Shams Prestige Abu Soma Resort – garden pathway",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-023-beach-cabanas-at-dusk.webp",
+          "width": 680,
+          "height": 510,
+          "alt": "Shams Prestige Abu Soma Resort – beach cabanas at dusk",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-024-landscaped-gardens.webp",
+          "width": 680,
+          "height": 510,
+          "alt": "Shams Prestige Abu Soma Resort – landscaped gardens",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-025-beach-swing-bed.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – beach swing bed",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-026-private-dining-setup-at-the-beach.webp",
+          "width": 1440,
+          "height": 810,
+          "alt": "Shams Prestige Abu Soma Resort – private dining setup at the beach",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-033-pathway-beside-guest-rooms.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – pathway beside guest rooms",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-035-guest-room-buildings-and-sea-view.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – guest room buildings and sea view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-036-beach-dining-setup-after-sunset.webp",
+          "width": 1440,
+          "height": 961,
+          "alt": "Shams Prestige Abu Soma Resort – beach dining setup after sunset",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-037-beach-dining-table-at-twilight.webp",
+          "width": 1440,
+          "height": 961,
+          "alt": "Shams Prestige Abu Soma Resort – beach dining table at twilight",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-038-landscaped-resort-garden.webp",
+          "width": 1440,
+          "height": 961,
+          "alt": "Shams Prestige Abu Soma Resort – landscaped resort garden",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-046-superior-room-bath-towels.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room bath towels",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-047-superior-room-bathroom-vanity.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room bathroom vanity",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-048-superior-room-toiletries.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room toiletries",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-049-superior-room-wardrobe-and-beach-bag.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room wardrobe and beach bag",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-050-superior-room-bathrobe.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room bathrobe",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-051-superior-room-tv-and-minibar.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room TV and minibar",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-053-superior-room-king-bed.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room king bed",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-054-superior-room-walk-in-shower.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room walk-in shower",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-055-superior-room-interior-and-bathroom-entran.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room interior and bathroom entrance",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-056-superior-room-interior-and-king-bed.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room interior and king bed",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-057-superior-room-garden-terrace.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room garden terrace",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-058-superior-room-terrace-seating.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room terrace seating",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-060-superior-room-dressing-table.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room dressing table",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-061-superior-room-interior-and-vanity.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room interior and vanity",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-062-superior-room-terrace.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room terrace",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-063-superior-room-jacuzzi-presentation.webp",
+          "width": 720,
+          "height": 663,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room Jacuzzi presentation",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-064-superior-room-outdoor-jacuzzi-and-garden.webp",
+          "width": 960,
+          "height": 955,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room outdoor Jacuzzi and garden",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-068-superior-room-jacuzzi-with-sea-view.webp",
+          "width": 1440,
+          "height": 961,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room Jacuzzi with sea view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-070-superior-room-vanity-and-bathroom-partitio.webp",
+          "width": 1440,
+          "height": 961,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room vanity and bathroom partitions",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-071-superior-room-shaded-terrace-and-outlook.webp",
+          "width": 717,
+          "height": 477,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room shaded terrace and outlook",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-072-superior-room-shower.webp",
+          "width": 958,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room shower",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-073-superior-room-terrace-with-sea-view.webp",
+          "width": 1440,
+          "height": 958,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Room terrace with sea view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-086-superior-beachfront-room-drinkware.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room drinkware",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-087-superior-beachfront-room-storage-and-safe.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room storage and safe",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-088-superior-beachfront-room-wardrobe-and-bath.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room wardrobe and bathrobe",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-090-superior-beachfront-room-tv-and-interior.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room TV and interior",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-091-superior-beachfront-room-seating-area.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room seating area",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-092-superior-beachfront-room-view-of-sea-and-l.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room view of sea and lawn",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-093-superior-beachfront-room-exterior-view.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room exterior view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-094-superior-beachfront-room-shaded-terrace-an.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room shaded terrace and beach outlook",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-096-superior-beachfront-room-jacuzzi.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room Jacuzzi",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-098-superior-beachfront-room-bathroom-sink.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room bathroom sink",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-099-superior-beachfront-room-walk-in-shower.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room walk-in shower",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-100-superior-beachfront-room-bathroom-vanity-a.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room bathroom vanity and outlook",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-101-superior-beachfront-room-coffee-station.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room coffee station",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-102-superior-beachfront-room-wardrobe-and-safe.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room wardrobe and safe",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-103-superior-beachfront-room-sitting-area.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room sitting area",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-104-superior-beachfront-room-interior-and-sea-.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room interior and sea view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-105-superior-beachfront-room-bed-and-seating.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room bed and seating",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-108-superior-beachfront-room-bathroom-vanity.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room bathroom vanity",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-110-superior-beachfront-room-shower.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room shower",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-111-superior-beachfront-room-outdoor-seating.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room outdoor seating",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-112-superior-beachfront-room-coffee-station-an.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room coffee station and entry",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-113-superior-beachfront-room-bathroom-and-show.webp",
+          "width": 847,
+          "height": 1280,
+          "alt": "Shams Prestige Abu Soma Resort – Superior Beachfront Room bathroom and shower",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-114-standard-room-tv-and-twin-beds.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Standard Room TV and twin beds",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-117-standard-room-walk-in-shower.webp",
+          "width": 960,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Standard Room walk-in shower",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-118-standard-room-bathroom-with-vanity.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Standard Room bathroom with vanity",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-119-standard-room-twin-bed-and-dressing-area.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Standard Room twin bed and dressing area",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-120-standard-room-interior.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Standard Room interior",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-123-standard-room-beach-bag.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Standard Room beach bag",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-128-oasis-outdoor-dining-table-with-pool-and-s.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis outdoor dining table with pool and sea view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-135-oasis-shaded-outdoor-dining-terrace.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis shaded outdoor dining terrace",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-137-oasis-indoor-dining-tables.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis indoor dining tables",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-140-oasis-indoor-table-setting.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis indoor table setting",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-142-oasis-outdoor-dining-tables.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis outdoor dining tables",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-144-oasis-indoor-dining-room-with-terrace-outl.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis indoor dining room with terrace outlook",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-145-oasis-dining-room-seating.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis dining room seating",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-146-oasis-poolside-meal-presentation.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis poolside meal presentation",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-147-oasis-buffet-area.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis buffet area",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-148-oasis-hot-food-stations.webp",
+          "width": 1440,
+          "height": 960,
+          "alt": "Shams Prestige Abu Soma Resort – Oasis hot food stations",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-149-horizon-lounge-seating.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Horizon lounge seating",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-150-horizon-lounge-panoramic-outlook.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Horizon lounge panoramic outlook",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-151-horizon-lounge-chairs.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Horizon lounge chairs",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-152-horizon-lounge-chess-table.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Horizon lounge chess table",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        },
+        {
+          "path": "/assets/images/hotels/shams-prestige-abu-soma-official-153-horizon-dining-table-with-exterior-view.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Shams Prestige Abu Soma Resort – Horizon dining table with exterior view",
+          "author": "Shams Prestige Abu Soma / Shams Hotels & Resorts",
+          "source": "https://shamshotels.com/shams-prestige/",
+          "license": "Official hotel photo, used with permission",
+          "hotelId": "shams-prestige-abu-soma"
+        }
+      ]
     },
     {
       "id": "shams-safaga",
