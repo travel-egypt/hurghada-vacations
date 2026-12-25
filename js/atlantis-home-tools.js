@@ -434,7 +434,8 @@ const allHotelAliases={...hotelsAlias,...moreHotelAliases};
 const noName=new Set("hotel hotels resort spa beach aqua park waterpark club royal hurghada makadi bay soma el gouna sahl hasheesh egypt red sea by and the in of hotelu resortu отель отели отеля фندق الفندق منتجع الغردقه مكادي خليج باي".split(" "));
 const words=s=>norm(s).split(" ").filter(Boolean);
 function arabicStem(s){return s.replace(/^(?:وال|بال|فال|كال|لل|ال)(?=[\u0600-\u06ff]{3,})/u,"");}
-function smartContains(q,term){const w=words(term);if(!w.length)return false;const a=words(q);if(matches(q,term))return true;const b=a.map(arabicStem),c=w.map(arabicStem);return b.some((_,i)=>c.every((v,k)=>b[i+k]===v))}
+function smartContains(q,term){const w=words(term);if(!w.length)return false;const a=words(q);if(matches(q,term))return true;const b=a.map(arabicStem),c=w.map(arabicStem);return b.some((_,i)=>c.every((v,k)=>b[i+k]===v||(/^[وف][\u0600-\u06ff]{3,}$/u.test(b[i+k]||"")&&b[i+k].slice(1)===v)))}
+const hasSmart=(q,terms)=>terms.split("|").some(term=>smartContains(q,term));
 function smartScore(q,term){const w=words(term);if(!w.length)return 0;if(smartContains(q,term))return 12+w.join("").length+w.length*5;return 0}
 function matchBankGeneral(q,bank){
  let best=null;const locale=bank.general[lang]||bank.general.en;
@@ -470,7 +471,7 @@ function questionType(q,bank,kind){
  for(const id of priority){const max=Math.max(0,...(bank.signals[id]||'').split('|').map(x=>smartScore(q,x)));if(max)matchesList.push({id,max});}
  // Explicit rate questions outrank generic words in the property/activity name.
  if(matchesList.some(x=>x.id==='price'))return 'price';
- if(kind==="hotel"){if(matchesList.some(x=>x.id==='checkin'))return 'checkin';if(matchesList.some(x=>x.id==='dining')&&any(q,diningWords))return 'dining'}
+ if(kind==="hotel"){if(matchesList.some(x=>x.id==='checkin'))return 'checkin';if(matchesList.some(x=>x.id==='dining')&&hasSmart(q,diningWords))return 'dining'}
  return matchesList.sort((a,b)=>b.max-a.max||priority.indexOf(a.id)-priority.indexOf(b.id))[0]?.id||null;
 }
 const confirmFacts={
@@ -507,7 +508,7 @@ async function targetedHotel(item,q,kind){
  const payload=await fetchDoc("/data/atlantis-hotels.json","json"),h=payload.hotels.find(x=>x.id===item.id);if(!h)return null;
  const p=h.profile||{},v=p.translations?.[lang]||(lang==="en"?p:null),result=[h.name];
  if(h.district)result.push(h.district);
- if(kind==="price"||kind==="booking"){result.push(t[6]);if(kind==="price"){if(any(q,diningWords))kind="dining";else if(any(q,facilityWords))kind="facilities";else if(any(q,roomWords))kind="rooms";}}
+ if(kind==="price"||kind==="booking"){result.push(t[6]);if(kind==="price"){if(hasSmart(q,diningWords+"|الكحول|كحوليه|المشروبات"))kind="dining";else if(hasSmart(q,facilityWords))kind="facilities";else if(hasSmart(q,roomWords))kind="rooms";}}
  if(v&&kind!=="price"&&kind!=="booking"){const mapping={rooms:["rooms"],dining:["dining"],facilities:["facilities"],location:["tips"],checkin:["tips"],restrictions:["tips"],child:["facilities","rooms"]};
  const keys=mapping[kind]||["rooms","facilities","dining","tips"];
  let found=0;
