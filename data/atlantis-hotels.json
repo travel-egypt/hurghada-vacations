@@ -28506,16 +28506,21 @@
         "pool",
         "spa"
       ],
-      "rooms": 0,
-      "airport": 0,
+      "rooms": 400,
+      "airport": 10,
       "source": "https://hrewards.com/en/steigenberger-aldau-beach-hotel-hurghada",
       "details": {
         "official": "https://hrewards.com/en/steigenberger-aldau-beach-hotel-hurghada",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-25",
         "policy": "family",
         "sources": [
+          "https://hrewards.com/en/steigenberger-aldau-beach-hotel-hurghada",
+          "https://hrewards.com/en/steigenberger-aldau-beach-hotel-hurghada/restaurant-bar",
+          "https://hrewards.com/en/steigenberger-aldau-beach-hotel-hurghada/wellness-spa",
           "https://www.booking.com/hotel/eg/steigenberger-al-dau-beach.html"
-        ]
+        ],
+        "beach": "sandy-private",
+        "heated": true
       },
       "photos": [
         {
@@ -28532,56 +28537,542 @@
       "profile": {
         "rooms": [
           {
-            "name": "Superior suite",
-            "detail": "Sea-view and garden/pool-view categories."
+            "name": "Standard, Superior and Elite suites",
+            "detail": "50 m² categories in the supplied hotel facts; views and bedding vary by category. The public hotel page describes the property as all-suite."
           },
           {
-            "name": "Family or junior suite",
-            "detail": "King bed listed in these categories."
+            "name": "Family and Family Elite suites",
+            "detail": "55 m², extra sleeping space; views and occupancy depend on the selected suite."
           },
           {
-            "name": "Deluxe or Signature suite",
-            "detail": "Separate suite options, with sofa bed listed."
-          },
-          {
-            "name": "Presidential suite",
-            "detail": "Private pool listed."
-          },
-          {
-            "name": "The View suite",
-            "detail": "Adults-only suite category."
+            "name": "Junior and Deluxe suites",
+            "detail": "Junior 74 m²; Deluxe 142 m² with separate living room. Other specialty suites are offered; confirm exact measurements, view, bed setup and guest age rules."
           }
         ],
-        "facilities": [],
-        "dining": [],
-        "tips": [],
+        "facilities": [
+          {
+            "name": "Beach and pools",
+            "detail": "Private sandy beachfront, a lazy river and a heated outdoor saltwater pool. Jacuzzi Island and fitness area have a minimum age of 16 in the October 2026 plan."
+          },
+          {
+            "name": "Spa and activities",
+            "detail": "Pure Spa, gym, 9-hole par-3 golf course, Ilios Dive & Aqua Centre and kids' club; lessons, treatments and equipment may require booking or payment."
+          },
+          {
+            "name": "Sister-hotel aqua park",
+            "detail": "The October 2026 standard plan includes daytime access at Steigenberger Aqua Magic, with designated food and local drinks; confirm access hours and inclusions for your rate."
+          }
+        ],
+        "dining": [
+          {
+            "name": "Dining",
+            "detail": "Tamarind buffet, Bwala pool restaurant, Tanga beach restaurant, Alex Beach Club and S-Square Asian venues. Prior reservations, availability and age rules apply at selected venues."
+          },
+          {
+            "name": "Standard Luxury All Inclusive",
+            "detail": "October 2026 plan lists meals and selected local beverages including local beer, house wine and spirits, plus daily minibar refill with local beverages. Specialty visits are limited by the plan; imported alcoholic drinks, fresh juice, room service and certain activities cost extra."
+          },
+          {
+            "name": "Ultra All Inclusive",
+            "detail": "The separately supplied August 2025 plan lists upgraded drinks, butler service, extended à la carte access and selected extra services. Confirm its current availability, restrictions and exact inclusions."
+          }
+        ],
+        "tips": [
+          {
+            "name": "Booking details",
+            "detail": "Confirm children's ages, suite occupancy, adult-only facilities and reservations with the actual rate. No assumption about nationality, free child stays or unrestricted alcohol."
+          },
+          {
+            "name": "Distances and accessibility",
+            "detail": "The fact sheet lists 10 km to Hurghada airport. Adapted suites and beach ramps are listed; request precise accessibility arrangements before booking."
+          }
+        ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "جناح سوبيريور",
-                "detail": "فئات بإطلالة بحرية أو على الحديقة أو المسبح."
+                "name": "أجنحة ستاندرد وسوبيريور وإيليت",
+                "detail": "فئات ٥٠ م² حسب النشرة الرسمية؛ تختلف الإطلالة ونوع السرير حسب الفئة. يصف الموقع الرسمي الفندق بأنه يضم أجنحة فقط."
               },
               {
-                "name": "جناح عائلي أو جونيور",
-                "detail": "تذكر الصفحة سرير كينج في هاتين الفئتين."
+                "name": "الأجنحة العائلية والعائلية إيليت",
+                "detail": "٥٥ م² مع مساحة نوم إضافية؛ الإطلالة والإشغال حسب الجناح المختار."
               },
               {
-                "name": "جناح ديلوكس أو سيجنتشر",
-                "detail": "فئتان منفصلتان؛ وتذكر الصفحة أريكة سرير."
-              },
-              {
-                "name": "جناح رئاسي",
-                "detail": "مسبح خاص."
-              },
-              {
-                "name": "جناح ذا فيو",
-                "detail": "فئة أجنحة للبالغين فقط."
+                "name": "جناح جونيور وديلوكس",
+                "detail": "جونيور ٧٤ م²؛ ديلوكس ١٤٢ م² وغرفة معيشة منفصلة. توجد أجنحة خاصة أخرى؛ تأكد من المساحة والإطلالة والأسرّة والسن المسموح."
               }
             ],
-            "facilities": [],
-            "dining": [],
-            "tips": []
+            "facilities": [
+              {
+                "name": "الشاطئ والمسابح",
+                "detail": "شاطئ رملي خاص ونهر صناعي هادئ ومسبح خارجي مدفّأ بمياه مالحة. جزيرة الجاكوزي وصالة الرياضة من سن ١٦ عامًا وفق نظام أكتوبر ٢٠٢٦."
+              },
+              {
+                "name": "السبا والأنشطة",
+                "detail": "بيور سبا وصالة رياضية وملعب جولف ٩ حفر بار ٣ ومركز إيليوس للغوص والأنشطة المائية ونادي أطفال. قد تحتاج الأنشطة والمعدات والعلاجات إلى حجز أو رسوم."
+              },
+              {
+                "name": "الأكوا بارك بالفندق الشقيق",
+                "detail": "يشمل النظام القياسي لأكتوبر ٢٠٢٦ دخول أكوا بارك شتايجنبرجر أكوا ماجيك نهارًا، مع أطعمة ومشروبات محلية محددة. تأكد من المواعيد والمشمول حسب سعر حجزك."
+              }
+            ],
+            "dining": [
+              {
+                "name": "المطاعم",
+                "detail": "بوفيه تاماريند ومطعم بوالا عند المسبح وتانجا على الشاطئ وأليكس بيتش كلوب ومطاعم إس سكوير الآسيوية. بعض الأماكن تستلزم الحجز ولها قيود عمرية وتوافر."
+              },
+              {
+                "name": "لاكشري أول إنكلوسيف القياسي",
+                "detail": "يذكر نظام أكتوبر ٢٠٢٦ وجبات ومشروبات محلية محددة تشمل البيرة المحلية ونبيذ المنزل وبعض المشروبات الروحية، وإعادة تعبئة الميني بار يوميًا بمشروبات محلية. زيارات المطاعم الخاصة محدودة حسب النظام؛ المشروبات الكحولية المستوردة والعصير الطازج وخدمة الغرف وبعض الأنشطة برسوم."
+              },
+              {
+                "name": "ألترا أول إنكلوسيف",
+                "detail": "نظام منفصل من أغسطس ٢٠٢٥ يذكر مشروبات مطوّرة وخدمة مساعد شخصي ومرونة أكبر في مطاعم القائمة وخدمات إضافية محددة. تأكد من توافره وشروطه والمشمول الحالي."
+              }
+            ],
+            "tips": [
+              {
+                "name": "قبل الحجز",
+                "detail": "تأكد من أعمار الأطفال وإشغال الجناح والمرافق للبالغين فقط والحجوزات حسب السعر الفعلي. لا تفترض قواعد حسب الجنسية أو إقامة مجانية للأطفال أو مشروبات كحولية بلا قيود."
+              },
+              {
+                "name": "المسافة وإتاحة الوصول",
+                "detail": "تذكر النشرة الرسمية مسافة ١٠ كم من مطار الغردقة. توجد أجنحة مهيأة ومنحدرات للشاطئ؛ اطلب تأكيد ترتيبات الوصول المناسبة قبل الحجز."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Standard-, Superior- und Elite-Suiten",
+                "detail": "Kategorien mit 50 m² laut Hotelunterlagen; Aussicht und Betten je nach Kategorie. Die Hotelwebsite beschreibt ein reines Suitenhotel."
+              },
+              {
+                "name": "Familien- und Family-Elite-Suiten",
+                "detail": "55 m² mit zusätzlichem Schlafplatz; Aussicht und Belegung je nach Suite."
+              },
+              {
+                "name": "Junior- und Deluxe-Suiten",
+                "detail": "Junior 74 m²; Deluxe 142 m² mit separatem Wohnzimmer. Weitere Spezial-Suiten verfügbar; genaue Größe, Betten, Aussicht und Altersregeln bestätigen lassen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Privater Sandstrand, Lazy River und beheizter Salzwasser-Außenpool. Jacuzzi Island und Fitnessbereich laut Tarifunterlagen Oktober 2026 ab 16 Jahren."
+              },
+              {
+                "name": "Spa und Aktivitäten",
+                "detail": "Pure Spa, Fitnessraum, 9-Loch-Par-3-Golfplatz, Ilios Dive & Aqua Centre und Kinderclub; Kurse, Anwendungen und Ausrüstung können kostenpflichtig sein oder Reservierung erfordern."
+              },
+              {
+                "name": "Aquapark im Schwesterhotel",
+                "detail": "Der Standardtarif Oktober 2026 nennt tagsüber Zugang zum Steigenberger Aqua Magic mit ausgewählten Speisen und lokalen Getränken. Zeiten und Leistungen je nach Tarif prüfen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants",
+                "detail": "Tamarind-Buffet, Bwala am Pool, Tanga am Strand, Alex Beach Club und die asiatischen S-Square-Restaurants. Teilweise sind Reservierung, Verfügbarkeit und Altersregeln zu beachten."
+              },
+              {
+                "name": "Luxury All Inclusive Standard",
+                "detail": "Unterlagen Oktober 2026 nennen Mahlzeiten, ausgewählte lokale Getränke einschließlich Bier, Hauswein und Spirituosen sowie tägliche Minibar-Auffüllung mit lokalen Getränken. À-la-carte-Besuche sind begrenzt; importierter Alkohol, frischer Saft, Zimmerservice und manche Aktivitäten kosten extra."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Das separate Dokument August 2025 nennt erweiterte Getränke, Butler-Service, mehr À-la-carte-Leistungen und ausgewählte Extras. Aktuelle Verfügbarkeit, Beschränkungen und Leistungen bestätigen lassen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Buchungshinweise",
+                "detail": "Alter von Kindern, Belegung, Erwachsenenbereiche und Reservierungen für den konkreten Tarif prüfen. Keine Annahmen zu Nationalität, kostenlosem Aufenthalt von Kindern oder uneingeschränktem Alkohol."
+              },
+              {
+                "name": "Entfernung und Barrierefreiheit",
+                "detail": "Laut Hotelfakten 10 km zum Flughafen Hurghada. Barrierearme Suiten und Strandrampen werden genannt; genaue Anforderungen vor Buchung klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Suites Standard, Supérieure et Elite",
+                "detail": "Catégories de 50 m² selon la fiche de l'hôtel ; vue et couchage selon la catégorie. Le site officiel décrit un hôtel composé de suites."
+              },
+              {
+                "name": "Suites Family et Family Elite",
+                "detail": "55 m² avec espace de couchage supplémentaire ; vue et capacité selon la suite."
+              },
+              {
+                "name": "Suites Junior et Deluxe",
+                "detail": "Junior 74 m² ; Deluxe 142 m² avec salon séparé. Autres suites spéciales ; confirmer taille, couchage, vue et règles d'âge."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Plage privée de sable, rivière lente et piscine extérieure d'eau salée chauffée. Jacuzzi Island et salle de sport à partir de 16 ans selon le document d'octobre 2026."
+              },
+              {
+                "name": "Spa et activités",
+                "detail": "Pure Spa, salle de sport, golf 9 trous par 3, Ilios Dive & Aqua Centre et club enfants ; cours, soins et matériel peuvent être payants ou nécessiter une réservation."
+              },
+              {
+                "name": "Parc aquatique de l'hôtel voisin",
+                "detail": "La formule standard d'octobre 2026 prévoit l'accès en journée à Steigenberger Aqua Magic avec certains repas et boissons locales. Confirmer horaires et prestations selon la réservation."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants",
+                "detail": "Buffet Tamarind, Bwala près de la piscine, Tanga sur la plage, Alex Beach Club et restaurants asiatiques S-Square. Réservations, disponibilité et conditions d'âge selon les lieux."
+              },
+              {
+                "name": "Luxury All Inclusive standard",
+                "detail": "La formule d'octobre 2026 indique repas et boissons locales sélectionnées, dont bière, vin maison et spiritueux, ainsi qu'un réassort quotidien du minibar en boissons locales. Visites des restaurants de spécialités limitées ; alcool importé, jus frais, service en chambre et certaines activités sont payants."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Le document distinct d'août 2025 indique boissons améliorées, majordome, prestations à la carte étendues et extras sélectionnés. Confirmer la disponibilité et les conditions actuelles."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Réservation",
+                "detail": "Confirmer âge des enfants, capacité de la suite, espaces réservés aux adultes et réservations selon le tarif. Ne pas présumer de règles de nationalité, de gratuité enfant ou d'alcool sans restriction."
+              },
+              {
+                "name": "Distance et accessibilité",
+                "detail": "La fiche indique 10 km jusqu'à l'aéroport d'Hurghada. Suites adaptées et rampes d'accès à la plage sont mentionnées ; faire confirmer les aménagements nécessaires."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Suites Standard, Superior y Elite",
+                "detail": "Categorías de 50 m² según la ficha facilitada; vistas y camas según categoría. La web oficial describe un hotel compuesto por suites."
+              },
+              {
+                "name": "Suites Family y Family Elite",
+                "detail": "55 m² con espacio adicional para dormir; vistas y ocupación según suite."
+              },
+              {
+                "name": "Suites Junior y Deluxe",
+                "detail": "Junior 74 m²; Deluxe 142 m² con salón separado. Hay otras suites especiales; confirma dimensiones, camas, vistas y edad permitida."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Playa privada de arena, río lento y piscina exterior de agua salada climatizada. Jacuzzi Island y gimnasio desde 16 años según el documento de octubre de 2026."
+              },
+              {
+                "name": "Spa y actividades",
+                "detail": "Pure Spa, gimnasio, golf de 9 hoyos par 3, Ilios Dive & Aqua Centre y club infantil; clases, tratamientos y equipos pueden requerir reserva o pago."
+              },
+              {
+                "name": "Parque acuático del hotel hermano",
+                "detail": "El plan estándar de octubre de 2026 incluye acceso diurno a Steigenberger Aqua Magic con determinadas comidas y bebidas locales. Confirma horario y prestaciones según tu tarifa."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes",
+                "detail": "Bufé Tamarind, Bwala junto a la piscina, Tanga en la playa, Alex Beach Club y establecimientos asiáticos S-Square. Algunos requieren reserva y están sujetos a disponibilidad y restricciones de edad."
+              },
+              {
+                "name": "Luxury All Inclusive estándar",
+                "detail": "El plan de octubre de 2026 enumera comidas y bebidas locales seleccionadas, incluidas cerveza, vino de la casa y licores, y reposición diaria del minibar con bebidas locales. Visitas a restaurantes especiales limitadas; alcohol importado, zumos frescos, servicio de habitaciones y ciertas actividades tienen suplemento."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "El documento separado de agosto de 2025 enumera bebidas mejoradas, mayordomo, mayor acceso a la carta y extras seleccionados. Confirma disponibilidad y condiciones vigentes."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Confirma edades de los niños, ocupación, zonas solo adultos y reservas según la tarifa. No presupongas reglas por nacionalidad, estancia infantil gratis ni alcohol sin restricciones."
+              },
+              {
+                "name": "Distancia y accesibilidad",
+                "detail": "La ficha indica 10 km al aeropuerto de Hurghada. Se mencionan suites adaptadas y rampas a la playa; confirma las necesidades específicas antes de reservar."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Suite Standard, Superior ed Elite",
+                "detail": "Categorie da 50 m² secondo la scheda dell'hotel; vista e letti variano. Il sito ufficiale descrive una struttura composta da suite."
+              },
+              {
+                "name": "Suite Family e Family Elite",
+                "detail": "55 m² con spazio notte supplementare; vista e occupazione secondo la suite."
+              },
+              {
+                "name": "Junior e Deluxe Suite",
+                "detail": "Junior 74 m²; Deluxe 142 m² con soggiorno separato. Altre suite speciali disponibili; confermare metratura, letti, vista e limiti d'età."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Spiaggia privata di sabbia, lazy river e piscina esterna riscaldata con acqua salata. Jacuzzi Island e palestra dai 16 anni secondo il documento di ottobre 2026."
+              },
+              {
+                "name": "Spa e attività",
+                "detail": "Pure Spa, palestra, campo da golf 9 buche par 3, Ilios Dive & Aqua Centre e miniclub; lezioni, trattamenti e attrezzature possono richiedere prenotazione o pagamento."
+              },
+              {
+                "name": "Aquapark dell'hotel gemello",
+                "detail": "Il piano standard di ottobre 2026 comprende l'accesso diurno allo Steigenberger Aqua Magic con alcuni pasti e bevande locali. Verificare orari e inclusioni."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti",
+                "detail": "Buffet Tamarind, Bwala a bordo piscina, Tanga sulla spiaggia, Alex Beach Club e ristoranti asiatici S-Square. Alcuni richiedono prenotazione e prevedono disponibilità e limiti d'età."
+              },
+              {
+                "name": "Luxury All Inclusive standard",
+                "detail": "Il piano di ottobre 2026 indica pasti e bevande locali selezionate, tra cui birra, vino della casa e liquori, e rifornimento quotidiano del minibar con bevande locali. Visite ai ristoranti di specialità limitate; alcolici importati, succhi freschi, servizio in camera e alcune attività a pagamento."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Il documento separato di agosto 2025 indica bevande di categoria superiore, maggiordomo, servizio à la carte esteso ed extra selezionati. Verificare disponibilità e condizioni attuali."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Confermare età dei bambini, occupazione, aree per soli adulti e prenotazioni secondo tariffa. Non presumere regole di nazionalità, soggiorno gratuito dei bambini o alcol illimitato."
+              },
+              {
+                "name": "Distanza e accessibilità",
+                "detail": "La scheda indica 10 km dall'aeroporto di Hurghada. Sono indicate suite accessibili e rampe per la spiaggia; confermare esigenze specifiche prima della prenotazione."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Apartamenty Standard, Superior i Elite",
+                "detail": "Kategorie po 50 m² według karty hotelu; widok i łóżka zależą od kategorii. Oficjalna strona opisuje hotel jako obiekt apartamentowy."
+              },
+              {
+                "name": "Apartamenty Family i Family Elite",
+                "detail": "55 m² z dodatkową przestrzenią do spania; widok i obłożenie zależą od apartamentu."
+              },
+              {
+                "name": "Apartamenty Junior i Deluxe",
+                "detail": "Junior 74 m²; Deluxe 142 m² z osobnym salonem. Dostępne też specjalne apartamenty; potwierdź powierzchnię, łóżka, widok i zasady wieku."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Prywatna piaszczysta plaża, leniwa rzeka i podgrzewany zewnętrzny basen ze słoną wodą. Jacuzzi Island i siłownia od 16 lat według dokumentu z października 2026."
+              },
+              {
+                "name": "Spa i aktywności",
+                "detail": "Pure Spa, siłownia, 9-dołkowe pole golfowe par 3, Ilios Dive & Aqua Centre i klub dziecięcy; zajęcia, zabiegi i sprzęt mogą wymagać rezerwacji lub opłat."
+              },
+              {
+                "name": "Aquapark hotelu siostrzanego",
+                "detail": "Standardowy pakiet z października 2026 wymienia dzienny dostęp do Steigenberger Aqua Magic z wybranymi posiłkami i lokalnymi napojami. Potwierdź godziny i świadczenia."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje",
+                "detail": "Bufet Tamarind, Bwala przy basenie, Tanga na plaży, Alex Beach Club i azjatyckie S-Square. W niektórych obowiązuje rezerwacja, dostępność i ograniczenia wiekowe."
+              },
+              {
+                "name": "Standardowy Luxury All Inclusive",
+                "detail": "Pakiet październik 2026 wymienia posiłki i wybrane lokalne napoje, m.in. piwo, wino domowe i mocne alkohole, oraz codzienne uzupełnianie minibaru lokalnymi napojami. Ograniczone wizyty w restauracjach specjalistycznych; alkohol importowany, świeże soki, room service i część zajęć za dopłatą."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Osobny dokument sierpień 2025 podaje lepszy wybór napojów, osobistego lokaja, rozszerzoną ofertę à la carte i wybrane dodatki. Potwierdź aktualną dostępność i warunki."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Potwierdź wiek dzieci, obłożenie apartamentu, strefy dorosłych i rezerwacje zgodnie z taryfą. Nie zakładaj zasad narodowościowych, darmowego pobytu dzieci ani alkoholu bez ograniczeń."
+              },
+              {
+                "name": "Odległość i dostępność",
+                "detail": "Karta hotelu podaje 10 km do lotniska Hurghada. Wymienia apartamenty przystosowane i rampy na plażę; dokładne potrzeby potwierdź przed rezerwacją."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Apartmá Standard, Superior a Elite",
+                "detail": "Kategorie 50 m² podle karty hotelu; výhled a postele podle kategorie. Oficiální web popisuje hotel složený z apartmá."
+              },
+              {
+                "name": "Apartmá Family a Family Elite",
+                "detail": "55 m² s prostorem pro přistýlku; výhled a obsazení podle apartmá."
+              },
+              {
+                "name": "Apartmá Junior a Deluxe",
+                "detail": "Junior 74 m²; Deluxe 142 m² s odděleným obývacím pokojem. Další speciální apartmá; ověřte rozměry, lůžka, výhled a věk hostů."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Soukromá písečná pláž, líná řeka a vyhřívaný venkovní bazén se slanou vodou. Jacuzzi Island a fitness od 16 let dle dokumentu z října 2026."
+              },
+              {
+                "name": "Spa a aktivity",
+                "detail": "Pure Spa, posilovna, 9jamkové golfové hřiště par 3, Ilios Dive & Aqua Centre a dětský klub; lekce, procedury a vybavení mohou vyžadovat rezervaci či poplatek."
+              },
+              {
+                "name": "Aquapark sesterského hotelu",
+                "detail": "Standardní program z října 2026 uvádí denní vstup do Steigenberger Aqua Magic s vybraným jídlem a místními nápoji. Ověřte dobu a rozsah dle tarifu."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace",
+                "detail": "Bufet Tamarind, Bwala u bazénu, Tanga na pláži, Alex Beach Club a asijské restaurace S-Square. Některé vyžadují rezervaci a podléhají dostupnosti a věkovým pravidlům."
+              },
+              {
+                "name": "Standardní Luxury All Inclusive",
+                "detail": "Program z října 2026 uvádí jídla a vybrané místní nápoje včetně piva, domácího vína a destilátů a denní doplnění minibaru místními nápoji. Omezené návštěvy specializovaných restaurací; dovážené alkoholické nápoje, čerstvé džusy, pokojová služba a některé aktivity za příplatek."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Samostatný dokument ze srpna 2025 uvádí širší nabídku nápojů, komorníka, rozšířené stravování à la carte a vybrané doplňky. Ověřte aktuální podmínky a dostupnost."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Ověřte věk dětí, obsazení, prostory pouze pro dospělé i rezervace podle tarifu. Nepředpokládejte pravidla národnosti, bezplatný pobyt dětí nebo neomezené alkoholické nápoje."
+              },
+              {
+                "name": "Vzdálenost a přístupnost",
+                "detail": "Karta uvádí 10 km na letiště Hurghada. Uvádí přizpůsobená apartmá a rampy na pláž; konkrétní požadavky potvrďte před rezervací."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Люксы Standard, Superior и Elite",
+                "detail": "Категории 50 м² по данным отеля; вид и кровати зависят от категории. Официальный сайт описывает отель как состоящий из люксов."
+              },
+              {
+                "name": "Люксы Family и Family Elite",
+                "detail": "55 м² с дополнительным спальным местом; вид и размещение зависят от люкса."
+              },
+              {
+                "name": "Люксы Junior и Deluxe",
+                "detail": "Junior 74 м²; Deluxe 142 м² с отдельной гостиной. Есть другие специальные люксы; уточните площадь, кровати, вид и возрастные правила."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Частный песчаный пляж, ленивая река и открытый бассейн с подогревом и солёной водой. Jacuzzi Island и фитнес-зона с 16 лет по документу октября 2026 года."
+              },
+              {
+                "name": "Спа и активный отдых",
+                "detail": "Pure Spa, тренажёрный зал, поле для гольфа par 3 на 9 лунок, Ilios Dive & Aqua Centre и детский клуб; занятия, процедуры и оборудование могут требовать бронирования или доплаты."
+              },
+              {
+                "name": "Аквапарк соседнего отеля",
+                "detail": "Стандартный пакет октября 2026 включает дневной доступ в Steigenberger Aqua Magic с отдельными блюдами и местными напитками. Уточните часы и состав пакета."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны",
+                "detail": "Шведский стол Tamarind, Bwala у бассейна, Tanga на пляже, Alex Beach Club и азиатские рестораны S-Square. В отдельных заведениях действуют предварительная запись, наличие мест и возрастные правила."
+              },
+              {
+                "name": "Стандартный Luxury All Inclusive",
+                "detail": "Пакет октября 2026 включает питание и отдельные местные напитки, в том числе пиво, домашнее вино и крепкие напитки, а также ежедневное пополнение мини-бара местными напитками. Посещения специализированных ресторанов ограничены; импортный алкоголь, свежие соки, обслуживание номера и некоторые занятия оплачиваются отдельно."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Отдельный документ августа 2025 перечисляет улучшенный выбор напитков, дворецкого, расширенное меню à la carte и отдельные дополнительные услуги. Уточните актуальные условия и наличие."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Уточните возраст детей, размещение, зоны для взрослых и бронирование по конкретному тарифу. Не предполагайте правила по гражданству, бесплатное проживание детей или алкоголь без ограничений."
+              },
+              {
+                "name": "Расстояние и доступность",
+                "detail": "По данным отеля 10 км до аэропорта Хургады. Указаны адаптированные люксы и пандусы к пляжу; заранее подтвердите конкретные требования."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Standard, Superior ve Elite süitler",
+                "detail": "Otel bilgi föyünde 50 m² kategoriler; manzara ve yataklar kategoriye bağlı. Resmî site otelin süitlerden oluştuğunu belirtiyor."
+              },
+              {
+                "name": "Family ve Family Elite süitler",
+                "detail": "55 m²; ek uyku alanı. Manzara ve kapasite seçilen süite göre değişir."
+              },
+              {
+                "name": "Junior ve Deluxe süitler",
+                "detail": "Junior 74 m²; Deluxe 142 m² ve ayrı oturma odası. Başka özel süitler mevcut; kesin alanı, yatakları, manzarayı ve yaş kurallarını teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Özel kum plajı, tembel nehir ve ısıtmalı açık tuzlu su havuzu. Ekim 2026 belgesinde Jacuzzi Island ve fitness alanı 16 yaş ve üzeri."
+              },
+              {
+                "name": "Spa ve etkinlikler",
+                "detail": "Pure Spa, spor salonu, 9 delikli par 3 golf sahası, Ilios Dive & Aqua Centre ve çocuk kulübü; dersler, bakımlar ve ekipman rezervasyon veya ücret gerektirebilir."
+              },
+              {
+                "name": "Kardeş otelin su parkı",
+                "detail": "Ekim 2026 standart paketi, Steigenberger Aqua Magic'e gündüz girişini ve belirli yemekler ile yerel içecekleri listeliyor. Saatleri ve kapsama dâhil hizmetleri teyit edin."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar",
+                "detail": "Tamarind açık büfesi, havuz başı Bwala, plajdaki Tanga, Alex Beach Club ve Asya restoranları S-Square. Bazı mekânlar rezervasyon, müsaitlik ve yaş kurallarına tabidir."
+              },
+              {
+                "name": "Standart Luxury All Inclusive",
+                "detail": "Ekim 2026 paketi yemekler ve bira, ev şarabı ve seçili sert içkiler dâhil yerel içecekler ile minibarın yerel içeceklerle günlük dolumunu listeliyor. Özel restoran ziyaretleri sınırlı; ithal alkol, taze meyve suyu, oda servisi ve bazı etkinlikler ücretli."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Ağustos 2025 tarihli ayrı belge gelişmiş içecek seçenekleri, kişisel uşak, geniş à la carte hizmeti ve seçili ekstralar listeliyor. Mevcut koşulları ve müsaitliği teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyondan önce",
+                "detail": "Çocuk yaşını, oda kapasitesini, yalnızca yetişkin alanlarını ve rezervasyonları tarifeye göre teyit edin. Milliyet kuralları, ücretsiz çocuk konaklaması veya sınırsız alkol varsaymayın."
+              },
+              {
+                "name": "Mesafe ve erişilebilirlik",
+                "detail": "Bilgi föyünde Hurghada Havalimanı'na 10 km belirtilir. Erişilebilir süitler ve plaj rampaları listelenir; gereksinimleri rezervasyondan önce teyit edin."
+              }
+            ]
           }
         }
       },
@@ -28613,7 +29104,7 @@
       "name": "Steigenberger Aqua Magic",
       "area": "hurghada",
       "district": "El Mamsha / Village Road",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "beachaccess",
         "diving",
@@ -28623,54 +29114,559 @@
         "waterpark"
       ],
       "rooms": 703,
-      "airport": 0,
+      "airport": 10,
       "source": "https://hrewards.com/en/steigenberger-aqua-magic-hurghada",
       "details": {
         "official": "https://hrewards.com/en/steigenberger-aqua-magic-hurghada",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-25",
         "beach": "private-access",
         "policy": "family",
         "sources": [
+          "https://hrewards.com/en/steigenberger-aqua-magic-hurghada",
+          "https://hrewards.com/en/steigenberger-aqua-magic-hurghada/restaurant-bar",
+          "https://hrewards.com/en/steigenberger-aqua-magic-hurghada/wellness-spa",
           "https://www.booking.com/hotel/eg/steigenberger-aqua-magic.html"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "Standard room without balcony",
-            "detail": "Two singles or a queen bed."
+            "name": "Standard room",
+            "detail": "24 m² in the supplied flyer and fact sheet; queen bed or two singles, front window. Confirm balcony and view when booking."
           },
           {
-            "name": "Superior or deluxe room",
-            "detail": "King or twin beds."
+            "name": "Superior and Deluxe rooms",
+            "detail": "Superior 34 m²; Deluxe 45 m². Bedding and views vary by booked category."
           },
           {
-            "name": "Junior family, family or Aqua suite",
-            "detail": "King bed and two sofa beds listed."
+            "name": "Family suites",
+            "detail": "Family Suite 55 m², Family Junior Suite 68 m² and Aqua Suite 70 m² in the hotel fact sheet. Confirm exact arrangement and occupancy."
           }
         ],
-        "facilities": [],
-        "dining": [],
-        "tips": [],
+        "facilities": [
+          {
+            "name": "Water park and pools",
+            "detail": "Aqua park with slides, Aqua Play children's water area, lazy river and pool landscape. The hotel lists winter heating for a children's pool; confirm which pools are heated and opening dates."
+          },
+          {
+            "name": "Beach access",
+            "detail": "Access to the private sandy beach at the sister Steigenberger ALDAU Beach, across the promenade; the fact sheet places it about 400 m away."
+          },
+          {
+            "name": "Families and activities",
+            "detail": "Kids' club for ages 4–12 in the October 2026 plan, playground and entertainment. Rooftop relaxation pool and bar are adults-only. Planet Spa, Ilios Dive & Aqua Centre and golf; some services require booking or extra payment."
+          }
+        ],
+        "dining": [
+          {
+            "name": "Magic restaurants",
+            "detail": "Magic Flavors main buffet, beachside Magic Blue, Italian Magic Palappa, Magic Orient and Magic Sky rooftop restaurant. Magic Souk offers takeaway snacks and drinks."
+          },
+          {
+            "name": "Magic All Inclusive",
+            "detail": "The October 2026 plan lists designated meals, snacks, selected local drinks including beer, house wine and spirits, and daily soft-drink minibar refill. Select à la carte dinners require reservations and a minimum stay; confirm exact current allowance."
+          },
+          {
+            "name": "Extra charges",
+            "detail": "The supplied plan excludes imported alcoholic drinks, fresh juices, room service, spa treatments, and most diving/water sports. Certain introductory activities are listed under conditions; ask before booking."
+          }
+        ],
+        "tips": [
+          {
+            "name": "Booking details",
+            "detail": "Confirm children's ages, room occupancy, height/age rules for water slides, adult-only spaces and restaurant availability. Do not assume nationality-based restrictions or free child rates."
+          },
+          {
+            "name": "Location",
+            "detail": "The hotel fact sheet lists 10 km to Hurghada airport; actual transfer time varies. Check seasonal hours, beach access and exact rate inclusions."
+          }
+        ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرفة قياسية دون شرفة",
-                "detail": "سريران منفردان أو سرير كوين."
+                "name": "غرفة ستاندرد",
+                "detail": "٢٤ م² حسب النشرة ودليل الغرفة؛ سرير كوين أو سريران منفصلان ونافذة أمامية. تأكد من الشرفة والإطلالة عند الحجز."
               },
               {
-                "name": "غرفة سوبيريور أو ديلوكس",
-                "detail": "سرير كينج أو سريران منفردان."
+                "name": "غرف سوبيريور وديلوكس",
+                "detail": "سوبيريور ٣٤ م² وديلوكس ٤٥ م². تختلف الأسرّة والإطلالة حسب الفئة."
               },
               {
-                "name": "جناح جونيور عائلي أو عائلي أو أكوا",
-                "detail": "سرير كينج وأريكتان سرير."
+                "name": "الأجنحة العائلية",
+                "detail": "جناح عائلي ٥٥ م²، جونيور عائلي ٦٨ م² وأكوا سويت ٧٠ م² وفق النشرة. تأكد من التجهيزات والإشغال."
               }
             ],
-            "facilities": [],
-            "dining": [],
-            "tips": []
+            "facilities": [
+              {
+                "name": "الألعاب المائية والمسابح",
+                "detail": "أكوا بارك بزحاليق ومنطقة ألعاب مائية للأطفال أكوا بلاي ونهر صناعي هادئ ومسابح. يذكر الفندق تدفئة مسبح للأطفال في الشتاء؛ تأكد من المسابح المدفّأة ومواعيد العمل."
+              },
+              {
+                "name": "دخول الشاطئ",
+                "detail": "دخول إلى الشاطئ الرملي الخاص بالفندق الشقيق شتايجنبرجر ألدَاو بيتش عبر الممشى؛ تذكر النشرة مسافة نحو ٤٠٠ متر."
+              },
+              {
+                "name": "العائلات والأنشطة",
+                "detail": "نادي أطفال لأعمار ٤–١٢ وفق نظام أكتوبر ٢٠٢٦، وملعب وترفيه. مسبح الاسترخاء والبار على السطح للبالغين فقط. بلانيت سبا وإيليوس للغوص والأنشطة المائية وجولف؛ قد تحتاج بعض الخدمات إلى حجز أو رسوم."
+              }
+            ],
+            "dining": [
+              {
+                "name": "مطاعم ماجيك",
+                "detail": "بوفيه ماجيك فليفرز وماجيك بلو على الشاطئ وماجيك بالابا الإيطالي وماجيك أورينت وماجيك سكاي على السطح. يقدم ماجيك سوق وجبات خفيفة ومشروبات تيك أواي."
+              },
+              {
+                "name": "ماجيك أول إنكلوسيف",
+                "detail": "يذكر نظام أكتوبر ٢٠٢٦ وجبات وسناكس ومشروبات محلية محددة منها البيرة ونبيذ المنزل والمشروبات الروحية، وإعادة تعبئة الميني بار يوميًا بمشروبات غير كحولية. بعض مطاعم القائمة تحتاج حجزًا وحدًا أدنى للإقامة؛ تأكد من عدد الزيارات الحالي."
+              },
+              {
+                "name": "رسوم إضافية",
+                "detail": "يستثني النظام المشروبات الكحولية المستوردة والعصائر الطازجة وخدمة الغرف وعلاجات السبا ومعظم الغوص والأنشطة المائية. بعض الأنشطة التعريفية مشروطة؛ اسأل قبل الحجز."
+              }
+            ],
+            "tips": [
+              {
+                "name": "قبل الحجز",
+                "detail": "تأكد من أعمار الأطفال والإشغال وشروط الطول والسن للزحاليق ومناطق البالغين وتوافر المطاعم. لا تفترض قيودًا حسب الجنسية أو أسعارًا مجانية للأطفال."
+              },
+              {
+                "name": "الموقع",
+                "detail": "تذكر النشرة مسافة ١٠ كم من مطار الغردقة؛ مدة الانتقال متغيرة. تأكد من المواعيد الموسمية ودخول الشاطئ والمشمول في السعر."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Standardzimmer",
+                "detail": "24 m² laut Flyer und Hotelfakten; Queensize-Bett oder zwei Einzelbetten, Frontfenster. Balkon und Aussicht bestätigen lassen."
+              },
+              {
+                "name": "Superior- und Deluxe-Zimmer",
+                "detail": "Superior 34 m², Deluxe 45 m². Betten und Aussicht je nach gebuchter Kategorie."
+              },
+              {
+                "name": "Familiensuiten",
+                "detail": "Family Suite 55 m², Family Junior Suite 68 m², Aqua Suite 70 m² laut Hotelunterlagen. Ausstattung und Belegung bestätigen lassen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Aquapark und Pools",
+                "detail": "Wasserrutschen, Aqua Play für Kinder, Lazy River und Poollandschaft. Im Winter ist laut Hotel ein Kinderpool beheizt; aktuelle Beheizung und Öffnung prüfen."
+              },
+              {
+                "name": "Strandzugang",
+                "detail": "Zugang zum privaten Sandstrand des Schwesterhotels Steigenberger ALDAU Beach über die Promenade; laut Karte etwa 400 m entfernt."
+              },
+              {
+                "name": "Familie und Aktivitäten",
+                "detail": "Kinderclub für 4–12 Jahre laut Tarif Oktober 2026, Spielplatz und Unterhaltung. Ruhepool und Bar auf dem Dach nur für Erwachsene. Planet Spa, Ilios Dive & Aqua Centre und Golf; teilweise Reservierung oder Aufpreis."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Magic-Restaurants",
+                "detail": "Hauptbuffet Magic Flavors, Magic Blue am Strand, italienisches Magic Palappa, Magic Orient und Magic Sky auf dem Dach. Magic Souk bietet Snacks und Getränke zum Mitnehmen."
+              },
+              {
+                "name": "Magic All Inclusive",
+                "detail": "Unterlagen Oktober 2026 nennen bestimmte Mahlzeiten, Snacks, lokale Getränke einschließlich Bier, Hauswein und Spirituosen sowie tägliche Minibar-Auffüllung mit alkoholfreien Getränken. Ausgewählte À-la-carte-Abendessen erfordern Reservierung und Mindestaufenthalt; aktuellen Umfang bestätigen."
+              },
+              {
+                "name": "Zusatzkosten",
+                "detail": "Importierter Alkohol, Frischsäfte, Zimmerservice, Spa-Anwendungen und die meisten Tauch- und Wassersportangebote sind im Tarif nicht enthalten. Einige Schnupperangebote gelten unter Bedingungen; vor Buchung prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Buchungshinweise",
+                "detail": "Alter der Kinder, Zimmerbelegung, Größen- und Altersregeln für Rutschen, Erwachsenenbereiche und Restaurantverfügbarkeit bestätigen lassen. Keine Annahmen über Nationalität oder kostenlose Kinderpreise."
+              },
+              {
+                "name": "Lage",
+                "detail": "Hotelunterlagen nennen 10 km zum Flughafen Hurghada; Transferzeit variiert. Saisonale Zeiten, Strandzugang und Tarifleistungen prüfen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambre Standard",
+                "detail": "24 m² selon la fiche et le dépliant ; lit queen size ou deux simples, fenêtre frontale. Confirmer balcon et vue."
+              },
+              {
+                "name": "Chambres Supérieure et Deluxe",
+                "detail": "Supérieure 34 m² ; Deluxe 45 m². Couchage et vue selon la catégorie réservée."
+              },
+              {
+                "name": "Suites familiales",
+                "detail": "Family Suite 55 m², Family Junior Suite 68 m², Aqua Suite 70 m² selon la fiche. Confirmer configuration et capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Parc aquatique et piscines",
+                "detail": "Toboggans, zone Aqua Play pour enfants, rivière lente et piscines. L'hôtel indique une piscine enfant chauffée en hiver ; vérifier lesquelles sont chauffées et leurs dates d'ouverture."
+              },
+              {
+                "name": "Accès à la plage",
+                "detail": "Accès à la plage privée de sable de l'hôtel voisin Steigenberger ALDAU Beach via la promenade ; environ 400 m selon la fiche."
+              },
+              {
+                "name": "Famille et activités",
+                "detail": "Club enfants 4–12 ans selon la formule d'octobre 2026, aire de jeux et animations. Piscine de détente et bar sur le toit réservés aux adultes. Planet Spa, Ilios Dive & Aqua Centre et golf ; certaines prestations sont payantes ou nécessitent réservation."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants Magic",
+                "detail": "Buffet principal Magic Flavors, Magic Blue côté plage, Magic Palappa italien, Magic Orient et Magic Sky sur le toit. Magic Souk propose snacks et boissons à emporter."
+              },
+              {
+                "name": "Magic All Inclusive",
+                "detail": "La formule d'octobre 2026 indique repas et snacks prévus, boissons locales sélectionnées dont bière, vin maison et spiritueux, et réassort quotidien du minibar en boissons sans alcool. Certains dîners à la carte nécessitent réservation et durée minimale ; confirmer le quota."
+              },
+              {
+                "name": "Suppléments",
+                "detail": "Alcool importé, jus frais, service en chambre, soins spa et la plupart des activités de plongée et sports nautiques sont exclus. Certaines initiations sont soumises à conditions ; demander avant réservation."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Confirmer âge des enfants, capacité, conditions de taille et d'âge des toboggans, zones adultes et disponibilité des restaurants. Ne pas présumer de restrictions par nationalité ni de tarifs enfants gratuits."
+              },
+              {
+                "name": "Emplacement",
+                "detail": "La fiche indique 10 km de l'aéroport d'Hurghada ; durée de transfert variable. Vérifier horaires saisonniers, accès plage et inclusions exactes."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitación Estándar",
+                "detail": "24 m² según la ficha y el folleto; cama queen o dos individuales, ventana frontal. Confirma balcón y vista."
+              },
+              {
+                "name": "Habitaciones Superior y Deluxe",
+                "detail": "Superior 34 m²; Deluxe 45 m². Camas y vistas según categoría reservada."
+              },
+              {
+                "name": "Suites familiares",
+                "detail": "Family Suite 55 m², Family Junior Suite 68 m² y Aqua Suite 70 m² según ficha. Confirma distribución y ocupación."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Parque acuático y piscinas",
+                "detail": "Toboganes, zona infantil Aqua Play, río lento y piscinas. El hotel indica piscina infantil climatizada en invierno; confirma qué piscinas se calientan y cuándo abren."
+              },
+              {
+                "name": "Acceso a la playa",
+                "detail": "Acceso por el paseo a la playa privada de arena del hotel hermano Steigenberger ALDAU Beach; unos 400 m según la ficha."
+              },
+              {
+                "name": "Familia y actividades",
+                "detail": "Club infantil de 4 a 12 años según plan de octubre de 2026, juegos y animación. Piscina de relax y bar de azotea solo para adultos. Planet Spa, Ilios Dive & Aqua Centre y golf; algunos servicios requieren reserva o suplemento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes Magic",
+                "detail": "Bufé principal Magic Flavors, Magic Blue en la playa, Magic Palappa italiano, Magic Orient y Magic Sky en la azotea. Magic Souk ofrece aperitivos y bebidas para llevar."
+              },
+              {
+                "name": "Magic All Inclusive",
+                "detail": "El plan de octubre de 2026 enumera comidas y aperitivos previstos, bebidas locales seleccionadas, como cerveza, vino de la casa y licores, y reposición diaria del minibar con bebidas sin alcohol. Algunas cenas a la carta requieren reserva y estancia mínima; confirma cupo actual."
+              },
+              {
+                "name": "Suplementos",
+                "detail": "Alcohol importado, zumos frescos, servicio de habitaciones, tratamientos de spa y la mayoría de buceo y deportes acuáticos están excluidos. Algunas iniciaciones tienen condiciones; consulta antes de reservar."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Confirma edad de niños, ocupación, altura y edad para toboganes, zonas de adultos y disponibilidad de restaurantes. No presupongas restricciones por nacionalidad ni gratuidad infantil."
+              },
+              {
+                "name": "Ubicación",
+                "detail": "La ficha indica 10 km al aeropuerto de Hurghada; tiempo de traslado variable. Confirma horarios estacionales, acceso a playa y prestaciones de la tarifa."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camera Standard",
+                "detail": "24 m² secondo scheda e volantino; letto queen o due singoli, finestra frontale. Confermare balcone e vista."
+              },
+              {
+                "name": "Camere Superior e Deluxe",
+                "detail": "Superior 34 m²; Deluxe 45 m². Letti e vista secondo categoria prenotata."
+              },
+              {
+                "name": "Suite familiari",
+                "detail": "Family Suite 55 m², Family Junior Suite 68 m², Aqua Suite 70 m² secondo la scheda. Confermare disposizione e occupazione."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Parco acquatico e piscine",
+                "detail": "Scivoli, area Aqua Play per bambini, lazy river e piscine. L'hotel indica una piscina bambini riscaldata in inverno; verificare quali piscine siano riscaldate e l'apertura."
+              },
+              {
+                "name": "Accesso alla spiaggia",
+                "detail": "Accesso alla spiaggia privata di sabbia dello Steigenberger ALDAU Beach tramite la passeggiata; circa 400 m secondo la scheda."
+              },
+              {
+                "name": "Famiglia e attività",
+                "detail": "Miniclub 4–12 anni secondo il piano ottobre 2026, area giochi e animazione. Piscina relax e bar sul tetto per soli adulti. Planet Spa, Ilios Dive & Aqua Centre e golf; alcuni servizi richiedono prenotazione o supplemento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti Magic",
+                "detail": "Buffet principale Magic Flavors, Magic Blue sulla spiaggia, Magic Palappa italiano, Magic Orient e Magic Sky sul tetto. Magic Souk offre snack e bevande da asporto."
+              },
+              {
+                "name": "Magic All Inclusive",
+                "detail": "Il piano di ottobre 2026 indica pasti e snack previsti, bevande locali selezionate tra cui birra, vino della casa e liquori, e rifornimento quotidiano del minibar con analcolici. Alcune cene à la carte richiedono prenotazione e soggiorno minimo; confermare quota attuale."
+              },
+              {
+                "name": "Supplementi",
+                "detail": "Alcolici importati, succhi freschi, servizio in camera, trattamenti spa e la maggior parte di immersioni e sport acquatici sono esclusi. Alcune attività introduttive hanno condizioni; chiedere prima di prenotare."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Confermare età dei bambini, occupazione, regole di altezza/età per scivoli, zone adulti e disponibilità dei ristoranti. Non presumere restrizioni per nazionalità o gratuità dei bambini."
+              },
+              {
+                "name": "Posizione",
+                "detail": "La scheda indica 10 km dall'aeroporto di Hurghada; tempi di trasferimento variabili. Verificare orari stagionali, accesso spiaggia e inclusioni tariffarie."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokój standardowy",
+                "detail": "24 m² według karty i ulotki; łóżko queen lub dwa pojedyncze, przednie okno. Potwierdź balkon i widok."
+              },
+              {
+                "name": "Pokoje Superior i Deluxe",
+                "detail": "Superior 34 m², Deluxe 45 m². Łóżka i widok według kategorii rezerwacji."
+              },
+              {
+                "name": "Apartamenty rodzinne",
+                "detail": "Family Suite 55 m², Family Junior Suite 68 m², Aqua Suite 70 m² według karty hotelu. Potwierdź układ i obłożenie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Aquapark i baseny",
+                "detail": "Zjeżdżalnie, dziecięca strefa Aqua Play, leniwa rzeka i baseny. Hotel podaje podgrzewany zimą basen dziecięcy; sprawdź które baseny są ogrzewane i terminy otwarcia."
+              },
+              {
+                "name": "Dostęp do plaży",
+                "detail": "Dostęp przez promenadę do prywatnej piaszczystej plaży hotelu Steigenberger ALDAU Beach; według karty ok. 400 m."
+              },
+              {
+                "name": "Rodzina i aktywności",
+                "detail": "Klub dziecięcy 4–12 lat według pakietu październik 2026, plac zabaw i rozrywka. Basen relaksacyjny i bar na dachu tylko dla dorosłych. Planet Spa, Ilios Dive & Aqua Centre i golf; część usług wymaga rezerwacji lub dopłat."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje Magic",
+                "detail": "Główny bufet Magic Flavors, Magic Blue na plaży, włoska Magic Palappa, Magic Orient i Magic Sky na dachu. Magic Souk oferuje przekąski i napoje na wynos."
+              },
+              {
+                "name": "Magic All Inclusive",
+                "detail": "Pakiet październik 2026 podaje określone posiłki, przekąski, wybrane lokalne napoje, w tym piwo, wino domowe i mocne alkohole, oraz codzienne uzupełnianie minibaru napojami bezalkoholowymi. Niektóre kolacje à la carte wymagają rezerwacji i minimalnego pobytu; potwierdź aktualny limit."
+              },
+              {
+                "name": "Dopłaty",
+                "detail": "Alkohol importowany, świeże soki, room service, zabiegi spa i większość nurkowania i sportów wodnych są wyłączone. Część zajęć wprowadzających ma warunki; sprawdź przed rezerwacją."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Potwierdź wiek dzieci, obłożenie, wzrost/wiek przy zjeżdżalniach, strefy dorosłych i dostępność restauracji. Nie zakładaj ograniczeń narodowościowych ani darmowych pobytów dzieci."
+              },
+              {
+                "name": "Położenie",
+                "detail": "Karta podaje 10 km do lotniska Hurghada; czas transferu zależy od warunków. Sprawdź sezonowe godziny, dostęp do plaży i pakiet."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Standardní pokoj",
+                "detail": "24 m² podle karty a letáku; postel queen nebo dvě samostatná lůžka, přední okno. Ověřte balkon a výhled."
+              },
+              {
+                "name": "Pokoje Superior a Deluxe",
+                "detail": "Superior 34 m², Deluxe 45 m². Lůžka a výhled podle rezervované kategorie."
+              },
+              {
+                "name": "Rodinná apartmá",
+                "detail": "Family Suite 55 m², Family Junior Suite 68 m², Aqua Suite 70 m² podle karty. Ověřte uspořádání a obsazení."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Aquapark a bazény",
+                "detail": "Skluzavky, dětská zóna Aqua Play, líná řeka a bazény. Hotel uvádí v zimě vyhřívaný dětský bazén; ověřte vyhřívané bazény a dobu provozu."
+              },
+              {
+                "name": "Přístup na pláž",
+                "detail": "Přístup po promenádě na soukromou písečnou pláž sesterského hotelu Steigenberger ALDAU Beach; podle karty asi 400 m."
+              },
+              {
+                "name": "Rodina a aktivity",
+                "detail": "Dětský klub 4–12 let podle programu října 2026, hřiště a zábava. Relaxační bazén a bar na střeše pouze pro dospělé. Planet Spa, Ilios Dive & Aqua Centre a golf; některé služby vyžadují rezervaci či příplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace Magic",
+                "detail": "Hlavní bufet Magic Flavors, plážové Magic Blue, italské Magic Palappa, Magic Orient a střešní Magic Sky. Magic Souk nabízí občerstvení a nápoje s sebou."
+              },
+              {
+                "name": "Magic All Inclusive",
+                "detail": "Program říjen 2026 uvádí určená jídla, občerstvení, vybrané místní nápoje včetně piva, domácího vína a destilátů a denní doplnění minibaru nealkoholickými nápoji. Některé večeře à la carte vyžadují rezervaci a minimální pobyt; ověřte aktuální limit."
+              },
+              {
+                "name": "Příplatky",
+                "detail": "Dovážený alkohol, čerstvé džusy, pokojová služba, spa procedury a většina potápění a vodních sportů nejsou zahrnuty. Některé úvodní aktivity mají podmínky; ověřte před rezervací."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Ověřte věk dětí, obsazení, výšku/věk pro skluzavky, prostory pro dospělé a dostupnost restaurací. Nepředpokládejte omezení podle národnosti ani bezplatné dětské pobyty."
+              },
+              {
+                "name": "Poloha",
+                "detail": "Karta uvádí 10 km na letiště Hurghada; doba transferu se liší. Ověřte sezónní otevírací dobu, pláž a rozsah tarifu."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Стандартный номер",
+                "detail": "24 м² по карте и листовке; кровать queen или две односпальные, фронтальное окно. Уточните балкон и вид."
+              },
+              {
+                "name": "Номера Superior и Deluxe",
+                "detail": "Superior 34 м², Deluxe 45 м². Кровати и вид зависят от категории."
+              },
+              {
+                "name": "Семейные люксы",
+                "detail": "Family Suite 55 м², Family Junior Suite 68 м², Aqua Suite 70 м² по данным отеля. Уточните планировку и размещение."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Аквапарк и бассейны",
+                "detail": "Горки, детская водная зона Aqua Play, ленивая река и бассейны. Отель указывает детский бассейн с зимним подогревом; уточните подогрев и сроки работы."
+              },
+              {
+                "name": "Доступ к пляжу",
+                "detail": "Доступ по променаду на частный песчаный пляж соседнего отеля Steigenberger ALDAU Beach; около 400 м по карте отеля."
+              },
+              {
+                "name": "Семьи и развлечения",
+                "detail": "Детский клуб 4–12 лет по пакету октября 2026, площадка и развлечения. Бассейн отдыха и бар на крыше только для взрослых. Planet Spa, Ilios Dive & Aqua Centre и гольф; отдельные услуги требуют бронирования или доплаты."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны Magic",
+                "detail": "Основной шведский стол Magic Flavors, пляжный Magic Blue, итальянский Magic Palappa, Magic Orient и Magic Sky на крыше. Magic Souk предлагает закуски и напитки навынос."
+              },
+              {
+                "name": "Magic All Inclusive",
+                "detail": "Пакет октября 2026 перечисляет определённые приёмы пищи, закуски, местные напитки, включая пиво, домашнее вино и крепкие напитки, и ежедневное пополнение мини-бара безалкогольными напитками. Отдельные ужины à la carte требуют записи и минимального срока проживания; уточните лимит."
+              },
+              {
+                "name": "Доплаты",
+                "detail": "Импортный алкоголь, свежие соки, обслуживание в номере, спа-процедуры и большинство услуг дайвинга и водных видов спорта не включены. Некоторые пробные занятия доступны на условиях; уточните до бронирования."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Уточните возраст детей, размещение, требования роста и возраста для горок, взрослые зоны и наличие мест в ресторанах. Не предполагайте ограничения по гражданству или бесплатный детский тариф."
+              },
+              {
+                "name": "Расположение",
+                "detail": "По данным отеля 10 км до аэропорта Хургады; время трансфера варьируется. Уточните сезонные часы, пляж и состав тарифа."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Standart oda",
+                "detail": "Bilgi föyü ve broşürde 24 m²; queen yatak veya iki tek kişilik yatak, ön pencere. Balkon ve manzarayı teyit edin."
+              },
+              {
+                "name": "Superior ve Deluxe odalar",
+                "detail": "Superior 34 m²; Deluxe 45 m². Yataklar ve manzara kategoriye bağlı."
+              },
+              {
+                "name": "Aile süitleri",
+                "detail": "Otel föyüne göre Family Suite 55 m², Family Junior Suite 68 m², Aqua Suite 70 m². Oda düzeni ve kapasiteyi teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Su parkı ve havuzlar",
+                "detail": "Kaydıraklar, Aqua Play çocuk su alanı, tembel nehir ve havuzlar. Otel kışın bir çocuk havuzunun ısıtıldığını belirtiyor; hangi havuzların ısıtıldığını ve açılış dönemini teyit edin."
+              },
+              {
+                "name": "Plaj erişimi",
+                "detail": "Gezinti yolu üzerinden kardeş otel Steigenberger ALDAU Beach'in özel kum plajına erişim; bilgi föyüne göre yaklaşık 400 m."
+              },
+              {
+                "name": "Aile ve etkinlikler",
+                "detail": "Ekim 2026 paketine göre 4–12 yaş çocuk kulübü, oyun alanı ve eğlence. Çatıdaki dinlenme havuzu ve bar yalnızca yetişkinlere açık. Planet Spa, Ilios Dive & Aqua Centre ve golf; bazı hizmetler rezervasyon veya ücret gerektirir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Magic restoranları",
+                "detail": "Magic Flavors ana büfesi, plajda Magic Blue, İtalyan Magic Palappa, Magic Orient ve çatıdaki Magic Sky. Magic Souk paket atıştırmalık ve içecek sunar."
+              },
+              {
+                "name": "Magic All Inclusive",
+                "detail": "Ekim 2026 paketi belirli öğünleri, atıştırmalıkları, bira, ev şarabı ve sert içkiler dâhil seçili yerel içecekleri ve minibarın alkolsüz içeceklerle günlük dolumunu listeliyor. Bazı à la carte akşam yemekleri ön rezervasyon ve minimum konaklama gerektirir; güncel hakkı teyit edin."
+              },
+              {
+                "name": "Ek ücretler",
+                "detail": "İthal alkol, taze meyve suyu, oda servisi, spa bakımları ve dalış/su sporlarının çoğu pakete dâhil değildir. Bazı tanıtım etkinlikleri şartlara tabidir; önceden sorun."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyondan önce",
+                "detail": "Çocuk yaşını, kapasiteyi, kaydırakların boy/yaş kurallarını, yetişkin alanlarını ve restoran müsaitliğini teyit edin. Milliyete göre kısıtlama veya ücretsiz çocuk tarifesi varsaymayın."
+              },
+              {
+                "name": "Konum",
+                "detail": "Otel bilgi föyünde Hurghada Havalimanı'na 10 km belirtilir; transfer süresi değişir. Sezonluk saatleri, plaj erişimini ve tarife kapsamını teyit edin."
+              }
+            ]
           }
         }
       }
@@ -28900,64 +29896,651 @@
       "stars": 0,
       "features": [
         "adult",
-        "suites"
+        "suites",
+        "boutique",
+        "beach",
+        "pool",
+        "allinclusive",
+        "spa",
+        "golf",
+        "diving",
+        "marina",
+        "waterparkaccess",
+        "sport"
       ],
-      "rooms": 0,
-      "airport": 0,
+      "rooms": 135,
+      "airport": 10,
       "source": "https://hrewards.com/en/steigenberger-pure-lifestyle-hurghada",
       "details": {
         "official": "https://hrewards.com/en/steigenberger-pure-lifestyle-hurghada",
         "policy": "adult",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-25",
         "sources": [
           "https://www.booking.com/hotel/eg/steigenberger-pure-lifestyle.html"
-        ]
+        ],
+        "beach": "sandy-private",
+        "heated": "winter",
+        "meals": "all-inclusive"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Standard, Jacuzzi or honeymoon suite",
-            "detail": "Distinct suite types; Jacuzzi suite lists a king bed."
+            "name": "Standard Suite",
+            "detail": "23 suites of 27 m² with backyard view."
           },
           {
-            "name": "Swim-up suite",
-            "detail": "Separate category with direct pool access."
+            "name": "Jacuzzi Suite",
+            "detail": "71 suites of 50 m²; sea, pool or golf views depending on the assigned category."
           },
           {
-            "name": "Penthouse suite",
-            "detail": "Private plunge pool category."
+            "name": "Swim-up Suite",
+            "detail": "27 suites of 50 m² with pool and garden views; the swim-up pools are listed as heated in winter."
           },
           {
-            "name": "Golf House, Golf rooftop-pool or Sky View suite",
-            "detail": "Separate suite types; the rooftop-pool golf suite lists a private pool."
+            "name": "Larger suites",
+            "detail": "Seven Penthouse Suites (110 m², sea view), four Golf House Suites (58 m², pool/garden view), two Golf Pool Suites (65 m², golf course view) and one Sky View Suite (150 m², sea view). Confirm the exact amenities, terrace and view."
+          },
+          {
+            "name": "Suite amenities",
+            "detail": "The fact sheet lists a smart TV, espresso machine, make-up mirror and Wi-Fi for all 135 suites; most have a couples’ Jacuzzi, balcony or terrace and swing chair."
           }
         ],
-        "facilities": [],
-        "dining": [],
-        "tips": [],
+        "facilities": [
+          {
+            "name": "Private beach and three on-site pools",
+            "detail": "Sandy beach, private marina and Ilios Dive & Aqua Center. Three on-site pools (party with Jacuzzi, relaxation with billiard tables and chill pool); two are listed as heated in winter."
+          },
+          {
+            "name": "Neighbouring resort access",
+            "detail": "Access to Steigenberger ALDAU Beach Hotel pools, lazy river, heated salt-water pool and Jacuzzi island, plus the Steigenberger Aqua Magic aqua park. Facilities are located at sister properties, not all on this hotel's grounds; confirm opening times and access."
+          },
+          {
+            "name": "Wellness, fitness and activities",
+            "detail": "Raa Spa with hammam, sauna, steam room and Jacuzzi, beauty salon, 24-hour gym and yoga. Introductory dive, windsurfing and golf lessons are listed subject to reservations and conditions; certain activities and spa treatments cost extra."
+          }
+        ],
+        "dining": [
+          {
+            "name": "Lifestyle All Inclusive",
+            "detail": "The 24-hour standard plan lists two breakfast, five lunch and seven dinner options, nine bars, selected local alcoholic and non-alcoholic drinks, and a daily local-beverage minibar refill. Gourmet Market, Alex Beach Club, Tanga, S-Square Asian restaurants and Tamarind are among the options."
+          },
+          {
+            "name": "Ultra Lifestyle All Inclusive",
+            "detail": "Separate upgrade lists additional dinner choice, expanded premium drinks including selected imported spirits, extended à la carte dining, butler service, a once-per-stay 20-minute massage and laundry. Imported drinks can be substituted under the hotel terms; verify the booked plan."
+          },
+          {
+            "name": "Restaurant reservations and exclusions",
+            "detail": "Under the standard plan Alex Beach Club dinner is twice weekly, Tanga and S-Square are listed once weekly; reservations are subject to availability. Standard excludes room service, fresh juices, imported alcohol, certain wines, laundry and massage. Ultra lists different inclusions; confirm current allowances."
+          }
+        ],
+        "tips": [
+          {
+            "name": "Adults-only stay",
+            "detail": "The hotel is adults-only; the supplied fact sheet does not specify a minimum age. Confirm the age rule, category and booked meal plan before paying."
+          },
+          {
+            "name": "Practical details",
+            "detail": "The fact sheet states approximately 10 km from Hurghada airport and 14 km from downtown; shuttle service requires prior reservation. Smart-casual dinner dress code and restaurant reservations apply; opening hours and inclusions can change."
+          }
+        ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "جناح قياسي أو جاكوزي أو شهر عسل",
-                "detail": "فئات مستقلة؛ جناح الجاكوزي بسرير كينج."
+                "name": "جناح قياسي",
+                "detail": "٢٣ جناحًا بمساحة ٢٧ م² وإطلالة خلفية."
+              },
+              {
+                "name": "جناح جاكوزي",
+                "detail": "٧١ جناحًا بمساحة ٥٠ م²؛ إطلالة البحر أو المسبح أو الجولف حسب الفئة المخصصة."
               },
               {
                 "name": "جناح سويم أب",
-                "detail": "فئة منفصلة مع دخول مباشر للمسبح."
+                "detail": "٢٧ جناحًا بمساحة ٥٠ م² وإطلالة على المسبح والحديقة؛ تذكر الخطة تدفئة مسابح السويم أب شتاءً."
               },
               {
-                "name": "جناح بنتهاوس",
-                "detail": "فئة مع مسبح غطس صغير خاص."
+                "name": "الأجنحة الأكبر",
+                "detail": "٧ أجنحة بنتهاوس (١١٠ م²، البحر)، و٤ جولف هاوس (٥٨ م²، المسبح والحديقة)، وجناحان جولف بول (٦٥ م²، ملعب الجولف)، وجناح سكاي فيو (١٥٠ م²، البحر). تأكد من التجهيزات والشرفة والإطلالة."
               },
               {
-                "name": "جناح جولف هاوس أو جولف بمسبح على السطح أو سكاي فيو",
-                "detail": "فئات مستقلة؛ جناح الجولف بمسبح السطح يضم مسبحًا خاصًا."
+                "name": "تجهيزات الأجنحة",
+                "detail": "تذكر ورقة الفندق أن جميع الأجنحة البالغ عددها ١٣٥ تحتوي على تلفزيون ذكي وماكينة إسبريسو ومرآة تجميل وواي فاي؛ ومعظمها يضم جاكوزي للزوجين وشرفة أو تراسًا وكرسيًا معلقًا."
               }
             ],
-            "facilities": [],
-            "dining": [],
-            "tips": []
+            "facilities": [
+              {
+                "name": "الشاطئ الخاص وثلاثة مسابح بالفندق",
+                "detail": "شاطئ رملي ومرسى خاص ومركز إليوس للغوص والأنشطة المائية. ثلاثة مسابح: للحفلات مع جاكوزي، وللاسترخاء مع طاولات بلياردو، وآخر هادئ؛ اثنان مدفّآن شتاءً حسب الفندق."
+              },
+              {
+                "name": "مرافق الفنادق الشقيقة",
+                "detail": "دخول مسابح فندق Steigenberger ALDAU Beach Hotel والنهر الكسول والمسبح المالح المدفّأ وجزيرة الجاكوزي، وأكوا بارك Steigenberger Aqua Magic. هذه المرافق في الفنادق الشقيقة وليست جميعها داخل الفندق؛ تأكد من شروط الدخول والمواعيد."
+              },
+              {
+                "name": "الاستجمام والرياضة",
+                "detail": "سبا Raa مع حمّام تركي وساونا وبخار وجاكوزي وصالون تجميل، وجيم على مدار الساعة ويوجا. دروس تعريفية للغوص وركوب الأمواج الشراعي والجولف حسب الحجز والظروف؛ بعض الأنشطة وعلاجات السبا برسوم."
+              }
+            ],
+            "dining": [
+              {
+                "name": "لايف ستايل شامل كليًا",
+                "detail": "الخطة العادية على مدار ٢٤ ساعة تتضمن خيارين للإفطار وخمسة للغداء وسبعة للعشاء وتسعة بارات ومشروبات محلية مختارة كحولية وغير كحولية، وتجديد الميني بار بمشروبات محلية يوميًا. من الخيارات Gourmet Market وAlex Beach Club وTanga ومطاعم S-Square الآسيوية وTamarind."
+              },
+              {
+                "name": "ألترا لايف ستايل شامل كليًا",
+                "detail": "ترقية منفصلة تشمل خيار عشاء إضافيًا ومشروبات بريميوم موسعة ومنها بعض المشروبات المستوردة، وقائمة موسعة بالمطاعم حسب الطلب وخدمة كبير الخدم وتدليكًا لمدة ٢٠ دقيقة مرة واحدة خلال الإقامة وغسيل الملابس. قد تُستبدل المشروبات المستوردة وفق شروط الفندق؛ تحقق من الخطة المحجوزة."
+              },
+              {
+                "name": "الحجوزات والاستثناءات",
+                "detail": "الخطة العادية تذكر عشاء Alex Beach Club مرتين أسبوعيًا وTanga وS-Square مرة أسبوعيًا، حسب التوفر والحجز. لا تشمل العادية خدمة الغرف والعصائر الطازجة والكحول المستورد وبعض أنواع النبيذ والغسيل والتدليك. تختلف مزايا ألترا؛ تأكد من الشروط الحالية."
+              }
+            ],
+            "tips": [
+              {
+                "name": "للبالغين فقط",
+                "detail": "الفندق للبالغين فقط؛ لا تذكر ورقة الحقائق العمر الأدنى. تأكد من شرط العمر وفئة الجناح والخطة الغذائية قبل الدفع."
+              },
+              {
+                "name": "معلومات عملية",
+                "detail": "بحسب ورقة الحقائق، حوالي ١٠ كم من مطار الغردقة و١٤ كم من وسط المدينة؛ خدمة الشاتل بالحجز المسبق. ملابس مناسبة للعشاء وحجوزات المطاعم مطلوبة، والمواعيد والمزايا قد تتغير."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Standard Suite",
+                "detail": "23 Suiten mit 27 m² und Blick auf den Hinterhof."
+              },
+              {
+                "name": "Jacuzzi Suite",
+                "detail": "71 Suiten mit 50 m²; Meer-, Pool- oder Golfplatzblick je nach zugeteilter Kategorie."
+              },
+              {
+                "name": "Swim-up Suite",
+                "detail": "27 Suiten mit 50 m² und Pool-/Gartenblick; die Swim-up-Pools sind laut Hotel im Winter beheizt."
+              },
+              {
+                "name": "Größere Suiten",
+                "detail": "Sieben Penthouse-Suiten (110 m², Meerblick), vier Golf House-Suiten (58 m², Pool-/Gartenblick), zwei Golf Pool-Suiten (65 m², Golfplatzblick) und eine Sky View-Suite (150 m², Meerblick). Ausstattung, Terrasse und Blick bestätigen lassen."
+              },
+              {
+                "name": "Suitenausstattung",
+                "detail": "Für alle 135 Suiten nennt das Faktenblatt Smart-TV, Espressomaschine, Schminkspiegel und WLAN; die meisten haben einen Paar-Jacuzzi, Balkon oder Terrasse und Hängesessel."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Privatstrand und drei hoteleigene Pools",
+                "detail": "Sandstrand, privater Yachthafen und Ilios Dive & Aqua Center. Drei Pools: Party-Pool mit Jacuzzi, Relax-Pool mit Billardtischen und Chill-Pool; zwei sind laut Hotel im Winter beheizt."
+              },
+              {
+                "name": "Zugang zu Schwesterhotels",
+                "detail": "Pools, Lazy River, beheizter Salzwasserpool und Jacuzzi-Insel des Steigenberger ALDAU Beach Hotel sowie Aqua Park des Steigenberger Aqua Magic. Diese Einrichtungen liegen in Schwesterhotels, nicht alle auf dem Hotelgelände; Zugang und Öffnungszeiten prüfen."
+              },
+              {
+                "name": "Wellness, Fitness und Aktivitäten",
+                "detail": "Raa Spa mit Hamam, Sauna, Dampfbad und Jacuzzi, Schönheitssalon, 24-Stunden-Fitnessstudio und Yoga. Schnuppertauchen, Windsurf- und Golfeinführung je nach Reservierung und Bedingungen; einige Aktivitäten und Spa-Anwendungen sind kostenpflichtig."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Lifestyle All Inclusive",
+                "detail": "Der reguläre 24-Stunden-Tarif nennt zwei Frühstücks-, fünf Mittags- und sieben Abendessensoptionen, neun Bars, ausgewählte lokale alkoholische und alkoholfreie Getränke sowie tägliche Minibarauffüllung. Dazu zählen Gourmet Market, Alex Beach Club, Tanga, die asiatischen Restaurants S-Square und Tamarind."
+              },
+              {
+                "name": "Ultra Lifestyle All Inclusive",
+                "detail": "Separates Upgrade mit zusätzlicher Abendessensoption, erweiterten Premiumgetränken einschließlich ausgewählter importierter Spirituosen, erweitertem À-la-carte-Angebot, Butlerservice, einmal 20 Minuten Massage je Aufenthalt und Wäscheservice. Importgetränke können gemäß Hotelbedingungen ersetzt werden; Tarif prüfen."
+              },
+              {
+                "name": "Reservierungen und Ausschlüsse",
+                "detail": "Standard: Abendessen im Alex Beach Club zweimal pro Woche, Tanga und S-Square jeweils einmal, je nach Reservierung und Verfügbarkeit. Zimmerservice, frische Säfte, importierter Alkohol, bestimmte Weine, Wäsche und Massage sind nicht enthalten. Ultra hat andere Leistungen; aktuelle Bedingungen prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Nur für Erwachsene",
+                "detail": "Das Hotel ist Erwachsenen vorbehalten; das Faktenblatt nennt kein Mindestalter. Altersregel, Suitenkategorie und Verpflegungsplan vor Zahlung bestätigen."
+              },
+              {
+                "name": "Praktische Hinweise",
+                "detail": "Laut Faktenblatt ca. 10 km vom Flughafen Hurghada und 14 km vom Stadtzentrum; Shuttle nur mit Voranmeldung. Smart-Casual-Kleidung zum Abendessen und Restaurantreservierungen beachten; Zeiten und Leistungen können sich ändern."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Suite Standard",
+                "detail": "23 suites de 27 m² avec vue sur l’arrière de l’hôtel."
+              },
+              {
+                "name": "Suite Jacuzzi",
+                "detail": "71 suites de 50 m² ; vue mer, piscine ou golf selon la catégorie attribuée."
+              },
+              {
+                "name": "Suite Swim-up",
+                "detail": "27 suites de 50 m², vue piscine et jardin ; les piscines swim-up sont annoncées chauffées en hiver."
+              },
+              {
+                "name": "Grandes suites",
+                "detail": "Sept suites Penthouse (110 m², mer), quatre Golf House (58 m², piscine/jardin), deux Golf Pool (65 m², golf) et une Sky View (150 m², mer). Vérifier équipements, terrasse et vue."
+              },
+              {
+                "name": "Équipements des suites",
+                "detail": "La fiche indique télévision intelligente, machine à espresso, miroir de maquillage et Wi-Fi dans les 135 suites ; la plupart disposent d'un jacuzzi pour deux, balcon ou terrasse et fauteuil suspendu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage privée et trois piscines sur place",
+                "detail": "Plage de sable, marina privée et centre Ilios Dive & Aqua. Trois piscines : festive avec jacuzzi, détente avec billards et piscine calme ; deux sont indiquées chauffées en hiver."
+              },
+              {
+                "name": "Accès aux hôtels voisins",
+                "detail": "Accès aux piscines, rivière lente, piscine d’eau salée chauffée et île jacuzzi du Steigenberger ALDAU Beach Hotel ainsi qu’au parc aquatique Steigenberger Aqua Magic. Ces installations sont situées dans les hôtels partenaires ; vérifier accès et horaires."
+              },
+              {
+                "name": "Bien-être, sport et activités",
+                "detail": "Spa Raa avec hammam, sauna, bain de vapeur et jacuzzi, salon de beauté, salle de sport 24 h et yoga. Initiations à la plongée, planche à voile et golf sous réserve de réservation et conditions ; certaines activités et prestations spa sont payantes."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Lifestyle tout compris",
+                "detail": "La formule standard 24 h indique deux options petit-déjeuner, cinq déjeuner, sept dîner, neuf bars, boissons locales alcoolisées et non alcoolisées sélectionnées et minibar réapprovisionné quotidiennement. Gourmet Market, Alex Beach Club, Tanga, S-Square asiatique et Tamarind figurent parmi les options."
+              },
+              {
+                "name": "Ultra Lifestyle tout compris",
+                "detail": "Supplément distinct avec une option de dîner supplémentaire, boissons premium élargies dont certains spiritueux importés, offre à la carte élargie, majordome, massage de 20 minutes une fois par séjour et blanchisserie. Les produits importés peuvent être remplacés selon les conditions de l’hôtel ; vérifier la formule."
+              },
+              {
+                "name": "Réservations et exclusions",
+                "detail": "Standard : Alex Beach Club deux dîners par semaine, Tanga et S-Square une fois chacun, sous réserve de réservation et disponibilité. Service en chambre, jus frais, alcools importés, certains vins, blanchisserie et massage exclus. Ultra prévoit d’autres avantages ; confirmer les conditions actuelles."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Réservé aux adultes",
+                "detail": "L'hôtel est réservé aux adultes ; la fiche fournie ne précise pas l'âge minimum. Confirmer la règle d’âge, la suite et la formule avant paiement."
+              },
+              {
+                "name": "Conseils pratiques",
+                "detail": "Selon la fiche, environ 10 km de l'aéroport d’Hurghada et 14 km du centre-ville ; navette sur réservation préalable. Tenue chic décontractée au dîner, réservations aux restaurants ; horaires et prestations variables."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Suite Standard",
+                "detail": "23 suites de 27 m² con vistas a la parte posterior."
+              },
+              {
+                "name": "Suite Jacuzzi",
+                "detail": "71 suites de 50 m²; vistas al mar, piscina o golf según la categoría asignada."
+              },
+              {
+                "name": "Suite Swim-up",
+                "detail": "27 suites de 50 m² con vistas a piscina y jardín; las piscinas swim-up se indican climatizadas en invierno."
+              },
+              {
+                "name": "Suites grandes",
+                "detail": "Siete Penthouse (110 m², mar), cuatro Golf House (58 m², piscina/jardín), dos Golf Pool (65 m², campo de golf) y una Sky View (150 m², mar). Confirma equipamiento, terraza y vistas."
+              },
+              {
+                "name": "Equipamiento de suites",
+                "detail": "La ficha indica televisor inteligente, cafetera espresso, espejo de maquillaje y wifi en las 135 suites; la mayoría tiene jacuzzi para parejas, balcón o terraza y silla colgante."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa privada y tres piscinas propias",
+                "detail": "Playa de arena, puerto deportivo privado y centro Ilios Dive & Aqua. Tres piscinas: fiesta con jacuzzi, relax con mesas de billar y tranquila; dos se indican climatizadas en invierno."
+              },
+              {
+                "name": "Acceso a hoteles asociados",
+                "detail": "Piscinas, río lento, piscina climatizada de agua salada e isla jacuzzi del Steigenberger ALDAU Beach Hotel, y parque acuático del Steigenberger Aqua Magic. Estas instalaciones están en hoteles asociados; confirma acceso y horarios."
+              },
+              {
+                "name": "Bienestar, deporte y actividades",
+                "detail": "Spa Raa con hammam, sauna, vapor y jacuzzi, salón de belleza, gimnasio 24 h y yoga. Iniciación al buceo, windsurf y golf según reserva y condiciones; algunas actividades y tratamientos de spa tienen coste adicional."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Lifestyle todo incluido",
+                "detail": "La fórmula estándar 24 h indica dos opciones para desayuno, cinco para almuerzo, siete para cena, nueve bares, bebidas locales seleccionadas con y sin alcohol y reposición diaria del minibar. Entre las opciones: Gourmet Market, Alex Beach Club, Tanga, S-Square asiático y Tamarind."
+              },
+              {
+                "name": "Ultra Lifestyle todo incluido",
+                "detail": "Mejora separada con una opción adicional de cena, ampliación de bebidas premium incluidos licores importados seleccionados, oferta a la carta ampliada, mayordomo, masaje de 20 minutos una vez por estancia y lavandería. Los productos importados pueden sustituirse según las condiciones del hotel; verifica el plan."
+              },
+              {
+                "name": "Reservas y exclusiones",
+                "detail": "Estándar: cenas en Alex Beach Club dos veces por semana y Tanga y S-Square una vez cada uno, con reserva y disponibilidad. No incluye servicio de habitaciones, zumos frescos, alcohol importado, algunos vinos, lavandería ni masaje. Ultra ofrece otras prestaciones; confirma las condiciones actuales."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Solo adultos",
+                "detail": "El hotel es solo para adultos; la ficha facilitada no indica edad mínima. Confirma la edad, categoría de suite y régimen antes de pagar."
+              },
+              {
+                "name": "Información práctica",
+                "detail": "Según la ficha, a unos 10 km del aeropuerto de Hurghada y 14 km del centro; transporte lanzadera con reserva previa. Vestimenta elegante informal en la cena y reservas de restaurante; horarios e inclusiones pueden variar."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Suite Standard",
+                "detail": "23 suite di 27 m² con vista sul retro."
+              },
+              {
+                "name": "Suite Jacuzzi",
+                "detail": "71 suite di 50 m²; vista mare, piscina o golf secondo la categoria assegnata."
+              },
+              {
+                "name": "Suite Swim-up",
+                "detail": "27 suite di 50 m² con vista piscina e giardino; le piscine swim-up risultano riscaldate in inverno."
+              },
+              {
+                "name": "Suite più grandi",
+                "detail": "Sette Penthouse (110 m², mare), quattro Golf House (58 m², piscina/giardino), due Golf Pool (65 m², golf) e una Sky View (150 m², mare). Confermare dotazioni, terrazza e vista."
+              },
+              {
+                "name": "Dotazioni delle suite",
+                "detail": "La scheda indica smart TV, macchina espresso, specchio da trucco e Wi-Fi in tutte le 135 suite; la maggior parte ha vasca idromassaggio per coppie, balcone o terrazza e sedia sospesa."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia privata e tre piscine in loco",
+                "detail": "Spiaggia sabbiosa, marina privata e Ilios Dive & Aqua Center. Tre piscine: party con jacuzzi, relax con tavoli da biliardo e piscina tranquilla; due risultano riscaldate in inverno."
+              },
+              {
+                "name": "Accesso agli hotel vicini",
+                "detail": "Piscine, lazy river, piscina di acqua salata riscaldata e isola jacuzzi dello Steigenberger ALDAU Beach Hotel, oltre al parco acquatico dello Steigenberger Aqua Magic. Le strutture appartengono agli hotel affiliati; verificare accesso e orari."
+              },
+              {
+                "name": "Benessere, fitness e attività",
+                "detail": "Spa Raa con hammam, sauna, bagno turco e jacuzzi, salone di bellezza, palestra 24 ore e yoga. Introduzioni a immersioni, windsurf e golf su prenotazione e secondo le condizioni; alcune attività e trattamenti spa sono a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Lifestyle All Inclusive",
+                "detail": "Il piano standard 24 ore indica due opzioni per la colazione, cinque a pranzo, sette a cena, nove bar, bevande locali selezionate alcoliche e analcoliche e minibar rifornito ogni giorno. Tra le opzioni: Gourmet Market, Alex Beach Club, Tanga, ristoranti asiatici S-Square e Tamarind."
+              },
+              {
+                "name": "Ultra Lifestyle All Inclusive",
+                "detail": "Upgrade separato con un’opzione aggiuntiva per la cena, più bevande premium tra cui alcuni liquori importati, offerta à la carte più ampia, maggiordomo, massaggio di 20 minuti una volta per soggiorno e lavanderia. I prodotti importati possono essere sostituiti in base alle condizioni; verificare il piano."
+              },
+              {
+                "name": "Prenotazioni ed esclusioni",
+                "detail": "Standard: cena all’Alex Beach Club due volte a settimana, Tanga e S-Square una volta ciascuno, previa prenotazione e disponibilità. Esclusi servizio in camera, succhi freschi, alcol importato, alcuni vini, lavanderia e massaggi. Ultra ha inclusioni diverse; verificare le condizioni attuali."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Solo adulti",
+                "detail": "L’hotel è riservato agli adulti; la scheda fornita non indica l’età minima. Verificare età, suite e trattamento prima di pagare."
+              },
+              {
+                "name": "Informazioni pratiche",
+                "detail": "Secondo la scheda, circa 10 km dall’aeroporto di Hurghada e 14 km dal centro; navetta su prenotazione. Abbigliamento smart casual a cena e prenotazioni ai ristoranti; orari e inclusioni possono cambiare."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Apartament Standard",
+                "detail": "23 apartamenty o powierzchni 27 m² z widokiem na tył hotelu."
+              },
+              {
+                "name": "Apartament Jacuzzi",
+                "detail": "71 apartamentów o powierzchni 50 m²; widok na morze, basen lub pole golfowe zależnie od przydzielonej kategorii."
+              },
+              {
+                "name": "Apartament Swim-up",
+                "detail": "27 apartamentów po 50 m² z widokiem na basen i ogród; baseny swim-up są według hotelu podgrzewane zimą."
+              },
+              {
+                "name": "Większe apartamenty",
+                "detail": "Siedem Penthouse (110 m², morze), cztery Golf House (58 m², basen/ogród), dwa Golf Pool (65 m², pole golfowe) i jeden Sky View (150 m², morze). Potwierdź wyposażenie, taras i widok."
+              },
+              {
+                "name": "Wyposażenie apartamentów",
+                "detail": "Karta hotelu podaje smart TV, ekspres do kawy, lusterko do makijażu i Wi-Fi w 135 apartamentach; większość posiada jacuzzi dla par, balkon lub taras i wiszący fotel."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Prywatna plaża i trzy baseny na miejscu",
+                "detail": "Piaszczysta plaża, prywatna marina i centrum Ilios Dive & Aqua. Trzy baseny: imprezowy z jacuzzi, relaksacyjny ze stołami bilardowymi i spokojny; dwa są według hotelu podgrzewane zimą."
+              },
+              {
+                "name": "Dostęp do sąsiednich hoteli",
+                "detail": "Baseny, leniwa rzeka, podgrzewany basen ze słoną wodą i wyspa jacuzzi w Steigenberger ALDAU Beach Hotel oraz aquapark Steigenberger Aqua Magic. Obiekty znajdują się w hotelach siostrzanych; sprawdź dostęp i godziny."
+              },
+              {
+                "name": "Wellness, fitness i aktywności",
+                "detail": "Spa Raa z hammamem, sauną, łaźnią parową i jacuzzi, salon piękności, całodobowa siłownia i joga. Zajęcia wprowadzające do nurkowania, windsurfingu i golfa po rezerwacji i zależnie od warunków; niektóre aktywności i zabiegi spa są płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Lifestyle All Inclusive",
+                "detail": "Standardowy całodobowy pakiet wymienia dwie opcje śniadania, pięć obiadu, siedem kolacji, dziewięć barów, wybrane lokalne napoje alkoholowe i bezalkoholowe oraz codzienne uzupełnianie minibaru. Wśród opcji Gourmet Market, Alex Beach Club, Tanga, azjatyckie S-Square i Tamarind."
+              },
+              {
+                "name": "Ultra Lifestyle All Inclusive",
+                "detail": "Osobne rozszerzenie obejmuje dodatkową opcję kolacji, szerszy wybór napojów premium, w tym wybrane alkohole importowane, rozszerzone menu à la carte, lokaja, 20-minutowy masaż raz na pobyt i pranie. Importowane produkty mogą zostać zastąpione zgodnie z warunkami hotelu; sprawdź pakiet."
+              },
+              {
+                "name": "Rezerwacje i wyłączenia",
+                "detail": "Standard: kolacje w Alex Beach Club dwa razy w tygodniu, Tanga i S-Square po jednym razie, po rezerwacji i w zależności od dostępności. Wyłączone: room service, świeże soki, alkohol importowany, niektóre wina, pranie i masaż. Ultra ma inne świadczenia; potwierdź aktualne warunki."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Tylko dla dorosłych",
+                "detail": "Hotel przyjmuje wyłącznie dorosłych; przekazana karta nie podaje minimalnego wieku. Potwierdź wiek, kategorię apartamentu i pakiet posiłków przed zapłatą."
+              },
+              {
+                "name": "Informacje praktyczne",
+                "detail": "Według karty około 10 km od lotniska w Hurghadzie i 14 km od centrum; bus po wcześniejszej rezerwacji. Na kolację obowiązuje strój smart casual, w restauracjach rezerwacje; godziny i świadczenia mogą się zmienić."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Apartmá Standard",
+                "detail": "23 apartmá o ploše 27 m² s výhledem do zadní části hotelu."
+              },
+              {
+                "name": "Apartmá Jacuzzi",
+                "detail": "71 apartmá o ploše 50 m²; výhled na moře, bazén nebo golfové hřiště podle přidělené kategorie."
+              },
+              {
+                "name": "Apartmá Swim-up",
+                "detail": "27 apartmá o ploše 50 m² s výhledem na bazén a zahradu; swim-up bazény jsou podle hotelu v zimě vyhřívané."
+              },
+              {
+                "name": "Větší apartmá",
+                "detail": "Sedm Penthouse (110 m², moře), čtyři Golf House (58 m², bazén/zahrada), dvě Golf Pool (65 m², golfové hřiště) a jedno Sky View (150 m², moře). Ověřte vybavení, terasu a výhled."
+              },
+              {
+                "name": "Vybavení apartmá",
+                "detail": "Podle informačního listu má všech 135 apartmá chytrý televizor, kávovar na espresso, kosmetické zrcadlo a Wi-Fi; většina má vířivku pro dva, balkon nebo terasu a závěsné křeslo."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Soukromá pláž a tři vlastní bazény",
+                "detail": "Písečná pláž, soukromý přístav a centrum Ilios Dive & Aqua. Tři bazény: party s vířivkou, relaxační s kulečníkovými stoly a klidový; dva jsou podle hotelu v zimě vyhřívané."
+              },
+              {
+                "name": "Vstup do sousedních hotelů",
+                "detail": "Bazény, líná řeka, vyhřívaný bazén se slanou vodou a vířivkový ostrůvek ve Steigenberger ALDAU Beach Hotel a aquapark ve Steigenberger Aqua Magic. Zařízení jsou v sesterských hotelech; ověřte podmínky vstupu a otevírací dobu."
+              },
+              {
+                "name": "Wellness, fitness a aktivity",
+                "detail": "Raa Spa s hammamem, saunou, párou a vířivkou, kosmetický salon, nonstop posilovna a jóga. Úvodní lekce potápění, windsurfingu a golfu dle rezervace a podmínek; některé aktivity a procedury spa jsou placené."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Lifestyle All Inclusive",
+                "detail": "Standardní 24hodinový balíček uvádí dvě možnosti snídaně, pět oběda, sedm večeře, devět barů, vybrané místní alkoholické i nealkoholické nápoje a denní doplňování minibaru. Mezi možnostmi jsou Gourmet Market, Alex Beach Club, Tanga, asijské S-Square a Tamarind."
+              },
+              {
+                "name": "Ultra Lifestyle All Inclusive",
+                "detail": "Samostatné rozšíření s další možností večeře, širším výběrem prémiových nápojů včetně vybraných dovážených lihovin, rozšířeným menu à la carte, službou komorníka, 20minutovou masáží jednou za pobyt a praním. Dovážené produkty mohou být dle podmínek hotelu nahrazeny; ověřte balíček."
+              },
+              {
+                "name": "Rezervace a výluky",
+                "detail": "Standard: Alex Beach Club dvakrát týdně, Tanga a S-Square každý jednou, po rezervaci a podle dostupnosti. Nezahrnuje pokojovou službu, čerstvé džusy, dovážený alkohol, některá vína, praní ani masáže. Ultra má jiné výhody; ověřte aktuální podmínky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pouze pro dospělé",
+                "detail": "Hotel je pouze pro dospělé; dodaný informační list neuvádí minimální věk. Před platbou ověřte věkové podmínky, kategorii apartmá a stravovací balíček."
+              },
+              {
+                "name": "Praktické údaje",
+                "detail": "Podle informačního listu přibližně 10 km od letiště v Hurghadě a 14 km od centra města; kyvadlová doprava po předchozí rezervaci. Na večeři smart casual a rezervace v restauracích; časy a služby se mohou měnit."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Люкс Standard",
+                "detail": "23 люкса площадью 27 м² с видом на задний двор."
+              },
+              {
+                "name": "Люкс Jacuzzi",
+                "detail": "71 люкс площадью 50 м²; вид на море, бассейн или поле для гольфа в зависимости от назначенной категории."
+              },
+              {
+                "name": "Люкс Swim-up",
+                "detail": "27 люксов площадью 50 м² с видом на бассейн и сад; по информации отеля бассейны Swim-up подогреваются зимой."
+              },
+              {
+                "name": "Люксы большей площади",
+                "detail": "Семь Penthouse (110 м², море), четыре Golf House (58 м², бассейн/сад), два Golf Pool (65 м², поле для гольфа) и один Sky View (150 м², море). Уточняйте оснащение, террасу и вид."
+              },
+              {
+                "name": "Оснащение люксов",
+                "detail": "Информационный лист указывает смарт-телевизор, эспрессо-машину, зеркало для макияжа и Wi-Fi во всех 135 люксах; в большинстве есть джакузи для пары, балкон или терраса и подвесное кресло."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Частный пляж и три бассейна на территории",
+                "detail": "Песчаный пляж, частная марина и центр Ilios Dive & Aqua. Три бассейна: для вечеринок с джакузи, для отдыха с бильярдными столами и спокойный; согласно отелю два подогреваются зимой."
+              },
+              {
+                "name": "Доступ в соседние отели",
+                "detail": "Бассейны, ленивая река, подогреваемый бассейн с морской водой и остров джакузи в Steigenberger ALDAU Beach Hotel, а также аквапарк Steigenberger Aqua Magic. Объекты находятся в отелях-партнёрах; уточняйте доступ и часы работы."
+              },
+              {
+                "name": "Оздоровление, фитнес и активности",
+                "detail": "Raa Spa с хаммамом, сауной, парной и джакузи, салон красоты, круглосуточный тренажёрный зал и йога. Вводные занятия по дайвингу, виндсёрфингу и гольфу при бронировании и подходящих условиях; некоторые активности и спа-процедуры платные."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Lifestyle «всё включено»",
+                "detail": "Стандартный круглосуточный пакет предусматривает два варианта завтрака, пять обеда, семь ужина, девять баров, выбранные местные алкогольные и безалкогольные напитки и ежедневное пополнение мини-бара. В числе вариантов Gourmet Market, Alex Beach Club, Tanga, азиатские рестораны S-Square и Tamarind."
+              },
+              {
+                "name": "Ultra Lifestyle «всё включено»",
+                "detail": "Отдельное повышение пакета: дополнительный вариант ужина, расширенный выбор премиальных напитков, в том числе отдельных импортных, расширенное меню à la carte, услуги дворецкого, 20 минут массажа один раз за проживание и прачечная. Импортные напитки могут заменяться по условиям отеля; уточняйте пакет."
+              },
+              {
+                "name": "Бронирование и исключения",
+                "detail": "Стандарт: ужин в Alex Beach Club дважды в неделю, в Tanga и S-Square по одному разу, при бронировании и наличии мест. Не включены обслуживание номеров, свежие соки, импортный алкоголь, некоторые вина, прачечная и массаж. У Ultra другие условия; уточняйте актуальные правила."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Только для взрослых",
+                "detail": "Отель принимает только взрослых; предоставленный лист не указывает минимальный возраст. Уточняйте возрастные ограничения, категорию люкса и питание перед оплатой."
+              },
+              {
+                "name": "Практические сведения",
+                "detail": "По информационному листу около 10 км от аэропорта Хургады и 14 км от центра; шаттл по предварительной записи. На ужин одежда smart casual, в ресторанах бронирование; время работы и включённые услуги могут изменяться."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Standart Süit",
+                "detail": "Arka avlu manzaralı 27 m² büyüklüğünde 23 süit."
+              },
+              {
+                "name": "Jakuzili Süit",
+                "detail": "50 m² büyüklüğünde 71 süit; verilen kategoriye göre deniz, havuz veya golf sahası manzarası."
+              },
+              {
+                "name": "Swim-up Süit",
+                "detail": "Havuz ve bahçe manzaralı 50 m² büyüklüğünde 27 süit; otel, swim-up havuzlarının kışın ısıtıldığını belirtiyor."
+              },
+              {
+                "name": "Daha büyük süitler",
+                "detail": "Yedi Penthouse (110 m², deniz), dört Golf House (58 m², havuz/bahçe), iki Golf Pool (65 m², golf sahası) ve bir Sky View (150 m², deniz). Donanımı, terası ve manzarayı teyit edin."
+              },
+              {
+                "name": "Süit donanımı",
+                "detail": "Bilgi formuna göre 135 süitin tamamında akıllı TV, espresso makinesi, makyaj aynası ve Wi-Fi bulunur; çoğunda çift kişilik jakuzi, balkon veya teras ve asma koltuk vardır."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Özel plaj ve otelde üç havuz",
+                "detail": "Kum plaj, özel marina ve Ilios Dive & Aqua Center. Jakuzili parti havuzu, bilardo masalı dinlenme havuzu ve sakin havuz; ikisinin kışın ısıtıldığı belirtiliyor."
+              },
+              {
+                "name": "Komşu otel tesislerine erişim",
+                "detail": "Steigenberger ALDAU Beach Hotel havuzları, yavaş akıntılı nehir, ısıtmalı tuzlu su havuzu ve jakuzi adası ile Steigenberger Aqua Magic su parkı. Tesisler kardeş otellerdedir; erişim ve çalışma saatlerini doğrulayın."
+              },
+              {
+                "name": "Wellness, fitness ve aktiviteler",
+                "detail": "Hamam, sauna, buhar odası ve jakuzili Raa Spa, güzellik salonu, 24 saat spor salonu ve yoga. Dalış, rüzgâr sörfü ve golf tanıtım dersleri rezervasyon ve koşullara bağlıdır; bazı etkinlikler ve spa uygulamaları ücretlidir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Lifestyle Her Şey Dahil",
+                "detail": "24 saatlik standart plan iki kahvaltı, beş öğle ve yedi akşam yemeği seçeneği, dokuz bar, seçili yerli alkollü ve alkolsüz içecekler ve günlük minibar yenilemesi sunar. Gourmet Market, Alex Beach Club, Tanga, Asya restoranları S-Square ve Tamarind seçenekler arasındadır."
+              },
+              {
+                "name": "Ultra Lifestyle Her Şey Dahil",
+                "detail": "Ayrı yükseltme ek akşam yemeği seçeneği, seçili ithal içkiler dahil genişletilmiş premium içecekler, genişletilmiş alakart seçenekler, özel uşak, konaklama başına bir kez 20 dakikalık masaj ve çamaşır hizmeti sunar. Otel koşullarına göre ithal ürünler değiştirilebilir; paketi doğrulayın."
+              },
+              {
+                "name": "Rezervasyonlar ve kapsam dışı hizmetler",
+                "detail": "Standart: Alex Beach Club akşam yemeği haftada iki kez, Tanga ve S-Square birer kez; rezervasyon ve müsaitliğe bağlıdır. Oda servisi, taze meyve suları, ithal alkol, bazı şaraplar, çamaşır ve masaj kapsam dışıdır. Ultra farklı haklar içerir; güncel koşulları teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Yalnızca yetişkinler",
+                "detail": "Otel yalnızca yetişkinlere açıktır; verilen bilgi formunda asgari yaş belirtilmiyor. Ödeme öncesi yaş şartını, süit kategorisini ve yemek planını teyit edin."
+              },
+              {
+                "name": "Pratik bilgiler",
+                "detail": "Bilgi formuna göre Hurgada Havalimanı yaklaşık 10 km, şehir merkezi 14 km; servis için önceden rezervasyon gerekir. Akşam yemeğinde smart casual kıyafet ve restoran rezervasyonları; saatler ve kapsam değişebilir."
+              }
+            ]
           }
         }
       }
@@ -37648,26 +39231,35 @@
       "name": "Tropitel Sahl Hasheesh",
       "area": "sahl",
       "district": "South Bay",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "beach",
         "pool",
         "spa",
         "lagoon",
-        "family"
+        "family",
+        "allinclusive",
+        "kidsclub",
+        "waterpark",
+        "diving",
+        "sport",
+        "entertainment",
+        "suites"
       ],
-      "rooms": 0,
+      "rooms": 543,
       "airport": 25,
       "source": "https://www.tropitelhotels.com/tropitel-sahl-hasheesh/experiences",
       "details": {
         "official": "https://www.tropitelhotels.com/tropitel-sahl-hasheesh/experiences",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-25",
         "beach": "private",
         "policy": "family",
         "heated": true,
         "sources": [
-          "https://www.booking.com/hotel/eg/tropitel-sahl-hasheesh.html"
-        ]
+          "https://www.booking.com/hotel/eg/tropitel-sahl-hasheesh.html",
+          "https://www.tropitelhotels.com/tropitel-sahl-hasheesh/experiences"
+        ],
+        "meals": "all-inclusive"
       },
       "photos": [
         {
@@ -37684,124 +39276,660 @@
       "profile": {
         "rooms": [
           {
-            "name": "Classic and Deluxe",
-            "detail": "The listing shows twin or double bedding options."
+            "name": "Deluxe and Superior rooms",
+            "detail": "48 m²; the hotel lists occupancy up to 2 adults and 2 children."
           },
           {
-            "name": "Superior Sea View",
-            "detail": "A separate sea-facing room category."
-          },
-          {
-            "name": "Club Double",
-            "detail": "A double-bed category separate from Deluxe."
-          },
-          {
-            "name": "Premium Executive Suite",
-            "detail": "Listed with a queen bed and a sofa bed."
+            "name": "Club Room",
+            "detail": "65 m²; up to 2 adults and 2 children according to the fact sheet."
           },
           {
             "name": "Family Suite",
-            "detail": "Listed with a queen bed and two singles."
+            "detail": "80 m²; up to 3 adults and 2 children."
+          },
+          {
+            "name": "Executive Suite",
+            "detail": "120 m²; two sea-view balconies. Confirm sleeping arrangements and capacity before booking."
           }
         ],
         "facilities": [
           {
-            "name": "Pools and children's facilities",
-            "detail": "Three outdoor pools are described as heated in winter. A children's pool and aqua park are also listed."
+            "name": "Beach and lagoon",
+            "detail": "Private beach along a shared seafront promenade; a natural saltwater lagoon is sheltered by the reef. Sea access depends on conditions."
           },
           {
-            "name": "Beach and accessibility",
-            "detail": "Private beach area; the listing includes wheelchair access and toilet grab rails."
+            "name": "Pools and aqua park",
+            "detail": "The fact sheet lists four pools, waterslides, a children's pool and outdoor Jacuzzi; a heated infinity pool and winter heating for the children's pool are specified. Confirm seasonal operation."
+          },
+          {
+            "name": "Family facilities",
+            "detail": "Kids' club for ages 4–12, playground, playroom and children's water areas. Confirm supervision requirements."
+          },
+          {
+            "name": "Wellness and activities",
+            "detail": "Gym, tennis, diving centre, animation and spa with Turkish bath, steam room and sauna. Some services carry extra charges."
           }
         ],
         "dining": [
           {
             "name": "Palm and Waves",
-            "detail": "Listed as main restaurants."
+            "detail": "Main international buffet restaurants for breakfast, lunch and dinner."
           },
           {
-            "name": "Il Pomodoro and Dolma Bache",
-            "detail": "Italian and Turkish options respectively."
+            "name": "Ultra All Inclusive",
+            "detail": "Includes specified soft drinks and local alcoholic beverages. The standard minibar is refilled with soft drinks; confirm the meal plan and beverage eligibility for your rate."
           },
           {
-            "name": "Mumbai and Mexican restaurant",
-            "detail": "Indian and Mexican options appear in the restaurant directory."
+            "name": "Specialty restaurants",
+            "detail": "Italian Il Pomodoro, Mexican and Indian Mumbai require advance reservation and minimum stay; the hotel sheets give different minimum stays, so confirm the current entitlement. Turkish Dolma Bahçe is extra charge."
+          },
+          {
+            "name": "Additional charges",
+            "detail": "Sky Bar, imported alcoholic drinks, diving, spa and certain services are chargeable; the Premium concept is an extra-cost upgrade."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 15:00; check-out by 12:00."
+            "name": "Booking details",
+            "detail": "543 rooms across the five hotel-listed room types. Confirm room layout, child ages, arrival and departure conditions and accessibility needs before booking."
           },
           {
-            "name": "Children",
-            "detail": "All ages are accepted."
-          },
-          {
-            "name": "Pets",
-            "detail": "The listing does not allow pets."
+            "name": "Meal plan and seasonal facilities",
+            "detail": "Confirm restaurant visits, drink inclusions, pool heating and aqua-park opening hours for the booked dates and rate."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف كلاسيك وديلوكس",
-                "detail": "تذكر القائمة خيار سرير مزدوج أو سريرَين مفردَين."
+                "name": "غرف ديلوكس وسوبيريور",
+                "detail": "٤٨ م²؛ يذكر الفندق إشغالًا حتى بالغين وطفلين."
               },
               {
-                "name": "سوبيريور بإطلالة بحرية",
-                "detail": "فئة غرف مستقلة مطلة على البحر."
-              },
-              {
-                "name": "غرفة كلوب مزدوجة",
-                "detail": "فئة بسرير مزدوج مستقلة عن ديلوكس."
-              },
-              {
-                "name": "جناح تنفيذي بريميوم",
-                "detail": "مدرج بسرير مزدوج كبير وسرير أريكة."
+                "name": "غرفة كلوب",
+                "detail": "٦٥ م²؛ حتى بالغين وطفلين وفقًا لنشرة الفندق."
               },
               {
                 "name": "جناح عائلي",
-                "detail": "مدرج بسرير مزدوج كبير وسريرَين مفردَين."
+                "detail": "٨٠ م²؛ حتى ٣ بالغين وطفلين."
+              },
+              {
+                "name": "جناح تنفيذي",
+                "detail": "١٢٠ م² مع شرفتين بإطلالة بحرية. تأكد من الأسرّة والإشغال قبل الحجز."
               }
             ],
             "facilities": [
               {
-                "name": "المسابح ومرافق الأطفال",
-                "detail": "تذكر القائمة تدفئة ثلاثة مسابح خارجية في الشتاء، إلى جانب مسبح أطفال وأكوا بارك."
+                "name": "الشاطئ واللاجون",
+                "detail": "شاطئ خاص على ممشى بحري مشترك؛ لاجون طبيعي بمياه مالحة تحميه الشعاب المرجانية. دخول البحر حسب الأحوال."
               },
               {
-                "name": "الشاطئ وإمكانية الوصول",
-                "detail": "منطقة شاطئ خاص مع إمكانية دخول الكراسي المتحركة ومقابض دعم في دورات المياه بحسب القائمة."
+                "name": "المسابح والأكوا بارك",
+                "detail": "تذكر النشرة أربعة مسابح وزحاليق مائية ومسبح أطفال وجاكوزي خارجي، مع مسبح إنفينيتي مدفّأ وتدفئة مسبح الأطفال شتاءً. تأكد من التشغيل الموسمي."
+              },
+              {
+                "name": "مرافق العائلات",
+                "detail": "نادي أطفال لأعمار ٤–١٢ سنة وملعب وغرفة ألعاب ومناطق لعب مائية للأطفال. تأكد من اشتراطات الإشراف."
+              },
+              {
+                "name": "العافية والأنشطة",
+                "detail": "جيم وتنس ومركز غوص وترفيه وسبا مع حمام تركي وبخار وساونا. بعض الخدمات برسوم إضافية."
               }
             ],
             "dining": [
               {
                 "name": "بالم وويفز",
-                "detail": "مطعمان رئيسيان مدرجان."
+                "detail": "مطعما بوفيه رئيسيان للإفطار والغداء والعشاء بأطباق عالمية."
               },
               {
-                "name": "إيل بومودورو ودولما باشا",
-                "detail": "خيارات إيطالية وتركية على التوالي."
+                "name": "ألترا أول إنكلوسيف",
+                "detail": "يشمل مشروبات غير كحولية ومشروبات كحولية محلية محددة. يُعاد ملء الميني بار القياسي بمشروبات غير كحولية؛ تأكد من النظام والاستحقاق حسب سعر الحجز."
               },
               {
-                "name": "مومباي والمطعم المكسيكي",
-                "detail": "تذكر القائمة خيارَين هنديًا ومكسيكيًا."
+                "name": "المطاعم المتخصصة",
+                "detail": "الإيطالي Il Pomodoro والمكسيكي والهندي Mumbai تتطلب حجزًا مسبقًا وحدًا أدنى للإقامة؛ تختلف المدة في نشرات الفندق، لذا تأكد من الاستحقاق الحالي. المطعم التركي Dolma Bahçe برسوم إضافية."
+              },
+              {
+                "name": "رسوم إضافية",
+                "detail": "سكاي بار والمشروبات الكحولية المستوردة والغوص والسبا وبعض الخدمات برسوم؛ باقة بريميوم ترقية مدفوعة."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "تسجيل الوصول من ١٥:٠٠ والمغادرة حتى ١٢:٠٠."
+                "name": "تفاصيل الحجز",
+                "detail": "٥٤٣ غرفة ضمن خمس فئات يذكرها الفندق. تأكد من توزيع الأسرّة وأعمار الأطفال وشروط الوصول والمغادرة واحتياجات إمكانية الوصول قبل الحجز."
               },
               {
-                "name": "الأطفال",
-                "detail": "يُستقبل الأطفال بجميع الأعمار."
+                "name": "نظام الوجبات والمرافق الموسمية",
+                "detail": "تأكد من زيارات المطاعم والمشروبات المشمولة وتدفئة المسابح ومواعيد الأكوا بارك حسب تواريخ وسعر الحجز."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Deluxe- und Superiorzimmer",
+                "detail": "48 m²; laut Hotel bis zu 2 Erwachsene und 2 Kinder."
               },
               {
-                "name": "الحيوانات الأليفة",
-                "detail": "لا يُسمح بالحيوانات الأليفة."
+                "name": "Clubzimmer",
+                "detail": "65 m²; laut Datenblatt bis zu 2 Erwachsene und 2 Kinder."
+              },
+              {
+                "name": "Familiensuite",
+                "detail": "80 m²; bis zu 3 Erwachsene und 2 Kinder."
+              },
+              {
+                "name": "Executive-Suite",
+                "detail": "120 m²; zwei Balkone mit Meerblick. Schlafplätze und Belegung vor der Buchung klären."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Lagune",
+                "detail": "Privater Strand an einer gemeinsamen Promenade; natürliche Salzwasserlagune, durch das Riff geschützt. Meereszugang abhängig von den Bedingungen."
+              },
+              {
+                "name": "Pools und Aquapark",
+                "detail": "Das Hotel nennt vier Pools, Wasserrutschen, Kinderbecken und Außenwhirlpool; beheizter Infinity-Pool und Kinderbecken im Winter. Saisonale Öffnung bestätigen lassen."
+              },
+              {
+                "name": "Familienangebote",
+                "detail": "Kinderclub von 4 bis 12 Jahren, Spielplatz, Spielzimmer und Wasserspielbereiche. Betreuungsvorgaben klären."
+              },
+              {
+                "name": "Wellness und Aktivitäten",
+                "detail": "Fitnessraum, Tennis, Tauchzentrum, Animation und Spa mit Hamam, Dampfbad und Sauna. Manche Leistungen kosten extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Palm und Waves",
+                "detail": "Internationale Hauptbuffets zum Frühstück, Mittag- und Abendessen."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Bestimmte alkoholfreie und lokale alkoholische Getränke sind enthalten. Die Standard-Minibar wird mit alkoholfreien Getränken aufgefüllt; Tarif und Getränkeregeln bestätigen lassen."
+              },
+              {
+                "name": "Spezialitätenrestaurants",
+                "detail": "Il Pomodoro (italienisch), mexikanisches Restaurant und Mumbai (indisch) erfordern Reservierung und Mindestaufenthalt; Hotelblätter nennen unterschiedliche Mindestaufenthalte. Aktuelle Regeln klären. Türkisches Dolma Bahçe ist kostenpflichtig."
+              },
+              {
+                "name": "Zusatzkosten",
+                "detail": "Sky Bar, importierter Alkohol, Tauchen, Spa und bestimmte Dienstleistungen kosten extra; Premium-Konzept gegen Aufpreis."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Buchungsdetails",
+                "detail": "543 Zimmer in fünf vom Hotel genannten Kategorien. Bettenaufteilung, Kinderalter, An- und Abreise sowie Barrierefreiheit vor Buchung klären."
+              },
+              {
+                "name": "Verpflegung und Saison",
+                "detail": "Restaurantbesuche, enthaltene Getränke, Poolheizung und Aquapark-Zeiten passend zu Reisedaten und Tarif bestätigen lassen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres Deluxe et Superior",
+                "detail": "48 m² ; jusqu’à 2 adultes et 2 enfants selon l’hôtel."
+              },
+              {
+                "name": "Chambre Club",
+                "detail": "65 m² ; jusqu’à 2 adultes et 2 enfants selon la fiche."
+              },
+              {
+                "name": "Suite familiale",
+                "detail": "80 m² ; jusqu’à 3 adultes et 2 enfants."
+              },
+              {
+                "name": "Suite Executive",
+                "detail": "120 m² ; deux balcons avec vue sur la mer. Vérifiez les couchages et la capacité avant de réserver."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et lagon",
+                "detail": "Plage privée le long d’une promenade commune ; lagon naturel salé protégé par le récif. Accès à la mer selon les conditions."
+              },
+              {
+                "name": "Piscines et parc aquatique",
+                "detail": "La fiche indique quatre piscines, des toboggans, un bassin enfants et un jacuzzi extérieur ; piscine à débordement chauffée et bassin enfants chauffé en hiver. Vérifiez l’ouverture saisonnière."
+              },
+              {
+                "name": "Équipements familiaux",
+                "detail": "Club enfants de 4 à 12 ans, aire de jeux, salle de jeux et espaces aquatiques. Vérifiez les modalités de surveillance."
+              },
+              {
+                "name": "Bien-être et activités",
+                "detail": "Salle de sport, tennis, centre de plongée, animation et spa avec hammam, bain de vapeur et sauna. Certains services sont payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Palm et Waves",
+                "detail": "Restaurants buffets principaux, cuisine internationale pour petit-déjeuner, déjeuner et dîner."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Certaines boissons sans alcool et alcoolisées locales sont incluses. Le minibar standard est réapprovisionné en boissons sans alcool ; vérifiez la formule et les droits selon le tarif."
+              },
+              {
+                "name": "Restaurants de spécialités",
+                "detail": "Il Pomodoro italien, le restaurant mexicain et Mumbai indien exigent une réservation et une durée minimale ; les fiches diffèrent sur cette durée. Vérifiez les droits actuels. Dolma Bahçe turc est payant."
+              },
+              {
+                "name": "Suppléments",
+                "detail": "Sky Bar, alcools importés, plongée, spa et certains services sont payants ; la formule Premium est une option payante."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Réservation",
+                "detail": "543 chambres en cinq catégories selon l’hôtel. Confirmez les couchages, l’âge des enfants, les conditions d’arrivée et de départ et l’accessibilité."
+              },
+              {
+                "name": "Formule et équipements saisonniers",
+                "detail": "Confirmez les visites aux restaurants, les boissons incluses, le chauffage des piscines et les horaires du parc aquatique pour vos dates et votre tarif."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones Deluxe y Superior",
+                "detail": "48 m²; el hotel indica hasta 2 adultos y 2 niños."
+              },
+              {
+                "name": "Habitación Club",
+                "detail": "65 m²; hasta 2 adultos y 2 niños según la ficha."
+              },
+              {
+                "name": "Suite familiar",
+                "detail": "80 m²; hasta 3 adultos y 2 niños."
+              },
+              {
+                "name": "Suite Executive",
+                "detail": "120 m²; dos balcones con vistas al mar. Confirma camas y ocupación antes de reservar."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y laguna",
+                "detail": "Playa privada junto a un paseo marítimo compartido; laguna natural de agua salada protegida por el arrecife. Acceso al mar según las condiciones."
+              },
+              {
+                "name": "Piscinas y parque acuático",
+                "detail": "La ficha indica cuatro piscinas, toboganes, piscina infantil y jacuzzi exterior; piscina infinita climatizada y piscina infantil climatizada en invierno. Confirma el funcionamiento estacional."
+              },
+              {
+                "name": "Instalaciones familiares",
+                "detail": "Club infantil de 4 a 12 años, parque infantil, sala de juegos y zonas de agua. Confirma las condiciones de supervisión."
+              },
+              {
+                "name": "Bienestar y actividades",
+                "detail": "Gimnasio, tenis, centro de buceo, animación y spa con baño turco, vapor y sauna. Algunos servicios tienen coste adicional."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Palm y Waves",
+                "detail": "Restaurantes bufé internacionales principales para desayuno, almuerzo y cena."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Incluye determinadas bebidas sin alcohol y bebidas alcohólicas locales. El minibar estándar se repone con bebidas sin alcohol; confirma la fórmula y las condiciones de la tarifa."
+              },
+              {
+                "name": "Restaurantes de especialidades",
+                "detail": "Il Pomodoro italiano, el mexicano y Mumbai indio requieren reserva anticipada y estancia mínima; las fichas difieren en la duración mínima. Confirma las condiciones vigentes. Dolma Bahçe turco tiene coste adicional."
+              },
+              {
+                "name": "Cargos adicionales",
+                "detail": "Sky Bar, alcohol importado, buceo, spa y ciertos servicios son de pago; Premium es una mejora de pago."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Detalles de reserva",
+                "detail": "543 habitaciones en cinco categorías según el hotel. Confirma camas, edades de niños, condiciones de llegada y salida y accesibilidad antes de reservar."
+              },
+              {
+                "name": "Régimen e instalaciones estacionales",
+                "detail": "Confirma visitas a restaurantes, bebidas incluidas, climatización de piscinas y horarios del parque acuático para tus fechas y tarifa."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere Deluxe e Superior",
+                "detail": "48 m²; l’hotel indica fino a 2 adulti e 2 bambini."
+              },
+              {
+                "name": "Camera Club",
+                "detail": "65 m²; fino a 2 adulti e 2 bambini secondo la scheda."
+              },
+              {
+                "name": "Suite familiare",
+                "detail": "80 m²; fino a 3 adulti e 2 bambini."
+              },
+              {
+                "name": "Suite Executive",
+                "detail": "120 m²; due balconi con vista mare. Confermare posti letto e occupazione prima di prenotare."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e laguna",
+                "detail": "Spiaggia privata lungo una passeggiata condivisa; laguna naturale salata protetta dalla barriera corallina. Accesso al mare secondo le condizioni."
+              },
+              {
+                "name": "Piscine e parco acquatico",
+                "detail": "La scheda indica quattro piscine, scivoli, piscina per bambini e idromassaggio all’aperto; piscina a sfioro riscaldata e piscina per bambini riscaldata in inverno. Verificare l’apertura stagionale."
+              },
+              {
+                "name": "Servizi per famiglie",
+                "detail": "Miniclub dai 4 ai 12 anni, parco giochi, sala giochi e aree acquatiche. Verificare le condizioni di supervisione."
+              },
+              {
+                "name": "Benessere e attività",
+                "detail": "Palestra, tennis, centro immersioni, animazione e spa con bagno turco, vapore e sauna. Alcuni servizi sono a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Palm e Waves",
+                "detail": "Ristoranti principali a buffet internazionale per colazione, pranzo e cena."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Include determinate bevande analcoliche e alcolici locali. Il minibar standard viene rifornito di bevande analcoliche; confermare formula e condizioni della tariffa."
+              },
+              {
+                "name": "Ristoranti di specialità",
+                "detail": "Il Pomodoro italiano, il messicano e Mumbai indiano richiedono prenotazione e soggiorno minimo; le schede indicano durate diverse. Confermare le condizioni attuali. Dolma Bahçe turco è a pagamento."
+              },
+              {
+                "name": "Costi aggiuntivi",
+                "detail": "Sky Bar, alcolici importati, immersioni, spa e alcuni servizi sono a pagamento; Premium è un upgrade a pagamento."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Dettagli di prenotazione",
+                "detail": "543 camere in cinque categorie secondo l’hotel. Confermare posti letto, età dei bambini, condizioni di arrivo e partenza e accessibilità."
+              },
+              {
+                "name": "Formula e servizi stagionali",
+                "detail": "Verificare visite ai ristoranti, bevande incluse, riscaldamento delle piscine e orari del parco acquatico secondo date e tariffa."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje Deluxe i Superior",
+                "detail": "48 m²; hotel podaje maksymalnie 2 dorosłych i 2 dzieci."
+              },
+              {
+                "name": "Pokój Club",
+                "detail": "65 m²; maksymalnie 2 dorosłych i 2 dzieci według karty hotelu."
+              },
+              {
+                "name": "Apartament rodzinny",
+                "detail": "80 m²; maksymalnie 3 dorosłych i 2 dzieci."
+              },
+              {
+                "name": "Apartament Executive",
+                "detail": "120 m²; dwa balkony z widokiem na morze. Przed rezerwacją potwierdź układ łóżek i obłożenie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i laguna",
+                "detail": "Prywatna plaża przy wspólnej promenadzie; naturalna słonowodna laguna osłonięta rafą. Dostęp do morza zależy od warunków."
+              },
+              {
+                "name": "Baseny i aquapark",
+                "detail": "Karta hotelu wymienia cztery baseny, zjeżdżalnie, brodzik i jacuzzi na zewnątrz; podgrzewany basen infinity i brodzik podgrzewany zimą. Potwierdź sezonowe działanie."
+              },
+              {
+                "name": "Udogodnienia rodzinne",
+                "detail": "Klub dla dzieci w wieku 4–12 lat, plac zabaw, pokój zabaw i strefy wodne. Potwierdź zasady opieki."
+              },
+              {
+                "name": "Wellness i aktywności",
+                "detail": "Siłownia, tenis, centrum nurkowe, animacje i spa z łaźnią turecką, parową i sauną. Niektóre usługi są dodatkowo płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Palm i Waves",
+                "detail": "Główne restauracje bufetowe z kuchnią międzynarodową na śniadanie, lunch i kolację."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Obejmuje określone napoje bezalkoholowe i lokalne alkohole. Standardowy minibar uzupełniany jest napojami bezalkoholowymi; potwierdź warunki wyżywienia i taryfy."
+              },
+              {
+                "name": "Restauracje specjalistyczne",
+                "detail": "Włoska Il Pomodoro, meksykańska i indyjska Mumbai wymagają rezerwacji i minimalnego pobytu; karty hotelu podają różne długości. Potwierdź aktualne zasady. Turecka Dolma Bahçe jest płatna."
+              },
+              {
+                "name": "Dodatkowe opłaty",
+                "detail": "Sky Bar, importowane alkohole, nurkowanie, spa i niektóre usługi są płatne; Premium to płatne rozszerzenie."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezerwacja",
+                "detail": "543 pokoje w pięciu kategoriach według hotelu. Potwierdź układ łóżek, wiek dzieci, warunki przyjazdu i wyjazdu oraz dostępność dla osób z niepełnosprawnościami."
+              },
+              {
+                "name": "Wyżywienie i sezonowość",
+                "detail": "Potwierdź wizyty w restauracjach, napoje, podgrzewanie basenów i godziny aquaparku zgodnie z datami i taryfą."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje Deluxe a Superior",
+                "detail": "48 m²; hotel uvádí až 2 dospělé a 2 děti."
+              },
+              {
+                "name": "Pokoj Club",
+                "detail": "65 m²; dle informačního listu až 2 dospělí a 2 děti."
+              },
+              {
+                "name": "Rodinné apartmá",
+                "detail": "80 m²; až 3 dospělí a 2 děti."
+              },
+              {
+                "name": "Apartmá Executive",
+                "detail": "120 m²; dva balkony s výhledem na moře. Před rezervací ověřte lůžka a kapacitu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a laguna",
+                "detail": "Soukromá pláž podél společné promenády; přírodní slaná laguna chráněná útesem. Přístup do moře závisí na podmínkách."
+              },
+              {
+                "name": "Bazény a aquapark",
+                "detail": "List uvádí čtyři bazény, skluzavky, dětský bazén a venkovní vířivku; vyhřívaný nekonečný bazén a dětský bazén vyhřívaný v zimě. Ověřte sezónní provoz."
+              },
+              {
+                "name": "Rodinné zázemí",
+                "detail": "Dětský klub pro věk 4–12 let, hřiště, herna a vodní zóny. Ověřte pravidla dohledu."
+              },
+              {
+                "name": "Wellness a aktivity",
+                "detail": "Posilovna, tenis, potápěčské centrum, animace a lázně s tureckou lázní, párou a saunou. Některé služby jsou zpoplatněné."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Palm a Waves",
+                "detail": "Hlavní mezinárodní bufetové restaurace pro snídaně, obědy a večeře."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Zahrnuje vybrané nealkoholické a místní alkoholické nápoje. Standardní minibar se doplňuje nealkoholickými nápoji; ověřte podmínky programu a ceny."
+              },
+              {
+                "name": "Specializované restaurace",
+                "detail": "Italská Il Pomodoro, mexická a indická Mumbai vyžadují rezervaci a minimální pobyt; listy uvádějí rozdílné délky. Ověřte aktuální podmínky. Turecká Dolma Bahçe je za příplatek."
+              },
+              {
+                "name": "Příplatky",
+                "detail": "Sky Bar, dovážený alkohol, potápění, lázně a některé služby jsou za příplatek; Premium je placené rozšíření."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervace",
+                "detail": "543 pokojů v pěti kategoriích podle hotelu. Ověřte uspořádání lůžek, věk dětí, podmínky příjezdu a odjezdu a bezbariérovost."
+              },
+              {
+                "name": "Stravování a sezóna",
+                "detail": "Ověřte návštěvy restaurací, nápoje, vyhřívání bazénů a otevírací dobu aquaparku podle termínu a tarifu."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера Deluxe и Superior",
+                "detail": "48 м²; по данным отеля, до 2 взрослых и 2 детей."
+              },
+              {
+                "name": "Номер Club",
+                "detail": "65 м²; по данным отеля, до 2 взрослых и 2 детей."
+              },
+              {
+                "name": "Семейный люкс",
+                "detail": "80 м²; до 3 взрослых и 2 детей."
+              },
+              {
+                "name": "Люкс Executive",
+                "detail": "120 м²; два балкона с видом на море. Уточните спальные места и вместимость перед бронированием."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и лагуна",
+                "detail": "Частный пляж вдоль общей набережной; естественная лагуна с солёной водой защищена рифом. Доступ к морю зависит от условий."
+              },
+              {
+                "name": "Бассейны и аквапарк",
+                "detail": "В документах указаны четыре бассейна, горки, детский бассейн и джакузи на открытом воздухе; подогреваемый панорамный бассейн и подогрев детского бассейна зимой. Уточните сезонную работу."
+              },
+              {
+                "name": "Семейные удобства",
+                "detail": "Детский клуб для возраста 4–12 лет, площадка, игровая комната и водные зоны. Уточните правила присмотра."
+              },
+              {
+                "name": "Оздоровление и развлечения",
+                "detail": "Тренажёрный зал, теннис, дайвинг-центр, анимация и спа с хаммамом, парной и сауной. Некоторые услуги платные."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Palm и Waves",
+                "detail": "Основные рестораны международного шведского стола на завтрак, обед и ужин."
+              },
+              {
+                "name": "Ultra All Inclusive",
+                "detail": "Включены определённые безалкогольные и местные алкогольные напитки. Стандартный мини-бар пополняется безалкогольными напитками; уточните условия тарифа."
+              },
+              {
+                "name": "Рестораны специалитетов",
+                "detail": "Итальянский Il Pomodoro, мексиканский ресторан и индийский Mumbai требуют бронирования и минимального проживания; документы указывают разные сроки. Уточните актуальные условия. Турецкий Dolma Bahçe платный."
+              },
+              {
+                "name": "Доплаты",
+                "detail": "Sky Bar, импортный алкоголь, дайвинг, спа и некоторые услуги платные; Premium — платное улучшение."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Бронирование",
+                "detail": "543 номера в пяти категориях по данным отеля. Уточните спальные места, возраст детей, условия заезда и выезда и доступность."
+              },
+              {
+                "name": "Питание и сезонность",
+                "detail": "Уточните посещения ресторанов, напитки, подогрев бассейнов и часы аквапарка на ваши даты и тариф."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Deluxe ve Superior odalar",
+                "detail": "48 m²; otel en fazla 2 yetişkin ve 2 çocuk belirtiyor."
+              },
+              {
+                "name": "Club Oda",
+                "detail": "65 m²; bilgi formuna göre en fazla 2 yetişkin ve 2 çocuk."
+              },
+              {
+                "name": "Aile süiti",
+                "detail": "80 m²; en fazla 3 yetişkin ve 2 çocuk."
+              },
+              {
+                "name": "Executive süit",
+                "detail": "120 m²; deniz manzaralı iki balkon. Rezervasyon öncesi yatak düzeni ve kapasiteyi teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve lagün",
+                "detail": "Ortak sahil yürüyüş yolu boyunca özel plaj; resifin koruduğu doğal tuzlu su lagünü. Denize giriş koşullara bağlıdır."
+              },
+              {
+                "name": "Havuzlar ve su parkı",
+                "detail": "Bilgi formunda dört havuz, kaydıraklar, çocuk havuzu ve açık jakuzi; ısıtmalı sonsuzluk havuzu ve kışın ısıtılan çocuk havuzu yer alıyor. Sezonluk işletimi teyit edin."
+              },
+              {
+                "name": "Aile olanakları",
+                "detail": "4–12 yaş çocuk kulübü, oyun alanı, oyun odası ve su oyun alanları. Gözetim koşullarını teyit edin."
+              },
+              {
+                "name": "Sağlıklı yaşam ve aktiviteler",
+                "detail": "Spor salonu, tenis, dalış merkezi, animasyon ve hamam, buhar odası, sauna içeren spa. Bazı hizmetler ek ücretlidir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Palm ve Waves",
+                "detail": "Kahvaltı, öğle ve akşam yemeklerinde uluslararası açık büfe ana restoranlar."
+              },
+              {
+                "name": "Ultra Her Şey Dahil",
+                "detail": "Belirli alkolsüz ve yerel alkollü içecekler dahildir. Standart minibar alkolsüz içeceklerle doldurulur; paket ve tarife koşullarını teyit edin."
+              },
+              {
+                "name": "Özel restoranlar",
+                "detail": "İtalyan Il Pomodoro, Meksika restoranı ve Hint Mumbai için ön rezervasyon ve asgari konaklama gerekir; otel belgelerinde süreler farklıdır. Güncel hakları teyit edin. Türk Dolma Bahçe ücretlidir."
+              },
+              {
+                "name": "Ek ücretler",
+                "detail": "Sky Bar, ithal alkollü içecekler, dalış, spa ve bazı hizmetler ücretlidir; Premium ayrı ücretli yükseltmedir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon ayrıntıları",
+                "detail": "Otelde beş kategoride 543 oda bulunur. Yatak düzenini, çocuk yaşlarını, giriş-çıkış koşullarını ve erişilebilirliği teyit edin."
+              },
+              {
+                "name": "Yeme içme ve sezon",
+                "detail": "Restoran ziyaretlerini, dahil içecekleri, havuz ısıtmasını ve su parkı saatlerini tarihiniz ve tarifenize göre teyit edin."
               }
             ]
           }
@@ -37814,10 +39942,6 @@
           "beach": {
             "en": "Private beach area",
             "ar": "منطقة شاطئ خاص"
-          },
-          "pools": {
-            "en": "Three outdoor pools heated in winter",
-            "ar": "٣ مسابح خارجية بتتدفّى شتاءً"
           },
           "kids": {
             "en": "Children’s pool and family water-play area",
