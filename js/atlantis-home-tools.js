@@ -534,6 +534,40 @@ async function itemPrices(q,bank){
  return {text:out.join("\n")+"\n\n"+row.answer,links:[target(t[2],root+"hurghada-price-guide.html"),wa()]};
 }
 function generalResult(row){return {text:row.answer,links:[target(t[2],root+row.path),...(row.path==="contact.html"?[]:[wa()]),...(row.path==="contact.html"?[wa()]:[])]}}
+/* Suggest real published experiences when a visitor asks for ideas rather than an exact quote. */
+const adviceCopy={
+ar:["ممكن نرشح لك برامج حسب ذوقك، دي مجموعة من برامجنا المنشورة:","تحب البحر والجزر، المغامرات، الآثار، ولا برنامج عائلي؟ قول لي كام يوم معاك وعدد الأشخاص والميزانية التقريبية، وأرشح لك أنسب الاختيارات.","أورانج باي – يوم جزيرة وبحر","سنوركلينج البحر الأحمر – الشعاب المرجانية","سفاري الجيب – الصحراء","الأقصر – المعابد والآثار","القاهرة – الأهرامات","جولة الغردقة – المدينة","القارب الزجاجي وشبه الغواصة","هولا هولا – جزيرة","أبو دباب – سنوركلينج","غوص للمبتدئين","غوص للمعتمدين","نايل كروز – استفسر عن البرنامج","فنادق وإقامة","شاهد كل الرحلات","خطط لإجازتك"],
+en:["Here are some of our published experiences to consider:","Would you prefer islands and sea, adventure, history, or family activities? Tell me your available days, group size and approximate budget so I can narrow it down.","Orange Bay island trip","Red Sea reef snorkeling","Jeep desert safari","Luxor temples and history","Cairo and pyramids","Hurghada city tour","Glass-bottom boat and semi-submarine","Hula Hula island","Abu Dabbab snorkeling","Introductory diving","Certified diver packages","Nile cruise programme enquiry","Hotels and stays","All experiences","Plan your holiday"],
+de:["Hier sind einige unserer veröffentlichten Ausflüge:","Lieber Meer und Inseln, Abenteuer, Geschichte oder Familienaktivitäten? Nenne Reisetage, Personenzahl und ungefähres Budget.","Orange Bay Inselausflug","Schnorcheln am Roten Meer","Jeep-Wüstensafari","Luxor Tempel und Geschichte","Kairo und Pyramiden","Hurghada Stadtrundfahrt","Glasbodenboot und Halbtauchboot","Hula Hula Insel","Abu Dabbab Schnorcheln","Schnuppertauchen","Tauchen für Zertifizierte","Nilkreuzfahrt anfragen","Hotels und Aufenthalt","Alle Erlebnisse","Urlaub planen"],
+fr:["Voici quelques expériences publiées sur notre site :","Vous préférez la mer, l'aventure, l'histoire ou les activités en famille ? Indiquez vos jours, le nombre de voyageurs et le budget approximatif.","Île Orange Bay","Snorkeling en mer Rouge","Safari en jeep","Temples de Louxor","Le Caire et les pyramides","Visite de Hurghada","Bateau à fond de verre","Île Hula Hula","Snorkeling à Abu Dabbab","Baptême de plongée","Plongée certifiée","Demande de croisière sur le Nil","Hôtels et séjours","Toutes les expériences","Planifier votre séjour"],
+es:["Estas son algunas experiencias publicadas en nuestra web:","¿Prefieres mar e islas, aventura, historia o actividades familiares? Dime los días disponibles, cuántas personas y el presupuesto aproximado.","Isla Orange Bay","Snorkel en el mar Rojo","Safari en jeep","Templos de Luxor","El Cairo y pirámides","Visita de Hurghada","Barco de fondo de cristal","Isla Hula Hula","Snorkel en Abu Dabbab","Bautismo de buceo","Buceo para certificados","Consulta de crucero por el Nilo","Hoteles y estancias","Todas las experiencias","Planifica tus vacaciones"],
+it:["Ecco alcune esperienze pubblicate sul nostro sito:","Preferisci mare e isole, avventura, storia o attività per famiglie? Indica giorni, numero di persone e budget indicativo.","Isola Orange Bay","Snorkeling nel Mar Rosso","Safari in jeep","Templi di Luxor","Il Cairo e piramidi","Tour di Hurghada","Barca con fondo di vetro","Isola Hula Hula","Snorkeling ad Abu Dabbab","Prima immersione","Immersioni per brevettati","Richiesta crociera sul Nilo","Hotel e soggiorni","Tutte le esperienze","Pianifica la vacanza"],
+pl:["Oto kilka opublikowanych przez nas propozycji:","Wolisz morze i wyspy, przygodę, historię czy atrakcje rodzinne? Podaj liczbę dni, osób i przybliżony budżet.","Wyspa Orange Bay","Snorkeling w Morzu Czerwonym","Safari jeepem","Świątynie w Luksorze","Kair i piramidy","Zwiedzanie Hurghady","Łódź ze szklanym dnem","Wyspa Hula Hula","Snorkeling w Abu Dabbab","Nurkowanie próbne","Nurkowanie z certyfikatem","Zapytanie o rejs po Nilu","Hotele i pobyty","Wszystkie atrakcje","Zaplanuj wakacje"],
+cs:["Zde je několik našich zveřejněných zážitků:","Dáváte přednost moři a ostrovům, dobrodružství, historii nebo rodinným aktivitám? Uveďte počet dní, hostů a přibližný rozpočet.","Ostrov Orange Bay","Šnorchlování v Rudém moři","Safari džípem","Chrámy v Luxoru","Káhira a pyramidy","Prohlídka Hurghady","Loď se skleněným dnem","Ostrov Hula Hula","Šnorchlování Abu Dabbab","Zkušební potápění","Potápění pro certifikované","Poptávka plavby po Nilu","Hotely a pobyty","Všechny zážitky","Naplánujte dovolenou"],
+ru:["Вот несколько предложений из нашего каталога:","Что вам больше нравится: море и острова, приключения, история или семейный отдых? Укажите дни, число гостей и примерный бюджет.","Остров Оранж-Бей","Снорклинг в Красном море","Сафари на джипах","Храмы Луксора","Каир и пирамиды","Обзорная экскурсия по Хургаде","Лодка с прозрачным дном","Остров Хула-Хула","Снорклинг в Абу-Даббаб","Пробное погружение","Дайвинг для сертифицированных","Запрос круиза по Нилу","Отели и размещение","Все экскурсии","Спланируйте отпуск"],
+tr:["Sitemizde yayımlanan bazı deneyim önerilerimiz:","Deniz ve adalar, macera, tarih veya aile etkinliklerinden hangisini tercih edersiniz? Gün sayısı, kişi sayısı ve yaklaşık bütçeyi belirtin.","Orange Bay ada turu","Kızıldeniz şnorkel turu","Cip çöl safarisi","Luksor tapınakları","Kahire ve piramitler","Hurgada şehir turu","Cam tabanlı tekne","Hula Hula adası","Abu Dabbab şnorkel","Deneme dalışı","Sertifikalı dalış","Nil turu talebi","Oteller ve konaklama","Tüm deneyimler","Tatilinizi planlayın"]};
+const adviceSignal="افضل|احسن|ترشح|ترشحلي|ترشحولي|ترشحها|تنصح|تنصحني|تنصحوني|اقتراح|اقترح|اقترحلي|رشح|رشحلي|ننصح|ايه البرامج|ايه برنامج|ايه الرحلات|البرامج المتاحه|برامجكم|تقدمهالي|تقدموهالي|ممكن اعمل ايه|اعمل ايه في الغردقه|اروح فين|اماكن حلوه|عايز استمتع|عايز اتفسح|recommend|suggest|best trips|best tours|what to do|what can i do|what can you offer|what trips|any ideas|recommendations|empfehlen|empfehlung|beste ausfluge|was kann ich machen|was kann man machen|que recommandez|recommandez|conseillez|meilleures excursions|que faire|recomiendas|recomendar|recomienda|mejores excursiones|que hacer|consigli|consiglia|migliori escursioni|cosa fare|polecasz|polecacie|najlepsze wycieczki|co robic|doporucujete|doporucite|nejlepsi vylety|co delat|посоветуйте|рекомендуете|лучшие экскурсии|что делать|куда поехать|onerirsiniz|oneriyor|tavsiye|en iyi turlar|ne yapabilirim";
+const adviceGroups=[
+["sea","بحر|جزيره|جزر|شاطئ|بحريه|sea|island|beach|meer|insel|strand|mer|ile|plage|mar|isla|playa|mare|isola|spiaggia|morze|wyspa|plaza|more|ostrov|море|остров|пляж|deniz|ada|plaj",[0,1,7,8]],
+["history","اثار|تاريخ|معابد|اهرامات|ثقافه|history|culture|pyramids|temples|geschichte|tempel|pyramiden|histoire|temples|pyramides|historia|piramides|templi|storia|historia|swiatynie|historie|chramy|история|храмы|пирамиды|tarih|piramitler|tapinak",[3,4,5,11]],
+["family","عائله|عايله|عيله|عائليه|عائلات|اطفال|طفل|ولاد|اسره|family|children|kids|familie|kinder|famille|enfants|familia|ninos|famiglia|bambini|rodzina|dzieci|rodina|deti|семья|дети|aile|cocuk",[6,0,5]],
+["desert","سفاري|مغامرات|صحراء|مغامره|desert|safari|adventure|wuste|abenteuer|desert|aventure|desierto|aventura|deserto|avventura|pustynia|przygoda|poust|dobrodruzstvi|пустыня|сафари|col|macera",[2,5]],
+["dive","غوص|غطس|سنوركل|سنوركلينج|diving|snorkel|tauchen|schnorcheln|plongee|buceo|immersioni|nurkowanie|potapeni|дайвинг|снорклинг|dalis",[1,8,9,10]],
+["stay","فنادق|فندق|اقامه|hotel|hotels|hebergement|alojamiento|albergo|hotele|ubytovani|отель|отели|otel",[12]],
+["cruise","كروز|نايل|نيل|cruise|nile|nilkreuzfahrt|croisiere|crucero|crociera|rejs|plavba|круиз|nil",[11]]];
+const advicePaths=["tours/orange-bay.html","tours/reef-snorkeling.html","tours/jeep-desert-safari.html","tours/luxor-day-trip.html","tours/cairo-day-trip.html","tours/hurghada-city-tour.html","tours/semi-submarine-and-glass-bottom-boat.html","tours/hula-hula-island.html","tours/abu-dabbab-bay.html","tours/intro-diving.html","tours/daily-diving.html","booking.html","hotels/index.html"];
+function recommendation(q,last,g){
+ const signal=hasSmart(q,adviceSignal);
+ const group=adviceGroups.find(x=>hasSmart(q,x[1]));
+ const continuation=last?.advice&&group&&words(q).length<=12;
+ const broad=!g&&!any(q,priceWords)&&!hasSmart(q,"سعر|تكلفه|price|cost|tarif|precio|prezzo|preis|cena|цена|fiyat")&&(group||hasSmart(q,"برامج|برنامج|رحلات|تجارب|excursions|activities|ausfluge|excursiones|escursioni|wycieczki|vylety|экскурсии|turlar"));
+ if(!signal&&!continuation&&!broad)return null;
+ if(g&&["payment","cancel","contact","sim","language","wallet","arrival","weather","safety","transfer","prices"].includes(g.id)&&!group)return null;
+ const a=adviceCopy[lang]||adviceCopy.en,ids=group?group[2]:[0,1,2,3,4,11,12];
+ const selected=ids.map(i=>({label:a[i+2],url:root+advicePaths[i]}));
+ return {text:a[0]+"\n\n"+selected.map(x=>"• "+x.label).join("\n")+"\n\n"+a[1]+"\n"+t[10],links:[...selected,...(g?.row?.path?[target(t[2],root+g.row.path)]:[]),target(a[15],root+"all-tours.html"),target(a[16],root+"booking.html")],subject:{advice:true}};
+}
+
 async function expandedAnswer(question,last){
  let bank;try{bank=await fetchDoc("/js/atlantis-faq-bank.json","json")}catch{return null}
  if(!bank?.entities||!bank?.general)return null;
@@ -547,6 +581,7 @@ async function expandedAnswer(question,last){
  }
  if(trip&&(!h||transferIntent||trip.score>h.score+10)){try{return await targetedTour({...trip,path:root+"tours/"+trip.id+".html"},q,questionType(q,bank,"tour"))}catch{return null}}
  if(h){try{return await targetedHotel(h,q,questionType(q,bank,"hotel"))}catch{return null}}
+ const suggestion=recommendation(q,last,g);if(suggestion)return suggestion;
  // A short follow-up about price, rooms, meals, pickup etc. refers to the latest named service.
  const kt=questionType(q,bank,"tour"),kh=questionType(q,bank,"hotel");
  if(last&&words(q).length<=8&&!smartContains(q,"unknown")&&!smartContains(q,"غير معروف")&&!smartContains(q,"فندق")&&!smartContains(q,"hotel")&&(!g||['child','available','booking'].includes(g.id))){
@@ -562,6 +597,64 @@ async function expandedAnswer(question,last){
  return null;
 }
 
+/* Optional voice input/output. No recording by Atlantis; the browser may process audio or voice remotely. */
+const voiceCopy={
+ar:["🎙️ اتكلم","■ وقف المايك","🔊 اسمع الرد","■ وقف الصوت","جاري الاستماع… راجع الكلام قبل الإرسال.","المايك مش متاح هنا أو لم يتم السماح به. اكتب سؤالك عادي.","الصوت اختياري؛ المتصفح ممكن يستخدم خدمة صوت خارجية. لا تشارك معلومات حساسة.","قراءة الصوت مش متاحة على الجهاز ده."],
+en:["🎙️ Speak","■ Stop mic","🔊 Listen","■ Stop audio","Listening… review the text before sending.","Microphone unavailable or permission denied. You can still type.","Voice is optional; your browser may use an external speech service. Don't share sensitive information.","Speech playback is unavailable on this device."],
+de:["🎙️ Sprechen","■ Mikro stoppen","🔊 Anhören","■ Ton stoppen","Ich höre zu… Prüfe den Text vor dem Senden.","Mikrofon nicht verfügbar oder keine Erlaubnis. Du kannst schreiben.","Sprache optional; der Browser kann einen externen Sprachdienst nutzen. Keine sensiblen Daten teilen.","Sprachausgabe nicht verfügbar."],
+fr:["🎙️ Parler","■ Arrêter le micro","🔊 Écouter","■ Arrêter l’audio","Écoute… vérifiez le texte avant envoi.","Micro indisponible ou refusé. Vous pouvez écrire.","Voix facultative : le navigateur peut utiliser un service vocal externe. Pas de données sensibles.","Lecture vocale indisponible."],
+es:["🎙️ Hablar","■ Detener micro","🔊 Escuchar","■ Detener audio","Escuchando… revisa el texto antes de enviarlo.","Micrófono no disponible o sin permiso. Puedes escribir.","Voz opcional; el navegador puede usar un servicio de voz externo. No compartas datos sensibles.","Lectura de voz no disponible."],
+it:["🎙️ Parla","■ Ferma microfono","🔊 Ascolta","■ Ferma audio","Ascolto… controlla il testo prima di inviare.","Microfono non disponibile o permesso negato. Puoi scrivere.","Voce facoltativa; il browser può usare un servizio vocale esterno. Non condividere dati sensibili.","Lettura vocale non disponibile."],
+pl:["🎙️ Mów","■ Zatrzymaj mikrofon","🔊 Odsłuchaj","■ Zatrzymaj dźwięk","Słucham… sprawdź tekst przed wysłaniem.","Mikrofon niedostępny lub brak zgody. Możesz pisać.","Głos opcjonalny; przeglądarka może korzystać z zewnętrznej usługi. Nie podawaj danych wrażliwych.","Odtwarzanie głosu niedostępne."],
+cs:["🎙️ Mluvte","■ Zastavit mikrofon","🔊 Poslechnout","■ Zastavit zvuk","Poslouchám… před odesláním zkontrolujte text.","Mikrofon není dostupný nebo povolený. Můžete psát.","Hlas volitelný; prohlížeč může využít externí hlasovou službu. Nesdílejte citlivé údaje.","Hlasové čtení není dostupné."],
+ru:["🎙️ Говорить","■ Стоп микрофон","🔊 Прослушать","■ Стоп звук","Слушаю… проверьте текст перед отправкой.","Микрофон недоступен или нет разрешения. Можно писать.","Голос необязателен; браузер может использовать внешний речевой сервис. Не сообщайте конфиденциальные данные.","Озвучивание недоступно."],
+tr:["🎙️ Konuş","■ Mikrofonu durdur","🔊 Dinle","■ Sesi durdur","Dinliyorum… göndermeden önce metni kontrol edin.","Mikrofon kullanılamıyor veya izin yok. Yazabilirsiniz.","Ses isteğe bağlıdır; tarayıcı harici ses hizmeti kullanabilir. Hassas veri paylaşmayın.","Sesli okuma kullanılamıyor."]};
+const voiceLocale={ar:"ar-EG",en:"en-GB",de:"de-DE",fr:"fr-FR",es:"es-ES",it:"it-IT",pl:"pl-PL",cs:"cs-CZ",ru:"ru-RU",tr:"tr-TR"};
+function installVoice(panel,form,input,status){
+ const v=voiceCopy[lang]||voiceCopy.en, locale=voiceLocale[lang]||"en-GB", Rec=window.SpeechRecognition||window.webkitSpeechRecognition, synth=window.speechSynthesis;
+ let rec=null,activeVoice=null,utterance=null;
+ const row=document.createElement("div");row.className="atl-voice-controls";row.style.cssText="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:6px 0";
+ const mic=document.createElement("button");mic.type="button";mic.id="atl-voice-mic";mic.textContent=v[0];mic.setAttribute("aria-pressed","false");mic.style.cssText="min-height:40px;font-size:12px;flex:0 0 auto";
+ const hint=document.createElement("small");hint.textContent=v[6];hint.style.cssText="font-size:10px;color:#c7dce0;flex:1 1 140px";
+ if(Rec)row.append(mic);else{const unavailable=document.createElement("small");unavailable.textContent=v[5];unavailable.style.color="#c7dce0";row.append(unavailable)}
+ row.append(hint);form.insertAdjacentElement("afterend",row);
+ function resetMic(){rec=null;mic.textContent=v[0];mic.setAttribute("aria-pressed","false")}
+ function endMic(){if(rec){const old=rec;resetMic();try{old.abort()}catch{}}}
+ function stopSound(){if(activeVoice){activeVoice.textContent=v[2];activeVoice.setAttribute("aria-pressed","false")}activeVoice=null;utterance=null;try{synth?.cancel()}catch{}}
+ mic.addEventListener("click",()=>{
+ if(input.disabled)return;
+ if(rec){try{rec.stop()}catch{endMic()}return}
+ stopSound();let r;try{r=new Rec()}catch{status.textContent=v[5];return}
+ rec=r;r.lang=locale;r.continuous=false;r.interimResults=false;r.maxAlternatives=1;
+ r.onstart=()=>{if(rec!==r)return;mic.textContent=v[1];mic.setAttribute("aria-pressed","true");status.textContent=v[4]};
+ r.onresult=e=>{if(rec!==r)return;let speech="";for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)speech+=e.results[i][0].transcript+" ";if(speech.trim()){input.value=(input.value.trim()+" "+speech.trim()).trim().slice(0,2000);input.dispatchEvent(new Event("input",{bubbles:true}));input.focus({preventScroll:true})}};
+ r.onerror=()=>{if(rec===r){resetMic();status.textContent=v[5]}};
+ r.onend=()=>{if(rec===r){resetMic();if(status.textContent===v[4])status.textContent=""}};
+ try{r.start()}catch{resetMic();status.textContent=v[5]}
+ });
+ function speakButton(box,answer){
+ if(!synth||!window.SpeechSynthesisUtterance)return;
+ const b=document.createElement("button");b.type="button";b.className="atl-voice-listen";b.textContent=v[2];b.setAttribute("aria-pressed","false");b.style.cssText="min-height:36px;margin-top:8px";
+ b.addEventListener("click",()=>{
+ if(activeVoice===b){stopSound();return}
+ endMic();stopSound();const u=new SpeechSynthesisUtterance(answer);u.lang=locale;u.rate=.96;
+ const voices=synth.getVoices();const same=voices.filter(x=>x.lang.toLowerCase().split("-")[0]===locale.toLowerCase().split("-")[0]);
+ const choice=same.find(x=>x.localService&&x.lang.toLowerCase()===locale.toLowerCase())||same.find(x=>x.localService)||same.find(x=>x.lang.toLowerCase()===locale.toLowerCase())||same[0];
+ if(choice)u.voice=choice;else if(voices.length){status.textContent=v[7];return}
+ activeVoice=b;utterance=u;b.textContent=v[3];b.setAttribute("aria-pressed","true");
+ const finish=()=>{if(utterance===u){activeVoice=null;utterance=null;b.textContent=v[2];b.setAttribute("aria-pressed","false")}};
+ u.onend=finish;u.onerror=()=>{if(utterance===u)status.textContent=v[7];finish()};
+ try{synth.speak(u)}catch{finish();status.textContent=v[7]}
+ });box.append(b)
+ }
+ const stop=()=>{endMic();stopSound()};
+ panel.querySelector("#atl-ai-close")?.addEventListener("click",stop);
+ document.querySelector("#atl-ai-float")?.addEventListener("click",()=>{if(!panel.hidden)stop()});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+ window.addEventListener("pagehide",stop);
+ return {speakButton,stop,mic};
+}
+
 function init(){
  const panel=document.querySelector("#atl-ai"),form=document.querySelector("#atl-ai-form"),input=document.querySelector("#atl-ai-input"),send=document.querySelector("#atl-ai-send"),log=document.querySelector("#atl-ai-log"),status=document.querySelector("#atl-ai-status"),clear=document.querySelector("#atl-ai-clear");
  if(!panel||!form||!input||!send||!log||!clear||!status||form.dataset.localGuide)return;
@@ -574,8 +667,11 @@ function init(){
  formatUI();new MutationObserver(formatUI).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
  const cloud=document.createElement("button");cloud.type="button";cloud.textContent=t[3];cloud.style.cssText="margin-block:6px;min-height:38px;font-size:12px";form.insertAdjacentElement("afterend",cloud);
  const note=document.createElement("small");note.textContent=labels[6];note.style.cssText="display:block;margin:5px 0;line-height:1.4";cloud.insertAdjacentElement("afterend",note);
+ const voice=installVoice(panel,form,input,status);
+ const uiStyle=document.createElement("style");uiStyle.textContent="#atl-ai #atl-ai-title{color:#edf4f4!important;font-size:clamp(16px,4vw,20px)!important}#atl-ai-log .ai-msg{flex-shrink:0}#atl-ai .atl-voice-controls button{min-height:40px}#atl-ai .atl-voice-listen{color:#cbedf0}";document.head.append(uiStyle);
  function add(message,isUser=false){const box=document.createElement("div");box.className="ai-msg"+(isUser?" ai-user":"");box.dir="auto";box.style.whiteSpace="pre-line";box.textContent=message.text;if(message.links?.length){const nav=document.createElement("div");nav.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;white-space:normal";
  for(const link of message.links){const a=document.createElement("a");a.href=link.url;a.textContent=link.label;a.style.cssText="border:1px solid #79d5db;color:#cbedf0;background:#102b38;border-radius:7px;padding:7px 9px;font-size:12px;text-decoration:none";nav.append(a)}box.append(nav)}
+ if(!isUser)voice.speakButton(box,message.text);
  log.append(box);log.scrollTop=log.scrollHeight;
  }
  const fallback=()=>({text:t[5],links:[target(t[7],root+"index.html#atl-home-services"),wa()]});
@@ -611,14 +707,14 @@ function init(){
   return fallback();
  }
  cloud.addEventListener("click",()=>{if(busy||input.disabled)return;if(!input.value.trim()){status.textContent=t[12];input.focus();return}cloudOnce=true;form.requestSubmit(send)});
- clear.addEventListener("click",()=>{if(!busy){last=null;setTimeout(()=>{formatUI();log.replaceChildren();add({text:t[13]})},0)}});
+ clear.addEventListener("click",()=>{if(!busy){voice.stop();last=null;setTimeout(()=>{formatUI();log.replaceChildren();add({text:t[13]})},0)}});
  form.addEventListener("submit",async e=>{
- if(cloudOnce){cloudOnce=false;return}
+ if(cloudOnce){cloudOnce=false;voice.stop();return}
  e.preventDefault();e.stopImmediatePropagation();
  const message=input.value.trim();if(!message||busy||input.disabled||message.length>2000)return;
- busy=true;send.disabled=true;clear.disabled=true;input.disabled=true;cloud.disabled=true;status.textContent=t[4];add({text:message},true);
+ voice.stop();busy=true;voice.mic.disabled=true;send.disabled=true;clear.disabled=true;input.disabled=true;cloud.disabled=true;status.textContent=t[4];add({text:message},true);
  try{const result=await answer(message);last=result.subject||null;add(result)}catch{add(fallback())}
- finally{status.textContent="";input.value="";input.disabled=false;send.disabled=false;clear.disabled=false;cloud.disabled=false;busy=false;input.focus({preventScroll:true})}
+ finally{status.textContent="";input.value="";input.disabled=false;send.disabled=false;clear.disabled=false;cloud.disabled=false;voice.mic.disabled=false;busy=false;input.focus({preventScroll:true})}
  },true);
  log.replaceChildren();add({text:t[13]});
 }
