@@ -255,7 +255,9 @@
         "waterpark",
         "sport",
         "diving",
-        "watersport"
+        "watersport",
+        "kidsclub",
+        "spa"
       ],
       "rooms": 0,
       "airport": 0,
@@ -276,37 +278,45 @@
         "rooms": [
           {
             "name": "Deluxe rooms",
-            "detail": "Garden, pool and sea views are listed in separate categories."
+            "detail": "Garden, pool and seaside categories, each about 33–35 m²; the hotel lists king or twin beds. Confirm the view and occupancy."
           },
           {
-            "name": "Family room and deluxe family suite",
-            "detail": "Both list a queen bed, two single beds and one sofa bed."
+            "name": "Family accommodation",
+            "detail": "The connected Deluxe category is two rooms of about 33–35 m² each. A Deluxe Family Suite is listed at 70 m²; confirm the exact layout and child ages."
+          },
+          {
+            "name": "Other room options",
+            "detail": "Bunk-bed and accessible Deluxe categories are offered. Ask about bedding, access routes and availability before booking."
           }
         ],
         "facilities": [
           {
-            "name": "Beach",
-            "detail": "Beachfront property with a private beach area."
+            "name": "Beach and pools",
+            "detail": "Private beachfront, outdoor swimming pool and aqua park. Ask which areas are open or heated in your travel period and which aqua-park access is included."
           },
           {
-            "name": "Water activities",
-            "detail": "Outdoor pool, aquapark, dive centre and water-sports centre."
-          },
-          {
-            "name": "Family recreation",
-            "detail": "Playground, bowling, mini-golf and tennis courts."
+            "name": "Sport and family",
+            "detail": "Kids' club, playground, bowling, mini-golf, tennis, fitness, diving and water sports; some services and equipment may involve extra charges."
           }
         ],
         "dining": [
           {
-            "name": "Dining options",
-            "detail": "The list names main, Italian, Oriental, beach and Japanese restaurants."
+            "name": "Dining rooms",
+            "detail": "Ringo Tree international buffet, Bella Italian, Zomoroda Oriental and Sesame Asian à la carte; reserve specialty dinners. Laguna serves food at the beach."
+          },
+          {
+            "name": "Drinks and meal plans",
+            "detail": "Lobby bar menu includes soft drinks and local alcoholic beverages. This does not mean every rate includes alcohol; confirm the exact meal plan, allowed beverages and supplements. Fresh juice at Vitamin Bar is listed as extra."
           }
         ],
         "tips": [
           {
-            "name": "Times and rules",
-            "detail": "Check in 14:30 and out by noon; families and couples only, no pets."
+            "name": "Booking rules",
+            "detail": "The Booking.com listing identifies a families-and-couples resort, check-in from 14:30 and checkout by noon; pets not accepted. Confirm eligibility, ID and current conditions before booking."
+          },
+          {
+            "name": "Before reserving",
+            "detail": "Check room capacity with children's ages, board basis, winter heating, aqua-park access and transfer costs. No rates or availability are guaranteed."
           }
         ],
         "translations": {
@@ -314,44 +324,420 @@
             "rooms": [
               {
                 "name": "غرف ديلوكس",
-                "detail": "فئات منفصلة بإطلالات الحديقة أو المسبح أو البحر."
+                "detail": "فئات بإطلالة حديقة أو مسبح أو ناحية البحر، كل منها نحو ٣٣–٣٥ م². يذكر الفندق سريرًا كبيرًا أو منفصلين؛ تأكد من الإطلالة والإشغال."
               },
               {
-                "name": "الغرفة العائلية والجناح العائلي الديلوكس",
-                "detail": "كلاهما يضم سرير كوين وسريرين منفردين وأريكة سرير."
+                "name": "الغرف العائلية",
+                "detail": "فئة ديلوكس المتصلة تتكون من غرفتين مساحة كل منهما نحو ٣٣–٣٥ م². الجناح العائلي الديلوكس ٧٠ م²؛ تأكد من توزيع الأسرّة وأعمار الأطفال."
+              },
+              {
+                "name": "خيارات أخرى",
+                "detail": "توجد فئات ديلوكس بأسرّة طابقية وأخرى مجهزة لاحتياجات إمكانية الوصول. اسأل عن الأسرّة ومسارات الدخول والتوافر."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ",
-                "detail": "منتجع على البحر مع منطقة شاطئ خاصة."
+                "name": "الشاطئ والمسابح",
+                "detail": "شاطئ خاص ومسبح خارجي وأكوا بارك. تأكد من المرافق المفتوحة أو المدفّأة في تواريخك واستحقاق دخول الأكوا بارك حسب الحجز."
               },
               {
-                "name": "الأنشطة المائية",
-                "detail": "مسبح خارجي وأكوا بارك ومركز غوص ومركز للرياضات المائية."
-              },
-              {
-                "name": "الأنشطة العائلية",
-                "detail": "منطقة ألعاب للأطفال وبولينغ وميني غولف وملاعب تنس."
+                "name": "الرياضة والعائلات",
+                "detail": "نادي أطفال وملعب وبولينج وميني جولف وتنس وجيم وغوص وأنشطة مائية؛ بعض الخدمات والمعدات قد تكون برسوم."
               }
             ],
             "dining": [
               {
-                "name": "خيارات الطعام",
-                "detail": "تضم القائمة المطعم الرئيسي والإيطالي والشرقي ومطعم الشاطئ والمطعم الياباني."
+                "name": "المطاعم",
+                "detail": "رينجو تري بوفيه عالمي، وبيلا إيطالي، وزمردة شرقي، وسيسامي آسيوي حسب القائمة؛ احجز عشاء المطاعم المتخصصة. لاغونا يقدم الطعام على الشاطئ."
+              },
+              {
+                "name": "المشروبات ونظام الوجبات",
+                "detail": "قائمة اللوبي بار تضم مشروبات غير كحولية وكحولية محلية، لكن ذلك لا يعني شمول الكحول في كل سعر. تأكد من نظام الوجبات والمشروبات المشمولة والمصاريف الإضافية. العصير الطازج في فيتامين بار برسوم."
               }
             ],
             "tips": [
               {
-                "name": "المواعيد والقواعد",
-                "detail": "الوصول من ١٤:٣٠ والمغادرة حتى الظهر؛ للعائلات والأزواج فقط ولا تُسمح الحيوانات الأليفة."
+                "name": "شروط الحجز",
+                "detail": "تعرض قائمة Booking.com المنتجع للعائلات والأزواج مع وصول من ١٤:٣٠ ومغادرة حتى الظهر، ولا تقبل الحيوانات الأليفة. تأكد من أهلية الحجز والهوية والشروط الحالية."
+              },
+              {
+                "name": "قبل الحجز",
+                "detail": "تأكد من سعة الغرفة وأعمار الأطفال ونظام الوجبات والتدفئة شتاء ودخول الأكوا بارك وتكاليف الانتقال. لا يوجد ضمان للسعر أو التوافر."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Deluxezimmer",
+                "detail": "Garten-, Pool- und seitliche Meerblick-Kategorien, jeweils etwa 33–35 m²; Kingsize- oder Einzelbetten laut Hotel. Aussicht und Belegung prüfen."
+              },
+              {
+                "name": "Familienunterkünfte",
+                "detail": "Verbundene Deluxezimmer bestehen aus zwei Zimmern mit je etwa 33–35 m². Die Deluxe-Familiensuite misst laut Hotel 70 m²; Aufteilung und Kinderalter klären."
+              },
+              {
+                "name": "Weitere Zimmertypen",
+                "detail": "Deluxezimmer mit Etagenbetten und barrierearme Kategorien werden angeboten. Betten, Zugangswege und Verfügbarkeit vorher klären."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Privatstrand, Außenpool und Aquapark. Erfragen, welche Bereiche zu Ihren Reisedaten geöffnet oder beheizt sind und welcher Aquapark-Zugang im Tarif enthalten ist."
+              },
+              {
+                "name": "Sport und Familie",
+                "detail": "Kinderclub, Spielplatz, Bowling, Minigolf, Tennis, Fitness, Tauchen und Wassersport; manche Angebote und Geräte kosten extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants",
+                "detail": "Ringo Tree (internationales Buffet), Bella (italienisch), Zomoroda (orientalisch) und Sesame (asiatisch à la carte). Spezialitäten-Abendessen reservieren. Laguna serviert Speisen am Strand."
+              },
+              {
+                "name": "Getränke und Verpflegung",
+                "detail": "Die Lobbybar führt alkoholfreie und lokale alkoholische Getränke. Nicht jeder Tarif enthält Alkohol; Verpflegung, Getränke und Aufpreise klären. Frischer Saft an der Vitamin Bar ist kostenpflichtig."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Buchungsregeln",
+                "detail": "Booking.com führt das Hotel als Familien- und Paarresort: Check-in ab 14:30 Uhr, Check-out bis Mittag; keine Haustiere. Buchungsberechtigung, Ausweis und aktuelle Bedingungen prüfen."
+              },
+              {
+                "name": "Vor der Reservierung",
+                "detail": "Zimmerbelegung mit Kinderalter, Verpflegung, Winterheizung, Aquapark-Zugang und Transferkosten klären. Preise und Verfügbarkeit sind nicht garantiert."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres Deluxe",
+                "detail": "Catégories jardin, piscine et côté mer, environ 33–35 m² chacune; l’hôtel indique lit king size ou lits jumeaux. Confirmez vue et capacité."
+              },
+              {
+                "name": "Hébergement familial",
+                "detail": "Deux chambres Deluxe communicantes d’environ 33–35 m² chacune. La suite familiale Deluxe est annoncée à 70 m²; vérifiez la disposition et l’âge des enfants."
+              },
+              {
+                "name": "Autres chambres",
+                "detail": "Des Deluxe avec lits superposés et des catégories accessibles sont proposées. Confirmez les couchages, les accès et la disponibilité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Plage privée, piscine extérieure et parc aquatique. Vérifiez les espaces ouverts ou chauffés pour vos dates et l’accès compris dans votre réservation."
+              },
+              {
+                "name": "Sport et famille",
+                "detail": "Club enfants, aire de jeux, bowling, minigolf, tennis, fitness, plongée et sports nautiques; certains services ou équipements peuvent être payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants",
+                "detail": "Ringo Tree (buffet international), Bella (italien), Zomoroda (oriental), Sesame (asiatique à la carte). Réservez les dîners de spécialités. Laguna sert des plats en bord de plage."
+              },
+              {
+                "name": "Boissons et formule",
+                "detail": "Le bar du lobby propose boissons sans alcool et alcoolisées locales. L’alcool n’est pas compris dans tous les tarifs; vérifiez formule, boissons et suppléments. Le jus frais au Vitamin Bar est payant."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Conditions de réservation",
+                "detail": "Booking.com présente un resort pour familles et couples, arrivée dès 14 h 30, départ avant midi; animaux non admis. Vérifiez l’éligibilité, la pièce d’identité et les conditions actuelles."
+              },
+              {
+                "name": "Avant de réserver",
+                "detail": "Confirmez capacité et âge des enfants, formule, chauffage hivernal, accès au parc aquatique et coût du transfert. Prix et disponibilité non garantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones Deluxe",
+                "detail": "Categorías jardín, piscina y lateral al mar, de unos 33–35 m² cada una; cama king o dos individuales según el hotel. Confirma vistas y ocupación."
+              },
+              {
+                "name": "Alojamiento familiar",
+                "detail": "Dos habitaciones Deluxe comunicadas, cada una de unos 33–35 m². Suite familiar Deluxe de 70 m²; confirma distribución y edades infantiles."
+              },
+              {
+                "name": "Otras habitaciones",
+                "detail": "Hay categorías Deluxe con literas y opciones accesibles. Consulta camas, rutas de acceso y disponibilidad."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Playa privada, piscina exterior y parque acuático. Confirma qué zonas estarán abiertas o climatizadas en tus fechas y el acceso incluido."
+              },
+              {
+                "name": "Deporte y familia",
+                "detail": "Club infantil, parque, bolera, minigolf, tenis, gimnasio, buceo y deportes acuáticos; algunos servicios y equipos pueden tener coste."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes",
+                "detail": "Ringo Tree (bufé internacional), Bella (italiano), Zomoroda (oriental) y Sesame (asiático a la carta). Reserva las cenas especiales. Laguna sirve comida en la playa."
+              },
+              {
+                "name": "Bebidas y régimen",
+                "detail": "El bar del vestíbulo ofrece bebidas sin alcohol y alcohólicas locales. Esto no implica alcohol en todas las tarifas; confirma régimen, bebidas y cargos. El zumo fresco del Vitamin Bar tiene coste."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Condiciones de reserva",
+                "detail": "Booking.com indica un resort para familias y parejas, entrada desde las 14:30 y salida al mediodía; no admite mascotas. Confirma elegibilidad, identificación y condiciones."
+              },
+              {
+                "name": "Antes de reservar",
+                "detail": "Comprueba ocupación y edades infantiles, régimen, climatización invernal, acceso al parque acuático y traslado. Precio y disponibilidad no garantizados."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere Deluxe",
+                "detail": "Categorie vista giardino, piscina e lato mare, circa 33–35 m² ciascuna; letto king o due singoli secondo l’hotel. Confermare vista e occupazione."
+              },
+              {
+                "name": "Sistemazioni familiari",
+                "detail": "Due camere Deluxe comunicanti di circa 33–35 m² ciascuna. Suite familiare Deluxe di 70 m²; confermare disposizione e età dei bambini."
+              },
+              {
+                "name": "Altre camere",
+                "detail": "Categorie Deluxe con letti a castello e accessibili. Verificare letti, percorsi di accesso e disponibilità."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Spiaggia privata, piscina esterna e parco acquatico. Verificare quali aree siano aperte o riscaldate nelle date e l’accesso incluso."
+              },
+              {
+                "name": "Sport e famiglie",
+                "detail": "Miniclub, area giochi, bowling, minigolf, tennis, palestra, immersioni e sport acquatici; servizi e attrezzature possono essere a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti",
+                "detail": "Ringo Tree (buffet internazionale), Bella (italiano), Zomoroda (orientale), Sesame (asiatico à la carte). Prenotare le cene speciali. Laguna serve cibo sulla spiaggia."
+              },
+              {
+                "name": "Bevande e trattamento",
+                "detail": "Il bar della hall propone bevande analcoliche e alcolici locali. Non tutti i prezzi includono alcolici; confermare formula, bevande e supplementi. Succo fresco al Vitamin Bar a pagamento."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Condizioni di prenotazione",
+                "detail": "Booking.com indica un resort per famiglie e coppie, check-in dalle 14:30, check-out entro mezzogiorno; animali non ammessi. Confermare requisiti, documento e condizioni."
+              },
+              {
+                "name": "Prima di prenotare",
+                "detail": "Verificare capienza, età dei bambini, trattamento, riscaldamento invernale, accesso al parco acquatico e trasferimento. Prezzi e disponibilità non garantiti."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje Deluxe",
+                "detail": "Widok na ogród, basen lub od strony morza, około 33–35 m²; hotel podaje łóżko king lub dwa pojedyncze. Potwierdź widok i obłożenie."
+              },
+              {
+                "name": "Pokoje rodzinne",
+                "detail": "Dwa połączone pokoje Deluxe po około 33–35 m². Apartament rodzinny Deluxe ma 70 m²; sprawdź układ i wiek dzieci."
+              },
+              {
+                "name": "Inne pokoje",
+                "detail": "Kategorie Deluxe z łóżkiem piętrowym oraz dostępne dla osób z niepełnosprawnością. Potwierdź łóżka, dojścia i dostępność."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Prywatna plaża, basen zewnętrzny i aquapark. Sprawdź, które strefy będą otwarte lub podgrzewane i jaki wstęp obejmuje rezerwacja."
+              },
+              {
+                "name": "Sport i rodzina",
+                "detail": "Klub dziecięcy, plac zabaw, kręgle, minigolf, tenis, siłownia, nurkowanie i sporty wodne; niektóre usługi i sprzęt mogą być płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje",
+                "detail": "Ringo Tree bufet międzynarodowy, Bella włoska, Zomoroda orientalna, Sesame azjatycka à la carte. Zarezerwuj kolacje specjalne. Laguna serwuje dania na plaży."
+              },
+              {
+                "name": "Napoje i wyżywienie",
+                "detail": "Bar w lobby oferuje napoje bezalkoholowe i lokalny alkohol. Nie każda taryfa obejmuje alkohol; sprawdź wyżywienie, napoje i dopłaty. Świeży sok w Vitamin Bar jest płatny."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Warunki rezerwacji",
+                "detail": "Booking.com wymienia resort dla rodzin i par; zameldowanie od 14:30, wymeldowanie do południa; zwierzęta niedozwolone. Potwierdź uprawnienia, dokument tożsamości i warunki."
+              },
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Sprawdź obłożenie i wiek dzieci, wyżywienie, podgrzewanie zimą, wstęp do aquaparku i transfer. Cena i dostępność nie są gwarantowane."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje Deluxe",
+                "detail": "Kategorie s výhledem do zahrady, na bazén či směrem k moři, přibližně 33–35 m²; hotel uvádí manželské nebo oddělené postele. Ověřte výhled a obsazenost."
+              },
+              {
+                "name": "Rodinné ubytování",
+                "detail": "Dva propojené pokoje Deluxe po přibližně 33–35 m². Rodinné apartmá Deluxe 70 m²; ověřte uspořádání a věk dětí."
+              },
+              {
+                "name": "Další možnosti",
+                "detail": "Pokoje Deluxe s palandami a bezbariérové kategorie. Ověřte lůžka, přístupové trasy a dostupnost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Soukromá pláž, venkovní bazén a aquapark. Ověřte otevřené či vyhřívané zóny a vstup zahrnutý v rezervaci."
+              },
+              {
+                "name": "Sport a rodina",
+                "detail": "Dětský klub, hřiště, bowling, minigolf, tenis, posilovna, potápění a vodní sporty; některé služby a vybavení mohou být placené."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace",
+                "detail": "Ringo Tree mezinárodní bufet, Bella italská, Zomoroda orientální a Sesame asijská à la carte. Večeře ve specializovaných restauracích rezervujte. Laguna podává jídla na pláži."
+              },
+              {
+                "name": "Nápoje a stravování",
+                "detail": "Lobby bar nabízí nealkoholické a místní alkoholické nápoje. Alkohol není součástí každé ceny; ověřte program, nápoje a příplatky. Čerstvý džus ve Vitamin Bar je placený."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Podmínky rezervace",
+                "detail": "Booking.com uvádí resort pro rodiny a páry, příjezd od 14:30, odjezd do poledne; domácí zvířata nepovolena. Ověřte oprávnění, doklady a aktuální podmínky."
+              },
+              {
+                "name": "Před rezervací",
+                "detail": "Ověřte obsazení a věk dětí, stravování, zimní vyhřívání, vstup do aquaparku a transfer. Ceny ani dostupnost nejsou zaručeny."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера Deluxe",
+                "detail": "Категории с видом на сад, бассейн и в сторону моря, около 33–35 м²; большая или две отдельные кровати. Уточните вид и вместимость."
+              },
+              {
+                "name": "Семейное размещение",
+                "detail": "Два соединённых номера Deluxe примерно по 33–35 м². Семейный люкс Deluxe — 70 м²; уточните планировку и возраст детей."
+              },
+              {
+                "name": "Другие категории",
+                "detail": "Есть Deluxe с двухъярусными кроватями и доступные категории. Уточните кровати, доступность и наличие."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Частный пляж, открытый бассейн и аквапарк. Уточните открытые и подогреваемые зоны на даты поездки и условия доступа в аквапарк."
+              },
+              {
+                "name": "Спорт и семья",
+                "detail": "Детский клуб, площадка, боулинг, мини-гольф, теннис, спортзал, дайвинг и водные виды спорта; некоторые услуги и оборудование платные."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны",
+                "detail": "Ringo Tree международный буфет, Bella итальянский, Zomoroda восточный, Sesame азиатский à la carte. Специальные ужины бронируйте. Laguna предлагает блюда на пляже."
+              },
+              {
+                "name": "Напитки и питание",
+                "detail": "Лобби-бар предлагает безалкогольные и местные алкогольные напитки. Алкоголь включён не во все тарифы; уточните питание, напитки и доплаты. Свежий сок в Vitamin Bar платный."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Правила бронирования",
+                "detail": "На Booking.com указан курорт для семей и пар, заезд с 14:30, выезд до полудня; животные не допускаются. Уточните право на бронирование, документы и условия."
+              },
+              {
+                "name": "Перед бронированием",
+                "detail": "Уточните вместимость, возраст детей, питание, зимний подогрев, аквапарк и стоимость трансфера. Цены и наличие не гарантированы."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Deluxe odalar",
+                "detail": "Bahçe, havuz ve deniz tarafı kategorileri yaklaşık 33–35 m²; büyük veya iki tek kişilik yatak. Manzarayı ve kapasiteyi teyit edin."
+              },
+              {
+                "name": "Aile konaklaması",
+                "detail": "Her biri yaklaşık 33–35 m² iki bağlantılı Deluxe oda. Deluxe aile süiti 70 m²; düzeni ve çocuk yaşlarını teyit edin."
+              },
+              {
+                "name": "Diğer odalar",
+                "detail": "Ranzalı ve erişilebilir Deluxe seçenekleri bulunur. Yatakları, erişim yollarını ve müsaitliği teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Özel plaj, açık havuz ve su parkı. Tarihlerinizde açık veya ısıtılan alanları ve rezervasyona dahil su parkı girişini teyit edin."
+              },
+              {
+                "name": "Spor ve aile",
+                "detail": "Çocuk kulübü, oyun alanı, bowling, mini golf, tenis, spor salonu, dalış ve su sporları; bazı hizmetler ve ekipman ücretli olabilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar",
+                "detail": "Ringo Tree uluslararası büfe, Bella İtalyan, Zomoroda Doğu mutfağı ve Sesame Asya à la carte. Özel akşam yemeklerini rezerve edin. Laguna plajda yemek sunar."
+              },
+              {
+                "name": "İçecekler ve yemek planı",
+                "detail": "Lobi barında alkolsüz ve yerel alkollü içecekler sunulur. Her tarifeye alkol dahil değildir; yemek planı, içecekler ve ek ücretleri teyit edin. Vitamin Bar taze meyve suyu ücretlidir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon koşulları",
+                "detail": "Booking.com aile ve çiftlere yönelik tesis, 14:30’dan sonra giriş, öğlene kadar çıkış, evcil hayvan kabul edilmediğini bildirir. Uygunluğu, kimliği ve koşulları teyit edin."
+              },
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Oda kapasitesi, çocuk yaşı, yemek planı, kış ısıtması, su parkı ve transfer ücretini teyit edin. Fiyat ve müsaitlik garanti edilmez."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-24",
+        "reviewed": "2026-12-25",
         "sources": [
           "https://www.easyjet.com/en/holidays/egypt/hurghada/hurghada-area/ali-baba-palace",
           "https://www.booking.com/hotel/eg/alibaba-palace.html"
@@ -5228,7 +5614,8 @@
         "sport",
         "entertainment",
         "suites",
-        "seaview"
+        "seaview",
+        "allinclusive"
       ],
       "rooms": 531,
       "airport": 0,
@@ -5239,106 +5626,508 @@
         "beach": "private",
         "policy": "family",
         "sources": [
-          "https://www.booking.com/hotel/eg/cleopatra-makadi.en-gb.html"
-        ]
+          "https://www.booking.com/hotel/eg/cleopatra-makadi.html"
+        ],
+        "heated": "winter",
+        "meals": "all-inclusive"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Standard rooms",
-            "detail": "Garden-view and sea-view options."
+            "name": "Standard and Premium Deluxe",
+            "detail": "Standard garden/sea-view rooms and Premium Deluxe variants are listed at 35 m² in the hotel's room guide. Premium Deluxe beachfront and view options differ; confirm exact category."
           },
           {
             "name": "Family Room",
-            "detail": "A dedicated family room category; confirm bedding and capacity for your party."
+            "detail": "The hotel lists a 77 m² connecting-room option for 2 adults and 2 children with king and twin beds. Confirm child ages and occupancy."
           },
           {
-            "name": "Premium Deluxe",
-            "detail": "Premium Deluxe, sea-view and beachfront variants listed."
-          },
-          {
-            "name": "Other categories",
-            "detail": "Sea-view Junior Suite, Executive Suite and King Room with Pool View listed."
+            "name": "Suites",
+            "detail": "The hotel guide lists a Junior Suite at 65 m² and Master Suite at 95 m². Booking also lists other suite and pool-view categories; confirm layout and beds."
           }
         ],
         "facilities": [
           {
-            "name": "Water",
-            "detail": "Private beachfront and multiple outdoor pools; Booking lists inconsistent totals, so no pool count is stated here."
+            "name": "Beach and pools",
+            "detail": "Private Red Sea beachfront. The hotel describes eight outdoor pools, including dedicated family and children’s areas and an adults-only relaxation pool; winter pool heating is advertised. Booking's pool total differs; confirm which are open and heated."
           },
           {
-            "name": "Wellness and sport",
-            "detail": "Spa, diving centre, tennis and games room."
+            "name": "Sports and wellness",
+            "detail": "Kids’ club, tennis, archery, diving, water sports, entertainment and Cleo Spa are listed; some services cost extra. Ask about accessibility and routes."
           },
           {
-            "name": "Practical facilities",
-            "detail": "Wi-Fi, free private parking and an airport shuttle are listed. Shops and a supermarket are on site."
+            "name": "Practical services",
+            "detail": "Parking and airport transfer on request are listed; confirm transfer supplements. The hotel policy specifies a complimentary limited Wi-Fi allowance and paid higher-speed packages."
           }
         ],
         "dining": [
           {
-            "name": "Meals",
-            "detail": "International food is listed, with restaurants, bars and lounges. Confirm the selected meal plan and drink inclusions."
+            "name": "Restaurants",
+            "detail": "Soko international buffet, Vista Mare Italian restaurant and pool/beach bars. Waterfront Restaurant is primarily for adults-only resort guests; adult family-resort guests may pay extra. Check reservations and included meals."
+          },
+          {
+            "name": "All-inclusive drink policy",
+            "detail": "The hotel's published terms specify a soft-drinks-only all-inclusive arrangement for Egyptian guests, foreign residents and guests from Gulf and Middle East markets. Confirm the current rule and booked market/rate; do not assume alcohol is included for other guests."
           }
         ],
         "tips": [
           {
             "name": "Arrival and departure",
-            "detail": "Check-in from 14:00; check-out by 12:00. Photo ID and a credit card are requested on arrival."
+            "detail": "The hotel lists arrival from 14:00 and departure by 12:00. Early/late arrangements depend on availability, and late departure may incur a charge. Booking lists ID and card check, with no pets."
           },
           {
-            "name": "Children and pets",
-            "detail": "Children of all ages are welcome in this family resort; pets are not permitted. Do not confuse it with the separate adults-only listing."
+            "name": "Family or adults-only",
+            "detail": "This is the family resort, not the separate adults-only section. Confirm children's ages, room occupancy, dress code, meal plan and fees before booking. Rates and availability are not guaranteed."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "الغرف القياسية",
-                "detail": "تتوفر خيارات بإطلالة على الحديقة أو البحر."
+                "name": "غرف ستاندرد وبريميوم ديلوكس",
+                "detail": "تذكر صفحة غرف الفندق مساحة ٣٥ م² لفئات ستاندرد بإطلالة حديقة أو بحر وفئات بريميوم ديلوكس. تختلف الفئات المطلة مباشرة على الشاطئ والإطلالات، فتأكد من الفئة."
               },
               {
-                "name": "الغرف العائلية",
-                "detail": "فئة غرف عائلية مستقلة؛ يُرجى تأكيد الأسرّة والسعة المناسبة لمجموعتك."
+                "name": "الغرفة العائلية",
+                "detail": "يذكر الفندق فئة غرف متصلة بمساحة ٧٧ م² لبالغين وطفلين بسرير كبير وسريرين منفصلين. تأكد من أعمار الأطفال والإشغال."
               },
               {
-                "name": "بريميوم ديلوكس",
-                "detail": "تتوفر فئات بريميوم ديلوكس، وبإطلالة بحرية، وعلى الواجهة البحرية."
-              },
-              {
-                "name": "فئات أخرى",
-                "detail": "جناح جونيور بإطلالة بحرية، وجناح تنفيذي، وغرفة بسرير كينج وإطلالة على المسبح."
+                "name": "الأجنحة",
+                "detail": "يذكر دليل الفندق جناح جونيور بمساحة ٦٥ م² وماستر ٩٥ م²، وتعرض Booking فئات أجنحة وغرفًا أخرى مطلة على المسبح. تأكد من التوزيع والأسرّة."
               }
             ],
             "facilities": [
               {
                 "name": "الشاطئ والمسابح",
-                "detail": "واجهة بحرية بشاطئ خاص وعدة مسابح خارجية."
+                "detail": "شاطئ خاص على البحر الأحمر. يذكر الفندق ثمانية مسابح خارجية تشمل مناطق للعائلات والأطفال ومسبحًا للاسترخاء للبالغين، وتدفئة شتوية لبعض المسابح. العدد في Booking مختلف؛ تأكد من التشغيل والتدفئة."
               },
               {
-                "name": "الاسترخاء والرياضة",
-                "detail": "سبا ومركز غوص وتنس وغرفة ألعاب."
+                "name": "الرياضة والعافية",
+                "detail": "نادي أطفال وتنس ورماية بالقوس وغوص ورياضات مائية وترفيه وسبا كليو؛ بعض الخدمات برسوم إضافية. اسأل عن إمكانية الوصول والمسارات."
               },
               {
-                "name": "خدمات عملية",
-                "detail": "واي فاي وموقف خاص مجاني وخدمة نقل من وإلى المطار؛ توجد متاجر وسوبر ماركت في المنتجع."
+                "name": "الخدمات العملية",
+                "detail": "موقف سيارات وانتقال من المطار عند الطلب؛ تأكد من رسوم الانتقال. تذكر سياسة الفندق باقة واي فاي مجانية محدودة وباقات سرعة أعلى برسوم."
               }
             ],
             "dining": [
               {
-                "name": "الوجبات",
-                "detail": "مأكولات عالمية ومطاعم وبارات وصالات. تأكّد من نظام الوجبات والمشروبات المشمولة في الحجز."
+                "name": "المطاعم",
+                "detail": "بوفيه سوكو العالمي ومطعم فيستا ماري الإيطالي وبارات الشاطئ والمسابح. مطعم ووترفرونت مخصص أساسًا لنزلاء قسم البالغين فقط، وقد يكون برسوم للبالغين المقيمين بالقسم العائلي. تأكد من الحجز والوجبات المشمولة."
+              },
+              {
+                "name": "سياسة مشروبات أول إنكلوسيف",
+                "detail": "تنص شروط الفندق المنشورة على نظام شامل بالمشروبات غير الكحولية فقط للمصريين والأجانب المقيمين ونزلاء أسواق الخليج والشرق الأوسط. تأكد من القاعدة الحالية والسوق والسعر المحجوز؛ ولا تفترض شمول الكحول للنزلاء الآخرين."
               }
             ],
             "tips": [
               {
                 "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. يُطلب إثبات هوية بصورة وبطاقة ائتمان عند الوصول."
+                "detail": "يذكر الفندق الوصول من ١٤:٠٠ والمغادرة حتى ١٢:٠٠. الوصول المبكر والمغادرة المتأخرة حسب التوافر وقد تُفرض رسوم على المغادرة المتأخرة. تعرض Booking اشتراط الهوية والبطاقة وعدم قبول الحيوانات الأليفة."
               },
               {
-                "name": "الأطفال والحيوانات",
-                "detail": "الأطفال من كل الأعمار مرحّب بهم في هذا المنتجع العائلي؛ الحيوانات غير مسموح بها. توجد منشأة أخرى منفصلة للكبار فقط تحمل اسمًا مشابهًا."
+                "name": "العائلات أم البالغون فقط",
+                "detail": "هذا هو المنتجع العائلي وليس قسم البالغين فقط. تأكد من أعمار الأطفال والإشغال وقواعد الملابس ونظام الوجبات والرسوم قبل الحجز. السعر والتوافر غير مضمونين."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Standard- und Premium-Deluxe-Zimmer",
+                "detail": "Der Zimmerführer nennt Standardzimmer mit Garten- oder Meerblick und Premium-Deluxe-Varianten mit 35 m². Strandfront und Ausblicke unterscheiden sich; genaue Kategorie klären."
+              },
+              {
+                "name": "Familienzimmer",
+                "detail": "Das Hotel nennt verbundene Zimmer mit 77 m² für 2 Erwachsene und 2 Kinder, mit Kingsize- und Einzelbetten. Alter und Belegung bestätigen lassen."
+              },
+              {
+                "name": "Suiten",
+                "detail": "Juniorsuite 65 m² und Master-Suite 95 m² laut Hotelführer. Booking führt weitere Suiten und Poolblickzimmer; Aufteilung und Betten erfragen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Privatstrand am Roten Meer. Das Hotel nennt acht Außenpools mit Familien- und Kinderbereichen sowie Ruhepool für Erwachsene; Winterheizung wird angeboten. Booking nennt eine andere Anzahl; Öffnung und Heizung klären."
+              },
+              {
+                "name": "Sport und Wellness",
+                "detail": "Kinderclub, Tennis, Bogenschießen, Tauchen, Wassersport, Unterhaltung und Cleo Spa; manche Angebote kosten extra. Barrierefreiheit und Zugangswege erfragen."
+              },
+              {
+                "name": "Praktische Leistungen",
+                "detail": "Parkplatz und Flughafentransfer auf Anfrage; Transferzuschläge bestätigen lassen. Laut Hotelbedingungen begrenztes kostenloses WLAN und schnellere kostenpflichtige Angebote."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants",
+                "detail": "Internationales Soko-Buffet, italienisches Vista Mare und Pool-/Strandbars. Waterfront ist vor allem für Gäste des Erwachsenenbereichs; Erwachsene des Familienhotels können Aufpreis zahlen. Reservierung und Inklusivleistungen klären."
+              },
+              {
+                "name": "All-Inclusive-Getränkeregel",
+                "detail": "Die veröffentlichten Hotelbedingungen sehen für ägyptische Gäste, ausländische Einwohner sowie Gäste aus Golf- und Nahostmärkten eine All-Inclusive-Variante nur mit alkoholfreien Getränken vor. Aktuelle Regel, Buchungsmarkt und Tarif bestätigen lassen; Alkohol für andere Gäste nicht voraussetzen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "An- und Abreise",
+                "detail": "Laut Hotel Check-in ab 14:00 Uhr, Check-out bis 12:00 Uhr. Früher Check-in/später Check-out nach Verfügbarkeit, später Check-out ggf. kostenpflichtig. Booking nennt Ausweis und Karte sowie keine Haustiere."
+              },
+              {
+                "name": "Familien- oder Erwachsenenbereich",
+                "detail": "Dies ist das Familienresort, nicht der separate Erwachsenenbereich. Kinderalter, Belegung, Kleiderordnung, Verpflegung und Gebühren klären. Preise und Verfügbarkeit nicht garantiert."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres Standard et Premium Deluxe",
+                "detail": "La fiche de l’hôtel indique 35 m² pour les Standard jardin/mer et les Premium Deluxe. Les versions front de mer et vues diffèrent; confirmez la catégorie."
+              },
+              {
+                "name": "Chambre familiale",
+                "detail": "L’hôtel décrit deux chambres communicantes de 77 m² pour 2 adultes et 2 enfants, avec lits king et jumeaux. Confirmez âge et capacité."
+              },
+              {
+                "name": "Suites",
+                "detail": "Suite Junior de 65 m² et Master de 95 m² selon le guide de l’hôtel. Booking propose d’autres suites et chambres vue piscine; vérifiez disposition et couchages."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Plage privée sur la mer Rouge. L’hôtel annonce huit piscines extérieures, avec zones familiales/enfants et piscine de détente adultes; chauffage hivernal annoncé. Booking indique un total différent; confirmez ouverture et chauffage."
+              },
+              {
+                "name": "Sport et bien-être",
+                "detail": "Club enfants, tennis, tir à l’arc, plongée, sports nautiques, animation et Cleo Spa; certains services sont payants. Vérifiez accessibilité et parcours."
+              },
+              {
+                "name": "Services pratiques",
+                "detail": "Parking et transfert aéroport sur demande; vérifiez les suppléments. Les conditions de l’hôtel indiquent une allocation Wi-Fi gratuite limitée et des forfaits haut débit payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants",
+                "detail": "Buffet international Soko, italien Vista Mare et bars piscine/plage. Waterfront est surtout destiné aux clients du secteur adultes seuls; les adultes du resort familial peuvent payer un supplément. Vérifiez réservations et inclusions."
+              },
+              {
+                "name": "Boissons tout compris",
+                "detail": "Les conditions publiées par l’hôtel prévoient une formule sans alcool pour les clients égyptiens, résidents étrangers et clients des marchés du Golfe et du Moyen-Orient. Confirmez la règle actuelle, le marché et le tarif réservés; ne présumez pas que l’alcool est inclus pour les autres clients."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Arrivée et départ",
+                "detail": "L’hôtel indique arrivée dès 14 h et départ avant 12 h. Arrivée anticipée/départ tardif selon disponibilité, départ tardif parfois payant. Booking indique pièce d’identité et carte, sans animaux."
+              },
+              {
+                "name": "Familles ou adultes seuls",
+                "detail": "Il s’agit du resort familial, non du secteur adultes seuls. Confirmez âge des enfants, occupation, tenue, formule et frais avant réservation. Prix et disponibilité non garantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones Standard y Premium Deluxe",
+                "detail": "El catálogo del hotel indica 35 m² en Standard jardín/mar y variantes Premium Deluxe. Las opciones frente al mar y vistas varían; confirma categoría."
+              },
+              {
+                "name": "Habitación familiar",
+                "detail": "El hotel indica una opción de habitaciones comunicadas de 77 m² para 2 adultos y 2 niños, con cama king y camas individuales. Confirma edades y ocupación."
+              },
+              {
+                "name": "Suites",
+                "detail": "Suite Junior de 65 m² y Master Suite de 95 m² según el hotel. Booking también incluye otras suites y habitaciones con vista a piscina; confirma distribución y camas."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Playa privada en el mar Rojo. El hotel anuncia ocho piscinas exteriores, zonas familiares/infantiles y piscina de relax para adultos; climatización invernal. Booking indica un total distinto; confirma apertura y climatización."
+              },
+              {
+                "name": "Deporte y bienestar",
+                "detail": "Club infantil, tenis, tiro con arco, buceo, deportes acuáticos, animación y Cleo Spa; servicios algunos de pago. Consulta accesibilidad y recorridos."
+              },
+              {
+                "name": "Servicios prácticos",
+                "detail": "Aparcamiento y traslado aeroportuario a petición; confirma suplementos. La política del hotel indica Wi-Fi gratuito limitado y paquetes de alta velocidad de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes",
+                "detail": "Bufé internacional Soko, italiano Vista Mare y bares de piscina/playa. Waterfront se destina principalmente a huéspedes del área solo adultos; adultos del resort familiar pueden pagar suplemento. Confirma reservas e inclusiones."
+              },
+              {
+                "name": "Bebidas todo incluido",
+                "detail": "Las condiciones publicadas por el hotel especifican una fórmula solo con bebidas sin alcohol para huéspedes egipcios, residentes extranjeros y huéspedes de mercados del Golfo y Oriente Medio. Confirma regla actual, mercado y tarifa reservada; no presupongas alcohol incluido para otros huéspedes."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Llegada y salida",
+                "detail": "El hotel indica entrada desde las 14:00 y salida hasta las 12:00. Entrada anticipada/salida tardía según disponibilidad; salida tardía puede tener coste. Booking indica identificación y tarjeta, sin mascotas."
+              },
+              {
+                "name": "Familiar o solo adultos",
+                "detail": "Este es el resort familiar, no el sector solo adultos. Confirma edades infantiles, ocupación, código de vestimenta, régimen y cargos. Precio y disponibilidad no garantizados."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere Standard e Premium Deluxe",
+                "detail": "La guida dell’hotel indica 35 m² per Standard vista giardino/mare e varianti Premium Deluxe. Fronte mare e vista variano; confermare categoria."
+              },
+              {
+                "name": "Camera familiare",
+                "detail": "L’hotel indica camere comunicanti di 77 m² per 2 adulti e 2 bambini con letto king e singoli. Confermare età e occupazione."
+              },
+              {
+                "name": "Suite",
+                "detail": "Junior Suite 65 m² e Master Suite 95 m² secondo la guida. Booking elenca altre suite e camere vista piscina; confermare disposizione e letti."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Spiaggia privata sul Mar Rosso. L’hotel descrive otto piscine esterne, aree familiari/bambini e piscina relax per adulti; riscaldamento invernale. Booking indica un totale diverso; confermare apertura e riscaldamento."
+              },
+              {
+                "name": "Sport e benessere",
+                "detail": "Miniclub, tennis, tiro con l’arco, immersioni, sport acquatici, animazione e Cleo Spa; alcuni servizi a pagamento. Verificare accessibilità e percorsi."
+              },
+              {
+                "name": "Servizi pratici",
+                "detail": "Parcheggio e transfer aeroportuale su richiesta; confermare supplementi. Le condizioni indicano Wi-Fi gratuito limitato e pacchetti ad alta velocità a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti",
+                "detail": "Buffet internazionale Soko, italiano Vista Mare e bar piscina/spiaggia. Waterfront è principalmente per ospiti del settore adulti; gli adulti del resort familiare possono pagare un supplemento. Confermare prenotazioni e inclusioni."
+              },
+              {
+                "name": "Bevande All Inclusive",
+                "detail": "Le condizioni pubblicate dall’hotel prevedono una formula solo analcolica per ospiti egiziani, residenti stranieri e ospiti dei mercati del Golfo e Medio Oriente. Confermare la regola attuale, mercato e tariffa; non presumere alcolici inclusi per gli altri ospiti."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Arrivo e partenza",
+                "detail": "L’hotel indica check-in dalle 14:00, check-out entro le 12:00. Anticipo/posticipo soggetto a disponibilità, check-out tardivo talvolta a pagamento. Booking indica documento e carta, animali non ammessi."
+              },
+              {
+                "name": "Famiglie o solo adulti",
+                "detail": "Questo è il resort familiare, non il settore separato per soli adulti. Confermare età, occupazione, abbigliamento, trattamento e costi. Prezzi e disponibilità non garantiti."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje Standard i Premium Deluxe",
+                "detail": "Hotel podaje 35 m² dla Standard z widokiem na ogród/morze i wariantów Premium Deluxe. Opcje przy plaży i widoki różnią się; potwierdź kategorię."
+              },
+              {
+                "name": "Pokój rodzinny",
+                "detail": "Hotel podaje połączone pokoje 77 m² dla 2 dorosłych i 2 dzieci, z łóżkiem king i pojedynczymi. Potwierdź wiek i obłożenie."
+              },
+              {
+                "name": "Apartamenty",
+                "detail": "Junior Suite 65 m² i Master Suite 95 m² według hotelu. Booking podaje inne apartamenty i pokoje z widokiem na basen; potwierdź układ i łóżka."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Prywatna plaża nad Morzem Czerwonym. Hotel opisuje osiem basenów zewnętrznych, strefy rodzinne i dziecięce oraz basen relaksacyjny dla dorosłych; podgrzewanie zimą. Booking podaje inną liczbę; potwierdź otwarcie i podgrzewanie."
+              },
+              {
+                "name": "Sport i wellness",
+                "detail": "Klub dziecięcy, tenis, łucznictwo, nurkowanie, sporty wodne, animacje i Cleo Spa; niektóre usługi płatne. Sprawdź dostępność i dojścia."
+              },
+              {
+                "name": "Usługi praktyczne",
+                "detail": "Parking i transfer lotniskowy na życzenie; potwierdź dopłaty. Warunki hotelu wskazują ograniczony bezpłatny pakiet Wi-Fi i płatne szybsze pakiety."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje",
+                "detail": "Bufet międzynarodowy Soko, włoska Vista Mare i bary przy basenie/plaży. Waterfront przeznaczony głównie dla gości strefy tylko dla dorosłych; dorośli z części rodzinnej mogą płacić dodatkowo. Potwierdź rezerwacje i posiłki."
+              },
+              {
+                "name": "Napoje all inclusive",
+                "detail": "Opublikowane warunki hotelu przewidują pakiet tylko z napojami bezalkoholowymi dla gości egipskich, zagranicznych rezydentów oraz gości z rynków Zatoki i Bliskiego Wschodu. Potwierdź aktualną regułę, rynek i taryfę; nie zakładaj alkoholu w cenie dla innych gości."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przyjazd i wyjazd",
+                "detail": "Hotel podaje zameldowanie od 14:00 i wymeldowanie do 12:00. Wcześniejszy przyjazd/późniejszy wyjazd zależny od dostępności; późny wyjazd może być płatny. Booking podaje dokument i kartę oraz brak zgody na zwierzęta."
+              },
+              {
+                "name": "Rodzinny czy tylko dla dorosłych",
+                "detail": "To resort rodzinny, nie oddzielna strefa dla dorosłych. Potwierdź wiek dzieci, obłożenie, ubiór, wyżywienie i opłaty. Cena i dostępność nie są gwarantowane."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje Standard a Premium Deluxe",
+                "detail": "Hotel uvádí 35 m² u Standard s výhledem do zahrady/moře a Premium Deluxe. Kategorie u pláže a výhledy se liší; ověřte přesnou kategorii."
+              },
+              {
+                "name": "Rodinný pokoj",
+                "detail": "Hotel uvádí propojený pokoj 77 m² pro 2 dospělé a 2 děti s manželskou a oddělenými postelemi. Ověřte věk a kapacitu."
+              },
+              {
+                "name": "Apartmá",
+                "detail": "Junior Suite 65 m² a Master Suite 95 m² podle hotelu. Booking uvádí další apartmá a pokoje s výhledem na bazén; ověřte uspořádání a postele."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Soukromá pláž u Rudého moře. Hotel popisuje osm venkovních bazénů, rodinné/dětské zóny a relaxační bazén pro dospělé; zimní vyhřívání. Booking uvádí jiný počet; ověřte provoz a vyhřívání."
+              },
+              {
+                "name": "Sport a wellness",
+                "detail": "Dětský klub, tenis, lukostřelba, potápění, vodní sporty, animační program a Cleo Spa; některé služby jsou placené. Ověřte bezbariérovost a trasy."
+              },
+              {
+                "name": "Praktické služby",
+                "detail": "Parkování a transfer z letiště na požádání; ověřte příplatky. Podmínky hotelu uvádějí omezené bezplatné Wi-Fi a placené rychlejší balíčky."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace",
+                "detail": "Mezinárodní bufet Soko, italská Vista Mare a bary u bazénu/pláže. Waterfront je hlavně pro hosty části jen pro dospělé; dospělí z rodinné části mohou platit příplatek. Ověřte rezervace a zahrnutá jídla."
+              },
+              {
+                "name": "Nápoje all inclusive",
+                "detail": "Zveřejněné podmínky hotelu stanovují balíček pouze s nealkoholickými nápoji pro egyptské hosty, zahraniční rezidenty a hosty z trhů Perského zálivu a Blízkého východu. Ověřte aktuální pravidlo, trh a tarif; u ostatních hostů alkohol nepředpokládejte."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Příjezd a odjezd",
+                "detail": "Hotel uvádí příjezd od 14:00, odjezd do 12:00. Dřívější příjezd/pozdější odjezd dle dostupnosti, pozdější odjezd může být placený. Booking uvádí doklad a kartu, domácí zvířata nepovoluje."
+              },
+              {
+                "name": "Rodinný nebo pro dospělé",
+                "detail": "Jde o rodinný resort, ne oddělenou část jen pro dospělé. Ověřte věk, obsazení, oblečení, stravování a příplatky. Cena ani dostupnost nejsou zaručeny."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера Standard и Premium Deluxe",
+                "detail": "В описании отеля Standard с видом на сад/море и Premium Deluxe указаны площадью 35 м². Расположение у пляжа и вид различаются; уточните категорию."
+              },
+              {
+                "name": "Семейный номер",
+                "detail": "По данным отеля, соединённые комнаты 77 м² для 2 взрослых и 2 детей с большой и отдельными кроватями. Уточните возраст и вместимость."
+              },
+              {
+                "name": "Люксы",
+                "detail": "Junior Suite 65 м² и Master Suite 95 м² по данным отеля. Booking также указывает другие люксы и номера с видом на бассейн; уточните планировку и кровати."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Частный пляж Красного моря. Отель описывает восемь открытых бассейнов, семейные и детские зоны, бассейн для отдыха взрослых; предусмотрен зимний подогрев. Booking указывает другое число; уточните режим и подогрев."
+              },
+              {
+                "name": "Спорт и оздоровление",
+                "detail": "Детский клуб, теннис, стрельба из лука, дайвинг, водный спорт, анимация и Cleo Spa; некоторые услуги платные. Уточните доступность и маршруты."
+              },
+              {
+                "name": "Практические услуги",
+                "detail": "Парковка и трансфер из аэропорта по запросу; уточните доплаты. Условия отеля предусматривают ограниченный бесплатный Wi-Fi и платные более быстрые пакеты."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны",
+                "detail": "Международный буфет Soko, итальянский Vista Mare и бары у бассейна/пляжа. Waterfront прежде всего для гостей зоны только для взрослых; взрослые из семейной зоны могут платить отдельно. Уточните бронирование и включённые блюда."
+              },
+              {
+                "name": "Напитки «всё включено»",
+                "detail": "Опубликованные условия отеля предусматривают пакет только с безалкогольными напитками для египетских гостей, иностранных резидентов и гостей с рынков стран Залива и Ближнего Востока. Уточните актуальное правило, рынок и тариф; не предполагайте включение алкоголя для остальных гостей."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Заезд и выезд",
+                "detail": "Отель указывает заезд с 14:00 и выезд до 12:00. Ранний заезд/поздний выезд по наличию, поздний выезд может быть платным. Booking указывает документы и карту, животных не разрешает."
+              },
+              {
+                "name": "Семейный или только для взрослых",
+                "detail": "Это семейный курорт, не отдельная зона только для взрослых. Уточните возраст детей, вместимость, дресс-код, питание и доплаты. Цены и наличие не гарантированы."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Standard ve Premium Deluxe odalar",
+                "detail": "Otelin oda rehberi bahçe/deniz manzaralı Standard ve Premium Deluxe seçeneklerini 35 m² olarak listeliyor. Deniz önü ve manzara seçenekleri farklı; kategoriyi teyit edin."
+              },
+              {
+                "name": "Aile odası",
+                "detail": "Otel, 2 yetişkin ve 2 çocuk için büyük ve tek kişilik yataklı 77 m² bağlantılı oda belirtiyor. Yaş ve kapasiteyi teyit edin."
+              },
+              {
+                "name": "Süitler",
+                "detail": "Otel rehberinde Junior Suite 65 m², Master Suite 95 m². Booking başka süit ve havuz manzaralı odalar da listeler; düzeni ve yatakları teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Kızıldeniz’de özel plaj. Otel aile/çocuk alanları ve yetişkin dinlenme havuzu dahil sekiz açık havuz ve kışın ısıtma bildiriyor. Booking farklı sayı veriyor; açılış ve ısıtmayı teyit edin."
+              },
+              {
+                "name": "Spor ve sağlıklı yaşam",
+                "detail": "Çocuk kulübü, tenis, okçuluk, dalış, su sporları, animasyon ve Cleo Spa; bazı hizmetler ücretli. Erişilebilirliği ve yolları sorun."
+              },
+              {
+                "name": "Pratik hizmetler",
+                "detail": "Otopark ve talep üzerine havaalanı transferi; ek ücretleri teyit edin. Otel koşulları sınırlı ücretsiz Wi-Fi ve ücretli hızlı internet paketleri belirtiyor."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar",
+                "detail": "Soko uluslararası büfe, Vista Mare İtalyan restoranı, havuz/plaj barları. Waterfront öncelikle sadece yetişkinler bölümünün misafirlerine yönelik; aile bölümündeki yetişkinler ek ücret ödeyebilir. Rezervasyon ve dahil yemekleri teyit edin."
+              },
+              {
+                "name": "Her Şey Dahil içecek koşulu",
+                "detail": "Otelin yayımladığı koşullar Mısırlı misafirler, yabancı yerleşikler ve Körfez/Orta Doğu pazarından misafirler için yalnızca alkolsüz içecekleri kapsayan paket belirtiyor. Güncel kuralı, rezervasyon pazarını ve tarifeyi teyit edin; diğer misafirlere alkol dahil olduğunu varsaymayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Giriş ve çıkış",
+                "detail": "Otel girişin 14:00’ten itibaren, çıkışın 12:00’ye kadar olduğunu belirtiyor. Erken giriş/geç çıkış müsaitliğe bağlı; geç çıkış ücretli olabilir. Booking kimlik ve kart belirtir, evcil hayvan kabul edilmez."
+              },
+              {
+                "name": "Aile veya sadece yetişkinler",
+                "detail": "Burası aile tesisi, ayrı sadece yetişkinler bölümü değildir. Çocuk yaşı, kapasite, kıyafet, yemek planı ve ücretleri teyit edin. Fiyat ve müsaitlik garanti edilmez."
               }
             ]
           }
@@ -19202,7 +19991,7 @@
           },
           {
             "name": "Pools and children",
-            "detail": "Outdoor pools, water slides, a playground, playroom and splash pool. Confirm slide height and age restrictions."
+            "detail": "Outdoor pools, aqua park slides, playroom, playground and children’s splash pool are listed as included. Pool heating and exact operating dates are not confirmed; check slide height and age restrictions."
           },
           {
             "name": "Sport and wellness",
@@ -19216,7 +20005,7 @@
           },
           {
             "name": "Bars and drinks",
-            "detail": "Ten bars and cafés are listed, including three open around the clock. Imported and packaged drinks may cost extra."
+            "detail": "Ten bars and cafés are listed, three operating around the clock. The hotel’s Extra All-Inclusive guide describes selected local alcoholic and non-alcoholic drinks; imported alcohol and bottled or canned beverages cost extra. Confirm the exact plan and eligibility for your booking."
           }
         ],
         "tips": [
@@ -19227,6 +20016,10 @@
           {
             "name": "Before reserving",
             "detail": "Confirm the exact Extra All-Inclusive plan, current opening times, room arrangements, accessibility needs and any extra fees."
+          },
+          {
+            "name": "Arrival and departure",
+            "detail": "The hotel guest guide lists check-in from 14:00 and check-out by 12:00. Late check-out depends on availability and may cost extra."
           }
         ],
         "translations": {
@@ -19248,7 +20041,7 @@
               },
               {
                 "name": "Pools und Kinder",
-                "detail": "Außenpools, Wasserrutschen, Spielplatz, Spielzimmer und Planschbecken. Alters- und Größenbeschränkungen für Rutschen erfragen."
+                "detail": "Außenpools, Wasserrutschen, Spielzimmer, Spielplatz und Kinderplanschbecken sind laut Hotel im Angebot enthalten. Poolheizung und genaue Betriebszeiten sind nicht bestätigt; Alters- und Größenbeschränkungen für Rutschen erfragen."
               },
               {
                 "name": "Sport und Wellness",
@@ -19262,7 +20055,7 @@
               },
               {
                 "name": "Bars und Getränke",
-                "detail": "Zehn Bars und Cafés, drei davon rund um die Uhr. Importierte oder abgepackte Getränke können extra kosten."
+                "detail": "Zehn Bars und Cafés, drei davon rund um die Uhr. Der Extra-All-Inclusive-Leitfaden nennt ausgewählte lokale alkoholische und alkoholfreie Getränke; importierter Alkohol sowie Getränke in Flaschen oder Dosen kosten extra. Den genauen Tarif und die Buchungsbedingungen prüfen."
               }
             ],
             "tips": [
@@ -19273,6 +20066,10 @@
               {
                 "name": "Vor der Reservierung",
                 "detail": "Den genauen Extra-All-Inclusive-Umfang, Öffnungszeiten, Zimmerkonfiguration, Barrierefreiheit und mögliche Zusatzkosten bestätigen."
+              },
+              {
+                "name": "An- und Abreise",
+                "detail": "Laut Gästeinformation ist der Check-in ab 14:00 Uhr und der Check-out bis 12:00 Uhr. Späterer Check-out ist abhängig von der Verfügbarkeit und kann extra kosten."
               }
             ]
           },
@@ -19294,7 +20091,7 @@
               },
               {
                 "name": "Бассейны и детский отдых",
-                "detail": "Открытые бассейны, водные горки, детская площадка, игровая комната и мелкий бассейн. Уточняйте ограничения по росту и возрасту."
+                "detail": "Открытые бассейны, горки аквапарка, игровая комната, детская площадка и мелкий детский бассейн указаны как включённые. Подогрев бассейнов и точные даты работы не подтверждены; уточните ограничения по возрасту и росту для горок."
               },
               {
                 "name": "Спорт и спа",
@@ -19308,7 +20105,7 @@
               },
               {
                 "name": "Бары и напитки",
-                "detail": "Десять баров и кафе, три работают круглосуточно. Импортные напитки и напитки в упаковке могут стоить дополнительно."
+                "detail": "Десять баров и кафе, три круглосуточные. В руководстве Extra All-Inclusive отеля указаны выбранные местные алкогольные и безалкогольные напитки; импортный алкоголь и напитки в бутылках или банках оплачиваются дополнительно. Уточните пакет и условия вашего бронирования."
               }
             ],
             "tips": [
@@ -19319,6 +20116,10 @@
               {
                 "name": "Перед бронированием",
                 "detail": "Проверьте условия Extra All-Inclusive, часы работы, тип номера, доступность для маломобильных гостей и дополнительные сборы."
+              },
+              {
+                "name": "Заезд и выезд",
+                "detail": "В руководстве отеля указаны заезд с 14:00 и выезд до 12:00. Поздний выезд зависит от доступности и может быть платным."
               }
             ]
           },
@@ -19340,7 +20141,7 @@
               },
               {
                 "name": "Piscines et enfants",
-                "detail": "Piscines extérieures, toboggans, aire de jeux, salle de jeux et pataugeoire. Vérifiez les restrictions de taille et d’âge."
+                "detail": "Piscines extérieures, toboggans du parc aquatique, salle de jeux, aire de jeux et pataugeoire sont indiqués comme inclus. Le chauffage des piscines et les dates de fonctionnement ne sont pas confirmés ; vérifier les limites d’âge et de taille des toboggans."
               },
               {
                 "name": "Sport et bien-être",
@@ -19354,7 +20155,7 @@
               },
               {
                 "name": "Bars et boissons",
-                "detail": "Dix bars et cafés, dont trois ouverts 24 h/24. Des boissons importées ou conditionnées peuvent être en supplément."
+                "detail": "Dix bars et cafés, dont trois ouverts 24 h/24. Le guide Extra All-Inclusive de l’hôtel mentionne des boissons locales alcoolisées et non alcoolisées sélectionnées ; alcools importés et boissons en bouteilles ou canettes sont en supplément. Vérifier la formule et les conditions applicables à votre réservation."
               }
             ],
             "tips": [
@@ -19365,6 +20166,10 @@
               {
                 "name": "Avant de réserver",
                 "detail": "Vérifiez la formule Extra All-Inclusive, les horaires, la configuration de la chambre, l’accessibilité et les frais supplémentaires."
+              },
+              {
+                "name": "Arrivée et départ",
+                "detail": "Le guide de l’hôtel indique une arrivée à partir de 14 h et un départ avant 12 h. Le départ tardif dépend de la disponibilité et peut être payant."
               }
             ]
           },
@@ -19386,7 +20191,7 @@
               },
               {
                 "name": "Baseny i dzieci",
-                "detail": "Baseny zewnętrzne, zjeżdżalnie, plac zabaw, sala zabaw i brodzik. Sprawdź ograniczenia wzrostu i wieku."
+                "detail": "Baseny zewnętrzne, zjeżdżalnie aquaparku, sala zabaw, plac zabaw i brodzik dla dzieci są wymienione jako wliczone. Nie potwierdzono podgrzewania basenów ani dokładnych terminów działania; sprawdź ograniczenia wieku i wzrostu na zjeżdżalniach."
               },
               {
                 "name": "Sport i wellness",
@@ -19400,7 +20205,7 @@
               },
               {
                 "name": "Bary i napoje",
-                "detail": "Dziesięć barów i kawiarni, trzy całodobowe. Napoje importowane i pakowane mogą kosztować dodatkowo."
+                "detail": "Dziesięć barów i kawiarni, trzy całodobowe. Przewodnik Extra All-Inclusive wymienia wybrane lokalne napoje alkoholowe i bezalkoholowe; alkohol importowany oraz napoje w butelkach lub puszkach są płatne dodatkowo. Potwierdź pakiet i warunki swojej rezerwacji."
               }
             ],
             "tips": [
@@ -19411,6 +20216,10 @@
               {
                 "name": "Przed rezerwacją",
                 "detail": "Sprawdź zakres Extra All-Inclusive, godziny otwarcia, konfigurację pokoju, dostępność dla osób z niepełnosprawnościami i dodatkowe opłaty."
+              },
+              {
+                "name": "Przyjazd i wyjazd",
+                "detail": "Według przewodnika hotelowego zameldowanie od 14:00, wymeldowanie do 12:00. Późne wymeldowanie zależy od dostępności i może być dodatkowo płatne."
               }
             ]
           },
@@ -19432,7 +20241,7 @@
               },
               {
                 "name": "Piscine e bambini",
-                "detail": "Piscine all’aperto, scivoli, parco giochi, sala giochi e vasca per bambini. Verificare i limiti di età e altezza."
+                "detail": "Piscine all’aperto, scivoli del parco acquatico, sala giochi, parco giochi e vasca per bambini risultano inclusi. Il riscaldamento delle piscine e le date esatte di apertura non sono confermati; verificare limiti di età e altezza per gli scivoli."
               },
               {
                 "name": "Sport e benessere",
@@ -19446,7 +20255,7 @@
               },
               {
                 "name": "Bar e bevande",
-                "detail": "Dieci bar e caffè, tre aperti 24 ore su 24. Bevande importate e confezionate possono comportare supplementi."
+                "detail": "Dieci bar e caffè, tre aperti 24 ore su 24. La guida Extra All-Inclusive dell’hotel indica bevande locali selezionate alcoliche e analcoliche; alcol importato e bevande in bottiglia o lattina sono a pagamento. Confermare la formula e le condizioni della prenotazione."
               }
             ],
             "tips": [
@@ -19457,6 +20266,10 @@
               {
                 "name": "Prima di prenotare",
                 "detail": "Controllare formula Extra All-Inclusive, orari, configurazione delle camere, accessibilità ed eventuali costi extra."
+              },
+              {
+                "name": "Arrivo e partenza",
+                "detail": "La guida dell’hotel indica check-in dalle 14:00 e check-out entro le 12:00. Il late check-out dipende dalla disponibilità e può richiedere un supplemento."
               }
             ]
           },
@@ -19478,7 +20291,7 @@
               },
               {
                 "name": "Piscinas y niños",
-                "detail": "Piscinas exteriores, toboganes, parque infantil, sala de juegos y piscina infantil. Comprueba los límites de edad y altura."
+                "detail": "Las piscinas exteriores, toboganes del parque acuático, sala de juegos, parque infantil y piscina de chapoteo se indican como incluidos. No se han confirmado la climatización de las piscinas ni las fechas exactas de funcionamiento; consulta los límites de edad y altura de los toboganes."
               },
               {
                 "name": "Deporte y bienestar",
@@ -19492,7 +20305,7 @@
               },
               {
                 "name": "Bares y bebidas",
-                "detail": "Diez bares y cafeterías, tres abiertos las 24 horas. Las bebidas importadas o envasadas pueden tener suplemento."
+                "detail": "Diez bares y cafeterías, tres abiertos las 24 horas. La guía Extra All-Inclusive del hotel menciona bebidas locales seleccionadas con y sin alcohol; el alcohol importado y las bebidas embotelladas o enlatadas tienen suplemento. Confirma el régimen y las condiciones aplicables a tu reserva."
               }
             ],
             "tips": [
@@ -19503,6 +20316,10 @@
               {
                 "name": "Antes de reservar",
                 "detail": "Comprueba el programa Extra All-Inclusive, horarios, configuración de la habitación, accesibilidad y cargos adicionales."
+              },
+              {
+                "name": "Llegada y salida",
+                "detail": "La guía del hotel indica entrada desde las 14:00 y salida hasta las 12:00. La salida tardía depende de la disponibilidad y puede tener coste adicional."
               }
             ]
           },
@@ -19524,7 +20341,7 @@
               },
               {
                 "name": "المسابح والأطفال",
-                "detail": "مسابح خارجية وزحاليق مائية وملعب وغرفة ألعاب ومسبح للأطفال. تأكد من شروط العمر والطول للزحاليق."
+                "detail": "يذكر الفندق أن المسابح الخارجية والزحاليق المائية وغرفة الألعاب والملعب ومسبح الأطفال ضمن الخدمات المشمولة. لم تتأكد تدفئة المسابح أو مواعيد تشغيلها؛ استفسر عن شروط العمر والطول للزحاليق."
               },
               {
                 "name": "الرياضة والاستجمام",
@@ -19538,7 +20355,7 @@
               },
               {
                 "name": "البارات والمشروبات",
-                "detail": "عشرة بارات ومقاهٍ، ثلاثة منها تعمل على مدار اليوم. قد تُحتسب رسوم على المشروبات المستوردة والمعبأة."
+                "detail": "عشرة بارات ومقاهٍ، ثلاثة منها تعمل على مدار اليوم. يذكر دليل Extra All-Inclusive مشروبات محلية مختارة كحولية وغير كحولية؛ المشروبات الكحولية المستوردة والمشروبات المعبأة أو المعلبة برسوم إضافية. تأكد من تفاصيل الباقة وشروط الاستفادة في حجزك."
               }
             ],
             "tips": [
@@ -19549,6 +20366,10 @@
               {
                 "name": "قبل الحجز",
                 "detail": "تأكد من تفاصيل نظام Extra All-Inclusive ومواعيد التشغيل وتجهيز الغرفة وإمكانية الوصول والرسوم الإضافية."
+              },
+              {
+                "name": "الوصول والمغادرة",
+                "detail": "يذكر دليل النزلاء أن تسجيل الدخول يبدأ الساعة 14:00 والمغادرة حتى 12:00. المغادرة المتأخرة حسب التوفر وقد تتطلب رسومًا إضافية."
               }
             ]
           },
@@ -19570,7 +20391,7 @@
               },
               {
                 "name": "Bazény a děti",
-                "detail": "Venkovní bazény, skluzavky, hřiště, herna a dětské brouzdaliště. Ověřte věková a výšková omezení."
+                "detail": "Venkovní bazény, skluzavky aquaparku, herna, hřiště a dětské brouzdaliště jsou uváděny jako zahrnuté. Vyhřívání bazénů ani přesné termíny provozu nejsou potvrzeny; ověřte věková a výšková omezení skluzavek."
               },
               {
                 "name": "Sport a wellness",
@@ -19584,7 +20405,7 @@
               },
               {
                 "name": "Bary a nápoje",
-                "detail": "Deset barů a kaváren, tři otevřené nepřetržitě. Dovážené a balené nápoje mohou být za příplatek."
+                "detail": "Deset barů a kaváren, tři otevřené nepřetržitě. Průvodce Extra All-Inclusive hotelu uvádí vybrané místní alkoholické i nealkoholické nápoje; dovážený alkohol a nápoje v lahvích či plechovkách jsou za příplatek. Ověřte balíček a podmínky své rezervace."
               }
             ],
             "tips": [
@@ -19595,6 +20416,10 @@
               {
                 "name": "Před rezervací",
                 "detail": "Ověřte rozsah Extra All-Inclusive, otevírací dobu, vybavení pokoje, bezbariérovost a případné poplatky."
+              },
+              {
+                "name": "Příjezd a odjezd",
+                "detail": "Hotelový průvodce uvádí příjezd od 14:00 a odjezd do 12:00. Pozdní odjezd závisí na dostupnosti a může být zpoplatněn."
               }
             ]
           },
@@ -19616,7 +20441,7 @@
               },
               {
                 "name": "Havuzlar ve çocuklar",
-                "detail": "Açık havuzlar, su kaydırakları, oyun parkı, oyun odası ve çocuk havuzu. Yaş ve boy sınırlarını kontrol edin."
+                "detail": "Açık havuzlar, su parkı kaydırakları, oyun odası, oyun parkı ve çocuk havuzu dahil olarak belirtiliyor. Havuz ısıtması ve kesin çalışma tarihleri doğrulanmadı; kaydırakların yaş ve boy sınırlarını kontrol edin."
               },
               {
                 "name": "Spor ve wellness",
@@ -19630,7 +20455,7 @@
               },
               {
                 "name": "Barlar ve içecekler",
-                "detail": "On bar ve kafe, üçü 24 saat açık. İthal ve ambalajlı içecekler için ek ücret alınabilir."
+                "detail": "On bar ve kafe, üçü 24 saat açık. Otelin Extra All-Inclusive rehberi seçili yerli alkollü ve alkolsüz içecekleri belirtir; ithal alkol ile şişe veya kutu içecekler ek ücretlidir. Rezervasyonunuza ait paketi ve koşulları teyit edin."
               }
             ],
             "tips": [
@@ -19641,6 +20466,10 @@
               {
                 "name": "Rezervasyon öncesi",
                 "detail": "Extra All-Inclusive kapsamını, çalışma saatlerini, oda düzenini, erişilebilirlik gereksinimlerini ve ek ücretleri doğrulayın."
+              },
+              {
+                "name": "Giriş ve çıkış",
+                "detail": "Otelin misafir rehberine göre giriş 14:00’ten itibaren, çıkış en geç 12:00’de yapılır. Geç çıkış müsaitliğe bağlıdır ve ek ücretli olabilir."
               }
             ]
           }
@@ -20527,13 +21356,13 @@
           },
           {
             "name": "In-room equipment",
-            "detail": "Air conditioning, TV, safe, hairdryer and private bathroom are listed. Minibar and Wi-Fi may incur additional charges; ask about cots or extra beds."
+            "detail": "Air conditioning, TV, safe, hairdryer and private bathroom are listed. In-room minibar and Wi-Fi are listed as chargeable. Cots and extra beds are available on request; confirm the booked occupancy and terms."
           }
         ],
         "facilities": [
           {
             "name": "Beach and pools",
-            "detail": "A private sandy beach and outdoor pools are available; the smaller pool is described as heated in winter in the hotel's fact sheet. Family facilities include a children's pool area and mini club."
+            "detail": "Private sandy beach with reef access and two outdoor pools; the hotel-supplied fact sheet describes the smaller pool as heated in winter and a children’s section within the main pool. The mini club is listed for ages 4–14; confirm current hours and operating conditions."
           },
           {
             "name": "Wellness and activities",
@@ -20543,11 +21372,11 @@
         "dining": [
           {
             "name": "Restaurants and bars",
-            "detail": "El Khayam serves buffet meals. Italian and seafood restaurants, a coffee shop and pub are also listed; speciality meals may require a reservation or supplement."
+            "detail": "El Khayam offers buffet meals. Italian, seafood and Rendezvous restaurants, the coffee shop and pub are also listed. The 2026 programme mentions a reservation-only set menu but also lists specialty restaurants among exclusions; confirm the included allowance and any supplement before booking."
           },
           {
             "name": "All-inclusive",
-            "detail": "The 2026 concept includes buffet meals, snacks and selected local beverages. Premium drinks and other extras are excluded; confirm current hours and inclusions for your travel dates."
+            "detail": "The hotel’s 2026 all-inclusive programme includes buffet meals, snacks, selected soft drinks, local spirits and cocktails made with local spirits. Local beer and wine are listed with specific serving times. Beverages are generally included from 10:00 to midnight at participating venues; premium or imported alcohol, bottled drinks, fresh juices and specialty coffees cost extra. Confirm the exact booked rate and current venues and times."
           }
         ],
         "tips": [
@@ -20577,13 +21406,13 @@
               },
               {
                 "name": "تجهيزات الغرف",
-                "detail": "تكييف وتلفزيون وخزنة ومجفف شعر وحمام خاص. ممكن يكون الميني بار والواي فاي برسوم إضافية؛ استفسر عن سرير الرضيع أو السرير الإضافي."
+                "detail": "تكييف وتلفزيون وخزنة ومجفف شعر وحمام خاص. الميني بار داخل الغرفة والواي فاي مذكوران برسوم إضافية. سرير الرضيع والسرير الإضافي متاحان بالطلب؛ اتأكد من الإشغال والشروط."
               }
             ],
             "facilities": [
               {
                 "name": "الشاطئ والمسابح",
-                "detail": "شاطئ رملي خاص ومسابح خارجية؛ المسبح الأصغر مذكور في النشرة إنه مدفأ شتاءً. فيه جزء للأطفال ونادي أطفال."
+                "detail": "شاطئ رملي خاص مع وصول للشعاب المرجانية ومسبحان خارجيان؛ النشرة المرسلة من الفندق تذكر أن الأصغر مدفأ شتاءً وأن منطقة الأطفال داخل المسبح الرئيسي. نادي الأطفال مذكور لعمر ٤–١٤ سنة؛ اتأكد من المواعيد والتشغيل الحاليين."
               },
               {
                 "name": "الاسترخاء والأنشطة",
@@ -20593,11 +21422,11 @@
             "dining": [
               {
                 "name": "المطاعم والبارات",
-                "detail": "مطعم الخيام بيقدم وجبات البوفيه، وفيه مطعم إيطالي ومأكولات بحرية وكوفي شوب وبار. المطاعم المتخصصة قد تحتاج حجز أو رسوم إضافية."
+                "detail": "مطعم الخيام يقدم البوفيه، وفيه مطاعم إيطالية ومأكولات بحرية ورانديفو وكوفي شوب وبار. برنامج ٢٠٢٦ يذكر قائمة خاصة بحجز مسبق لكنه يدرج المطاعم المتخصصة ضمن الاستثناءات أيضًا؛ اتأكد من عدد الوجبات المشمولة وأي رسوم قبل الحجز."
               },
               {
                 "name": "الإقامة الشاملة",
-                "detail": "نظام ٢٠٢٦ بيشمل البوفيه والسناكس ومشروبات محلية مختارة. المشروبات المميزة والإضافات منفصلة؛ اتأكد من المواعيد والمشمول في تاريخ سفرك."
+                "detail": "وفقًا لبرنامج الإقامة الشاملة لعام ٢٠٢٦، يشمل النظام وجبات البوفيه والسناكس ومشروبات غازية مختارة ومشروبات كحولية محلية وكوكتيلات مصنوعة منها. البيرة والنبيذ المحليان مذكوران بمواعيد تقديم محددة. المشروبات المشمولة عمومًا من ١٠ صباحًا لمنتصف الليل بالأماكن المشاركة؛ الكحول المستورد أو المميز والمشروبات المعبأة والعصائر الطازجة والقهوة المتخصصة برسوم إضافية. اتأكد من النظام المحجوز والمواعيد الحالية."
               }
             ],
             "tips": [
@@ -20627,13 +21456,13 @@
               },
               {
                 "name": "Zimmerausstattung",
-                "detail": "Klimaanlage, TV, Safe, Haartrockner und eigenes Bad. Minibar und WLAN können kostenpflichtig sein; Baby- und Zustellbetten bitte anfragen."
+                "detail": "Klimaanlage, TV, Safe, Haartrockner und eigenes Bad. Minibar im Zimmer und WLAN sind als kostenpflichtig angegeben. Baby- und Zustellbetten auf Anfrage; Belegung und Bedingungen bitte bestätigen lassen."
               }
             ],
             "facilities": [
               {
                 "name": "Strand und Pools",
-                "detail": "Privater Sandstrand und Außenpools; laut Hotel-Factsheet ist der kleinere Pool im Winter beheizt. Ein Kinderbereich und Miniclub stehen zur Verfügung."
+                "detail": "Privater Sandstrand mit Riffzugang und zwei Außenpools. Laut zugesandtem Factsheet ist der kleinere Pool im Winter beheizt, der Kinderbereich liegt im Hauptpool. Der Miniclub wird für 4–14 Jahre angeboten; aktuelle Zeiten und Betrieb bitte bestätigen lassen."
               },
               {
                 "name": "Wellness und Freizeit",
@@ -20643,11 +21472,11 @@
             "dining": [
               {
                 "name": "Restaurants und Bars",
-                "detail": "El Khayam bietet Buffetmahlzeiten. Es gibt außerdem italienische Küche, ein Fischrestaurant, Café und Pub. Spezialitätenrestaurants können Reservierung oder Aufpreis erfordern."
+                "detail": "El Khayam bietet Buffetmahlzeiten. Italienisches Restaurant, Fischrestaurant, Rendezvous, Café und Pub sind ebenfalls aufgeführt. Das Programm 2026 nennt ein reservierungspflichtiges Menü, führt Spezialitätenrestaurants aber auch als nicht inklusive auf; Anspruch und mögliche Zuschläge vor der Buchung bestätigen lassen."
               },
               {
                 "name": "All-inclusive",
-                "detail": "Das Konzept 2026 umfasst Buffetmahlzeiten, Snacks und ausgewählte lokale Getränke. Premiumgetränke und Extras sind nicht enthalten; Leistungen und Zeiten für Ihre Reisedaten bestätigen lassen."
+                "detail": "Das All-inclusive-Programm 2026 umfasst Buffetmahlzeiten, Snacks, ausgewählte alkoholfreie Getränke, lokale Spirituosen und daraus zubereitete Cocktails. Lokales Bier und Wein werden mit eigenen Ausschankzeiten aufgeführt. Getränke sind an teilnehmenden Bars in der Regel von 10 Uhr bis Mitternacht inklusive; Premium- und Importalkohol, Flaschengetränke, frische Säfte und Kaffeespezialitäten kosten extra. Bitte gebuchten Tarif sowie aktuelle Zeiten und Ausschankorte bestätigen lassen."
               }
             ],
             "tips": [
@@ -20677,13 +21506,13 @@
               },
               {
                 "name": "Équipements",
-                "detail": "Climatisation, télévision, coffre-fort, sèche-cheveux et salle de bains privée. Minibar et Wi-Fi peuvent être payants; lit bébé et lit d'appoint sur demande."
+                "detail": "Climatisation, télévision, coffre-fort, sèche-cheveux et salle de bains privée. Le minibar en chambre et le Wi-Fi sont annoncés payants. Lits bébé et d’appoint sur demande ; confirmez l’occupation et les conditions."
               }
             ],
             "facilities": [
               {
                 "name": "Plage et piscines",
-                "detail": "Plage privée de sable et piscines extérieures; la plus petite est chauffée en hiver selon la fiche de l'hôtel. Zone enfants et mini-club."
+                "detail": "Plage privée de sable avec accès au récif et deux piscines extérieures ; la fiche transmise par l’hôtel indique que la plus petite est chauffée en hiver et que l’espace enfants se trouve dans la piscine principale. Mini-club annoncé pour les 4–14 ans ; confirmez les horaires et conditions actuels."
               },
               {
                 "name": "Bien-être et loisirs",
@@ -20693,11 +21522,11 @@
             "dining": [
               {
                 "name": "Restaurants et bars",
-                "detail": "El Khayam sert des repas sous forme de buffet. Restaurant italien, restaurant de poissons, café et pub sont également proposés. Certaines tables nécessitent une réservation ou un supplément."
+                "detail": "El Khayam propose des buffets. Restaurants italien, de fruits de mer et Rendezvous, café et pub sont également indiqués. La formule 2026 mentionne un menu sur réservation mais classe aussi les restaurants de spécialités parmi les exclusions ; confirmez les repas inclus et tout supplément avant réservation."
               },
               {
                 "name": "Tout compris",
-                "detail": "La formule 2026 comprend des buffets, collations et certaines boissons locales. Boissons premium et extras exclus; vérifiez les horaires et inclusions aux dates du voyage."
+                "detail": "La formule tout compris 2026 inclut les buffets, les collations, certaines boissons sans alcool, des spiritueux locaux et des cocktails préparés avec ceux-ci. Bières et vins locaux sont indiqués avec leurs propres horaires. Les boissons sont généralement incluses de 10 h à minuit dans les établissements participants ; alcools premium ou importés, boissons en bouteille, jus frais et cafés spéciaux sont payants. Confirmez le tarif réservé, les lieux et horaires actuels."
               }
             ],
             "tips": [
@@ -20727,13 +21556,13 @@
               },
               {
                 "name": "Equipamiento",
-                "detail": "Aire acondicionado, TV, caja fuerte, secador y baño privado. El minibar y el Wi-Fi pueden tener coste; consulta cunas y camas extra."
+                "detail": "Aire acondicionado, TV, caja fuerte, secador y baño privado. El minibar de la habitación y el wifi figuran como servicios de pago. Cunas y camas adicionales bajo petición; confirma la ocupación y las condiciones."
               }
             ],
             "facilities": [
               {
                 "name": "Playa y piscinas",
-                "detail": "Playa privada de arena y piscinas exteriores; según la ficha del hotel, la pequeña está climatizada en invierno. Hay zona infantil y miniclub."
+                "detail": "Playa privada de arena con acceso al arrecife y dos piscinas exteriores; la ficha enviada por el hotel indica que la más pequeña se calienta en invierno y que la zona infantil está en la piscina principal. Miniclub indicado para edades de 4 a 14 años; confirma los horarios y funcionamiento actuales."
               },
               {
                 "name": "Bienestar y ocio",
@@ -20743,11 +21572,11 @@
             "dining": [
               {
                 "name": "Restaurantes y bares",
-                "detail": "El Khayam ofrece comidas tipo bufé. También hay restaurante italiano, restaurante de pescado, cafetería y pub. Las cenas especiales pueden requerir reserva o suplemento."
+                "detail": "El Khayam ofrece bufés. También figuran los restaurantes italiano, de pescado y Rendezvous, cafetería y pub. El programa de 2026 menciona un menú con reserva previa, pero también incluye los restaurantes de especialidades en las exclusiones; confirma las comidas incluidas y los posibles suplementos antes de reservar."
               },
               {
                 "name": "Todo incluido",
-                "detail": "El concepto 2026 incluye bufés, aperitivos y determinadas bebidas locales. Bebidas premium y extras quedan fuera; confirma horarios e inclusiones para tus fechas."
+                "detail": "El programa todo incluido 2026 incluye bufés, aperitivos, refrescos seleccionados, licores locales y cócteles elaborados con ellos. Se indican horarios específicos para la cerveza y el vino locales. Las bebidas suelen estar incluidas de 10:00 a medianoche en los locales participantes; alcohol prémium o importado, bebidas embotelladas, zumos naturales y cafés especiales tienen coste adicional. Confirma la tarifa contratada y los horarios y locales actuales."
               }
             ],
             "tips": [
@@ -20777,13 +21606,13 @@
               },
               {
                 "name": "Dotazioni",
-                "detail": "Aria condizionata, TV, cassaforte, asciugacapelli e bagno privato. Minibar e Wi-Fi possono essere a pagamento; culle e letti supplementari su richiesta."
+                "detail": "Aria condizionata, TV, cassaforte, asciugacapelli e bagno privato. Minibar in camera e Wi-Fi risultano a pagamento. Culle e letti aggiuntivi su richiesta; verifica occupazione e condizioni."
               }
             ],
             "facilities": [
               {
                 "name": "Spiaggia e piscine",
-                "detail": "Spiaggia privata sabbiosa e piscine esterne; secondo la scheda dell'hotel, la più piccola è riscaldata d'inverno. Area bambini e miniclub."
+                "detail": "Spiaggia privata sabbiosa con accesso alla barriera corallina e due piscine all’aperto; secondo la scheda fornita dall’hotel la piscina più piccola è riscaldata in inverno, mentre l’area bambini si trova nella piscina principale. Miniclub indicato per 4–14 anni; verifica gli orari e il funzionamento attuali."
               },
               {
                 "name": "Benessere e attività",
@@ -20793,11 +21622,11 @@
             "dining": [
               {
                 "name": "Ristoranti e bar",
-                "detail": "El Khayam propone pasti a buffet. Sono indicati un ristorante italiano, uno di pesce, caffetteria e pub; i pasti speciali possono richiedere prenotazione o supplemento."
+                "detail": "El Khayam offre buffet. Sono inoltre indicati ristoranti italiano, di pesce e Rendezvous, caffetteria e pub. Il programma 2026 cita un menu su prenotazione ma include anche i ristoranti di specialità tra le esclusioni; verifica i pasti inclusi e gli eventuali supplementi prima di prenotare."
               },
               {
                 "name": "All inclusive",
-                "detail": "La formula 2026 include buffet, snack e alcune bevande locali. Bevande premium ed extra esclusi; verificare orari e inclusioni per le proprie date."
+                "detail": "Il programma all inclusive 2026 comprende buffet, snack, bevande analcoliche selezionate, distillati locali e cocktail preparati con questi. Birra e vino locali hanno orari specifici. Le bevande sono generalmente incluse dalle 10:00 a mezzanotte nei locali aderenti; alcolici premium o importati, bevande in bottiglia, succhi freschi e caffè speciali sono a pagamento. Verifica tariffa prenotata, orari e locali attuali."
               }
             ],
             "tips": [
@@ -20827,13 +21656,13 @@
               },
               {
                 "name": "Оснащение",
-                "detail": "Кондиционер, телевизор, сейф, фен и собственная ванная. Мини-бар и Wi-Fi могут быть платными; детская и дополнительная кровати по запросу."
+                "detail": "Кондиционер, телевизор, сейф, фен и собственная ванная комната. Мини-бар в номере и Wi‑Fi указаны как платные. Детские и дополнительные кровати по запросу; уточните размещение и условия."
               }
             ],
             "facilities": [
               {
                 "name": "Пляж и бассейны",
-                "detail": "Частный песчаный пляж и открытые бассейны. Согласно информационному листу, меньший бассейн подогревается зимой. Есть детская зона и мини-клуб."
+                "detail": "Частный песчаный пляж с доступом к рифу и два открытых бассейна; в присланном отелем информационном листе указано, что меньший бассейн подогревается зимой, а детская зона находится в главном бассейне. Мини-клуб указан для детей 4–14 лет; уточните актуальные часы и условия работы."
               },
               {
                 "name": "Отдых и спорт",
@@ -20843,11 +21672,11 @@
             "dining": [
               {
                 "name": "Рестораны и бары",
-                "detail": "В El Khayam питание в формате шведского стола. Есть итальянский и рыбный рестораны, кафе и паб. Специальные ужины могут требовать бронирования или доплаты."
+                "detail": "El Khayam предлагает шведский стол. Также указаны итальянский и рыбный рестораны, Rendezvous, кафе и паб. В программе 2026 года указано меню по предварительной записи, но специализированные рестораны также перечислены среди исключений; уточните включённые ужины и доплаты перед бронированием."
               },
               {
                 "name": "Всё включено",
-                "detail": "Программа 2026 включает шведский стол, закуски и некоторые местные напитки. Премиальные напитки и дополнительные услуги не входят; уточните условия на даты поездки."
+                "detail": "Программа «всё включено» 2026 года включает шведский стол, закуски, отдельные безалкогольные напитки, местные крепкие напитки и коктейли из них. Для местного пива и вина указано отдельное время подачи. Напитки обычно включены с 10:00 до полуночи в участвующих заведениях; премиальный и импортный алкоголь, напитки в бутылках, свежие соки и особые виды кофе оплачиваются отдельно. Уточните условия забронированного тарифа, актуальное время и места подачи."
               }
             ],
             "tips": [
@@ -20877,13 +21706,13 @@
               },
               {
                 "name": "Wyposażenie",
-                "detail": "Klimatyzacja, TV, sejf, suszarka i prywatna łazienka. Minibar i Wi-Fi mogą być płatne; łóżeczka i dostawki na życzenie."
+                "detail": "Klimatyzacja, TV, sejf, suszarka i prywatna łazienka. Minibar w pokoju i Wi-Fi wymieniono jako płatne. Łóżeczka i dostawki na życzenie; potwierdź warunki i liczbę osób."
               }
             ],
             "facilities": [
               {
                 "name": "Plaża i baseny",
-                "detail": "Prywatna piaszczysta plaża i odkryte baseny; według karty hotelowej mniejszy basen jest ogrzewany zimą. Strefa dziecięca i miniklub."
+                "detail": "Prywatna piaszczysta plaża z dostępem do rafy oraz dwa baseny odkryte; według karty przesłanej przez hotel mniejszy basen jest ogrzewany zimą, a strefa dziecięca znajduje się w basenie głównym. Miniklub dla dzieci w wieku 4–14 lat; potwierdź aktualne godziny i warunki."
               },
               {
                 "name": "Relaks i aktywności",
@@ -20893,11 +21722,11 @@
             "dining": [
               {
                 "name": "Restauracje i bary",
-                "detail": "El Khayam serwuje dania w formie bufetu. Są także restauracje włoska i rybna, kawiarnia i pub. Specjalne kolacje mogą wymagać rezerwacji lub dopłaty."
+                "detail": "El Khayam serwuje posiłki w formie bufetu. Wymieniono także restauracje włoską, rybną i Rendezvous, kawiarnię oraz pub. Program 2026 wspomina menu wymagające rezerwacji, lecz jednocześnie wyklucza restauracje specjalistyczne; przed rezerwacją potwierdź liczbę posiłków w cenie i dopłaty."
               },
               {
                 "name": "All inclusive",
-                "detail": "Program 2026 obejmuje bufety, przekąski i wybrane lokalne napoje. Napoje premium i dodatki są poza pakietem; potwierdź godziny i zakres na daty wyjazdu."
+                "detail": "Program all inclusive 2026 obejmuje bufety, przekąski, wybrane napoje bezalkoholowe, lokalne alkohole i przygotowywane z nich koktajle. Dla lokalnego piwa i wina podano odrębne godziny podawania. Napoje są zazwyczaj w cenie od 10:00 do północy w uczestniczących lokalach; alkohole premium i importowane, napoje butelkowane, świeże soki i kawy specjalne są dodatkowo płatne. Potwierdź zarezerwowaną taryfę, aktualne godziny i lokale."
               }
             ],
             "tips": [
@@ -20927,13 +21756,13 @@
               },
               {
                 "name": "Vybavení",
-                "detail": "Klimatizace, TV, trezor, fén a vlastní koupelna. Minibar a Wi-Fi mohou být zpoplatněné; dětská a přistýlka na vyžádání."
+                "detail": "Klimatizace, TV, trezor, fén a vlastní koupelna. Minibar na pokoji a Wi-Fi jsou uvedeny jako placené. Dětská postýlka a přistýlka na vyžádání; potvrďte obsazenost a podmínky."
               }
             ],
             "facilities": [
               {
                 "name": "Pláž a bazény",
-                "detail": "Soukromá písečná pláž a venkovní bazény; podle hotelového informačního listu je menší bazén v zimě vyhřívaný. Dětská část a miniklub."
+                "detail": "Soukromá písečná pláž s přístupem k útesu a dva venkovní bazény; podle hotelového informačního listu je menší bazén v zimě vyhříván a dětská část je v hlavním bazénu. Miniklub pro děti 4–14 let; ověřte aktuální provoz a časy."
               },
               {
                 "name": "Wellness a aktivity",
@@ -20943,11 +21772,11 @@
             "dining": [
               {
                 "name": "Restaurace a bary",
-                "detail": "El Khayam nabízí jídla formou bufetu. Dále italská a rybí restaurace, kavárna a pub. Speciální večeře mohou vyžadovat rezervaci nebo příplatek."
+                "detail": "El Khayam nabízí bufetová jídla. Uvedeny jsou také italská a rybí restaurace, Rendezvous, kavárna a pub. Program 2026 zmiňuje menu na rezervaci, ale současně řadí specializované restaurace mezi výjimky; před rezervací potvrďte počet zahrnutých jídel a možné příplatky."
               },
               {
                 "name": "All inclusive",
-                "detail": "Program 2026 zahrnuje bufety, občerstvení a vybrané místní nápoje. Prémiové nápoje a další služby nejsou zahrnuty; ověřte podmínky pro termín cesty."
+                "detail": "Program all inclusive 2026 zahrnuje bufety, občerstvení, vybrané nealkoholické nápoje, místní lihoviny a koktejly z nich. Pro místní pivo a víno jsou uvedeny zvláštní časy podávání. Nápoje jsou obvykle zahrnuty od 10:00 do půlnoci v zapojených podnicích; prémiový a dovážený alkohol, balené nápoje, čerstvé džusy a speciální kávy jsou zpoplatněné. Ověřte rezervovaný tarif, aktuální časy a místa."
               }
             ],
             "tips": [
@@ -20977,13 +21806,13 @@
               },
               {
                 "name": "Oda donanımı",
-                "detail": "Klima, TV, kasa, saç kurutma makinesi ve özel banyo. Minibar ve Wi-Fi ücretli olabilir; bebek yatağı ve ilave yatak talep edilebilir."
+                "detail": "Klima, TV, kasa, saç kurutma makinesi ve özel banyo. Odadaki minibar ve Wi-Fi ücretli olarak belirtilmiştir. Bebek yatağı ve ilave yatak talep üzerine sunulur; konaklama kapasitesini ve koşulları teyit edin."
               }
             ],
             "facilities": [
               {
                 "name": "Plaj ve havuzlar",
-                "detail": "Özel kum plaj ve açık havuzlar; otel bilgi formuna göre küçük havuz kışın ısıtılır. Çocuk alanı ve mini kulüp bulunur."
+                "detail": "Resife erişimi olan özel kumlu plaj ve iki açık havuz; otelin gönderdiği bilgi formuna göre küçük havuz kışın ısıtılır, çocuk bölümü ana havuzdadır. Mini kulüp 4–14 yaş için belirtilmiştir; güncel saatleri ve çalışma koşullarını teyit edin."
               },
               {
                 "name": "Dinlenme ve aktiviteler",
@@ -20993,11 +21822,11 @@
             "dining": [
               {
                 "name": "Restoranlar ve barlar",
-                "detail": "El Khayam açık büfe yemek sunar. İtalyan ve balık restoranı, kafe ve pub da vardır. Özel akşam yemekleri rezervasyon veya ek ücret gerektirebilir."
+                "detail": "El Khayam açık büfe yemek sunar. İtalyan, balık ve Rendezvous restoranları, kafe ve pub da listelenmiştir. 2026 programı rezervasyonlu bir set menüden söz ederken özel restoranları hariç tutulanlar arasında da sayar; rezervasyon öncesi dahil öğünleri ve ek ücretleri teyit edin."
               },
               {
                 "name": "Her şey dahil",
-                "detail": "2026 konsepti açık büfe, atıştırmalıklar ve seçili yerel içecekleri kapsar. Premium içecekler ve ekstralar hariçtir; seyahat tarihlerinize ait kapsamı teyit edin."
+                "detail": "2026 her şey dahil programı açık büfe yemekleri, atıştırmalıkları, seçili alkolsüz içecekleri, yerel alkollü içkileri ve bunlarla hazırlanan kokteylleri kapsar. Yerel bira ve şarap için özel servis saatleri belirtilmiştir. İçecekler katılımcı mekânlarda genellikle 10.00’dan gece yarısına kadar dahildir; premium veya ithal alkollü içkiler, şişeli içecekler, taze meyve suları ve özel kahveler ücretlidir. Rezervasyon tarifenizi, güncel saatleri ve mekânları teyit edin."
               }
             ],
             "tips": [
