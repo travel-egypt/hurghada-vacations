@@ -151,6 +151,11 @@ function fallback(u){
 self.addEventListener("fetch",e=>{
  const r=e.request,u=new URL(r.url);
  if(r.method!=="GET"||!valid(u)||r.headers.has("Range"))return;
+ // Hotel data is updated independently of the site shell. Revalidate even
+ // for older hotel scripts, and never retain stale directory JSON offline.
+ if(r.destination===""&&r.mode!=="navigate"&&u.pathname===new URL("data/atlantis-hotels.json",SCOPE).pathname){
+   e.respondWith(fetch(r,{cache:"no-cache"}));return;
+ }
  const isNav=r.mode==="navigate";
  const isCode=/\.(html|js|css|webmanifest)$/i.test(u.pathname);
  if(!isNav&&!isCode&&!["document","script","style","image","manifest","font"].includes(r.destination))return;
