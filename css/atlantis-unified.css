@@ -289,3 +289,133 @@ html[data-atl-home-appearance="day"].atl-pocket :is(.info-card h3,.emergency h3,
 html[data-atl-home-appearance="day"] footer :is(.payment-chips span,.social-chips span,.social-chips a){
  background:var(--atl-panel2)!important;color:var(--atl-text)!important;border-color:var(--atl-border);
 }
+
+/* Photo-first pages — keep all interface copy and controls outside the media. */
+html.atl-unified .ht.ht-profile .ht-hotel {
+  --ht-photo-pad:clamp(16px,3.3vw,30px);
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+  min-height:0!important;padding:var(--ht-photo-pad)!important;background:var(--ht-panel)!important;
+  border:1px solid var(--ht-border);border-radius:18px;overflow:hidden;
+}
+html.atl-unified .ht.ht-profile .ht-hotel.ht-profile-has-photo{padding-top:0!important}
+html.atl-unified .ht.ht-profile .ht-hotel.ht-profile-has-photo::after{content:none!important;background:none!important}
+html.atl-unified .ht.ht-profile .ht-hotel>.ht-profile-cover{
+  position:static!important;inset:auto!important;z-index:auto!important;display:block;
+  width:calc(100% + 2 * var(--ht-photo-pad))!important;max-width:none!important;height:auto!important;
+  max-height:min(62vh,580px);object-fit:contain!important;object-position:center;
+  margin:0 calc(-1 * var(--ht-photo-pad)) var(--ht-photo-pad);background:var(--ht-bg);pointer-events:auto;
+}
+html.atl-unified .ht.ht-profile .ht-hotel>.ht-kicker {
+  align-self:flex-start;background:transparent!important;border:0!important;border-radius:0;
+  padding:0!important;color:var(--ht-gold)!important;font-size:.75rem;letter-spacing:.025em;
+}
+html.atl-unified .ht.ht-profile .ht-hotel>h1 {
+  color:var(--ht-text)!important;max-inline-size:none;font-size:clamp(1.6rem,4.2vw,3rem)!important;
+  margin:.45rem 0 .35rem!important;line-height:1.15!important;letter-spacing:0;
+}
+html.atl-unified .ht.ht-profile .ht-hotel>p{color:var(--ht-muted)!important;font-size:.94rem;line-height:1.55;margin:.15rem 0 .65rem}
+html.atl-unified .ht.ht-profile .ht-hotel>.ht-actions{display:flex;gap:8px;margin:10px 0 6px;align-items:stretch}
+html.atl-unified .ht.ht-profile .ht-hotel>.ht-actions .ht-btn{
+  min-width:0;min-height:44px;padding:9px 13px;border-radius:8px;white-space:normal;
+  font-size:.86rem;font-weight:600;overflow-wrap:anywhere;
+}
+html.atl-unified .ht.ht-profile .ht-hotel>.ht-actions .ht-wa{flex:1 1 100%;max-width:400px}
+html.atl-unified .ht.ht-profile .ht-hotel>p:has(>a[href$="#ht-comparison"]){margin:0}
+html.atl-unified .ht.ht-profile .ht-hotel>p>a[href$="#ht-comparison"]{
+  min-height:44px;display:inline-flex;background:transparent!important;border:0!important;
+  padding:6px 0!important;color:var(--ht-gold)!important;text-decoration:underline!important;
+  text-underline-offset:3px;font-size:.84rem;
+}
+html.atl-unified .ht.ht-profile .ht-hotel>.ht-profile-disclosure{
+  max-inline-size:none;border-block-start:1px solid var(--ht-border);padding-top:.75rem;
+  margin:.6rem 0 0!important;color:var(--ht-muted)!important;font-size:.8rem!important;
+}
+html.atl-unified .ht.ht-profile .ht-profile-nav{gap:6px}
+html.atl-unified .ht.ht-profile .ht-profile-nav a{border-radius:8px;font-size:.82rem;padding:.35rem .65rem;text-align:center}
+html.atl-unified .ht.ht-profile .ht-hotel-gallery{max-width:none}
+@media(max-width:620px){
+  html.atl-unified .ht.ht-profile .ht-hotel{--ht-photo-pad:16px;border-radius:14px}
+  html.atl-unified .ht.ht-profile .ht-hotel>.ht-profile-cover{max-height:54vh}
+  html.atl-unified .ht.ht-profile .ht-hotel>.ht-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.atl-unified .ht.ht-profile .ht-hotel>.ht-actions .ht-wa{grid-column:1/-1;max-width:none}
+  html.atl-unified .ht.ht-profile .ht-hotel>.ht-actions .ht-btn{min-height:44px;width:100%}
+}
+/* Home category cards: full photos, title, source credit and link in separate rows. */
+html.atl-home-page .cinematic-categories .cat-card{
+  display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;
+  border-radius:12px;background:var(--atl-panel)!important;overflow:hidden;
+}
+html.atl-home-page .cinematic-categories .cat-card>img{
+  position:static!important;display:block;width:100%!important;height:auto!important;min-height:0!important;
+  aspect-ratio:4/3;object-fit:contain!important;object-position:center!important;background:var(--atl-bg);
+}
+html.atl-home-page .cinematic-categories .cat-card>.cat-body{
+  position:static!important;inset:auto!important;padding:12px!important;min-height:0!important;
+  background:transparent!important;display:flex!important;flex:1 1 auto;justify-content:flex-start;
+}
+html.atl-home-page .cinematic-categories .cat-body h3{color:var(--atl-text)!important;font-size:clamp(15px,2vw,19px)!important}
+html.atl-home-page .cinematic-categories .card-link{color:var(--atl-gold)!important;display:inline-flex;align-items:center;min-height:44px}
+html.atl-home-page .cinematic-categories .cat-card>:is(.atl-home-credit,.atl-home-illustration){
+  position:static!important;inset:auto!important;z-index:auto!important;display:block;max-width:100%!important;
+  background:transparent!important;color:var(--atl-muted)!important;margin:0 12px 12px;padding:0!important;
+  font-size:11px!important;overflow-wrap:anywhere;
+}
+/* Feature film cover is an actual picture, not a backdrop for the play button/copy. */
+html .hero.atl-film-hero:not(.is-film-open){
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;
+  height:auto!important;min-height:0!important;padding:0!important;background:var(--atl-panel)!important;
+}
+html .hero.atl-film-hero:not(.is-film-open)::before,
+html .hero.atl-film-hero:not(.is-film-open)::after{content:none!important;background:none!important}
+html .hero.atl-film-hero:not(.is-film-open)>.atl-film-cover{
+  position:static!important;inset:auto!important;z-index:auto!important;height:auto!important;width:100%;
+  display:block;background:var(--atl-bg);
+}
+html .hero.atl-film-hero:not(.is-film-open)>.atl-film-cover img{
+  display:block;width:100%!important;height:auto!important;max-height:560px;object-fit:contain!important;
+  object-position:center!important;
+}
+html .hero.atl-film-hero:not(.is-film-open)>.container{position:static!important;width:100%!important;max-width:none!important}
+html .hero.atl-film-hero:not(.is-film-open) .hero-content{padding:clamp(18px,4vw,34px)!important;max-width:none!important}
+html .hero.atl-film-hero:not(.is-film-open) .hero-content :is(h1,h2,p,small,strong){text-shadow:none!important}
+html .hero.atl-film-hero:not(.is-film-open) .hero-content :is(h1,h2){color:var(--atl-text)!important;font-size:clamp(1.6rem,4vw,2.8rem)!important}
+html .hero.atl-film-hero:not(.is-film-open) .hero-content :is(p,.atl-film-description,.atl-enquiry-note,.atl-film-brand,.atl-film-trigger,.atl-film-trigger small){color:var(--atl-muted)!important;text-shadow:none!important}
+/* City and reservation photo headers: reuse the existing assets as standalone media. */
+html.atl-city .hero#top,html.atl-booking .hero:has(>.hero-inner){
+  display:block!important;min-height:0!important;height:auto!important;padding:0!important;
+  background:var(--atl-panel)!important;overflow:hidden;
+}
+html.atl-city .hero#top::before,html.atl-booking .hero:has(>.hero-inner)::before{
+  content:""!important;position:static!important;display:block!important;width:100%;height:auto!important;
+  aspect-ratio:16/9;max-height:520px;inset:auto!important;background-color:var(--atl-bg)!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+  opacity:1!important;
+}
+html.atl-city .hero#top::before{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Hurghada-strand.jpg")!important}
+html.atl-booking .hero:has(>.hero-inner)::before{background-image:url("/assets/images/IMG-20261117-WA0011.jpg")!important}
+html.atl-city .hero#top::after,html.atl-booking .hero:has(>.hero-inner)::after{content:none!important;background:none!important}
+html.atl-city .hero#top .hero-content,html.atl-booking .hero>.hero-inner{padding:clamp(18px,4vw,40px)!important;max-width:100%!important}
+html.atl-city .hero#top :is(h1,p,.eyebrow),html.atl-booking .hero>.hero-inner :is(h1,p,.eyebrow,.hero-note){color:var(--atl-text)!important;text-shadow:none!important}
+html.atl-booking .hero>.hero-inner h1{font-size:clamp(1.6rem,5vw,3rem)!important}
+/* Stories: move issue labels out of any photo rather than tint or crop it. */
+html.atl-stories .atl-ed-art:has(>img){
+  display:flex!important;flex-direction:column;align-items:stretch;min-height:0!important;padding:0!important;
+  background:var(--atl-panel)!important;
+}
+html.atl-stories .atl-ed-art:has(>img)::before,html.atl-stories .atl-ed-art:has(>img)::after{content:none!important;background:none!important}
+html.atl-stories .atl-ed-art>img{position:static!important;inset:auto!important;z-index:auto!important;width:100%!important;height:auto!important;max-height:340px;object-fit:contain!important;opacity:1!important;background:var(--atl-bg)}
+html.atl-stories .atl-ed-art:has(>img)>.atl-ed-num{padding:8px 16px;font-size:1.3rem;color:var(--atl-gold)}
+/* Already-separated galleries and catalogs keep the whole photo in their image boxes. */
+html.atl-catalog .atl-catalog-photo,html.atl-catalog .tour-card .tour-image img,
+html.atl-tour .at-master :is(.at-cover img,.at-media-grid img,.at-related img,.at-static-cover),
+html .atl-transfer :is(.tr-hero-photo img,.tr-photos-tile img){
+  object-fit:contain!important;object-position:center!important;background:var(--atl-bg);
+}
+html.atl-catalog .atl-catalog-intro{height:auto!important;min-height:0!important}
+/* No generated website seal over a still photo. Embedded original branding is untouched.
+   Video watermarks are retained, along with normal brand logos and photo source captions. */
+html :is(.ht-hotel,.ht-hotel-photo,.ht-photo-open,.atl-film-cover,.atl-ed-art,.cat-card,.tour-image,.tr-hero-photo)>.atl-wm-badge,
+html :is(.hero#top,.atl-booking .hero)>.atl-wm-badge,
+html :has(>img):not(:has(>video,>iframe))>.atl-wm-badge {
+  display:none!important;
+}
