@@ -9021,7 +9021,7 @@
           "https://www.jasminepalaceresort.com/en/activities/swimming-pools-beach",
           "https://www.jasminepalaceresort.com/en/faq"
         ],
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-25",
         "beach": "sandy-private",
         "meals": "all-inclusive",
         "heated": "winter",
@@ -9067,7 +9067,7 @@
           },
           {
             "name": "Suites",
-            "detail": "The fact sheet lists an 80 m² Superior Royal Suite and a 55 m² Deluxe Junior Suite. Confirm layout and occupancy when booking."
+            "detail": "The hotel website lists Junior Suite 65 m² and Royal Suite 80 m². The earlier hotel fact sheet separately listed Deluxe Junior Suite 55 m² and Superior Royal Suite 80 m². Ask which exact category, layout and occupancy apply."
           },
           {
             "name": "Standard room equipment",
@@ -9085,7 +9085,7 @@
           },
           {
             "name": "For families",
-            "detail": "Kids’ club, separate kids’ pool and two-bedroom room options."
+            "detail": "Kids’ club for ages 4–12 according to the hotel website, separate kids’ pool and two-bedroom room options. Confirm current hours and supervision conditions."
           },
           {
             "name": "Pool layout",
@@ -9111,7 +9111,7 @@
           },
           {
             "name": "Speciality dining",
-            "detail": "Reservations and inclusions depend on the booked package and length of stay."
+            "detail": "Speciality dining depends on the booked rate and stay. The hotel website lists Tiger Lily and Om Ali as one complimentary visit per week, subject to the booked package and reservation; Jabur is listed at extra charge. Confirm restaurant allowance and hours."
           },
           {
             "name": "À la carte choices",
@@ -9122,8 +9122,8 @@
             "detail": "Jabur Indian dining and a seafood menu are listed on request and may cost extra."
           },
           {
-            "name": "Bars and snacks",
-            "detail": "Lobby, Dunes, Active Pool, Wave Pool, beach and Aurora bars are listed. Fresh juices and some venues or drinks may cost extra."
+            "name": "Bars and all-inclusive",
+            "detail": "All-inclusive is offered on selected rates. The official dining pages list selected local alcoholic, soft and hot drinks, and snacks at participating bars. Jasmine Bar lists included service 10:00–midnight; overnight only water and juice are listed as included there. Fresh juices, certain drinks and venues may cost extra. Confirm the exact rate and current hours."
           }
         ],
         "tips": [
@@ -9185,7 +9185,7 @@
               },
               {
                 "name": "الأجنحة",
-                "detail": "الفاكت شيت يذكر جناح سوبيريور رويال ٨٠ م² وجناح ديلوكس جونيور ٥٥ م². اتأكد من التصميم وعدد النزلاء عند الحجز."
+                "detail": "موقع الفندق يذكر جونيور سويت ٦٥ م² ورويال سويت ٨٠ م². والنشرة السابقة للفندق ذكرت بصورة منفصلة ديلوكس جونيور سويت ٥٥ م² وسوبيريور رويال سويت ٨٠ م². اتأكد من الفئة المحجوزة وتقسيمها وعدد النزلاء."
               },
               {
                 "name": "تجهيزات الغرف",
@@ -9203,7 +9203,7 @@
               },
               {
                 "name": "للعائلات",
-                "detail": "نادي أطفال ومسبح أطفال منفصل وخيارات بغرفتي نوم."
+                "detail": "نادي أطفال لعمر ٤–١٢ سنة حسب موقع الفندق، ومسبح منفصل للأطفال وخيارات غرف بغرفتي نوم. اتأكد من المواعيد وشروط الإشراف."
               },
               {
                 "name": "توزيع المسابح",
@@ -9229,7 +9229,7 @@
               },
               {
                 "name": "المطاعم المتخصصة",
-                "detail": "الحجز وما يشمله السعر يختلفان حسب الباقة ومدة الإقامة."
+                "detail": "المطاعم المتخصصة حسب النظام وطول الإقامة. موقع الفندق يذكر زيارة مجانية مرة أسبوعيًا لكل من تايجر ليلي وأم علي حسب الباقة والحجز المسبق، وجابور برسوم إضافية. اتأكد من عدد الوجبات المشمولة والمواعيد."
               },
               {
                 "name": "مطاعم بقوائم الاختيار",
@@ -9240,8 +9240,8 @@
                 "detail": "مطعم جابور الهندي وقائمة المأكولات البحرية متاحان بالطلب وقد تُطبق رسوم إضافية."
               },
               {
-                "name": "بارات ووجبات خفيفة",
-                "detail": "بارات في اللوبي ودونز ومسبح الأنشطة ومسبح الأمواج والشاطئ وأورورا. العصائر الطازجة وبعض الأماكن أو المشروبات قد تكون برسوم."
+                "name": "البارات والإقامة الشاملة",
+                "detail": "الإقامة الشاملة متاحة ضمن بعض الأسعار. صفحات المطاعم الرسمية تذكر مشروبات كحولية محلية مختارة ومشروبات غازية وساخنة وسناكس في البارات المشاركة. بار جاسمين يذكر الخدمة المشمولة من ١٠ صباحًا لمنتصف الليل، وبعدها الماء والعصير فقط مشمولان هناك. العصائر الطازجة وبعض المشروبات والأماكن قد تكون برسوم. اتأكد من النظام والمواعيد الحالية."
               }
             ],
             "tips": [
@@ -9296,6 +9296,10 @@
               {
                 "name": "Großes Familienzimmer",
                 "detail": "80 m²"
+              },
+              {
+                "name": "Suiten",
+                "detail": "Die Hotelwebsite nennt Junior Suite 65 m² und Royal Suite 80 m². Das frühere Hotel-Factsheet führt separat Deluxe Junior Suite 55 m² und Superior Royal Suite 80 m² auf. Bitte genaue Kategorie, Raumaufteilung und Belegung bestätigen lassen."
               }
             ],
             "facilities": [
@@ -9309,7 +9313,7 @@
               },
               {
                 "name": "Für Familien",
-                "detail": "Kinderclub, separater Kinderpool und Zimmer mit zwei Schlafzimmern."
+                "detail": "Kinderclub laut Hotelwebsite für 4–12 Jahre, separater Kinderpool und Zimmer mit zwei Schlafzimmern. Aktuelle Zeiten und Betreuungsbedingungen bestätigen lassen."
               }
             ],
             "dining": [
@@ -9319,7 +9323,11 @@
               },
               {
                 "name": "Spezialitätenrestaurants",
-                "detail": "Reservierung und Inklusivleistungen hängen vom gebuchten Paket und der Aufenthaltsdauer ab."
+                "detail": "Spezialitätenrestaurants hängen von Tarif und Aufenthaltsdauer ab. Die Hotelwebsite führt Tiger Lily und Om Ali mit je einem kostenfreien Besuch pro Woche auf, abhängig vom gebuchten Paket und Reservierung; Jabur kostet extra. Anspruch und Zeiten bestätigen lassen."
+              },
+              {
+                "name": "Bars und All-inclusive",
+                "detail": "All-inclusive ist bei ausgewählten Tarifen verfügbar. Die offiziellen Gastronomieseiten nennen ausgewählte lokale alkoholische, alkoholfreie und heiße Getränke sowie Snacks an teilnehmenden Bars. Die Jasmine Bar führt inklusive Getränke von 10 Uhr bis Mitternacht auf; nachts sind dort nur Wasser und Saft angegeben. Frische Säfte, bestimmte Getränke und Gastronomiebereiche können extra kosten. Tarif und aktuelle Zeiten bestätigen lassen."
               }
             ],
             "tips": [
@@ -9370,6 +9378,10 @@
               {
                 "name": "Powiększony pokój rodzinny",
                 "detail": "80 m²"
+              },
+              {
+                "name": "Apartamenty",
+                "detail": "Strona hotelu wskazuje Junior Suite 65 m² i Royal Suite 80 m². Wcześniejsza karta hotelowa rozróżniała Deluxe Junior Suite 55 m² i Superior Royal Suite 80 m². Potwierdź dokładną kategorię, układ i liczbę osób."
               }
             ],
             "facilities": [
@@ -9383,7 +9395,7 @@
               },
               {
                 "name": "Dla rodzin",
-                "detail": "Klub dla dzieci, osobny basen dla dzieci i pokoje z dwiema sypialniami."
+                "detail": "Miniklub dla dzieci w wieku 4–12 lat według strony hotelu, osobny basen dziecięcy i pokoje z dwiema sypialniami. Potwierdź godziny i zasady opieki."
               }
             ],
             "dining": [
@@ -9393,7 +9405,11 @@
               },
               {
                 "name": "Restauracje tematyczne",
-                "detail": "Rezerwacja i świadczenia zależą od pakietu i długości pobytu."
+                "detail": "Restauracje tematyczne zależą od taryfy i długości pobytu. Strona hotelu wymienia po jednej bezpłatnej wizycie tygodniowo w Tiger Lily i Om Ali, zależnie od pakietu i rezerwacji; Jabur jest płatny. Potwierdź posiłki w cenie i godziny."
+              },
+              {
+                "name": "Bary i all inclusive",
+                "detail": "All inclusive dostępne jest w wybranych taryfach. Oficjalne strony gastronomii wymieniają wybrane lokalne napoje alkoholowe, bezalkoholowe i gorące oraz przekąski w uczestniczących barach. Jasmine Bar podaje napoje w cenie od 10:00 do północy; nocą są tam w cenie tylko woda i sok. Świeże soki, niektóre napoje i lokale mogą być dodatkowo płatne. Potwierdź taryfę i aktualne godziny."
               }
             ],
             "tips": [
@@ -9444,6 +9460,10 @@
               {
                 "name": "Rozšířený rodinný pokoj",
                 "detail": "80 m²"
+              },
+              {
+                "name": "Apartmá",
+                "detail": "Web hotelu uvádí Junior Suite 65 m² a Royal Suite 80 m². Dřívější hotelový informační list rozlišoval Deluxe Junior Suite 55 m² a Superior Royal Suite 80 m². Potvrďte přesnou kategorii, dispozici a obsazenost."
               }
             ],
             "facilities": [
@@ -9457,7 +9477,7 @@
               },
               {
                 "name": "Pro rodiny",
-                "detail": "Dětský klub, samostatný dětský bazén a pokoje se dvěma ložnicemi."
+                "detail": "Dětský klub pro věk 4–12 let podle webu hotelu, samostatný dětský bazén a pokoje se dvěma ložnicemi. Ověřte aktuální časy a podmínky dohledu."
               }
             ],
             "dining": [
@@ -9467,7 +9487,11 @@
               },
               {
                 "name": "Specializované restaurace",
-                "detail": "Rezervace a zahrnuté služby závisí na balíčku a délce pobytu."
+                "detail": "Specializované restaurace závisí na tarifu a délce pobytu. Web uvádí jednu bezplatnou návštěvu týdně v každé restauraci Tiger Lily a Om Ali podle balíčku a rezervace; Jabur je placený. Ověřte zahrnutá jídla a časy."
+              },
+              {
+                "name": "Bary a all inclusive",
+                "detail": "All inclusive je dostupné u vybraných tarifů. Oficiální stránky uvádějí vybrané místní alkoholické, nealkoholické a teplé nápoje a občerstvení v zapojených barech. Jasmine Bar uvádí nápoje zahrnuté od 10:00 do půlnoci; v noci tam pouze vodu a džus. Čerstvé džusy, některé nápoje a podniky mohou být zpoplatněné. Ověřte tarif a aktuální časy."
               }
             ],
             "tips": [
@@ -9518,6 +9542,10 @@
               {
                 "name": "Grande chambre familiale",
                 "detail": "80 m²"
+              },
+              {
+                "name": "Suites",
+                "detail": "Le site de l’hôtel indique Junior Suite 65 m² et Royal Suite 80 m². L’ancienne fiche hôtelière distinguait Deluxe Junior Suite 55 m² et Superior Royal Suite 80 m². Confirmez la catégorie exacte, la configuration et l’occupation."
               }
             ],
             "facilities": [
@@ -9531,7 +9559,7 @@
               },
               {
                 "name": "Pour les familles",
-                "detail": "Club enfants, piscine dédiée et hébergements avec deux chambres."
+                "detail": "Mini-club de 4 à 12 ans selon le site de l’hôtel, piscine séparée pour enfants et possibilités de chambres à deux chambres à coucher. Confirmez les horaires et conditions d’encadrement."
               }
             ],
             "dining": [
@@ -9541,7 +9569,11 @@
               },
               {
                 "name": "Restaurants de spécialités",
-                "detail": "Réservations et prestations incluses selon la formule et la durée du séjour."
+                "detail": "Les restaurants de spécialités dépendent du tarif et de la durée du séjour. Le site indique une visite gratuite par semaine pour chacun des restaurants Tiger Lily et Om Ali, selon la formule et sur réservation ; Jabur est payant. Confirmez les repas inclus et horaires."
+              },
+              {
+                "name": "Bars et tout compris",
+                "detail": "Le tout compris est disponible avec certains tarifs. Les pages officielles indiquent une sélection de boissons alcoolisées locales, sans alcool et chaudes, ainsi que des collations dans les bars participants. Le Jasmine Bar indique des boissons incluses de 10 h à minuit ; la nuit, seuls l’eau et le jus y sont inclus. Jus frais, certaines boissons et certains lieux peuvent être payants. Confirmez le tarif et les horaires actuels."
               }
             ],
             "tips": [
@@ -9592,6 +9624,10 @@
               {
                 "name": "Habitación familiar ampliada",
                 "detail": "80 m²"
+              },
+              {
+                "name": "Suites",
+                "detail": "La web del hotel indica Junior Suite 65 m² y Royal Suite 80 m². La ficha hotelera anterior distinguía Deluxe Junior Suite 55 m² y Superior Royal Suite 80 m². Confirma la categoría exacta, distribución y ocupación."
               }
             ],
             "facilities": [
@@ -9605,7 +9641,7 @@
               },
               {
                 "name": "Para familias",
-                "detail": "Club infantil, piscina infantil separada y habitaciones con dos dormitorios."
+                "detail": "Miniclub para edades de 4 a 12 años según la web del hotel, piscina infantil separada y habitaciones con dos dormitorios. Confirma horarios y condiciones de supervisión."
               }
             ],
             "dining": [
@@ -9615,7 +9651,11 @@
               },
               {
                 "name": "Restaurantes de especialidades",
-                "detail": "Las reservas y las prestaciones incluidas dependen del paquete y la duración de la estancia."
+                "detail": "Los restaurantes de especialidades dependen de la tarifa y duración de la estancia. La web indica una visita gratuita semanal a cada uno de Tiger Lily y Om Ali, según el paquete y previa reserva; Jabur tiene coste adicional. Confirma las comidas incluidas y horarios."
+              },
+              {
+                "name": "Bares y todo incluido",
+                "detail": "El todo incluido está disponible en determinadas tarifas. Las páginas oficiales indican bebidas alcohólicas locales seleccionadas, refrescos, bebidas calientes y aperitivos en bares participantes. Jasmine Bar indica bebidas incluidas de 10:00 a medianoche; por la noche allí solo se incluyen agua y zumo. Zumos frescos, algunas bebidas y locales pueden tener coste adicional. Confirma tarifa y horarios vigentes."
               }
             ],
             "tips": [
@@ -9666,6 +9706,10 @@
               {
                 "name": "Familiare ampia",
                 "detail": "80 m²"
+              },
+              {
+                "name": "Suite",
+                "detail": "Il sito dell’hotel indica Junior Suite 65 m² e Royal Suite 80 m². La precedente scheda dell’hotel distingueva Deluxe Junior Suite 55 m² e Superior Royal Suite 80 m². Verifica categoria esatta, disposizione e occupazione."
               }
             ],
             "facilities": [
@@ -9679,7 +9723,7 @@
               },
               {
                 "name": "Per famiglie",
-                "detail": "Miniclub, piscina per bambini separata e camere con due camere da letto."
+                "detail": "Miniclub per 4–12 anni secondo il sito dell’hotel, piscina separata per bambini e camere con due camere da letto. Verifica orari e condizioni di supervisione."
               }
             ],
             "dining": [
@@ -9689,7 +9733,11 @@
               },
               {
                 "name": "Ristoranti di specialità",
-                "detail": "Prenotazione e servizi inclusi variano secondo il pacchetto e la durata del soggiorno."
+                "detail": "I ristoranti specializzati dipendono dalla tariffa e dalla durata del soggiorno. Il sito indica una visita gratuita alla settimana per ciascuno dei ristoranti Tiger Lily e Om Ali, secondo il pacchetto e su prenotazione; Jabur è a pagamento. Verifica pasti inclusi e orari."
+              },
+              {
+                "name": "Bar e all inclusive",
+                "detail": "L’all inclusive è disponibile con alcune tariffe. Le pagine ufficiali indicano bevande alcoliche locali selezionate, analcoliche e calde, e snack nei bar aderenti. Il Jasmine Bar indica bevande incluse dalle 10:00 a mezzanotte; di notte sono inclusi lì solo acqua e succo. Succhi freschi, alcune bevande e locali possono essere a pagamento. Verifica tariffa e orari correnti."
               }
             ],
             "tips": [
@@ -9740,6 +9788,10 @@
               {
                 "name": "Увеличенный семейный номер",
                 "detail": "80 m²"
+              },
+              {
+                "name": "Люксы",
+                "detail": "На сайте отеля указаны Junior Suite 65 м² и Royal Suite 80 м². В более раннем информационном листе отдельно указаны Deluxe Junior Suite 55 м² и Superior Royal Suite 80 м². Уточните точную категорию, планировку и размещение."
               }
             ],
             "facilities": [
@@ -9753,7 +9805,7 @@
               },
               {
                 "name": "Для семей",
-                "detail": "Детский клуб, отдельный детский бассейн и номера с двумя спальнями."
+                "detail": "Детский клуб для возраста 4–12 лет согласно сайту отеля, отдельный детский бассейн и номера с двумя спальнями. Уточните часы и условия присмотра."
               }
             ],
             "dining": [
@@ -9763,7 +9815,11 @@
               },
               {
                 "name": "Тематические рестораны",
-                "detail": "Бронирование и включённые услуги зависят от пакета и длительности проживания."
+                "detail": "Специализированные рестораны зависят от тарифа и продолжительности проживания. На сайте указано по одному бесплатному посещению в неделю ресторанов Tiger Lily и Om Ali в зависимости от пакета и бронирования; Jabur платный. Уточните включённые блюда и часы."
+              },
+              {
+                "name": "Бары и всё включено",
+                "detail": "«Всё включено» доступно по отдельным тарифам. На официальных страницах указаны выбранные местные алкогольные, безалкогольные и горячие напитки, закуски в участвующих барах. Для Jasmine Bar указаны включённые напитки с 10:00 до полуночи; ночью там включены только вода и сок. Свежие соки, отдельные напитки и заведения могут быть платными. Уточните тариф и актуальные часы."
               }
             ],
             "tips": [
@@ -9814,6 +9870,10 @@
               {
                 "name": "Geniş aile odası",
                 "detail": "80 m²"
+              },
+              {
+                "name": "Süitler",
+                "detail": "Otel sitesi Junior Suite 65 m² ve Royal Suite 80 m² olarak belirtir. Önceki otel bilgi formunda Deluxe Junior Suite 55 m² ve Superior Royal Suite 80 m² ayrı olarak listelenmiştir. Tam kategoriyi, oda düzenini ve kapasiteyi teyit edin."
               }
             ],
             "facilities": [
@@ -9827,7 +9887,7 @@
               },
               {
                 "name": "Aileler için",
-                "detail": "Çocuk kulübü, ayrı çocuk havuzu ve iki yatak odalı seçenekler."
+                "detail": "Otel sitesine göre 4–12 yaş için çocuk kulübü, ayrı çocuk havuzu ve iki yatak odalı seçenekler bulunur. Saatleri ve gözetim koşullarını teyit edin."
               }
             ],
             "dining": [
@@ -9837,7 +9897,11 @@
               },
               {
                 "name": "Özel mutfak restoranları",
-                "detail": "Rezervasyon ve pakete dahil hizmetler seçilen pakete ve konaklama süresine göre değişir."
+                "detail": "Özel restoranlar tarifeye ve konaklama süresine bağlıdır. Otel sitesi Tiger Lily ve Om Ali için pakete ve rezervasyona bağlı olarak haftada birer ücretsiz ziyaret belirtir; Jabur ücretlidir. Dahil öğünleri ve saatleri teyit edin."
+              },
+              {
+                "name": "Barlar ve her şey dahil",
+                "detail": "Her şey dahil seçili tariflerde sunulur. Resmî yemek sayfalarında seçili yerel alkollü, alkolsüz ve sıcak içecekler ile katılımcı barlarda atıştırmalıklar belirtilir. Jasmine Bar’da 10.00’dan gece yarısına kadar içecekler dahildir; gece yalnızca su ve meyve suyu dahildir. Taze meyve suları, bazı içecekler ve mekânlar ücretli olabilir. Tarifenizi ve güncel saatleri teyit edin."
               }
             ],
             "tips": [
@@ -10545,124 +10609,448 @@
       "name": "JAZ Aquaviva",
       "area": "makadi",
       "district": "Madinat Makadi",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "allinclusive",
         "beachaccess",
         "family",
-        "waterpark"
+        "waterpark",
+        "pool",
+        "kidsclub",
+        "sport"
       ],
-      "rooms": 0,
-      "airport": 0,
+      "rooms": 487,
+      "airport": 30,
       "source": "https://www.jazhotels.com/hoteldetail/16-egypt-hurghada-madinat-makadi-jaz-aquaviva/overview",
       "details": {
         "official": "https://www.jazhotels.com/hoteldetail/16-egypt-hurghada-madinat-makadi-jaz-aquaviva/overview",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-25",
         "beach": "private-access",
         "meals": "all-inclusive",
         "policy": "family",
         "sources": [
           "https://jaz-aquaviva.jazhotels.com/",
           "https://www.booking.com/hotel/eg/jaz-aquaviva-makadi-bay20.en-gb.html"
-        ]
+        ],
+        "heated": "winter"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Pool-view suite",
-            "detail": "A queen-category suite with pool view is listed; check the current bed configuration and occupancy at booking."
+            "name": "Superior and Deluxe rooms",
+            "detail": "The official room guide lists Superior pool-view rooms at 34 m² and Deluxe pool-view rooms at 43 m². Confirm bed and view."
           },
           {
-            "name": "Superior rooms",
-            "detail": "Garden-view queen or twin room listed."
-          },
-          {
-            "name": "Family rooms",
-            "detail": "Garden-view and pool-view family rooms listed. Confirm bedding and occupancy."
+            "name": "Family and suite options",
+            "detail": "Family rooms are listed at 43 m², with garden/pool variants; swim-up categories and a 96 m² Aquaviva Suite are also listed. Confirm occupancy and access conditions."
           }
         ],
         "facilities": [
           {
+            "name": "Beach access",
+            "detail": "The resort is inland. The hotel's partner guide places its sister-property sandy beach about 3 km away, with a complimentary shuttle; Booking gives a different approximate distance. Confirm route, timetable and beach access."
+          },
+          {
             "name": "Water park and pools",
-            "detail": "Makadi Water World is at this resort; outdoor pools and a children’s pool are listed."
+            "detail": "Makadi Water World is at the resort. Adult and children's pools are described as partially heated in winter; some areas are adults-only. Check operation, height restrictions and heating."
           },
           {
-            "name": "Sports",
-            "detail": "Golf and some shared Madinat Makadi activities, such as diving, windsurfing and horse riding, may cost extra."
-          },
-          {
-            "name": "Accessibility",
-            "detail": "Wheelchair access, lowered sink, raised toilet and toilet grab rails are listed. Confirm the room and park areas you need."
-          },
-          {
-            "name": "Other services",
-            "detail": "Wi-Fi and free parking are listed."
+            "name": "Family and leisure",
+            "detail": "Supervised Jazy Kids Club, playground and sports; shared golf, spa and water activities may involve extra charges. Accessible room categories are available; confirm specific routes and needs. The guide specifies Jazy Kids Club ages 4–12."
           }
         ],
         "dining": [
           {
-            "name": "Meals",
-            "detail": "Breakfast is listed. Match the restaurants, drinks and inclusions to your selected rate before booking."
+            "name": "Meals and drinks",
+            "detail": "Amaraya buffet and Courtyard snacks are listed under all-inclusive; Liquid Lobby Bar serves local alcoholic and non-alcoholic options. Confirm what your particular rate includes, rather than assuming all drinks are covered. The published partner plan specifies selected local beer, Egyptian wine and soft drinks from 10:00 to midnight."
+          },
+          {
+            "name": "Dine-around and other charges",
+            "detail": "The published partner plan lists one pre-booked specialty dinner per stay; confirm availability and the entitlement for your rate. Minibar and room service are listed as extras."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00; check-out by 12:00; photo ID and credit card required."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "All ages welcome. The property asks for children’s birth certificates at check-in. No pets."
+            "name": "Before booking",
+            "detail": "Confirm children's ages, room occupancy, beach shuttle, aqua-park access, meal inclusions and current check-in/out arrangements. No rate or availability guaranteed. Booking lists check-in from 14:00 and check-out by noon; bring photo ID and a credit card. Children’s birth certificates are requested; no pets."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "جناح بإطلالة على المسبح",
-                "detail": "يوجد جناح من فئة كوين بإطلالة على المسبح. تأكّد من نوع السرير والسعة عند الحجز."
+                "name": "غرف سوبيريور وديلوكس",
+                "detail": "يذكر دليل غرف الفندق سوبيريور بإطلالة المسبح ٣٤ م² وديلوكس بإطلالة المسبح ٤٣ م². تأكد من الأسرّة والإطلالة."
               },
               {
-                "name": "غرف سوبيريور",
-                "detail": "غرفة بإطلالة على الحديقة مع سرير كوين أو سريرين منفصلين بحسب الإعلان."
-              },
-              {
-                "name": "غرف عائلية",
-                "detail": "خيارات بإطلالة على الحديقة أو المسبح. تأكّد من الأسرّة والسعة عند الحجز."
+                "name": "الغرف العائلية والأجنحة",
+                "detail": "الغرف العائلية ٤٣ م² بفئات حديقة أو مسبح، مع فئات دخول مباشر للمسبح وجناح Aquaviva بمساحة ٩٦ م². تأكد من الإشغال وشروط دخول المسبح."
               }
             ],
             "facilities": [
               {
+                "name": "الوصول للشاطئ",
+                "detail": "المنتجع داخلي وليس على الشاطئ مباشرة. يذكر دليل الفندق شاطئًا رمليًا في فندق شقيق على بعد نحو ٣ كم بحافلة مجانية، بينما تذكر Booking مسافة تقريبية مختلفة. تأكد من المسار والمواعيد وحق الدخول."
+              },
+              {
                 "name": "الأكوا بارك والمسابح",
-                "detail": "تقع مكادي ووتر وورلد في المنتجع، وتوجد مسابح خارجية ومسبح أطفال بحسب الإعلان."
+                "detail": "Makadi Water World داخل المنتجع. يذكر الدليل تدفئة بعض مسابح البالغين والأطفال شتاءً؛ وبعض المناطق للبالغين فقط. تأكد من التشغيل وقيود الطول والتدفئة."
               },
               {
-                "name": "الرياضة",
-                "detail": "قد تُفرض رسوم إضافية على الجولف وبعض الأنشطة المشتركة في مدينة مكادي مثل الغوص وركوب الأمواج الشراعي والخيل."
-              },
-              {
-                "name": "إمكانية الوصول",
-                "detail": "إتاحة للكراسي المتحركة ومغسلة منخفضة ومرحاض مرتفع ومقابض دعم. تأكّد من إتاحة الغرفة والأماكن التي تحتاجها."
-              },
-              {
-                "name": "خدمات أخرى",
-                "detail": "واي فاي وموقف مجاني للسيارات بحسب الإعلان."
+                "name": "العائلة والترفيه",
+                "detail": "نادي جازي للأطفال بإشراف وملعب ورياضات؛ الجولف والسبا والأنشطة المائية المشتركة قد تكون برسوم. توجد غرف مجهزة لإمكانية الوصول؛ تأكد من المسارات حسب احتياجك. يحدد الدليل نادي جازي للأطفال من ٤ إلى ١٢ عامًا."
               }
             ],
             "dining": [
               {
-                "name": "الوجبات",
-                "detail": "الإفطار مذكور؛ تأكّد من المطاعم والمشروبات والمزايا الداخلة ضمن الباقة التي اخترتها."
+                "name": "الوجبات والمشروبات",
+                "detail": "يذكر النظام الشامل بوفيه أمارايا ووجبات كورتيارد الخفيفة، وبار Liquid يقدم خيارات محلية كحولية وغير كحولية. تأكد من المشمول في سعر حجزك؛ لا تفترض شمول جميع المشروبات. يحدد دليل الشركاء المشروبات الغازية وبعض البيرة المحلية والنبيذ المصري من العاشرة صباحًا حتى منتصف الليل."
+              },
+              {
+                "name": "المطاعم والرسوم الإضافية",
+                "detail": "يذكر دليل الفندق عشاء واحدًا في مطعم متخصص لكل إقامة بحجز مسبق؛ تأكد من التوافر والاستحقاق وفق السعر. الميني بار وخدمة الغرف برسوم إضافية."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا، مع إثبات هوية بصورة وبطاقة ائتمان."
+                "name": "قبل الحجز",
+                "detail": "تأكد من أعمار الأطفال والإشغال وحافلة الشاطئ ودخول الأكوا بارك والوجبات ومواعيد الوصول والمغادرة الحالية. السعر والتوافر غير مضمونين. تذكر Booking الوصول من الساعة ١٤:٠٠ والمغادرة قبل الظهر؛ أحضر الهوية وبطاقة ائتمان. يطلب شهادات ميلاد الأطفال؛ لا يسمح بالحيوانات الأليفة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Superior- und Deluxezimmer",
+                "detail": "Der Hotelführer nennt Superior mit Poolblick 34 m² und Deluxe mit Poolblick 43 m². Bett und Aussicht klären."
               },
               {
-                "name": "الأطفال والحيوانات",
-                "detail": "الأطفال من كل الأعمار مرحّب بهم. يطلب الفندق شهادات ميلاد الأطفال عند الوصول. الحيوانات الأليفة غير مسموح بها."
+                "name": "Familienzimmer und Suite",
+                "detail": "Familienzimmer 43 m² mit Garten-/Poolvarianten, Swim-up-Kategorien und Aquaviva-Suite 96 m². Belegung und Poolzugang klären."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strandzugang",
+                "detail": "Das Resort liegt nicht direkt am Strand. Laut Partnerführer liegt der Sandstrand des Schwesterhotels etwa 3 km entfernt; kostenloser Shuttle. Booking nennt eine abweichende ungefähre Entfernung. Route, Fahrplan und Zugang bestätigen lassen."
+              },
+              {
+                "name": "Aquapark und Pools",
+                "detail": "Makadi Water World liegt am Resort. Erwachsenen- und Kinderpools sind im Winter teilweise beheizt; manche Bereiche nur für Erwachsene. Betrieb, Größenbeschränkungen und Heizung prüfen."
+              },
+              {
+                "name": "Familie und Freizeit",
+                "detail": "Betreuter Jazy-Kinderclub, Spielplatz und Sport; gemeinsame Golf-, Spa- und Wasserangebote können kostenpflichtig sein. Barrierearme Zimmer vorhanden; Zugangswege individuell klären. Der Führer nennt den Jazy-Kinderclub für 4–12-Jährige."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung und Getränke",
+                "detail": "Amaraya-Buffet und Courtyard-Snacks im All-Inclusive-Plan; die Liquid Lobbybar bietet lokale alkoholische und alkoholfreie Optionen. Inklusivleistungen des eigenen Tarifs prüfen; nicht alle Getränke voraussetzen. Der veröffentlichte Partnerplan nennt ausgewählte lokale Biere, ägyptischen Wein und Softdrinks von 10 Uhr bis Mitternacht."
+              },
+              {
+                "name": "Dine-around und Zusatzkosten",
+                "detail": "Der Partnerplan nennt ein reserviertes Spezialitäten-Abendessen pro Aufenthalt; Verfügbarkeit und Tarifanspruch prüfen. Minibar und Zimmerservice kosten extra."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor Buchung",
+                "detail": "Kinderalter, Belegung, Strandshuttle, Aquaparkzugang, Verpflegung und aktuelle An-/Abreisebedingungen prüfen. Preise und Verfügbarkeit nicht garantiert. Laut Booking Check-in ab 14 Uhr, Check-out bis 12 Uhr; Lichtbildausweis und Kreditkarte mitbringen. Geburtsurkunden der Kinder werden verlangt; keine Haustiere."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres Superior et Deluxe",
+                "detail": "Le guide de l’hôtel indique Superior avec vue piscine 34 m² et Deluxe vue piscine 43 m². Confirmez lit et vue."
+              },
+              {
+                "name": "Famille et suite",
+                "detail": "Chambres familiales 43 m², variantes jardin/piscine, catégories swim-up et suite Aquaviva 96 m². Confirmez capacité et conditions d’accès."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Accès plage",
+                "detail": "Le resort est en retrait de la côte. Le guide partenaire situe la plage de sable de l’hôtel voisin à environ 3 km, navette gratuite; Booking indique une autre distance approximative. Confirmez trajet, horaires et accès."
+              },
+              {
+                "name": "Parc aquatique et piscines",
+                "detail": "Makadi Water World sur place. Piscines adultes et enfants partiellement chauffées en hiver; certaines zones réservées aux adultes. Vérifiez ouverture, taille minimale et chauffage."
+              },
+              {
+                "name": "Famille et loisirs",
+                "detail": "Club Jazy surveillé, aire de jeux et sport; golf, spa et activités nautiques partagés peuvent être payants. Chambres accessibles disponibles; confirmez les parcours et besoins. Le guide indique le club Jazy pour les 4–12 ans."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Repas et boissons",
+                "detail": "Buffet Amaraya et snacks Courtyard dans la formule tout compris; bar Liquid avec options alcoolisées locales et sans alcool. Vérifiez votre tarif; ne présumez pas que toutes les boissons sont incluses. La formule partenaire publiée prévoit certaines bières locales, du vin égyptien et des boissons sans alcool de 10 h à minuit."
+              },
+              {
+                "name": "Dine-around et suppléments",
+                "detail": "Le guide partenaire mentionne un dîner de spécialités réservé à l’avance par séjour; confirmez disponibilité et droit selon tarif. Minibar et room service payants."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Confirmez âge des enfants, capacité, navette plage, entrée parc aquatique, formule et arrivée/départ. Prix et disponibilité non garantis. Booking indique arrivée dès 14 h et départ avant midi; pièce d’identité avec photo et carte bancaire. Actes de naissance des enfants demandés; animaux non admis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones Superior y Deluxe",
+                "detail": "La guía del hotel indica Superior vista piscina 34 m² y Deluxe vista piscina 43 m². Confirma camas y vistas."
+              },
+              {
+                "name": "Familia y suite",
+                "detail": "Habitaciones familiares de 43 m² con variantes jardín/piscina, categorías swim-up y Suite Aquaviva de 96 m². Confirma capacidad y acceso."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Acceso a la playa",
+                "detail": "El resort está en el interior. La guía de socios ubica la playa de arena de un hotel hermano a unos 3 km, con transporte gratuito; Booking indica otra distancia aproximada. Confirma ruta, horarios y acceso."
+              },
+              {
+                "name": "Parque acuático y piscinas",
+                "detail": "Makadi Water World está en el resort. Piscinas de adultos y niños parcialmente climatizadas en invierno; algunas zonas solo adultos. Confirma apertura, restricciones de altura y climatización."
+              },
+              {
+                "name": "Familia y ocio",
+                "detail": "Club Jazy supervisado, parque y deporte; golf, spa y actividades acuáticas compartidas pueden ser de pago. Habitaciones accesibles; confirma rutas y necesidades. La guía indica el club Jazy para niños de 4 a 12 años."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas y bebidas",
+                "detail": "Bufé Amaraya y tentempiés Courtyard en el plan todo incluido; bar Liquid ofrece opciones alcohólicas locales y sin alcohol. Confirma tu tarifa; no presupongas todas las bebidas incluidas. La fórmula de socios publicada indica ciertas cervezas locales, vino egipcio y refrescos de 10:00 a medianoche."
+              },
+              {
+                "name": "Dine-around y extras",
+                "detail": "La guía indica una cena especial con reserva previa por estancia; confirma disponibilidad y derecho según tarifa. Minibar y servicio de habitaciones de pago."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Confirma edades, ocupación, traslado a la playa, acceso acuático, régimen y horarios de entrada/salida. Precio y disponibilidad no garantizados. Booking indica entrada desde las 14:00 y salida al mediodía; lleva identificación con foto y tarjeta de crédito. Se solicitan partidas de nacimiento de menores; no se admiten mascotas."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere Superior e Deluxe",
+                "detail": "La guida hotel indica Superior vista piscina 34 m² e Deluxe vista piscina 43 m². Confermare letto e vista."
+              },
+              {
+                "name": "Famiglia e suite",
+                "detail": "Camere familiari 43 m² con varianti giardino/piscina, categorie swim-up e suite Aquaviva 96 m². Confermare occupazione e accesso."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Accesso alla spiaggia",
+                "detail": "Il resort è nell’entroterra. La guida partner colloca la spiaggia sabbiosa dell’hotel associato a circa 3 km, navetta gratuita; Booking indica una distanza approssimativa diversa. Confermare tragitto, orari e accesso."
+              },
+              {
+                "name": "Parco acquatico e piscine",
+                "detail": "Makadi Water World è nel resort. Piscine adulti e bambini parzialmente riscaldate in inverno; alcune zone solo adulti. Verificare apertura, altezza minima e riscaldamento."
+              },
+              {
+                "name": "Famiglia e svago",
+                "detail": "Club Jazy sorvegliato, parco giochi e sport; golf, spa e attività acquatiche condivise possono essere a pagamento. Camere accessibili; verificare percorsi ed esigenze. La guida indica lo Jazy Kids Club per bambini dai 4 ai 12 anni."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Pasti e bevande",
+                "detail": "Buffet Amaraya e snack Courtyard nella formula All Inclusive; Liquid Lobby Bar propone bevande alcoliche locali e analcoliche. Verificare la tariffa, senza presumere tutte le bevande incluse. La formula partner pubblicata indica alcune birre locali, vino egiziano e bibite dalle 10 a mezzanotte."
+              },
+              {
+                "name": "Dine-around e extra",
+                "detail": "La guida indica una cena speciale con prenotazione per soggiorno; confermare disponibilità e diritto in base alla tariffa. Minibar e servizio in camera a pagamento."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Confermare età, occupazione, navetta spiaggia, ingresso parco, trattamento e orari di arrivo/partenza. Prezzi e disponibilità non garantiti. Booking indica check-in dalle 14 e check-out entro mezzogiorno; documento con foto e carta di credito. Richiesti certificati di nascita dei bambini; animali non ammessi."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje Superior i Deluxe",
+                "detail": "Hotel podaje Superior z widokiem na basen 34 m² i Deluxe z widokiem na basen 43 m². Potwierdź łóżka i widok."
+              },
+              {
+                "name": "Rodzina i apartament",
+                "detail": "Pokoje rodzinne 43 m² z widokiem na ogród/basen, kategorie swim-up i apartament Aquaviva 96 m². Potwierdź obłożenie i dostęp."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Dostęp do plaży",
+                "detail": "Resort leży w głębi lądu. Przewodnik hotelu wskazuje piaszczystą plażę siostrzanego hotelu około 3 km dalej z bezpłatnym busem; Booking podaje inną odległość. Potwierdź trasę, rozkład i dostęp."
+              },
+              {
+                "name": "Aquapark i baseny",
+                "detail": "Makadi Water World na terenie resortu. Baseny dla dorosłych i dzieci częściowo podgrzewane zimą; niektóre strefy tylko dla dorosłych. Sprawdź działanie, wzrost i ogrzewanie."
+              },
+              {
+                "name": "Rodzina i rekreacja",
+                "detail": "Nadzorowany klub Jazy, plac zabaw i sport; wspólne golf, spa i sporty wodne mogą być płatne. Dostępne pokoje bez barier; potwierdź dojścia i potrzeby. Przewodnik wskazuje klub Jazy dla dzieci w wieku 4–12 lat."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki i napoje",
+                "detail": "Bufet Amaraya i przekąski Courtyard w all inclusive; bar Liquid oferuje miejscowy alkohol i napoje bezalkoholowe. Potwierdź swoją taryfę; nie zakładaj wszystkich napojów w cenie. Opublikowany plan partnerski obejmuje wybrane lokalne piwa, egipskie wino i napoje bezalkoholowe od 10:00 do północy."
+              },
+              {
+                "name": "Dine-around i dopłaty",
+                "detail": "Przewodnik podaje jedną kolację specjalistyczną na pobyt z rezerwacją; potwierdź dostępność i zasady taryfy. Minibar i obsługa pokojowa płatne."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Potwierdź wiek dzieci, obłożenie, bus plażowy, aquapark, wyżywienie i przyjazd/wyjazd. Cena i dostępność niegwarantowane. Booking podaje zameldowanie od 14:00, wymeldowanie do południa; dokument ze zdjęciem i karta kredytowa. Wymagane akty urodzenia dzieci; zwierzęta niedozwolone."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje Superior a Deluxe",
+                "detail": "Hotel uvádí Superior s výhledem na bazén 34 m² a Deluxe s výhledem na bazén 43 m². Ověřte lůžka a výhled."
+              },
+              {
+                "name": "Rodinné pokoje a apartmá",
+                "detail": "Rodinné pokoje 43 m² s výhledem do zahrady/na bazén, kategorie swim-up a apartmá Aquaviva 96 m². Ověřte kapacitu a přístup."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Přístup na pláž",
+                "detail": "Resort je ve vnitrozemí. Průvodce partnera uvádí písečnou pláž sesterského hotelu asi 3 km daleko a bezplatný autobus; Booking jinou přibližnou vzdálenost. Ověřte trasu, jízdní řád a přístup."
+              },
+              {
+                "name": "Aquapark a bazény",
+                "detail": "Makadi Water World je v resortu. Bazény pro dospělé a děti částečně vyhřívané v zimě; některé zóny jen pro dospělé. Ověřte provoz, výšková omezení a vyhřívání."
+              },
+              {
+                "name": "Rodina a volný čas",
+                "detail": "Dětský klub Jazy s dohledem, hřiště a sport; sdílený golf, spa a vodní aktivity mohou být placené. Bezbariérové pokoje; ověřte trasy a potřeby. Průvodce uvádí klub Jazy pro děti ve věku 4–12 let."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Jídlo a nápoje",
+                "detail": "Bufet Amaraya a občerstvení Courtyard v all inclusive; lobby bar Liquid nabízí místní alkoholické a nealkoholické nápoje. Ověřte tarif; nepředpokládejte všechny nápoje v ceně. Zveřejněný partnerský plán uvádí vybraná místní piva, egyptské víno a nealkoholické nápoje od 10:00 do půlnoci."
+              },
+              {
+                "name": "Dine-around a příplatky",
+                "detail": "Průvodce uvádí jednu specializovanou večeři na pobyt s předchozí rezervací; ověřte dostupnost a tarif. Minibar a pokojová služba za příplatek."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Ověřte věk dětí, kapacitu, autobus na pláž, aquapark, stravování a příjezd/odjezd. Cena a dostupnost nejsou zaručeny. Booking uvádí příjezd od 14:00 a odjezd do poledne; doklad s fotografií a kreditní karta. Vyžadují se rodné listy dětí; zvířata nejsou povolena."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера Superior и Deluxe",
+                "detail": "Отель указывает Superior с видом на бассейн 34 м² и Deluxe с видом на бассейн 43 м². Уточните кровать и вид."
+              },
+              {
+                "name": "Семейные номера и люкс",
+                "detail": "Семейные номера 43 м² с видом на сад/бассейн, категории swim-up и люкс Aquaviva 96 м². Уточните вместимость и доступ."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Доступ к пляжу",
+                "detail": "Курорт находится не на берегу. В партнёрском путеводителе песчаный пляж отеля-партнёра примерно в 3 км, бесплатный шаттл; Booking указывает другую примерную дистанцию. Уточните маршрут, расписание и доступ."
+              },
+              {
+                "name": "Аквапарк и бассейны",
+                "detail": "Makadi Water World находится на курорте. Бассейны для взрослых и детей частично подогреваются зимой; отдельные зоны только для взрослых. Уточните работу, ограничения роста и подогрев."
+              },
+              {
+                "name": "Семья и досуг",
+                "detail": "Детский клуб Jazy с присмотром, площадка и спорт; общие гольф, спа и водные развлечения могут быть платными. Есть доступные номера; уточните маршруты и потребности. В путеводителе указан клуб Jazy для детей 4–12 лет."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание и напитки",
+                "detail": "Буфет Amaraya и закуски Courtyard в программе «всё включено»; бар Liquid предлагает местные алкогольные и безалкогольные варианты. Уточните тариф, не предполагая включение всех напитков. Опубликованный партнёрский план предусматривает отдельные сорта местного пива, египетское вино и безалкогольные напитки с 10:00 до полуночи."
+              },
+              {
+                "name": "Dine-around и доплаты",
+                "detail": "Партнёрский путеводитель указывает один ужин в специальном ресторане за проживание по брони; уточните наличие и тариф. Мини-бар и обслуживание номера платные."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Уточните возраст детей, вместимость, шаттл к пляжу, аквапарк, питание и заезд/выезд. Цена и наличие не гарантированы. Booking указывает заезд с 14:00, выезд до полудня; удостоверение личности с фото и кредитная карта. Требуются свидетельства о рождении детей; размещение с питомцами запрещено."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Superior ve Deluxe odalar",
+                "detail": "Otel rehberinde havuz manzaralı Superior 34 m², Deluxe 43 m². Yatak ve manzarayı teyit edin."
+              },
+              {
+                "name": "Aile odası ve süit",
+                "detail": "Bahçe/havuz seçenekli 43 m² aile odaları, swim-up kategorileri ve 96 m² Aquaviva Süiti. Kapasite ve erişimi teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj erişimi",
+                "detail": "Tesis kıyıda değildir. Otelin partner rehberi kardeş otelin kumlu plajının yaklaşık 3 km uzakta ve ücretsiz servisli olduğunu, Booking ise farklı yaklaşık mesafe bildiriyor. Güzergâh, saatler ve erişimi teyit edin."
+              },
+              {
+                "name": "Su parkı ve havuzlar",
+                "detail": "Makadi Water World tesiste. Yetişkin ve çocuk havuzları kışın kısmen ısıtılır; bazı alanlar yetişkinlere özeldir. Açılış, boy kısıtları ve ısıtmayı teyit edin."
+              },
+              {
+                "name": "Aile ve eğlence",
+                "detail": "Gözetimli Jazy çocuk kulübü, oyun alanı ve spor; ortak golf, spa ve su aktiviteleri ücretli olabilir. Erişilebilir odalar vardır; yolları ve ihtiyaçları teyit edin. Rehber Jazy çocuk kulübünün 4–12 yaşa yönelik olduğunu belirtir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek ve içecek",
+                "detail": "Her Şey Dahil rehberinde Amaraya büfe ve Courtyard atıştırmalıkları; Liquid lobi barında yerel alkollü ve alkolsüz seçenekler. Tarifenizi teyit edin, tüm içeceklerin dahil olduğunu varsaymayın. Yayımlanan partner planı 10.00–gece yarısı arasında belirli yerel biraları, Mısır şarabını ve alkolsüz içecekleri belirtir."
+              },
+              {
+                "name": "Dine-around ve ek ücret",
+                "detail": "Rehber konaklama başına ön rezervasyonlu bir özel akşam yemeği bildiriyor; müsaitliği ve tarife hakkını teyit edin. Minibar ve oda servisi ücretli."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Çocuk yaşı, kapasite, plaj servisi, su parkı erişimi, yemek ve giriş/çıkışı teyit edin. Fiyat ve müsaitlik garanti edilmez. Booking giriş saatini 14.00, çıkışı öğlen olarak belirtir; fotoğraflı kimlik ve kredi kartı getirin. Çocukların doğum belgeleri istenir; evcil hayvan kabul edilmez."
               }
             ]
           }
@@ -11570,20 +11958,23 @@
       "name": "JAZ Makadi Star & Spa",
       "area": "makadi",
       "district": "Madinat Makadi",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "adult16",
         "allinclusive",
         "spa",
         "beachaccess",
-        "pool"
+        "pool",
+        "suites",
+        "sport",
+        "waterparkaccess"
       ],
-      "rooms": 0,
-      "airport": 0,
+      "rooms": 167,
+      "airport": 30,
       "source": "https://www.jazhotels.com/hoteldetail/21-egypt-hurghada-makadi-bay-jaz-makadi-star-and-spa/overview",
       "details": {
         "official": "https://www.jazhotels.com/hoteldetail/21-egypt-hurghada-makadi-bay-jaz-makadi-star-and-spa/overview",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-25",
         "beach": "private-access",
         "meals": "all-inclusive",
         "policy": "adult16",
@@ -11595,68 +11986,420 @@
       "profile": {
         "rooms": [
           {
-            "name": "Rooms and suites",
-            "detail": "Superior garden/pool-view and Deluxe garden-view rooms; pool-view Junior Suite; Royal Suite has a private pool."
+            "name": "Superior and Deluxe rooms",
+            "detail": "The official guide lists Superior rooms with garden or pool views and Deluxe options. Confirm the current room category and bed."
+          },
+          {
+            "name": "Junior and Royal Suites",
+            "detail": "Junior Suites face the pool; the Royal Suite has a private pool. Confirm suite layout and whether the private pool is heated during your stay."
           }
         ],
         "facilities": [
           {
             "name": "Beach and pools",
-            "detail": "The hotel describes its private beach as sandy. Two pools are listed; the hotel reports Royal Suite pools are heated in winter."
+            "detail": "The hotel's partner guide places the sandy beach about 400 m from this inland resort. It lists adult pools, including seasonal winter heating; confirm current access and operating conditions."
           },
           {
-            "name": "Wellness and access",
-            "detail": "Spa, gym, free Wi-Fi and wheelchair accessibility listed."
+            "name": "Wellness and shared facilities",
+            "detail": "Mividaspa, fitness and sports are offered. Makadi Water World is off-site; official and Booking sources differ about included access, so check any entitlement, transfer and fees for your package."
           }
         ],
         "dining": [
           {
-            "name": "Dining",
-            "detail": "Al Warda serves international cuisine; halal and gluten-free options are listed. Smart-casual dress applies."
+            "name": "All-inclusive meals and drinks",
+            "detail": "Al Warda serves the main buffet. The Booking.com listing describes all-inclusive meals and non-alcoholic beverages; the hotel bar guide also lists cocktails and wine as served. Confirm whether alcoholic drinks, brands or particular venues are included in your booked rate; no nationality assumption."
+          },
+          {
+            "name": "Specialty dining and services",
+            "detail": "The hotel partner guide lists a pre-reserved specialty dinner per stay; confirm the booked allowance and availability. Minibar, spa treatments and some activities may cost extra."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00 and check-out by noon; tell the property your arrival time and bring photo ID and credit card."
+            "name": "Adults-only eligibility",
+            "detail": "The hotel partner guide specifies a minimum age of 16. Confirm age eligibility for each traveler before booking, as this resort is adults-only."
           },
           {
-            "name": "Eligibility",
-            "detail": "This listing is marked adults only. Children and pets are not accepted; no cots or extra beds. Confirm the exact minimum admission age with the hotel."
+            "name": "Before reserving",
+            "detail": "Check arrival and departure, ID/card requirements, accessibility, meal plan and the current drink rules. Pets are not permitted according to Booking. Prices and availability are not guaranteed. Booking lists check-in from 14:00 and check-out by noon; bring photo ID and a credit card."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "الغرف والأجنحة",
-                "detail": "غرف سوبيريور بإطلالة حديقة أو مسبح وديلوكس بإطلالة حديقة، وجناح جونيور بإطلالة على المسبح، وجناح رويال بمسبح خاص."
+                "name": "غرف سوبيريور وديلوكس",
+                "detail": "يذكر دليل الفندق غرف سوبيريور بإطلالة حديقة أو مسبح وفئات ديلوكس. تأكد من الفئة والأسرّة عند الحجز."
+              },
+              {
+                "name": "أجنحة جونيور ورويال",
+                "detail": "أجنحة جونيور تطل على المسبح، ورويال سويت يحتوي على مسبح خاص. تأكد من التوزيع والتدفئة المحتملة أثناء إقامتك."
               }
             ],
             "facilities": [
               {
                 "name": "الشاطئ والمسابح",
-                "detail": "يصف الفندق شاطئه الخاص بأنه رملي، ويذكر الإعلان مسبحين. ويذكر الفندق تدفئة مسابح أجنحة رويال في الشتاء."
+                "detail": "يذكر دليل الفندق شاطئًا رمليًا على بعد نحو ٤٠٠ متر من هذا المنتجع الداخلي. توجد مسابح للبالغين مع تدفئة موسمية شتاءً؛ تأكد من الدخول والتشغيل."
               },
               {
-                "name": "الاسترخاء وسهولة الوصول",
-                "detail": "يذكر الإعلان سبا وجيم وواي فاي مجانيًا وإمكانية الوصول بالكراسي المتحركة."
+                "name": "العافية والمرافق المشتركة",
+                "detail": "سبا Mividaspa وجيم ورياضات. أكوا بارك Makadi Water World خارج الفندق؛ تختلف شروط الدخول المشمول بين الدليل الرسمي وBooking، فتأكد من الاستحقاق والانتقال والرسوم حسب الباقة."
               }
             ],
             "dining": [
               {
-                "name": "الأكل",
-                "detail": "مطعم الوردة يقدم أكلًا عالميًا بخيارات حلال وخالية من الجلوتين بحسب الإعلان، والملابس الأنيقة غير الرسمية مطلوبة."
+                "name": "وجبات ومشروبات أول إنكلوسيف",
+                "detail": "يقدم الوردَة البوفيه الرئيسي. تذكر قائمة Booking.com وجبات النظام الشامل والمشروبات غير الكحولية، بينما يذكر دليل البار بالفندق تقديم الكوكتيلات والنبيذ. تأكد هل الكحول أو الماركات أو البارات المحددة مشمولة في سعر حجزك؛ لا نفترض اختلافًا حسب الجنسية."
+              },
+              {
+                "name": "المطاعم المتخصصة والخدمات",
+                "detail": "يذكر دليل الفندق عشاءً متخصصًا لكل إقامة بحجز مسبق؛ تأكد من الاستحقاق والتوافر حسب الحجز. الميني بار والسبا وبعض الأنشطة قد تكون برسوم."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. أبلغ الفندق بموعد الوصول وأحضر هوية بصورة وبطاقة ائتمان."
+                "name": "للبالغين فقط",
+                "detail": "يحدد دليل الفندق سنًا أدنى ١٦ عامًا. تأكد من أعمار جميع المسافرين قبل الحجز، فالمنتجع للبالغين فقط."
               },
               {
-                "name": "الأهلية",
-                "detail": "هذا الإعلان للكبار فقط. لا يُقبل الأطفال أو الحيوانات الأليفة، ولا تتوفّر أسرّة رضّع أو أسرّة إضافية. تأكّد من الحد الأدنى الدقيق للسن مع الفندق."
+                "name": "قبل الحجز",
+                "detail": "تأكد من مواعيد الوصول والمغادرة والهوية والبطاقة وإمكانية الوصول ونظام الوجبات وقواعد المشروبات. لا يقبل الحيوانات الأليفة وفق Booking. لا ضمان للسعر والتوافر. تذكر Booking الوصول من الساعة ١٤:٠٠ والمغادرة قبل الظهر؛ أحضر الهوية وبطاقة ائتمان."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Superior- und Deluxezimmer",
+                "detail": "Der Hotelführer nennt Superior mit Garten- oder Poolblick und Deluxe-Varianten. Kategorie und Bett bestätigen lassen."
+              },
+              {
+                "name": "Junior- und Royal-Suiten",
+                "detail": "Junior-Suiten mit Poolblick; Royal-Suite mit Privatpool. Aufteilung und mögliche Heizung des Privatpools klären."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Der Partnerführer nennt den Sandstrand etwa 400 m vom landeinwärts gelegenen Resort. Erwachsenenpools mit saisonaler Winterheizung werden genannt; Zugang und Betrieb klären."
+              },
+              {
+                "name": "Wellness und gemeinsame Einrichtungen",
+                "detail": "Mividaspa, Fitness und Sport. Makadi Water World liegt außerhalb; offizieller Partnerführer und Booking widersprechen sich beim Inklusivzugang. Tarifanspruch, Transfer und mögliche Gebühren klären."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All Inclusive: Essen und Getränke",
+                "detail": "Al Warda ist das Hauptbuffet. Booking beschreibt Mahlzeiten und alkoholfreie Getränke im All-Inclusive-Tarif; der Hotelbarführer nennt auch Cocktails und Wein als Angebot. Alkohol, Marken und teilnehmende Bars im gebuchten Tarif klären; keine Annahme zur Nationalität."
+              },
+              {
+                "name": "Spezialitäten und Zusatzkosten",
+                "detail": "Der Partnerführer nennt ein vorab reserviertes Spezialitäten-Abendessen pro Aufenthalt; Tarifanspruch und Verfügbarkeit prüfen. Minibar, Spa-Behandlungen und einige Aktivitäten können kostenpflichtig sein."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Nur für Erwachsene",
+                "detail": "Der Hotelpartnerführer nennt ein Mindestalter von 16 Jahren. Alter aller Reisenden vor Buchung prüfen; Erwachsenenresort."
+              },
+              {
+                "name": "Vor der Reservierung",
+                "detail": "An-/Abreise, Ausweis/Karte, Barrierefreiheit, Verpflegung und Getränkeregeln bestätigen lassen. Laut Booking keine Haustiere. Preise und Verfügbarkeit nicht garantiert. Laut Booking Check-in ab 14 Uhr, Check-out bis 12 Uhr; Lichtbildausweis und Kreditkarte mitbringen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres Superior et Deluxe",
+                "detail": "Le guide de l’hôtel indique Superior jardin/piscine et catégories Deluxe. Confirmez catégorie et lit."
+              },
+              {
+                "name": "Suites Junior et Royal",
+                "detail": "Suites Junior vue piscine; suite Royal avec piscine privée. Confirmez disposition et éventuel chauffage de la piscine privée."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Le guide partenaire situe la plage de sable à environ 400 m du resort en retrait de la côte. Piscines pour adultes, chauffage saisonnier en hiver; confirmez accès et fonctionnement."
+              },
+              {
+                "name": "Bien-être et services partagés",
+                "detail": "Mividaspa, fitness et sport. Makadi Water World est hors site; le guide hôtelier et Booking diffèrent sur l’accès inclus. Vérifiez droits, transfert et frais de votre formule."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Repas et boissons tout compris",
+                "detail": "Al Warda est le buffet principal. Booking indique repas et boissons sans alcool dans le tout compris; le guide du bar propose aussi cocktails et vin. Confirmez si alcool, marques ou bars sont compris dans votre tarif; aucune hypothèse de nationalité."
+              },
+              {
+                "name": "Restaurants de spécialités",
+                "detail": "Le guide partenaire indique un dîner de spécialités par séjour avec réservation; confirmez droit et disponibilité. Minibar, spa et certaines activités peuvent être payants."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Adultes uniquement",
+                "detail": "Le guide hôtelier indique un âge minimum de 16 ans. Confirmez l’âge de chaque voyageur avant de réserver; resort réservé aux adultes."
+              },
+              {
+                "name": "Avant de réserver",
+                "detail": "Confirmez arrivée/départ, pièce d’identité/carte, accessibilité, formule et boissons. Animaux non admis selon Booking. Prix et disponibilité non garantis. Booking indique arrivée dès 14 h et départ avant midi; pièce d’identité avec photo et carte bancaire."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones Superior y Deluxe",
+                "detail": "La guía del hotel indica Superior jardín/piscina y categorías Deluxe. Confirma categoría y cama."
+              },
+              {
+                "name": "Suites Junior y Royal",
+                "detail": "Junior con vista a piscina; Suite Royal con piscina privada. Confirma distribución y posible climatización de la piscina privada."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "La guía del hotel sitúa la playa de arena a unos 400 m de este resort interior. Piscinas de adultos con climatización estacional en invierno; confirma acceso y funcionamiento."
+              },
+              {
+                "name": "Bienestar e instalaciones compartidas",
+                "detail": "Mividaspa, gimnasio y deportes. Makadi Water World está fuera del hotel; la guía oficial y Booking difieren sobre acceso incluido. Confirma derechos, traslado y costes de tu paquete."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas y bebidas todo incluido",
+                "detail": "Al Warda es el bufé principal. Booking describe comidas y bebidas sin alcohol en todo incluido; la guía del bar también ofrece vino y cócteles. Confirma alcohol, marcas y bares incluidos en tu tarifa; sin suposiciones de nacionalidad."
+              },
+              {
+                "name": "Cenas especiales y servicios",
+                "detail": "La guía indica una cena especial por estancia con reserva previa; confirma derecho y disponibilidad. Minibar, spa y ciertas actividades pueden tener coste."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Solo adultos",
+                "detail": "La guía oficial indica edad mínima de 16 años. Confirma la edad de cada viajero antes de reservar; resort solo adultos."
+              },
+              {
+                "name": "Antes de reservar",
+                "detail": "Confirma entrada/salida, identificación/tarjeta, accesibilidad, régimen y bebidas. No admite mascotas según Booking. Precio y disponibilidad no garantizados. Booking indica entrada desde las 14:00 y salida al mediodía; lleva identificación con foto y tarjeta de crédito."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere Superior e Deluxe",
+                "detail": "La guida dell’hotel indica Superior vista giardino/piscina e categorie Deluxe. Confermare categoria e letto."
+              },
+              {
+                "name": "Suite Junior e Royal",
+                "detail": "Junior vista piscina; Royal con piscina privata. Confermare disposizione e possibile riscaldamento della piscina privata."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "La guida partner indica spiaggia sabbiosa a circa 400 m dal resort nell’entroterra. Piscine per adulti con riscaldamento stagionale in inverno; verificare accesso e funzionamento."
+              },
+              {
+                "name": "Benessere e servizi condivisi",
+                "detail": "Mividaspa, palestra e sport. Makadi Water World è fuori dal resort; guida ufficiale e Booking differiscono sull’accesso incluso. Confermare diritto, transfer e costi del pacchetto."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Pasti e bevande All Inclusive",
+                "detail": "Al Warda è il buffet principale. Booking descrive pasti e bevande analcoliche inclusi; la guida bar offre anche cocktail e vino. Confermare alcolici, marche e bar inclusi nella propria tariffa; nessuna supposizione sulla nazionalità."
+              },
+              {
+                "name": "Cene speciali e servizi",
+                "detail": "La guida indica una cena di specialità a soggiorno su prenotazione; confermare diritto e disponibilità. Minibar, spa e alcune attività possono essere a pagamento."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Solo adulti",
+                "detail": "La guida ufficiale indica età minima 16 anni. Confermare l’età di ogni viaggiatore prima di prenotare; resort solo adulti."
+              },
+              {
+                "name": "Prima di prenotare",
+                "detail": "Confermare arrivo/partenza, documento/carta, accessibilità, trattamento e bevande. Animali non ammessi secondo Booking. Prezzi e disponibilità non garantiti. Booking indica check-in dalle 14 e check-out entro mezzogiorno; documento con foto e carta di credito."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje Superior i Deluxe",
+                "detail": "Hotel podaje Superior z widokiem na ogród lub basen oraz Deluxe. Potwierdź kategorię i łóżko."
+              },
+              {
+                "name": "Apartamenty Junior i Royal",
+                "detail": "Junior z widokiem na basen; Royal z prywatnym basenem. Potwierdź układ i ewentualne podgrzewanie prywatnego basenu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Przewodnik partnera podaje piaszczystą plażę około 400 m od resortu w głębi lądu. Baseny dla dorosłych z sezonowym podgrzewaniem zimą; sprawdź dostępność i działanie."
+              },
+              {
+                "name": "Wellness i wspólne udogodnienia",
+                "detail": "Mividaspa, siłownia i sport. Makadi Water World jest poza resortem; oficjalny przewodnik i Booking różnią się na temat wstępu w cenie. Potwierdź uprawnienia, transfer i opłaty."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki i napoje all inclusive",
+                "detail": "Al Warda to główny bufet. Booking podaje posiłki i napoje bezalkoholowe w all inclusive; bar hotelu oferuje też koktajle i wino. Potwierdź alkohol, marki i bary w swojej taryfie; bez założeń narodowości."
+              },
+              {
+                "name": "Kolacje i usługi specjalne",
+                "detail": "Przewodnik podaje jedną kolację specjalistyczną na pobyt po wcześniejszej rezerwacji; potwierdź uprawnienia i dostępność. Minibar, spa i część atrakcji mogą być płatne."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Tylko dla dorosłych",
+                "detail": "Oficjalny przewodnik wskazuje wiek minimum 16 lat. Sprawdź wiek wszystkich podróżnych przed rezerwacją; resort dla dorosłych."
+              },
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Potwierdź przyjazd/wyjazd, dokument/kartę, dostępność dla osób z niepełnosprawnością, wyżywienie i napoje. Booking nie przyjmuje zwierząt. Cena i dostępność niegwarantowane. Booking podaje zameldowanie od 14:00, wymeldowanie do południa; dokument ze zdjęciem i karta kredytowa."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje Superior a Deluxe",
+                "detail": "Hotel uvádí Superior s výhledem do zahrady nebo na bazén a kategorie Deluxe. Ověřte kategorii a lůžko."
+              },
+              {
+                "name": "Apartmá Junior a Royal",
+                "detail": "Junior s výhledem na bazén, Royal s vlastním bazénem. Ověřte uspořádání a případné vyhřívání vlastního bazénu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Partnerův průvodce uvádí písečnou pláž asi 400 m od vnitrozemského resortu. Bazény pro dospělé s částečným sezónním vyhříváním v zimě; ověřte přístup a provoz."
+              },
+              {
+                "name": "Wellness a sdílené zázemí",
+                "detail": "Mividaspa, posilovna a sport. Makadi Water World je mimo hotel; oficiální průvodce a Booking se liší ohledně zahrnutého vstupu. Ověřte nárok, transfer a poplatky."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Jídlo a nápoje all inclusive",
+                "detail": "Al Warda je hlavní bufet. Booking uvádí stravu a nealkoholické nápoje v all inclusive; hotelový bar nabízí také koktejly a víno. Ověřte alkohol, značky a bary v tarifu; bez předpokladů podle národnosti."
+              },
+              {
+                "name": "Specializované večeře a služby",
+                "detail": "Průvodce uvádí jednu specializovanou večeři na pobyt s rezervací; ověřte nárok a dostupnost. Minibar, spa a některé aktivity mohou být placené."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pouze pro dospělé",
+                "detail": "Oficiální průvodce uvádí minimální věk 16 let. Ověřte věk všech cestujících před rezervací; resort pro dospělé."
+              },
+              {
+                "name": "Před rezervací",
+                "detail": "Ověřte příjezd/odjezd, doklad/kartu, bezbariérovost, stravování a nápoje. Podle Booking zvířata nepovolena. Cena a dostupnost nejsou zaručeny. Booking uvádí příjezd od 14:00 a odjezd do poledne; doklad s fotografií a kreditní karta."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера Superior и Deluxe",
+                "detail": "Отель указывает Superior с видом на сад или бассейн, а также категории Deluxe. Уточните категорию и кровать."
+              },
+              {
+                "name": "Люксы Junior и Royal",
+                "detail": "Junior с видом на бассейн; Royal с частным бассейном. Уточните планировку и возможный подогрев частного бассейна."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Партнёрский путеводитель указывает песчаный пляж примерно в 400 м от курорта не на берегу. Бассейны для взрослых с сезонным подогревом зимой; уточните доступ и режим."
+              },
+              {
+                "name": "Оздоровление и общие удобства",
+                "detail": "Mividaspa, спортзал и спорт. Makadi Water World вне отеля; официальный путеводитель и Booking расходятся насчёт включённого входа. Уточните право, трансфер и доплаты."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание и напитки «всё включено»",
+                "detail": "Al Warda — основной буфет. Booking указывает питание и безалкогольные напитки в пакете; меню бара также предлагает коктейли и вино. Уточните алкоголь, марки и бары в тарифе; без предположений о национальности."
+              },
+              {
+                "name": "Специальные ужины и услуги",
+                "detail": "Путеводитель указывает один специальный ужин за проживание по предварительной записи; уточните право и наличие. Мини-бар, спа и некоторые занятия могут быть платными."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Только для взрослых",
+                "detail": "Официальный путеводитель указывает минимальный возраст 16 лет. Уточните возраст всех гостей до бронирования; курорт для взрослых."
+              },
+              {
+                "name": "Перед бронированием",
+                "detail": "Уточните заезд/выезд, удостоверение/карту, доступность, питание и напитки. По Booking животные не допускаются. Цена и наличие не гарантированы. Booking указывает заезд с 14:00, выезд до полудня; удостоверение личности с фото и кредитная карта."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Superior ve Deluxe odalar",
+                "detail": "Otel rehberi bahçe/havuz manzaralı Superior ve Deluxe kategorilerini listeliyor. Kategori ve yatağı teyit edin."
+              },
+              {
+                "name": "Junior ve Royal süitler",
+                "detail": "Junior havuz manzaralı; Royal süitte özel havuz vardır. Düzeni ve özel havuzun ısıtılmasını teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Partner rehberi kumlu plajın kıyıda olmayan tesise yaklaşık 400 m uzakta olduğunu bildiriyor. Yetişkin havuzları ve kışın sezonluk ısıtma; erişim ve çalışmayı teyit edin."
+              },
+              {
+                "name": "Sağlıklı yaşam ve ortak olanaklar",
+                "detail": "Mividaspa, fitness ve spor. Makadi Water World tesis dışında; resmi rehber ve Booking dahil giriş konusunda farklı bilgiler veriyor. Paket hakkını, transferi ve ücretleri teyit edin."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Her Şey Dahil yemek ve içecek",
+                "detail": "Al Warda ana büfedir. Booking Her Şey Dahil yemek ve alkolsüz içecekleri bildiriyor; otel bar rehberi kokteyl ve şarap da sunuyor. Tarifenize dahil alkol, marka ve barları teyit edin; milliyete dair varsayım yoktur."
+              },
+              {
+                "name": "Özel yemek ve hizmetler",
+                "detail": "Rehber konaklama başına ön rezervasyonlu bir özel akşam yemeği bildiriyor; hak ve müsaitliği teyit edin. Minibar, spa ve bazı aktiviteler ücretli olabilir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Sadece yetişkinler",
+                "detail": "Resmi rehber asgari 16 yaş bildiriyor. Rezervasyon öncesi her yolcunun yaşını teyit edin; sadece yetişkin tesisi."
+              },
+              {
+                "name": "Rezervasyondan önce",
+                "detail": "Giriş/çıkış, kimlik/kart, erişilebilirlik, yemek planı ve içecek koşullarını teyit edin. Booking evcil hayvan kabul edilmediğini bildirir. Fiyat/müsaitlik garanti edilmez. Booking giriş saatini 14.00, çıkışı öğlen olarak belirtir; fotoğraflı kimlik ve kredi kartı getirin."
               }
             ]
           }
@@ -12032,7 +12775,7 @@
           "https://www.kaisolhotels.com/accommodations",
           "https://www.kaisolhotels.com/dining"
         ],
-        "reviewed": "2026-12-12",
+        "reviewed": "2026-12-25",
         "heated": "winter",
         "policy": "adult16"
       },
@@ -12044,7 +12787,7 @@
           },
           {
             "name": "Superior Room",
-            "detail": "46 m²"
+            "detail": "46 m²; city or mountain view; the hotel advertises up to three guests."
           },
           {
             "name": "Deluxe Pool View",
@@ -12064,7 +12807,7 @@
           },
           {
             "name": "Jacuzzi / Romance / Signature Suites",
-            "detail": "90 m² · facilities vary by suite"
+            "detail": "90 m² · Jacuzzi Suite lists an outdoor Jacuzzi, Romance Suite lists indoor and outdoor Jacuzzis, and Signature Suite lists a private Jacuzzi and swim-up pool. Confirm the precise suite and configuration."
           },
           {
             "name": "Royal Suite",
@@ -12092,7 +12835,11 @@
           },
           {
             "name": "Speciality dining",
-            "detail": "Italian, Asian, Indian, Lebanese and seafood options. Seafood is charged separately; check other inclusions for your package."
+            "detail": "Sicilia (Italian), Cedar (Lebanese), Masala House (Indian), Matsu (Asian) and Reefs & Shells (seafood). The hotel lists Reefs & Shells as chargeable; check reservations and inclusions for the other venues."
+          },
+          {
+            "name": "Meal plan and eligibility",
+            "detail": "The hotel publishes an all-inclusive option in its honeymoon offer; that special rate is for Egyptians and foreign residents only, not a general occupancy or alcohol rule. Room service is excluded under those offer conditions. Confirm the meal plan, drinks, rate eligibility and extras for your own booking."
           }
         ],
         "tips": [
@@ -12103,6 +12850,10 @@
           {
             "name": "Hotel location",
             "detail": "Old Town, Sahl Hasheesh. The hotel lists 21 km to Hurghada Airport and 26 km to the city centre."
+          },
+          {
+            "name": "Arrival and departure",
+            "detail": "Hotel room policies list check-in from 14:00, check-out by 12:00, complimentary Wi-Fi and no pets."
           }
         ],
         "translations": {
@@ -12114,7 +12865,7 @@
               },
               {
                 "name": "غرفة سوبيريور",
-                "detail": "٤٦ م²"
+                "detail": "٤٦ م²؛ إطلالة على المدينة أو الجبال، ويذكر الفندق أنها تستوعب حتى ثلاثة نزلاء."
               },
               {
                 "name": "ديلوكس بإطلالة على المسبح",
@@ -12134,7 +12885,7 @@
               },
               {
                 "name": "أجنحة جاكوزي ورومانس وسيغنتشر",
-                "detail": "٩٠ م² · التجهيزات تختلف حسب الجناح"
+                "detail": "٩٠ م² · يذكر الفندق جاكوزي خارجي بجناح Jacuzzi، وجاكوزي داخلي وخارجي بجناح Romance، وجاكوزي خاص ومسبح بدخول مباشر بجناح Signature. تأكد من فئة الجناح وتجهيزاته."
               },
               {
                 "name": "الجناح الملكي",
@@ -12162,7 +12913,11 @@
               },
               {
                 "name": "المطاعم المتخصصة",
-                "detail": "خيارات إيطالية وآسيوية وهندية ولبنانية ومأكولات بحرية. المأكولات البحرية برسوم إضافية؛ راجع تفاصيل باقتك لباقي المطاعم."
+                "detail": "Sicilia (إيطالي)، Cedar (لبناني)، Masala House (هندي)، Matsu (آسيوي) وReefs & Shells (مأكولات بحرية). يذكر الفندق أن الأخير برسوم إضافية؛ تأكد من الحجز والمزايا المشمولة بباقي المطاعم."
+              },
+              {
+                "name": "نظام الإقامة وشروط الاستفادة",
+                "detail": "ينشر الفندق باقة شهر عسل شاملة كليًا بسعر خاص للمصريين والأجانب المقيمين فقط؛ هذا شرط لذلك العرض وليس قاعدة عامة للإقامة أو الكحول. خدمة الغرف غير مشمولة وفق شروط العرض. تأكد من باقة الوجبات والمشروبات وأهلية السعر والرسوم الإضافية لحجزك."
               }
             ],
             "tips": [
@@ -12173,6 +12928,10 @@
               {
                 "name": "الموقع",
                 "detail": "البلدة القديمة، سهل حشيش. حسب الفندق: ٢١ كم من مطار الغردقة و٢٦ كم من وسط المدينة."
+              },
+              {
+                "name": "الوصول والمغادرة",
+                "detail": "تذكر شروط الغرف تسجيل الدخول من 14:00 والمغادرة حتى 12:00 والواي فاي المجاني وعدم السماح بالحيوانات الأليفة."
               }
             ]
           },
@@ -12184,7 +12943,7 @@
               },
               {
                 "name": "Superior-Zimmer",
-                "detail": "46 m²"
+                "detail": "46 m²; Stadt- oder Bergblick; laut Hotel für bis zu drei Gäste."
               },
               {
                 "name": "Deluxe-Zimmer mit Poolblick",
@@ -12204,7 +12963,7 @@
               },
               {
                 "name": "Jacuzzi-, Romance- und Signature-Suiten",
-                "detail": "90 m² · Ausstattung je nach Suite"
+                "detail": "90 m² · Jacuzzi Suite mit Außenwhirlpool, Romance Suite mit Innen- und Außenwhirlpools, Signature Suite mit privatem Whirlpool und Swim-up-Pool. Genaue Suite und Ausstattung bestätigen."
               },
               {
                 "name": "Royal Suite",
@@ -12232,7 +12991,11 @@
               },
               {
                 "name": "Spezialitätenrestaurants",
-                "detail": "Italienische, asiatische, indische und libanesische Küche sowie Meeresfrüchte. Meeresfrüchte kosten extra; weitere Leistungen hängen vom Paket ab."
+                "detail": "Sicilia (italienisch), Cedar (libanesisch), Masala House (indisch), Matsu (asiatisch) und Reefs & Shells (Meeresfrüchte). Reefs & Shells ist laut Hotel kostenpflichtig; Reservierung und enthaltene Leistungen der übrigen Restaurants prüfen."
+              },
+              {
+                "name": "Verpflegung und Tarifbedingungen",
+                "detail": "Das Hotel veröffentlicht ein All-Inclusive-Flitterwochenangebot, dessen Sondertarif nur für Ägypter und ausländische Einwohner gilt; daraus folgt keine allgemeine Belegungs- oder Alkoholregel. Zimmerservice ist gemäß diesen Angebotsbedingungen nicht enthalten. Verpflegung, Getränke, Tarifberechtigung und Extras für die eigene Buchung bestätigen."
               }
             ],
             "tips": [
@@ -12243,6 +13006,10 @@
               {
                 "name": "Lage",
                 "detail": "Altstadt von Sahl Hasheesh. Laut Hotel 21 km zum Flughafen Hurghada und 26 km zum Stadtzentrum."
+              },
+              {
+                "name": "An- und Abreise",
+                "detail": "Die Zimmerbedingungen nennen Check-in ab 14:00, Check-out bis 12:00, kostenfreies WLAN und keine Haustiere."
               }
             ]
           },
@@ -12254,7 +13021,7 @@
               },
               {
                 "name": "Pokój superior",
-                "detail": "46 m²"
+                "detail": "46 m²; widok na miasto lub góry; według hotelu do trzech gości."
               },
               {
                 "name": "Deluxe z widokiem na basen",
@@ -12274,7 +13041,7 @@
               },
               {
                 "name": "Apartamenty Jacuzzi, Romance i Signature",
-                "detail": "90 m² · wyposażenie zależy od apartamentu"
+                "detail": "90 m² · Jacuzzi Suite ma jacuzzi na zewnątrz, Romance Suite jacuzzi wewnątrz i na zewnątrz, Signature Suite prywatne jacuzzi i basen swim-up według hotelu. Potwierdź kategorię i wyposażenie."
               },
               {
                 "name": "Apartament królewski",
@@ -12302,7 +13069,11 @@
               },
               {
                 "name": "Restauracje tematyczne",
-                "detail": "Kuchnia włoska, azjatycka, indyjska, libańska i owoce morza. Owoce morza są dodatkowo płatne; pozostałe świadczenia zależą od pakietu."
+                "detail": "Sicilia (włoska), Cedar (libańska), Masala House (indyjska), Matsu (azjatycka) oraz Reefs & Shells (owoce morza). Według hotelu Reefs & Shells jest dodatkowo płatna; sprawdź rezerwacje i świadczenia w pozostałych restauracjach."
+              },
+              {
+                "name": "Wyżywienie i warunki taryfy",
+                "detail": "Hotel publikuje ofertę dla nowożeńców all inclusive, której specjalna taryfa dotyczy wyłącznie Egipcjan i cudzoziemców będących rezydentami; nie jest to ogólna zasada pobytu ani alkoholu. Room service nie wchodzi w tę ofertę. Potwierdź wyżywienie, napoje, uprawnienia i dopłaty dla swojej rezerwacji."
               }
             ],
             "tips": [
@@ -12313,6 +13084,10 @@
               {
                 "name": "Lokalizacja",
                 "detail": "Stare Miasto w Sahl Hasheesh. Według hotelu 21 km do lotniska i 26 km do centrum Hurghady."
+              },
+              {
+                "name": "Przyjazd i wyjazd",
+                "detail": "Zasady pokoi wskazują zameldowanie od 14:00, wymeldowanie do 12:00, bezpłatne Wi-Fi i zakaz zwierząt."
               }
             ]
           },
@@ -12324,7 +13099,7 @@
               },
               {
                 "name": "Pokoj Superior",
-                "detail": "46 m²"
+                "detail": "46 m²; výhled na město nebo hory; podle hotelu až pro tři hosty."
               },
               {
                 "name": "Deluxe s výhledem na bazén",
@@ -12344,7 +13119,7 @@
               },
               {
                 "name": "Apartmá Jacuzzi, Romance a Signature",
-                "detail": "90 m² · vybavení se liší podle apartmá"
+                "detail": "90 m² · Apartmá Jacuzzi uvádí venkovní vířivku, Romance vnitřní i venkovní vířivku a Signature soukromou vířivku a swim-up bazén. Ověřte přesný typ a vybavení."
               },
               {
                 "name": "Královské apartmá",
@@ -12372,7 +13147,11 @@
               },
               {
                 "name": "Specializované restaurace",
-                "detail": "Italská, asijská, indická a libanonská kuchyně i mořské plody. Mořské plody jsou za příplatek; ostatní služby závisí na balíčku."
+                "detail": "Sicilia (italská), Cedar (libanonská), Masala House (indická), Matsu (asijská) a Reefs & Shells (mořské plody). Hotel uvádí Reefs & Shells jako placenou; ověřte rezervace a zahrnuté služby ostatních restaurací."
+              },
+              {
+                "name": "Stravování a podmínky tarifu",
+                "detail": "Hotel zveřejňuje nabídku all inclusive pro novomanžele, jejíž zvláštní tarif platí pouze pro Egypťany a zahraniční rezidenty; nejde o obecné pravidlo pobytu ani alkoholu. Pokojová služba v této nabídce není zahrnuta. Ověřte stravování, nápoje, podmínky a příplatky své rezervace."
               }
             ],
             "tips": [
@@ -12383,6 +13162,10 @@
               {
                 "name": "Poloha",
                 "detail": "Stará část Sahl Hasheesh. Hotel uvádí 21 km na letiště a 26 km do centra Hurghady."
+              },
+              {
+                "name": "Příjezd a odjezd",
+                "detail": "Podmínky pokojů uvádějí příjezd od 14:00, odjezd do 12:00, bezplatnou Wi-Fi a zákaz domácích zvířat."
               }
             ]
           },
@@ -12394,7 +13177,7 @@
               },
               {
                 "name": "Chambre supérieure",
-                "detail": "46 m²"
+                "detail": "46 m² ; vue ville ou montagne ; jusqu’à trois personnes selon l’hôtel."
               },
               {
                 "name": "Deluxe vue piscine",
@@ -12414,7 +13197,7 @@
               },
               {
                 "name": "Suites Jacuzzi, Romance et Signature",
-                "detail": "90 m² · équipements selon la suite"
+                "detail": "90 m² · La suite Jacuzzi dispose d’un jacuzzi extérieur, Romance de jacuzzis intérieur et extérieur et Signature d’un jacuzzi privé et d’une piscine swim-up selon l’hôtel. Confirmer la suite et sa configuration."
               },
               {
                 "name": "Suite Royale",
@@ -12442,7 +13225,11 @@
               },
               {
                 "name": "Restaurants de spécialités",
-                "detail": "Cuisine italienne, asiatique, indienne, libanaise et fruits de mer. Les fruits de mer sont en supplément ; vérifiez les autres prestations de votre formule."
+                "detail": "Sicilia (italien), Cedar (libanais), Masala House (indien), Matsu (asiatique) et Reefs & Shells (fruits de mer). L’hôtel indique que Reefs & Shells est payant ; vérifier réservations et prestations des autres restaurants."
+              },
+              {
+                "name": "Formule et conditions tarifaires",
+                "detail": "L’hôtel publie une offre lune de miel tout compris dont le tarif spécial est réservé aux Égyptiens et aux résidents étrangers ; ce n’est pas une règle générale de séjour ou de service d’alcool. Le service en chambre est exclu de cette offre. Confirmer la formule, les boissons, l’éligibilité et les suppléments de votre réservation."
               }
             ],
             "tips": [
@@ -12453,6 +13240,10 @@
               {
                 "name": "Localisation",
                 "detail": "Vieille ville de Sahl Hasheesh. Selon l’hôtel, 21 km jusqu’à l’aéroport et 26 km jusqu’au centre de Hurghada."
+              },
+              {
+                "name": "Arrivée et départ",
+                "detail": "Les conditions des chambres indiquent arrivée dès 14 h, départ avant 12 h, Wi-Fi gratuit et interdiction des animaux."
               }
             ]
           },
@@ -12464,7 +13255,7 @@
               },
               {
                 "name": "Habitación superior",
-                "detail": "46 m²"
+                "detail": "46 m²; vistas a la ciudad o montaña; hasta tres huéspedes según el hotel."
               },
               {
                 "name": "Deluxe con vistas a la piscina",
@@ -12484,7 +13275,7 @@
               },
               {
                 "name": "Suites Jacuzzi, Romance y Signature",
-                "detail": "90 m² · equipamiento según la suite"
+                "detail": "90 m² · La Suite Jacuzzi indica jacuzzi exterior, Romance jacuzzi interior y exterior, y Signature jacuzzi privado y piscina swim-up. Confirma la suite y su configuración."
               },
               {
                 "name": "Suite Real",
@@ -12512,7 +13303,11 @@
               },
               {
                 "name": "Restaurantes de especialidades",
-                "detail": "Cocina italiana, asiática, india y libanesa, y mariscos. Los mariscos tienen coste adicional; consulta el resto de las inclusiones de tu paquete."
+                "detail": "Sicilia (italiano), Cedar (libanés), Masala House (indio), Matsu (asiático) y Reefs & Shells (mariscos). El hotel indica que Reefs & Shells tiene coste adicional; confirma reservas e inclusiones de los demás restaurantes."
+              },
+              {
+                "name": "Régimen y condiciones del precio",
+                "detail": "El hotel publica una oferta de luna de miel todo incluido cuyo precio especial es solo para egipcios y residentes extranjeros, no una regla general de ocupación ni de alcohol. El servicio de habitaciones se excluye de esa oferta. Confirma régimen, bebidas, elegibilidad y suplementos para tu reserva."
               }
             ],
             "tips": [
@@ -12523,6 +13318,10 @@
               {
                 "name": "Ubicación",
                 "detail": "Casco antiguo de Sahl Hasheesh. Según el hotel, a 21 km del aeropuerto y a 26 km del centro de Hurghada."
+              },
+              {
+                "name": "Llegada y salida",
+                "detail": "Las políticas de las habitaciones indican entrada desde las 14:00, salida hasta las 12:00, wifi gratuito y no admiten mascotas."
               }
             ]
           },
@@ -12534,7 +13333,7 @@
               },
               {
                 "name": "Camera Superior",
-                "detail": "46 m²"
+                "detail": "46 m²; vista città o montagna; fino a tre ospiti secondo l’hotel."
               },
               {
                 "name": "Deluxe vista piscina",
@@ -12554,7 +13353,7 @@
               },
               {
                 "name": "Suite Jacuzzi, Romance e Signature",
-                "detail": "90 m² · dotazioni variabili secondo la suite"
+                "detail": "90 m² · La suite Jacuzzi indica jacuzzi esterna, Romance jacuzzi interna ed esterna e Signature jacuzzi privata e piscina swim-up. Confermare suite e configurazione."
               },
               {
                 "name": "Suite Reale",
@@ -12582,7 +13381,11 @@
               },
               {
                 "name": "Ristoranti di specialità",
-                "detail": "Cucina italiana, asiatica, indiana, libanese e di mare. Il pesce e i frutti di mare sono a pagamento; controlla le altre inclusioni del pacchetto."
+                "detail": "Sicilia (italiano), Cedar (libanese), Masala House (indiano), Matsu (asiatico) e Reefs & Shells (pesce e frutti di mare). L’hotel indica Reefs & Shells a pagamento; verificare prenotazioni e inclusioni negli altri ristoranti."
+              },
+              {
+                "name": "Trattamento e requisiti tariffari",
+                "detail": "L’hotel pubblica un’offerta luna di miele all inclusive con tariffa speciale riservata a egiziani e residenti stranieri, non una regola generale di soggiorno o di consumo di alcol. Il servizio in camera è escluso da tale offerta. Confermare trattamento, bevande, requisiti e supplementi della propria prenotazione."
               }
             ],
             "tips": [
@@ -12593,6 +13396,10 @@
               {
                 "name": "Posizione",
                 "detail": "Città vecchia di Sahl Hasheesh. Secondo l’hotel: 21 km dall’aeroporto e 26 km dal centro di Hurghada."
+              },
+              {
+                "name": "Arrivo e partenza",
+                "detail": "Le condizioni delle camere indicano check-in dalle 14:00, check-out entro le 12:00, Wi-Fi gratuito e animali non ammessi."
               }
             ]
           },
@@ -12604,7 +13411,7 @@
               },
               {
                 "name": "Номер Superior",
-                "detail": "46 m²"
+                "detail": "46 м²; вид на город или горы; по данным отеля до трёх гостей."
               },
               {
                 "name": "Deluxe с видом на бассейн",
@@ -12624,7 +13431,7 @@
               },
               {
                 "name": "Люксы Jacuzzi, Romance и Signature",
-                "detail": "90 m² · оснащение зависит от люкса"
+                "detail": "90 м² · В Jacuzzi Suite указан джакузи на открытом воздухе, в Romance Suite — внутри и снаружи, в Signature Suite — личный джакузи и бассейн swim-up. Уточните категорию и оснащение."
               },
               {
                 "name": "Королевский люкс",
@@ -12652,7 +13459,11 @@
               },
               {
                 "name": "Тематические рестораны",
-                "detail": "Итальянская, азиатская, индийская, ливанская кухни и морепродукты. Морепродукты оплачиваются отдельно; другие услуги зависят от пакета."
+                "detail": "Sicilia (итальянская кухня), Cedar (ливанская), Masala House (индийская), Matsu (азиатская) и Reefs & Shells (морепродукты). Отель указывает Reefs & Shells как платный; уточняйте бронирование и включённые услуги остальных ресторанов."
+              },
+              {
+                "name": "Питание и условия тарифа",
+                "detail": "Отель публикует предложение для молодожёнов «всё включено», специальный тариф которого действует только для египтян и иностранных резидентов; это не общее правило проживания или обслуживания алкоголем. Обслуживание номеров в это предложение не входит. Уточняйте питание, напитки, право на тариф и доплаты по своему бронированию."
               }
             ],
             "tips": [
@@ -12663,6 +13474,10 @@
               {
                 "name": "Расположение",
                 "detail": "Старая часть Сахль-Хашиша. По данным отеля, 21 км до аэропорта и 26 км до центра Хургады."
+              },
+              {
+                "name": "Заезд и выезд",
+                "detail": "В правилах номеров указаны заезд с 14:00, выезд до 12:00, бесплатный Wi-Fi и запрет на размещение с животными."
               }
             ]
           },
@@ -12674,7 +13489,7 @@
               },
               {
                 "name": "Superior oda",
-                "detail": "46 m²"
+                "detail": "46 m²; şehir veya dağ manzarası; otele göre en fazla üç misafir."
               },
               {
                 "name": "Havuz manzaralı Deluxe",
@@ -12694,7 +13509,7 @@
               },
               {
                 "name": "Jacuzzi, Romance ve Signature süitler",
-                "detail": "90 m² · donanım süite göre değişir"
+                "detail": "90 m² · Jacuzzi Suite dış mekân jakuzisi, Romance Suite iç ve dış jakuzi, Signature Suite özel jakuzi ve swim-up havuzu ile listeleniyor. Süit kategorisini ve donanımını teyit edin."
               },
               {
                 "name": "Royal süit",
@@ -12722,7 +13537,11 @@
               },
               {
                 "name": "Özel mutfak restoranları",
-                "detail": "İtalyan, Asya, Hint ve Lübnan mutfakları ile deniz ürünleri. Deniz ürünleri ücretlidir; diğer dahil hizmetler için paketinize bakın."
+                "detail": "Sicilia (İtalyan), Cedar (Lübnan), Masala House (Hint), Matsu (Asya) ve Reefs & Shells (deniz ürünleri). Otel Reefs & Shells restoranını ücretli olarak listeliyor; diğer restoranların rezervasyon ve kapsam koşullarını doğrulayın."
+              },
+              {
+                "name": "Yemek planı ve tarife şartları",
+                "detail": "Otel, yalnızca Mısırlılar ve yabancı yerleşik kişiler için geçerli özel tarifeli her şey dahil balayı teklifi yayımlıyor; bu genel bir konaklama veya alkol kuralı değildir. Bu teklifin koşullarına göre oda servisi dahil değildir. Kendi rezervasyonunuzun yemek planını, içecekleri, tarife uygunluğunu ve ek ücretleri teyit edin."
               }
             ],
             "tips": [
@@ -12733,6 +13552,10 @@
               {
                 "name": "Konum",
                 "detail": "Sahl Hasheesh eski şehir bölgesi. Otelin bilgisine göre havaalanına 21 km, Hurgada merkezine 26 km."
+              },
+              {
+                "name": "Giriş ve çıkış",
+                "detail": "Oda koşullarına göre giriş 14:00’ten itibaren, çıkış 12:00’ye kadar; ücretsiz Wi-Fi ve evcil hayvan yasağı vardır."
               }
             ]
           }
