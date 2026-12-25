@@ -333,6 +333,18 @@ cs:["Odeslat","Nový chat","✦ Zeptejte se Atlantis","Cena Orange Bay?","Hotel 
 ru:["Отправить","Новый чат","✦ Спросить Atlantis","Цена Orange Bay?","Отель Prima Life: подробности","Круиз по Нилу?","Общий ИИ требует подключения и проверки; может быть недоступен."],
 tr:["Gönder","Yeni sohbet","✦ Atlantis'e sorun","Orange Bay fiyatı?","Prima Life oteli: ayrıntılar","Nil gezisi?","Genel yapay zekâ bağlantı ve doğrulama gerektirir; kullanılamayabilir."]
 };
+const localPrivacy={
+en:"The travel guide has no daily question limit and uses only published site information. Optional general AI uses Supabase, Groq and Cloudflare verification, has separate usage limits, and may make mistakes. Do not share sensitive data.",
+ar:"دليل السفر مجاني ومن غير حد يومي لعدد الأسئلة. الذكاء الاصطناعي العام اختياري، ويستخدم Supabase وGroq والتحقق من Cloudflare؛ له حدود استخدام منفصلة وقد يخطئ. لا تشارك بيانات حساسة.",
+de:"Der Reiseführer hat kein tägliches Fragenlimit und nutzt veröffentlichte Website-Informationen. Optionale allgemeine KI nutzt Supabase, Groq und Cloudflare, hat separate Limits und kann Fehler machen. Keine sensiblen Daten teilen.",
+fr:"Le guide de voyage n’a pas de limite quotidienne de questions. L’IA générale optionnelle utilise Supabase, Groq et Cloudflare, avec ses propres limites et des erreurs possibles. Ne partagez pas de données sensibles.",
+es:"La guía de viaje no tiene límite diario de preguntas. La IA general opcional usa Supabase, Groq y Cloudflare, tiene límites independientes y puede equivocarse. No compartas datos sensibles.",
+it:"La guida di viaggio non ha limiti giornalieri di domande. L’IA generale opzionale usa Supabase, Groq e Cloudflare, ha limiti separati e può sbagliare. Non condividere dati sensibili.",
+pl:"Przewodnik nie ma dziennego limitu pytań. Opcjonalna ogólna AI korzysta z Supabase, Groq i Cloudflare, ma osobne limity i może się mylić. Nie podawaj danych wrażliwych.",
+cs:"Průvodce nemá denní limit dotazů. Volitelná obecná AI používá Supabase, Groq a Cloudflare, má vlastní limity a může se mýlit. Nesdílejte citlivá data.",
+ru:"У путеводителя нет суточного лимита вопросов. Дополнительный общий ИИ использует Supabase, Groq и Cloudflare, имеет отдельные ограничения и может ошибаться. Не передавайте конфиденциальные данные.",
+tr:"Seyahat rehberinde günlük soru sınırı yoktur. İsteğe bağlı genel yapay zekâ Supabase, Groq ve Cloudflare kullanır; ayrı kullanım sınırları vardır ve hata yapabilir. Hassas veri paylaşmayın."
+};
 const t=texts[lang]||texts.en, root=lang==="en"?"/":"/"+(texts[lang]?lang:"en")+"/";
 const norm=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ё/g,"е").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const matches=(q,k)=>(" "+q+" ").includes(" "+norm(k)+" ");
@@ -417,9 +429,11 @@ function init(){
  if(!panel||!form||!input||!send||!log||!clear||!status||form.dataset.localGuide)return;
  form.dataset.localGuide="1";let busy=false,cloudOnce=false,last=null;
  const header=document.querySelector("#atl-ai-title"), intro=panel.querySelector('[data-ai="intro"]');
+ const privacy=panel.querySelector('[data-ai="privacy"]');
  const labels=localUI[lang]||localUI.en;
- function formatUI(){if(header)header.textContent=t[0];if(intro)intro.textContent=t[1];send.textContent=labels[0];clear.textContent=labels[1];const flo=document.querySelector("#atl-ai-float");if(flo)flo.textContent=labels[2];input.placeholder=t[12];input.setAttribute("aria-label",t[12]);panel.querySelectorAll("[data-question]").forEach((el,i)=>{el.textContent=labels[i+3]||el.textContent});}
- formatUI();
+ function label(el,value){if(!el)return;el.removeAttribute("data-ai");el.textContent=value;}
+ function formatUI(){label(header,t[0]);label(intro,t[1]);label(privacy,localPrivacy[lang]||localPrivacy.en);label(send,labels[0]);label(clear,labels[1]);label(document.querySelector("#atl-ai-float"),labels[2]);input.placeholder=t[12];input.setAttribute("aria-label",t[12]);panel.querySelectorAll("[data-question]").forEach((el,i)=>label(el,labels[i+3]||el.textContent));}
+ formatUI();new MutationObserver(formatUI).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
  const cloud=document.createElement("button");cloud.type="button";cloud.textContent=t[3];cloud.style.cssText="margin-block:6px;min-height:38px;font-size:12px";form.insertAdjacentElement("afterend",cloud);
  const note=document.createElement("small");note.textContent=labels[6];note.style.cssText="display:block;margin:5px 0;line-height:1.4";cloud.insertAdjacentElement("afterend",note);
  function add(message,isUser=false){const box=document.createElement("div");box.className="ai-msg"+(isUser?" ai-user":"");box.dir="auto";box.style.whiteSpace="pre-line";box.textContent=message.text;if(message.links?.length){const nav=document.createElement("div");nav.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;white-space:normal";
