@@ -303,3 +303,171 @@ html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions > a:not(.at
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setupServices,{once:true});else setupServices();
 })();
+/* Atlantis site guide: on-device search of current public Atlantis pages.
+   No API key, request to LLM, personal-data collection or CAPTCHA bypass.
+   The existing protected general-AI mode remains available separately. */
+;(() => {
+"use strict";
+const lang=(document.documentElement.lang||"en").split("-")[0];
+const texts={
+en:["Ask Atlantis · travel guide","Answers from the Atlantis website, without sending your message to an AI provider. Prices and bookings are subject to confirmation.","Source","General AI (optional, limited)","Searching published information…","I couldn't find a reliable answer on our site yet. Ask us directly; we won't guess.","For a hotel quote, please tell us your dates, adults and children's ages. Availability and final prices must be confirmed.","See the full travel services","Ask Atlantis on WhatsApp","Tour details","Published starting prices only. Please confirm availability, inclusions and any extras before booking.","Hotel information from our published profile; please confirm your exact stay and offer.","Please type your question first.","Our travel guide is here to help. Ask about a trip, a hotel's name, airport transfer, diving, prices, or a cruise.","No confirmed cruise prices or availability yet. We can help prepare a personalised Nile cruise enquiry.","Tell us your preferred date, hotel, number of adults and children's ages, and which experience interests you."],
+ar:["اسأل أتلانتس · دليل السفر","أجيبك من المعلومات المنشورة على موقع أتلانتس، دون إرسال سؤالك لخدمة ذكاء اصطناعي خارجية. الأسعار والحجوزات تحتاج تأكيد.","المصدر","الذكاء الاصطناعي العام (اختياري ومحدود)","بدور في معلومات الموقع…","ملقتش إجابة مؤكدة في الموقع للسؤال ده. اسألنا مباشرة، مش هخمن لك معلومات.","لسعر الفندق، ابعت الوصول والمغادرة وعدد الكبار وأعمار الأطفال. السعر النهائي والتوفر لازم يتأكدوا.","شوف كل خدمات أتلانتس","اسأل أتلانتس على واتساب","تفاصيل الرحلة","دي أسعار استرشادية منشورة. لازم نأكد التوافر والمشمول وأي رسوم إضافية قبل الحجز.","دي تفاصيل الفندق المنشورة عندنا؛ أكد الباقة وتفاصيل إقامتك قبل الحجز.","اكتب سؤالك الأول.","أهلاً! اسألني عن رحلة، اسم فندق، الانتقالات، الغوص، الأسعار أو النايل كروز.","أسعار وتوفر النايل كروز لسه محتاجين تأكيد. نقدر نجهز لك استفسار ببرنامج مناسب.","قول لنا التاريخ والفندق وعدد الكبار وأعمار الأطفال والخدمة اللي حابب تحجزها."],
+de:["Atlantis fragen · Reiseführer","Antworten direkt von unserer Website, ohne die Frage an einen KI-Dienst zu senden. Preise und Buchungen werden bestätigt.","Quelle","Allgemeine KI (optional, begrenzt)","Website-Informationen suchen…","Dazu finde ich keine verlässliche Antwort auf unserer Website. Frag unser Team direkt; wir raten nicht.","Für ein Hotelangebot brauchen wir An-/Abreise, Erwachsene und Alter der Kinder. Preis und Verfügbarkeit bestätigen lassen.","Alle Reiseangebote","Atlantis per WhatsApp fragen","Ausflugsdetails","Veröffentlichte Richtpreise. Verfügbarkeit, Leistungen und Extras vor Buchung bestätigen lassen.","Angaben aus unserem Hotelprofil; bitte das konkrete Angebot bestätigen lassen.","Bitte zuerst eine Frage eingeben.","Hallo! Frag nach Ausflügen, Hotels, Transfer, Tauchen, Preisen oder Nilkreuzfahrten.","Preise und Verfügbarkeit von Nilkreuzfahrten müssen bestätigt werden. Wir helfen gern mit einer individuellen Anfrage.","Bitte Datum, Hotel, Anzahl der Erwachsenen, Kinderalter und gewünschte Leistung nennen."],
+fr:["Demandez à Atlantis · guide de voyage","Réponses issues de notre site, sans transmettre votre question à un service d’IA. Prix et réservations à confirmer.","Source","IA générale (optionnelle, limitée)","Recherche sur le site…","Je ne trouve pas de réponse fiable sur notre site. Contactez notre équipe : nous ne devinons pas.","Pour un devis hôtel, indiquez les dates, adultes et âges des enfants. Prix et disponibilité à confirmer.","Tous les services","Demander sur WhatsApp","Détails de l’excursion","Tarifs indicatifs publiés. Faites confirmer disponibilité, prestations et suppléments.","Informations de notre fiche hôtel ; confirmez votre séjour et offre.","Saisissez votre question.","Bonjour ! Posez une question sur nos excursions, hôtels, transferts, plongée, prix ou croisières.","Prix et disponibilité des croisières à confirmer. Nous pouvons préparer une demande personnalisée.","Indiquez la date, l’hôtel, les adultes, l’âge des enfants et l’activité souhaitée."],
+es:["Pregunta a Atlantis · guía de viaje","Respuestas de nuestra web, sin enviar tu consulta a un servicio de IA. Precios y reservas sujetos a confirmación.","Fuente","IA general (opcional, limitada)","Buscando información publicada…","No encuentro una respuesta fiable en nuestra web. Contacta con el equipo; no inventamos datos.","Para un presupuesto de hotel, indica fechas, adultos y edades de los niños. Precio y disponibilidad por confirmar.","Todos los servicios","Preguntar por WhatsApp","Detalles de la excursión","Precios orientativos publicados. Confirma disponibilidad, servicios y extras antes de reservar.","Información de nuestra ficha del hotel; confirma la estancia y oferta exactas.","Escribe tu pregunta.","¡Hola! Pregunta por excursiones, hoteles, traslados, buceo, precios o cruceros.","Precios y disponibilidad de cruceros por confirmar. Podemos preparar una consulta personalizada.","Indica fecha, hotel, adultos, edades de los niños y servicio deseado."],
+it:["Chiedi ad Atlantis · guida di viaggio","Risposte dal nostro sito, senza inviare la domanda a un servizio IA. Prezzi e prenotazioni da confermare.","Fonte","IA generale (opzionale, limitata)","Ricerca delle informazioni…","Non trovo una risposta affidabile sul sito. Contatta il nostro team; non inventiamo dati.","Per un preventivo hotel, indica date, adulti ed età dei bambini. Prezzo e disponibilità da confermare.","Tutti i servizi","Chiedi su WhatsApp","Dettagli dell’escursione","Prezzi indicativi pubblicati. Conferma disponibilità, inclusioni ed extra prima di prenotare.","Informazioni dalla scheda hotel; conferma soggiorno e offerta.","Scrivi prima la domanda.","Ciao! Chiedi di escursioni, hotel, trasferimenti, immersioni, prezzi o crociere.","Prezzi e disponibilità delle crociere da confermare. Possiamo preparare una richiesta personalizzata.","Indica data, hotel, adulti, età dei bambini e servizio desiderato."],
+pl:["Zapytaj Atlantis · przewodnik","Odpowiedzi z naszej strony, bez wysyłania pytania do usługi AI. Ceny i rezerwacje wymagają potwierdzenia.","Źródło","Ogólna AI (opcjonalna, ograniczona)","Szukam na stronie…","Nie znajduję pewnej odpowiedzi na stronie. Zapytaj zespół; nie zgadujemy.","Aby wycenić hotel, podaj daty, dorosłych i wiek dzieci. Cenę i dostępność trzeba potwierdzić.","Wszystkie usługi","Zapytaj na WhatsAppie","Szczegóły wycieczki","Opublikowane ceny orientacyjne. Potwierdź dostępność, zakres i dodatkowe opłaty.","Informacje z profilu hotelu; potwierdź konkretny pobyt i ofertę.","Najpierw wpisz pytanie.","Cześć! Zapytaj o wycieczki, hotele, transfer, nurkowanie, ceny lub rejsy.","Ceny i dostępność rejsów wymagają potwierdzenia. Możemy przygotować indywidualne zapytanie.","Podaj datę, hotel, dorosłych, wiek dzieci i usługę."],
+cs:["Zeptejte se Atlantis · průvodce","Odpovědi z našeho webu bez odeslání dotazu AI službě. Ceny a rezervace je třeba potvrdit.","Zdroj","Obecná AI (volitelná, omezená)","Hledám na webu…","Na webu nenacházím spolehlivou odpověď. Zeptejte se týmu; údaje nehádáme.","Pro nabídku hotelu uveďte termín, dospělé a věk dětí. Cenu a dostupnost potvrdíme.","Všechny služby","Dotaz na WhatsAppu","Podrobnosti výletu","Zveřejněné orientační ceny. Potvrďte dostupnost, služby a příplatky.","Informace z profilu hotelu; potvrďte konkrétní pobyt a nabídku.","Nejdříve napište dotaz.","Dobrý den! Zeptejte se na výlety, hotely, transfery, potápění, ceny nebo plavby.","Ceny a dostupnost plaveb je třeba potvrdit. Připravíme individuální poptávku.","Uveďte datum, hotel, dospělé, věk dětí a službu."],
+ru:["Спросите Atlantis · путеводитель","Ответы с нашего сайта без отправки вопроса сервису ИИ. Цены и бронирования требуют подтверждения.","Источник","Общий ИИ (опция, ограничено)","Ищу информацию на сайте…","На сайте не нашёл надёжного ответа. Напишите нашей команде; мы не будем угадывать.","Для расчёта отеля сообщите даты, число взрослых и возраст детей. Цена и наличие подтверждаются.","Все услуги","Спросить в WhatsApp","Детали экскурсии","Опубликованные ориентировочные цены. Уточните наличие, услуги и доплаты.","Информация из нашей карточки отеля; подтвердите конкретное предложение.","Сначала напишите вопрос.","Здравствуйте! Спросите об экскурсиях, отелях, трансфере, дайвинге, ценах или круизах.","Цены и наличие круизов требуют подтверждения. Поможем составить индивидуальный запрос.","Укажите дату, отель, взрослых, возраст детей и желаемую услугу."],
+tr:["Atlantis'e sorun · seyahat rehberi","Sorunuzu bir yapay zekâ servisine göndermeden sitemizden yanıt veririz. Fiyat ve rezervasyon onaylanmalıdır.","Kaynak","Genel yapay zekâ (isteğe bağlı, sınırlı)","Sitede bilgi aranıyor…","Sitemizde güvenilir bir yanıt bulamadım. Ekibimize sorun; tahminde bulunmayız.","Otel teklifi için tarihler, yetişkin sayısı ve çocuk yaşlarını yazın. Fiyat ve müsaitlik onaylanmalıdır.","Tüm hizmetler","WhatsApp'tan Atlantis'e sorun","Tur ayrıntıları","Yayımlanan tahmini fiyatlar. Müsaitlik, dahil olanlar ve ek ücretleri onaylayın.","Otel profilimizdeki bilgiler; konaklama ve teklifinizi doğrulayın.","Önce sorunuzu yazın.","Merhaba! Turlar, oteller, transfer, dalış, fiyatlar veya gemi turları hakkında sorun.","Nehir turu fiyatı ve müsaitliği onaylanmalıdır. Kişisel talep hazırlayabiliriz.","Tarih, otel, yetişkinler, çocuk yaşları ve istediğiniz hizmeti yazın."]
+};
+const localUI={
+en:["Send","New chat","✦ Ask Atlantis","Orange Bay price?","Tell me about Prima Life hotel","Nile cruise options?","General AI requires a connection and verification; it may be unavailable."],
+ar:["إرسال","محادثة جديدة","✦ اسأل أتلانتس","سعر رحلة أورانج باي؟","تفاصيل فندق بريما لايف","خيارات النايل كروز؟","الذكاء الاصطناعي العام يحتاج اتصالًا وتحققًا وقد لا يكون متاحًا."],
+de:["Senden","Neuer Chat","✦ Atlantis fragen","Was kostet Orange Bay?","Hotel Prima Life: Details","Nilkreuzfahrt?","Allgemeine KI benötigt Verbindung und Prüfung und ist eventuell nicht verfügbar."],
+fr:["Envoyer","Nouvelle discussion","✦ Demander à Atlantis","Prix d’Orange Bay ?","Hôtel Prima Life : détails","Croisière sur le Nil ?","L’IA générale nécessite une connexion et une vérification ; elle peut être indisponible."],
+es:["Enviar","Nuevo chat","✦ Pregunta a Atlantis","¿Precio de Orange Bay?","Hotel Prima Life: detalles","¿Crucero por el Nilo?","La IA general requiere conexión y verificación; puede no estar disponible."],
+it:["Invia","Nuova chat","✦ Chiedi ad Atlantis","Prezzo di Orange Bay?","Hotel Prima Life: dettagli","Crociera sul Nilo?","L’IA generale richiede connessione e verifica; potrebbe non essere disponibile."],
+pl:["Wyślij","Nowy czat","✦ Zapytaj Atlantis","Cena Orange Bay?","Hotel Prima Life: szczegóły","Rejs po Nilu?","Ogólna AI wymaga połączenia i weryfikacji; może być niedostępna."],
+cs:["Odeslat","Nový chat","✦ Zeptejte se Atlantis","Cena Orange Bay?","Hotel Prima Life: podrobnosti","Plavba po Nilu?","Obecná AI vyžaduje připojení a ověření; nemusí být dostupná."],
+ru:["Отправить","Новый чат","✦ Спросить Atlantis","Цена Orange Bay?","Отель Prima Life: подробности","Круиз по Нилу?","Общий ИИ требует подключения и проверки; может быть недоступен."],
+tr:["Gönder","Yeni sohbet","✦ Atlantis'e sorun","Orange Bay fiyatı?","Prima Life oteli: ayrıntılar","Nil gezisi?","Genel yapay zekâ bağlantı ve doğrulama gerektirir; kullanılamayabilir."]
+};
+const t=texts[lang]||texts.en, root=lang==="en"?"/":"/"+(texts[lang]?lang:"en")+"/";
+const norm=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ё/g,"е").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const matches=(q,k)=>(" "+q+" ").includes(" "+norm(k)+" ");
+const any=(q,s)=>s.split("|").some(x=>matches(q,x));
+const text=e=>String(e?.textContent||"").replace(/\s+/g," ").trim();
+const clean=s=>String(s||"").replace(/\s+/g," ").trim().slice(0,620);
+const alias={
+"orange-bay":"اورانج باي|اورنج باي|اورانج|اورنج|оранж бей|оранж бэй",
+"mahmya-island":"محمية|جزيرة محمية|mahmiya|махмья","abu-dabbab-bay":"ابو دباب|ابو دبابه|абу дабаб","hula-hula-island":"هولا هولا|هوله هوله|хула хула","eden-island":"ايدن|ايدين|جزيرة ايدن","paradise-island":"بارادايس|باراديس|парадайз","magawish-island":"مجاويش|магавиш",
+"cairo-day-trip":"القاهره|رحله القاهره|каир|kairo|le caire|el cairo|il cairo|kair|kahire",
+"luxor-day-trip":"الاقصر|رحله الاقصر|луксор|luxor|louxor|luksor|luksor",
+"abu-simbel":"ابو سمبل|абу симбел","aswan-trip":"اسوان|асуан|aswan|assuan|assouan|aswan","alexandria-city-tour":"اسكندريه|الاسكندريه|александрия",
+"quad-bike-safari":"كواد بايك|دراجات رباعيه|بيتش باجي|quad bike|quad safari|quadfahren","jeep-desert-safari":"جيب سفاري|jeep safari","bedouin-village-experience":"قريه بدويه|البدو",
+"dolphin-watching-boat-trip":"الدلافين|دولفين هاوس|دولفين|dolphin house|delfine|дельфины","hurghada-city-tour":"سيتي تور|جوله الغردقه|جوله المدينه|stadtfuhrung hurghada",
+"airport-and-private-transfers":"ترانسفير|انتقال من المطار|المطار للفندق|airport transfer|flughafentransfer|traslado aeropuerto|transfert aeroport|transfer lotnisko|трансфер аэропорт|havalimani transferi",
+"private-boat---yacht-trips":"سبيد بوت|مركب خاص|يخت خاص|speedboat|private boat|privatboot|bateau prive|barco privado|частная лодка",
+"semi-submarine-and-glass-bottom-boat":"سب مارين|غواصه|سي سكوب|seascope|glass bottom boat|u boot",
+"parasailing":"باراشوت|باراسيلنج|парасейлинг","kitesurfing":"كايت سيرف|kite surfing","spider-buggy-safari":"اسبايدر باجي|باجي خاص",
+"advanced-open-water":"ادفانس اوبن ووتر|advanced open water|aowd|aowc","open-water":"اوبن ووتر|open water course|open water diver","discover-scuba":"ديسكفر سكوبا|discover scuba","intro-diving":"غطسه تجريبيه|غوص للمبتدئين|intro dive|schnuppertauchen|bautismo de buceo","daily-diving":"غوص يومي|غطسات يوميه|غوص للمعتمدين|daily diving|certified diving|tagestauchen","wreck-trips":"غوص حطام|سالم اكسبريس|سالم اكسبرس|ثيستلجورم|ابو نحاس|wreck diving|salem express|thistlegorm|abu nuhas","reef-snorkeling":"سنوركلينج الشعاب|reef snorkeling|riff schnorcheln",
+"marsaalam-shark-diving":"غوص القرش مرسي علم|shark diving marsa alam","giza-pyramids":"الاهرامات|اهرامات الجيزه|giza pyramids|pyramiden von gizeh","cairo-museums":"متاحف القاهره|المتحف المصري|cairo museums"
+};
+const hotelsAlias={"prima-life-makadi":"بريما لايف|بريما لايف مكادي|prima life","stella-beach-makadi":"ستيلا بيتش|ستلا بيتش|stella beach","stella-gardens-makadi":"ستيلا جاردنز|ستلا جاردن|ستيلا جاردن|stella gardens","shams-prestige-abu-soma":"شمس بريستيج|شمس برستيج|shams prestige","sea-star-beau-rivage":"سي ستار|سي ستار بو ريفاج|sea star","jaz-aquaviva":"جاز اكوا فيفا|جاز اكوافيفا|jaz aqua viva|aquaviva","jaz-makadi-star-spa":"جاز مكادي ستار","hurghada-long-beach":"لونج بيتش|long beach","ali-baba-palace":"علي بابا بالاس|على بابا بالاس|ali baba palace","aladdin-beach-resort":"علاء الدين|الادين","jasmine-palace-hurghada":"ياسمين بالاس|جاسمين بالاس|jasmine palace","kaisol-romance":"كاي سول|كايسول رومانس|kaisol romance","minamark-resort":"مينامارك|مينا مارك|minamark","new-geisum-resort":"جيسوم|جيسم|نيو جيسوم|new geisum"};
+const travelWords="رحلات|رحله|خدمات|تقدموا|بتقدموا|tour|trips|excursions|ausfluge|excursiones|escursioni|wycieczki|vylety|экскурсии|turlar";
+const hotelWords="فندق|الفندق|فنادق|الفنادق|اوتيل|اوتيلات|منتجع|hotel|hotels|resort|hoteles|hotels|hotele|hotely|отель|отели|otel|oteller";
+const priceWords="سعر|السعر|والسعر|اسعار|الاسعار|كام|تكلفه|price|prices|cost|preis|preise|prix|precio|precios|prezzo|cena|ceny|цена|стоимость|fiyat";
+const cruiseWords="نايل كروز|نيل كروز|كروز|رحله نيليه|nile cruise|cruise|nilkreuzfahrt|croisiere|crucero|crociera|rejs|plavba|круиз|nil gezisi";
+const bookWords="احجز|حجز|احجزوا|booking|book|buchen|reservar|reservation|prenotare|rezerwacja|rezervace|бронировать|rezervasyon";
+const diningWords="اكل|الاكل|مطاعم|المطاعم|مطعم|بار|مشروبات|كحول|انكلوسيف|all inclusive|alcohol|dining|restaurant|meal|verpflegung|restaurante|restauracja|питание";
+const roomWords="غرفه|الغرفه|غرف|الغرف|اوضه|room|rooms|zimmer|chambre|habitacion|camera|pokoj|pokoj|номер|oda";
+const facilityWords="شاطئ|مسبح|حمام سباحه|بيسين|اكوا بارك|مرافق|beach|pool|aquapark|facilities|strand|schwimmbad|plage|piscine|playa|piscina|basen|пляж|бассейн|havuz";
+const cache=new Map();
+async function fetchDoc(path,type="html"){
+ if(!/^\/(?:[a-z]{2}\/)?(?:all-tours\.html|tours\/[a-z0-9-]+\.html|data\/atlantis-hotels\.json)$/.test(path))throw Error("path");
+ if(cache.has(path))return cache.get(path);
+ const work=(async()=>{const c=new AbortController(),timer=setTimeout(()=>c.abort(),9000);try{const response=await fetch(path,{signal:c.signal,credentials:"same-origin",cache:"no-cache"});if(!response.ok)throw Error("unavailable");if(type==="json")return await response.json();return new DOMParser().parseFromString(await response.text(),"text/html");}finally{clearTimeout(timer)}})();
+ cache.set(path,work);try{return await work}catch(e){cache.delete(path);throw e}
+}
+function best(q,entries,aliases){
+ const found=[];
+ for(const item of entries){const id=item.id,names=[item.title,id.replace(/-/g," "),...(aliases[id]||"").split("|")].filter(Boolean);
+ let score=0;for(const name of names){const n=norm(name);if(n.length>=4&&matches(q,n))score=Math.max(score,n.length+(n.includes(" ")?8:0));}
+ if(score)found.push({item,score});
+ }found.sort((a,b)=>b.score-a.score);
+ if(found.length&&(!found[1]||found[0].score>found[1].score))return found[0].item;
+ return null
+}
+const target=(label,url)=>({label,url}), wa=()=>target(t[8],"https://wa.me/201557745501"), booking=()=>target(t[15],root+"booking.html");
+function sections(section){const output=[];let current=null;for(const e of section?.children||[]){if(/^H[2-4]$/.test(e.tagName)){current={name:text(e),body:[]};output.push(current)}else if(current){const v=clean(text(e));if(v)current.body.push(v)}}return output}
+async function tourAnswer(entry,q){
+ const page=await fetchDoc(entry.path), title=text(page.querySelector("h1"))||entry.title;
+ const price=page.querySelector(".at-program[data-atl-pricing]"),program=[...page.querySelectorAll(".at-program")].find(e=>!e.hasAttribute("data-atl-pricing")&&e.querySelector(".at-steps"))||page.querySelector(".tour-summary-box");
+ const parts=[title];
+ if(price){const p=sections(price);for(const x of p.slice(0,1)){parts.push(x.name+": "+x.body.join("\n").slice(0,950))}}
+ else{const published=text(page.querySelector(".at-book .at-price"));if(published)parts.push(published)}
+ if(program){const s=sections(program);for(const x of s.slice(0,3)){if(x.body.length)parts.push(x.name+": "+x.body.join("\n").slice(0,620))}}
+ parts.push(t[10]);return {text:parts.join("\n\n"),links:[target(t[2]+" · "+title,entry.path),wa()],subject:entry};
+}
+async function hotelAnswer(item,q){
+ const prof=item.profile||{}, translated=prof.translations?.[lang], localized=translated||((lang==="en")?prof:null), parts=[item.name];
+ if(item.district)parts.push(item.district);
+ if(any(q,priceWords))parts.push(t[6]);
+ if(localized){const selected=any(q,diningWords)?["dining"]:any(q,roomWords)?["rooms"]:any(q,facilityWords)?["facilities"]:["facilities","rooms","dining"];
+ for(const key of selected){for(const row of (localized[key]||[]).slice(0,selected.length===1?3:1)){if(row.name&&row.detail)parts.push(clean(row.name)+": "+clean(row.detail))}}
+ }else parts.push(t[5]);
+ parts.push(t[11]);return {text:parts.join("\n\n"),links:[target(t[2]+" · "+item.name,root+"hotels/"+item.id+".html"),wa()],subject:{hotel:item.id}};
+}
+function intent(q){
+ const cards=[
+ ["تعلم|كلمات مصريه|مصري|arabic words|egyptian arabic|arabisch|mots arabes|frases arabe|арабские слова", "features/pocket-guide.html"],
+ ["محفظه|ميزانيه|budget|wallet|reisekasse|presupuesto|budzet|бюджет","features/travel-wallet.html"],
+ ["اسعار الغردقه|دليل الاسعار|تكلفه المعيشه|hurghada prices|price guide|preise hurghada|prix hurghada|ceny hurghady|цены хургада","hurghada-price-guide.html"],
+ ["طقس|رياح|حاله البحر|weather|wetter|meteo|tiempo|pogoda|погода|hava durumu","features/hurghada-live.html"],
+ ["شريحه|esim|sim card|sim karte|carte sim|sim карта","guides/egypt-sim-esim-phone-registration.html"],
+ ["صمم اجازتك|برنامج اجازتي|plan my holiday|tailor made|reise planen|planear vacaciones|planification voyage","booking.html"]
+ ];
+ for(const [keywords,path] of cards)if(any(q,keywords))return {text:t[2]+": "+keywords.split("|").find(x=>matches(q,x)),links:[target(t[7],root+path),wa()]};
+ if(any(q,cruiseWords))return {text:t[14],links:[booking(),target(t[2],root+"all-tours.html?category=culture#experiences"),wa()]};
+ return null
+}
+function init(){
+ const panel=document.querySelector("#atl-ai"),form=document.querySelector("#atl-ai-form"),input=document.querySelector("#atl-ai-input"),send=document.querySelector("#atl-ai-send"),log=document.querySelector("#atl-ai-log"),status=document.querySelector("#atl-ai-status"),clear=document.querySelector("#atl-ai-clear");
+ if(!panel||!form||!input||!send||!log||!clear||!status||form.dataset.localGuide)return;
+ form.dataset.localGuide="1";let busy=false,cloudOnce=false,last=null;
+ const header=document.querySelector("#atl-ai-title"), intro=panel.querySelector('[data-ai="intro"]');
+ const labels=localUI[lang]||localUI.en;
+ function formatUI(){if(header)header.textContent=t[0];if(intro)intro.textContent=t[1];send.textContent=labels[0];clear.textContent=labels[1];const flo=document.querySelector("#atl-ai-float");if(flo)flo.textContent=labels[2];input.placeholder=t[12];input.setAttribute("aria-label",t[12]);panel.querySelectorAll("[data-question]").forEach((el,i)=>{el.textContent=labels[i+3]||el.textContent});}
+ formatUI();
+ const cloud=document.createElement("button");cloud.type="button";cloud.textContent=t[3];cloud.style.cssText="margin-block:6px;min-height:38px;font-size:12px";form.insertAdjacentElement("afterend",cloud);
+ const note=document.createElement("small");note.textContent=labels[6];note.style.cssText="display:block;margin:5px 0;line-height:1.4";cloud.insertAdjacentElement("afterend",note);
+ function add(message,isUser=false){const box=document.createElement("div");box.className="ai-msg"+(isUser?" ai-user":"");box.dir="auto";box.style.whiteSpace="pre-line";box.textContent=message.text;if(message.links?.length){const nav=document.createElement("div");nav.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;white-space:normal";
+ for(const link of message.links){const a=document.createElement("a");a.href=link.url;a.textContent=link.label;a.style.cssText="border:1px solid #79d5db;color:#cbedf0;background:#102b38;border-radius:7px;padding:7px 9px;font-size:12px;text-decoration:none";nav.append(a)}box.append(nav)}
+ log.append(box);log.scrollTop=log.scrollHeight;
+ }
+ const fallback=()=>({text:t[5],links:[target(t[7],root+"index.html#atl-home-services"),wa()]});
+ async function answer(question){
+  const q=norm(question);if(!q)return fallback();
+  const special=intent(q);if(special)return special;
+  const hotelLikely=any(q,hotelWords)||Object.values(hotelsAlias).some(v=>any(q,v));
+  let tours=[],hotels=[];
+  const quick=best(q,Object.keys(alias).map(id=>({id,title:id.replace(/-/g," "),path:root+"tours/"+id+".html"})),alias);
+  if(quick){try{return await tourAnswer(quick,q)}catch{/* use current catalog if a route changed */}}
+  if(!hotelLikely||Object.values(alias).some(v=>any(q,v))){const catalog=await fetchDoc(root+"all-tours.html");tours=[...catalog.querySelectorAll(".tour-card")].map(x=>({id:x.id.replace(/^tour-/,""),title:text(x.querySelector("h3")),summary:text(x.querySelector(".card-body p")),path:x.querySelector("a.tour-image")?.getAttribute("href")})).filter(x=>x.path&&x.path.startsWith(root+"tours/")&&x.title);}
+  const trip=best(q,tours,alias);if(trip)return tourAnswer(trip,q);
+ const island=any(q,"جزيره|جزر|island|islands|insel|inseln|isla|islas|ile|iles|isola|isole|wyspa|wyspy|ostrov|ostrovy|остров|острова|ada|adalar");
+ const diving=any(q,"غوص|غطس|diving|tauchen|plongee|buceo|immersioni|nurkowanie|potapeni|дайвинг|dalis");
+ const snorkel=any(q,"سنوركل|سنوركلينج|snorkeling|snorkelling|schnorcheln|snorkel|snorkelet|шнорклинг|snorkel");
+ if(island||diving||snorkel){
+ const ids=island?["orange-bay","hula-hula-island","paradise-island"]:diving?["intro-diving","daily-diving","open-water"]:["reef-snorkeling","abu-dabbab-bay"];
+ const picks=ids.map(id=>tours.find(row=>row.id===id)).filter(Boolean);
+ if(picks.length){const details=await Promise.all(picks.map(async r=>{try{const doc=await fetchDoc(r.path);return r.title+" · "+text(doc.querySelector(".at-book .at-price")||doc.querySelector("[data-atl-pricing] li"))+"\n"+r.summary}catch{return r.title+"\n"+r.summary}}));
+ return {text:details.join("\n\n")+"\n\n"+t[10],links:[...picks.map(r=>target(r.title,r.path)),wa()]}}
+ }
+
+  if(hotelLikely||(!any(q,travelWords+"|"+priceWords+"|"+bookWords)&&q.split(" ").length>=2)){
+    const payload=await fetchDoc("/data/atlantis-hotels.json","json");hotels=(payload.hotels||[]).filter(x=>x.id&&x.name).map(x=>({...x,title:x.name}));
+    const h=best(q,hotels,hotelsAlias);if(h)return hotelAnswer(h,q)
+  }
+  if(!hotelLikely&&last?.path&&(any(q,priceWords)||any(q,"مشمول|المشمول|شامل|وشامل|includes|incluye|inklusive|inclus|w cenie|включено"))&&q.length<65)return tourAnswer(last,q);
+  if(!hotelLikely&&last?.hotel&&(any(q,priceWords+"|"+diningWords+"|"+roomWords+"|"+facilityWords))&&q.length<75){if(!hotels.length){const payload=await fetchDoc("/data/atlantis-hotels.json","json");hotels=payload.hotels||[];}const h=hotels.find(x=>x.id===last.hotel);if(h)return hotelAnswer(h,q)}
+  if(hotelLikely)return {text:t[6],links:[target(t[2],root+"hotels/index.html"),wa()]};
+  if(any(q,bookWords))return {text:t[15],links:[booking(),wa()]};
+  if(any(q,travelWords+"|"+priceWords+"|island|جزيره|جزر|isla|insel|ostrov|остров"))return {text:t[13],links:[target(t[7],root+"all-tours.html"),target(t[2],root+"price-list.html"),wa()]};
+  return fallback();
+ }
+ cloud.addEventListener("click",()=>{if(busy||input.disabled)return;if(!input.value.trim()){status.textContent=t[12];input.focus();return}cloudOnce=true;form.requestSubmit(send)});
+ clear.addEventListener("click",()=>{if(!busy){last=null;setTimeout(()=>{formatUI();log.replaceChildren();add({text:t[13]})},0)}});
+ form.addEventListener("submit",async e=>{
+ if(cloudOnce){cloudOnce=false;return}
+ e.preventDefault();e.stopImmediatePropagation();
+ const message=input.value.trim();if(!message||busy||input.disabled||message.length>2000)return;
+ busy=true;send.disabled=true;clear.disabled=true;input.disabled=true;cloud.disabled=true;status.textContent=t[4];add({text:message},true);
+ try{const result=await answer(message);last=result.subject||null;add(result)}catch{add(fallback())}
+ finally{status.textContent="";input.value="";input.disabled=false;send.disabled=false;clear.disabled=false;cloud.disabled=false;busy=false;input.focus({preventScroll:true})}
+ },true);
+ log.replaceChildren();add({text:t[13]});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
