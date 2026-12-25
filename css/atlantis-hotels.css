@@ -148,3 +148,17 @@ html[data-atl-home-appearance="day"] .ht .ht-fields :is(input,select){
 html[data-atl-home-appearance="day"] .ht :focus-visible{outline-color:var(--atl-focus)}
 html[data-atl-home-appearance="day"] .ht .ht-profile-has-photo :is(h1,p){color:#fff8ea}
 html[data-atl-home-appearance="day"] .ht .ht-profile-has-photo .ht-kicker{color:#f7d79b}
+
+/* Photo-first gallery and discreet references. The full image is visible without text overlays. */
+#hotel-explorer a[href^="https://"]:not([href^="https://wa.me/201557745501"]):not([href^="https://atlantistoursegypt.com/"]):not([href^="https://www.booking.com/"]):not([href^="https://commons.wikimedia.org/"]):not([href^="https://creativecommons.org/"]){display:none}
+#hotel-explorer a[href^="https://www.booking.com/"]:not(.ht-source-link){display:none}
+.ht-profile .ht-hotel-gallery{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.35rem,1vw,.7rem)}
+.ht-profile .ht-hotel-gallery .ht-hotel-photo{margin:0;border-radius:.7rem;overflow:hidden;background:rgba(127,127,127,.08)}
+.ht-profile .ht-hotel-gallery .ht-photo-open img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:.7rem}
+.ht-profile .ht-hotel-gallery .ht-photo-open:hover{filter:brightness(1.05)}
+.ht-profile .ht-photo-credits,.ht-source-note{font-size:.76rem;line-height:1.55;margin:.8rem 0 0;color:inherit;opacity:.8;overflow-wrap:anywhere}
+.ht-source-note summary{cursor:pointer;width:fit-content;text-decoration:underline;text-underline-offset:.15em}
+.ht-source-note p{margin:.25rem 0;color:inherit}
+.ht-source-link,.ht-credit-legal{font-size:inherit;font-weight:400;text-decoration:underline;text-underline-offset:.12em}
+@media(max-width:740px){.ht-profile .ht-hotel-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}}
+@media(max-width:340px){.ht-profile .ht-hotel-gallery{gap:.3rem}}
