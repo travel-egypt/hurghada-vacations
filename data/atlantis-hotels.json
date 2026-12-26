@@ -10486,7 +10486,11 @@
         "family",
         "beach",
         "waterpark",
-        "diving"
+        "diving",
+        "allinclusive",
+        "pool",
+        "kidsclub",
+        "sport"
       ],
       "rooms": 1001,
       "airport": 17,
@@ -10498,12 +10502,14 @@
         "heated": "winter",
         "policy": "family",
         "sources": [
+          "https://partner.jazhotels.com/Images/uploads/gallery/downloads/JazAquamarineResort/JAZ%20Aquamarine%20Factsheet_23042026.pdf",
+          "https://www.jazhotels.com/hoteldetail/25/overview",
+          "https://www.jazhotels.com/hoteldetail/25/rooms",
+          "https://www.jazhotels.com/hoteldetail/25-egypt-hurghada-jaz-aquamarine/dining",
           "https://www.jazhotels.com/hoteldetail/25-egypt-hurghada-jaz-aquamarine/activites",
-          "https://partner.jazhotels.com/Images/uploads/gallery/Downloads/JazAquamarineResort/JAZ%20Aquamarine%20Factsheet.pdf",
-          "https://www.jazhotels.com/destinations/hurghada",
           "https://www.booking.com/hotel/eg/iberotel-aquamarine.html"
         ],
-        "reviewed": "2026-12-16"
+        "reviewed": "2026-12-26"
       },
       "photos": [
         {
@@ -10520,84 +10526,420 @@
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe Family Pool View",
-            "detail": "A double bed and two sofa beds are listed. Some inventory on this page is explicitly labelled JAZ Bluemarine; check the exact property in the room title."
+            "name": "Superior rooms",
+            "detail": "The April 2026 hotel sheet records 35 m² rooms for up to two adults and one child, with garden, pool or sea outlooks."
           },
           {
-            "name": "Room views",
-            "detail": "The resort describes a selection of rooms with pool or sea views."
+            "name": "Family rooms and suites",
+            "detail": "45 m² Deluxe Family and 50 m² shared-pool swim-up categories accommodate up to 2 adults + 2 children or 3 adults + 1 child. Junior, Executive and Royal Suites are 75, 85 and 100 m² respectively, for two adults according to the sheet."
           }
         ],
         "facilities": [
           {
-            "name": "Beach and diving",
-            "detail": "Private beach with shallow water and a diving club."
+            "name": "Beach and pools",
+            "detail": "The resort is on the southern Hurghada coast, with a private shallow beach, outdoor pools and family water slides. Published pool/slide totals differ between the property sheet and complex overview; check which areas are open to your booking."
           },
           {
-            "name": "Pools and water parks",
-            "detail": "The listing describes 20 pools and three aqua parks."
+            "name": "Children and sports",
+            "detail": "Kids club, children’s pool, tennis and gym are listed. Rules for slide height and age, seasonal pool heating and supervision vary; check before travel."
+          },
+          {
+            "name": "Wellness and sea activities",
+            "detail": "Spa treatments, indoor spa pool, diving, wind/kitesurfing and padel may be charged separately."
           }
         ],
         "dining": [
           {
-            "name": "Topaz and Four Corners",
-            "detail": "Both are among the on-site dining venues listed."
+            "name": "Buffet meals",
+            "detail": "Topaz and Four Corners offer buffet dining; the hotel describes a self-service approach to food and beverages."
           },
           {
-            "name": "Italian, Asian and Indian",
-            "detail": "Nino’s, Makai-Tukai and Amaya are listed for these cuisines."
-          },
-          {
-            "name": "Middle Eastern and seafood",
-            "detail": "Sofra and Corallo are listed, respectively."
+            "name": "Specialty dining and drinks",
+            "detail": "Italian, Asian, Indian, Middle Eastern and other restaurants are listed. The April 2026 sheet marks seafood, steakhouse and some Asian dishes as extra-charge; ask about local alcoholic and non-alcoholic drinks, dine-around and minibar for your specific package."
           }
         ],
         "tips": [
           {
-            "name": "Adult water slides",
-            "detail": "The hotel lists a minimum of over 120 cm and over 10 years old for children using the adult Aquamarine slides; different rules are shown for Bluemarine."
+            "name": "Before booking",
+            "detail": "The 5-star resort lists 1,001 rooms and suites. Aquamarine and Bluemarine are adjacent but distinct; confirm exact property, room occupancy, access to shared facilities, meal/drink terms and current charges. Availability and prices require confirmation."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "ديلوكس عائلية بإطلالة على المسبح",
-                "detail": "تذكر القائمة سريرًا مزدوجًا وسريرَي أريكة. بعض الغرف في الصفحة تحمل اسم جاز بلومارين؛ تأكد من اسم المنتجع في عنوان الغرفة."
+                "name": "غرف سوبيريور",
+                "detail": "يحدد فاكت شيت الفندق لأبريل ٢٠٢٦ مساحة ٣٥ م² لشخصين بالغين وطفل بحد أقصى، بإطلالات على الحديقة أو المسبح أو البحر."
               },
               {
-                "name": "إطلالات الغرف",
-                "detail": "يذكر وصف المنتجع وجود غرف بإطلالة على المسبح أو البحر."
+                "name": "الغرف العائلية والأجنحة",
+                "detail": "ديلوكس عائلية ٤٥ م² وغرف دخول لمسبح مشترك ٥٠ م²، بحد أقصى بالغين وطفلين أو ثلاثة بالغين وطفل. أجنحة جونيور وإكزكيوتيف ورويال بمساحات ٧٥ و٨٥ و١٠٠ م² لشخصين بالغين حسب الفاكت شيت."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والغوص",
-                "detail": "شاطئ خاص بمياه ضحلة ونادٍ للغوص."
+                "name": "الشاطئ والمسابح",
+                "detail": "المنتجع بجنوب الغردقة على شاطئ خاص ضحل، مع مسابح خارجية وزحاليق عائلية. تختلف الأعداد المنشورة للمسابح والزحاليق بين فاكت شيت الفندق ووصف المجمع؛ تأكد من المرافق المتاحة لحجزك."
               },
               {
-                "name": "المسابح والأكوا بارك",
-                "detail": "يذكر الوصف ٢٠ مسبحًا وثلاث مناطق ألعاب مائية."
+                "name": "الأطفال والرياضة",
+                "detail": "نادي أطفال ومسبح للصغار وتنس وجيم. تأكد من شروط السن والطول للزحاليق والتدفئة الموسمية والإشراف."
+              },
+              {
+                "name": "السبا والأنشطة البحرية",
+                "detail": "قد تُحتسب رسوم منفصلة لعلاجات السبا ومسبح السبا الداخلي والغوص وركوب الأمواج والكايت سيرف والبادل."
               }
             ],
             "dining": [
               {
-                "name": "توباز وفور كورنرز",
-                "detail": "كلاهما من المطاعم المدرجة داخل المنتجع."
+                "name": "وجبات البوفيه",
+                "detail": "مطعما توباز وفور كورنرز يقدمان البوفيه؛ يوضح الفندق أن الطعام والمشروبات بنظام الخدمة الذاتية."
               },
               {
-                "name": "إيطالي وآسيوي وهندي",
-                "detail": "تذكر القائمة نينوز وماكاي توكاي وأمايا لهذه المطابخ."
-              },
-              {
-                "name": "شرق أوسطي ومأكولات بحرية",
-                "detail": "تذكر القائمة سفرة وكورالو على التوالي."
+                "name": "المطاعم والمشروبات",
+                "detail": "توجد مطاعم إيطالية وآسيوية وهندية وشرق أوسطية وغيرها. يذكر فاكت شيت أبريل ٢٠٢٦ رسومًا إضافية للمأكولات البحرية والستيك وبعض الأطباق الآسيوية؛ تأكد من المشروبات الكحولية المحلية وغير الكحولية والمطاعم الخاصة والميني بار ضمن حجزك."
               }
             ],
             "tips": [
               {
-                "name": "الزحاليق المخصصة للكبار",
-                "detail": "يذكر الفندق أن الطفل يجب أن يكون أطول من ١٢٠ سم وأكبر من ١٠ سنوات لاستخدام زحاليق أكوامارين المخصصة للكبار؛ تختلف القواعد في بلومارين."
+                "name": "قبل الحجز",
+                "detail": "المنتجع ٥ نجوم ويضم ١٬٠٠١ غرفة وجناح. أكوامارين وبلومارين متجاوران لكنهما فندقان منفصلان؛ تأكد من الفندق والإشغال والمرافق المشتركة وشروط الطعام والمشروبات والرسوم. السعر والتوافر يحتاجان تأكيدًا."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Superior-Zimmer",
+                "detail": "Das Hotel-Datenblatt vom April 2026 nennt 35 m² für bis zu zwei Erwachsene und ein Kind, mit Garten-, Pool- oder Meerblick."
+              },
+              {
+                "name": "Familienzimmer und Suiten",
+                "detail": "Deluxe Family 45 m² und Swim-up mit Gemeinschaftspool 50 m² für 2 Erwachsene + 2 Kinder oder 3 Erwachsene + 1 Kind. Junior-, Executive- und Royal-Suiten mit 75, 85 bzw. 100 m² für zwei Erwachsene."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Privater flach abfallender Strand im Süden Hurghadas, Außenpools und Familienrutschen. Die veröffentlichten Pool- und Rutschenzahlen unterscheiden sich je nach Beschreibung; den Zugang zur gebuchten Anlage bestätigen lassen."
+              },
+              {
+                "name": "Kinder und Sport",
+                "detail": "Kinderclub, Kinderpool, Tennis und Fitnessraum. Alters- und Größenregeln, saisonale Beheizung und Betreuung vorab klären."
+              },
+              {
+                "name": "Wellness und Wassersport",
+                "detail": "Spa-Behandlungen, Spa-Innenpool, Tauchen, Wind- und Kitesurfen sowie Padel können extra kosten."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Buffet",
+                "detail": "Topaz und Four Corners bieten Buffets; Speisen und Getränke werden laut Hotel in Selbstbedienung angeboten."
+              },
+              {
+                "name": "Spezialitäten und Getränke",
+                "detail": "Italienische, asiatische, indische und orientalische Küche. Laut April-Datenblatt kosten Fischrestaurant, Steakhouse und einige asiatische Gerichte extra. Lokale alkoholische und alkoholfreie Getränke, Spezialitätenrestaurants und Minibar gemäß Tarif prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Das 5-Sterne-Resort nennt 1.001 Zimmer und Suiten. Aquamarine und Bluemarine sind benachbart, aber getrennte Hotels. Hotel, Belegung, gemeinsame Anlagen, Verpflegung und Zuschläge prüfen. Preise und Verfügbarkeit müssen bestätigt werden."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres Superior",
+                "detail": "La fiche d’avril 2026 indique 35 m² pour deux adultes et un enfant maximum, avec vue jardin, piscine ou mer."
+              },
+              {
+                "name": "Familles et suites",
+                "detail": "Deluxe Family 45 m² et swim-up avec piscine partagée 50 m² : 2 adultes + 2 enfants ou 3 adultes + 1 enfant. Suites Junior, Executive et Royal de 75, 85 et 100 m² pour deux adultes."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Plage privée peu profonde au sud de Hurghada, piscines extérieures et toboggans familiaux. Les chiffres publiés varient selon la présentation du complexe ; vérifiez les installations accessibles."
+              },
+              {
+                "name": "Enfants et sports",
+                "detail": "Club enfants, bassin enfant, tennis et salle de sport. Confirmez les limites d’âge et de taille, la chauffe saisonnière et la surveillance."
+              },
+              {
+                "name": "Bien-être et mer",
+                "detail": "Soins au spa, piscine intérieure du spa, plongée, planche à voile, kitesurf et padel peuvent être payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Buffets",
+                "detail": "Topaz et Four Corners proposent des buffets ; restauration et boissons en libre-service selon l’hôtel."
+              },
+              {
+                "name": "Spécialités et boissons",
+                "detail": "Restaurants italiens, asiatiques, indiens et orientaux. La fiche d’avril signale des suppléments pour fruits de mer, steakhouse et certains mets asiatiques. Vérifiez boissons locales alcoolisées ou non, restaurants et minibar compris dans votre tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Complexe 5 étoiles de 1 001 chambres et suites. Aquamarine et Bluemarine sont voisins mais distincts ; confirmer établissement, occupation, accès partagé, formule et suppléments. Tarifs et disponibilité à confirmer."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones Superior",
+                "detail": "La ficha de abril de 2026 indica 35 m² para un máximo de dos adultos y un niño, con vistas al jardín, piscina o mar."
+              },
+              {
+                "name": "Familiares y suites",
+                "detail": "Deluxe Family 45 m² y swim-up con piscina compartida 50 m²: 2 adultos + 2 niños o 3 adultos + 1 niño. Suites Junior, Executive y Royal de 75, 85 y 100 m² para dos adultos."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Playa privada de poca profundidad en el sur de Hurghada, piscinas exteriores y toboganes familiares. Las cifras publicadas varían según la descripción del complejo; confirme las instalaciones accesibles."
+              },
+              {
+                "name": "Niños y deporte",
+                "detail": "Club infantil, piscina infantil, tenis y gimnasio. Confirme límites de edad y altura, climatización estacional y supervisión."
+              },
+              {
+                "name": "Bienestar y mar",
+                "detail": "Tratamientos de spa, piscina interior del spa, buceo, windsurf, kitesurf y pádel pueden tener coste extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Buffet",
+                "detail": "Topaz y Four Corners ofrecen buffet; el hotel describe autoservicio de comidas y bebidas."
+              },
+              {
+                "name": "Especialidades y bebidas",
+                "detail": "Restaurantes italianos, asiáticos, indios y orientales. La ficha de abril indica suplementos para mariscos, steakhouse y ciertos platos asiáticos. Confirme bebidas locales alcohólicas y sin alcohol, restaurantes y minibar según su tarifa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Resort de 5 estrellas con 1.001 habitaciones y suites. Aquamarine y Bluemarine son vecinos pero distintos. Confirme hotel, ocupación, instalaciones compartidas, régimen y suplementos. Precio y disponibilidad deben confirmarse."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere Superior",
+                "detail": "La scheda di aprile 2026 indica 35 m² per massimo due adulti e un bambino, con vista giardino, piscina o mare."
+              },
+              {
+                "name": "Camere familiari e suite",
+                "detail": "Deluxe Family 45 m² e swim-up con piscina condivisa 50 m² per 2 adulti + 2 bambini o 3 adulti + 1 bambino. Suite Junior, Executive e Royal da 75, 85 e 100 m² per due adulti."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Spiaggia privata con acque basse a sud di Hurghada, piscine esterne e scivoli per famiglie. I numeri pubblicati variano secondo la descrizione del complesso; verificare quali aree sono accessibili."
+              },
+              {
+                "name": "Bambini e sport",
+                "detail": "Miniclub, piscina per bambini, tennis e palestra. Verificare età, altezza, riscaldamento stagionale e supervisione."
+              },
+              {
+                "name": "Benessere e mare",
+                "detail": "Trattamenti spa, piscina interna della spa, immersioni, windsurf, kitesurf e padel possono prevedere supplementi."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Buffet",
+                "detail": "Topaz e Four Corners offrono buffet; secondo l’hotel il servizio di cibi e bevande è self-service."
+              },
+              {
+                "name": "Specialità e bevande",
+                "detail": "Ristoranti italiani, asiatici, indiani e mediorientali. La scheda di aprile segnala supplementi per ristorante di pesce, steakhouse e alcuni piatti asiatici. Verificare bevande locali alcoliche e analcoliche, ristoranti e minibar inclusi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Resort 5 stelle con 1.001 camere e suite. Aquamarine e Bluemarine sono vicini ma distinti: confermare struttura, occupazione, accessi condivisi, formula e supplementi. Prezzi e disponibilità da confermare."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje Superior",
+                "detail": "Karta hotelu z kwietnia 2026 podaje 35 m² dla maksymalnie dwojga dorosłych i jednego dziecka, z widokiem na ogród, basen lub morze."
+              },
+              {
+                "name": "Pokoje rodzinne i apartamenty",
+                "detail": "Deluxe Family 45 m² i swim-up ze wspólnym basenem 50 m² dla 2 dorosłych + 2 dzieci lub 3 dorosłych + 1 dziecka. Apartamenty Junior, Executive i Royal 75, 85 i 100 m² dla dwojga dorosłych."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Prywatna płytka plaża na południu Hurghady, baseny zewnętrzne i rodzinne zjeżdżalnie. Podawane liczby różnią się w opisach kompleksu; potwierdź dostępne strefy."
+              },
+              {
+                "name": "Dzieci i sport",
+                "detail": "Klub dziecięcy, brodzik, tenis i siłownia. Sprawdź ograniczenia wzrostu i wieku, sezonowe podgrzewanie oraz nadzór."
+              },
+              {
+                "name": "Wellness i morze",
+                "detail": "Zabiegi spa, kryty basen spa, nurkowanie, windsurfing, kitesurfing i padel mogą kosztować dodatkowo."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki w formie bufetu",
+                "detail": "Topaz i Four Corners oferują bufety; hotel opisuje samoobsługę w zakresie posiłków i napojów."
+              },
+              {
+                "name": "Specjalności i napoje",
+                "detail": "Kuchnia włoska, azjatycka, indyjska i bliskowschodnia. Karta z kwietnia wskazuje dopłaty za restaurację rybną, steakhouse i niektóre dania azjatyckie. Sprawdź lokalne napoje alkoholowe i bezalkoholowe, restauracje oraz minibar w swojej taryfie."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "5-gwiazdkowy obiekt ma 1001 pokoi i apartamentów. Aquamarine i Bluemarine sąsiadują, lecz są odrębne. Potwierdź hotel, obłożenie, wspólne strefy, wyżywienie i dopłaty. Cena i dostępność wymagają potwierdzenia."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje Superior",
+                "detail": "Oficiální přehled z dubna 2026 uvádí 35 m² pro nejvýše dva dospělé a jedno dítě, s výhledem do zahrady, na bazén nebo moře."
+              },
+              {
+                "name": "Rodinné pokoje a apartmá",
+                "detail": "Deluxe Family 45 m² a swim-up se společným bazénem 50 m² pro 2 dospělé + 2 děti nebo 3 dospělé + 1 dítě. Apartmá Junior, Executive a Royal 75, 85 a 100 m² pro dva dospělé."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Soukromá mělká pláž na jihu Hurghady, venkovní bazény a rodinné skluzavky. Zveřejněné počty se liší podle popisu komplexu; ověřte dostupné zóny."
+              },
+              {
+                "name": "Děti a sport",
+                "detail": "Dětský klub, dětský bazén, tenis a posilovna. Ověřte věkové a výškové limity, sezónní vyhřívání a dohled."
+              },
+              {
+                "name": "Wellness a moře",
+                "detail": "Procedury spa, krytý bazén spa, potápění, windsurfing, kitesurfing a padel mohou být za příplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Bufet",
+                "detail": "Topaz a Four Corners nabízejí bufetové stravování; hotel uvádí samoobsluhu jídla a nápojů."
+              },
+              {
+                "name": "Speciality a nápoje",
+                "detail": "Italská, asijská, indická a blízkovýchodní kuchyně. Dubnový přehled uvádí příplatky za mořské plody, steakhouse a některé asijské pokrmy. Ověřte místní alkoholické a nealkoholické nápoje, restaurace a minibar v tarifu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Pětihvězdičkový resort má 1 001 pokojů a apartmá. Aquamarine a Bluemarine sousedí, ale jsou samostatné. Ověřte hotel, obsazenost, sdílená zařízení, stravu a příplatky. Cena a dostupnost vyžadují potvrzení."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера Superior",
+                "detail": "В справочнике от апреля 2026 года указано 35 м², не более двух взрослых и одного ребёнка, вид на сад, бассейн или море."
+              },
+              {
+                "name": "Семейные номера и люксы",
+                "detail": "Deluxe Family 45 м² и swim-up с общим бассейном 50 м²: 2 взрослых + 2 ребёнка или 3 взрослых + 1 ребёнок. Люксы Junior, Executive и Royal 75, 85 и 100 м² для двоих взрослых."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Частный мелководный пляж на юге Хургады, открытые бассейны и семейные горки. Опубликованные числа различаются в описаниях комплекса; уточните доступные зоны."
+              },
+              {
+                "name": "Дети и спорт",
+                "detail": "Детский клуб, детский бассейн, теннис и тренажёрный зал. Уточните возрастные ограничения, рост, сезонный подогрев и присмотр."
+              },
+              {
+                "name": "Спа и море",
+                "detail": "Спа-процедуры, крытый бассейн спа, дайвинг, виндсёрфинг, кайтсёрфинг и падел могут оплачиваться отдельно."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Шведский стол",
+                "detail": "Topaz и Four Corners предлагают питание в формате буфета; отель указывает самообслуживание в отношении еды и напитков."
+              },
+              {
+                "name": "Специальные рестораны и напитки",
+                "detail": "Итальянская, азиатская, индийская и ближневосточная кухня. Апрельская справка указывает доплату за морепродукты, стейкхаус и отдельные азиатские блюда. Уточните местные алкогольные и безалкогольные напитки, рестораны и мини-бар по тарифу."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Пятизвёздочный курорт с 1001 номером и люксом. Aquamarine и Bluemarine соседние, но отдельные отели. Уточните отель, размещение, совместные зоны, питание и доплаты. Цены и наличие требуют подтверждения."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Superior odalar",
+                "detail": "Nisan 2026 tarihli otel bilgi formunda 35 m², en fazla iki yetişkin ve bir çocuk, bahçe, havuz veya deniz manzarası belirtilir."
+              },
+              {
+                "name": "Aile odaları ve süitler",
+                "detail": "45 m² Deluxe Family ve ortak havuzlu 50 m² swim-up odalar: 2 yetişkin + 2 çocuk veya 3 yetişkin + 1 çocuk. Junior, Executive ve Royal süitler sırasıyla 75, 85 ve 100 m², iki yetişkin içindir."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Hurghada güneyinde sığ özel plaj, açık havuzlar ve aile kaydırakları. Yayımlanan sayılar kompleks tanımlarına göre değişir; hangi alanlara erişebileceğinizi doğrulayın."
+              },
+              {
+                "name": "Çocuklar ve spor",
+                "detail": "Çocuk kulübü, çocuk havuzu, tenis ve spor salonu. Yaş ve boy sınırları, mevsimsel ısıtma ve gözetim koşullarını kontrol edin."
+              },
+              {
+                "name": "Spa ve deniz",
+                "detail": "Spa bakımları, kapalı spa havuzu, dalış, rüzgâr sörfü, kitesurf ve padel ek ücretli olabilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Açık büfe",
+                "detail": "Topaz ve Four Corners açık büfe sunar; otel yiyecek ve içeceklerde self servis uygulandığını belirtir."
+              },
+              {
+                "name": "Özel restoranlar ve içecekler",
+                "detail": "İtalyan, Asya, Hint ve Orta Doğu mutfakları. Nisan formu deniz ürünleri, steakhouse ve bazı Asya yemekleri için ek ücret belirtir. Yerel alkollü ve alkolsüz içecekler, restoranlar ve minibarı tarifenize göre doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyondan önce",
+                "detail": "1.001 oda ve süit bulunan 5 yıldızlı tesis. Aquamarine ve Bluemarine komşu ancak ayrı otellerdir. Otel, kapasite, ortak alan erişimi, yemek planı ve ek ücretleri doğrulayın. Fiyat ve müsaitlik teyit gerektirir."
               }
             ]
           }
@@ -11087,91 +11429,457 @@
       "id": "jaz-bluemarine",
       "name": "JAZ Bluemarine",
       "area": "hurghada",
-      "district": "",
+      "district": "Southern Hurghada",
       "stars": 5,
       "features": [
         "family",
         "waterpark",
         "allinclusive",
-        "beach"
+        "beach",
+        "pool",
+        "kidsclub",
+        "sport",
+        "diving"
       ],
       "rooms": 300,
-      "airport": 0,
+      "airport": 17,
       "source": "https://www.jazhotels.com/hoteldetail/26-egypt-hurghada-jaz-bluemarine",
       "details": {
         "official": "https://www.jazhotels.com/hoteldetail/26-egypt-hurghada-jaz-bluemarine",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-26",
         "beach": "sandy-shallow",
         "meals": "all-inclusive",
         "policy": "family",
         "sources": [
-          "https://partner.jazhotels.com/Images/uploads/gallery/Downloads/new/070242Jaz%20Bluemarine%20Fact%20Sheet%202024.pdf",
           "https://partner.jazhotels.com/Images/uploads/gallery/Downloads/JazBluemarineResort/JAZ_Bluemarine_Factsheet_11052026.pdf",
+          "https://www.jazhotels.com/hoteldetail/26/rooms",
           "https://www.jazhotels.com/hoteldetail/26/dining",
+          "https://www.jazhotels.com/hoteldetail/26-egypt-hurghada-jaz-bluemarine/activities",
           "https://www.jazhotels.com/hoteldetail/25/rooms"
-        ]
+        ],
+        "heated": "winter"
       },
       "profile": {
-        "translations": {
-          "ar": {
-            "rooms": [
-              {
-                "name": "الغرف العائلية",
-                "detail": "المنتجع بيذكر ٣٠٠ غرفة عائلية. الموقع الرسمي بيعرض فئات سوبيريور فاميلي وديلوكس فاميلي."
-              }
-            ],
-            "facilities": [
-              {
-                "name": "الأكوا بارك ومسبح الأطفال",
-                "detail": "الفاكت شيت الرسمي بيذكر أكوا بارك ومسبح للأطفال."
-              }
-            ],
-            "dining": [
-              {
-                "name": "زيلا",
-                "detail": "المطعم الرئيسي بنظام البوفيه للفطار والغدا والعشا."
-              },
-              {
-                "name": "نجوم وآيلاند",
-                "detail": "نجوم بار اللوبي، وآيلاند بار المسبح."
-              }
-            ],
-            "tips": [
-              {
-                "name": "نظام الخدمة وموقع المنتجع",
-                "detail": "الفندق بيذكر خدمة ذاتية للأكل والمشروبات، ومرافق وفئات بلو مارين مدرجة بشكل منفصل عن أكوامارين."
-              }
-            ]
-          }
-        },
         "rooms": [
           {
-            "name": "Family rooms",
-            "detail": "The resort reports 300 family rooms. Its listing identifies Superior Family and Deluxe Family categories."
+            "name": "Family accommodation",
+            "detail": "The May 2026 fact sheet lists 300 family rooms. Balconies or terraces, private bathrooms and air conditioning are specified; confirm bedding and occupancy."
+          },
+          {
+            "name": "Room selection",
+            "detail": "Choose the category explicitly marked Bluemarine, not Aquamarine. Minibar, room service and laundry are listed as separately charged."
           }
         ],
         "facilities": [
           {
-            "name": "Water park and children’s pool",
-            "detail": "The hotel fact sheet lists an aqua park and children’s pool."
+            "name": "Beach and water park",
+            "detail": "The official sheet identifies a shallow private beach, three pools heated in winter and nine slides, plus a children’s pool. Confirm access and operating conditions for the chosen dates."
+          },
+          {
+            "name": "Children and activities",
+            "detail": "The activity guide places the kids club at sister hotel Aquamarine; the complex offers tennis and leisure facilities. Check age/height rules, supervision and shared-area access."
+          },
+          {
+            "name": "Wellness and water sports",
+            "detail": "Spa, indoor pool, diving, windsurfing, kitesurfing and padel are listed with additional charges."
           }
         ],
         "dining": [
           {
-            "name": "Zela’a",
-            "detail": "Main buffet restaurant serving breakfast, lunch and dinner."
+            "name": "Buffet and bars",
+            "detail": "Zela’a is the main buffet for three meals; Nogoum is the lobby bar and Island the pool bar. Food and beverage service is self-service."
           },
           {
-            "name": "Nogoum and Island",
-            "detail": "Nogoum is the lobby bar and Island is the pool bar."
+            "name": "Specialty meals and drinks",
+            "detail": "The May sheet marks the specialty restaurants at the complex as separately charged. Ask what local alcoholic/non-alcoholic drinks and any shared dining entitlement your exact rate covers."
           }
         ],
         "tips": [
           {
-            "name": "Self-service and shared complex",
-            "detail": "The operator describes self-service food and drinks and lists Bluemarine separately from Aquamarine’s room categories and facilities."
+            "name": "Before booking",
+            "detail": "The hotel lists five stars and 17 km from the airport. Confirm the property name, room capacity, aqua park rules, shared facilities, extra charges, meals and availability before confirming a reservation."
           }
-        ]
+        ],
+        "translations": {
+          "ar": {
+            "rooms": [
+              {
+                "name": "الإقامة العائلية",
+                "detail": "فاكت شيت مايو ٢٠٢٦ يذكر ٣٠٠ غرفة عائلية بشرفة أو تراس وحمام خاص وتكييف. تأكد من الأسرّة والإشغال."
+              },
+              {
+                "name": "اختيار الغرفة",
+                "detail": "اختر فئة مكتوب عليها بلومارين تحديدًا وليس أكوامارين. الميني بار وخدمة الغرف والغسيل برسوم منفصلة حسب الفاكت شيت."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "الشاطئ والأكوا بارك",
+                "detail": "يذكر المصدر الرسمي شاطئًا خاصًا ضحلًا وثلاثة مسابح مدفأة شتاءً وتسع زحاليق ومسبح أطفال. تأكد من حق الدخول والتشغيل في تواريخك."
+              },
+              {
+                "name": "الأطفال والأنشطة",
+                "detail": "يضع دليل الأنشطة نادي الأطفال في الفندق الشقيق أكوامارين؛ ويضم المجمع تنسًا ومرافق ترفيهية. تأكد من السن والطول والإشراف ودخول المرافق المشتركة."
+              },
+              {
+                "name": "السبا والرياضات المائية",
+                "detail": "السبا والمسبح الداخلي والغوص والويند سيرف والكايت سيرف والبادل مذكورة برسوم إضافية."
+              }
+            ],
+            "dining": [
+              {
+                "name": "البوفيه والبارات",
+                "detail": "زيلا هو مطعم البوفيه الرئيسي للوجبات الثلاث، نجوم بار اللوبي وآيلاند بار المسبح. الطعام والمشروبات بالخدمة الذاتية."
+              },
+              {
+                "name": "المطاعم والمشروبات",
+                "detail": "يذكر فاكت شيت مايو رسومًا إضافية للمطاعم المتخصصة بالمجمع. تأكد من المشروبات الكحولية المحلية وغير الكحولية وحقوق استخدام المطاعم المشتركة ضمن سعرك."
+              }
+            ],
+            "tips": [
+              {
+                "name": "قبل الحجز",
+                "detail": "الموقع الرسمي يذكر ٥ نجوم و١٧ كم من المطار. تأكد من اسم الفندق والإشغال وقواعد الأكوا بارك والمرافق المشتركة والرسوم والوجبات والتوافر قبل تأكيد الحجز."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Familienunterkunft",
+                "detail": "Das Datenblatt vom Mai 2026 nennt 300 Familienzimmer mit Balkon oder Terrasse, Bad und Klimaanlage. Betten und Belegung bestätigen lassen."
+              },
+              {
+                "name": "Zimmerwahl",
+                "detail": "Eindeutig als Bluemarine bezeichnete Kategorie wählen, nicht Aquamarine. Minibar, Zimmerservice und Wäsche sind kostenpflichtig."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Aquapark",
+                "detail": "Privater flacher Strand, drei im Winter beheizte Pools, neun Rutschen und Kinderpool laut Datenblatt. Zugang und Betrieb für Reisedaten klären."
+              },
+              {
+                "name": "Kinder und Aktivitäten",
+                "detail": "Der Kinderclub liegt laut Aktivitätenübersicht im Schwesterhotel Aquamarine; Tennis und Freizeitangebote im Komplex. Alter, Größe, Betreuung und Zugang prüfen."
+              },
+              {
+                "name": "Wellness und Wassersport",
+                "detail": "Spa, Innenpool, Tauchen, Wind- und Kitesurfen sowie Padel sind als kostenpflichtige Leistungen aufgeführt."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Buffet und Bars",
+                "detail": "Zela’a bietet drei Buffetmahlzeiten, Nogoum ist die Lobbybar, Island die Poolbar. Speisen und Getränke in Selbstbedienung."
+              },
+              {
+                "name": "Spezialitäten und Getränke",
+                "detail": "Die Mai-Unterlage kennzeichnet Spezialitätenrestaurants im Komplex als kostenpflichtig. Lokale alkoholische und alkoholfreie Getränke und gemeinsames Restaurantangebot gemäß Tarif klären."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Das Hotel nennt fünf Sterne und 17 km zum Flughafen. Hotelname, Belegung, Aquaparkregeln, gemeinsame Einrichtungen, Verpflegung, Zuschläge und Verfügbarkeit bestätigen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Hébergement familial",
+                "detail": "La fiche de mai 2026 indique 300 chambres familiales avec balcon ou terrasse, salle de bain privée et climatisation. Vérifier literie et occupation."
+              },
+              {
+                "name": "Choix de chambre",
+                "detail": "Choisir une catégorie explicitement Bluemarine, pas Aquamarine. Minibar, room service et blanchisserie sont payants."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et parc aquatique",
+                "detail": "Plage privée peu profonde, trois piscines chauffées en hiver, neuf toboggans et bassin enfant selon la fiche. Confirmer accès et fonctionnement aux dates choisies."
+              },
+              {
+                "name": "Enfants et activités",
+                "detail": "Le guide place le club enfants à Aquamarine, hôtel voisin ; tennis et loisirs dans le complexe. Vérifier âge, taille, surveillance et accès partagé."
+              },
+              {
+                "name": "Bien-être et sports nautiques",
+                "detail": "Spa, piscine intérieure, plongée, planche à voile, kitesurf et padel sont indiqués avec supplément."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Buffet et bars",
+                "detail": "Zela’a propose les trois repas en buffet, Nogoum est le bar du hall et Island celui de la piscine. Repas et boissons en libre-service."
+              },
+              {
+                "name": "Spécialités et boissons",
+                "detail": "La fiche de mai indique des suppléments aux restaurants de spécialités du complexe. Vérifier boissons locales alcoolisées ou non et accès aux restaurants partagés selon votre tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "L’hôtel indique cinq étoiles et 17 km de l’aéroport. Confirmer établissement, occupation, règles du parc aquatique, équipements partagés, repas, suppléments et disponibilité."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Alojamiento familiar",
+                "detail": "La ficha de mayo de 2026 indica 300 habitaciones familiares con balcón o terraza, baño privado y aire acondicionado. Confirme camas y ocupación."
+              },
+              {
+                "name": "Elección de habitación",
+                "detail": "Elija una categoría claramente identificada como Bluemarine, no Aquamarine. Minibar, servicio de habitaciones y lavandería tienen coste adicional."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y parque acuático",
+                "detail": "Playa privada de poca profundidad, tres piscinas climatizadas en invierno, nueve toboganes y piscina infantil según la ficha. Confirme acceso y funcionamiento en sus fechas."
+              },
+              {
+                "name": "Niños y actividades",
+                "detail": "El club infantil está en Aquamarine según la guía; tenis y ocio en el complejo. Confirme edad, altura, supervisión y acceso compartido."
+              },
+              {
+                "name": "Bienestar y deportes acuáticos",
+                "detail": "Spa, piscina interior, buceo, windsurf, kitesurf y pádel se indican con suplementos."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Buffet y bares",
+                "detail": "Zela’a sirve tres comidas en buffet, Nogoum es el bar del vestíbulo e Island el de la piscina. Comidas y bebidas de autoservicio."
+              },
+              {
+                "name": "Especialidades y bebidas",
+                "detail": "La ficha de mayo indica suplemento para restaurantes especializados del complejo. Confirme bebidas locales alcohólicas y sin alcohol y acceso a restaurantes compartidos según la tarifa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "El hotel indica cinco estrellas y 17 km del aeropuerto. Confirme establecimiento, ocupación, reglas del parque acuático, instalaciones compartidas, comidas, extras y disponibilidad."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Alloggio per famiglie",
+                "detail": "La scheda di maggio 2026 indica 300 camere familiari con balcone o terrazza, bagno privato e aria condizionata. Verificare letti e occupazione."
+              },
+              {
+                "name": "Scelta della camera",
+                "detail": "Scegliere una categoria espressamente Bluemarine, non Aquamarine. Minibar, servizio in camera e lavanderia sono a pagamento."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e parco acquatico",
+                "detail": "Spiaggia privata con acque basse, tre piscine riscaldate in inverno, nove scivoli e piscina per bambini secondo la scheda. Verificare accesso e operatività nel periodo scelto."
+              },
+              {
+                "name": "Bambini e attività",
+                "detail": "La guida indica il miniclub presso Aquamarine, hotel gemello; tennis e attività nel complesso. Verificare età, altezza, supervisione e accessi condivisi."
+              },
+              {
+                "name": "Benessere e sport acquatici",
+                "detail": "Spa, piscina interna, immersioni, windsurf, kitesurf e padel sono indicati con supplemento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Buffet e bar",
+                "detail": "Zela’a offre i tre pasti a buffet, Nogoum è il bar della hall, Island il bar piscina. Cibi e bevande self-service."
+              },
+              {
+                "name": "Specialità e bevande",
+                "detail": "La scheda di maggio indica supplementi nei ristoranti specializzati del complesso. Verificare bevande locali alcoliche e analcoliche e accesso ai ristoranti condivisi secondo la tariffa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "L’hotel indica cinque stelle e 17 km dall’aeroporto. Confermare struttura, occupazione, regole del parco, strutture comuni, pasti, supplementi e disponibilità."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Zakwaterowanie rodzinne",
+                "detail": "Karta z maja 2026 podaje 300 pokoi rodzinnych z balkonem lub tarasem, prywatną łazienką i klimatyzacją. Potwierdź łóżka i obłożenie."
+              },
+              {
+                "name": "Wybór pokoju",
+                "detail": "Wybierz kategorię wyraźnie oznaczoną Bluemarine, nie Aquamarine. Minibar, obsługa pokoju i pralnia są dodatkowo płatne."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i aquapark",
+                "detail": "Prywatna płytka plaża, trzy baseny podgrzewane zimą, dziewięć zjeżdżalni i brodzik według karty. Potwierdź dostęp i działanie w wybranym terminie."
+              },
+              {
+                "name": "Dzieci i aktywności",
+                "detail": "Przewodnik umieszcza klub dziecięcy w sąsiednim Aquamarine; tenis i rekreacja w kompleksie. Sprawdź wiek, wzrost, nadzór i dostęp wspólny."
+              },
+              {
+                "name": "Wellness i sporty wodne",
+                "detail": "Spa, kryty basen, nurkowanie, windsurfing, kitesurfing i padel wskazano jako dodatkowo płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Bufet i bary",
+                "detail": "Zela’a oferuje trzy posiłki bufetowe, Nogoum to bar w lobby, Island przy basenie. Posiłki i napoje w samoobsłudze."
+              },
+              {
+                "name": "Specjalności i napoje",
+                "detail": "Karta majowa wskazuje dopłaty za restauracje specjalistyczne kompleksu. Sprawdź lokalne napoje alkoholowe i bezalkoholowe oraz dostęp do wspólnych restauracji w swojej taryfie."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Hotel podaje pięć gwiazdek i 17 km od lotniska. Potwierdź hotel, obłożenie, zasady aquaparku, wspólne udogodnienia, posiłki, dopłaty i dostępność."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Rodinné ubytování",
+                "detail": "Přehled z května 2026 uvádí 300 rodinných pokojů s balkonem nebo terasou, vlastní koupelnou a klimatizací. Ověřte lůžka a obsazenost."
+              },
+              {
+                "name": "Výběr pokoje",
+                "detail": "Vyberte kategorii výslovně označenou Bluemarine, nikoli Aquamarine. Minibar, pokojová služba a praní jsou za příplatek."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a aquapark",
+                "detail": "Soukromá mělká pláž, tři v zimě vyhřívané bazény, devět skluzavek a dětský bazén podle přehledu. Ověřte přístup a provoz v termínu."
+              },
+              {
+                "name": "Děti a aktivity",
+                "detail": "Průvodce uvádí dětský klub v sousedním hotelu Aquamarine; tenis a rekreace v komplexu. Ověřte věk, výšku, dohled a sdílený přístup."
+              },
+              {
+                "name": "Wellness a vodní sporty",
+                "detail": "Spa, krytý bazén, potápění, windsurfing, kitesurfing a padel jsou s příplatkem."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Bufet a bary",
+                "detail": "Zela’a nabízí tři jídla formou bufetu, Nogoum je lobby bar a Island bar u bazénu. Jídlo a nápoje formou samoobsluhy."
+              },
+              {
+                "name": "Speciality a nápoje",
+                "detail": "Květnový přehled uvádí příplatky za specializované restaurace komplexu. Ověřte místní alkoholické a nealkoholické nápoje a přístup ke sdíleným restauracím dle tarifu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Hotel uvádí pět hvězd a 17 km od letiště. Potvrďte hotel, obsazenost, pravidla aquaparku, sdílené vybavení, stravu, příplatky a dostupnost."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Семейное размещение",
+                "detail": "Справочник мая 2026 указывает 300 семейных номеров с балконом или террасой, собственной ванной и кондиционером. Уточните кровати и размещение."
+              },
+              {
+                "name": "Выбор номера",
+                "detail": "Выбирайте категорию, явно относящуюся к Bluemarine, а не Aquamarine. Мини-бар, обслуживание номеров и прачечная платные."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и аквапарк",
+                "detail": "Частный мелководный пляж, три бассейна с зимним подогревом, девять горок и детский бассейн по справочнику. Уточните доступ и работу на ваши даты."
+              },
+              {
+                "name": "Дети и развлечения",
+                "detail": "Детский клуб по путеводителю находится в соседнем Aquamarine; в комплексе теннис и досуг. Уточните возраст, рост, присмотр и доступ."
+              },
+              {
+                "name": "Спа и водный спорт",
+                "detail": "Спа, крытый бассейн, дайвинг, виндсёрфинг, кайтсёрфинг и падел указаны за доплату."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Буфет и бары",
+                "detail": "Zela’a предлагает три приёма пищи в формате буфета, Nogoum — лобби-бар, Island — бар у бассейна. Еда и напитки в формате самообслуживания."
+              },
+              {
+                "name": "Специальные рестораны и напитки",
+                "detail": "Майский справочник указывает доплату за специализированные рестораны комплекса. Уточните местные алкогольные и безалкогольные напитки и доступ к общим ресторанам по тарифу."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Отель указывает пять звёзд и 17 км от аэропорта. Подтвердите отель, размещение, правила аквапарка, общие зоны, питание, доплаты и наличие."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Aile konaklaması",
+                "detail": "Mayıs 2026 bilgi formu balkonlu veya teraslı, özel banyolu ve klimalı 300 aile odası belirtir. Yatak ve kapasiteyi doğrulayın."
+              },
+              {
+                "name": "Oda seçimi",
+                "detail": "Aquamarine değil, açıkça Bluemarine olarak belirtilen kategoriyi seçin. Minibar, oda servisi ve çamaşırhane ek ücretlidir."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve su parkı",
+                "detail": "Bilgi formuna göre sığ özel plaj, kışın ısıtılan üç havuz, dokuz kaydırak ve çocuk havuzu vardır. Tarihlerinizde erişimi ve çalışma durumunu doğrulayın."
+              },
+              {
+                "name": "Çocuklar ve etkinlikler",
+                "detail": "Etkinlik rehberi çocuk kulübünün kardeş Aquamarine otelinde olduğunu belirtir; komplekste tenis ve eğlence olanakları bulunur. Yaş, boy, gözetim ve ortak erişimi kontrol edin."
+              },
+              {
+                "name": "Spa ve su sporları",
+                "detail": "Spa, kapalı havuz, dalış, rüzgâr sörfü, kitesurf ve padel ek ücretli olarak belirtilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Açık büfe ve barlar",
+                "detail": "Zela’a üç öğün açık büfe sunar; Nogoum lobi barı, Island havuz barıdır. Yiyecek ve içecekler self servis."
+              },
+              {
+                "name": "Özel yemekler ve içecekler",
+                "detail": "Mayıs formunda kompleksin özel restoranları ek ücretli olarak belirtilir. Yerel alkollü ve alkolsüz içecekler ile ortak restoran erişimini tarifenize göre kontrol edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyondan önce",
+                "detail": "Otel beş yıldız ve havaalanına 17 km mesafe belirtir. Otel, oda kapasitesi, su parkı kuralları, ortak olanaklar, yemekler, ek ücretler ve müsaitliği doğrulayın."
+              }
+            ]
+          }
+        }
       }
     },
     {
