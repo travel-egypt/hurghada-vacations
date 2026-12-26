@@ -755,16 +755,16 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 ;(() => {
   "use strict";
   const labels={
-    ar:["تصفح المزيد من الرحلات","الفئات، الانتقالات وروابط الرحلات","أدوات وتفضيلات السفر","قارن الفنادق والأسعار، المظهر وتثبيت الموقع","أفلام وحكايات أتلانتس","جولة في الموقع وأفلام مصر والبحر الأحمر","عن أتلانتس","مميزاتنا وطريقة عملنا"],
-    en:["Explore more journeys","Categories, transfers and trip links","Travel tools & preferences","Compare hotels and prices, appearance and installation","Atlantis films & stories","Website tour and films from Egypt and the Red Sea","About Atlantis","Our approach and travel highlights"],
-    de:["Weitere Reisen entdecken","Kategorien, Transfers und Ausflugslinks","Reisetools & Einstellungen","Hotels, Preise, Darstellung und Installation","Atlantis Filme & Geschichten","Website-Rundgang und Filme aus Ägypten","Über Atlantis","Unser Ansatz und Reisevorteile"],
-    fr:["Découvrir d’autres voyages","Catégories, transferts et excursions","Outils et préférences","Hôtels, prix, apparence et installation","Films et histoires Atlantis","Visite du site et films d’Égypte","À propos d’Atlantis","Notre approche et nos services"],
-    es:["Explora más viajes","Categorías, traslados y excursiones","Herramientas y preferencias","Hoteles, precios, apariencia e instalación","Películas e historias Atlantis","Visita de la web y películas de Egipto","Sobre Atlantis","Nuestro enfoque y ventajas"],
-    it:["Esplora altri viaggi","Categorie, transfer e link alle escursioni","Strumenti e preferenze","Hotel, prezzi, aspetto e installazione","Film e storie Atlantis","Tour del sito e film dall’Egitto","Informazioni su Atlantis","Il nostro approccio e vantaggi"],
-    pl:["Odkryj więcej wycieczek","Kategorie, transfery i linki do wycieczek","Narzędzia i ustawienia","Hotele, ceny, wygląd i instalacja","Filmy i historie Atlantis","Prezentacja strony i filmy z Egiptu","O Atlantis","Nasze podejście i zalety"],
-    cs:["Objevte další výlety","Kategorie, transfery a odkazy na výlety","Nástroje a nastavení","Hotely, ceny, vzhled a instalace","Filmy a příběhy Atlantis","Prohlídka webu a filmy z Egypta","O Atlantis","Náš přístup a výhody"],
-    ru:["Другие путешествия","Категории, трансферы и ссылки на экскурсии","Инструменты и настройки","Отели, цены, оформление и установка","Фильмы и истории Atlantis","Обзор сайта и фильмы из Египта","Об Atlantis","Наш подход и преимущества"],
-    tr:["Daha fazla yolculuk keşfet","Kategoriler, transferler ve tur bağlantıları","Seyahat araçları ve tercihler","Oteller, fiyatlar, görünüm ve kurulum","Atlantis filmleri ve hikâyeleri","Site turu ve Mısır filmleri","Atlantis hakkında","Yaklaşımımız ve avantajlarımız"]
+    ar:["تصفح المزيد من الرحلات","الفئات، الانتقالات وروابط الرحلات","أدوات وتفضيلات السفر","قارن الفنادق واعرف الأسعار","أفلام وحكايات أتلانتس","جولة في الموقع وأفلام مصر والبحر الأحمر","عن أتلانتس","مميزاتنا وطريقة عملنا"],
+    en:["Explore more journeys","Categories, transfers and trip links","Travel tools & preferences","Compare hotels and prices","Atlantis films & stories","Website tour and films from Egypt and the Red Sea","About Atlantis","Our approach and travel highlights"],
+    de:["Weitere Reisen entdecken","Kategorien, Transfers und Ausflugslinks","Reisetools & Einstellungen","Hotels und Preise vergleichen","Atlantis Filme & Geschichten","Website-Rundgang und Filme aus Ägypten","Über Atlantis","Unser Ansatz und Reisevorteile"],
+    fr:["Découvrir d’autres voyages","Catégories, transferts et excursions","Outils et préférences","Comparer les hôtels et les prix","Films et histoires Atlantis","Visite du site et films d’Égypte","À propos d’Atlantis","Notre approche et nos services"],
+    es:["Explora más viajes","Categorías, traslados y excursiones","Herramientas y preferencias","Comparar hoteles y precios","Películas e historias Atlantis","Visita de la web y películas de Egipto","Sobre Atlantis","Nuestro enfoque y ventajas"],
+    it:["Esplora altri viaggi","Categorie, transfer e link alle escursioni","Strumenti e preferenze","Confronta hotel e prezzi","Film e storie Atlantis","Tour del sito e film dall’Egitto","Informazioni su Atlantis","Il nostro approccio e vantaggi"],
+    pl:["Odkryj więcej wycieczek","Kategorie, transfery i linki do wycieczek","Narzędzia i ustawienia","Porównaj hotele i ceny","Filmy i historie Atlantis","Prezentacja strony i filmy z Egiptu","O Atlantis","Nasze podejście i zalety"],
+    cs:["Objevte další výlety","Kategorie, transfery a odkazy na výlety","Nástroje a nastavení","Porovnejte hotely a ceny","Filmy a příběhy Atlantis","Prohlídka webu a filmy z Egypta","O Atlantis","Náš přístup a výhody"],
+    ru:["Другие путешествия","Категории, трансферы и ссылки на экскурсии","Инструменты и настройки","Сравнить отели и цены","Фильмы и истории Atlantis","Обзор сайта и фильмы из Египта","Об Atlantis","Наш подход и преимущества"],
+    tr:["Daha fazla yolculuk keşfet","Kategoriler, transferler ve tur bağlantıları","Seyahat araçları ve tercihler","Otelleri ve fiyatları karşılaştır","Atlantis filmleri ve hikâyeleri","Site turu ve Mısır filmleri","Atlantis hakkında","Yaklaşımımız ve avantajlarımız"]
   };
   const css=`
   html.atl-home-page.atl-clean-home #atlantis-brand-entrance{min-height:0!important;padding:clamp(28px,4vw,54px) 16px!important;margin:0!important}
@@ -863,6 +863,72 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
     }
     addEventListener("hashchange",revealHash);revealHash();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup,{once:true});else setup();
+})();
+
+
+/* Visible homepage preferences: move the actual localized controls, retaining install and theme behavior. */
+;(() => {
+  "use strict";
+  const css = `
+  html.atl-home-page .atl-shell>.atl-header-preferences {
+    position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch; gap:8px; width:min(94%,540px); margin:0 auto; padding:0 0 8px;
+    box-sizing:border-box; order:1;
+  }
+  html.atl-home-page .atl-shell.atl-compact-ready>.atl-compact-actions {order:2}
+  html.atl-home-page .atl-shell.atl-compact-ready>.atl-quick {order:3}
+  html.atl-home-page .atl-shell.atl-compact-ready>.atl-menu {order:4}
+  html.atl-home-page .atl-header-preferences>.atl-home-theme {
+    display:grid; grid-column:span 2; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px; margin:0; min-width:0; align-items:stretch;
+  }
+  html.atl-home-page .atl-header-preferences:not(:has(>.atl-site-install:not([hidden])))>.atl-home-theme {grid-column:1/-1}
+  html.atl-home-page .atl-header-preferences>.atl-site-install[hidden] {display:none!important}
+  html.atl-home-page .atl-header-preferences>.atl-site-install:not([hidden]) {
+    display:block; min-width:0; margin:0; padding:0; background:none; border:0; border-radius:0;
+  }
+  html.atl-home-page .atl-header-preferences>.atl-site-install details {height:100%; min-width:0}
+  html.atl-home-page .atl-header-preferences :is(.atl-home-theme button,.atl-site-install summary) {
+    box-sizing:border-box; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; align-content:center;
+    gap:4px; width:100%; min-width:0; height:100%; min-height:44px; padding:6px 5px;
+    border:1px solid var(--atl-border,#42636e); border-radius:8px;
+    background:var(--atl-panel2,#102f3d); color:var(--atl-text,#f3eee4);
+    text-align:center; font:700 13px/1.35 inherit; font-family:inherit; font-size:13px; font-weight:700;
+    line-height:1.35; white-space:normal; overflow-wrap:anywhere; cursor:pointer;
+  }
+  html.atl-home-page .atl-header-preferences .atl-home-theme button[aria-pressed="true"] {
+    background:#e6bd71; border-color:#e6bd71; color:#0b2833;
+  }
+  html.atl-home-page .atl-header-preferences .atl-site-install summary {color:var(--atl-text,#f3eee4); border-color:var(--atl-gold,#d4ad57)}
+  html.atl-home-page .atl-header-preferences .atl-site-install-help {
+    position:absolute; top:100%; inset-inline:0; z-index:3; padding:14px;
+    max-height:50vh; overflow:auto; background:var(--atl-panel,#102f3d); color:var(--atl-text,#f3eee4);
+    border:1px solid var(--atl-border,#42636e); border-radius:10px; box-shadow:0 8px 24px #0003;
+    text-align:start; font-size:13px; line-height:1.55;
+  }
+  html.atl-home-page .atl-header-preferences .atl-site-install-help>p {color:inherit;margin:0 0 8px}
+  @media(display-mode:standalone){
+    html.atl-home-page .atl-header-preferences>.atl-site-install{display:none!important}
+    html.atl-home-page .atl-header-preferences>.atl-home-theme{grid-column:1/-1}
+  }
+  @media(max-width:360px){html.atl-home-page .atl-shell>.atl-header-preferences,html.atl-home-page .atl-header-preferences>.atl-home-theme{gap:5px}}
+  `;
+  function setup(){
+    const root=document.documentElement, shell=document.querySelector("[data-atl-shell]");
+    const brand=shell?.querySelector(".atl-brand-row");
+    const theme=document.querySelector("#plan-hurghada .atl-home-theme");
+    const install=document.querySelector("#plan-hurghada [data-atl-site-install]");
+    if(!root.classList.contains("atl-home-page")||!brand||!theme||!install||document.querySelector(".atl-header-preferences"))return;
+    const row=document.createElement("div");row.className="atl-header-preferences";
+    const style=document.createElement("style");style.id="atl-header-preferences-css";style.textContent=css;document.head.append(style);
+    const help=install.querySelector(".atl-site-install-help"), intro=install.querySelector(":scope > p");
+    if(help&&intro)help.prepend(intro);
+    row.append(theme,install);brand.insertAdjacentElement("afterend",row);
+    const details=install.querySelector("details");
+    document.addEventListener("click",event=>{if(details?.open&&!install.contains(event.target))details.open=false});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&details?.open){details.open=false;details.querySelector("summary")?.focus()}});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup,{once:true});else setup();
 })();
