@@ -174,3 +174,56 @@ const ATL_SHELL_ROUTES={"all-tours.html":{"en":"all-tours.html","de":"de/all-tou
 
 /* Official Atlantis contact network */
 (function(){if(window.__ATLANTIS_CONTACT_NETWORK__||document.getElementById("atl-contact-network-loader"))return;const s=document.createElement("script");s.id="atl-contact-network-loader";const cur=document.currentScript;s.src=cur&&cur.src?new URL("atlantis-contact-links.js",cur.src).href:"/js/atlantis-contact-links.js";s.async=true;document.head.appendChild(s);})();
+/* Shared declutter: retain all navigation links behind a menu, not a second visible wall.
+   Reversible horizontal navigation, exact duplicate active links only. */
+;(() => {
+  "use strict";
+  function apply(){
+   if(document.getElementById("atl-clean-inner-css"))return;
+   const html=document.documentElement,style=document.createElement("style");style.id="atl-clean-inner-css";
+   style.textContent=`
+   html:not(.atl-home-page) .atl-shell.atl-compact-ready{display:flex;flex-direction:column}
+   html:not(.atl-home-page) .atl-shell.atl-compact-ready:not(.atl-nav-open)>:is(.atl-quick,.atl-menu){display:none!important}
+   @media(max-width:700px){
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready.atl-nav-open>:is(.atl-quick,.atl-menu){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important}
+   }
+   @media(min-width:701px){
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready{display:flex;flex-direction:column}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready>.atl-brand-row{order:0;padding-block:9px}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready>.atl-compact-actions{order:1;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(94%,720px);margin-inline:auto;padding:0 0 10px}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready>.atl-compact-actions>*{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--atl-border);border-radius:8px;background:var(--atl-panel2);color:var(--atl-text);font:700 13px/1.25 Manrope,Arial,sans-serif;text-align:center;padding:7px 10px;cursor:pointer;overflow-wrap:anywhere;text-decoration:none}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready>.atl-compact-actions .atl-mobile-book{background:#dfb35e;color:#092432;border-color:#dfb35e}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready>.atl-compact-actions .atl-mobile-wa{background:#11683e;color:white;border-color:#68ba8c}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready>.atl-quick{order:2}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready>.atl-menu{order:3}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready:not(.atl-nav-open)>:is(.atl-quick,.atl-menu){display:none!important}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu>a{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--atl-border);border-radius:8px;padding:8px}
+    html:not(.atl-home-page) .atl-shell.atl-compact-ready.atl-nav-open>.atl-quick{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+   }
+   html:not(.atl-home-page) .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu>a[data-atl-key="siteBook"],
+   html:not(.atl-home-page) .atl-shell.atl-compact-ready.atl-nav-open>.atl-menu>a[data-atl-key="siteTours"]{display:none!important}
+   html.atl-unified .ht-gallery-preview-actions{margin-block:8px 12px!important}
+   html.atl-unified .ht-gallery-preview-actions .ht-gallery-toggle{min-height:44px;font-weight:700}
+   @media(max-width:700px){
+    html.atl-unified .ht-profile-nav,html.atl-unified #categoryTabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%;min-width:0;scrollbar-width:thin;overscroll-behavior-inline:contain;padding-block-end:8px;gap:8px!important}
+    html.atl-unified .ht-profile-nav>a,html.atl-unified #categoryTabs button{flex:0 0 auto!important;min-height:40px;white-space:nowrap}
+    html.atl-unified .ht-profile-nav>a:focus-visible,html.atl-unified #categoryTabs button:focus-visible{outline:2px solid #d4ad57;outline-offset:-2px}
+   }
+   `;
+   document.head.append(style);
+   const same=(a,b)=>a&&b&&a.href===b.href;
+   const transferHero=document.querySelector(".tr-hero-new .tr-actions a.tr-btn.wa"),direct=document.querySelector("#tr-direct > a.tr-btn.wa"),redundant=document.querySelector(".tr-end > .tr-panel > a.tr-btn.wa");
+   if(same(transferHero,redundant)&&same(direct,redundant))redundant.remove();
+   const walletHero=document.querySelector(".wallet-links > a.wallet-link.wa"),walletBottom=document.querySelector(".wallet-bottom > a.wallet-link.wa");
+   if(same(walletHero,walletBottom))walletBottom.remove();
+   // Pocket guide scripts populate the same direct WhatsApp link in multiple sections.
+   // Remove only the bottom duplicate after the actual URL has been populated.
+   const pocketBottom=document.querySelector(".offline #offlineWaBtn"),pocketBanner=document.querySelector(".atlantis-banner-actions #bannerWaBtn");
+   if(pocketBanner&&pocketBottom){
+    const tidy=()=>{if(same(pocketBanner,pocketBottom)&&pocketBanner.href.startsWith("https://wa.me/")&&pocketBottom.isConnected){pocketBottom.hidden=true;pocketBottom.style.setProperty("display","none","important");return true}return false};
+    if(!tidy()){const observer=new MutationObserver(()=>{if(tidy())observer.disconnect()});observer.observe(pocketBanner,{attributes:true,attributeFilter:["href"]});observer.observe(pocketBottom,{attributes:true,attributeFilter:["href"]});setTimeout(()=>observer.disconnect(),3000)}
+   }
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
+})();

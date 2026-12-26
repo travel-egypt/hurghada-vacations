@@ -749,3 +749,120 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+/* Atlantis home: one primary service picker, compact on-demand secondary content.
+   Keep existing DOM nodes, anchors, URLs, price/booking functions and media intact.
+   No change to the assistant, data, SEO metadata or inner page templates. */
+;(() => {
+  "use strict";
+  const labels={
+    ar:["تصفح المزيد من الرحلات","الفئات، الانتقالات وروابط الرحلات","أدوات وتفضيلات السفر","قارن الفنادق والأسعار، المظهر وتثبيت الموقع","أفلام وحكايات أتلانتس","جولة في الموقع وأفلام مصر والبحر الأحمر","عن أتلانتس","مميزاتنا وطريقة عملنا"],
+    en:["Explore more journeys","Categories, transfers and trip links","Travel tools & preferences","Compare hotels and prices, appearance and installation","Atlantis films & stories","Website tour and films from Egypt and the Red Sea","About Atlantis","Our approach and travel highlights"],
+    de:["Weitere Reisen entdecken","Kategorien, Transfers und Ausflugslinks","Reisetools & Einstellungen","Hotels, Preise, Darstellung und Installation","Atlantis Filme & Geschichten","Website-Rundgang und Filme aus Ägypten","Über Atlantis","Unser Ansatz und Reisevorteile"],
+    fr:["Découvrir d’autres voyages","Catégories, transferts et excursions","Outils et préférences","Hôtels, prix, apparence et installation","Films et histoires Atlantis","Visite du site et films d’Égypte","À propos d’Atlantis","Notre approche et nos services"],
+    es:["Explora más viajes","Categorías, traslados y excursiones","Herramientas y preferencias","Hoteles, precios, apariencia e instalación","Películas e historias Atlantis","Visita de la web y películas de Egipto","Sobre Atlantis","Nuestro enfoque y ventajas"],
+    it:["Esplora altri viaggi","Categorie, transfer e link alle escursioni","Strumenti e preferenze","Hotel, prezzi, aspetto e installazione","Film e storie Atlantis","Tour del sito e film dall’Egitto","Informazioni su Atlantis","Il nostro approccio e vantaggi"],
+    pl:["Odkryj więcej wycieczek","Kategorie, transfery i linki do wycieczek","Narzędzia i ustawienia","Hotele, ceny, wygląd i instalacja","Filmy i historie Atlantis","Prezentacja strony i filmy z Egiptu","O Atlantis","Nasze podejście i zalety"],
+    cs:["Objevte další výlety","Kategorie, transfery a odkazy na výlety","Nástroje a nastavení","Hotely, ceny, vzhled a instalace","Filmy a příběhy Atlantis","Prohlídka webu a filmy z Egypta","O Atlantis","Náš přístup a výhody"],
+    ru:["Другие путешествия","Категории, трансферы и ссылки на экскурсии","Инструменты и настройки","Отели, цены, оформление и установка","Фильмы и истории Atlantis","Обзор сайта и фильмы из Египта","Об Atlantis","Наш подход и преимущества"],
+    tr:["Daha fazla yolculuk keşfet","Kategoriler, transferler ve tur bağlantıları","Seyahat araçları ve tercihler","Oteller, fiyatlar, görünüm ve kurulum","Atlantis filmleri ve hikâyeleri","Site turu ve Mısır filmleri","Atlantis hakkında","Yaklaşımımız ve avantajlarımız"]
+  };
+  const css=`
+  html.atl-home-page.atl-clean-home #atlantis-brand-entrance{min-height:0!important;padding:clamp(28px,4vw,54px) 16px!important;margin:0!important}
+  html.atl-home-page.atl-clean-home #atlantis-brand-entrance .atl-brand-center{gap:20px!important}
+  html.atl-home-page.atl-clean-home #atlantis-brand-entrance .atl-brand-seal{width:clamp(144px,22vw,260px)!important}
+  html.atl-home-page.atl-clean-home #atlantis-brand-entrance .atl-brand-seal::after{inset:-13px}
+  html.atl-home-page.atl-clean-home #atlantis-brand-entrance .atl-brand-seal::before{inset:-7px}
+  html.atl-home-page.atl-clean-home #atl-home-services{padding-block:clamp(20px,4vw,36px)!important}
+  html.atl-home-page.atl-clean-home #atl-home-services .as-intro{margin-block:8px 16px!important;max-width:74ch}
+  #atl-home-extra{max-width:1120px;width:calc(100% - 32px);margin:0 auto clamp(24px,5vw,48px);display:grid;gap:10px;box-sizing:border-box}
+  #atl-home-extra>.atl-home-disclosure{min-width:0;border:1px solid var(--atl-border,#9ab8b8);border-radius:12px;background:var(--atl-panel,#f7f5ed);color:var(--atl-text,#173b46);overflow:hidden}
+  #atl-home-extra>.atl-home-disclosure>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;align-items:center;padding:14px 16px;min-height:62px;box-sizing:border-box;cursor:pointer;color:inherit;text-align:start}
+  #atl-home-extra>.atl-home-disclosure>summary::-webkit-details-marker{display:none}
+  #atl-home-extra>.atl-home-disclosure>summary:focus-visible{outline:2px solid #d4ad57;outline-offset:-3px}
+  #atl-home-extra>.atl-home-disclosure>summary strong{display:block;font:800 clamp(15px,2.1vw,18px)/1.35 inherit;font-weight:800;font-size:clamp(15px,2.1vw,18px);color:inherit}
+  #atl-home-extra>.atl-home-disclosure>summary small{display:block;font-size:12px;line-height:1.5;opacity:.82;margin-top:3px}
+  #atl-home-extra>.atl-home-disclosure>summary .atl-home-chevron{display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .2s}
+  #atl-home-extra>.atl-home-disclosure[open]>summary{border-bottom:1px solid var(--atl-border,#9ab8b8)}
+  #atl-home-extra>.atl-home-disclosure[open]>summary .atl-home-chevron{transform:rotate(180deg)}
+  #atl-home-extra .atl-home-disclosure-body{min-width:0;padding:4px 0 12px}
+  #atl-home-extra .atl-home-disclosure-body>section{margin-block:0!important;padding-block:clamp(14px,2.5vw,22px)!important;scroll-margin-top:140px}
+  #atl-home-extra .atl-home-disclosure-body>.atl-home-transfer .container{max-width:100%}
+  #atl-home-extra .atl-home-disclosure-body>.atl-film-archive{margin-block:12px!important}
+  #atl-home-extra .atl-home-disclosure-body>.benefits{border:none}
+  #atl-home-extra .atl-home-disclosure-body>#about-atlantis .section-header{margin-block:0!important}
+  #atl-home-extra .atl-home-disclosure-body>#about-atlantis p{margin-block:8px 12px!important}
+  html.atl-home-page.atl-clean-home .why-grid{gap:12px!important}
+  html.atl-home-page.atl-clean-home .why-box{display:grid!important;grid-template-columns:32px minmax(0,1fr);gap:4px 10px;align-items:start;text-align:start!important;padding:14px!important}
+  html.atl-home-page.atl-clean-home .why-box .why-num{grid-column:1;grid-row:1/3;margin:0!important;font-size:20px!important;line-height:1.5}
+  html.atl-home-page.atl-clean-home .why-box h3{grid-column:2;grid-row:1;margin:0!important;font-size:16px!important}
+  html.atl-home-page.atl-clean-home .why-box p{grid-column:2;grid-row:2;margin:0!important;font-size:13px!important}
+  html.atl-home-page.atl-clean-home .atl-footer-compact{min-width:0}
+  html.atl-home-page.atl-clean-home .atl-footer-compact>summary{display:block;list-style:none;font-weight:800;margin-bottom:8px;cursor:pointer}
+  html.atl-home-page.atl-clean-home .atl-footer-compact>*:not(summary){display:block}
+  @media(max-width:700px){
+    html.atl-home-page.atl-clean-home .atl-footer-compact>summary{display:block;list-style:none;cursor:pointer;border:1px solid var(--atl-border,#9ab8b8);border-radius:8px;padding:9px 12px;min-height:40px;font-weight:700}
+    html.atl-home-page.atl-clean-home .atl-footer-compact>summary::-webkit-details-marker{display:none}
+    html.atl-home-page.atl-clean-home .atl-footer-compact>summary::after{content:"⌄";float:inline-end}
+    html.atl-home-page.atl-clean-home .atl-footer-compact:not([open])>*:not(summary){display:none}
+    html.atl-home-page.atl-clean-home .atl-footer-compact[open] .footer-links{padding:5px 12px}
+    html.atl-home-page.atl-clean-home footer .footer-grid{gap:8px!important}
+  }
+  html.atl-home-page.atl-clean-home section:has(>.container .why-grid){padding-block:clamp(20px,3vw,34px)!important}
+  html.atl-home-page.atl-clean-home .cta{padding-block:clamp(24px,4vw,42px)!important}
+  @media(max-width:700px){
+    html.atl-home-page.atl-clean-home #atlantis-brand-entrance{padding:24px 12px!important}
+    html.atl-home-page.atl-clean-home #atlantis-brand-entrance .atl-brand-seal{width:clamp(125px,36vw,185px)!important}
+    html.atl-home-page.atl-clean-home #atlantis-brand-entrance .atl-brand-center{gap:15px!important}
+    #atl-home-extra{width:calc(100% - 24px);gap:8px}
+    #atl-home-extra>.atl-home-disclosure>summary{padding:11px 12px;min-height:58px}
+  }
+  @media(prefers-reduced-motion:reduce){#atl-home-extra .atl-home-chevron{transition:none}}
+  `;
+  function setup(){
+    const html=document.documentElement,hero=document.getElementById("atlantis-brand-entrance"),primary=document.getElementById("atl-home-services");
+    if(!html.classList.contains("atl-home-page")||!hero||!primary||document.getElementById("atl-home-extra"))return;
+    const lang=(html.lang||"en").split("-")[0],t=labels[lang]||labels.en;
+    const cat=document.querySelector(".cinematic-categories")?.closest("section");
+    const transfer=document.querySelector(".atl-home-transfer"),discovery=document.querySelector(".atl-discovery-links");
+    const plan=document.getElementById("plan-hurghada");
+    const media=[document.getElementById("atlantis-website-tour"),document.getElementById("hear-egypt"),document.getElementById("atlantis-flagship-film"),document.getElementById("atlantis-red-sea-film"),document.querySelector(".atl-stories-archive")];
+    const about=[document.querySelector("section.benefits"),document.getElementById("about-atlantis")];
+    const groups=[[cat,transfer,discovery],[plan],media,about];
+    // Preserve every existing node and all of its event handlers. Details is native keyboard/touch accessible.
+    const container=document.createElement("section");container.id="atl-home-extra";container.setAttribute("aria-label",t[0]);
+    groups.forEach((nodes,i)=>{
+      const items=nodes.filter(Boolean);if(!items.length)return;
+      const box=document.createElement("details");box.className="atl-home-disclosure";box.id="atl-home-extra-"+i;
+      const summary=document.createElement("summary");
+      const text=document.createElement("span"),title=document.createElement("strong"),desc=document.createElement("small");title.textContent=t[i*2];desc.textContent=t[i*2+1];text.append(title,desc);
+      const chevron=document.createElement("span");chevron.className="atl-home-chevron";chevron.textContent="⌄";chevron.setAttribute("aria-hidden","true");
+      summary.append(text,chevron);const body=document.createElement("div");body.className="atl-home-disclosure-body";box.append(summary,body);
+      for(const item of items)body.append(item);
+      // Stop audio/video when the customer closes the film collection.
+      box.addEventListener("toggle",()=>{if(!box.open)box.querySelectorAll("video").forEach(v=>{try{v.pause()}catch{}})});
+      container.append(box);
+    });
+    const style=document.createElement("style");style.id="atl-home-compact-css";style.textContent=css;document.head.append(style);
+    primary.insertAdjacentElement("afterend",container);html.classList.add("atl-clean-home");
+    // Footer links remain exactly as published; collapse groups on small screens.
+    const responsive=matchMedia("(max-width:700px)"),footers=[];
+    for(const row of document.querySelectorAll("footer .footer-grid > div")){
+      const heading=row.querySelector(":scope > h3"),links=row.querySelector(":scope > .footer-links");
+      if(!heading||!links)continue;
+      const detail=document.createElement("details");detail.className="atl-footer-compact";
+      const summary=document.createElement("summary");summary.textContent=heading.textContent.trim();
+      detail.append(summary,links);row.replaceChild(detail,heading);footers.push(detail);
+    }
+    const footerLayout=()=>footers.forEach(d=>{d.open=!responsive.matches});
+    footerLayout();responsive.addEventListener?.("change",footerLayout);
+    // A bookmarked deep link must still show the target content.
+    function revealHash(){
+      let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+      if(!id)return;const target=document.getElementById(id);if(!target||!container.contains(target))return;
+      let parent=target.closest("details");while(parent){parent.open=true;parent=parent.parentElement?.closest("details")}
+      requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+    }
+    addEventListener("hashchange",revealHash);revealHash();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup,{once:true});else setup();
+})();
