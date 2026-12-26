@@ -49,7 +49,7 @@
   const images={
     hotel:A+"hotels/sea-star-beau-rivage-official-overview.webp",
     trips:A+"tour-covers/giza-pyramids.webp",
-    nile:A+"trip-covers/aswan-cover.webp",
+    nile:"/tours/nile-mayfair-01.webp",
     dive:A+"atlantis-abu-dabbab-480-v1.webp",
     transfer:A+"atlantis-hrg-airport-commons.jpg"
   };
@@ -225,7 +225,7 @@ html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions > a:not(.at
     if(!hero||!document.documentElement.classList.contains("atl-home-page")||document.getElementById("atl-home-services"))return;
     const lang=(document.documentElement.lang||"en").split("-")[0];
     const key=Object.prototype.hasOwnProperty.call(TEXT,lang)?lang:"en", t=TEXT[key];
-    const prefix=key==="en"?"/":"/"+key+"/", path=p=>prefix+p;
+    const prefix=key==="en"?"/":"/"+key+"/", path=p=>p.startsWith("/")?p:prefix+p;
     const style=el("style");style.id="atl-home-services-css";style.textContent=CSS;document.head.append(style);
     const root=el("section");root.id="atl-home-services";root.setAttribute("aria-labelledby","atl-services-title");
     const wrap=el("div","as-wrap"),heading=el("h2","as-heading",t[0]);heading.id="atl-services-title";
@@ -281,7 +281,7 @@ html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions > a:not(.at
       const x=el("button","as-close",t[4]);x.type="button";x.addEventListener("click",()=>close(true));head.append(title,x);
       panel.append(head,el("p","as-panel-desc",idx===2?t[7]:t[5]));
       const list=el("ul","as-items");
-      const entries=idx===0?hotelPhotos.map(([name,id,area,img])=>({title:name,path:"hotels/"+id+".html",img,desc:t[12][area]})):d.entries.map(v=>({title:t[11][v.n],path:v.path,img:v.img,desc:v.sub===null?null:t[v.sub]}));
+      const entries=idx===0?hotelPhotos.map(([name,id,area,img])=>({title:name,path:"hotels/"+id+".html",img,desc:t[12][area]})):idx===2?["mayfair","mayflower","esplanade"].map(n=>({title:"M.S. "+n[0].toUpperCase()+n.slice(1),path:"/tours/nile-"+n+"-"+key+".html",img:"/tours/nile-"+n+"-01.webp"})):d.entries.map(v=>({title:t[11][v.n],path:v.path,img:v.img,desc:v.sub===null?null:t[v.sub]}));
       for(const v of entries.slice(0,5)){
         const li=el("li"),a=el("a","as-item");a.href=path(v.path);
         const label=el("span","as-item-title",v.title);if(idx===0)label.dir="auto";
@@ -290,7 +290,7 @@ html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions > a:not(.at
       panel.append(list);
       const actions=el("div","as-panel-actions");
       if(d.inquiry)actions.append(linkButton(t[8],d.inquiry));
-      actions.append(linkButton(t[10][idx],d.more,!!d.inquiry));
+      const shipsLabel={en:"View all Nile cruises",ar:"عرض كل مراكب النايل كروز",de:"Alle Nilkreuzfahrten",fr:"Toutes les croisières",es:"Todos los cruceros",it:"Tutte le crociere",ru:"Все круизы",pl:"Wszystkie rejsy",cs:"Všechny plavby",tr:"Tüm Nil turları"};actions.append(linkButton(idx===2?shipsLabel[key]:t[10][idx],idx===2?"/tours/nile-cruises-"+key+".html":d.more,!!d.inquiry));
       if(d.extra)actions.append(linkButton(t[10][10],d.extra,true));
       panel.append(actions);panel.hidden=false;
       // Do not jump the visitor if the preview is already visible. When needed,
@@ -421,7 +421,7 @@ function intent(q){
  ["صمم اجازتك|برنامج اجازتي|plan my holiday|tailor made|reise planen|planear vacaciones|planification voyage","booking.html"]
  ];
  for(const [keywords,path] of cards)if(any(q,keywords))return {text:t[2]+": "+keywords.split("|").find(x=>matches(q,x)),links:[target(t[7],root+path),wa()]};
- if(any(q,cruiseWords))return {text:t[14],links:[booking(),target(t[2],root+"all-tours.html?category=culture#experiences"),wa()]};
+ if(any(q,cruiseWords))return {text:t[14],links:[booking(),target(t[2],"/tours/nile-cruises-"+lang+".html"),wa()]};
  return null
 }
 /* Expanded multilingual customer FAQ. Compact question templates + source-backed answer plans.
