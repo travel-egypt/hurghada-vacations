@@ -247,6 +247,7 @@ function boot(doc,store,fetcher){
  }
  function enhanceDirectory(){
   const filter=$("ht-filter"),feature=$("ht-feature");if(!filter||!feature||!$("ht-grid"))return;
+  const comparison=$("ht-comparison"),more=$("ht-more");if(comparison&&more)more.after(comparison);
   feature.options[0].textContent=ui[0];
   const featureLabel=feature.closest("label");
   const hint=make("small",ui[1],"ht-filter-hint");hint.id="ht-feature-hint";feature.setAttribute("aria-describedby",hint.id);
@@ -375,6 +376,7 @@ function boot(doc,store,fetcher){
    activePhoto=(index+galleryItems.length)%galleryItems.length;
    const {f,img,path}=galleryItems[activePhoto];
    const figure=f.cloneNode(false),large=img.cloneNode();
+   figure.hidden=false;figure.removeAttribute("hidden");
    large.removeAttribute("data-ht-src");large.loading="eager";large.src=path;
    large.style.touchAction="pan-y";
    figure.append(large);
@@ -421,6 +423,20 @@ function boot(doc,store,fetcher){
    else if(legacyGallery)legacyGallery.id="ht-legacy-photos";
    const credits=photoCredits(shownPhotos);credits.id="ht-gallery-credits";gallery.setAttribute("aria-describedby",credits.id);
    gallery.append(make("h2",detail[11]),images,credits);
+   // Keep every approved photo in the DOM/lightbox but show a concise initial preview.
+   const galleryLabels=({en:["View all","Show fewer","photos"],ar:["عرض كل الصور","عرض صور أقل","صورة"],de:["Alle Fotos anzeigen","Weniger Fotos anzeigen","Fotos"],fr:["Voir toutes les photos","Voir moins de photos","photos"],es:["Ver todas las fotos","Ver menos fotos","fotos"],it:["Mostra tutte le foto","Mostra meno foto","foto"],pl:["Pokaż wszystkie zdjęcia","Pokaż mniej zdjęć","zdjęć"],cs:["Zobrazit všechny fotografie","Zobrazit méně fotografií","fotografií"],ru:["Показать все фотографии","Показать меньше фотографий","фото"],tr:["Tüm fotoğrafları göster","Daha az fotoğraf göster","fotoğraf"]})[c.lang]||["View all","Show fewer","photos"];
+   const figures=[...images.children],initial=8;
+   if(figures.length>initial){
+    images.id="ht-gallery-grid";
+    const toggle=make("button",undefined,"ht-btn ht-gallery-toggle");toggle.type="button";toggle.setAttribute("aria-controls",images.id);
+    const setExpanded=open=>{
+     figures.forEach((f,i)=>{f.hidden=!open&&i>=initial;});
+     toggle.setAttribute("aria-expanded",String(open));
+     toggle.textContent=open?galleryLabels[1]:galleryLabels[0]+" ("+figures.length+" "+galleryLabels[2]+")";
+    };
+    setExpanded(false);toggle.addEventListener("click",()=>setExpanded(toggle.getAttribute("aria-expanded")!=="true"));
+    const bar=make("div",undefined,"ht-actions ht-gallery-preview-actions");bar.append(toggle);gallery.insertBefore(bar,images);
+   }
    hero.after(gallery);
    if(galleryObserver){
     for(const pending of images.querySelectorAll("img[data-ht-src]"))galleryObserver.observe(pending);
@@ -492,25 +508,26 @@ function boot(doc,store,fetcher){
   renderProfile(h,root.querySelector(".ht-detail-grid .ht-panel"),panel);
   const bookingLabels=[detail[2],c.features.pool,BOOKING_CHILD_POLICY[c.lang]||BOOKING_CHILD_POLICY.en,profileUI[4],detail[3]];
   const highlights=BOOKING_FIELDS.map(key=>bookingFacts(h,key,c.lang));
-  if(highlights.some(Boolean)){
-   const sec=make("section",undefined,"ht-panel ht-profile-section"),dl=make("dl",undefined,"ht-facts");
-   sec.append(make("h2",t.facts));
-   highlights.forEach((entry,i)=>{
-    if(!entry)return;
-    const row=make("div"),dd=make("dd",entry.value);dd.lang=entry.lang;
-    dd.dir=entry.lang==="ar"?"rtl":"ltr";row.append(make("dt",bookingLabels[i]),dd);dl.append(row);
-   });
-   sec.append(dl);keepBookingSource(highlights.find(Boolean).source);
-   const overview=$("ht-overview");
-   if(overview)overview.after(sec);
+  const section=make("section",undefined,"ht-panel ht-profile-section"),list=make("dl",undefined,"ht-facts");
+  const normalize=v=>String(v??"").trim().replace(/\s+/g," ").toLowerCase();
+  const key=(label,value)=>normalize(label)+"|"+normalize(value);
+  const seen=new Set([...root.querySelectorAll("#ht-overview .ht-facts > div")].map(row=>key(row.querySelector("dt")?.textContent,row.querySelector("dd")?.textContent)));
+  function addFact(label,value,language){
+   if(value==null||!String(value).trim())return;
+   const k=key(label,value);if(seen.has(k))return;seen.add(k);
+   const row=make("div"),dd=make("dd",value);if(language){dd.lang=language;dd.dir=language==="ar"?"rtl":"ltr"}
+   row.append(make("dt",label),dd);list.append(row);
   }
-  const facts=specialFacts(h),list=make("dl",undefined,"ht-facts");const section=make("section",undefined,"ht-panel");
-  facts.forEach((value,i)=>{if(value===t.unknown)return;const div=make("div");div.append(make("dt",detail[i+2]),make("dd",value));list.append(div);});
+  highlights.forEach((entry,i)=>{if(!entry)return;addFact(bookingLabels[i],entry.value,entry.lang);if(entry.source)keepBookingSource(entry.source);});
+  specialFacts(h).forEach((value,i)=>{if(value!==t.unknown)addFact(detail[i+2],value);});
   for(const url of [h.source,h.details?.official,...(h.details?.sources||[]),h.bookingComparison?.source])keepBookingSource(url);
-  if(list.children.length){
-   section.append(make("h2",t.facts),list);
-   section.classList.add("ht-profile-section");$("ht-overview")?.after(section);
-  }
+  if(list.children.length){section.append(make("h2",t.facts),list);$("ht-overview")?.after(section);}
+  // The same plan link already appears in the hero. Distinguish selection from opening comparison.
+  const heroPlan=root.querySelector(".ht-hotel .ht-actions a[href$='#ht-plan']");
+  if(heroPlan)for(const a of panel.querySelectorAll("a[href$='#ht-plan']")){if(a.href===heroPlan.href)a.remove();}
+  const comparisonLabel=({en:"Open comparison",ar:"افتح المقارنة",de:"Vergleich öffnen",fr:"Ouvrir la comparaison",es:"Abrir comparación",it:"Apri il confronto",pl:"Otwórz porównanie",cs:"Otevřít porovnání",ru:"Открыть сравнение",tr:"Karşılaştırmayı aç"})[c.lang]||"Open comparison";
+  const compareLink=root.querySelector(".ht-hotel > p > a[href$='#ht-comparison']");
+  if(compareLink)compareLink.textContent=comparisonLabel;
   appendBookingSources();
  }
  function renderCompare(){const box=$("ht-compare-content");if(!box)return;box.replaceChildren();if(!state.compare.length){box.append(make("p",ui[6]));return;}
