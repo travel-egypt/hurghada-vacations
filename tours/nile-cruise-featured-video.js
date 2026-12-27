@@ -1,0 +1,23 @@
+(()=>{"use strict";
+  const section=document.querySelector("[data-cruise-film]");
+  if(!section)return;
+  const player=section.querySelector(".cruise-film-player");
+  const settings=section.querySelector(".cruise-film-settings");
+  const choices=[...section.querySelectorAll("[data-cruise-film-language]")];
+  const languageNames={en:"English",de:"Deutsch"};
+  if(!player||!settings||choices.length!==2)return;
+  let active=section.dataset.defaultLanguage;
+  choices.forEach(choice=>choice.addEventListener("click",()=>{
+    const lang=choice.dataset.cruiseFilmLanguage;
+    if(!Object.prototype.hasOwnProperty.call(languageNames,lang)||lang===active)return;
+    player.pause();
+    player.src=`nile-cruise-fleet-${lang}.mp4`;
+    player.poster=`nile-cruise-fleet-${lang}-poster.webp`;
+    player.setAttribute("aria-label",`${section.dataset.playerLabel} · ${languageNames[lang]}`);
+    player.load();
+    active=lang;
+    choices.forEach(item=>item.setAttribute("aria-pressed",String(item.dataset.cruiseFilmLanguage===lang)));
+  }));
+  player.addEventListener("contextmenu",event=>event.preventDefault());
+  settings.hidden=false;
+})();
