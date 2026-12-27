@@ -1,0 +1,15 @@
+.cruise-film-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,248px);align-items:center;gap:clamp(20px,4vw,48px);margin:20px 0 28px;padding:clamp(16px,3.5vw,34px);background:#fffdf5;border:1px solid #b5c9c6;border-radius:16px;overflow:hidden;box-shadow:0 10px 25px rgba(18,58,73,.05)}
+.cruise-film-copy{min-width:0;max-width:48rem}
+.cruise-film-copy h2{font-size:clamp(1.3rem,2.8vw,2rem);line-height:1.25;margin:0 0 10px}
+.cruise-film-copy p{margin:0 0 14px}
+.cruise-film-copy .cruise-film-meta{color:#176b67;font-weight:750;font-size:.88rem;letter-spacing:.025em}
+.cruise-film-settings[hidden]{display:none}
+.cruise-film-settings>span{display:block;font-weight:700;font-size:.85rem;margin-bottom:7px}
+.cruise-film-languages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:330px}
+.cruise-film-languages button{appearance:none;min-width:0;min-height:44px;margin:0;padding:8px 12px;border:1px solid #b5c9c6;border-radius:9px;background:#e4efec;color:#123a49;font:inherit;font-weight:750;cursor:pointer;text-align:center}
+.cruise-film-languages button[aria-pressed="true"]{background:#176b67;color:white;border-color:#176b67}
+.cruise-film-languages button:focus-visible{outline:3px solid #c88a34;outline-offset:3px}
+.cruise-film-media{min-width:0;display:grid;place-items:center;max-width:100%;border-radius:12px;background:#102d39;padding:6px;box-shadow:0 6px 20px rgba(11,30,41,.12)}
+.cruise-film-player{display:block;inline-size:100%;max-inline-size:236px;height:auto;aspect-ratio:9/16;max-block-size:420px;object-fit:contain;border-radius:8px;background:#071e2a}
+.cruise-film-alt{margin:10px auto 0;max-width:248px}
+@media(max-width:620px){.cruise-film-feature{grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0 22px;padding:16px}.cruise-film-copy h2{font-size:1.35rem}.cruise-film-copy p{font-size:.95rem;margin-bottom:10px}.cruise-film-languages{max-width:100%;gap:8px}.cruise-film-media{justify-self:center;inline-size:min(100%,226px)}.cruise-film-player{max-inline-size:214px;max-block-size:380px}}
