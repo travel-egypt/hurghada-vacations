@@ -17183,149 +17183,291 @@
       "id": "jaz-elite-asteria",
       "name": "JAZ Elite Asteria",
       "area": "sahl",
-      "district": "",
+      "district": "Sahl Hasheesh",
       "stars": 5,
       "features": [
         "allinclusive",
         "beach",
         "family",
         "pool",
-        "waterpark"
+        "waterpark",
+        "kidsclub",
+        "spa"
       ],
-      "rooms": 0,
+      "rooms": 633,
       "airport": 27,
       "source": "https://www.jazhotels.com/hoteldetail/78/overview",
       "details": {
         "official": "https://www.jazhotels.com/hoteldetail/78/overview",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-28",
         "beach": "private",
         "policy": "family",
-        "heated": true,
+        "heated": "winter",
         "sources": [
-          "https://www.booking.com/hotel/eg/jaz-asteria-beach.html"
-        ]
+          "https://www.booking.com/hotel/eg/jaz-asteria-beach.html",
+          "https://partner.jazhotels.com/Images/uploads/gallery/downloads/MagicWorldSerenaBeachClub/JAZ_Elite_Asteria_Factsheet_27042026.pdf",
+          "https://www.jazhotels.com/hoteldetail/78/activites",
+          "https://www.jazhotels.com/hoteldetail/78"
+        ],
+        "meals": "all-inclusive"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Superior rooms",
-            "detail": "Garden, pool, sea, partial sea and swim-up categories are listed."
-          },
-          {
-            "name": "Deluxe Family",
-            "detail": "Includes garden, pool, sea, partial sea and swim-up categories."
-          },
-          {
-            "name": "Family suites",
-            "detail": "Two bedrooms; standard and swim-up versions appear separately."
-          },
-          {
-            "name": "Executive and Grand suites",
-            "detail": "An Executive swim-up option and a Grand Suite with a separate living room are listed."
-          },
-          {
-            "name": "Royal suites",
-            "detail": "The listing distinguishes a Royal Suite with a pool from the Royal Queen category."
+            "name": "Accommodation",
+            "detail": "633 units: 147 Superior, 386 Deluxe Family, 7 Superior swim-up, 69 Family swim-up and 24 suites. Family suites have two bedrooms; Executive swim-up, Grand and Royal suites are listed separately."
           }
         ],
         "facilities": [
           {
-            "name": "Beach",
-            "detail": "A private beach area is listed."
-          },
-          {
-            "name": "In-room features",
-            "detail": "Listed room equipment includes air conditioning and a private bathroom."
+            "name": "Resort and facilities",
+            "detail": "Sahl Hasheesh, 250 m private beachfront, coral reef and jetty. Four pools, children's pool and water-slide pool are described as winter-heated in the April 2026 brochure; supervised kids' club and seven slides."
           }
         ],
         "dining": [
           {
-            "name": "Main restaurant",
-            "detail": "International dining."
-          },
-          {
-            "name": "Speciality restaurants",
-            "detail": "Italian, Arabic, Asian and Mexican options are listed."
-          },
-          {
-            "name": "Le Grill",
-            "detail": "Grill restaurant at the beach."
+            "name": "Dining and board",
+            "detail": "Main restaurant and five à la carte restaurants, beach grill and lobby bar. All-inclusive rates are offered; confirm local drinks, restaurant reservations, premium extras and rate-specific inclusions."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00; check-out by 12:00."
-          },
-          {
-            "name": "Children and beds",
-            "detail": "Children of all ages are welcome; extra beds are not listed as available."
-          },
-          {
-            "name": "Pets",
-            "detail": "The listing does not allow pets."
+            "name": "Before booking",
+            "detail": "Five stars, approximately 27 km from Hurghada Airport. Confirm room occupancy, swim-up access, slide age/height limits, reef access and weather conditions before booking. Spa, diving and some sports are extra."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف سوبيريور",
-                "detail": "توجد فئات بإطلالة على الحديقة أو المسبح أو البحر، وإطلالة بحرية جزئية، أو وصول مباشر للمسبح."
-              },
-              {
-                "name": "ديلوكس عائلية",
-                "detail": "تتوفر بإطلالات على الحديقة أو المسبح أو البحر، وإطلالة بحرية جزئية، أو وصول مباشر للمسبح."
-              },
-              {
-                "name": "أجنحة عائلية",
-                "detail": "بغرفتَي نوم، وتوجد فئتان: العادية والمتصلة بالمسبح."
-              },
-              {
-                "name": "الجناح التنفيذي والجناح الكبير",
-                "detail": "توجد فئة تنفيذية متصلة بالمسبح، وجناح كبير بغرفة معيشة منفصلة."
-              },
-              {
-                "name": "الأجنحة الملكية",
-                "detail": "تفرق القائمة بين جناح ملكي بمسبح وجناح ملكي بسرير مزدوج كبير."
+                "name": "الإقامة والغرف",
+                "detail": "633 وحدة: 147 سوبيريور، 386 ديلوكس عائلية، 7 سوبيريور سويم أب، 69 عائلية سويم أب و24 جناحًا. الأجنحة العائلية بغرفتي نوم؛ التنفيذي سويم أب والكبير والملكي فئات منفصلة."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ",
-                "detail": "تذكر القائمة وجود منطقة شاطئ خاص."
-              },
-              {
-                "name": "تجهيزات الغرف",
-                "detail": "من التجهيزات المدرجة تكييف وحمام خاص."
+                "name": "المنتجع والمرافق",
+                "detail": "سهل حشيش، شاطئ خاص بطول 250 مترًا وشعاب مرجانية وممر بحري. يذكر كتيب أبريل 2026 أربعة مسابح ومسبح أطفال ومسبح زلاقات تُدفأ شتاءً، ونادي أطفال تحت الإشراف وسبع زلاقات."
               }
             ],
             "dining": [
               {
-                "name": "المطعم الرئيسي",
-                "detail": "أطباق عالمية."
-              },
-              {
-                "name": "المطاعم المتخصصة",
-                "detail": "تذكر القائمة خيارات إيطالية وعربية وآسيوية ومكسيكية."
-              },
-              {
-                "name": "لو جريل",
-                "detail": "مطعم مشويات عند الشاطئ."
+                "name": "المطاعم ونظام الإقامة",
+                "detail": "مطعم رئيسي وخمسة مطاعم قائمة طعام ومشويات على الشاطئ وبار اللوبي. تتوفر أسعار إقامة شاملة؛ تأكد من المشروبات المحلية وحجز المطاعم والإضافات وشروط السعر."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "تسجيل الوصول من ١٤:٠٠ والمغادرة حتى ١٢:٠٠."
-              },
+                "name": "قبل الحجز",
+                "detail": "خمس نجوم وعلى بعد نحو 27 كم من مطار الغردقة. تأكد من سعة الغرفة والوصول للمسبح وحدود السن والطول للزلاقات والدخول للشعاب وحالة الطقس. السبا والغوص وبعض الرياضات برسوم."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "الأطفال والأسرّة",
-                "detail": "يُستقبل الأطفال بجميع الأعمار، ولا تتوفر أسرّة إضافية بحسب القائمة."
-              },
+                "name": "Unterkunft",
+                "detail": "633 Einheiten: 147 Superior, 386 Deluxe-Familienzimmer, 7 Superior Swim-up, 69 Familien-Swim-up und 24 Suiten. Familiensuiten haben zwei Schlafzimmer; Executive Swim-up, Grand und Royal sind eigene Kategorien."
+              }
+            ],
+            "facilities": [
               {
-                "name": "الحيوانات الأليفة",
-                "detail": "لا يُسمح بالحيوانات الأليفة."
+                "name": "Resort und Ausstattung",
+                "detail": "Sahl Hasheesh mit 250 m Privatstrand, Korallenriff und Steg. Laut Broschüre vom April 2026 werden vier Pools, Kinder- und Rutschenpool im Winter beheizt; betreuter Kinderclub und sieben Rutschen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants und Verpflegung",
+                "detail": "Hauptrestaurant, fünf À-la-carte-Restaurants, Strandgrill und Lobbybar. All-inclusive-Tarife werden angeboten; lokale Getränke, Restaurantreservierungen, Premium-Extras und Tarifleistungen bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Fünf Sterne, ca. 27 km zum Flughafen Hurghada. Belegung, Swim-up-Zugang, Alters-/Größengrenzen der Rutschen, Riffzugang und Wetter prüfen. Spa, Tauchen und manche Sportarten kosten extra."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Размещение",
+                "detail": "633 номера: 147 Superior, 386 Deluxe Family, 7 Superior swim-up, 69 семейных swim-up и 24 люкса. Семейные люксы имеют две спальни; Executive swim-up, Grand и Royal — отдельные категории."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Курорт и удобства",
+                "detail": "Сахл-Хашиш, частный пляж 250 м, риф и пирс. В брошюре апреля 2026 года указаны четыре бассейна, детский и бассейн с горками с зимним подогревом; детский клуб и семь горок."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и питание",
+                "detail": "Основной ресторан, пять ресторанов à la carte, гриль на пляже и лобби-бар. Доступны тарифы «всё включено»; уточняйте местные напитки, бронь ресторанов, доплаты и условия тарифа."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Пять звёзд, около 27 км от аэропорта Хургады. Уточняйте вместимость, доступ swim-up, ограничения возраста/роста на горках, доступ к рифу и погоду. Спа, дайвинг и некоторые виды спорта платные."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Hébergement",
+                "detail": "633 hébergements : 147 Superior, 386 Deluxe Family, 7 Superior swim-up, 69 Family swim-up et 24 suites. Suites familiales à deux chambres ; Executive swim-up, Grand et Royal sont des catégories distinctes."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Équipements et cadre",
+                "detail": "Sahl Hasheesh, plage privée de 250 m, récif et ponton. La brochure d’avril 2026 indique quatre piscines, un bassin pour enfants et un bassin de toboggans chauffés en hiver ; club enfants encadré et sept toboggans."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants et pension",
+                "detail": "Restaurant principal, cinq restaurants à la carte, grill de plage et bar du hall. Formules tout compris proposées ; confirmer boissons locales, réservations, suppléments premium et prestations du tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Cinq étoiles, environ 27 km de l'aéroport de Hurghada. Vérifier capacité, accès swim-up, limites d’âge/taille aux toboggans, accès au récif et météo. Spa, plongée et certains sports payants."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Zakwaterowanie",
+                "detail": "633 jednostki: 147 Superior, 386 rodzinnych Deluxe, 7 Superior swim-up, 69 rodzinnych swim-up i 24 apartamenty. Apartamenty rodzinne mają dwie sypialnie; Executive swim-up, Grand i Royal to osobne kategorie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Obiekt i udogodnienia",
+                "detail": "Sahl Hasheesh, prywatna plaża 250 m, rafa i pomost. Broszura z kwietnia 2026 podaje cztery baseny, basen dziecięcy i basen ze zjeżdżalniami ogrzewane zimą; klub dla dzieci i siedem zjeżdżalni."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i wyżywienie",
+                "detail": "Restauracja główna, pięć restauracji à la carte, grill na plaży i lobby bar. Dostępne all inclusive; należy potwierdzić lokalne napoje, rezerwacje, dodatki premium i świadczenia taryfy."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Pięć gwiazdek, ok. 27 km od lotniska w Hurghadzie. Sprawdzić obłożenie, dostęp swim-up, limity wieku/wzrostu na zjeżdżalniach, dostęp do rafy i pogodę. Spa, nurkowanie i część sportów płatne."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Alloggi",
+                "detail": "633 unità: 147 Superior, 386 Deluxe Family, 7 Superior swim-up, 69 Family swim-up e 24 suite. Suite familiari con due camere; Executive swim-up, Grand e Royal sono categorie separate."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort e servizi",
+                "detail": "Sahl Hasheesh, spiaggia privata di 250 m, barriera corallina e pontile. La brochure di aprile 2026 indica quattro piscine, vasca bambini e vasca scivoli riscaldate d'inverno; miniclub sorvegliato e sette scivoli."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione e trattamento",
+                "detail": "Ristorante principale, cinque ristoranti à la carte, grill sulla spiaggia e lobby bar. Disponibili tariffe all inclusive; confermare bevande locali, prenotazioni, extra premium e condizioni tariffarie."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Cinque stelle, circa 27 km dall'aeroporto di Hurghada. Verificare capienza, accesso swim-up, limiti di età/altezza degli scivoli, accesso alla barriera e meteo. Spa, immersioni e alcuni sport a pagamento."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Alojamiento",
+                "detail": "633 alojamientos: 147 Superior, 386 Deluxe Family, 7 Superior swim-up, 69 Family swim-up y 24 suites. Suites familiares de dos dormitorios; Executive swim-up, Grand y Royal son categorías distintas."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort e instalaciones",
+                "detail": "Sahl Hasheesh, playa privada de 250 m, arrecife y embarcadero. El folleto de abril de 2026 describe cuatro piscinas, piscina infantil y de toboganes climatizadas en invierno; club infantil supervisado y siete toboganes."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes y régimen",
+                "detail": "Restaurante principal, cinco restaurantes a la carta, parrilla de playa y bar del vestíbulo. Se ofrecen tarifas todo incluido; confirmar bebidas locales, reservas, extras premium y prestaciones de la tarifa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Cinco estrellas, a unos 27 km del aeropuerto de Hurghada. Verificar ocupación, acceso swim-up, límites de edad/altura de toboganes, acceso al arrecife y tiempo. Spa, buceo y algunos deportes de pago."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Ubytování",
+                "detail": "633 jednotek: 147 Superior, 386 Deluxe Family, 7 Superior swim-up, 69 Family swim-up a 24 apartmá. Rodinná apartmá mají dvě ložnice; Executive swim-up, Grand a Royal jsou samostatné kategorie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort a vybavení",
+                "detail": "Sahl Hasheesh, soukromá pláž 250 m, korálový útes a molo. Brožura z dubna 2026 uvádí čtyři bazény, dětský bazén a bazén se skluzavkami vyhřívané v zimě; dětský klub a sedm skluzavek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace a stravování",
+                "detail": "Hlavní restaurace, pět à la carte restaurací, plážový gril a lobby bar. Nabídka all inclusive; ověřte místní nápoje, rezervace, prémiové příplatky a podmínky tarifu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Pět hvězd, asi 27 km od letiště v Hurghadě. Ověřte kapacitu, přístup swim-up, věkové/výškové limity skluzavek, přístup k útesu a počasí. Spa, potápění a některé sporty za poplatek."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Konaklama",
+                "detail": "633 birim: 147 Superior, 386 Deluxe Family, 7 Superior swim-up, 69 aile swim-up ve 24 süit. Aile süitleri iki yatak odalıdır; Executive swim-up, Grand ve Royal ayrı kategorilerdir."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Tesis ve olanaklar",
+                "detail": "Sahl Hasheesh, 250 m özel plaj, mercan resifi ve iskele. Nisan 2026 broşüründe dört havuz, çocuk havuzu ve kaydırak havuzunun kışın ısıtıldığı belirtilir; gözetimli çocuk kulübü ve yedi kaydırak."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar ve pansiyon",
+                "detail": "Ana restoran, beş alakart restoran, plaj ızgarası ve lobi barı. Her şey dahil fiyatlar sunulur; yerel içecekleri, restoran rezervasyonlarını, premium ek ücretleri ve paket kapsamını doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Beş yıldız, Hurgada Havalimanı’na yaklaşık 27 km. Kapasiteyi, swim-up erişimini, kaydırak yaş/boy sınırlarını, resif erişimini ve hava durumunu doğrulayın. Spa, dalış ve bazı sporlar ücretli."
               }
             ]
           }
@@ -20069,156 +20211,575 @@
       "id": "jaz-neo-ivory",
       "name": "JAZ Neo Ivory",
       "area": "hurghada",
-      "district": "",
+      "district": "El Kawsar",
       "stars": 3,
       "features": [
         "apartment",
-        "breakfast"
+        "breakfast",
+        "pool"
       ],
-      "rooms": 0,
-      "airport": 0,
+      "rooms": 48,
+      "airport": 1,
       "source": "https://www.jazhotels.com/hoteldetail/27-egypt-hurghada-jaz-neo-ivory",
       "profile": {
         "rooms": [
           {
-            "name": "Suite",
-            "detail": "Twin beds and sofa bed; listed for two adults and one child."
-          },
-          {
-            "name": "Apartment",
-            "detail": "Queen bed, twin beds and sofa bed; listed for three adults and a child."
+            "name": "Accommodation",
+            "detail": "48 accommodation units: 44 suites and four two-bedroom apartments. Balcony with pool or garden view; kitchen equipment and other amenities depend on unit and request."
           }
         ],
         "facilities": [
           {
-            "name": "Swimming pool",
-            "detail": "Outdoor pool listed."
+            "name": "Resort and facilities",
+            "detail": "Compact El Kawsar city hotel with outdoor pool, Wi-Fi and round-the-clock reception. No direct beach access; the group directory lists the beach about 2 km away."
           }
         ],
         "dining": [
           {
-            "name": "Ivory Restaurant",
-            "detail": "On-site restaurant."
+            "name": "Dining and board",
+            "detail": "Room-only, bed-and-breakfast and half-board rates are advertised. The May 2026 brochure is inconsistent about lunch/dinner service; breakfast buffet and lobby bar are listed. Confirm meal arrangements on your chosen dates."
           }
         ],
         "tips": [
           {
-            "name": "Times and pets",
-            "detail": "Check in 14:00, check out by noon; pets are not allowed."
+            "name": "Before booking",
+            "detail": "Three stars, the group directory places it about 1 km from the airport. Confirm bed/cot capacity, accessibility needs, beach entry fees and transport. Room service, laundry and late checkout may cost extra."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "جناح",
-                "detail": "سريران منفردان وأريكة سرير؛ مدرج لشخصين بالغين وطفل."
-              },
-              {
-                "name": "شقة",
-                "detail": "سرير كوين وسريران منفردان وأريكة سرير؛ مدرجة لثلاثة بالغين وطفل."
+                "name": "الإقامة والغرف",
+                "detail": "48 وحدة إقامة: 44 جناحًا وأربع شقق بغرفتي نوم. شرفات بإطلالة على المسبح أو الحديقة؛ تجهيزات المطبخ وغيرها حسب الوحدة والطلب."
               }
             ],
             "facilities": [
               {
-                "name": "المسبح",
-                "detail": "مسبح خارجي."
+                "name": "المنتجع والمرافق",
+                "detail": "فندق صغير في حي الكوثر، بمسبح خارجي وواي فاي واستقبال طوال اليوم. لا يوجد دخول مباشر للشاطئ؛ دليل المجموعة يذكر أن الشاطئ يبعد نحو 2 كم."
               }
             ],
             "dining": [
               {
-                "name": "مطعم آيفوري",
-                "detail": "مطعم داخل الفندق."
+                "name": "المطاعم ونظام الإقامة",
+                "detail": "تُعرض أسعار بدون وجبات أو مع الإفطار أو نصف إقامة. كتيب مايو 2026 غير متسق بشأن الغداء والعشاء؛ يذكر بوفيه إفطار وبار اللوبي. تأكد من الوجبات خلال تواريخك."
               }
             ],
             "tips": [
               {
-                "name": "المواعيد والحيوانات الأليفة",
-                "detail": "الوصول من ١٤:٠٠ والمغادرة حتى الظهر؛ لا تُسمح الحيوانات الأليفة."
+                "name": "قبل الحجز",
+                "detail": "ثلاث نجوم؛ يذكر دليل المجموعة أن المطار يبعد نحو 1 كم. تأكد من سعة الأسرة وأسرّة الأطفال واحتياجات الوصول ورسوم الشاطئ والنقل. خدمة الغرف والغسيل والمغادرة المتأخرة قد تكون برسوم."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Unterkunft",
+                "detail": "48 Einheiten: 44 Suiten und vier Apartments mit zwei Schlafzimmern. Balkon mit Pool- oder Gartenblick; Küchenausstattung und weitere Extras je nach Einheit und Anfrage."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort und Ausstattung",
+                "detail": "Kleines Stadthotel in El Kawsar mit Außenpool, WLAN und 24-Stunden-Rezeption. Kein direkter Strandzugang; das Gruppenverzeichnis nennt etwa 2 km zum Strand."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants und Verpflegung",
+                "detail": "Tarife ohne Verpflegung, mit Frühstück oder Halbpension. Die Broschüre vom Mai 2026 widerspricht sich zu Mittag-/Abendessen; Frühstücksbuffet und Lobbybar sind genannt. Verpflegung für die Reisedaten bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Drei Sterne, laut Gruppenverzeichnis ca. 1 km zum Flughafen. Betten-/Babybettbelegung, Barrierefreiheit, Strandeintritt und Transport prüfen. Zimmerservice, Wäsche und später Check-out können extra kosten."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Размещение",
+                "detail": "48 единиц: 44 люкса и четыре двухспальных апартамента. Балкон с видом на бассейн или сад; кухонное оснащение и другие удобства зависят от категории и запроса."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Курорт и удобства",
+                "detail": "Небольшой городской отель в Эль-Каусаре с открытым бассейном, Wi-Fi и круглосуточной стойкой. Прямого выхода к пляжу нет; каталог группы указывает около 2 км до пляжа."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и питание",
+                "detail": "Предлагаются тарифы без питания, с завтраком и полупансионом. Брошюра мая 2026 противоречива насчёт обеда и ужина; указаны завтрак-буфет и лобби-бар. Уточняйте питание на даты поездки."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Три звезды, по каталогу группы около 1 км до аэропорта. Уточняйте вместимость, детские кроватки, доступность, плату за пляж и транспорт. Обслуживание в номере, стирка и поздний выезд могут быть платными."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Hébergement",
+                "detail": "48 hébergements : 44 suites et quatre appartements à deux chambres. Balcon donnant sur piscine ou jardin ; équipement de cuisine et autres commodités selon unité et demande."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Équipements et cadre",
+                "detail": "Petit hôtel urbain à El Kawsar avec piscine extérieure, Wi-Fi et réception 24 h/24. Pas d’accès direct à la plage ; le catalogue du groupe indique environ 2 km jusqu’à la plage."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants et pension",
+                "detail": "Tarifs chambre seule, petit-déjeuner ou demi-pension proposés. La brochure de mai 2026 est contradictoire sur déjeuner/dîner ; buffet du matin et bar du hall sont indiqués. Confirmer les repas aux dates choisies."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Trois étoiles, environ 1 km de l'aéroport selon le catalogue du groupe. Vérifier capacité, lit bébé, accessibilité, accès payant à la plage et transport. Service en chambre, blanchisserie et départ tardif peuvent être payants."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Zakwaterowanie",
+                "detail": "48 jednostek: 44 apartamenty typu suite i cztery apartamenty z dwiema sypialniami. Balkon z widokiem na basen lub ogród; wyposażenie kuchni i inne udogodnienia zależą od typu i zamówienia."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Obiekt i udogodnienia",
+                "detail": "Niewielki hotel miejski w El Kawsar z basenem zewnętrznym, Wi-Fi i całodobową recepcją. Brak bezpośredniego dostępu do plaży; katalog grupy wskazuje około 2 km."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i wyżywienie",
+                "detail": "Taryfy bez wyżywienia, ze śniadaniem lub HB. Broszura z maja 2026 jest niespójna w kwestii lunchu/kolacji; wymienia bufet śniadaniowy i lobby bar. Potwierdzić posiłki na wybrane daty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Trzy gwiazdki, według katalogu około 1 km od lotniska. Sprawdzić obłożenie, łóżeczka, dostępność, opłaty plażowe i transport. Obsługa pokojowa, pranie i późne wymeldowanie mogą być płatne."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Alloggi",
+                "detail": "48 unità: 44 suite e quattro appartamenti con due camere da letto. Balcone con vista piscina o giardino; attrezzature da cucina e altri servizi secondo unità e richiesta."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort e servizi",
+                "detail": "Piccolo hotel urbano a El Kawsar con piscina esterna, Wi-Fi e reception 24 ore. Nessun accesso diretto alla spiaggia; il catalogo del gruppo indica circa 2 km."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione e trattamento",
+                "detail": "Tariffe solo camera, colazione o mezza pensione. La brochure di maggio 2026 è incoerente su pranzo/cena; indica colazione a buffet e lobby bar. Confermare i pasti nelle date prescelte."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Tre stelle, circa 1 km dall'aeroporto secondo il catalogo. Verificare occupazione, culle, accessibilità, costi spiaggia e trasporto. Servizio in camera, lavanderia e check-out tardivo possono essere a pagamento."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Alojamiento",
+                "detail": "48 unidades: 44 suites y cuatro apartamentos con dos dormitorios. Balcón con vistas a piscina o jardín; cocina y otros servicios según unidad y solicitud."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort e instalaciones",
+                "detail": "Pequeño hotel urbano en El Kawsar, piscina exterior, Wi-Fi y recepción 24 horas. No tiene acceso directo a la playa; el catálogo del grupo indica unos 2 km."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes y régimen",
+                "detail": "Tarifas de solo alojamiento, desayuno o media pensión. El folleto de mayo de 2026 es contradictorio sobre almuerzo/cena; incluye desayuno bufé y bar del vestíbulo. Confirmar comidas para las fechas elegidas."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Tres estrellas, a unos 1 km del aeropuerto según el catálogo. Verificar ocupación, cunas, accesibilidad, tarifas de playa y transporte. Servicio de habitaciones, lavandería y salida tardía pueden ser de pago."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Ubytování",
+                "detail": "48 jednotek: 44 apartmá a čtyři dvouložnicové apartmány. Balkon s výhledem na bazén či zahradu; kuchyňské vybavení a další služby dle jednotky a požadavku."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort a vybavení",
+                "detail": "Menší městský hotel v El Kawsar s venkovním bazénem, Wi-Fi a nepřetržitou recepcí. Bez přímého přístupu na pláž; katalog skupiny uvádí asi 2 km."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace a stravování",
+                "detail": "Tarify bez stravy, se snídaní či polopenzí. Brožura z května 2026 si protiřečí ohledně oběda/večeře; uvádí snídaňový bufet a lobby bar. Ověřte stravování pro zvolené termíny."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Tři hvězdy, dle katalogu asi 1 km od letiště. Ověřte obsazenost, postýlky, bezbariérovost, vstupné na pláž a dopravu. Pokojová služba, praní a pozdní odjezd mohou být zpoplatněny."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Konaklama",
+                "detail": "48 konaklama birimi: 44 süit ve iki yatak odalı dört daire. Havuz veya bahçe manzaralı balkon; mutfak donanımı ve diğer olanaklar birime ve talebe göre değişir."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Tesis ve olanaklar",
+                "detail": "El Kawsar’da açık havuz, Wi-Fi ve 24 saat resepsiyon bulunan küçük şehir oteli. Doğrudan plaj erişimi yoktur; grup kataloğu plaja yaklaşık 2 km mesafe belirtir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar ve pansiyon",
+                "detail": "Sadece oda, kahvaltı dahil veya yarım pansiyon fiyatları sunulur. Mayıs 2026 broşüründe öğle/akşam yemeği bilgileri çelişkili; kahvaltı büfesi ve lobi barı listelenir. Tarihlerinizdeki öğünleri doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Üç yıldız; grup kataloğuna göre havalimanına yaklaşık 1 km. Kapasiteyi, bebek yatağını, erişilebilirliği, plaj giriş ücretini ve ulaşımı doğrulayın. Oda servisi, çamaşır ve geç çıkış ücretli olabilir."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-28",
         "sources": [
-          "https://www.booking.com/hotel/eg/sol-y-mar-ivory-suites.html"
-        ]
+          "https://www.booking.com/hotel/eg/sol-y-mar-ivory-suites.html",
+          "https://partner.jazhotels.com/Images/uploads/gallery/downloads/solymarivorysuites/JAZ%20NEO%20Ivory_factsheet_08052026.pdf",
+          "https://www.jazhotels.com/de/destinations/hurghada"
+        ],
+        "official": "https://www.jazhotels.com/hoteldetail/27-egypt-hurghada-jaz-neo-ivory"
       }
     },
     {
       "id": "jaz-palmariva",
       "name": "JAZ Palmariva Beach",
       "area": "makadi",
-      "district": "",
-      "stars": 0,
+      "district": "Madinat Makadi",
+      "stars": 5,
       "features": [
         "allinclusive",
         "beach",
-        "family"
+        "family",
+        "pool",
+        "kidsclub",
+        "spa"
       ],
       "rooms": 339,
       "airport": 35,
-      "source": "https://www.jazhotels.com/hoteldetail/91-egypt-hurghada-makadi-bay-jaz-palmariva-beach/faq",
+      "source": "https://www.jazhotels.com/hoteldetail/91/overview",
       "details": {
-        "official": "https://www.jazhotels.com/hoteldetail/91-egypt-hurghada-makadi-bay-jaz-palmariva-beach/faq",
-        "reviewed": "2026-12-16",
+        "official": "https://www.jazhotels.com/hoteldetail/91/overview",
+        "reviewed": "2026-12-28",
         "beach": "private",
         "meals": "all-inclusive",
         "policy": "family",
         "sources": [
-          "https://jaz-palmariva-beach.jazhotels.com/",
-          "https://www.booking.com/hotel/eg/labranda-club-makadi-ex-club-azur.html"
+          "https://www.booking.com/hotel/eg/labranda-club-makadi-ex-club-azur.html",
+          "https://partner.jazhotels.com/Images/uploads/gallery/downloads/jazpalmarivabeach/JAZ%20Palmariva%20Beach%20Factsheet%20x.pdf.pdf",
+          "https://www.jazhotels.com/hoteldetail/91-egypt-hurghada-makadi-bay-jaz-palmariva-beach/faq",
+          "https://www.jazhotels.com/hoteldetail/91/activities"
         ]
       },
       "profile": {
-        "rooms": [],
+        "rooms": [
+          {
+            "name": "Accommodation",
+            "detail": "339 rooms: 183 Superior and 120 Deluxe, both 31 m²; 36 Family Deluxe at 36 m². View and occupancy depend on category."
+          }
+        ],
         "facilities": [
           {
-            "name": "Swimming and wellness",
-            "detail": "Private beachfront, two pools, spa, Wi-Fi and an airport shuttle are listed."
+            "name": "Resort and facilities",
+            "detail": "Private beachfront in Makadi Bay, heated pool and separate children's pool, kids' club, gym, tennis and squash. Makadi Water World is mentioned; confirm access and charges."
           }
         ],
         "dining": [
           {
-            "name": "Restaurants",
-            "detail": "Four venues are listed, including Otantik all-day dining, Blue Sky Beach and Levante Oriental."
+            "name": "Dining and board",
+            "detail": "Otantik buffet; Sofra Middle Eastern and Nino's Italian dinner with advance reservations. Official FAQ describes all-inclusive meals, snacks, soft drinks and local alcohol; promenade venues and premium items may cost extra."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "From 14:00 and by noon; give arrival time in advance and bring photo ID and credit card."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "All ages welcome; pets are not accepted."
+            "name": "Before booking",
+            "detail": "Five stars according to the official hotel page. Roughly 34–35 km from airport. Confirm exact meal tariff, restaurant entitlement, child policies, beach access and transport."
           }
         ],
         "translations": {
           "ar": {
-            "rooms": [],
+            "rooms": [
+              {
+                "name": "الإقامة والغرف",
+                "detail": "339 غرفة: 183 سوبيريور و120 ديلوكس بمساحة 31 م² لكل فئة، و36 ديلوكس عائلية بمساحة 36 م². الإطلالة والسعة حسب الفئة."
+              }
+            ],
             "facilities": [
               {
-                "name": "المسابح والاسترخاء",
-                "detail": "يذكر الإعلان شاطئًا خاصًا ومسبحين وسبا وواي فاي ونقلًا للمطار."
+                "name": "المنتجع والمرافق",
+                "detail": "شاطئ خاص في خليج مكادي، مسبح مُدفأ ومسبح أطفال منفصل ونادٍ للأطفال وصالة رياضية وتنس وإسكواش. يذكر الفندق مكادي ووتر وورلد؛ تأكد من الدخول والرسوم."
               }
             ],
             "dining": [
               {
-                "name": "المطاعم",
-                "detail": "يذكر الإعلان أربع وجهات للأكل منها أوتانتيك طوال اليوم وبلو سكاي على الشاطئ وليفانتي الشرقي."
+                "name": "المطاعم ونظام الإقامة",
+                "detail": "بوفيه أوتانتيك، ومطعم سفرة الشرقي ونينوز الإيطالي للعشاء بحجز مسبق. الأسئلة الرسمية توضح أن الشامل يتضمن الوجبات والوجبات الخفيفة والمشروبات الغازية والكحول المحلي؛ بعض مطاعم الممشى والخدمات المميزة قد تكون برسوم."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. أبلغ الفندق بموعد الوصول مسبقًا وأحضر هوية بصورة وبطاقة ائتمان."
-              },
+                "name": "قبل الحجز",
+                "detail": "خمس نجوم بحسب صفحة الفندق الرسمية، نحو 34–35 كم من المطار. تأكد من نظام الوجبات واستحقاق المطاعم وسياسات الأطفال ودخول الشاطئ والنقل."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "الأطفال والحيوانات",
-                "detail": "يرحّب بالأطفال من كل الأعمار ولا تُقبل الحيوانات الأليفة."
+                "name": "Unterkunft",
+                "detail": "339 Zimmer: 183 Superior und 120 Deluxe mit je 31 m², 36 Familien-Deluxe mit 36 m². Aussicht und Belegung je nach Kategorie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort und Ausstattung",
+                "detail": "Privatstrand in Makadi Bay, beheizter Pool und separater Kinderpool, Kinderclub, Fitnessraum, Tennis und Squash. Makadi Water World wird genannt; Eintritt und Kosten bestätigen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants und Verpflegung",
+                "detail": "Otantik-Buffet; orientalisches Sofra und italienisches Nino's abends mit Reservierung. Laut FAQ umfasst All-inclusive Mahlzeiten, Snacks, Softdrinks und lokalen Alkohol; Promenadenlokale und Premiumartikel können extra kosten."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Fünf Sterne laut offizieller Hotelseite, ca. 34–35 km zum Flughafen. Verpflegungstarif, Restaurantansprüche, Kinderregeln, Strandzugang und Transport bestätigen."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Размещение",
+                "detail": "339 номеров: 183 Superior и 120 Deluxe по 31 м²; 36 Family Deluxe по 36 м². Вид и вместимость зависят от категории."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Курорт и удобства",
+                "detail": "Частный пляж в Макади-Бей, бассейн с подогревом и отдельный детский бассейн, детский клуб, зал, теннис и сквош. Упоминается Makadi Water World; уточняйте доступ и стоимость."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и питание",
+                "detail": "Буфет Otantik; восточный Sofra и итальянский Nino's на ужин по записи. Официальный FAQ включает питание, закуски, безалкогольные и местные алкогольные напитки в all inclusive; заведения променада и премиум могут быть платными."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Пять звёзд по официальной странице, около 34–35 км от аэропорта. Уточняйте тариф питания, доступ в рестораны, детские правила, пляж и транспорт."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Hébergement",
+                "detail": "339 chambres : 183 Superior et 120 Deluxe de 31 m², 36 Family Deluxe de 36 m². Vue et capacité selon catégorie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Équipements et cadre",
+                "detail": "Plage privée à Makadi Bay, piscine chauffée et bassin enfants séparé, club enfants, fitness, tennis et squash. Makadi Water World est mentionné ; confirmer l’accès et les frais."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants et pension",
+                "detail": "Buffet Otantik ; Sofra oriental et Nino's italien au dîner sur réservation. Selon la FAQ, le tout compris couvre repas, snacks, boissons sans alcool et alcool local ; les restaurants de la promenade et articles premium peuvent être payants."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Cinq étoiles selon le site officiel, à environ 34–35 km de l'aéroport. Confirmer tarif repas, accès restaurants, règles enfants, plage et transport."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Zakwaterowanie",
+                "detail": "339 pokoi: 183 Superior i 120 Deluxe po 31 m² oraz 36 rodzinnych Deluxe po 36 m². Widok i obłożenie zależą od kategorii."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Obiekt i udogodnienia",
+                "detail": "Prywatna plaża w Makadi Bay, podgrzewany basen i osobny basen dziecięcy, miniklub, siłownia, tenis i squash. Wymieniono Makadi Water World; potwierdzić wstęp i opłaty."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i wyżywienie",
+                "detail": "Bufet Otantik; orientalna Sofra i włoska Nino's na kolację z rezerwacją. Według FAQ all inclusive obejmuje posiłki, przekąski, napoje bezalkoholowe i lokalny alkohol; lokale na promenadzie i produkty premium mogą być płatne."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Pięć gwiazdek według oficjalnej strony, około 34–35 km od lotniska. Potwierdzić taryfę wyżywienia, dostęp do restauracji, zasady dla dzieci, plażę i transport."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Alloggi",
+                "detail": "339 camere: 183 Superior e 120 Deluxe di 31 m²; 36 Family Deluxe di 36 m². Vista e capienza secondo categoria."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort e servizi",
+                "detail": "Spiaggia privata a Makadi Bay, piscina riscaldata e vasca bambini separata, miniclub, palestra, tennis e squash. È citato Makadi Water World; confermare accesso e costi."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione e trattamento",
+                "detail": "Buffet Otantik; Sofra mediorientale e Nino's italiano a cena su prenotazione. La FAQ include pasti, snack, analcolici e alcolici locali nell’all inclusive; locali del lungomare e prodotti premium possono costare extra."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Cinque stelle secondo il sito ufficiale, circa 34–35 km dall'aeroporto. Confermare formula pasti, accesso ristoranti, regole per bambini, spiaggia e trasporto."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Alojamiento",
+                "detail": "339 habitaciones: 183 Superior y 120 Deluxe de 31 m²; 36 Family Deluxe de 36 m². Vistas y ocupación según categoría."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort e instalaciones",
+                "detail": "Playa privada en Makadi Bay, piscina climatizada y piscina infantil separada, club infantil, gimnasio, tenis y squash. Se menciona Makadi Water World; confirmar entrada y tarifas."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes y régimen",
+                "detail": "Bufé Otantik; Sofra oriental y Nino's italiano para cenar con reserva. Según la FAQ, todo incluido cubre comidas, aperitivos, refrescos y alcohol local; locales del paseo y productos premium pueden ser de pago."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Cinco estrellas según la web oficial, a unos 34–35 km del aeropuerto. Confirmar régimen, acceso a restaurantes, normas infantiles, playa y transporte."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Ubytování",
+                "detail": "339 pokojů: 183 Superior a 120 Deluxe po 31 m²; 36 Family Deluxe po 36 m². Výhled a obsazenost dle kategorie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort a vybavení",
+                "detail": "Soukromá pláž v Makadi Bay, vyhřívaný bazén a samostatný dětský bazén, dětský klub, posilovna, tenis a squash. Uvádí se Makadi Water World; ověřte vstup a poplatky."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace a stravování",
+                "detail": "Bufet Otantik; orientální Sofra a italské Nino's na večeři s rezervací. Podle FAQ zahrnuje all inclusive jídla, občerstvení, nealko a místní alkohol; podniky na promenádě a prémiové položky mohou být placené."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Pět hvězd dle oficiální stránky, asi 34–35 km od letiště. Ověřte stravovací tarif, nárok na restaurace, pravidla pro děti, pláž a dopravu."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Konaklama",
+                "detail": "339 oda: 183 Superior ve 120 Deluxe, her biri 31 m²; 36 Family Deluxe, 36 m². Manzara ve kapasite kategoriye göre değişir."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Tesis ve olanaklar",
+                "detail": "Makadi Bay’de özel plaj, ısıtmalı havuz ve ayrı çocuk havuzu, çocuk kulübü, spor salonu, tenis ve squash. Makadi Water World belirtiliyor; giriş ve ücretleri doğrulayın."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar ve pansiyon",
+                "detail": "Otantik açık büfe; Orta Doğu mutfağı Sofra ve İtalyan Nino's akşam yemeğinde rezervasyonla. Resmî SSS’ye göre her şey dahil öğün, atıştırmalık, alkolsüz ve yerel alkollü içecekleri kapsar; promenad mekânları ve premium ürünler ücretli olabilir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Resmî siteye göre beş yıldız, havalimanına yaklaşık 34–35 km. Öğün paketini, restoran haklarını, çocuk kurallarını, plaj erişimini ve ulaşımı doğrulayın."
               }
             ]
           }
@@ -20229,81 +20790,295 @@
       "id": "jaz-soma-beach",
       "name": "JAZ Soma Beach",
       "area": "soma",
-      "district": "",
+      "district": "Ras Soma, Safaga",
       "stars": 4,
       "features": [
-        "allinclusive"
+        "allinclusive",
+        "beach",
+        "family",
+        "pool",
+        "kidsclub",
+        "spa"
       ],
       "rooms": 0,
-      "airport": 0,
-      "source": "https://www.jazhotels.com/destinations/hurghada",
+      "airport": 45,
+      "source": "https://www.jazhotels.com/hoteldetail/62/overview",
       "profile": {
         "rooms": [
           {
-            "name": "Standard and Superior rooms",
-            "detail": "The Standard Twin has a French window. Superior king/twin and triple options are listed with garden, pool or side-sea views depending on category."
-          },
-          {
-            "name": "Deluxe Family",
-            "detail": "Garden, pool and partial-sea-view Deluxe Family categories are listed."
+            "name": "Accommodation",
+            "detail": "Superior, Deluxe, connected family rooms and suites. The May 2026 brochure states 433 total rooms but its category counts do not reconcile; confirm inventory. Standard Twin has a French window rather than a balcony."
           }
         ],
         "facilities": [
           {
-            "name": "Two pools and parking",
-            "detail": "The listing shows two swimming pools and free private parking."
+            "name": "Resort and facilities",
+            "detail": "Ras Soma, Safaga: private sandy beach, two pools (one heated in winter), children's pool with two slides, kids' club, playground and gym. Spa and diving have extra charges."
           }
         ],
         "dining": [
           {
-            "name": "Five on-site venues",
-            "detail": "Oasis, Olivio, Fayrouz, Remal Beach and Aqua Snacks are listed."
+            "name": "Dining and board",
+            "detail": "Oasis buffet, Remal beach, Aqua snacks, Fayrouz and Olivo. The brochure describes one à la carte dinner per week at Fayrouz or Olivo; local drinks available, but exact alcohol and premium inclusions depend on the confirmed rate."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and families",
-            "detail": "Check-in from 14:00; checkout by noon. Children are welcome, cots are subject to category and availability, and no pets are allowed."
+            "name": "Before booking",
+            "detail": "Four stars and about 45 km from Hurghada Airport, 10 minutes by car to Safaga according to the brochure. Confirm dates, family occupancy, balcony category, slide rules and the all-inclusive package."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف ستاندرد وسوبيريور",
-                "detail": "ستاندرد توين بشباك فرنسي. سوبيريور كينج أو توين أو تريبل بإطلالات حديقة أو مسبح أو بحر جانبية حسب الفئة."
-              },
-              {
-                "name": "ديلوكس عائلي",
-                "detail": "فئات ديلوكس عائلي بإطلالة حديقة أو مسبح أو إطلالة جزئية على البحر."
+                "name": "الإقامة والغرف",
+                "detail": "غرف سوبيريور وديلوكس وعائلية متصلة وأجنحة. كتيب مايو 2026 يذكر 433 غرفة إجمالًا لكن مجموع الفئات غير متطابق؛ يلزم التأكيد. ستاندرد توين بشباك فرنسي بدل الشرفة."
               }
             ],
             "facilities": [
               {
-                "name": "مسبحان وموقف سيارات",
-                "detail": "الإدراج بيذكر مسبحين وموقف سيارات خاص مجاني."
+                "name": "المنتجع والمرافق",
+                "detail": "راس سوما، سفاجا: شاطئ رملي خاص، مسبحان أحدهما مُدفأ شتاءً، ومسبح أطفال بزلاقتين ونادٍ وملعب للأطفال وصالة رياضية. السبا والغوص برسوم."
               }
             ],
             "dining": [
               {
-                "name": "خمسة أماكن للأكل",
-                "detail": "أواسيس وأوليفيو وفيروز ورمال بيتش وأكوا سناكس."
+                "name": "المطاعم ونظام الإقامة",
+                "detail": "بوفيه أواسيس ورمال الشاطئ وأكوا سناكس وفيروز وأوليفو. يذكر الكتيب عشاء قائمة طعام واحدًا أسبوعيًا في فيروز أو أوليفو؛ توجد مشروبات محلية لكن شمول الكحول والخدمات المميزة حسب السعر المؤكد."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والإقامة العائلية",
-                "detail": "الدخول من ٢ ظهرًا والمغادرة لحد الظهر. الأطفال مرحب بيهم وأسرّة الأطفال حسب الفئة والتوافر. الحيوانات الأليفة غير مسموح بيها."
+                "name": "قبل الحجز",
+                "detail": "أربع نجوم ونحو 45 كم من مطار الغردقة، و10 دقائق بالسيارة إلى سفاجا حسب الكتيب. تأكد من التواريخ والإشغال العائلي وفئة الشرفة وقواعد الزلاقات ونظام الشامل."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Unterkunft",
+                "detail": "Superior, Deluxe, verbundene Familienzimmer und Suiten. Die Broschüre Mai 2026 nennt 433 Zimmer, die Kategorien summieren sich jedoch nicht darauf; Bestand bestätigen. Standard Twin hat ein französisches Fenster statt Balkon."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort und Ausstattung",
+                "detail": "Ras Soma, Safaga: privater Sandstrand, zwei Pools (einer im Winter beheizt), Kinderpool mit zwei Rutschen, Kinderclub, Spielplatz und Fitnessraum. Spa und Tauchen gegen Gebühr."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants und Verpflegung",
+                "detail": "Oasis-Buffet, Remal Beach, Aqua Snacks, Fayrouz und Olivo. Laut Broschüre ein À-la-carte-Abendessen pro Woche bei Fayrouz oder Olivo; lokale Getränke verfügbar, Alkohol und Premiumleistungen tarifabhängig bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Vier Sterne, ca. 45 km zum Flughafen Hurghada und laut Broschüre 10 Autominuten nach Safaga. Reisedaten, Familienbelegung, Balkonkategorie, Rutschenregeln und All-inclusive-Tarif prüfen."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Размещение",
+                "detail": "Superior, Deluxe, смежные семейные номера и люксы. Брошюра мая 2026 указывает 433 номера, но суммы по категориям не совпадают; уточняйте. Standard Twin с французским окном вместо балкона."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Курорт и удобства",
+                "detail": "Рас-Сома, Сафага: частный песчаный пляж, два бассейна (один с зимним подогревом), детский бассейн с двумя горками, клуб, площадка и спортзал. Спа и дайвинг платные."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и питание",
+                "detail": "Буфет Oasis, Remal Beach, Aqua Snacks, Fayrouz и Olivo. По брошюре один ужин à la carte в неделю в Fayrouz или Olivo; доступны местные напитки, включение алкоголя и премиум зависит от тарифа."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Четыре звезды, около 45 км от аэропорта Хургады и 10 минут на машине до Сафаги по брошюре. Уточняйте даты, семейную вместимость, балкон, правила горок и пакет all inclusive."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Hébergement",
+                "detail": "Superior, Deluxe, chambres familiales communicantes et suites. La brochure de mai 2026 annonce 433 chambres, mais les catégories ne totalisent pas ce chiffre ; confirmer. Standard Twin avec fenêtre à la française, sans balcon."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Équipements et cadre",
+                "detail": "Ras Soma, Safaga : plage privée de sable, deux piscines (une chauffée en hiver), bassin enfants avec deux toboggans, club, aire de jeux et fitness. Spa et plongée payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants et pension",
+                "detail": "Buffet Oasis, Remal Beach, Aqua Snacks, Fayrouz et Olivo. La brochure indique un dîner à la carte par semaine chez Fayrouz ou Olivo ; boissons locales disponibles, alcool et prestations premium selon tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Quatre étoiles, environ 45 km de l'aéroport de Hurghada et 10 minutes en voiture de Safaga selon la brochure. Confirmer dates, capacité familiale, balcon, règles des toboggans et formule tout compris."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Zakwaterowanie",
+                "detail": "Superior, Deluxe, połączone pokoje rodzinne i apartamenty. Broszura z maja 2026 podaje 433 pokoje, lecz suma kategorii jest inna; potwierdzić. Standard Twin ma okno francuskie zamiast balkonu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Obiekt i udogodnienia",
+                "detail": "Ras Soma, Safaga: prywatna piaszczysta plaża, dwa baseny (jeden ogrzewany zimą), basen dziecięcy z dwiema zjeżdżalniami, klub i plac zabaw oraz siłownia. Spa i nurkowanie płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i wyżywienie",
+                "detail": "Bufet Oasis, Remal Beach, Aqua Snacks, Fayrouz i Olivo. Broszura wymienia jedną kolację à la carte tygodniowo w Fayrouz lub Olivo; lokalne napoje dostępne, alkohol i premium zależą od taryfy."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Cztery gwiazdki, około 45 km od lotniska i 10 minut autem do Safagi według broszury. Potwierdzić daty, obłożenie rodzinne, balkon, zasady zjeżdżalni i all inclusive."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Alloggi",
+                "detail": "Superior, Deluxe, camere familiari comunicanti e suite. La brochure di maggio 2026 indica 433 camere, ma le categorie non tornano; confermare. Standard Twin con finestra alla francese, senza balcone."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort e servizi",
+                "detail": "Ras Soma, Safaga: spiaggia privata di sabbia, due piscine (una riscaldata d'inverno), vasca bambini con due scivoli, miniclub, area giochi e palestra. Spa e immersioni a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione e trattamento",
+                "detail": "Buffet Oasis, Remal Beach, Aqua Snacks, Fayrouz e Olivo. La brochure cita una cena à la carte a settimana da Fayrouz o Olivo; bevande locali disponibili, alcol e premium secondo tariffa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Quattro stelle, circa 45 km dall'aeroporto di Hurghada e 10 minuti in auto da Safaga secondo la brochure. Confermare date, capienza familiare, categoria balcone, regole scivoli e all inclusive."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Alojamiento",
+                "detail": "Superior, Deluxe, habitaciones familiares comunicadas y suites. El folleto de mayo de 2026 indica 433 habitaciones, pero la suma por categorías no coincide; confirmar. Standard Twin con ventana francesa, sin balcón."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort e instalaciones",
+                "detail": "Ras Soma, Safaga: playa privada de arena, dos piscinas (una climatizada en invierno), piscina infantil con dos toboganes, club infantil, parque y gimnasio. Spa y buceo de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes y régimen",
+                "detail": "Bufé Oasis, Remal Beach, Aqua Snacks, Fayrouz y Olivo. El folleto señala una cena a la carta por semana en Fayrouz u Olivo; bebidas locales disponibles, alcohol y premium según tarifa confirmada."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Cuatro estrellas, unos 45 km del aeropuerto de Hurghada y 10 minutos en coche de Safaga según el folleto. Confirmar fechas, ocupación familiar, categoría con balcón, normas de toboganes y todo incluido."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Ubytování",
+                "detail": "Superior, Deluxe, propojené rodinné pokoje a apartmá. Brožura z května 2026 uvádí 433 pokojů, ale součet kategorií nesouhlasí; ověřte. Standard Twin má francouzské okno místo balkonu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Resort a vybavení",
+                "detail": "Ras Soma, Safaga: soukromá písečná pláž, dva bazény (jeden vyhřívaný v zimě), dětský bazén se dvěma skluzavkami, dětský klub, hřiště a posilovna. Spa a potápění za poplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace a stravování",
+                "detail": "Bufet Oasis, Remal Beach, Aqua Snacks, Fayrouz a Olivo. Brožura uvádí jednu večeři à la carte týdně ve Fayrouz nebo Olivo; místní nápoje dostupné, alkohol a premium dle tarifu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Čtyři hvězdy, asi 45 km od letiště v Hurghadě a 10 minut jízdy do Safagy dle brožury. Ověřte termíny, rodinnou kapacitu, balkon, pravidla skluzavek a balíček all inclusive."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Konaklama",
+                "detail": "Superior, Deluxe, bağlantılı aile odaları ve süitler. Mayıs 2026 broşüründe 433 oda belirtilir, kategori toplamı uyuşmadığından doğrulayın. Standard Twin balkon yerine Fransız pencerelidir."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Tesis ve olanaklar",
+                "detail": "Ras Soma, Safaga: özel kum plaj, iki havuz (biri kışın ısıtılır), iki kaydıraklı çocuk havuzu, çocuk kulübü, oyun alanı ve spor salonu. Spa ve dalış ücretli."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar ve pansiyon",
+                "detail": "Oasis açık büfe, Remal Beach, Aqua Snacks, Fayrouz ve Olivo. Broşür Fayrouz veya Olivo’da haftada bir alakart akşam yemeği belirtir; yerel içecekler mevcut, alkol ve premium kapsamı pakete bağlıdır."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Dört yıldız; Hurgada Havalimanı’na yaklaşık 45 km, broşüre göre Safaga’ya araçla 10 dakika. Tarihleri, aile kapasitesini, balkon kategorisini, kaydırak kurallarını ve her şey dahil paketi doğrulayın."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-28",
         "sources": [
-          "https://www.booking.com/hotel/eg/solymar-soma-beach.html"
-        ]
+          "https://www.booking.com/hotel/eg/solymar-soma-beach.html",
+          "https://partner.jazhotels.com/Images/uploads/gallery/downloads/SolYMarSomaBeach/JAZ%20Soma%20Beach%20Factsheet_14052026.pdf",
+          "https://www.jazhotels.com/hoteldetail/62-egypt-hurghada-solymar-soma-beach/rooms",
+          "https://www.jazhotels.com/hoteldetail/62-egypt-safaga-jaz-soma-beach/dining",
+          "https://www.jazhotels.com/hoteldetail/62-solymar-soma-beach"
+        ],
+        "official": "https://www.jazhotels.com/hoteldetail/62/overview",
+        "beach": "private",
+        "policy": "family",
+        "heated": "winter",
+        "meals": "all-inclusive"
       }
     },
     {
