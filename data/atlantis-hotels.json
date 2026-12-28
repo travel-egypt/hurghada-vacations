@@ -8768,108 +8768,370 @@
       "name": "Iberotel Makadi Beach by JAZ",
       "area": "makadi",
       "district": "Madinat Makadi",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "allinclusive",
         "beach",
         "family",
-        "pool"
+        "pool",
+        "kidsclub",
+        "suites"
       ],
       "rooms": 313,
-      "airport": 0,
+      "airport": 30,
       "source": "https://www.jazhotels.com/hoteldetail/15/faq",
       "details": {
         "official": "https://www.jazhotels.com/hoteldetail/15/faq",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-27",
         "beach": "private",
         "policy": "family",
         "heated": "winter",
         "sources": [
           "https://partner.jazhotels.com/Images/uploads/gallery/Downloads/new/060336Iberotel%20Makadi%20Beach%20Factsheet%202024.pdf",
-          "https://www.booking.com/hotel/eg/iberotel-makadi-beach.en-gb.html"
+          "https://www.booking.com/hotel/eg/iberotel-makadi-beach.en-gb.html",
+          "https://partner.jazhotels.com/Images/uploads/gallery/downloads/iberotelmakadibeach/Iberotel%20Makadi%20Beach%20by%20JAZ%20Factsheet.pdf%20%281%29.pdf",
+          "https://www.jazhotels.com/hoteldetail/15/faq",
+          "https://www.jazhotels.com/hoteldetail/15/rooms",
+          "https://www.jazhotels.com/hoteldetail/15/dining"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "Superior rooms",
-            "detail": "Queen or twin options with garden, pool, partial sea or sea views."
+            "name": "Rooms and suites",
+            "detail": "313 rooms, including superior rooms and junior suites. Superior rooms are 36 m² with view options."
           },
           {
-            "name": "Junior Suite",
-            "detail": "Large double bed listed. Rooms have a balcony, minibar, air conditioning and safe."
+            "name": "Junior suites",
+            "detail": "50 m² with queen bed; the published junior suite accepts two adults. Check exact category occupancy and accessible-room availability."
           }
         ],
         "facilities": [
           {
-            "name": "Beach and leisure",
-            "detail": "Private sandy beach, two pools, tennis, gym and spa."
+            "name": "Direct beach access",
+            "detail": "Private sandy beachfront, pools including winter-heated and children’s swimming options."
           },
           {
-            "name": "Accessibility",
-            "detail": "Wheelchair access, lowered sink, raised toilet and grab rails listed; confirm the appropriate room before booking."
-          },
-          {
-            "name": "Other services",
-            "detail": "Free Wi-Fi and parking. Airport shuttle service listed for an extra charge."
+            "name": "Family recreation",
+            "detail": "Kids club, tennis and wellness facilities; shared Water World shuttle, confirm entry and extra charges."
           }
         ],
         "dining": [
           {
-            "name": "Restaurants",
-            "detail": "Elsayadeia, Terassina by the pool, the beach restaurant and Arabesque Oriental. The main restaurant lists vegetarian, vegan, halal and other dietary options; check individual requirements ahead."
+            "name": "Meals and drinks",
+            "detail": "El Sayadeia main buffet; the hotel FAQ confirms meals, snacks, soft drinks, water and selected local alcohol in its all-inclusive plan; premium drinks and minibar can cost extra."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00; check-out by 12:00. Bring photo ID and a credit card."
-          },
-          {
-            "name": "Children",
-            "detail": "The listing asks for birth certificates for children at check-in."
+            "name": "Before booking",
+            "detail": "Five stars, approx. 30 km to Hurghada airport. Day pass packages mentioned by the hotel are subject to date, price and availability confirmation with Atlantis."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف سوبيريور",
-                "detail": "سرير كوين أو سريران منفصلان مع إطلالات على الحديقة أو المسبح أو البحر أو إطلالة بحرية جزئية."
+                "name": "الغرف والأجنحة",
+                "detail": "٣١٣ غرفة، منها سوبيريور وجناح جونيور. السوبيريور ٣٦ م² مع إطلالات مختلفة."
               },
               {
-                "name": "جناح جونيور",
-                "detail": "يضم سريرًا مزدوجًا كبيرًا بحسب الإعلان. وتضم الغرف شرفة، وميني بار، وتكييفًا وخزنة."
+                "name": "أجنحة جونيور",
+                "detail": "٥٠ م² بسرير كوين؛ الفئة المنشورة تستوعب بالغين. تأكد من إشغال الفئة وتوفر الغرف المهيأة."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والترفيه",
-                "detail": "شاطئ رملي خاص ومسبحان وملاعب تنس وجيم وسبا."
+                "name": "الشاطئ المباشر",
+                "detail": "شاطئ رملي خاص مباشر، ومسابح تشمل تدفئة شتوية وخيارات للأطفال."
               },
               {
-                "name": "إمكانية الوصول",
-                "detail": "إتاحة للكراسي المتحركة ومغسلة منخفضة ومرحاض مرتفع ومقابض دعم؛ تأكّد من الغرفة المناسبة قبل الحجز."
-              },
-              {
-                "name": "خدمات أخرى",
-                "detail": "واي فاي وموقف مجانيان. خدمة نقل المطار مذكورة برسوم إضافية."
+                "name": "الترفيه العائلي",
+                "detail": "نادي أطفال وتنس وسبا؛ حافلة لأكوا بارك ووتر وورلد المشترك، تأكد من الدخول والرسوم."
               }
             ],
             "dining": [
               {
-                "name": "المطاعم",
-                "detail": "مطاعم الصيادية، وتيراسينا بجوار المسبح، ومطعم الشاطئ، وأرابيسك الشرقي. المطعم الرئيسي يذكر خيارات نباتية ونباتية صِرف وحلال وغيرها؛ أكّد أي احتياجات غذائية مسبقًا."
+                "name": "الوجبات والمشروبات",
+                "detail": "الصيادية بوفيه رئيسي. الأسئلة الرسمية تؤكد الوجبات والسناكس والمشروبات الغازية والماء والكحول المحلي ضمن النظام الشامل؛ المشروبات المميزة والميني بار قد تكون برسوم."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. أحضر إثبات هوية بصورة وبطاقة ائتمان."
+                "name": "قبل الحجز",
+                "detail": "٥ نجوم، نحو ٣٠ كم من مطار الغردقة. الفندق يذكر باقات داي يوز؛ تأكد من التاريخ والسعر والتوافر مع أتلانتس."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "313 Zimmer mit Superior- und Juniorsuiten-Kategorien; Superior 36 m² mit unterschiedlichen Aussichten."
               },
               {
-                "name": "الأطفال",
-                "detail": "يطلب الإعلان تقديم شهادات ميلاد الأطفال عند تسجيل الوصول."
+                "name": "Juniorsuiten",
+                "detail": "50 m² mit Queen-Bett; für zwei Erwachsene laut Hotel. Belegung und Verfügbarkeit angepasster Zimmer prüfen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Direkter Strandzugang",
+                "detail": "Privater Sandstrand direkt am Hotel; Pools, darunter winterbeheizte und Kinderangebote."
+              },
+              {
+                "name": "Familienfreizeit",
+                "detail": "Kinderclub, Tennis, Wellness; Shuttle zum gemeinsamen Water World, Zugang und Kosten prüfen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "El Sayadeia Hauptbuffet; FAQ bestätigt Mahlzeiten, Snacks, alkoholfreie Getränke, Wasser und lokale alkoholische Getränke im All-inclusive-Plan; Premiumgetränke und Minibar können extra kosten."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Fünf Sterne, ca. 30 km zum Flughafen. Tagespassangebote sind vom Termin, Preis und Verfügbarkeit abhängig; mit Atlantis klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "313 chambres, catégories Superior et suites Junior. Superior de 36 m² avec différentes vues."
+              },
+              {
+                "name": "Suites Junior",
+                "detail": "50 m², lit queen; catégorie publiée pour deux adultes. Confirmer occupation et chambres adaptées."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage directe",
+                "detail": "Plage privée de sable au pied de l’hôtel; piscines avec chauffage hivernal et options enfants."
+              },
+              {
+                "name": "Loisirs familiaux",
+                "detail": "Club enfants, tennis et bien-être; navette pour Water World partagé, vérifier accès et coûts."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Repas et boissons",
+                "detail": "Buffet principal El Sayadeia; FAQ confirme repas, snacks, boissons sans alcool, eau et alcool local dans la formule tout compris; boissons premium et minibar peuvent coûter plus."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Cinq étoiles, environ 30 km de l’aéroport. Pass journée selon date, prix et disponibilité à confirmer avec Atlantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "313 habitaciones, categorías Superior y Junior Suite; Superior de 36 m² con distintas vistas."
+              },
+              {
+                "name": "Junior Suites",
+                "detail": "50 m² con cama queen; categoría publicada para dos adultos. Confirma ocupación y habitaciones adaptadas."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Acceso directo a la playa",
+                "detail": "Playa privada de arena frente al hotel; piscinas con calefacción invernal y opciones infantiles."
+              },
+              {
+                "name": "Ocio familiar",
+                "detail": "Club infantil, tenis y spa; transporte a Water World compartido, confirma entrada y suplementos."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas y bebidas",
+                "detail": "Bufé principal El Sayadeia; la FAQ confirma comidas, aperitivos, refrescos, agua y alcohol local en todo incluido; premium y minibar pueden costar extra."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Cinco estrellas, unos 30 km del aeropuerto. Los pases de día dependen de fecha, precio y disponibilidad; confirma con Atlantis."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "313 camere con categorie Superior e Junior Suite; Superior di 36 m² con diverse viste."
+              },
+              {
+                "name": "Junior suite",
+                "detail": "50 m², letto queen; categoria pubblicata per due adulti. Confermare occupazione e camere adattate."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia diretta",
+                "detail": "Spiaggia privata di sabbia davanti all’hotel, piscine con riscaldamento invernale e opzioni per bambini."
+              },
+              {
+                "name": "Svago familiare",
+                "detail": "Miniclub, tennis e benessere; navetta per Water World condiviso, confermare accesso e costi."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Pasti e bevande",
+                "detail": "Buffet El Sayadeia; FAQ conferma pasti, snack, bibite, acqua e alcolici locali in all inclusive; premium e minibar possibili extra."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Cinque stelle, circa 30 km dall’aeroporto. Pass giornalieri soggetti a date, prezzo e disponibilità; confermare con Atlantis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "313 pokoi, kategorie Superior i Junior Suite; Superior 36 m² z różnymi widokami."
+              },
+              {
+                "name": "Junior Suite",
+                "detail": "50 m², łóżko queen; według hotelu dla dwóch dorosłych. Potwierdź obłożenie i dostępność dostosowanych pokoi."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Bezpośrednio przy plaży",
+                "detail": "Prywatna piaszczysta plaża przy hotelu; baseny z ogrzewaniem zimowym i opcjami dla dzieci."
+              },
+              {
+                "name": "Rodzinny wypoczynek",
+                "detail": "Klub dziecięcy, tenis i spa; autobus do wspólnego Water World; potwierdź wstęp i koszty."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki i napoje",
+                "detail": "Bufet El Sayadeia; FAQ potwierdza posiłki, przekąski, napoje bezalkoholowe, wodę i lokalny alkohol w all inclusive; premium i minibar mogą być płatne."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Pięć gwiazdek, ok. 30 km do lotniska. Karnety dzienne zależne od daty, ceny i dostępności; potwierdź z Atlantis."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "313 pokojů, kategorie Superior a Junior Suite; Superior 36 m² s různými výhledy."
+              },
+              {
+                "name": "Junior Suite",
+                "detail": "50 m² s queen lůžkem, podle hotelu pro dva dospělé. Ověřte obsazenost a dostupnost upravených pokojů."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Přímý přístup na pláž",
+                "detail": "Soukromá písečná pláž přímo u hotelu; bazény se zimním ohřevem a dětskými možnostmi."
+              },
+              {
+                "name": "Rodinné aktivity",
+                "detail": "Dětský klub, tenis a wellness; doprava do společného Water World, ověřte vstup a ceny."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Bufet El Sayadeia; FAQ potvrzuje jídla, svačiny, nealkoholické nápoje, vodu a místní alkohol v all inclusive; premium a minibar mohou být zpoplatněny."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Pět hvězd, asi 30 km od letiště. Denní vstupy dle termínu, ceny a dostupnosti; ověřte s Atlantis."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "313 номеров, категории Superior и Junior Suite; Superior 36 м², варианты вида."
+              },
+              {
+                "name": "Junior Suite",
+                "detail": "50 м² с кроватью queen, по данным отеля на двух взрослых. Уточните размещение и доступность адаптированных номеров."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Прямой выход на пляж",
+                "detail": "Частный песчаный пляж у отеля; бассейны с зимним подогревом и детские варианты."
+              },
+              {
+                "name": "Семейные развлечения",
+                "detail": "Детский клуб, теннис и спа; шаттл до общего Water World; уточните вход и доплаты."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Главный буфет El Sayadeia; FAQ подтверждает блюда, закуски, безалкогольные напитки, воду и местный алкоголь во всё включено; премиальные и мини-бар могут стоить отдельно."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Пять звёзд, около 30 км до аэропорта. Дневные пропуска зависят от даты, цены и наличия; уточните с Atlantis."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "313 oda, Superior ve Junior Suite kategorileri; Superior 36 m², farklı manzara seçenekleri."
+              },
+              {
+                "name": "Junior Suite",
+                "detail": "50 m², queen yataklı; otel iki yetişkin kabul ettiğini belirtir. Kapasite ve uyarlanmış oda müsaitliğini doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Doğrudan plaj erişimi",
+                "detail": "Otel önünde özel kumlu plaj; kışın ısıtılan havuz ve çocuk havuz seçenekleri."
+              },
+              {
+                "name": "Aile etkinlikleri",
+                "detail": "Çocuk kulübü, tenis, spa; ortak Water World servisi, giriş ve ücretleri doğrulayın."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek ve içecek",
+                "detail": "Ana büfe El Sayadeia; FAQ her şey dahilde yemek, atıştırmalık, alkolsüz içecek, su ve yerel alkolü doğrular; premium ve minibar ücretli olabilir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Beş yıldız, havalimanına yaklaşık 30 km. Günlük giriş paketlerinin tarih, fiyat ve müsaitliğini Atlantis ile doğrulayın."
               }
             ]
           }
@@ -11892,68 +12154,365 @@
         "waterpark",
         "family",
         "allinclusive",
-        "beachaccess"
+        "beachaccess",
+        "kidsclub",
+        "pool"
       ],
       "rooms": 202,
       "airport": 5,
       "source": "https://www.jazhotels.com/hoteldetail/60-egypt-hurghada-iberotel-casa-del-mar-resort/overview",
       "details": {
         "official": "https://www.jazhotels.com/hoteldetail/60-egypt-hurghada-iberotel-casa-del-mar-resort/overview",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-27",
         "beach": "private-access",
         "meals": "all-inclusive",
         "policy": "family",
         "sources": [
-          "https://www.booking.com/hotel/eg/grand-plaza-resort.html"
+          "https://www.booking.com/hotel/eg/grand-plaza-resort.html",
+          "https://www.jazhotels.com/hoteldetail/60/rooms",
+          "https://www.jazhotels.com/hoteldetail/60/dining",
+          "https://partner.jazhotels.com/Images/uploads/gallery/downloads/JAZCasaDelMar/Jaz%20casa%20del%20mar%20resort%20Ultra%20All-inclusive%20Sheet.pdf"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "Pool-view superior rooms",
-            "detail": "Queen or twin versions are listed; a sofa bed is shown."
+            "name": "Rooms for couples and families",
+            "detail": "202 rooms. Superior pool-view rooms are 36 m², for up to three adults or two adults and one child; Superior Deluxe rooms are also 36 m², with family bedding options."
           },
           {
-            "name": "Family room with pool view",
-            "detail": "One queen bed and two singles."
-          },
-          {
-            "name": "Fitness suite",
-            "detail": "Pool view and a double bed in the listing."
+            "name": "Family room and fitness suite",
+            "detail": "Pool-view family rooms measure 51 m²; the 60 m² fitness suite is for two adults. Confirm the exact bedding and child occupancy for your dates."
           }
         ],
         "facilities": [
           {
-            "name": "Beach access",
-            "detail": "The listing shows a private beach area; this is the Resort, not the similarly named Elite Beach hotel."
+            "name": "Beach and water slides",
+            "detail": "The resort has access to the sister Elite Casa Del Mar Beach private beach. Its aqua park has three slides plus two children’s slides; access to the sister property’s splash pools excludes the infinity pool."
+          },
+          {
+            "name": "Family recreation",
+            "detail": "Kids club for ages 4–12, children’s pool, gym and tennis. Spa, diving and minibar may be charged separately."
           }
         ],
-        "dining": [],
-        "tips": [],
+        "dining": [
+          {
+            "name": "Meals",
+            "detail": "Panorama serves the main buffet. The published plan includes specialty dining reservations, one at Makai Tukai and one at the sister hotel; confirm the package, reservations and drinks included."
+          }
+        ],
+        "tips": [
+          {
+            "name": "Before booking",
+            "detail": "Four stars, about 5 km from Hurghada airport, on the tourist promenade. Check-in from 14:00, checkout by noon. Check dates, category and meal plan through Atlantis; do not confuse this property with Elite Beach."
+          }
+        ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف سوبيريور بإطلالة المسبح",
-                "detail": "تتوفر فئات بسرير كوين أو سريرين منفردين، مع أريكة سرير."
+                "name": "غرف للأزواج والعائلات",
+                "detail": "٢٠٢ غرفة. السوبيريور بإطلالة المسبح ٣٦ م² بحد أقصى ٣ بالغين أو بالغين وطفل؛ سوبيريور ديلوكس بنفس المساحة مع خيارات أسرّة للعائلات."
               },
               {
-                "name": "غرفة عائلية بإطلالة المسبح",
-                "detail": "سرير كوين وسريران منفردان."
-              },
-              {
-                "name": "جناح فيتنس",
-                "detail": "إطلالة على المسبح وسرير مزدوج حسب الصفحة."
+                "name": "الغرف العائلية وجناح اللياقة",
+                "detail": "الغرف العائلية بإطلالة المسبح ٥١ م²، وجناح اللياقة ٦٠ م² لبالغين. تأكد من توزيع الأسرّة وإشغال الأطفال حسب التواريخ."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ",
-                "detail": "تذكر الصفحة منطقة شاطئ خاصة؛ وهذا المنتجع غير فندق إيليت بيتش الذي يحمل اسمًا قريبًا."
+                "name": "الشاطئ والزحاليق",
+                "detail": "دخول إلى الشاطئ الخاص لفندق إيليت كازا ديل مار بيتش الشقيق. الأكوا بارك به ثلاث زحاليق وزحليقتان للأطفال؛ دخول مسابح منطقة سبلاش بالفندق الشقيق لا يشمل مسبح إنفينيتي."
+              },
+              {
+                "name": "ترفيه العائلات",
+                "detail": "نادي أطفال من ٤ إلى ١٢ سنة، مسبح للأطفال، صالة رياضية وتنس. السبا والغوص والميني بار قد تكون برسوم منفصلة."
               }
             ],
-            "dining": [],
-            "tips": []
+            "dining": [
+              {
+                "name": "الوجبات",
+                "detail": "بانوراما هو المطعم الرئيسي بنظام البوفيه. النظام المنشور يتضمن حجزين بمطاعم متخصصة، أحدهما ماكاي توكاي والآخر بالفندق الشقيق؛ تأكد من الباقة والمشروبات والحجز المسبق."
+              }
+            ],
+            "tips": [
+              {
+                "name": "قبل الحجز",
+                "detail": "٤ نجوم، نحو ٥ كم من مطار الغردقة، بالممشى السياحي. الوصول من ٢ ظهرًا والمغادرة حتى الظهر. تأكد من التواريخ والفئة والوجبات مع أتلانتس؛ الفندق مختلف عن إيليت بيتش."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer für Paare und Familien",
+                "detail": "202 Zimmer. Superior mit Poolblick: 36 m² für bis zu drei Erwachsene oder zwei Erwachsene und ein Kind; Superior Deluxe hat ebenfalls 36 m² und Familienbettoptionen."
+              },
+              {
+                "name": "Familienzimmer und Fitness-Suite",
+                "detail": "Familienzimmer mit Poolblick messen 51 m², die Fitness-Suite für zwei Erwachsene 60 m². Betten und Kinderbelegung für den Reisezeitraum bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Rutschen",
+                "detail": "Zugang zum Privatstrand des Schwesterhotels Elite Casa Del Mar Beach. Der Aquapark hat drei Rutschen und zwei Kinderrutschen; beim Zugang zu den Splash-Pools des Schwesterhotels ist der Infinitypool ausgenommen."
+              },
+              {
+                "name": "Familien und Freizeit",
+                "detail": "Kinderclub für 4–12 Jahre, Kinderpool, Fitnessraum und Tennis. Spa, Tauchen und Minibar können extra kosten."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "Panorama ist das Hauptbuffet. Das veröffentlichte Konzept umfasst Reservierungen in Spezialitätenrestaurants, einmal Makai Tukai und einmal im Schwesterhotel; Tarif, Getränke und Vorabreservierung prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Vier Sterne, ca. 5 km zum Flughafen Hurghada, an der Promenade. Check-in ab 14 Uhr, Check-out bis 12 Uhr. Termin, Kategorie und Verpflegung mit Atlantis klären; nicht mit Elite Beach verwechseln."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres pour couples et familles",
+                "detail": "202 chambres. Superior vue piscine de 36 m² pour trois adultes ou deux adultes et un enfant maximum; Superior Deluxe de 36 m² avec configurations familiales."
+              },
+              {
+                "name": "Chambre familiale et suite fitness",
+                "detail": "Chambre familiale vue piscine de 51 m², suite fitness de 60 m² réservée à deux adultes. Vérifiez les couchages et l’occupation des enfants pour vos dates."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et toboggans",
+                "detail": "Accès à la plage privée de l’hôtel partenaire Elite Casa Del Mar Beach. Parc aquatique avec trois toboggans et deux pour enfants; accès aux bassins Splash du deuxième hôtel hors piscine à débordement."
+              },
+              {
+                "name": "Loisirs en famille",
+                "detail": "Club enfants 4–12 ans, bassin enfants, salle de sport et tennis. Spa, plongée et minibar peuvent être payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Repas",
+                "detail": "Panorama propose le buffet principal. La formule publiée prévoit des réservations dans les restaurants de spécialités, une à Makai Tukai et une dans l’hôtel partenaire; vérifiez forfait, boissons et réservations."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Quatre étoiles, environ 5 km de l’aéroport de Hurghada, sur la promenade. Arrivée à partir de 14 h, départ avant midi. Confirmez dates, chambre et repas avec Atlantis; ne pas confondre avec Elite Beach."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones para parejas y familias",
+                "detail": "202 habitaciones. Superior con vistas a la piscina de 36 m² para hasta tres adultos o dos adultos y un niño; Superior Deluxe también de 36 m² con opciones de camas familiares."
+              },
+              {
+                "name": "Habitación familiar y suite fitness",
+                "detail": "La familiar con vistas a la piscina mide 51 m²; la suite fitness de 60 m² es para dos adultos. Confirma camas y ocupación infantil según fechas."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y toboganes",
+                "detail": "Acceso a la playa privada del hotel hermano Elite Casa Del Mar Beach. Parque acuático con tres toboganes y dos infantiles; las piscinas Splash del hotel hermano excluyen la piscina infinita."
+              },
+              {
+                "name": "Ocio en familia",
+                "detail": "Club infantil de 4 a 12 años, piscina infantil, gimnasio y tenis. Spa, buceo y minibar pueden tener suplemento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas",
+                "detail": "Panorama ofrece el bufé principal. El plan publicado prevé reservas en restaurantes de especialidades, una en Makai Tukai y otra en el hotel hermano; confirma plan, bebidas y reserva previa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Cuatro estrellas, unos 5 km del aeropuerto de Hurghada, en el paseo turístico. Entrada desde las 14:00, salida antes del mediodía. Confirma fechas, categoría y comidas con Atlantis; no es Elite Beach."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere per coppie e famiglie",
+                "detail": "202 camere. Superior vista piscina di 36 m² per un massimo di tre adulti o due adulti e un bambino; Superior Deluxe sempre di 36 m² con opzioni di letti familiari."
+              },
+              {
+                "name": "Camera famiglia e suite fitness",
+                "detail": "Camera familiare vista piscina da 51 m² e suite fitness da 60 m² per due adulti. Verificare letti e occupazione dei bambini nelle date scelte."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e scivoli",
+                "detail": "Accesso alla spiaggia privata del vicino Elite Casa Del Mar Beach. Acquapark con tre scivoli più due per bambini; le piscine Splash dell’altro hotel escludono la piscina a sfioro."
+              },
+              {
+                "name": "Svago per famiglie",
+                "detail": "Miniclub 4–12 anni, piscina bambini, palestra e tennis. Spa, immersioni e minibar possono essere a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Panorama è il buffet principale. La formula pubblicata prevede prenotazioni nei ristoranti di specialità, una al Makai Tukai e una nell’altro hotel; confermare formula, bevande e prenotazione."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Quattro stelle, circa 5 km dall’aeroporto di Hurghada, sul lungomare turistico. Check-in dalle 14, check-out entro mezzogiorno. Verificare date, categoria e pasti con Atlantis; non è Elite Beach."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje dla par i rodzin",
+                "detail": "202 pokoje. Superior z widokiem na basen ma 36 m² dla maksymalnie trzech dorosłych lub dwojga dorosłych i dziecka; Superior Deluxe ma także 36 m² i rodzinne konfiguracje łóżek."
+              },
+              {
+                "name": "Pokój rodzinny i apartament fitness",
+                "detail": "Pokój rodzinny z widokiem na basen ma 51 m², apartament fitness 60 m² dla dwóch dorosłych. Potwierdź łóżka i liczbę dzieci dla wybranych dat."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i zjeżdżalnie",
+                "detail": "Dostęp do prywatnej plaży siostrzanego Elite Casa Del Mar Beach. Aquapark z trzema zjeżdżalniami i dwiema dziecięcymi; dostęp do basenów Splash drugiego hotelu nie obejmuje basenu infinity."
+              },
+              {
+                "name": "Rodzinny wypoczynek",
+                "detail": "Klub dziecięcy 4–12 lat, basen dla dzieci, siłownia i tenis. Spa, nurkowanie i minibar mogą być płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki",
+                "detail": "Panorama to główny bufet. Opublikowana formuła przewiduje rezerwacje w restauracjach specjalistycznych: jedną w Makai Tukai, drugą w siostrzanym hotelu; potwierdź pakiet, napoje i rezerwację."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Cztery gwiazdki, około 5 km od lotniska w Hurghadzie, przy promenadzie. Zameldowanie od 14:00, wymeldowanie do południa. Potwierdź termin, pokój i wyżywienie z Atlantis; to nie Elite Beach."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje pro páry a rodiny",
+                "detail": "202 pokojů. Superior s výhledem na bazén má 36 m² až pro tři dospělé nebo dva dospělé a jedno dítě; Superior Deluxe má také 36 m² s rodinnými možnostmi lůžek."
+              },
+              {
+                "name": "Rodinný pokoj a fitness apartmá",
+                "detail": "Rodinný pokoj s výhledem na bazén má 51 m²; fitness apartmá 60 m² pro dva dospělé. Ověřte lůžka a obsazenost dětmi v termínu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a skluzavky",
+                "detail": "Přístup na soukromou pláž sesterského hotelu Elite Casa Del Mar Beach. Aquapark se třemi skluzavkami a dvěma dětskými; přístup k bazénům Splash druhého hotelu nezahrnuje nekonečný bazén."
+              },
+              {
+                "name": "Rodinná rekreace",
+                "detail": "Dětský klub 4–12 let, dětský bazén, posilovna a tenis. Wellness, potápění a minibar mohou být zpoplatněny."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Panorama je hlavní bufet. Zveřejněný program zahrnuje rezervace ve specializovaných restauracích, jednu v Makai Tukai a druhou v sesterském hotelu; ověřte balíček, nápoje a rezervaci."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Čtyři hvězdy, asi 5 km od letiště Hurghada, na turistické promenádě. Příjezd od 14:00, odjezd do poledne. Ověřte termín, pokoj a stravu s Atlantis; nejde o Elite Beach."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера для пар и семей",
+                "detail": "202 номера. Superior с видом на бассейн 36 м²: до трёх взрослых или двух взрослых и ребёнка; Superior Deluxe также 36 м², с семейными вариантами спальных мест."
+              },
+              {
+                "name": "Семейный номер и фитнес-люкс",
+                "detail": "Семейный номер с видом на бассейн 51 м², фитнес-люкс для двух взрослых 60 м². Уточните кровати и размещение детей на нужные даты."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и горки",
+                "detail": "Доступ к частному пляжу соседнего Elite Casa Del Mar Beach. Аквапарк: три горки и две детские; доступ к бассейнам Splash другого отеля не включает инфинити-бассейн."
+              },
+              {
+                "name": "Семейный отдых",
+                "detail": "Детский клуб 4–12 лет, детский бассейн, спортзал и теннис. Спа, дайвинг и мини-бар могут оплачиваться отдельно."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Основной шведский стол Panorama. Опубликованная программа предусматривает бронирования ресторанов: одно в Makai Tukai и одно в соседнем отеле; уточняйте тариф, напитки и предварительную запись."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Четыре звезды, около 5 км от аэропорта Хургады, на туристической набережной. Заезд с 14:00, выезд до полудня. Уточните даты, номер и питание с Atlantis; не путать с Elite Beach."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Çiftler ve aileler için odalar",
+                "detail": "202 oda. Havuz manzaralı 36 m² Superior en fazla üç yetişkin veya iki yetişkin ve bir çocuk içindir; Superior Deluxe de 36 m² olup aile yatak seçenekleri vardır."
+              },
+              {
+                "name": "Aile odası ve fitness süiti",
+                "detail": "Havuz manzaralı aile odaları 51 m², iki yetişkine özel fitness süiti 60 m². Tarihlere göre yatak ve çocuk kapasitesini doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve kaydıraklar",
+                "detail": "Kardeş Elite Casa Del Mar Beach otelinin özel plajına erişim. Aquaparkta üç kaydırak ve iki çocuk kaydırağı vardır; diğer oteldeki Splash havuzlarına erişim sonsuzluk havuzunu kapsamaz."
+              },
+              {
+                "name": "Aile eğlencesi",
+                "detail": "4–12 yaş çocuk kulübü, çocuk havuzu, spor salonu ve tenis. Spa, dalış ve minibar ücretli olabilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemekler",
+                "detail": "Panorama ana açık büfe restoranıdır. Yayınlanan programda biri Makai Tukai, diğeri kardeş otelde olmak üzere özel restoran rezervasyonları bulunur; paketi, içecekleri ve ön rezervasyonu doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Dört yıldız, Hurgada Havalimanı’na yaklaşık 5 km, turistik gezinti yolunda. Giriş 14:00’ten, çıkış öğlene kadar. Tarih, oda ve yemek planını Atlantis ile doğrulayın; Elite Beach ile karıştırmayın."
+              }
+            ]
           }
         }
       }
@@ -12121,96 +12680,365 @@
         "beach",
         "allinclusive",
         "family",
-        "pool"
+        "pool",
+        "kidsclub",
+        "suites"
       ],
       "rooms": 0,
-      "airport": 0,
+      "airport": 5,
       "source": "https://www.jazhotels.com/hoteldetail/57/overview",
       "details": {
         "official": "https://www.jazhotels.com/hoteldetail/57/overview",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-27",
         "beach": "private",
         "meals": "all-inclusive",
         "policy": "family",
         "heated": true,
         "sources": [
           "https://partner.jazhotels.com/Images/uploads/gallery/Downloads/CasaDelMarBeach/JAZ%20Elite%20Casa%20Del%20Mar%20Beach%20Factsheet.pdf",
-          "https://www.booking.com/hotel/eg/grand-plaza.html"
+          "https://www.booking.com/hotel/eg/grand-plaza.html",
+          "https://www.jazhotels.com/hoteldetail/57/rooms",
+          "https://www.jazhotels.com/hoteldetail/57-egypt-hurghada-jaz-casa-del-mar-beach/activities",
+          "https://partner.jazhotels.com/Images/uploads/gallery/downloads/CasaDelMarBeach/JAZ_Elite_Casa%20Del%20Mar_Factsheet_27042026.pdf"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "Superior rooms",
-            "detail": "Separate garden, pool and sea view versions; double or twin bedding is listed."
+            "name": "Rooms and suites",
+            "detail": "Superior, deluxe, family and executive categories with balconies or terraces. Official hotel sources disagree on the exact inventory (235 or 236); confirm the room category, view and beds."
           },
           {
-            "name": "Executive suite",
-            "detail": "Sea view and double bed."
-          },
-          {
-            "name": "Family suite",
-            "detail": "Queen bed and two single beds."
+            "name": "Accessible accommodation",
+            "detail": "The April 2026 fact sheet identifies three adapted rooms. Confirm accessibility features and availability for your needs."
           }
         ],
         "facilities": [
           {
-            "name": "Beach, pools and wellness",
-            "detail": "Beachfront setting, private beach, six pools, spa and gym."
+            "name": "Beach and swimming",
+            "detail": "Direct access to a private Red Sea beach and six pools, including infinity, adults-only and two children’s pools. This is the seafront Elite hotel, not Casa Del Mar Resort."
+          },
+          {
+            "name": "Recreation",
+            "detail": "Children’s club, gym, tennis and beach sports; diving, salon and spa services can be charged separately. The Turkish bath is listed at the sister resort."
           }
         ],
         "dining": [
           {
-            "name": "Food service",
-            "detail": "Buffet breakfast and à la carte dinner options are listed."
+            "name": "Dining",
+            "detail": "Palmira offers the main buffet; specialty options include Pomodoro, Oscar’s Grill, Aqua and Makai Tukai at the sister property. Reserve ahead and confirm your rate’s meals and drinks."
           }
         ],
         "tips": [
           {
-            "name": "Times and pets",
-            "detail": "Check in from 14:00; check out by noon. Pets are not allowed."
-          },
-          {
-            "name": "Families",
-            "detail": "The listing asks for children's birth certificates at check-in; cots for ages 0–2 are subject to availability, and extra beds are not offered."
+            "name": "Before booking",
+            "detail": "Five stars on Hurghada’s promenade, about 5 km from the airport. Check exact room, accessibility needs, meal inclusions and availability with Atlantis."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف سوبيريور",
-                "detail": "فئات بإطلالات الحديقة أو المسبح أو البحر، بأسرّة مزدوجة أو منفردة."
+                "name": "الغرف والأجنحة",
+                "detail": "سوبيريور وديلوكس وأجنحة عائلية وتنفيذية بشرفة أو تراس. المصادر الرسمية تختلف في العدد الإجمالي (٢٣٥ أو ٢٣٦)؛ تأكد من الفئة والإطلالة والأسرّة."
               },
               {
-                "name": "جناح تنفيذي",
-                "detail": "إطلالة على البحر وسرير مزدوج."
-              },
-              {
-                "name": "جناح عائلي",
-                "detail": "سرير كوين وسريران منفردان."
+                "name": "الإقامة المهيأة",
+                "detail": "الفاكت شيت المؤرخ أبريل ٢٠٢٦ يذكر ثلاث غرف مهيأة. تأكد من مواصفات الإتاحة وتوفرها حسب احتياجاتك."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسابح والاستجمام",
-                "detail": "موقع على البحر، وشاطئ خاص وستة مسابح وسبا وصالة رياضية."
+                "name": "الشاطئ والمسابح",
+                "detail": "دخول مباشر إلى شاطئ خاص بالبحر الأحمر وستة مسابح، منها إنفينيتي ومسبح للكبار فقط ومسبحان للأطفال. هذا فندق إيليت المواجه للبحر وليس كازا ديل مار ريزورت."
+              },
+              {
+                "name": "الأنشطة",
+                "detail": "نادي أطفال وصالة رياضية وتنس ورياضات شاطئية؛ الغوص والصالون والسبا قد تكون برسوم منفصلة. الحمام التركي مذكور في المنتجع الشقيق."
               }
             ],
             "dining": [
               {
-                "name": "الطعام",
-                "detail": "إفطار بوفيه وخيارات عشاء حسب الطلب."
+                "name": "المطاعم",
+                "detail": "بالميرا هو البوفيه الرئيسي؛ من المطاعم المتخصصة بومودورو وأوسكارز جريل وأكوا وماكاي توكاي في الفندق الشقيق. احجز مسبقًا وتأكد من الطعام والمشروبات ضمن السعر."
               }
             ],
             "tips": [
               {
-                "name": "المواعيد والحيوانات الأليفة",
-                "detail": "الوصول من ١٤:٠٠ والمغادرة حتى الظهر. لا تُسمح الحيوانات الأليفة."
+                "name": "قبل الحجز",
+                "detail": "٥ نجوم بالممشى السياحي بالغردقة، نحو ٥ كم من المطار. تأكد عبر أتلانتس من الغرفة واحتياجات الإتاحة والمشمول في الوجبات والتوفر."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "Superior, Deluxe, Familien- und Executive-Kategorien mit Balkon oder Terrasse. Offizielle Quellen nennen 235 bzw. 236 Einheiten; Zimmerkategorie, Aussicht und Betten bestätigen."
               },
               {
-                "name": "العائلات",
-                "detail": "تطلب الصفحة شهادات ميلاد الأطفال عند الوصول؛ أسرّة الرضع من عمر صفر إلى سنتين حسب التوفر، ولا توجد أسرّة إضافية."
+                "name": "Barrierearme Unterkunft",
+                "detail": "Das Datenblatt von April 2026 nennt drei angepasste Zimmer. Ausstattung und Verfügbarkeit für Ihre Bedürfnisse bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Direkter Zugang zum Privatstrand am Roten Meer und sechs Pools, darunter Infinitypool, Erwachsenenpool und zwei Kinderpools. Dies ist das Elite-Hotel am Meer, nicht Casa Del Mar Resort."
+              },
+              {
+                "name": "Freizeit",
+                "detail": "Kinderclub, Fitnessraum, Tennis und Strandsport; Tauchen, Salon und Spa können extra kosten. Das türkische Bad wird im Schwesterresort angeboten."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "Palmira ist das Hauptbuffet; Spezialitätenrestaurants sind unter anderem Pomodoro, Oscar’s Grill, Aqua und Makai Tukai im Schwesterhotel. Vorausreservieren und inkludierte Speisen/Getränke prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Fünf Sterne an Hurghadas Promenade, ca. 5 km zum Flughafen. Zimmer, Barrierefreiheit, Verpflegung und Verfügbarkeit mit Atlantis klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "Catégories Superior, Deluxe, familiales et exécutives avec balcon ou terrasse. Les sources officielles indiquent 235 ou 236 hébergements; confirmez catégorie, vue et couchage."
+              },
+              {
+                "name": "Accessibilité",
+                "detail": "La fiche d’avril 2026 mentionne trois chambres adaptées. Confirmez les équipements d’accessibilité et la disponibilité selon vos besoins."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Accès direct à la plage privée de la mer Rouge et six piscines, dont une à débordement, une pour adultes et deux pour enfants. C’est l’hôtel Elite en bord de mer, pas Casa Del Mar Resort."
+              },
+              {
+                "name": "Loisirs",
+                "detail": "Club enfants, salle de sport, tennis et sports de plage; plongée, salon et spa peuvent être payants. Le hammam turc se trouve dans l’hôtel partenaire."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Palmira est le buffet principal; les spécialités incluent Pomodoro, Oscar’s Grill, Aqua et Makai Tukai dans l’hôtel partenaire. Réservez à l’avance et confirmez repas et boissons inclus dans le tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Cinq étoiles sur la promenade de Hurghada, à environ 5 km de l’aéroport. Confirmez chambre, accessibilité, repas et disponibilité avec Atlantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "Categorías Superior, Deluxe, familiar y ejecutiva con balcón o terraza. Las fuentes oficiales discrepan entre 235 y 236 unidades; confirma categoría, vistas y camas."
+              },
+              {
+                "name": "Alojamiento accesible",
+                "detail": "La ficha de abril de 2026 identifica tres habitaciones adaptadas. Confirma las características y disponibilidad según tus necesidades."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Acceso directo a playa privada del mar Rojo y seis piscinas, incluida una infinita, una solo adultos y dos infantiles. Es el Elite frente al mar, no Casa Del Mar Resort."
+              },
+              {
+                "name": "Ocio",
+                "detail": "Club infantil, gimnasio, tenis y deportes de playa; buceo, peluquería y spa pueden tener suplemento. El baño turco está en el resort hermano."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración",
+                "detail": "Palmira ofrece el bufé principal; especialidades en Pomodoro, Oscar’s Grill, Aqua y Makai Tukai en el hotel hermano. Reserva con antelación y confirma comidas y bebidas incluidas."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Cinco estrellas en el paseo de Hurghada, a unos 5 km del aeropuerto. Confirma habitación, accesibilidad, comidas y disponibilidad con Atlantis."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "Categorie Superior, Deluxe, familiari ed Executive con balcone o terrazza. Le fonti ufficiali indicano 235 oppure 236 unità; confermare categoria, vista e letti."
+              },
+              {
+                "name": "Accessibilità",
+                "detail": "La scheda di aprile 2026 indica tre camere adattate. Confermare caratteristiche e disponibilità in base alle proprie necessità."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Accesso diretto a spiaggia privata del Mar Rosso e sei piscine, fra cui infinity, per adulti e due per bambini. È Elite sul mare, non Casa Del Mar Resort."
+              },
+              {
+                "name": "Svago",
+                "detail": "Miniclub, palestra, tennis e sport in spiaggia; immersioni, salone e spa possono essere a pagamento. Il bagno turco è indicato nel resort vicino."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Palmira offre il buffet principale; tra i ristoranti di specialità Pomodoro, Oscar’s Grill, Aqua e Makai Tukai nell’hotel vicino. Prenotare in anticipo e verificare alimenti e bevande inclusi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Cinque stelle sul lungomare turistico di Hurghada, circa 5 km dall’aeroporto. Verificare camera, accessibilità, pasti e disponibilità con Atlantis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "Kategorie Superior, Deluxe, rodzinne i Executive z balkonem lub tarasem. Oficjalne źródła różnią się co do liczby jednostek: 235 lub 236; potwierdź kategorię, widok i łóżka."
+              },
+              {
+                "name": "Dostępność",
+                "detail": "Karta z kwietnia 2026 r. wskazuje trzy przystosowane pokoje. Potwierdź udogodnienia i dostępność według potrzeb."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Bezpośredni dostęp do prywatnej plaży nad Morzem Czerwonym i sześć basenów, w tym infinity, tylko dla dorosłych i dwa dziecięce. To Elite nad morzem, nie Casa Del Mar Resort."
+              },
+              {
+                "name": "Rekreacja",
+                "detail": "Klub dziecięcy, siłownia, tenis i sporty plażowe; nurkowanie, salon i spa mogą być płatne. Łaźnia turecka w siostrzanym resorcie."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Palmira to główny bufet; dania specjalistyczne w Pomodoro, Oscar’s Grill, Aqua oraz Makai Tukai w siostrzanym hotelu. Rezerwuj wcześniej i sprawdź posiłki oraz napoje w cenie."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Pięć gwiazdek przy promenadzie Hurghady, około 5 km od lotniska. Potwierdź pokój, dostępność udogodnień, posiłki i termin z Atlantis."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "Kategorie Superior, Deluxe, rodinné a Executive s balkonem či terasou. Oficiální zdroje uvádějí 235 nebo 236 jednotek; potvrďte kategorii, výhled a lůžka."
+              },
+              {
+                "name": "Bezbariérové ubytování",
+                "detail": "Informační list z dubna 2026 uvádí tři upravené pokoje. Ověřte dostupnost a vybavení podle potřeb."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Přímý přístup na soukromou pláž u Rudého moře a šest bazénů včetně nekonečného, pro dospělé a dvou dětských. Jde o Elite u moře, nikoli Casa Del Mar Resort."
+              },
+              {
+                "name": "Rekreace",
+                "detail": "Dětský klub, posilovna, tenis a plážové sporty; potápění, salon a wellness mohou být zpoplatněny. Turecké lázně jsou v sesterském resortu."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Palmira nabízí hlavní bufet; specializované restaurace zahrnují Pomodoro, Oscar’s Grill, Aqua a Makai Tukai v sesterském hotelu. Rezervujte předem a ověřte zahrnutá jídla a nápoje."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Pět hvězd na promenádě Hurghady, asi 5 km od letiště. Ověřte pokoj, bezbariérovost, stravu a dostupnost s Atlantis."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "Категории Superior, Deluxe, семейные и Executive с балконами или террасами. В официальных источниках 235 или 236 номеров; уточните категорию, вид и кровати."
+              },
+              {
+                "name": "Доступность",
+                "detail": "В информационном листе за апрель 2026 указаны три адаптированных номера. Уточните оснащение и наличие для ваших потребностей."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Прямой доступ к частному пляжу Красного моря и шесть бассейнов, включая инфинити, только для взрослых и два детских. Это Elite на берегу, не Casa Del Mar Resort."
+              },
+              {
+                "name": "Досуг",
+                "detail": "Детский клуб, спортзал, теннис и пляжные виды спорта; дайвинг, салон и спа могут быть платными. Турецкая баня указана в соседнем отеле."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Palmira — главный шведский стол; фирменные рестораны включают Pomodoro, Oscar’s Grill, Aqua и Makai Tukai в соседнем отеле. Бронируйте заранее, уточняйте включённые блюда и напитки."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Пять звёзд на туристической набережной Хургады, около 5 км до аэропорта. Уточните номер, доступность, питание и даты с Atlantis."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "Balkonlu veya teraslı Superior, Deluxe, aile ve Executive kategorileri. Resmî kaynaklarda 235 veya 236 birim bilgisi farklıdır; oda tipi, manzara ve yatakları doğrulayın."
+              },
+              {
+                "name": "Erişilebilir konaklama",
+                "detail": "Nisan 2026 bilgi formunda üç uyarlanmış oda belirtiliyor. İhtiyaca göre erişilebilirlik özelliklerini ve müsaitliği doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Kızıldeniz’de özel plaja doğrudan erişim ve sonsuzluk havuzu, yetişkin havuzu ve iki çocuk havuzu dahil altı havuz. Bu deniz kıyısındaki Elite otelidir, Casa Del Mar Resort değil."
+              },
+              {
+                "name": "Etkinlikler",
+                "detail": "Çocuk kulübü, spor salonu, tenis ve plaj sporları; dalış, salon ve spa ek ücretli olabilir. Türk hamamı kardeş tesiste belirtilmiştir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemekler",
+                "detail": "Palmira ana açık büfe restoranı; Pomodoro, Oscar’s Grill, Aqua ve kardeş tesisteki Makai Tukai özel restoran seçenekleridir. Önceden rezervasyon yapın, dahil yemekleri ve içecekleri doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Hurgada gezinti yolunda beş yıldız, havalimanına yaklaşık 5 km. Oda, erişilebilirlik, yemek ve müsaitliği Atlantis ile doğrulayın."
               }
             ]
           }
@@ -12228,105 +13056,362 @@
         "beach",
         "allinclusive",
         "kidsclub",
-        "spa"
+        "spa",
+        "pool"
       ],
-      "rooms": 505,
+      "rooms": 0,
       "airport": 35,
       "source": "https://partner.jazhotels.com/factsheets",
       "profile": {
         "rooms": [
           {
-            "name": "Superior rooms",
-            "detail": "Queen or twin options with garden, pool, sea or partial sea views."
+            "name": "Rooms",
+            "detail": "Superior and Family Deluxe categories offer varied views; confirm bedding, capacity and suite availability."
           },
           {
-            "name": "Family Deluxe rooms",
-            "detail": "Queen or twin categories with garden or pool views. Confirm capacity and bedding."
-          },
-          {
-            "name": "Suite",
-            "detail": "One-bedroom queen-category suite with sea view listed."
+            "name": "Family resort",
+            "detail": "Children are welcome; the hotel lists family accommodation, a kids club and a children’s pool."
           }
         ],
         "facilities": [
           {
             "name": "Beach and pools",
-            "detail": "Private beachfront and outdoor swimming pools, including a saltwater pool in the listing description."
+            "detail": "Beachfront resort in Makadi Bay with outdoor pools; confirm seasonal services."
           },
           {
-            "name": "Wellness and services",
-            "detail": "Spa, fitness centre, room service and airport shuttle listed; confirm charges and hours."
+            "name": "Wellness",
+            "detail": "Spa treatments, hammam and gym; confirm applicable charges."
           }
         ],
         "dining": [
           {
-            "name": "Dining",
-            "detail": "Main Royal Restaurant, Sunset beach restaurant and a dining promenade with Greek, Italian, Asian and other cuisines; bar also listed. Confirm outlets included with your booking."
+            "name": "All-inclusive dining",
+            "detail": "Royal buffet and selected local drinks; premium catalogue excluded. Official FAQ lists one à la carte visit per week, extra visits chargeable; confirm restaurant and rate conditions."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00; checkout by 12:00. Photo ID and payment card are requested."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "Children welcome; the listing asks for children’s birth certificates on arrival. Pets not allowed."
+            "name": "Booking notes",
+            "detail": "Five stars; approximately 34–35 km from airport; check-in 14:00, checkout 12:00. Day passes depend on availability, date and price."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف سوبيريور",
-                "detail": "فئات بسرير كوين أو سريرين منفصلين، مع إطلالة حديقة أو مسبح أو بحر أو إطلالة بحرية جزئية."
+                "name": "الغرف",
+                "detail": "فئات سوبيريور وعائلية ديلوكس بإطلالات مختلفة؛ تأكد من الأسرّة والسعة وتوفر الأجنحة."
               },
               {
-                "name": "غرف عائلية ديلوكس",
-                "detail": "خيارات كوين أو سريرين منفصلين بإطلالة على الحديقة أو المسبح؛ تأكّد من السعة والأسرّة."
-              },
-              {
-                "name": "الأجنحة",
-                "detail": "جناح من فئة كوين بغرفة نوم واحدة وإطلالة بحرية بحسب الإعلان."
+                "name": "فندق عائلي",
+                "detail": "الأطفال مرحب بهم؛ توجد غرف عائلية ونادٍ للأطفال ومسبح للأطفال وفق الفندق."
               }
             ],
             "facilities": [
               {
                 "name": "الشاطئ والمسابح",
-                "detail": "واجهة بحرية خاصة ومسابح خارجية، من بينها مسبح بمياه مالحة بحسب وصف الإعلان."
+                "detail": "منتجع على شاطئ خليج مكادي مع مسابح خارجية؛ تأكد من الخدمات الموسمية."
               },
               {
-                "name": "الاسترخاء والخدمات",
-                "detail": "سبا وجيم وخدمة الغرف ونقل المطار مذكورة؛ يُرجى تأكيد الرسوم والمواعيد."
+                "name": "الاسترخاء",
+                "detail": "سبا وحمام تركي وصالة رياضية؛ تأكد من الرسوم."
               }
             ],
             "dining": [
               {
-                "name": "المطاعم",
-                "detail": "مطعم رويال الرئيسي، ومطعم سانسِت على الشاطئ، وممشى مطاعم يقدّم مأكولات يونانية وإيطالية وآسيوية وغيرها. يوجد بار أيضًا. تأكّد من المطاعم المشمولة في الحجز."
+                "name": "الإقامة الشاملة",
+                "detail": "بوفيه رويال ومشروبات محلية مختارة، عدا القائمة المميزة. يذكر الفندق زيارة واحدة لمطعم قائمة الطعام أسبوعياً برسوم للزيارات الإضافية؛ تأكد من شروط المطعم والسعر."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. يُطلب إثبات هوية بصورة وبطاقة الدفع."
+                "name": "قبل الحجز",
+                "detail": "خمس نجوم، نحو 34–35 كم من المطار؛ الوصول 14:00 والمغادرة 12:00. الدخول اليومي حسب التوفر والتاريخ والسعر."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer",
+                "detail": "Superior- und Familien-Deluxe-Kategorien mit verschiedenen Aussichten; Bettentyp, Belegung und Suiten bestätigen."
               },
               {
-                "name": "الأطفال والحيوانات",
-                "detail": "الأطفال مرحّب بهم ويطلب الإعلان شهادات ميلادهم عند الوصول. لا يُسمح بالحيوانات الأليفة."
+                "name": "Familienresort",
+                "detail": "Kinder sind willkommen; Familienzimmer, Kinderclub und Kinderpool werden angeboten."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Direkt am Meer in Makadi Bay mit Außenpools; saisonale Leistungen bestätigen."
               },
               {
-                "name": "تمييز الفندق",
-                "detail": "عنوان رابط Booking يحتفظ بالاسم السابق لابرندا رويال مكادي، لكن الصفحة تخص جاز إيليت مكادي، وليس جاز بالماريڤا بيتش."
+                "name": "Wellness",
+                "detail": "Spa, Hamam und Fitnessraum; mögliche Zusatzkosten bestätigen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive",
+                "detail": "Royal-Buffet und ausgewählte lokale Getränke; Premiumkarte ausgenommen. Laut Hotel ist ein À-la-carte-Besuch pro Woche enthalten, weitere kosten extra; Tarif und Restaurantregeln bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Buchungshinweise",
+                "detail": "Fünf Sterne, ca. 34–35 km zum Flughafen; Check-in 14:00, Check-out 12:00. Tagespässe nach Termin, Preis und Verfügbarkeit."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres",
+                "detail": "Catégories Superior et Family Deluxe aux vues variées; confirmer literie, capacité et disponibilité des suites."
+              },
+              {
+                "name": "Séjour en famille",
+                "detail": "Enfants bienvenus; chambres familiales, club et piscine pour enfants."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "En bord de mer à Makadi Bay, avec piscines extérieures; vérifier les services saisonniers."
+              },
+              {
+                "name": "Bien-être",
+                "detail": "Spa, hammam et salle de sport; vérifier les suppléments."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Tout compris",
+                "detail": "Buffet Royal et certaines boissons locales, hors carte premium. Selon la FAQ, un repas à la carte par semaine; visites supplémentaires payantes. Confirmer les conditions du tarif et du restaurant."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant réservation",
+                "detail": "Cinq étoiles, environ 34–35 km de l’aéroport; arrivée 14 h, départ 12 h. Pass journée selon date, prix et disponibilité."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones",
+                "detail": "Categorías Superior y Family Deluxe con distintas vistas; confirma camas, ocupación y disponibilidad de suites."
+              },
+              {
+                "name": "Resort familiar",
+                "detail": "Se admiten niños; habitaciones familiares, club infantil y piscina infantil."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Frente al mar en Makadi Bay, con piscinas exteriores; confirma servicios de temporada."
+              },
+              {
+                "name": "Bienestar",
+                "detail": "Spa, hammam y gimnasio; confirma suplementos."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Todo incluido",
+                "detail": "Bufé Royal y bebidas locales seleccionadas, excepto carta premium. La FAQ indica una visita a la carta por semana; visitas adicionales de pago. Confirma condiciones de restaurante y tarifa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Cinco estrellas, unos 34–35 km del aeropuerto; entrada 14:00, salida 12:00. Pase de día según fecha, precio y disponibilidad."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere",
+                "detail": "Categorie Superior e Family Deluxe con viste diverse; confermare letti, capienza e disponibilità delle suite."
+              },
+              {
+                "name": "Resort per famiglie",
+                "detail": "Bambini benvenuti; camere familiari, miniclub e piscina per bambini."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Sul mare a Makadi Bay, con piscine esterne; verificare servizi stagionali."
+              },
+              {
+                "name": "Benessere",
+                "detail": "Spa, hammam e palestra; verificare supplementi."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive",
+                "detail": "Buffet Royal e bevande locali selezionate, esclusa carta premium. La FAQ indica un pasto à la carte a settimana, con visite extra a pagamento; verificare condizioni."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Cinque stelle, circa 34–35 km dall’aeroporto; check-in 14:00, check-out 12:00. Day pass secondo data, prezzo e disponibilità."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "Kategorie Superior i Family Deluxe z różnymi widokami; potwierdź łóżka, obłożenie i dostępność apartamentów."
+              },
+              {
+                "name": "Resort rodzinny",
+                "detail": "Dzieci są mile widziane; pokoje rodzinne, klub i basen dla dzieci."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Położenie nad morzem w Makadi Bay, baseny odkryte; potwierdź usługi sezonowe."
+              },
+              {
+                "name": "Wellness",
+                "detail": "Spa, hammam i siłownia; potwierdź dopłaty."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive",
+                "detail": "Bufet Royal i wybrane lokalne napoje, bez pozycji premium. FAQ wskazuje jedną wizytę à la carte tygodniowo, kolejne płatne; sprawdź warunki."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Pięć gwiazdek, ok. 34–35 km od lotniska; zameldowanie 14:00, wymeldowanie 12:00. Wstęp dzienny wg terminu, ceny i dostępności."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "Kategorie Superior a Family Deluxe s různými výhledy; ověřte lůžka, obsazenost a dostupnost apartmánů."
+              },
+              {
+                "name": "Rodinný resort",
+                "detail": "Děti jsou vítány; rodinné pokoje, dětský klub a bazén."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Přímo u moře v Makadi Bay, venkovní bazény; ověřte sezonní služby."
+              },
+              {
+                "name": "Wellness",
+                "detail": "Spa, hammam a fitness; ověřte doplatky."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive",
+                "detail": "Bufet Royal a vybrané místní nápoje, kromě prémiové nabídky. FAQ uvádí jednu návštěvu à la carte týdně, další za poplatek; ověřte podmínky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Pět hvězd, asi 34–35 km od letiště; příjezd 14:00, odjezd 12:00. Denní vstup dle termínu, ceny a dostupnosti."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера",
+                "detail": "Категории Superior и Family Deluxe с разными видами; уточните кровати, размещение и доступность люксов."
+              },
+              {
+                "name": "Семейный курорт",
+                "detail": "Дети приветствуются; есть семейные номера, детский клуб и бассейн."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "На берегу моря в Макади-Бей, открытые бассейны; уточните сезонные услуги."
+              },
+              {
+                "name": "Оздоровление",
+                "detail": "Спа, хаммам и тренажёрный зал; уточните доплаты."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Всё включено",
+                "detail": "Буфет Royal и выбранные местные напитки, кроме премиальной карты. FAQ указывает один визит à la carte в неделю, остальные платные; уточните условия."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Пять звёзд, около 34–35 км от аэропорта; заезд 14:00, выезд 12:00. Дневное посещение по дате, цене и наличию."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar",
+                "detail": "Superior ve Family Deluxe kategorileri çeşitli manzaralara sahiptir; yatak, kapasite ve süit müsaitliğini doğrulayın."
+              },
+              {
+                "name": "Aile oteli",
+                "detail": "Çocuklar kabul edilir; aile odaları, çocuk kulübü ve çocuk havuzu vardır."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Makadi Bay’de denize sıfır, açık havuzlu tesis; sezonluk hizmetleri doğrulayın."
+              },
+              {
+                "name": "Wellness",
+                "detail": "Spa, hamam ve spor salonu; ek ücretleri doğrulayın."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Her şey dahil",
+                "detail": "Royal büfe ve seçili yerel içecekler, premium menü hariç. SSS haftada bir à la carte ziyareti, ek ziyaretlerin ücretli olduğunu belirtir; koşulları doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Beş yıldız, havalimanına yaklaşık 34–35 km; giriş 14:00, çıkış 12:00. Günlük giriş tarih, fiyat ve müsaitliğe bağlıdır."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-27",
         "sources": [
-          "https://www.booking.com/hotel/eg/labranda-royal-makadi-ex-royal-azur.html?tab=4"
+          "https://www.booking.com/hotel/eg/labranda-royal-makadi-ex-royal-azur.html?tab=4",
+          "https://www.jazhotels.com/hoteldetail/90-egypt-hurghada-makadi-bay-jaz-royal-palmariva/overview",
+          "https://www.jazhotels.com/hoteldetail/90-egypt-hurghada-makadi-bay-jaz-royal-palmariva/faq",
+          "https://www.jazhotels.com/hoteldetail/90-egypt-hurghada-makadi-bay-jaz-royal-palmariva/dining",
+          "https://www.jazhotels.com/destinations/madinatmakadi"
         ]
       }
     },
@@ -12335,120 +13420,369 @@
       "name": "JAZ Makadi Oasis Resort",
       "area": "makadi",
       "district": "Madinat Makadi",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "pool",
-        "suites"
+        "suites",
+        "family",
+        "beach",
+        "kidsclub",
+        "allinclusive"
       ],
       "rooms": 521,
-      "airport": 0,
+      "airport": 30,
       "source": "https://www.jazhotels.com/hoteldetail/18/rooms",
       "profile": {
         "rooms": [
           {
-            "name": "Superior rooms",
-            "detail": "Queen or twin categories are listed with garden or pool views."
+            "name": "Rooms",
+            "detail": "521 rooms and suites in Superior, Family, Deluxe Family and Junior Suite categories; garden or pool views vary."
           },
           {
-            "name": "Family rooms",
-            "detail": "Family and Deluxe Family categories have garden or pool-view options. Confirm bedding and occupancy when booking."
-          },
-          {
-            "name": "Junior Suites",
-            "detail": "Garden and pool-view Junior Suites are listed."
+            "name": "Family accommodation",
+            "detail": "Deluxe Family categories list two sofa beds and a dividing door in some options. Confirm category, bedding and occupancy."
           }
         ],
         "facilities": [
           {
-            "name": "Beach and pool",
-            "detail": "Second-line property with access to a private sandy beach, a reef for snorkeling and an outdoor lagoon-style pool."
+            "name": "Beach and pools",
+            "detail": "Second-line resort with private beach access; separate children’s pool and winter-heated adult pool. Do not assume a beachfront room."
           },
           {
-            "name": "Wellness and sports",
-            "detail": "Spa, fitness centre and tennis; some water sports, diving, canoeing and horse riding cost extra."
-          },
-          {
-            "name": "Accessibility",
-            "detail": "Wheelchair access, lower bathroom sink and grab rails listed; confirm exact facilities before booking."
-          },
-          {
-            "name": "Practical facilities",
-            "detail": "Free Wi-Fi and parking."
+            "name": "Activities",
+            "detail": "Kids club, tennis, watersports and nearby shared leisure facilities; confirm age limits, Water World access, transfer and fees."
           }
         ],
         "dining": [
           {
-            "name": "Restaurants and drinks",
-            "detail": "El Hambra serves breakfast, lunch and dinner buffet. El Shamousa is a bar. Restaurant dress rules apply."
+            "name": "Dining",
+            "detail": "El Hambra buffet, El Shamousa pool bar and beach snacks. All-inclusive rates are advertised; exact drink list, Dine Around and supplements depend on the booked offer."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00 and check-out by 12:00. Bring photo ID and your booking card."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "Children of all ages welcome. Birth certificates requested at check-in. No pets."
+            "name": "Booking notes",
+            "detail": "Five stars, about 30 km from Hurghada airport; check exact room, meal plan and accessibility with Atlantis."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف سوبيريور",
-                "detail": "خيارات من فئة كوين أو سريرين منفصلين بإطلالة على الحديقة أو المسبح."
+                "name": "الغرف",
+                "detail": "521 غرفة وجناحًا بفئات سوبيريور وعائلية وعائلية ديلوكس وجونيور سويت؛ إطلالات حديقة أو مسبح حسب الفئة."
               },
               {
-                "name": "غرف عائلية",
-                "detail": "غرف عائلية وعائلية ديلوكس بإطلالة على الحديقة أو المسبح. تأكّد من عدد الأسرّة والسعة عند الحجز."
-              },
-              {
-                "name": "أجنحة جونيور",
-                "detail": "تتوفر إطلالات على الحديقة أو المسبح."
+                "name": "الإقامة العائلية",
+                "detail": "بعض فئات العائلية ديلوكس بها سريرا أريكة وباب فاصل؛ تأكد من الفئة والأسرّة والسعة."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسبح",
-                "detail": "الفندق في الصف الثاني مع دخول لشاطئ رملي خاص وشعاب للسنوركلينج، ومسبح خارجي على شكل لاجون."
+                "name": "الشاطئ والمسابح",
+                "detail": "منتجع في الصف الثاني مع دخول لشاطئ خاص، ومسبح للأطفال ومسبح للكبار مدفأ شتاءً. لا تفترض أن الغرفة على البحر مباشرة."
               },
               {
-                "name": "الاسترخاء والرياضة",
-                "detail": "سبا وجيم وتنس. بعض الرياضات المائية والغوص والكاياك والخيل برسوم إضافية."
-              },
-              {
-                "name": "إمكانية الوصول",
-                "detail": "إتاحة للكراسي المتحركة ومغسلة منخفضة ومقابض دعم حسب الإعلان؛ تأكّد من التفاصيل المناسبة لك قبل الحجز."
-              },
-              {
-                "name": "خدمات عملية",
-                "detail": "واي فاي مجاني وموقف سيارات مجاني."
+                "name": "الأنشطة",
+                "detail": "نادٍ للأطفال وتنس ورياضات مائية ومرافق ترفيهية مشتركة قريبة؛ تأكد من الأعمار ودخول ووتر وورلد والنقل والرسوم."
               }
             ],
             "dining": [
               {
-                "name": "المطعم والمشروبات",
-                "detail": "مطعم الحمراء يقدّم بوفيه الإفطار والغداء والعشاء. ويوجد بار الشموسة. تُطبّق قواعد للملابس في المطعم."
+                "name": "المطاعم",
+                "detail": "بوفيه الهامبرا وبار مسبح الشموسة ووجبات خفيفة على الشاطئ. تتوفر أسعار إقامة شاملة، وقائمة المشروبات والمطاعم والرسوم حسب العرض المحجوز."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. أحضر إثبات هوية بصورة وبطاقة الحجز."
+                "name": "قبل الحجز",
+                "detail": "خمس نجوم، نحو 30 كم من مطار الغردقة؛ تأكد من الغرفة والوجبات وإمكانات الوصول مع أتلانتس."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer",
+                "detail": "521 Zimmer und Suiten in Superior-, Familien-, Familien-Deluxe- und Junior-Suite-Kategorien; Garten- oder Poolblick je nach Kategorie."
               },
               {
-                "name": "الأطفال والحيوانات",
-                "detail": "الأطفال من كل الأعمار مرحّب بهم، ويُطلب إحضار شهادات ميلادهم. لا يُسمح بالحيوانات الأليفة."
+                "name": "Familienzimmer",
+                "detail": "Einige Familien-Deluxe-Varianten haben zwei Schlafsofas und eine Trennschiebetür; Kategorie, Betten und Belegung bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Hotel in zweiter Reihe mit Zugang zum Privatstrand; separater Kinderpool und winterbeheizter Erwachsenenpool. Kein direkter Strandblick garantiert."
+              },
+              {
+                "name": "Aktivitäten",
+                "detail": "Kinderclub, Tennis, Wassersport und gemeinsame Freizeitanlagen in der Nähe; Altersgrenzen, Water World, Transfer und Gebühren bestätigen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "El Hambra Buffet, Poolbar El Shamousa und Snacks am Strand. All-inclusive-Tarife werden angeboten; Getränkekarte, Dine Around und Zuschläge richten sich nach dem gebuchten Angebot."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Fünf Sterne, etwa 30 km zum Flughafen Hurghada; Zimmer, Verpflegung und barrierefreie Ausstattung mit Atlantis klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres",
+                "detail": "521 chambres et suites Superior, Family, Deluxe Family et Junior Suite; vue jardin ou piscine selon la catégorie."
+              },
+              {
+                "name": "Chambres familiales",
+                "detail": "Certaines Deluxe Family disposent de deux canapés-lits et d’une cloison coulissante; confirmer couchages et capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Hôtel en deuxième ligne avec accès à la plage privée; piscine enfant distincte et piscine adulte chauffée en hiver. Ne pas supposer une chambre en front de mer."
+              },
+              {
+                "name": "Activités",
+                "detail": "Club enfants, tennis, sports nautiques et équipements partagés proches; confirmer âges, Water World, transfert et frais."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Buffet El Hambra, bar El Shamousa et en-cas à la plage. Tarifs tout compris proposés; boissons, Dine Around et suppléments selon l’offre réservée."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant réservation",
+                "detail": "Cinq étoiles, environ 30 km de l’aéroport de Hurghada; vérifier chambre, repas et accessibilité avec Atlantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones",
+                "detail": "521 habitaciones y suites Superior, Family, Deluxe Family y Junior Suite; vistas al jardín o piscina según la categoría."
+              },
+              {
+                "name": "Habitaciones familiares",
+                "detail": "Algunas Deluxe Family incluyen dos sofás cama y puerta divisoria; confirma camas y ocupación."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Hotel en segunda línea con acceso a playa privada, piscina infantil separada y piscina de adultos climatizada en invierno. No presupongas alojamiento frente al mar."
+              },
+              {
+                "name": "Actividades",
+                "detail": "Club infantil, tenis, deportes acuáticos e instalaciones compartidas cercanas; confirma edades, Water World, traslado y costes."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración",
+                "detail": "Bufé El Hambra, bar El Shamousa y aperitivos en la playa. Hay tarifas todo incluido; bebidas, Dine Around y suplementos según oferta reservada."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Cinco estrellas, aproximadamente 30 km del aeropuerto de Hurghada; confirma habitación, régimen y accesibilidad con Atlantis."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere",
+                "detail": "521 camere e suite Superior, Family, Deluxe Family e Junior Suite; vista giardino o piscina secondo categoria."
+              },
+              {
+                "name": "Camere familiari",
+                "detail": "Alcune Deluxe Family dispongono di due divani letto e porta divisoria; confermare letti e occupazione."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Resort in seconda fila con accesso a spiaggia privata; piscina bambini separata e piscina adulti riscaldata in inverno. Non presumere camere fronte mare."
+              },
+              {
+                "name": "Attività",
+                "detail": "Miniclub, tennis, sport acquatici e strutture condivise vicine; verificare età, Water World, trasporto e costi."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Buffet El Hambra, bar piscina El Shamousa e snack in spiaggia. Sono offerti piani all inclusive; bevande, Dine Around e supplementi secondo tariffa scelta."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Cinque stelle, circa 30 km dall’aeroporto di Hurghada; confermare camera, trattamento e accessibilità con Atlantis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "521 pokoi i apartamentów Superior, Family, Deluxe Family i Junior Suite; widok na ogród lub basen zależnie od kategorii."
+              },
+              {
+                "name": "Pokoje rodzinne",
+                "detail": "Niektóre Deluxe Family mają dwie rozkładane sofy i drzwi przesuwne; potwierdź łóżka i obłożenie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Hotel w drugiej linii z dostępem do prywatnej plaży; oddzielny basen dziecięcy, basen dla dorosłych podgrzewany zimą. Nie zakładaj pokoju przy plaży."
+              },
+              {
+                "name": "Aktywności",
+                "detail": "Klub dziecięcy, tenis, sporty wodne i pobliskie wspólne obiekty; potwierdź wiek, Water World, transfer i opłaty."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Bufet El Hambra, bar El Shamousa i przekąski na plaży. Dostępne taryfy all inclusive; napoje, Dine Around i dopłaty zależą od oferty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Pięć gwiazdek, ok. 30 km od lotniska Hurghada; potwierdź pokój, wyżywienie i dostępność udogodnień z Atlantis."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "521 pokojů a apartmá v kategoriích Superior, Family, Deluxe Family a Junior Suite; výhled na zahradu či bazén dle kategorie."
+              },
+              {
+                "name": "Rodinné pokoje",
+                "detail": "Některé Deluxe Family mají dvě rozkládací pohovky a posuvné dveře; ověřte lůžka a obsazenost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Resort v druhé řadě s přístupem na soukromou pláž, oddělený dětský bazén a bazén pro dospělé vyhřívaný v zimě. Pokoj není nutně přímo na pláži."
+              },
+              {
+                "name": "Aktivity",
+                "detail": "Dětský klub, tenis, vodní sporty a nedaleká sdílená zařízení; ověřte věk, Water World, dopravu a poplatky."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Bufet El Hambra, bazénový bar El Shamousa a plážové občerstvení. Nabízí se all inclusive; nápoje, Dine Around a doplatky dle nabídky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Pět hvězd, asi 30 km od letiště Hurghada; pokoj, stravování a přístupnost ověřte s Atlantis."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера",
+                "detail": "521 номер и люкс категорий Superior, Family, Deluxe Family и Junior Suite; вид на сад или бассейн зависит от категории."
+              },
+              {
+                "name": "Семейные номера",
+                "detail": "В некоторых Deluxe Family есть два дивана-кровати и раздвижная перегородка; уточните кровати и вместимость."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Вторая линия с доступом к частному пляжу; отдельный детский бассейн и взрослый бассейн с зимним подогревом. Номер не обязательно на берегу."
+              },
+              {
+                "name": "Активности",
+                "detail": "Детский клуб, теннис, водные виды спорта и близлежащие общие объекты; уточните возраст, Water World, трансфер и доплаты."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Буфет El Hambra, бар у бассейна El Shamousa и пляжные закуски. Есть тарифы «всё включено»; напитки, Dine Around и доплаты зависят от предложения."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Пять звёзд, около 30 км от аэропорта Хургады; уточните номер, питание и доступность с Atlantis."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar",
+                "detail": "521 oda ve süit; Superior, Family, Deluxe Family ve Junior Suite kategorileri, kategoriye göre bahçe ya da havuz manzarası."
+              },
+              {
+                "name": "Aile odaları",
+                "detail": "Bazı Deluxe Family seçeneklerinde iki açılır kanepe ve bölme kapısı vardır; yatak ve kapasiteyi doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "İkinci sırada özel plaja erişim; ayrı çocuk havuzu ve kışın ısıtılan yetişkin havuzu. Deniz kıyısında oda varsaymayın."
+              },
+              {
+                "name": "Etkinlikler",
+                "detail": "Çocuk kulübü, tenis, su sporları ve yakındaki ortak tesisler; yaş, Water World, ulaşım ve ücretleri doğrulayın."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "El Hambra büfe, El Shamousa havuz barı ve plaj atıştırmalıkları. Her şey dahil tarifeler sunulur; içecekler, Dine Around ve ek ücretler seçilen pakete bağlıdır."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Beş yıldız, Hurghada havalimanına yaklaşık 30 km; oda, yemek planı ve erişilebilirliği Atlantis ile doğrulayın."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-27",
         "sources": [
-          "https://www.booking.com/hotel/eg/iberotel-makadi-oasis-family-resort.en-gb.html"
+          "https://www.booking.com/hotel/eg/iberotel-makadi-oasis-family-resort.en-gb.html",
+          "https://www.jazhotels.com/hoteldetail/18-egypt-hurghada-makadi-bay-jaz-makadi-oasis-resort/rooms",
+          "https://www.jazhotels.com/hoteldetail/18-egypt-hurghada-makadi-bay-jaz-makadi-oasis-resort/overview",
+          "https://www.jazhotels.com/hoteldetail/18-egypt-hurghada-makadi-bay-jaz-makadi-oasis-resort/activities",
+          "https://www.jazhotels.com/hoteldetail/18-egypt-hurghada-makadi-bay-jaz-makadi-oasis-resort/dining",
+          "https://www.jazhotels.com/hoteldetail/18-egypt-hurghada-makadi-bay-jaz-makadi-oasis-resort/golf-offer"
         ]
       }
     },
@@ -12461,102 +13795,364 @@
       "features": [
         "golf",
         "beachaccess",
-        "allinclusive"
+        "allinclusive",
+        "kidsclub",
+        "pool",
+        "family"
       ],
-      "rooms": 0,
+      "rooms": 102,
       "airport": 30,
       "source": "https://www.jazhotels.com/hoteldetail/19-egypt-hurghada-makadi-bay-jaz-neo-saraya-palms/overview",
       "details": {
         "official": "https://www.jazhotels.com/hoteldetail/19-egypt-hurghada-makadi-bay-jaz-neo-saraya-palms/overview",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-27",
         "beach": "private-access",
         "meals": "all-inclusive",
         "sources": [
           "https://partner.jazhotels.com/Images/uploads/gallery/Downloads/jazmakadisarayapalms/JAZ%20Neo%20Saraya%20Palms%20%20ALL%20INCLUSIVE%20.pdf",
-          "https://www.booking.com/hotel/eg/iberotel-makadi-saraya-palms.en-gb.html"
+          "https://www.booking.com/hotel/eg/iberotel-makadi-saraya-palms.en-gb.html",
+          "https://www.jazhotels.com/hoteldetail/19-egypt-hurghada-madinat-makadi-jaz-neo-saraya-palms/rooms",
+          "https://www.jazhotels.com/hoteldetail/19-egypt-hurghada-makadi-bay-jaz-neo-saraya-palms/overview",
+          "https://www.jazhotels.com/hoteldetail/19-egypt-hurghada-makadi-bay-jaz-neo-saraya-palms/dining"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "Studio",
-            "detail": "Queen studio listed."
+            "name": "Accommodation",
+            "detail": "102 furnished studios and apartments with a balcony or terrace; pool or garden views."
           },
           {
-            "name": "Suites",
-            "detail": "Garden-view one-, two- and three-bedroom suites. The two-bedroom listing includes a sofa bed; confirm total occupancy and child ages."
+            "name": "Larger apartments",
+            "detail": "Two-bedroom suites can accommodate four adults and two children; check the selected bedding and category."
           }
         ],
         "facilities": [
           {
-            "name": "Beach and recreation",
-            "detail": "Access to a private beach area, outdoor pools, children’s playground and spa. The resort is surrounded by the Makadi golf course."
+            "name": "Beach and pools",
+            "detail": "Private beach access by shuttle via sister resorts; two pools, with seasonal heating. The property is not directly on the beach."
           },
           {
-            "name": "Practical facilities",
-            "detail": "Free Wi-Fi and private parking, airport shuttle and wheelchair access listed. Confirm charges and accessible room details in advance."
+            "name": "Families and recreation",
+            "detail": "Kids club ages 4–12; shared water park, golf and wellness options; confirm charges, transfers and access rules."
           }
         ],
         "dining": [
           {
-            "name": "Dining",
-            "detail": "Shams Main Restaurant listed, with buffet breakfast and options described as vegetarian, vegan, halal and gluten-free. Confirm dietary needs before arrival."
+            "name": "Meals and drinks",
+            "detail": "The published all-inclusive concept includes selected local drinks and cocktails, imported drinks extra; Dine Around once per stay with reservation."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00; check-out by 12:00. Bring ID and the booking card."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "All ages welcome; children’s birth certificates are requested. No pets."
-          },
-          {
-            "name": "Long stays",
-            "detail": "For stays of five nights or longer, the listing states full payment at check-in and no refund or credit for early departure. Confirm your rate terms."
+            "name": "Before booking",
+            "detail": "Four stars, about 30 km from Hurghada airport. Current official name JAZ Neo Saraya Palms; check exact plan, dates and inclusions with Atlantis."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "الاستوديو",
-                "detail": "استوديو بسرير كوين بحسب الإعلان."
+                "name": "الإقامة",
+                "detail": "١٠٢ استوديو وشقة مفروشة بشرفة أو تراس وإطلالة على المسبح أو الحديقة."
               },
               {
-                "name": "الأجنحة",
-                "detail": "أجنحة بغرفة نوم واحدة أو غرفتين أو ثلاث، بإطلالة على الحديقة. يذكر الإعلان أريكة تتحول إلى سرير في جناح الغرفتين؛ تأكّد من السعة وأعمار الأطفال."
+                "name": "الشقق الأكبر",
+                "detail": "الأجنحة بغرفتي نوم تستوعب أربعة بالغين وطفلين؛ تأكد من الأسرّة والفئة المختارة."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والترفيه",
-                "detail": "دخول لمنطقة شاطئ خاص، ومسابح خارجية، وملعب أطفال وسبا. يقع المنتجع وسط ملعب جولف مكادي."
+                "name": "الشاطئ والمسابح",
+                "detail": "دخول الشاطئ الخاص للفنادق الشقيقة عبر حافلة، ومسبحان مع تدفئة موسمية. الفندق ليس على الشاطئ مباشرةً."
               },
               {
-                "name": "خدمات عملية",
-                "detail": "واي فاي وموقف خاص مجانيان، وخدمة نقل من وإلى المطار وإتاحة للكراسي المتحركة. تأكّد من الرسوم وتجهيزات الغرفة قبل الحجز."
+                "name": "العائلات والأنشطة",
+                "detail": "نادي للأطفال من ٤ إلى ١٢ سنة، وأكوا بارك مشترك وجولف وسبا؛ تأكد من الرسوم والتنقل وقواعد الدخول."
               }
             ],
             "dining": [
               {
-                "name": "الوجبات",
-                "detail": "مطعم شمس الرئيسي، وبوفيه إفطار، وخيارات مذكورة نباتية ونباتية صِرف وحلال وخالية من الغلوتين. أكّد احتياجاتك الغذائية مسبقًا."
+                "name": "الوجبات والمشروبات",
+                "detail": "الإقامة الشاملة المنشورة تضم مشروبات وكوكتيلات محلية مختارة؛ المستوردة برسوم إضافية. داين أراوند مرة أثناء الإقامة بالحجز."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. أحضر الهوية والبطاقة المستخدمة في الحجز."
+                "name": "قبل الحجز",
+                "detail": "٤ نجوم، نحو ٣٠ كم من مطار الغردقة. الاسم الرسمي الحالي جاز نيو سرايا بالمز؛ تأكد من الباقة والتواريخ والمشمول مع أتلانتس."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Unterkunft",
+                "detail": "102 möblierte Studios und Apartments mit Balkon oder Terrasse, Pool- oder Gartenblick."
               },
               {
-                "name": "الأطفال والحيوانات",
-                "detail": "الأطفال من كل الأعمار مرحّب بهم ويُطلب إحضار شهادات ميلادهم. الحيوانات الأليفة غير مسموح بها."
+                "name": "Größere Apartments",
+                "detail": "Suiten mit zwei Schlafzimmern für vier Erwachsene und zwei Kinder; Betten und gewählte Kategorie bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Zugang zum Privatstrand der Schwesterresorts per Shuttle; zwei Pools, saisonal beheizt. Keine direkte Strandlage."
               },
               {
-                "name": "الإقامة الطويلة",
-                "detail": "للإقامة ٥ ليالٍ أو أكثر، يذكر الإعلان دفع كامل قيمة الإقامة عند الوصول وعدم ردّ قيمة الليالي عند المغادرة المبكرة. تأكّد من شروط السعر."
+                "name": "Familien und Freizeit",
+                "detail": "Kinderclub 4–12 Jahre; gemeinsamer Wasserpark, Golf und Wellness; Kosten, Transfer und Zugangsregeln prüfen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "Das veröffentlichte All-inclusive-Konzept umfasst ausgewählte lokale Getränke und Cocktails; Importgetränke extra. Dine Around einmal pro Aufenthalt mit Reservierung."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Vier Sterne, etwa 30 km zum Flughafen. Aktueller Name JAZ Neo Saraya Palms; Tarif, Termin und Inklusivleistungen mit Atlantis klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Hébergement",
+                "detail": "102 studios et appartements meublés avec balcon ou terrasse, vue piscine ou jardin."
+              },
+              {
+                "name": "Grands appartements",
+                "detail": "Suites à deux chambres pour quatre adultes et deux enfants; confirmer couchages et catégorie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Accès à la plage privée des hôtels partenaires en navette; deux piscines chauffées selon la saison. Pas directement en bord de mer."
+              },
+              {
+                "name": "Familles et loisirs",
+                "detail": "Club enfants 4–12 ans; parc aquatique partagé, golf et bien-être; vérifier tarifs, navette et accès."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Repas et boissons",
+                "detail": "La formule tout compris publiée inclut certaines boissons et cocktails locaux; boissons importées en supplément. Dine Around une fois par séjour sur réservation."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Quatre étoiles, environ 30 km de l’aéroport. Nom actuel JAZ Neo Saraya Palms; confirmer dates, formule et prestations avec Atlantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Alojamiento",
+                "detail": "102 estudios y apartamentos amueblados con balcón o terraza, vistas a piscina o jardín."
+              },
+              {
+                "name": "Apartamentos grandes",
+                "detail": "Suites de dos dormitorios para cuatro adultos y dos niños; confirma camas y categoría."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Acceso en transporte a la playa privada de hoteles hermanos; dos piscinas con calefacción estacional. No está directamente en la playa."
+              },
+              {
+                "name": "Familias y ocio",
+                "detail": "Club infantil de 4 a 12 años; parque acuático compartido, golf y spa; confirma suplementos, traslado y acceso."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas y bebidas",
+                "detail": "El todo incluido publicado incluye determinadas bebidas y cócteles locales; importados con suplemento. Dine Around una vez por estancia con reserva."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Cuatro estrellas, unos 30 km del aeropuerto. Nombre actual JAZ Neo Saraya Palms; confirma fechas, régimen y servicios con Atlantis."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Alloggio",
+                "detail": "102 monolocali e appartamenti arredati con balcone o terrazza, vista piscina o giardino."
+              },
+              {
+                "name": "Appartamenti più grandi",
+                "detail": "Suite con due camere per quattro adulti e due bambini; verificare letti e categoria."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Navetta per la spiaggia privata dei resort gemelli; due piscine con riscaldamento stagionale. Non direttamente sulla spiaggia."
+              },
+              {
+                "name": "Famiglie e svago",
+                "detail": "Miniclub 4–12 anni; acquapark condiviso, golf e benessere; confermare costi, trasporto e accesso."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Pasti e bevande",
+                "detail": "L’all-inclusive pubblicato include alcune bevande e cocktail locali; importate a pagamento. Dine Around una volta per soggiorno su prenotazione."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Quattro stelle, circa 30 km dall’aeroporto. Nome attuale JAZ Neo Saraya Palms; verificare date, formula e servizi con Atlantis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Zakwaterowanie",
+                "detail": "102 umeblowane studia i apartamenty z balkonem lub tarasem, widok na basen lub ogród."
+              },
+              {
+                "name": "Większe apartamenty",
+                "detail": "Apartamenty z dwiema sypialniami dla czterech dorosłych i dwojga dzieci; potwierdź łóżka i kategorię."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Dojazd autobusem na prywatną plażę siostrzanych hoteli; dwa baseny, sezonowo podgrzewane. Hotel nie leży bezpośrednio przy plaży."
+              },
+              {
+                "name": "Rodziny i rekreacja",
+                "detail": "Klub dziecięcy 4–12 lat; wspólny aquapark, golf i spa; potwierdź koszty, transfer i zasady wstępu."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki i napoje",
+                "detail": "Opublikowane all inclusive obejmuje wybrane lokalne napoje i koktajle; importowane za dopłatą. Dine Around raz na pobyt po rezerwacji."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Cztery gwiazdki, ok. 30 km od lotniska. Aktualna nazwa JAZ Neo Saraya Palms; potwierdź daty, pakiet i świadczenia z Atlantis."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Ubytování",
+                "detail": "102 zařízených studií a apartmánů s balkonem nebo terasou, výhled na bazén či zahradu."
+              },
+              {
+                "name": "Větší apartmá",
+                "detail": "Apartmá se dvěma ložnicemi pro čtyři dospělé a dvě děti; potvrďte lůžka a kategorii."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Doprava na soukromou pláž sesterských resortů; dva bazény se sezónním ohřevem. Neleží přímo u pláže."
+              },
+              {
+                "name": "Rodiny a volný čas",
+                "detail": "Dětský klub 4–12 let; společný aquapark, golf a wellness; ověřte ceny, dopravu a vstup."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Jídla a nápoje",
+                "detail": "Zveřejněné all inclusive zahrnuje vybrané místní nápoje a koktejly; dovážené za příplatek. Dine Around jednou za pobyt s rezervací."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Čtyři hvězdy, asi 30 km od letiště. Aktuální název JAZ Neo Saraya Palms; ověřte termín, balíček a služby s Atlantis."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Размещение",
+                "detail": "102 меблированных студии и апартамента с балконом или террасой, вид на бассейн или сад."
+              },
+              {
+                "name": "Большие апартаменты",
+                "detail": "Люксы с двумя спальнями для четырёх взрослых и двух детей; уточните кровати и категорию."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Шаттл на частный пляж соседних отелей; два бассейна с сезонным подогревом. Отель не на первой линии."
+              },
+              {
+                "name": "Семья и досуг",
+                "detail": "Детский клуб 4–12 лет; общий аквапарк, гольф и спа; уточните платежи, трансфер и правила посещения."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Опубликованное всё включено предусматривает выбранные местные напитки и коктейли; импортные за доплату. Dine Around один раз за проживание по записи."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Четыре звезды, около 30 км до аэропорта. Текущее название JAZ Neo Saraya Palms; уточните даты, тариф и услуги с Atlantis."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Konaklama",
+                "detail": "Balkon veya teraslı 102 mobilyalı stüdyo ve daire, havuz veya bahçe manzarası."
+              },
+              {
+                "name": "Büyük daireler",
+                "detail": "İki yatak odalı süitler dört yetişkin ve iki çocuk içindir; yatak ve kategoriyi doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Kardeş tesislerin özel plajına servisle erişim; iki havuz, mevsimsel ısıtma. Doğrudan plajda değildir."
+              },
+              {
+                "name": "Aile ve eğlence",
+                "detail": "4–12 yaş çocuk kulübü; ortak aquapark, golf ve spa; ücret, servis ve giriş koşullarını doğrulayın."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "Yayınlanan her şey dahil pakette seçili yerel içecek ve kokteyller bulunur; ithal içecekler ücretlidir. Dine Around konaklama başına bir kez rezervasyonla."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Dört yıldız, havalimanına yaklaşık 30 km. Güncel adı JAZ Neo Saraya Palms; tarih, paket ve dahil hizmetleri Atlantis ile doğrulayın."
               }
             ]
           }
