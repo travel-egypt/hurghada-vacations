@@ -1496,17 +1496,17 @@ window.ATLANTIS_TOURS = [
     "href": "tours/airport-and-private-transfers.html",
     "detail": "Ask Atlantis to confirm the itinerary, duration, pickup arrangements, inclusions and any additional charges before booking.",
     "imageCredit": "M.M. Minderhoud",
-    "price": 15,
+    "price": 25,
     "fromPrice": true,
     "priceUnit": "vehicle",
     "from": true,
     "pricing": {
-      "price": 15,
+      "price": 25,
       "unit": "vehicle",
       "rows": [
         {
           "key": "airportCar",
-          "amount": 15,
+          "amount": 25,
           "unit": "vehicle"
         }
       ]
