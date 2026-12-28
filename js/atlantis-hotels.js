@@ -60,7 +60,21 @@ function matches(h,filters){return (!filters.query||normalize(h.search).includes
 function districtOptions(hotels,area,collator){
  return [...new Set(hotels.filter(h=>!area||h.area===area).map(h=>h.district).filter(Boolean))].sort(collator.compare);
 }
-function compareHotels(x,y,mode,collator){return (mode==="stars"?y.stars-x.stars:0)||collator.compare(x.name,y.name);}
+// The default directory order prioritises documented profiles with a substantial, permissioned hotel gallery.
+// Snapshot is only a first-paint fallback for static cards; live hotel data always supersedes it.
+const GALLERY_SNAPSHOT={"arabia-azur":120,"bel-air-azur":87,"continental-hurghada":358,"jasmine-palace-hurghada":53,"kaisol-romance":106,"minamark-resort":84,"new-geisum-resort":51,"pharaoh-azur":33,"prima-life-makadi":10,"sea-star-beau-rivage":58,"serry-beach-resort":123,"shams-prestige-abu-soma":103,"sindbad-club":111,"stella-beach-makadi":179,"stella-gardens-makadi":72,"titanic-beach":97};
+const GALLERY_SORT_LABEL={en:"Verified profiles with galleries first",ar:"الفنادق الموثقة بمعارض الصور أولًا",de:"Geprüfte Hotels mit Galerien zuerst",fr:"Hôtels vérifiés avec galeries en premier",es:"Hoteles verificados con galerías primero",it:"Hotel verificati con gallerie prima",pl:"Najpierw zweryfikowane hotele z galeriami",cs:"Nejprve ověřené hotely s galeriemi",ru:"Сначала проверенные отели с галереями",tr:"Önce doğrulanmış galerili oteller"};
+function galleryPriority(h){
+ if(!h)return 0;
+ if(!Object.hasOwn(h,"details")&&!Object.hasOwn(h,"profile")&&!Object.hasOwn(h,"photos"))return GALLERY_SNAPSHOT[h.id]||0;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(h.details?.reviewed||"")||!h.profile||!["rooms","facilities","dining","tips"].every(key=>profileEntries(h.profile,key,"en").items.length))return 0;
+ const count=new Set((Array.isArray(h.photos)?h.photos:[]).filter(p=>isPropertyPhoto(h,p)&&/\b(?:permission|authori[sz]ed)\b/i.test(p.license)).map(p=>p.path)).size;
+ return count>=5?count:0;
+}
+function compareHotels(x,y,mode,collator){
+ const priority=mode==="gallery"?galleryPriority(y)-galleryPriority(x):0;
+ return priority||(mode==="stars"?y.stars-x.stars:0)||collator.compare(x.name,y.name);
+}
 function list(x,max){return Array.isArray(x)?[...new Set(x.filter(v=>typeof v==="string"&&/^[a-z0-9-]+$/.test(v)))].slice(0,max):[];}
 function dates(a,b){if(!/^\d{4}-\d{2}-\d{2}$/.test(a)||!/^\d{4}-\d{2}-\d{2}$/.test(b))return 0;const x=new Date(a+"T00:00:00Z"),y=new Date(b+"T00:00:00Z");if(!Number.isFinite(+x)||!Number.isFinite(+y)||x.toISOString().slice(0,10)!==a||y.toISOString().slice(0,10)!==b)return 0;return Math.max(0,(y-x)/86400000);}
 function valid(p){return !!p&&dates(p.arrival,p.departure)>0&&Number.isInteger(p.adults)&&p.adults>=1&&p.adults<=20&&Number.isInteger(p.children)&&p.children>=0&&p.children<=8&&Number.isInteger(p.rooms)&&p.rooms>=1&&p.rooms<=10&&Array.isArray(p.ages)&&p.ages.length===p.children&&p.ages.every(n=>Number.isInteger(n)&&n>=0&&n<=17)&&CURRENCIES.includes(p.currency);}
@@ -157,7 +171,7 @@ function boot(doc,store,fetcher){
  let state=sanitize(null),db=new Map(),visible=24,savedOnly=false,storageError=false;
  const selectedFeatures=new Set();
  const cardData=new Map();
- let sortMode="name",chips,compareJump,districtSelect,hotelSelect,copyButton,copyField;
+ let sortMode="gallery",chips,compareJump,districtSelect,hotelSelect,copyButton,copyField;
  const collator=new Intl.Collator(c.lang||"en",{sensitivity:"base",numeric:true});
  const notice=doc.createElement("p");notice.className="ht-notice";notice.setAttribute("role","status");notice.hidden=true;root.prepend(notice);
  function message(str){notice.hidden=false;notice.textContent=str;}
@@ -254,7 +268,7 @@ function boot(doc,store,fetcher){
   featureLabel.append(hint);
   chips=make("div",undefined,"ht-filter-chips");chips.setAttribute("role","group");chips.setAttribute("aria-label",t.features);featureLabel.parentElement.after(chips);
   const sortLabel=make("label",ui[2]),sort=make("select");sort.id="ht-sort";
-  for(const [value,label] of [["name",ui[3]],["stars",ui[4]]]){const option=make("option",label);option.value=value;sort.append(option);}
+  for(const [value,label] of [["gallery",GALLERY_SORT_LABEL[c.lang]||GALLERY_SORT_LABEL.en],["name",ui[3]],["stars",ui[4]]]){const option=make("option",label);option.value=value;sort.append(option);}
   sortLabel.append(sort);featureLabel.parentElement.append(sortLabel);
   if([...cardData.values()].some(h=>h.district)){
    const label=make("label",t.district);districtSelect=make("select");districtSelect.id="ht-district";
@@ -271,7 +285,7 @@ function boot(doc,store,fetcher){
   if(reset)visible=24;
   const grid=$("ht-grid");if(!grid)return;
   const list=cards.filter(card=>matches(cardData.get(card),{query:$("ht-search")?.value||"",area:$("ht-area")?.value||"",district:districtSelect?.value||"",stars:$("ht-stars")?.value||"",features:[...selectedFeatures],savedOnly,saved:state.saved}));
-  const compare=(a,b)=>compareHotels(cardData.get(a),cardData.get(b),sortMode,collator);
+  const compare=(a,b)=>compareHotels(sortMode==="gallery"?(db.get(a.dataset.hotel)||cardData.get(a)):cardData.get(a),sortMode==="gallery"?(db.get(b.dataset.hotel)||cardData.get(b)):cardData.get(b),sortMode,collator);
   list.sort(compare);
   // Move only when the visible ordering actually changes.
   const shown=list.slice(0,visible),show=new Set(shown);
@@ -627,7 +641,7 @@ function boot(doc,store,fetcher){
  $("ht-area")?.addEventListener("change",()=>{updateDistricts();refreshCards(true);});
  $("ht-more")?.addEventListener("click",()=>{visible+=24;refreshCards(false);});
  $("ht-saved-only")?.addEventListener("click",()=>{savedOnly=!savedOnly;$("ht-saved-only").setAttribute("aria-pressed",String(savedOnly));refreshCards(true);});
- $("ht-reset")?.addEventListener("click",()=>{for(const id of ["ht-search","ht-area","ht-stars","ht-feature","ht-district"])if($(id)&&!$(id).disabled)$(id).value="";savedOnly=false;selectedFeatures.clear();renderFeatureChips();updateDistricts();sortMode="name";if($("ht-sort"))$("ht-sort").value="name";$("ht-saved-only").setAttribute("aria-pressed","false");refreshCards(true);});
+ $("ht-reset")?.addEventListener("click",()=>{for(const id of ["ht-search","ht-area","ht-stars","ht-feature","ht-district"])if($(id)&&!$(id).disabled)$(id).value="";savedOnly=false;selectedFeatures.clear();renderFeatureChips();updateDistricts();sortMode="gallery";if($("ht-sort"))$("ht-sort").value="gallery";$("ht-saved-only").setAttribute("aria-pressed","false");refreshCards(true);});
  $("ht-clear-compare")?.addEventListener("click",()=>{state.compare=[];persist();refresh();});
  $("ht-children")?.addEventListener("change",()=>ageInputs());
  $("ht-clear-plan")?.addEventListener("click",()=>{state.plan=null;state.hotel="";persist();restorePlan();refresh();$("ht-plan-status").textContent=t.clear;});
@@ -652,6 +666,6 @@ function boot(doc,store,fetcher){
  refreshCards(false);
  showHotelDetail();refresh();}).catch(()=>{if(c.hotel&&!$("ht-sources"))appendBookingSources();});
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI,DETAILS,visibleRows,isPropertyPhoto,profileEntries,bookingFacts,bookingCount,hotelInquiryURL,officialBookingSource};
+if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI,DETAILS,visibleRows,isPropertyPhoto,profileEntries,bookingFacts,bookingCount,hotelInquiryURL,officialBookingSource,galleryPriority,GALLERY_SORT_LABEL};
 if(typeof document!=="undefined"){let storage;try{storage=window.localStorage;}catch(_){}boot(document,storage,window.fetch?.bind(window));}
 })();
