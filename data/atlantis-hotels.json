@@ -12568,93 +12568,411 @@
       "name": "JAZ Makadi Saraya Resort",
       "area": "makadi",
       "district": "Madinat Makadi",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "allinclusive",
         "beachaccess",
         "family",
-        "pool"
+        "pool",
+        "kidsclub",
+        "waterparkaccess",
+        "suites"
       ],
-      "rooms": 0,
+      "rooms": 325,
       "airport": 30,
       "source": "https://www.jazhotels.com/hoteldetail/20-egypt-hurghada-makadi-bay-jaz-makadi-saraya-resort/overview",
       "details": {
         "official": "https://www.jazhotels.com/hoteldetail/20-egypt-hurghada-makadi-bay-jaz-makadi-saraya-resort/overview",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-26",
         "beach": "private-access",
         "meals": "all-inclusive",
         "policy": "family",
         "heated": "winter",
         "sources": [
           "https://partner.jazhotels.com/Images/uploads/gallery/Downloads/JazMakadiSaraya/JAZ%20Makadi%20Saraya%20-Factsheet.pdf.pdf",
-          "https://www.booking.com/hotel/eg/iberotel-makadi-saraya.html"
+          "https://www.booking.com/hotel/eg/iberotel-makadi-saraya.html",
+          "https://www.jazhotels.com/hoteldetail/20/overview",
+          "https://partner.jazhotels.com/Images/uploads/gallery/downloads/JazMakadiSaraya/JAZ%20Makadi%20Saraya%20%20all%20inclusive%20pdf.....pdf",
+          "https://www.jazhotels.com/hoteldetail/20/dining"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "Superior and Deluxe",
-            "detail": "Garden-view Superior Queen/Twin, Superior Deluxe, Superior Family and Family Deluxe. The family categories list sofa beds."
+            "name": "Rooms and suites",
+            "detail": "325 accommodation units in total; superior and family categories with garden or pool views, and a balcony or terrace."
           },
           {
             "name": "Apartments",
-            "detail": "One- and two-bedroom garden-view apartments are listed."
+            "detail": "One- and two-bedroom options are listed. Confirm beds, children’s ages and maximum occupancy for the selected category."
           }
         ],
         "facilities": [
           {
-            "name": "Beach and activities",
-            "detail": "A private beach area, water park and kids’ club are listed. Confirm access arrangements before booking."
+            "name": "Beach and pools",
+            "detail": "Private sandy beach about 300 m away, with nearby reef; three adult pools, two heated in winter, plus two children’s pools."
+          },
+          {
+            "name": "Family and shared facilities",
+            "detail": "Kids club ages 4–12. Makadi Water World is at JAZ Aquaviva; confirm admission, operating times, transport and any extra fees. Spa and diving may cost extra."
           }
         ],
         "dining": [
           {
             "name": "Restaurants",
-            "detail": "Sunflower main restaurant, Al Nakhil for dinner and a pool food court. The main restaurant lists halal, vegetarian, vegan, gluten-free and dairy-free options."
+            "detail": "Sunflower and Al Nakhil serve buffets. The published plan offers one dine-around dinner per stay with reservation 48 hours ahead; confirm the selected rate."
+          },
+          {
+            "name": "All-inclusive beverages",
+            "detail": "The hotel’s published formula covers local beer, Egyptian wine and local spirits served by the glass; imported alcohol and special cocktails cost extra. Confirm rate-specific eligibility and inclusions."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00 and check-out by noon; share arrival time in advance and bring a photo ID and credit card."
-          },
-          {
-            "name": "Children",
-            "detail": "Children of all ages welcome; cot on request for ages 0–2. Smart-casual restaurant dress is required."
+            "name": "Before booking",
+            "detail": "The official site lists five stars, about 30 km from Hurghada airport; check in from 14:00, out by noon. Check exact room, meal plan, dates and access through Atlantis."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "سوبيريور وديلوكس",
-                "detail": "فئات بإطلالة حديقة: سوبيريور بسرير كبير أو سريرين، وسوبيريور ديلوكس وسوبيريور عائلية وديلوكس عائلية. تذكر الفئات العائلية أسرّة أريكة."
+                "name": "الغرف والأجنحة",
+                "detail": "٣٢٥ وحدة إقامة إجمالًا، تشمل فئات سوبيريور وعائلية بإطلالة حديقة أو مسبح وشرفة أو تراس."
               },
               {
                 "name": "الشقق",
-                "detail": "شقق بإطلالة حديقة تضم غرفة نوم واحدة أو غرفتين."
+                "detail": "تتوفر خيارات بغرفة نوم واحدة أو غرفتين؛ تأكد من الأسرّة وأعمار الأطفال والحد الأقصى للإشغال حسب الفئة."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والأنشطة",
-                "detail": "يذكر الإعلان منطقة شاطئ خاصة وأكوا بارك ونادي أطفال. تأكّد من ترتيبات الدخول عند الحجز."
+                "name": "الشاطئ والمسابح",
+                "detail": "شاطئ رملي خاص على بعد نحو ٣٠٠ متر مع شعاب قريبة؛ ثلاثة مسابح للكبار، اثنان مدفآن شتاءً، ومسبحان للأطفال."
+              },
+              {
+                "name": "العائلات والمرافق المشتركة",
+                "detail": "نادي الأطفال من ٤ إلى ١٢ سنة. أكوا بارك مكادي ووتر وورلد في جاز أكوافيفا؛ تأكد من الدخول والتشغيل والنقل وأي رسوم. السبا والغوص قد يكونان برسوم إضافية."
               }
             ],
             "dining": [
               {
                 "name": "المطاعم",
-                "detail": "مطعم صن فلاور الرئيسي، والنخيل للعشاء، ومنطقة طعام بجوار المسبح. يذكر المطعم الرئيسي خيارات حلال ونباتية ونباتية صرفة وخالية من الجلوتين أو الألبان."
+                "detail": "صن فلاور والنخيل يقدمان بوفيه؛ النظام المنشور يتضمن عشاء داين أراوند مرة واحدة في الإقامة بالحجز قبل ٤٨ ساعة، حسب الباقة."
+              },
+              {
+                "name": "المشروبات في الشامل",
+                "detail": "النظام المنشور يشمل البيرة المحلية والنبيذ المصري والمشروبات الروحية المحلية بالكأس؛ المستوردة والكوكتيلات الخاصة برسوم. تأكد من الاستحقاق والمشمول في السعر المحدد."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. أبلغ الفندق بموعد الوصول مسبقًا وأحضر هوية بصورة وبطاقة ائتمان."
+                "name": "قبل الحجز",
+                "detail": "الموقع الرسمي يذكر ٥ نجوم ونحو ٣٠ كم من مطار الغردقة؛ الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. تأكد عبر أتلانتس من الغرفة والوجبات والتواريخ والدخول للمرافق."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "Insgesamt 325 Wohneinheiten; Superior- und Familienkategorien mit Garten- oder Poolblick, Balkon oder Terrasse."
               },
               {
-                "name": "الأطفال",
-                "detail": "يرحّب بالأطفال من كل الأعمار، وسرير رضيع عند الطلب حتى عمر سنتين. الملابس الأنيقة غير الرسمية مطلوبة في المطاعم."
+                "name": "Apartments",
+                "detail": "Einheiten mit einem oder zwei Schlafzimmern werden angeboten. Betten, Kinderalter und maximale Belegung der gewählten Kategorie bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Privater Sandstrand ca. 300 m entfernt mit nahegelegenem Riff; drei Erwachsenenpools, zwei im Winter beheizt, sowie zwei Kinderpools."
+              },
+              {
+                "name": "Familien und Gemeinschaftsanlagen",
+                "detail": "Kinderclub 4–12 Jahre. Makadi Water World befindet sich im JAZ Aquaviva; Eintritt, Zeiten, Transfer und Zuschläge klären. Spa und Tauchen können extra kosten."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants",
+                "detail": "Sunflower und Al Nakhil bieten Buffets. Das veröffentlichte Konzept enthält ein Dine-Around-Abendessen pro Aufenthalt bei Reservierung 48 Stunden vorher; gewählten Tarif prüfen."
+              },
+              {
+                "name": "All-inclusive-Getränke",
+                "detail": "Laut Hotelkonzept sind lokales Bier, ägyptischer Wein und lokale Spirituosen glasweise enthalten; importierter Alkohol und besondere Cocktails kosten extra. Tarif und Berechtigung bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Offiziell fünf Sterne und ca. 30 km zum Flughafen Hurghada; Check-in ab 14 Uhr, Check-out bis 12 Uhr. Zimmer, Verpflegung, Termine und Zutritt mit Atlantis klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "325 hébergements au total ; catégories supérieures et familiales, vue jardin ou piscine, balcon ou terrasse."
+              },
+              {
+                "name": "Appartements",
+                "detail": "Des logements avec une ou deux chambres sont proposés. Vérifiez les lits, l’âge des enfants et l’occupation maximale de la catégorie choisie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Plage de sable privée à environ 300 m, récif à proximité ; trois piscines pour adultes dont deux chauffées en hiver, et deux pour enfants."
+              },
+              {
+                "name": "Familles et espaces partagés",
+                "detail": "Club enfants 4–12 ans. Makadi Water World se trouve au JAZ Aquaviva ; vérifier accès, horaires, transfert et suppléments. Spa et plongée peuvent être payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants",
+                "detail": "Sunflower et Al Nakhil proposent des buffets. La formule publiée prévoit un dîner Dine Around par séjour sur réservation 48 h à l’avance ; vérifier le tarif choisi."
+              },
+              {
+                "name": "Boissons tout compris",
+                "detail": "La formule publiée comprend bière locale, vin égyptien et spiritueux locaux servis au verre ; alcools importés et cocktails spéciaux en supplément. Vérifiez les conditions du tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Le site officiel affiche 5 étoiles et environ 30 km de l’aéroport d’Hurghada ; arrivée dès 14 h, départ à midi. Confirmez chambre, repas, dates et accès avec Atlantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "325 alojamientos en total; categorías superior y familiar con vistas al jardín o piscina, balcón o terraza."
+              },
+              {
+                "name": "Apartamentos",
+                "detail": "Hay opciones de uno y dos dormitorios. Confirme camas, edades de los niños y ocupación máxima según la categoría."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Playa privada de arena a unos 300 m con arrecife cercano; tres piscinas para adultos, dos climatizadas en invierno, y dos infantiles."
+              },
+              {
+                "name": "Familias e instalaciones compartidas",
+                "detail": "Club infantil de 4 a 12 años. Makadi Water World está en JAZ Aquaviva; confirme entrada, horarios, traslado y suplementos. Spa y buceo pueden tener coste extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes",
+                "detail": "Sunflower y Al Nakhil sirven bufés. El plan publicado incluye una cena Dine Around por estancia reservada con 48 h de antelación; confirme la tarifa."
+              },
+              {
+                "name": "Bebidas todo incluido",
+                "detail": "La fórmula publicada incluye cerveza local, vino egipcio y licores locales por copa; alcohol importado y cócteles especiales tienen coste adicional. Compruebe las condiciones del precio."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "La web oficial indica cinco estrellas y unos 30 km al aeropuerto de Hurghada; entrada desde las 14 h, salida hasta las 12 h. Confirme habitación, comidas, fechas y accesos con Atlantis."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "325 unità in totale; categorie superior e familiari con vista giardino o piscina, balcone o terrazza."
+              },
+              {
+                "name": "Appartamenti",
+                "detail": "Disponibili soluzioni con una o due camere da letto. Confermare letti, età dei bambini e occupazione massima della categoria."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Spiaggia privata sabbiosa a circa 300 m con barriera corallina vicina; tre piscine per adulti, due riscaldate in inverno, e due per bambini."
+              },
+              {
+                "name": "Famiglie e strutture condivise",
+                "detail": "Miniclub 4–12 anni. Makadi Water World si trova al JAZ Aquaviva; verificare ingresso, orari, trasferimento e supplementi. Spa e immersioni possono costare extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti",
+                "detail": "Sunflower e Al Nakhil offrono buffet. Il piano pubblicato include una cena Dine Around per soggiorno con prenotazione 48 ore prima; confermare la tariffa."
+              },
+              {
+                "name": "Bevande all inclusive",
+                "detail": "La formula pubblicata include birra locale, vino egiziano e liquori locali al bicchiere; alcolici importati e cocktail speciali a pagamento. Verificare le condizioni della tariffa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Il sito ufficiale indica cinque stelle e circa 30 km dall’aeroporto di Hurghada; check-in dalle 14, check-out entro le 12. Confermare camera, pasti, date e accessi con Atlantis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "Łącznie 325 jednostek; pokoje superior i rodzinne z widokiem na ogród lub basen, balkonem albo tarasem."
+              },
+              {
+                "name": "Apartamenty",
+                "detail": "Dostępne warianty z jedną lub dwiema sypialniami. Potwierdź łóżka, wiek dzieci i maksymalną liczbę gości w wybranej kategorii."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Prywatna piaszczysta plaża około 300 m od hotelu, w pobliżu rafa; trzy baseny dla dorosłych, dwa podgrzewane zimą, oraz dwa dla dzieci."
+              },
+              {
+                "name": "Rodziny i obiekty wspólne",
+                "detail": "Klub dziecięcy 4–12 lat. Makadi Water World znajduje się w JAZ Aquaviva; sprawdź wstęp, godziny, transport i opłaty. Spa i nurkowanie mogą być dodatkowo płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje",
+                "detail": "Sunflower i Al Nakhil serwują bufety. Opublikowana formuła obejmuje jedną kolację Dine Around na pobyt przy rezerwacji 48 h wcześniej; potwierdź taryfę."
+              },
+              {
+                "name": "Napoje all inclusive",
+                "detail": "Opublikowana formuła obejmuje lokalne piwo, egipskie wino i lokalne alkohole na kieliszki; importowane alkohole i specjalne koktajle są płatne. Sprawdź warunki taryfy."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Oficjalna strona podaje pięć gwiazdek i około 30 km do lotniska w Hurghadzie; zameldowanie od 14, wymeldowanie do 12. Potwierdź pokój, posiłki, terminy i dostęp z Atlantis."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "Celkem 325 ubytovacích jednotek; pokoje superior a rodinné kategorie s výhledem do zahrady nebo na bazén, balkonem či terasou."
+              },
+              {
+                "name": "Apartmány",
+                "detail": "Nabízeny jsou jednotky s jednou nebo dvěma ložnicemi. Ověřte lůžka, věk dětí a maximální obsazenost vybrané kategorie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Soukromá písečná pláž asi 300 m od hotelu s blízkým útesem; tři bazény pro dospělé, dva v zimě vyhřívané, a dva dětské."
+              },
+              {
+                "name": "Rodiny a sdílená zařízení",
+                "detail": "Dětský klub pro věk 4–12 let. Makadi Water World je v JAZ Aquaviva; ověřte vstup, provoz, přepravu a příplatky. Spa a potápění mohou být za poplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace",
+                "detail": "Sunflower a Al Nakhil nabízejí bufety. Zveřejněný program zahrnuje jednu večeři Dine Around za pobyt při rezervaci 48 hodin předem; ověřte tarif."
+              },
+              {
+                "name": "Nápoje all inclusive",
+                "detail": "Zveřejněný program zahrnuje místní pivo, egyptské víno a místní destiláty po skleničkách; dovážený alkohol a speciální koktejly jsou za příplatek. Ověřte podmínky tarifu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Oficiální web uvádí pět hvězdiček a asi 30 km od letiště Hurghada; příjezd od 14:00, odjezd do 12:00. Pokoj, stravu, termíny a vstupy potvrďte s Atlantis."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "Всего 325 единиц размещения; улучшенные и семейные категории с видом на сад или бассейн, балконом или террасой."
+              },
+              {
+                "name": "Апартаменты",
+                "detail": "Есть варианты с одной или двумя спальнями. Уточняйте кровати, возраст детей и максимальное размещение для выбранной категории."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Частный песчаный пляж примерно в 300 м, рядом риф; три взрослых бассейна, два с подогревом зимой, и два детских."
+              },
+              {
+                "name": "Семьи и общая инфраструктура",
+                "detail": "Детский клуб 4–12 лет. Makadi Water World находится в JAZ Aquaviva; уточняйте вход, часы, трансфер и доплаты. Спа и дайвинг могут оплачиваться отдельно."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны",
+                "detail": "Sunflower и Al Nakhil предлагают шведский стол. Опубликованная программа предусматривает один ужин Dine Around за проживание с бронью за 48 часов; уточняйте тариф."
+              },
+              {
+                "name": "Напитки всё включено",
+                "detail": "По опубликованной программе местное пиво, египетское вино и местные крепкие напитки подаются в бокалах; импортный алкоголь и специальные коктейли за доплату. Уточняйте условия тарифа."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Официальный сайт указывает пять звёзд и около 30 км до аэропорта Хургады; заезд с 14:00, выезд до 12:00. Уточните номер, питание, даты и доступ с Atlantis."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "Toplam 325 konaklama birimi; bahçe veya havuz manzaralı superior ve aile kategorileri, balkon ya da teras."
+              },
+              {
+                "name": "Daireler",
+                "detail": "Bir veya iki yatak odalı seçenekler bulunur. Seçilen kategori için yatakları, çocuk yaşlarını ve azami kapasiteyi doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Yaklaşık 300 m uzaklıkta özel kum plaj ve yakın resif; üç yetişkin havuzu (ikisi kışın ısıtmalı) ve iki çocuk havuzu."
+              },
+              {
+                "name": "Aile ve ortak tesisler",
+                "detail": "Çocuk kulübü 4–12 yaş. Makadi Water World JAZ Aquaviva’dadır; giriş, saatler, transfer ve ek ücretleri doğrulayın. Spa ve dalış ek ücretli olabilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar",
+                "detail": "Sunflower ve Al Nakhil açık büfe sunar. Yayınlanan konsepte göre 48 saat önceden rezervasyonla konaklama başına bir Dine Around akşam yemeği vardır; tarifeyi doğrulayın."
+              },
+              {
+                "name": "Her şey dahil içecekler",
+                "detail": "Yayınlanan formülde yerel bira, Mısır şarabı ve kadehle yerel alkollü içecekler dahildir; ithal alkol ve özel kokteyller ek ücretlidir. Tarife koşullarını doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Resmî site beş yıldız ve Hurgada Havalimanı’na yaklaşık 30 km bildirir; giriş 14:00, çıkış 12:00. Oda, yemek, tarih ve tesis erişimini Atlantis ile doğrulayın."
               }
             ]
           }
@@ -13119,98 +13437,370 @@
       "name": "JAZ Makadina",
       "area": "makadi",
       "district": "Madinat Makadi",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "beach",
         "family",
-        "pool"
+        "pool",
+        "allinclusive",
+        "kidsclub",
+        "waterparkaccess"
       ],
       "rooms": 270,
       "airport": 30,
       "source": "https://www.jazhotels.com/hoteldetail/22-egypt-hurghada-madinat-makadi-jaz-makadina/overview",
       "details": {
         "official": "https://www.jazhotels.com/hoteldetail/22-egypt-hurghada-madinat-makadi-jaz-makadina/overview",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-26",
         "policy": "family",
         "heated": "winter",
         "sources": [
           "https://jaz-makadina.jazhotels.com/",
-          "https://www.booking.com/hotel/eg/sol-y-mar-club-makadi.html"
-        ]
+          "https://www.booking.com/hotel/eg/sol-y-mar-club-makadi.html",
+          "https://www.jazhotels.com/hoteldetail/22/rooms",
+          "https://partner.jazhotels.com/Images/uploads/gallery/downloads/jazmakadina/JAZ%20Makadina%20-Factsheet.pdf.pdf",
+          "https://www.jazhotels.com/hoteldetail/22-egypt-hurghada-madinat-makadi-jaz-makadina"
+        ],
+        "beach": "private",
+        "meals": "all-inclusive"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Superior rooms and suites",
-            "detail": "Superior queen or twin with garden or partial sea views; queen-bed Junior Suite with partial sea view."
+            "name": "Rooms and suites",
+            "detail": "270 rooms and suites; Superior categories with garden or partial sea views, and a Junior Suite option. Confirm bedding and occupancy."
           },
           {
-            "name": "Family categories",
-            "detail": "Superior Family with garden or partial sea views; Family Deluxe with garden view; Family and Family Deluxe with a patio. Family options list sofa beds."
+            "name": "Family rooms",
+            "detail": "Family categories include a variety of views and patio options; confirm beds, child ages and capacity for the selected room."
           }
         ],
         "facilities": [
           {
             "name": "Beach and pools",
-            "detail": "Beachfront, a private beach and three swimming pools are listed."
+            "detail": "Direct access to a private sandy beach; two main pools (one winter heated), a children’s pool and two outdoor Jacuzzis."
           },
           {
-            "name": "Wellness and access",
-            "detail": "Spa, fitness centre, free Wi-Fi and wheelchair accessibility listed. Confirm specific room access."
+            "name": "Families and activities",
+            "detail": "Kids club and playground; Makadi Water World is about 3 km away. Confirm transport, admission, age and height rules; spa and water sports may cost extra."
           }
         ],
         "dining": [
           {
-            "name": "Dining",
-            "detail": "Al Masry serves international food at breakfast, lunch and dinner. Halal, vegetarian, vegan and gluten-free choices are listed."
+            "name": "Food and drinks",
+            "detail": "Al Masry serves buffet meals, with pool and lobby bars, and Sakkala snacks. Local wine and cocktails are listed at the resort; confirm whether your all-inclusive rate includes them and any specialty meals."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00 and check-out by noon; notify the property in advance and bring photo ID and credit card."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "All ages welcome; pets not allowed. Smart-casual dress is required at the restaurant."
+            "name": "Before booking",
+            "detail": "Official site states five stars and 30 km from Hurghada airport. Confirm availability, exact room, meals and shared facility access with Atlantis."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف سوبيريور والأجنحة",
-                "detail": "سوبيريور بسرير كبير أو سريرين وإطلالة على الحديقة أو جانبية على البحر، وجناح جونيور بسرير كبير وإطلالة جانبية على البحر."
+                "name": "الغرف والأجنحة",
+                "detail": "٢٧٠ غرفة وجناحًا؛ فئات سوبيريور بإطلالة حديقة أو بحر جانبية، وخيار جناح جونيور. تأكد من الأسرّة والإشغال."
               },
               {
-                "name": "الفئات العائلية",
-                "detail": "سوبيريور عائلية بإطلالة حديقة أو جانبية على البحر، وديلوكس عائلية بإطلالة حديقة، وفئتا عائلية وديلوكس عائلية بفناء خارجي. تذكر الفئات العائلية أسرّة أريكة."
+                "name": "الغرف العائلية",
+                "detail": "فئات عائلية بإطلالات متنوعة وخيارات بفناء خارجي؛ تأكد من الأسرّة وأعمار الأطفال والسعة حسب الفئة."
               }
             ],
             "facilities": [
               {
                 "name": "الشاطئ والمسابح",
-                "detail": "واجهة بحرية وشاطئ خاص وثلاثة مسابح بحسب الإعلان."
+                "detail": "دخول مباشر لشاطئ رملي خاص؛ مسبحان رئيسيان أحدهما مدفأ شتاءً، ومسبح أطفال وجاكوزي خارجيان."
               },
               {
-                "name": "الاسترخاء وسهولة الوصول",
-                "detail": "يذكر الإعلان سبا وجيم وواي فاي مجانيًا وإمكانية الوصول بالكراسي المتحركة. تحقّق من تجهيز الغرفة."
+                "name": "العائلات والأنشطة",
+                "detail": "نادي الأطفال وملعب؛ مكادي ووتر وورلد على بعد نحو ٣ كم. تأكد من النقل والدخول وقواعد السن والطول؛ السبا والرياضات المائية قد تكون برسوم."
               }
             ],
             "dining": [
               {
-                "name": "الأكل",
-                "detail": "مطعم المصري يقدّم أكلًا عالميًا في الإفطار والغداء والعشاء، ويذكر الإعلان خيارات حلال ونباتية ونباتية صرفة وخالية من الجلوتين."
+                "name": "الأكل والمشروبات",
+                "detail": "المصري يقدم البوفيه؛ وبارات المسبح واللوبي وسقالة يقدم وجبات خفيفة. يذكر الفندق النبيذ المحلي والكوكتيلات؛ تأكد من شمولها والوجبات الخاصة في باقة الشامل المحددة."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. أبلغ الفندق مسبقًا بموعد الوصول وأحضر هوية بصورة وبطاقة ائتمان."
+                "name": "قبل الحجز",
+                "detail": "الموقع الرسمي يذكر ٥ نجوم و٣٠ كم من مطار الغردقة. تأكد مع أتلانتس من التوافر والغرفة المحددة والوجبات ودخول المرافق المشتركة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "270 Zimmer und Suiten; Superior mit Garten- oder seitlichem Meerblick, sowie Junior-Suiten. Betten und Belegung bestätigen."
               },
               {
-                "name": "الأطفال والحيوانات",
-                "detail": "يرحّب بالأطفال من كل الأعمار ولا تُقبل الحيوانات الأليفة. الملابس الأنيقة غير الرسمية مطلوبة في المطعم."
+                "name": "Familienzimmer",
+                "detail": "Familienkategorien mit unterschiedlichen Ausblicken oder Patio; Betten, Kinderalter und Kapazität der gewählten Einheit klären."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Direkter Zugang zum privaten Sandstrand; zwei Hauptpools (einer im Winter beheizt), Kinderpool und zwei Außenwhirlpools."
+              },
+              {
+                "name": "Familien und Aktivitäten",
+                "detail": "Kinderclub und Spielplatz; Makadi Water World ca. 3 km entfernt. Transfer, Eintritt, Alters- und Größenregeln klären; Spa und Wassersport können extra kosten."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Essen und Getränke",
+                "detail": "Al Masry bietet Buffets, Pool- und Lobbybars sowie Snacks bei Sakkala. Lokaler Wein und Cocktails werden angeboten; prüfen, ob der All-inclusive-Tarif diese und Spezialitätenessen enthält."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Offiziell fünf Sterne und 30 km zum Flughafen Hurghada. Verfügbarkeit, Zimmer, Verpflegung und Zutritt zu Gemeinschaftsanlagen mit Atlantis klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "270 chambres et suites ; catégories supérieures avec vue jardin ou mer partielle, et suite junior. Vérifiez lits et occupation."
+              },
+              {
+                "name": "Chambres familiales",
+                "detail": "Les catégories familiales proposent plusieurs vues et options avec patio ; confirmez lits, âges des enfants et capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Accès direct à une plage de sable privée ; deux piscines principales dont une chauffée en hiver, une piscine enfants et deux jacuzzis extérieurs."
+              },
+              {
+                "name": "Familles et activités",
+                "detail": "Club enfants et aire de jeux ; Makadi Water World à environ 3 km. Vérifiez transport, accès, limites d’âge et de taille ; spa et sports nautiques peuvent être payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Repas et boissons",
+                "detail": "Buffets au Al Masry, bars piscine et lobby, snacks au Sakkala. Vin local et cocktails sont proposés ; vérifiez leur inclusion et celle des repas de spécialités dans votre tarif tout compris."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Le site officiel indique cinq étoiles et 30 km de l’aéroport d’Hurghada. Confirmez disponibilité, chambre, repas et accès aux espaces partagés avec Atlantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "270 habitaciones y suites; superiores con vistas al jardín o parciales al mar, y opción Junior Suite. Confirme camas y ocupación."
+              },
+              {
+                "name": "Habitaciones familiares",
+                "detail": "Categorías familiares con distintas vistas y opciones con patio. Confirme camas, edades de niños y capacidad."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Acceso directo a playa privada de arena; dos piscinas principales, una climatizada en invierno, piscina infantil y dos jacuzzis exteriores."
+              },
+              {
+                "name": "Familias y actividades",
+                "detail": "Club infantil y zona de juegos; Makadi Water World a unos 3 km. Confirme traslado, entrada, edad y estatura; spa y deportes acuáticos pueden tener coste extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comida y bebidas",
+                "detail": "Al Masry sirve bufés, hay bares de piscina y vestíbulo y aperitivos en Sakkala. Se ofrecen vinos locales y cócteles; confirme si están incluidos y las comidas especiales de su tarifa todo incluido."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Web oficial: cinco estrellas y 30 km del aeropuerto de Hurghada. Confirme disponibilidad, habitación, comidas y acceso compartido con Atlantis."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "270 camere e suite; superior con vista giardino o parziale mare e opzione Junior Suite. Confermare letti e occupazione."
+              },
+              {
+                "name": "Camere familiari",
+                "detail": "Categorie familiari con diverse viste e opzioni con patio; confermare letti, età dei bambini e capienza."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Accesso diretto a spiaggia privata sabbiosa; due piscine principali di cui una riscaldata in inverno, piscina per bambini e due jacuzzi esterne."
+              },
+              {
+                "name": "Famiglie e attività",
+                "detail": "Miniclub e parco giochi; Makadi Water World a circa 3 km. Verificare trasporto, ingresso, limiti di età e altezza; spa e sport acquatici possono essere a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione e bevande",
+                "detail": "Al Masry offre buffet, bar piscina e hall, e snack a Sakkala. Vino locale e cocktail sono disponibili; verificare se la tariffa all inclusive li copre e se include pasti speciali."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Sito ufficiale: cinque stelle e 30 km dall’aeroporto di Hurghada. Confermare disponibilità, camera, pasti e accesso alle strutture comuni con Atlantis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "270 pokoi i apartamentów; superior z widokiem na ogród lub częściowo na morze, dostępny Junior Suite. Potwierdź łóżka i liczbę gości."
+              },
+              {
+                "name": "Pokoje rodzinne",
+                "detail": "Kategorie rodzinne z różnymi widokami i opcją patio; sprawdź łóżka, wiek dzieci i pojemność."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Bezpośredni dostęp do prywatnej piaszczystej plaży; dwa główne baseny (jeden podgrzewany zimą), basen dziecięcy i dwa zewnętrzne jacuzzi."
+              },
+              {
+                "name": "Rodziny i zajęcia",
+                "detail": "Klub dziecięcy i plac zabaw; Makadi Water World około 3 km. Potwierdź transport, wstęp, wiek i wzrost; spa i sporty wodne mogą być płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki i napoje",
+                "detail": "Al Masry serwuje bufety, są bary przy basenie i w lobby oraz przekąski w Sakkala. Dostępne lokalne wino i koktajle; sprawdź, czy obejmuje je taryfa all inclusive i czy zawiera posiłki specjalne."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Oficjalna strona: pięć gwiazdek, 30 km od lotniska w Hurghadzie. Potwierdź dostępność, pokój, wyżywienie i dostęp do wspólnych obiektów z Atlantis."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "270 pokojů a apartmá; Superior s výhledem do zahrady nebo částečným výhledem na moře a možnost Junior Suite. Ověřte lůžka a obsazenost."
+              },
+              {
+                "name": "Rodinné pokoje",
+                "detail": "Rodinné kategorie s různými výhledy a možností patia; ověřte lůžka, věk dětí a kapacitu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Přímý přístup na soukromou písečnou pláž; dva hlavní bazény, jeden v zimě vyhřívaný, dětský bazén a dvě venkovní vířivky."
+              },
+              {
+                "name": "Rodiny a aktivity",
+                "detail": "Dětský klub a hřiště; Makadi Water World asi 3 km. Ověřte dopravu, vstup, věk a výšku; spa a vodní sporty mohou být placené."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Jídlo a nápoje",
+                "detail": "Al Masry nabízí bufety, bary u bazénu a v lobby a občerstvení v Sakkala. Nabízeno místní víno a koktejly; ověřte, zda jsou v tarifu all inclusive spolu se speciálními jídly."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Oficiální web: pět hvězdiček a 30 km od letiště Hurghada. Dostupnost, pokoj, stravu a přístup ke sdíleným zařízením potvrďte s Atlantis."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "270 номеров и люксов; улучшенные категории с видом на сад или частично на море и вариант Junior Suite. Уточняйте кровати и размещение."
+              },
+              {
+                "name": "Семейные номера",
+                "detail": "Семейные категории с разными видами и вариантами патио; уточняйте кровати, возраст детей и вместимость."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Прямой доступ к частному песчаному пляжу; два основных бассейна (один с подогревом зимой), детский бассейн и две уличные джакузи."
+              },
+              {
+                "name": "Семьи и развлечения",
+                "detail": "Детский клуб и площадка; Makadi Water World примерно в 3 км. Уточняйте транспорт, вход, ограничения возраста и роста; спа и водные виды спорта могут быть платными."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Еда и напитки",
+                "detail": "Al Masry предлагает шведский стол, есть бары у бассейна и в лобби, закуски в Sakkala. Предлагаются местное вино и коктейли; уточняйте, входят ли они и специальные блюда в ваш тариф всё включено."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Официальный сайт: пять звёзд и 30 км до аэропорта Хургады. Уточните наличие, номер, питание и доступ к общей инфраструктуре с Atlantis."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "270 oda ve süit; bahçe veya kısmi deniz manzaralı Superior ve Junior Suite seçenekleri. Yatak ve kapasiteyi doğrulayın."
+              },
+              {
+                "name": "Aile odaları",
+                "detail": "Aile kategorilerinde farklı manzaralar ve veranda seçenekleri vardır; yatak, çocuk yaşları ve kapasiteyi doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Özel kum plaja doğrudan erişim; iki ana havuz (biri kışın ısıtmalı), çocuk havuzu ve iki açık hava jakuzi."
+              },
+              {
+                "name": "Aileler ve etkinlikler",
+                "detail": "Çocuk kulübü ve oyun alanı; Makadi Water World yaklaşık 3 km. Ulaşım, giriş, yaş ve boy kurallarını doğrulayın; spa ve su sporları ek ücretli olabilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yiyecek ve içecek",
+                "detail": "Al Masry açık büfe, havuz ve lobi barları, Sakkala atıştırmalıkları sunar. Yerel şarap ve kokteyller mevcut; her şey dahil tarifenizde bunların ve özel yemeklerin dahil olup olmadığını doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Resmî site: beş yıldız ve Hurgada Havalimanı’na 30 km. Müsaitlik, oda, öğün ve ortak tesis erişimini Atlantis ile doğrulayın."
               }
             ]
           }
