@@ -128,9 +128,9 @@
   const definitions=[
     {cover:images.hotel,more:"hotels/index.html"},
     {cover:images.trips,entries:travel,more:"all-tours.html?category=all#experiences"},
-    // No cruise ship catalogue has yet been published. Offer verified destination
+    // Nile cruise programmes route to the dedicated Nile cruise enquiry.
     // pages and a genuine programme enquiry, not fictional ships, schedules or rates.
-    {cover:images.nile,entries:nile,more:"all-tours.html?category=culture#experiences",inquiry:"booking.html"},
+    {cover:images.nile,entries:nile,more:"all-tours.html?category=culture#experiences",inquiry:"nile-cruise-request"},
     {cover:images.dive,entries:dives,more:"all-tours.html?category=diving#experiences",extra:"all-tours.html?category=snorkeling#experiences"},
     {cover:images.transfer,entries:transfers,more:transferPath},
     {cover:"@plan",entries:planning,more:"booking.html"},
@@ -289,7 +289,7 @@ html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions > a:not(.at
       }
       panel.append(list);
       const actions=el("div","as-panel-actions");
-      if(d.inquiry)actions.append(linkButton(t[8],d.inquiry));
+      if(d.inquiry)actions.append(linkButton(t[8],idx===2?"/tours/nile-cruise-request.html?lang="+key:d.inquiry));
       const shipsLabel={en:"View all Nile cruises",ar:"عرض كل مراكب النايل كروز",de:"Alle Nilkreuzfahrten",fr:"Toutes les croisières",es:"Todos los cruceros",it:"Tutte le crociere",ru:"Все круизы",pl:"Wszystkie rejsy",cs:"Všechny plavby",tr:"Tüm Nil turları"};actions.append(linkButton(idx===2?shipsLabel[key]:t[10][idx],idx===2?"/tours/nile-cruises-"+key+".html":d.more,!!d.inquiry));
       if(d.extra)actions.append(linkButton(t[10][10],d.extra,true));
       panel.append(actions);panel.hidden=false;
@@ -421,7 +421,7 @@ function intent(q){
  ["صمم اجازتك|برنامج اجازتي|plan my holiday|tailor made|reise planen|planear vacaciones|planification voyage","booking.html"]
  ];
  for(const [keywords,path] of cards)if(any(q,keywords))return {text:t[2]+": "+keywords.split("|").find(x=>matches(q,x)),links:[target(t[7],root+path),wa()]};
- if(any(q,cruiseWords))return {text:t[14],links:[booking(),target(t[2],"/tours/nile-cruises-"+lang+".html"),wa()]};
+ if(any(q,cruiseWords))return {text:t[14],links:[target(t[15],"/tours/nile-cruise-request.html?lang="+lang),target(t[2],"/tours/nile-cruises-"+lang+".html"),wa()]};
  return null
 }
 /* Expanded multilingual customer FAQ. Compact question templates + source-backed answer plans.
@@ -564,7 +564,7 @@ function recommendation(q,last,g){
  if(!signal&&!continuation&&!broad)return null;
  if(g&&["payment","cancel","contact","sim","language","wallet","arrival","weather","safety","transfer","prices"].includes(g.id)&&!group)return null;
  const a=adviceCopy[lang]||adviceCopy.en,ids=group?group[2]:[0,1,2,3,4,11,12];
- const selected=ids.map(i=>({label:a[i+2],url:root+advicePaths[i]}));
+ const selected=ids.map(i=>({label:a[i+2],url:i===11?"/tours/nile-cruise-request.html?lang="+lang:root+advicePaths[i]}));
  return {text:a[0]+"\n\n"+selected.map(x=>"• "+x.label).join("\n")+"\n\n"+a[1]+"\n"+t[10],links:[...selected,...(g?.row?.path?[target(t[2],root+g.row.path)]:[]),target(a[15],root+"all-tours.html"),target(a[16],root+"booking.html")],subject:{advice:true}};
 }
 
