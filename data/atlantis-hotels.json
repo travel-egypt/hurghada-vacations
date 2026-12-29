@@ -5443,75 +5443,281 @@
       "features": [
         "family",
         "marina",
-        "central"
+        "central",
+        "beachaccess",
+        "suites",
+        "boutique"
       ],
-      "rooms": 0,
+      "rooms": 48,
       "airport": 0,
       "source": "https://www.elgouna.com/hotels/captains-inn",
       "details": {
         "official": "https://www.elgouna.com/hotels/captains-inn",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-29",
         "sources": [
-          "https://www.booking.com/hotel/eg/captain-s-inn.html"
+          "https://www.booking.com/hotel/eg/captain-s-inn.html",
+          "https://www.elgouna.com/hotels/captains-inn/rooms",
+          "https://www.elgouna.com/hotels/captains-inn/facilities",
+          "https://www.elgouna.com/hotels/captains-inn/dining"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "Standard and Superior",
-            "detail": "A Standard Single and king-bed Standard are listed. A Superior Marina View category also has a balcony variant."
-          },
-          {
-            "name": "Suites",
-            "detail": "Junior suites include a marina-view option. The Captain’s Suite has a king bed and sofa bed."
+            "name": "Rooms",
+            "detail": "48 rooms. Standard and Superior Marina View: 16 m²; Junior Suite: 25–30 m² (official text and room card differ); Captain’s Suite: 55 m², two king beds. Adult capacity respectively 2, 2, 3 and 4; confirm child age, bedding and exact category."
           }
         ],
         "facilities": [
           {
-            "name": "Marina location",
-            "detail": "Address is Abu Tig Marina. The hotel lists an airport shuttle for a fee."
+            "name": "Shared facilities",
+            "detail": "Use the winter-heated pool at Ali Pasha and pool at Mosaique. Marina Beach Club is a shared beach within roughly 400–500 m; entry for hotel guests is free as advertised. Moods Beach Club and beauty salon cost extra."
           }
         ],
         "dining": [
           {
-            "name": "Breakfast",
-            "detail": "Breakfast and one restaurant are listed. Check what is included in the room plan."
+            "name": "Dining",
+            "detail": "Breakfast at Yamas when included in the rate. Other meals and drinks, including at Tap South, are payable separately unless expressly included."
           }
         ],
         "tips": [
           {
-            "name": "Stay rules",
-            "detail": "Check-in from 15:00 and checkout by 12:00. Children are welcome; pets are not allowed."
+            "name": "Marina stay",
+            "detail": "Abu Tig Marina is lively; request a courtyard room for less evening noise, subject to availability. Check-in 15:00, checkout 12:00. Confirm details and availability with Atlantis."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "ستاندرد وسوبيريور",
-                "detail": "فيه ستاندرد مفرد وستاندرد بسرير كينج. فئة سوبيريور بإطلالة على المارينا متاحة كمان باختيار ببلكونة."
-              },
-              {
-                "name": "الأجنحة",
-                "detail": "فيه جناح جونيور بإطلالة على المارينا، وجناح كابتن بسرير كينج وكنبة سرير."
+                "name": "الغرف",
+                "detail": "48 غرفة: ستاندرد وسوبيريور بإطلالة على المارينا 16 م²؛ جناح جونيور 25–30 م² (اختلاف بين الوصف الرسمي وبطاقة الغرفة)؛ جناح كابتن 55 م² بسريرين كينج. سعة البالغين بالترتيب 2 و2 و3 و4؛ أكد عمر الطفل والأسرّة والفئة الدقيقة."
               }
             ],
             "facilities": [
               {
-                "name": "مكان الفندق في المارينا",
-                "detail": "العنوان مارينا أبو تيج. الفندق يذكر خدمة نقل للمطار بمقابل."
+                "name": "المرافق المشتركة",
+                "detail": "استخدام مسبح علي باشا المدفأ شتاءً ومسبح موزاييك. نادي شاطئ المارينا المشترك على بعد نحو 400–500 م ودخوله مجاني لنزلاء الفندق وفق المعلن. نادي Moods وصالون التجميل بمقابل."
               }
             ],
             "dining": [
               {
-                "name": "الفطار",
-                "detail": "الإدراج يذكر الفطار ومطعم واحد. اتأكد الفطار ضمن نظام الإقامة ولا لأ."
+                "name": "الوجبات",
+                "detail": "الإفطار في Yamas إذا كان ضمن السعر. باقي الوجبات والمشروبات، ومنها في Tap South، بمقابل ما لم تُذكر صراحة ضمن الحجز."
               }
             ],
             "tips": [
               {
-                "name": "مواعيد وقواعد الإقامة",
-                "detail": "الدخول من ٣ عصرًا والمغادرة لحد الظهر. الأطفال مرحب بيهم، والحيوانات الأليفة غير مسموح بيها."
+                "name": "إقامة بالمارينا",
+                "detail": "مارينا أبو تيج منطقة حيوية؛ اطلب غرفة بإطلالة على الفناء لتقليل ضوضاء المساء حسب التوافر. الدخول 15:00 والمغادرة 12:00. أكد التفاصيل والتوافر مع أتلانتس."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer",
+                "detail": "48 Zimmer. Standard und Superior Marina View: 16 m²; Junior Suite: 25–30 m² (offizieller Text und Zimmerkarte weichen ab); Captain’s Suite: 55 m², zwei Kingsizebetten. Kapazität für Erwachsene 2, 2, 3 und 4; Kindesalter, Betten und Kategorie bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Gemeinsame Einrichtungen",
+                "detail": "Zugang zum winterbeheizten Pool des Ali Pasha und zum Mosaique-Pool. Der gemeinsame Marina Beach Club liegt etwa 400–500 m entfernt; Eintritt für Hotelgäste laut Anbieter frei. Moods Beach Club und Schönheitssalon kosten extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "Frühstück bei Yamas, sofern im Tarif enthalten. Weitere Mahlzeiten und Getränke, auch bei Tap South, kosten extra, sofern nicht ausdrücklich eingeschlossen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Marina-Aufenthalt",
+                "detail": "Die Abu Tig Marina ist lebhaft; ein Zimmer zum Hof kann abends ruhiger sein, je nach Verfügbarkeit. Check-in 15:00, Check-out 12:00. Details und Verfügbarkeit mit Atlantis bestätigen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres",
+                "detail": "48 chambres. Standard et Superior Marina View : 16 m² ; Junior Suite : 25–30 m² (description et fiche officielles divergentes) ; Captain’s Suite : 55 m², deux lits king-size. Capacité adulte : 2, 2, 3 et 4 ; confirmer âge de l’enfant, lits et catégorie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Équipements partagés",
+                "detail": "Accès à la piscine chauffée en hiver d’Ali Pasha et à celle du Mosaique. Marina Beach Club partagé à environ 400–500 m, accès annoncé gratuit pour les clients. Moods Beach Club et salon de beauté payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Petit-déjeuner chez Yamas si compris dans le tarif. Autres repas et boissons, notamment au Tap South, payants sauf inclusion explicite."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Séjour à la marina",
+                "detail": "Abu Tig Marina est animée ; demander une chambre côté cour pour limiter le bruit du soir, selon disponibilité. Arrivée 15 h, départ 12 h. Confirmer les détails et la disponibilité avec Atlantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones",
+                "detail": "48 habitaciones. Standard y Superior Marina View: 16 m²; Junior Suite: 25–30 m² (el texto y la ficha oficiales difieren); Captain’s Suite: 55 m², dos camas king. Capacidad adulta: 2, 2, 3 y 4; confirmar edad del niño, camas y categoría."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Instalaciones compartidas",
+                "detail": "Acceso a la piscina climatizada en invierno de Ali Pasha y a la de Mosaique. Marina Beach Club compartido a unos 400–500 m, entrada anunciada gratuita para huéspedes. Moods Beach Club y salón de belleza de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas",
+                "detail": "Desayuno en Yamas si lo incluye la tarifa. Otras comidas y bebidas, también en Tap South, se pagan aparte salvo inclusión expresa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Estancia en la marina",
+                "detail": "Abu Tig Marina es animada; solicitar habitación al patio para reducir el ruido nocturno, según disponibilidad. Entrada 15:00, salida 12:00. Confirmar detalles y disponibilidad con Atlantis."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere",
+                "detail": "48 camere. Standard e Superior Marina View: 16 m²; Junior Suite: 25–30 m² (testo e scheda ufficiali discordanti); Captain’s Suite: 55 m², due letti king-size. Capienza adulti: 2, 2, 3 e 4; confermare età del bambino, letti e categoria."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Servizi condivisi",
+                "detail": "Accesso alla piscina riscaldata in inverno di Ali Pasha e alla piscina Mosaique. Marina Beach Club condiviso a circa 400–500 m, ingresso indicato gratuito per gli ospiti. Moods Beach Club e salone di bellezza a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Colazione da Yamas se inclusa nella tariffa. Altri pasti e bevande, anche da Tap South, a pagamento salvo inclusione esplicita."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Soggiorno alla marina",
+                "detail": "Abu Tig Marina è vivace; richiedere una camera sul cortile per attenuare il rumore serale, secondo disponibilità. Check-in 15:00, check-out 12:00. Confermare dettagli e disponibilità con Atlantis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "48 pokoi. Standard i Superior Marina View: 16 m²; Junior Suite: 25–30 m² (rozbieżność opisu i oficjalnej karty); Captain’s Suite: 55 m², dwa łóżka king-size. Liczba dorosłych: 2, 2, 3 i 4; potwierdzić wiek dziecka, łóżka i kategorię."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Wspólne udogodnienia",
+                "detail": "Dostęp do ogrzewanego zimą basenu Ali Pasha i basenu Mosaique. Wspólny Marina Beach Club około 400–500 m, wstęp dla gości według hotelu bezpłatny. Moods Beach Club i salon kosmetyczny odpłatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Śniadanie w Yamas, jeśli obejmuje je taryfa. Pozostałe posiłki i napoje, także w Tap South, płatne osobno, chyba że wyraźnie wliczone."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pobyt w marinie",
+                "detail": "Abu Tig Marina tętni życiem; dla mniejszego hałasu wieczorem poproś o pokój od dziedzińca, według dostępności. Zameldowanie 15:00, wymeldowanie 12:00. Potwierdź szczegóły i dostępność z Atlantis."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "48 pokojů. Standard a Superior Marina View: 16 m²; Junior Suite: 25–30 m² (rozpor v oficiálním popisu a kartě); Captain’s Suite: 55 m², dvě postele king-size. Kapacita dospělých: 2, 2, 3 a 4; potvrďte věk dítěte, lůžka a kategorii."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Sdílené vybavení",
+                "detail": "Přístup k zimně vyhřívanému bazénu Ali Pasha a bazénu Mosaique. Sdílený Marina Beach Club asi 400–500 m, vstup pro hosty dle nabídky zdarma. Moods Beach Club a kosmetický salon za příplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Snídaně v Yamas, pokud je zahrnuta v tarifu. Další jídla a nápoje včetně Tap South se platí zvlášť, není-li výslovně uvedeno jinak."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pobyt v marině",
+                "detail": "Abu Tig Marina je živá; pro menší večerní hluk požádejte o pokoj do dvora dle dostupnosti. Příjezd 15:00, odjezd 12:00. Detaily a dostupnost potvrďte s Atlantis."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера",
+                "detail": "48 номеров. Standard и Superior Marina View: 16 м²; Junior Suite: 25–30 м² (расхождение официального описания и карточки); Captain’s Suite: 55 м², две кровати king-size. Вместимость взрослых: 2, 2, 3 и 4; уточните возраст ребёнка, кровати и категорию."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Общие удобства",
+                "detail": "Доступ к бассейну Ali Pasha с зимним подогревом и бассейну Mosaique. Общий Marina Beach Club примерно в 400–500 м; по информации отеля вход для гостей бесплатный. Moods Beach Club и салон красоты платные."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Завтрак в Yamas при включении в тариф. Остальные блюда и напитки, в том числе в Tap South, оплачиваются отдельно, если не указано обратное."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Отдых у марины",
+                "detail": "В Abu Tig Marina оживлённо; для меньшего вечернего шума запросите номер со двора при наличии. Заезд 15:00, выезд 12:00. Детали и наличие уточняйте в Atlantis."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar",
+                "detail": "48 oda. Standard ve Superior Marina View: 16 m²; Junior Suite: 25–30 m² (resmî metin ve oda kartı farklı); Captain’s Suite: 55 m², iki king yatak. Yetişkin kapasitesi sırasıyla 2, 2, 3 ve 4; çocuk yaşı, yatak ve kategoriyi doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Ortak olanaklar",
+                "detail": "Ali Pasha’nın kışın ısıtılan havuzu ve Mosaique havuzu kullanılabilir. Ortak Marina Beach Club yaklaşık 400–500 m; otelin ilanına göre konuklara giriş ücretsiz. Moods Beach Club ve güzellik salonu ücretlidir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek",
+                "detail": "Fiyata dahilse Yamas’ta kahvaltı. Tap South dahil diğer yemek ve içecekler açıkça dahil edilmedikçe ayrıca ücretlidir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Marinada konaklama",
+                "detail": "Abu Tig Marina hareketlidir; akşam gürültüsünü azaltmak için müsaitse avluya bakan oda isteyin. Giriş 15:00, çıkış 12:00. Ayrıntıları ve müsaitliği Atlantis ile doğrulayın."
               }
             ]
           }
@@ -27435,80 +27641,286 @@
       "name": "Mosaique Hotel",
       "area": "gouna",
       "district": "New Marina",
-      "stars": 0,
+      "stars": 4,
       "features": [
         "family",
         "marina",
         "kitesurf",
-        "central"
+        "central",
+        "pool",
+        "beachaccess",
+        "accessible"
       ],
-      "rooms": 0,
+      "rooms": 26,
       "airport": 0,
       "source": "https://www.elgouna.com/hotels/mosaique-hotel",
       "details": {
         "official": "https://www.elgouna.com/hotels/mosaique-hotel",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-29",
         "sources": [
-          "https://www.booking.com/hotel/eg/mosaique-el-gouna.html"
+          "https://www.booking.com/hotel/eg/mosaique-el-gouna.html",
+          "https://www.elgouna.com/hotels/mosaique-hotel/rooms",
+          "https://www.elgouna.com/hotels/mosaique-hotel/facilities",
+          "https://www.elgouna.com/hotels/mosaique-hotel/dining"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe room",
-            "detail": "The room table lists one king or two single beds. The listing describes private balconies overlooking the pool or desert."
+            "name": "Rooms and accessibility",
+            "detail": "26 rooms; Deluxe 35 m² with king or twin beds, for 2 adults or 1 adult and 1 child. Balcony or terrace; two adapted rooms advertised, subject to advance confirmation."
           }
         ],
         "facilities": [
           {
-            "name": "Swimming and beach",
-            "detail": "Two pools are listed, including a children’s pool, plus access to a private beach."
+            "name": "Pools and beach",
+            "detail": "Separate adult and children’s pools; shared facilities at Fanadir. Marina Beach Club is about 400 m away, advertised free for guests; Moods Beach Club charges for entry."
           }
         ],
         "dining": [
           {
-            "name": "Breakfast choices",
-            "detail": "The listing shows continental, vegetarian, halal and buffet breakfast choices."
+            "name": "Dining",
+            "detail": "Bed and breakfast is advertised; confirm the exact rate. MerBey serves Lebanese food; other meals and pool/lobby bar drinks are not automatically included."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and family policy",
-            "detail": "Check-in from 15:00; checkout by 12:00. Children are welcome; pets are not accepted."
-          },
-          {
-            "name": "Location and transfer",
-            "detail": "Located in the North Basin of Abu Tig Marina. An airport shuttle can be arranged for a fee."
+            "name": "Marina stay",
+            "detail": "New Marina North Basin, near Abu Tig Marina and kite centres. Check child occupancy, accessibility needs, seasonal services and costs with Atlantis; water sports packages depend on supplier availability."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرفة ديلوكس",
-                "detail": "سرير كينج أو سريرين منفصلين. الإدراج يذكر بلكونات خاصة بإطلالة على المسبح أو الصحراء."
+                "name": "الغرف وإمكانية الوصول",
+                "detail": "26 غرفة؛ ديلوكس 35 م² بسرير كينج أو سريرين منفصلين، لبالغين أو بالغ وطفل. شرفة أو تراس؛ غرفتان مجهزتان لذوي احتياجات الحركة بحسب المعلن، مع التأكيد مسبقًا."
               }
             ],
             "facilities": [
               {
-                "name": "السباحة والشاطئ",
-                "detail": "مسبحان من ضمنهم مسبح للأطفال، مع إمكانية دخول شاطئ خاص."
+                "name": "المسابح والشاطئ",
+                "detail": "مسبح للبالغين وآخر للأطفال؛ مرافق مشتركة مع فندق فنادير. نادي شاطئ المارينا نحو 400 م ودخوله مجاني للنزلاء وفق المعلن؛ نادي Moods بمقابل."
               }
             ],
             "dining": [
               {
-                "name": "اختيارات الفطار",
-                "detail": "الفطار مذكور باختيارات كونتيننتال ونباتية وحلال وبوفيه."
+                "name": "الوجبات",
+                "detail": "المعلن إقامة مع الإفطار؛ أكد السعر المحدد. يقدم MerBey مأكولات لبنانية؛ باقي الوجبات ومشروبات بار المسبح واللوبي ليست مشمولة تلقائيًا."
               }
             ],
             "tips": [
               {
-                "name": "الوصول وإقامة العائلات",
-                "detail": "الدخول من ٣ عصرًا والمغادرة لحد الظهر. الأطفال مرحب بيهم، والحيوانات الأليفة غير مسموح بيها."
-              },
+                "name": "إقامة بالمارينا",
+                "detail": "الحوض الشمالي للمارينا الجديدة بالقرب من أبو تيج ومراكز الكايت سيرف. أكد مع أتلانتس سعة الأطفال وتسهيلات الحركة والخدمات الموسمية والتكاليف؛ باقات الرياضات المائية حسب توافر المورد."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "الموقع والانتقال",
-                "detail": "في الحوض الشمالي من مارينا أبو تيج، وممكن ترتيب نقل للمطار بمقابل."
+                "name": "Zimmer und Barrierefreiheit",
+                "detail": "26 Zimmer; Deluxe 35 m² mit King- oder zwei Einzelbetten, für 2 Erwachsene oder 1 Erwachsenen und 1 Kind. Balkon oder Terrasse; zwei angepasste Zimmer laut Anbieter, vorab bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pools und Strand",
+                "detail": "Getrennte Erwachsenen- und Kinderpools; gemeinsame Einrichtungen mit Fanadir. Marina Beach Club etwa 400 m entfernt, laut Angebot für Gäste kostenlos; Moods Beach Club kostet Eintritt."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "Übernachtung mit Frühstück wird angeboten; genauen Tarif bestätigen. MerBey serviert libanesische Küche; weitere Mahlzeiten und Pool-/Lobbybar-Getränke sind nicht automatisch inklusive."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Marina-Aufenthalt",
+                "detail": "Nordbecken der New Marina nahe Abu Tig Marina und Kitezentren. Kinderbelegung, Barrierefreiheit, saisonale Leistungen und Kosten mit Atlantis bestätigen; Wassersportpakete je nach Anbieter-Verfügbarkeit."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et accessibilité",
+                "detail": "26 chambres ; Deluxe 35 m², lit king-size ou lits jumeaux, pour 2 adultes ou 1 adulte et 1 enfant. Balcon ou terrasse ; deux chambres adaptées annoncées, à confirmer à l’avance."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscines et plage",
+                "detail": "Piscines séparées adultes et enfants ; équipements partagés avec Fanadir. Marina Beach Club à environ 400 m, annoncé gratuit pour les clients ; accès payant au Moods Beach Club."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Hébergement avec petit-déjeuner annoncé ; confirmer le tarif exact. MerBey propose des plats libanais ; autres repas et boissons des bars de piscine et du hall non automatiquement compris."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Séjour à la marina",
+                "detail": "Bassin nord de la New Marina, près d’Abu Tig Marina et des centres de kite. Confirmer avec Atlantis capacité enfants, accessibilité, services saisonniers et coûts ; sports nautiques selon disponibilité du prestataire."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y accesibilidad",
+                "detail": "26 habitaciones; Deluxe 35 m² con cama king o dos individuales, para 2 adultos o 1 adulto y 1 niño. Balcón o terraza; dos habitaciones adaptadas anunciadas, confirmar antes."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscinas y playa",
+                "detail": "Piscinas separadas para adultos y niños; instalaciones compartidas con Fanadir. Marina Beach Club a unos 400 m, anunciado gratuito para huéspedes; Moods Beach Club cobra entrada."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas",
+                "detail": "Se anuncia alojamiento con desayuno; confirmar la tarifa exacta. MerBey ofrece comida libanesa; el resto de comidas y bebidas de bares no se incluyen automáticamente."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Estancia en la marina",
+                "detail": "Dársena norte de New Marina, cerca de Abu Tig Marina y centros de kite. Confirmar con Atlantis ocupación infantil, accesibilidad, servicios estacionales y costes; deportes acuáticos según disponibilidad del proveedor."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e accessibilità",
+                "detail": "26 camere; Deluxe 35 m² con letto king-size o due singoli, per 2 adulti o 1 adulto e 1 bambino. Balcone o terrazza; due camere accessibili indicate, da confermare in anticipo."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscine e spiaggia",
+                "detail": "Piscine separate adulti e bambini; servizi condivisi con Fanadir. Marina Beach Club a circa 400 m, ingresso indicato gratuito per ospiti; Moods Beach Club a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Pernottamento con colazione pubblicizzato; confermare tariffa esatta. MerBey propone cucina libanese; altri pasti e bevande dei bar non automaticamente inclusi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Soggiorno alla marina",
+                "detail": "Bacino nord della New Marina, presso Abu Tig Marina e centri kite. Confermare con Atlantis occupazione bambini, accessibilità, servizi stagionali e costi; sport acquatici secondo disponibilità del fornitore."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i dostępność",
+                "detail": "26 pokoi; Deluxe 35 m² z łóżkiem king lub dwoma pojedynczymi, dla 2 dorosłych albo 1 dorosłego i dziecka. Balkon lub taras; dwa pokoje dostępne dla osób z ograniczoną mobilnością, potwierdzić wcześniej."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Baseny i plaża",
+                "detail": "Oddzielne baseny dla dorosłych i dzieci; wspólne udogodnienia z Fanadir. Marina Beach Club ok. 400 m, według oferty bezpłatny dla gości; Moods Beach Club ma płatny wstęp."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Oferowany nocleg ze śniadaniem; potwierdzić dokładną taryfę. MerBey serwuje kuchnię libańską; pozostałe posiłki i napoje w barach nie są automatycznie wliczone."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pobyt w marinie",
+                "detail": "Północny basen New Marina, blisko Abu Tig Marina i ośrodków kite. Potwierdzić z Atlantis obłożenie dzieci, dostępność, sezonowe świadczenia i koszty; sporty wodne według dostępności dostawcy."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a přístupnost",
+                "detail": "26 pokojů; Deluxe 35 m² s king-size nebo dvěma oddělenými lůžky pro 2 dospělé nebo 1 dospělého a 1 dítě. Balkon či terasa; dva upravené pokoje dle nabídky, potvrdit předem."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Bazény a pláž",
+                "detail": "Samostatné bazény pro dospělé a děti; sdílené vybavení s Fanadir. Marina Beach Club asi 400 m, dle nabídky pro hosty zdarma; Moods Beach Club má placený vstup."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Nabízí se pobyt se snídaní; potvrdit přesný tarif. MerBey podává libanonskou kuchyni; další jídla a nápoje v barech nejsou automaticky zahrnuty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pobyt v marině",
+                "detail": "Severní část New Marina blízko Abu Tig Marina a kite center. S Atlantis potvrďte dětskou obsazenost, přístupnost, sezónní služby a ceny; vodní sporty dle dostupnosti dodavatele."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и доступность",
+                "detail": "26 номеров; Deluxe 35 м² с кроватью king-size или двумя раздельными, для 2 взрослых или 1 взрослого и 1 ребёнка. Балкон или терраса; заявлены два адаптированных номера, подтвердите заранее."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Бассейны и пляж",
+                "detail": "Отдельные бассейны для взрослых и детей; общие удобства с Fanadir. Marina Beach Club примерно в 400 м, по информации отеля вход для гостей бесплатный; вход в Moods Beach Club платный."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Предлагается проживание с завтраком; подтвердите тариф. MerBey предлагает ливанскую кухню; остальные блюда и напитки в барах не включаются автоматически."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Отдых у марины",
+                "detail": "Северный бассейн New Marina, рядом с Abu Tig Marina и кайт-центрами. Уточните в Atlantis размещение детей, доступность, сезонные услуги и стоимость; водные виды спорта по наличию у поставщика."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve erişilebilirlik",
+                "detail": "26 oda; Deluxe 35 m², king veya iki tek yatak, 2 yetişkin veya 1 yetişkin ve 1 çocuk için. Balkon veya teras; iki erişilebilir oda ilan ediliyor, önceden doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Havuzlar ve plaj",
+                "detail": "Yetişkin ve çocuk havuzları ayrı; Fanadir ile ortak olanaklar. Marina Beach Club yaklaşık 400 m, konuklara ücretsiz giriş ilan ediliyor; Moods Beach Club ücretli."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek",
+                "detail": "Oda ve kahvaltı ilan ediliyor; kesin fiyat planını doğrulayın. MerBey Lübnan yemekleri sunar; diğer yemekler ve bar içecekleri otomatik olarak dahil değildir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Marinada konaklama",
+                "detail": "New Marina kuzey havzası, Abu Tig Marina ve kite merkezleri yakınında. Çocuk kapasitesi, erişim ihtiyaçları, sezonluk hizmetler ve ücretleri Atlantis ile doğrulayın; su sporları tedarikçinin müsaitliğine bağlıdır."
               }
             ]
           }
