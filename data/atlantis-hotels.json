@@ -752,81 +752,292 @@
       "name": "Ali Pasha Hotel El Gouna",
       "area": "gouna",
       "district": "Abu Tig Marina",
-      "stars": 0,
+      "stars": 4,
       "features": [
         "boutique",
-        "marina"
+        "marina",
+        "family",
+        "pool",
+        "beachaccess",
+        "breakfast",
+        "suites"
       ],
-      "rooms": 0,
+      "rooms": 41,
       "airport": 0,
-      "source": "https://www.elgouna.com/hotels",
+      "source": "https://www.elgouna.com/hotels/ali-pasha-hotel",
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe room",
-            "detail": "Bed options are a queen or two singles, depending on the chosen setup."
-          },
-          {
-            "name": "Junior and Ali Pasha suites",
-            "detail": "Both suite categories are listed with a king bed."
+            "name": "Room categories",
+            "detail": "41 units: Deluxe 24–28 m² (2 adults and 1 child); Junior Suite 37–41 m² and Ali Pasha Suite 48–49 m² (up to 3 adults and 1 child). Confirm child age and bedding."
           }
         ],
         "facilities": [
           {
-            "name": "Abu Tig Marina",
-            "detail": "An outdoor pool, pool bar, sauna and massage service are listed at this marina hotel."
+            "name": "Pool and beach",
+            "detail": "One winter-heated hotel pool; shared Marina Beach Club 400 m away on foot. The current official FAQ says no on-site wellness facilities; older listings differ."
           }
         ],
         "dining": [
           {
-            "name": "Tandoor",
-            "detail": "Indian restaurant; the listing offers continental, vegetarian and halal breakfast choices."
+            "name": "Meals",
+            "detail": "The official offer is bed and breakfast. Tandoor serves Indian and Asian dishes; other meals and drinks depend on the selected rate."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and family policy",
-            "detail": "Check-in from 15:00; checkout by 12:00. Children are welcome and pets are not accepted."
+            "name": "Marina stay",
+            "detail": "Central Abu Tig Marina, close to restaurants and evening entertainment. Ask Atlantis about room position, inclusions and availability before booking."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرفة ديلوكس",
-                "detail": "سرير كوين أو سريرين منفصلين حسب الاختيار."
-              },
-              {
-                "name": "جناح جونيور وجناح علي باشا",
-                "detail": "الفئتين مذكورين بسرير كينج."
+                "name": "أنواع الغرف",
+                "detail": "41 وحدة: ديلوكس 24–28 م² (بالغان وطفل)؛ جناح جونيور 37–41 م² وجناح علي باشا 48–49 م² (حتى 3 بالغين وطفل). أكد عمر الطفل وترتيب الأسرّة."
               }
             ],
             "facilities": [
               {
-                "name": "مارينا أبو تيج",
-                "detail": "الفندق على المارينا، ومذكور فيه مسبح خارجي وبار عند المسبح وساونا وخدمة مساج."
+                "name": "المسبح والشاطئ",
+                "detail": "مسبح واحد بالفندق مدفأ شتاءً؛ نادي شاطئ المارينا المشترك على بعد 400 م سيرًا. الأسئلة الرسمية الحالية تنفي وجود مرافق سبا داخل الفندق، بينما تختلف الإدراجات الأقدم."
               }
             ],
             "dining": [
               {
-                "name": "تندور",
-                "detail": "مطعم هندي، والفطار فيه اختيارات كونتيننتال ونباتية وحلال."
+                "name": "الوجبات",
+                "detail": "العرض الرسمي إقامة مع الإفطار. يقدم تندور أطباقًا هندية وآسيوية؛ تخضع الوجبات والمشروبات الأخرى للسعر المختار."
               }
             ],
             "tips": [
               {
-                "name": "الوصول وإقامة العائلات",
-                "detail": "الدخول من ٣ عصرًا والمغادرة لحد الظهر. الأطفال مرحب بيهم والحيوانات الأليفة غير مسموح بيها."
+                "name": "الإقامة بالمارينا",
+                "detail": "وسط مارينا أبو تيج بالقرب من المطاعم والترفيه المسائي. اسأل أتلانتس عن موقع الغرفة والمشمول والتوافر قبل الحجز."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmerkategorien",
+                "detail": "41 Einheiten: Deluxe 24–28 m² (2 Erwachsene und 1 Kind); Junior Suite 37–41 m² und Ali Pasha Suite 48–49 m² (bis 3 Erwachsene und 1 Kind). Kindesalter und Betten bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pool und Strand",
+                "detail": "Ein im Winter beheizter Hotelpool; gemeinsamer Marina Beach Club 400 m zu Fuß entfernt. Die aktuellen offiziellen FAQ verneinen Wellnessanlagen im Hotel; ältere Angaben weichen ab."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "Offiziell Übernachtung mit Frühstück. Tandoor serviert indische und asiatische Gerichte; weitere Mahlzeiten und Getränke hängen vom Tarif ab."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Aufenthalt an der Marina",
+                "detail": "Mitten in Abu Tig Marina nahe Restaurants und Abendunterhaltung. Zimmerlage, Leistungen und Verfügbarkeit vor Buchung bei Atlantis bestätigen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Types de chambres",
+                "detail": "41 unités : Deluxe 24–28 m² (2 adultes et 1 enfant) ; suite Junior 37–41 m² et suite Ali Pasha 48–49 m² (jusqu’à 3 adultes et 1 enfant). Confirmer l’âge de l’enfant et les lits."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscine et plage",
+                "detail": "Une piscine chauffée en hiver ; Marina Beach Club partagé à 400 m à pied. La FAQ officielle actuelle indique l’absence d’espace bien-être sur place ; les anciennes fiches divergent."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "L’offre officielle comprend l’hébergement et le petit-déjeuner. Tandoor propose des plats indiens et asiatiques ; les autres repas et boissons dépendent du tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Séjour à la marina",
+                "detail": "Au cœur d’Abu Tig Marina, près des restaurants et animations du soir. Confirmer avec Atlantis la situation de la chambre, les prestations et la disponibilité."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Tipos de habitación",
+                "detail": "41 unidades: Deluxe de 24–28 m² (2 adultos y 1 niño); Junior Suite de 37–41 m² y Suite Ali Pasha de 48–49 m² (hasta 3 adultos y 1 niño). Confirmar edad y camas."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscina y playa",
+                "detail": "Una piscina del hotel climatizada en invierno; Marina Beach Club compartido a 400 m a pie. Las preguntas frecuentes oficiales actuales no indican instalaciones de bienestar propias; las fichas antiguas difieren."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas",
+                "detail": "La oferta oficial incluye alojamiento y desayuno. Tandoor sirve platos indios y asiáticos; las demás comidas y bebidas dependen de la tarifa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Estancia en la marina",
+                "detail": "En pleno Abu Tig Marina, cerca de restaurantes y ocio nocturno. Confirmar con Atlantis la ubicación de la habitación, servicios incluidos y disponibilidad."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Tipologie di camere",
+                "detail": "41 unità: Deluxe 24–28 m² (2 adulti e 1 bambino); Junior Suite 37–41 m² e Ali Pasha Suite 48–49 m² (fino a 3 adulti e 1 bambino). Confermare età e letti."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscina e spiaggia",
+                "detail": "Una piscina dell’hotel riscaldata in inverno; Marina Beach Club condiviso a 400 m a piedi. Le FAQ ufficiali attuali escludono strutture benessere interne; le schede precedenti divergono."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "L’offerta ufficiale prevede pernottamento e colazione. Tandoor propone piatti indiani e asiatici; altri pasti e bevande dipendono dalla tariffa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Soggiorno nella marina",
+                "detail": "Nel cuore di Abu Tig Marina, vicino a ristoranti e locali serali. Confermare con Atlantis posizione della camera, servizi inclusi e disponibilità."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Rodzaje pokoi",
+                "detail": "41 jednostek: Deluxe 24–28 m² (2 dorosłych i dziecko); Junior Suite 37–41 m² i Ali Pasha Suite 48–49 m² (do 3 dorosłych i dziecko). Potwierdzić wiek dziecka i łóżka."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Basen i plaża",
+                "detail": "Jeden basen hotelowy ogrzewany zimą; wspólny Marina Beach Club 400 m pieszo. Aktualne oficjalne FAQ wyklucza zaplecze wellness na miejscu; starsze opisy są rozbieżne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Oficjalna oferta obejmuje nocleg ze śniadaniem. Tandoor serwuje dania indyjskie i azjatyckie; pozostałe posiłki i napoje zależą od taryfy."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pobyt w marinie",
+                "detail": "W centrum Abu Tig Marina, blisko restauracji i wieczornych atrakcji. Przed rezerwacją potwierdzić z Atlantis położenie pokoju, świadczenia i dostępność."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Typy pokojů",
+                "detail": "41 jednotek: Deluxe 24–28 m² (2 dospělí a dítě); Junior Suite 37–41 m² a Ali Pasha Suite 48–49 m² (až 3 dospělí a dítě). Potvrďte věk dítěte a lůžka."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Bazén a pláž",
+                "detail": "Jeden hotelový bazén vyhřívaný v zimě; sdílený Marina Beach Club 400 m pěšky. Současné oficiální FAQ uvádí, že hotel vlastní wellness nemá; starší popisy se liší."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Oficiální nabídka zahrnuje ubytování se snídaní. Tandoor připravuje indická a asijská jídla; další jídla a nápoje závisí na tarifu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pobyt v marině",
+                "detail": "V centru Abu Tig Marina blízko restaurací a večerní zábavy. Před rezervací potvrďte s Atlantis umístění pokoje, služby a dostupnost."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Категории номеров",
+                "detail": "41 номер: Deluxe 24–28 м² (2 взрослых и ребёнок); Junior Suite 37–41 м² и Ali Pasha Suite 48–49 м² (до 3 взрослых и ребёнка). Уточните возраст ребёнка и спальные места."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Бассейн и пляж",
+                "detail": "Один бассейн отеля с зимним подогревом; общий Marina Beach Club в 400 м пешком. В актуальном официальном FAQ указано отсутствие собственного велнес-центра; старые описания расходятся."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Официальное предложение — проживание с завтраком. Tandoor предлагает индийские и азиатские блюда; остальные блюда и напитки зависят от тарифа."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Отдых у марины",
+                "detail": "В центре Abu Tig Marina рядом с ресторанами и вечерними развлечениями. Уточните в Atlantis расположение номера, включённые услуги и наличие мест."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Oda kategorileri",
+                "detail": "41 birim: Deluxe 24–28 m² (2 yetişkin ve 1 çocuk); Junior Suite 37–41 m² ve Ali Pasha Suite 48–49 m² (en fazla 3 yetişkin ve 1 çocuk). Çocuğun yaşını ve yatakları doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Havuz ve plaj",
+                "detail": "Kışın ısıtılan bir otel havuzu; ortak Marina Beach Club yürüyerek 400 m. Güncel resmî SSS otelde wellness tesisi olmadığını bildiriyor; eski ilanlar farklı."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek",
+                "detail": "Resmî teklif oda ve kahvaltıdır. Tandoor Hint ve Asya yemekleri sunar; diğer öğünler ve içecekler seçilen fiyata bağlıdır."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Marinada konaklama",
+                "detail": "Abu Tig Marina merkezinde, restoran ve akşam eğlencelerine yakın. Rezervasyondan önce Atlantis ile odanın konumunu, kapsamı ve müsaitliği doğrulayın."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-29",
         "sources": [
-          "https://www.booking.com/hotel/eg/ali-pasha.html"
-        ]
+          "https://www.booking.com/hotel/eg/ali-pasha.html",
+          "https://www.elgouna.com/hotels/ali-pasha-hotel/rooms",
+          "https://www.elgouna.com/hotels/ali-pasha-hotel/facilities",
+          "https://www.elgouna.com/hotels/ali-pasha-hotel/dining"
+        ],
+        "official": "https://www.elgouna.com/hotels/ali-pasha-hotel",
+        "beach": "private-access",
+        "meals": "meals-confirmed"
       }
     },
     {
@@ -52535,80 +52746,290 @@
       "name": "Turtle's Inn",
       "area": "gouna",
       "district": "Abu Tig Marina",
-      "stars": 0,
+      "stars": 3,
       "features": [
         "family",
         "marina",
-        "watersport"
+        "watersport",
+        "beachaccess",
+        "diving"
       ],
-      "rooms": 0,
+      "rooms": 27,
       "airport": 0,
-      "source": "https://www.elgouna.com/hotels",
+      "source": "https://www.elgouna.com/hotels/turtles-inn",
       "profile": {
-        "rooms": [],
+        "rooms": [
+          {
+            "name": "Room categories",
+            "detail": "27 rooms: Standard 16 m² with courtyard view; Premium Marina View 35 m² with balcony. Both accommodate 2 adults; the official room card also lists a child but conditions and extra bedding vary by rate. Confirm before booking."
+          }
+        ],
         "facilities": [
           {
-            "name": "Use of a sister-hotel pool",
-            "detail": "The property’s fine print lists complimentary access to Mosaique Hotel’s pool."
+            "name": "Shared pools and beach",
+            "detail": "No dedicated hotel pool is advertised. Guests may use the winter-heated Ali Pasha pool and Mosaique pool, plus shared Marina Beach Club. Diving and water sports nearby are separate paid activities."
           }
         ],
         "dining": [
           {
-            "name": "Breakfast choices",
-            "detail": "Continental, vegetarian and halal alternatives are listed."
+            "name": "Meals",
+            "detail": "À la carte breakfast at Yamas when included in the booked rate. Lunch, dinner and drinks are separately charged unless expressly included."
           }
         ],
         "tips": [
           {
-            "name": "Reception at Captain’s Inn",
-            "detail": "Check-in and checkout are handled by the nearby Captain’s Inn reception. Arrival from 15:00 and departure by 12:00."
-          },
-          {
-            "name": "Family and pet policy",
-            "detail": "Children are welcome; cots and extra beds are not available. Pets are not accepted."
-          },
-          {
-            "name": "Airport transfer",
-            "detail": "An airport shuttle can be arranged with the hotel for a fee."
+            "name": "Arrival and family stay",
+            "detail": "Reception/check-in at nearby Captain’s Inn; 15:00 arrival, 12:00 departure. Marina evenings can be lively. Confirm child age, bedding and exact rate with Atlantis; do not assume an extra bed or cot."
           }
         ],
         "translations": {
           "ar": {
-            "rooms": [],
+            "rooms": [
+              {
+                "name": "أنواع الغرف",
+                "detail": "27 غرفة: ستاندرد 16 م² بإطلالة على الفناء؛ بريميوم مارينا 35 م² بشرفة. الفئتان تتسعان لبالغين؛ تذكر بطاقة الغرفة الرسمية طفلًا أيضًا لكن الشروط والأسرة الإضافية تختلف حسب السعر. أكد قبل الحجز."
+              }
+            ],
             "facilities": [
               {
-                "name": "استخدام مسبح فندق شقيق",
-                "detail": "شروط الإدراج بتذكر دخول مسبح فندق موزاييك مجانًا للنزلاء."
+                "name": "المسابح والشاطئ المشتركة",
+                "detail": "لا يُعلن عن مسبح مستقل للفندق. يمكن للنزلاء استخدام مسبح علي باشا المدفأ شتاءً ومسبح موزاييك ونادي شاطئ المارينا المشترك. الغوص والرياضات المائية القريبة أنشطة منفصلة بمقابل."
               }
             ],
             "dining": [
               {
-                "name": "اختيارات الفطار",
-                "detail": "الإدراج يذكر فطار كونتيننتال وبدائل نباتية وحلال."
+                "name": "الوجبات",
+                "detail": "إفطار حسب القائمة في ياماس عندما يكون مشمولًا بالسعر المحجوز. الغداء والعشاء والمشروبات بمقابل منفصل إلا إذا شملها العرض صراحةً."
               }
             ],
             "tips": [
               {
-                "name": "الاستقبال في كابتنز إن",
-                "detail": "الدخول والمغادرة من استقبال كابتنز إن القريب. الدخول من ٣ عصرًا والمغادرة لحد الظهر."
-              },
+                "name": "الوصول والعائلات",
+                "detail": "الاستقبال وتسجيل الدخول في كابتنز إن القريب؛ الدخول 15:00 والمغادرة 12:00. قد تكون الأمسيات بالمارينا صاخبة. أكد عمر الطفل والأسرّة والسعر عبر أتلانتس؛ لا تفترض توفر سرير إضافي أو سرير رضيع."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "الأطفال والحيوانات الأليفة",
-                "detail": "الأطفال مرحب بيهم لكن مفيش أسرّة أطفال أو أسرّة إضافية. الحيوانات الأليفة غير مسموح بيها."
-              },
+                "name": "Zimmerkategorien",
+                "detail": "27 Zimmer: Standard 16 m² mit Innenhofblick; Premium Marina View 35 m² mit Balkon. Beide für 2 Erwachsene; die offizielle Zimmerkarte nennt auch ein Kind, Bedingungen und Zusatzbetten sind tarifabhängig. Vor Buchung bestätigen."
+              }
+            ],
+            "facilities": [
               {
-                "name": "النقل من المطار",
-                "detail": "ممكن تنسّق خدمة انتقال للمطار مع الفندق بمقابل."
+                "name": "Gemeinsame Pools und Strand",
+                "detail": "Kein eigener Hotelpool ist angegeben. Gäste können den winterbeheizten Ali Pasha Pool, den Mosaique Pool und den gemeinsamen Marina Beach Club nutzen. Tauchen und Wassersport in der Nähe kosten separat."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "À-la-carte-Frühstück im Yamas, wenn im gebuchten Tarif enthalten. Mittagessen, Abendessen und Getränke kosten extra, sofern nicht ausdrücklich enthalten."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Anreise und Familien",
+                "detail": "Rezeption/Check-in im benachbarten Captain’s Inn; Anreise 15:00, Abreise 12:00. Abends kann die Marina lebhaft sein. Kindesalter, Betten und Tarif bei Atlantis bestätigen; kein Zusatz- oder Babybett voraussetzen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Types de chambres",
+                "detail": "27 chambres : Standard 16 m² sur cour ; Premium Marina View 35 m² avec balcon. Deux adultes par catégorie ; la fiche officielle mentionne aussi un enfant, sous conditions et selon la literie du tarif. Confirmer avant réservation."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscines et plage partagées",
+                "detail": "Pas de piscine propre annoncée. Accès à la piscine Ali Pasha chauffée en hiver, à celle de Mosaique et au Marina Beach Club partagé. La plongée et les sports nautiques voisins sont payants séparément."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Petit-déjeuner à la carte au Yamas si compris dans le tarif réservé. Déjeuner, dîner et boissons sont facturés séparément sauf inclusion explicite."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Arrivée et familles",
+                "detail": "Réception au Captain’s Inn voisin ; arrivée 15 h, départ 12 h. La marina peut être animée le soir. Confirmer avec Atlantis l’âge de l’enfant, les lits et le tarif ; ne pas présumer de lit d’appoint ou bébé."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Tipos de habitación",
+                "detail": "27 habitaciones: Standard 16 m² con vistas al patio; Premium Marina View 35 m² con balcón. Ambas para 2 adultos; la ficha oficial menciona también un niño, con condiciones y camas según tarifa. Confirmar antes de reservar."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscinas y playa compartidas",
+                "detail": "No se anuncia piscina propia. Los huéspedes pueden usar la piscina Ali Pasha climatizada en invierno, la de Mosaique y el Marina Beach Club compartido. Buceo y deportes acuáticos cercanos se pagan aparte."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas",
+                "detail": "Desayuno a la carta en Yamas si lo incluye la tarifa. Almuerzo, cena y bebidas se cobran aparte salvo inclusión expresa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Llegada y familias",
+                "detail": "Recepción en el vecino Captain’s Inn; entrada 15:00, salida 12:00. La marina puede ser animada por la noche. Confirmar con Atlantis edad, camas y tarifa; no dar por supuesta una cama adicional o cuna."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Tipologie di camere",
+                "detail": "27 camere: Standard 16 m² con vista cortile; Premium Marina View 35 m² con balcone. Entrambe per 2 adulti; la scheda ufficiale menziona anche un bambino, secondo condizioni e letti della tariffa. Confermare prima di prenotare."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscine e spiaggia condivise",
+                "detail": "Non è pubblicizzata una piscina propria. Gli ospiti accedono alla piscina Ali Pasha riscaldata in inverno, a quella Mosaique e al Marina Beach Club condiviso. Immersioni e sport acquatici vicini sono a pagamento separato."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Colazione à la carte da Yamas se inclusa nella tariffa. Pranzo, cena e bevande sono a pagamento separato salvo inclusione esplicita."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Arrivo e famiglie",
+                "detail": "Reception al vicino Captain’s Inn; arrivo 15:00, partenza 12:00. La marina può essere animata la sera. Confermare con Atlantis età, letti e tariffa; non presumere letto aggiuntivo o culla."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Rodzaje pokoi",
+                "detail": "27 pokoi: Standard 16 m² z widokiem na dziedziniec; Premium Marina View 35 m² z balkonem. Oba dla 2 dorosłych; oficjalna karta wymienia też dziecko, lecz warunki i dostawki zależą od taryfy. Potwierdzić przed rezerwacją."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Wspólne baseny i plaża",
+                "detail": "Nie jest oferowany własny basen hotelowy. Goście mogą korzystać z ogrzewanego zimą basenu Ali Pasha, basenu Mosaique i wspólnego Marina Beach Club. Nurkowanie i sporty wodne w pobliżu są osobno płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Śniadanie à la carte w Yamas, jeśli uwzględnia je taryfa. Lunch, kolacja i napoje płatne osobno, chyba że wyraźnie wliczone."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przyjazd i rodziny",
+                "detail": "Recepcja w pobliskim Captain’s Inn; zameldowanie 15:00, wymeldowanie 12:00. Wieczorami marina bywa gwarna. Potwierdzić z Atlantis wiek dziecka, łóżka i taryfę; nie zakładać dostawki ani łóżeczka."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Typy pokojů",
+                "detail": "27 pokojů: Standard 16 m² s výhledem do dvora; Premium Marina View 35 m² s balkonem. Oba pro 2 dospělé; oficiální karta uvádí i dítě, podmínky a přistýlka závisí na tarifu. Potvrďte před rezervací."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Sdílené bazény a pláž",
+                "detail": "Vlastní hotelový bazén není inzerován. Hosté mohou využít zimně vyhřívaný bazén Ali Pasha, bazén Mosaique a sdílený Marina Beach Club. Potápění a vodní sporty v okolí se platí zvlášť."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Snídaně à la carte v Yamas, pokud je zahrnuta v tarifu. Oběd, večeře a nápoje se platí zvlášť, není-li výslovně uvedeno jinak."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Příjezd a rodiny",
+                "detail": "Recepce v sousedním Captain’s Inn; příjezd 15:00, odjezd 12:00. Večer bývá marina rušná. Potvrďte s Atlantis věk dítěte, lůžka a tarif; nepředpokládejte přistýlku ani dětskou postýlku."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Категории номеров",
+                "detail": "27 номеров: Standard 16 м² с видом во двор; Premium Marina View 35 м² с балконом. Оба рассчитаны на 2 взрослых; официальная карточка также допускает ребёнка, но условия и дополнительные места зависят от тарифа. Уточните при бронировании."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Общие бассейны и пляж",
+                "detail": "Собственный бассейн не заявлен. Гостям доступны бассейн Ali Pasha с зимним подогревом, бассейн Mosaique и общий Marina Beach Club. Дайвинг и водные виды спорта поблизости оплачиваются отдельно."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Завтрак à la carte в Yamas, если включён в тариф. Обед, ужин и напитки оплачиваются отдельно, если не указано обратное."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Заезд и семьи",
+                "detail": "Стойка регистрации в соседнем Captain’s Inn; заезд 15:00, выезд 12:00. Вечером у марины бывает шумно. Уточните в Atlantis возраст ребёнка, кровати и тариф; не рассчитывайте на дополнительную или детскую кровать без подтверждения."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Oda kategorileri",
+                "detail": "27 oda: avlu manzaralı Standard 16 m²; balkonlu Premium Marina View 35 m². İkisi de 2 yetişkin için; resmî oda kartı çocuk da belirtiyor, ancak koşullar ve ek yatak fiyata göre değişir. Rezervasyondan önce doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Ortak havuzlar ve plaj",
+                "detail": "Otele ait ayrı bir havuz ilan edilmiyor. Konuklar kışın ısıtılan Ali Pasha havuzunu, Mosaique havuzunu ve ortak Marina Beach Club’ı kullanabilir. Yakındaki dalış ve su sporları ayrıca ücretlidir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek",
+                "detail": "Seçilen fiyata dahilse Yamas’ta alakart kahvaltı. Öğle, akşam yemekleri ve içecekler açıkça dahil edilmedikçe ayrıca ücretlidir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Varış ve aileler",
+                "detail": "Resepsiyon komşu Captain’s Inn’de; giriş 15:00, çıkış 12:00. Marina akşamları hareketli olabilir. Çocuğun yaşını, yatakları ve fiyatı Atlantis ile doğrulayın; ek yatak veya bebek yatağı varsaymayın."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-29",
         "sources": [
-          "https://www.booking.com/hotel/eg/turtle-s-inn.html"
-        ]
+          "https://www.booking.com/hotel/eg/turtle-s-inn.html",
+          "https://www.elgouna.com/hotels/turtles-inn/rooms",
+          "https://www.elgouna.com/hotels/turtles-inn/facilities",
+          "https://www.elgouna.com/hotels/turtles-inn/dining"
+        ],
+        "official": "https://www.elgouna.com/hotels/turtles-inn",
+        "beach": "private-access",
+        "meals": "meals-confirmed"
       }
     },
     {
