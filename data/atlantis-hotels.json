@@ -12688,74 +12688,291 @@
       "name": "Fanadir Hotel",
       "area": "gouna",
       "district": "New Marina",
-      "stars": 0,
+      "stars": 4,
       "features": [
         "family",
         "marina",
-        "accessible"
+        "accessible",
+        "beachaccess",
+        "pool",
+        "boutique",
+        "kitesurf",
+        "suites"
       ],
-      "rooms": 0,
+      "rooms": 17,
       "airport": 0,
-      "source": "https://www.elgouna.com/hotels",
+      "source": "https://www.elgouna.com/hotels/fanadir-hotel",
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe and Junior Suite",
-            "detail": "Deluxe can have one king or two singles. The Junior Suite has a king bed. The listing describes pool-facing room balconies."
+            "name": "Rooms and accessibility",
+            "detail": "17 rooms in this four-star boutique hotel. Deluxe: 35 m², king or twin beds, up to 2 adults and 1 child. Junior Suite: 40 m², king bed and lounge, up to 3 adults and 1 child. All have a balcony or terrace facing the pool; two adapted rooms are advertised. Confirm child age, extra bedding and accessible room requirements before booking."
           }
         ],
         "facilities": [
           {
-            "name": "Pool and activities",
-            "detail": "Outdoor pool with a shallow end and pool bar. Reception can help arrange activities such as snorkelling and windsurfing."
+            "name": "Pools, beach and sports",
+            "detail": "The adult pool is heated in winter. Guests can use the neighbouring Mosaique facilities, including a shaded children’s pool heated in winter. Complimentary access to the shared Marina Beach Club is advertised, about 400 m away; Moods beach access and nearby fitness/water sports are extra."
           }
         ],
         "dining": [
           {
-            "name": "Breakfast and restaurant",
-            "detail": "Breakfast and one restaurant are listed; verify the meal plan when booking."
+            "name": "Dining",
+            "detail": "Continental breakfast is offered at Mosaique under a bed-and-breakfast rate. As Sammak specialises in seafood, while MerBey at Mosaique serves Lebanese dishes; Ozon pool bar serves snacks and drinks. Check the selected meal plan; dining and drinks are not automatically included."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and stay rules",
-            "detail": "Check-in 15:00–00:00; checkout by 12:00. Pets are not accepted."
+            "name": "Marina stay",
+            "detail": "New Marina, close to Abu Tig Marina’s restaurants and evening entertainment; convenient for kitesurfing. Check-in from 15:00 and checkout by 12:00 at Mosaique. Pets are not accepted. Ask Atlantis to confirm exact occupancy, costs and availability."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "ديلوكس وجناح جونيور",
-                "detail": "ديلوكس بسرير كينج أو سريرين منفصلين، وجناح جونيور بسرير كينج. الإدراج يذكر بلكونات بإطلالة على المسبح."
+                "name": "الغرف وإمكانية الوصول",
+                "detail": "17 غرفة في فندق بوتيك أربع نجوم. الديلوكس 35 م² بسرير كينج أو سريرين منفصلين حتى بالغين وطفل؛ جناح جونيور 40 م² بسرير كينج ومنطقة جلوس حتى 3 بالغين وطفل. جميع الغرف بشرفة أو تراس بإطلالة على المسبح؛ المعلن غرفتان مجهزتان لذوي احتياجات الحركة. أكد عمر الطفل والأسرّة الإضافية ومتطلبات الحركة قبل الحجز."
               }
             ],
             "facilities": [
               {
-                "name": "المسبح والأنشطة",
-                "detail": "مسبح خارجي بجزء ضحل وبار. الاستقبال ممكن يساعد في ترتيب أنشطة زي السنوركلينج وركوب الألواح الشراعية."
+                "name": "المسابح والشاطئ والرياضة",
+                "detail": "مسبح البالغين مدفأ شتاءً. يمكن استخدام مرافق موزاييك المجاور ومنها مسبح أطفال مظلل ومدفأ شتاءً. المعلن دخول مجاني لنادي شاطئ المارينا المشترك على بعد نحو 400 م؛ شاطئ Moods والرياضات المائية والنادي الرياضي القريب بمقابل."
               }
             ],
             "dining": [
               {
-                "name": "الفطار والمطعم",
-                "detail": "الإدراج بيذكر الفطار ومطعم واحد. اتأكد من نظام الوجبات عند الحجز."
+                "name": "الوجبات والمطاعم",
+                "detail": "إفطار كونتيننتال في موزاييك عند اختيار سعر الإقامة مع الإفطار. يقدم As Sammak المأكولات البحرية، ويقدم MerBey في موزاييك الأطباق اللبنانية، وبار Ozon وجبات خفيفة ومشروبات. أكد نظام الوجبات للسعر المختار؛ الوجبات والمشروبات ليست مشمولة تلقائيًا."
               }
             ],
             "tips": [
               {
-                "name": "مواعيد وقواعد الإقامة",
-                "detail": "الدخول من ٣ عصرًا لحد منتصف الليل والمغادرة لحد الظهر. الحيوانات الأليفة غير مسموح بيها."
+                "name": "إقامة بالمارينا",
+                "detail": "المارينا الجديدة قرب مطاعم أبو تيج والسهرات ومراكز الكايت سيرف. الدخول من 15:00 والمغادرة قبل 12:00 في موزاييك. الحيوانات الأليفة غير مسموح بها. استفسر من أتلانتس لتأكيد السعة والتكاليف والتوافر."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Barrierefreiheit",
+                "detail": "17 Zimmer im Vier-Sterne-Boutiquehotel. Deluxe: 35 m², King- oder Einzelbetten, bis 2 Erwachsene und 1 Kind. Junior Suite: 40 m² mit Kingsizebett und Sitzecke, bis 3 Erwachsene und 1 Kind. Alle mit Balkon oder Terrasse zum Pool; zwei angepasste Zimmer werden angeboten. Kindesalter, Zustellbett und Barrierefreiheit vor Buchung bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pools, Strand und Sport",
+                "detail": "Der Erwachsenenpool wird im Winter beheizt. Gäste nutzen auch Einrichtungen des benachbarten Mosaique, darunter einen beschatteten, winterbeheizten Kinderpool. Der gemeinsame Marina Beach Club etwa 400 m entfernt ist laut Angebot kostenlos; Moods-Strand, Fitness und Wassersport in der Umgebung kosten extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "Kontinentales Frühstück im Mosaique beim Tarif mit Frühstück. As Sammak bietet Meeresfrüchte, MerBey im Mosaique libanesische Gerichte; die Ozon-Poolbar Snacks und Getränke. Verpflegung laut gewähltem Tarif prüfen; Mahlzeiten und Getränke sind nicht automatisch inklusive."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Marina-Aufenthalt",
+                "detail": "New Marina nahe den Restaurants und dem Nachtleben der Abu Tig Marina und Kitezentren. Check-in ab 15:00, Check-out bis 12:00 im Mosaique. Keine Haustiere. Belegung, Kosten und Verfügbarkeit mit Atlantis klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et accessibilité",
+                "detail": "17 chambres dans cet hôtel-boutique quatre étoiles. Deluxe : 35 m², lit king ou deux lits, jusqu’à 2 adultes et 1 enfant. Junior Suite : 40 m², lit king et espace salon, jusqu’à 3 adultes et 1 enfant. Toutes disposent d’un balcon ou d’une terrasse côté piscine ; deux chambres adaptées sont annoncées. Confirmer âge, lit supplémentaire et accessibilité avant réservation."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscines, plage et sports",
+                "detail": "Piscine adultes chauffée en hiver. Accès aux installations du Mosaique voisin, dont une piscine enfants ombragée et chauffée en hiver. Le Marina Beach Club partagé est annoncé gratuit et se trouve à environ 400 m ; plage Moods, salle de sport et activités nautiques à proximité sont payantes."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Petit-déjeuner continental au Mosaique avec le tarif chambre et petit-déjeuner. As Sammak propose des fruits de mer, MerBey au Mosaique des plats libanais ; le bar Ozon des snacks et boissons. Vérifier la formule choisie ; repas et boissons ne sont pas automatiquement inclus."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Séjour à la marina",
+                "detail": "New Marina, près des restaurants et animations d’Abu Tig Marina et des centres de kite. Arrivée dès 15 h, départ avant 12 h au Mosaique. Animaux non admis. Confirmer capacité, coûts et disponibilité auprès d’Atlantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y accesibilidad",
+                "detail": "17 habitaciones en un hotel boutique de cuatro estrellas. Deluxe: 35 m², cama king o dos individuales, hasta 2 adultos y 1 niño. Junior Suite: 40 m², cama king y salón, hasta 3 adultos y 1 niño. Todas con balcón o terraza hacia la piscina; se anuncian dos habitaciones adaptadas. Confirmar edad, camas extra y accesibilidad antes de reservar."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscinas, playa y deportes",
+                "detail": "Piscina de adultos climatizada en invierno. Acceso a las instalaciones del Mosaique vecino, incluida piscina infantil sombreada y climatizada en invierno. Marina Beach Club compartido, a unos 400 m, anunciado gratuito; playa Moods, gimnasio y deportes acuáticos cercanos de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas",
+                "detail": "Desayuno continental en Mosaique con tarifa de alojamiento y desayuno. As Sammak sirve marisco, MerBey en Mosaique cocina libanesa; el bar Ozon ofrece aperitivos y bebidas. Revisar régimen contratado; comidas y bebidas no incluidas automáticamente."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Estancia en la marina",
+                "detail": "New Marina, cerca de restaurantes y ocio nocturno de Abu Tig Marina y centros de kite. Entrada desde 15:00 y salida antes de 12:00 en Mosaique. No se admiten mascotas. Confirmar ocupación, costes y disponibilidad con Atlantis."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e accessibilità",
+                "detail": "17 camere in un boutique hotel quattro stelle. Deluxe: 35 m², letto king o due singoli, fino a 2 adulti e 1 bambino. Junior Suite: 40 m², king e zona soggiorno, fino a 3 adulti e 1 bambino. Balcone o terrazza verso la piscina per tutte; due camere accessibili indicate. Confermare età, letti extra e accessibilità prima di prenotare."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscine, spiaggia e sport",
+                "detail": "Piscina adulti riscaldata in inverno. Accesso ai servizi del vicino Mosaique, tra cui piscina bambini ombreggiata e riscaldata in inverno. Marina Beach Club condiviso a circa 400 m, indicato gratuito; spiaggia Moods, palestra e sport acquatici vicini a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Colazione continentale al Mosaique con tariffa pernottamento e colazione. As Sammak propone pesce, MerBey al Mosaique cucina libanese; il bar Ozon snack e bevande. Verificare il trattamento scelto; pasti e bevande non automaticamente inclusi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Soggiorno alla marina",
+                "detail": "New Marina presso ristoranti e vita serale di Abu Tig Marina e centri kite. Check-in dalle 15:00, check-out entro le 12:00 al Mosaique. Animali non ammessi. Confermare capienza, costi e disponibilità con Atlantis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i dostępność",
+                "detail": "17 pokoi w czterogwiazdkowym hotelu butikowym. Deluxe: 35 m², łóżko king lub dwa pojedyncze, do 2 dorosłych i 1 dziecka. Junior Suite: 40 m², łóżko king i część wypoczynkowa, do 3 dorosłych i 1 dziecka. Wszystkie z balkonem lub tarasem przy basenie; w ofercie dwa dostosowane pokoje. Przed rezerwacją potwierdzić wiek dziecka, dostawki i dostępność."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Baseny, plaża i sport",
+                "detail": "Basen dla dorosłych ogrzewany zimą. Goście korzystają również z sąsiedniego Mosaique, w tym z zacienionego basenu dziecięcego ogrzewanego zimą. Wspólny Marina Beach Club ok. 400 m, deklarowany bezpłatny dostęp; plaża Moods, siłownia i sporty wodne w okolicy odpłatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Śniadanie kontynentalne w Mosaique przy taryfie ze śniadaniem. As Sammak serwuje owoce morza, MerBey w Mosaique kuchnię libańską, bar Ozon przekąski i napoje. Sprawdź wybrany pakiet; posiłki i napoje nie są automatycznie wliczone."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pobyt w marinie",
+                "detail": "New Marina, blisko restauracji i życia wieczornego Abu Tig Marina oraz ośrodków kite. Zameldowanie od 15:00, wymeldowanie do 12:00 w Mosaique. Zwierzęta niedozwolone. Potwierdź obłożenie, koszty i dostępność z Atlantis."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a přístupnost",
+                "detail": "17 pokojů ve čtyřhvězdičkovém butikovém hotelu. Deluxe: 35 m², king-size nebo dvě lůžka, až 2 dospělí a 1 dítě. Junior Suite: 40 m², king-size a posezení, až 3 dospělí a 1 dítě. Všechny s balkonem nebo terasou k bazénu; v nabídce dva upravené pokoje. Před rezervací potvrďte věk, přistýlku a přístupnost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Bazény, pláž a sport",
+                "detail": "Bazén pro dospělé je v zimě vyhřívaný. Hosté mohou využívat sousední Mosaique včetně zastíněného a v zimě vyhřívaného dětského bazénu. Sdílený Marina Beach Club asi 400 m je dle nabídky zdarma; pláž Moods, posilovna a vodní sporty v okolí za poplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Kontinentální snídaně v Mosaique s tarifem ubytování se snídaní. As Sammak nabízí mořské plody, MerBey v Mosaique libanonskou kuchyni, bar Ozon občerstvení a nápoje. Ověřte vybrané stravování; jídla a nápoje nejsou automaticky zahrnuty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pobyt v marině",
+                "detail": "New Marina u restaurací, nočního života Abu Tig Marina a kite center. Příjezd od 15:00, odjezd do 12:00 v Mosaique. Domácí zvířata nejsou povolena. Obsazenost, ceny a dostupnost potvrďte s Atlantis."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и доступность",
+                "detail": "17 номеров в четырёхзвёздочном бутик-отеле. Deluxe: 35 м², king-size или две кровати, до 2 взрослых и 1 ребёнка. Junior Suite: 40 м², king-size и зона отдыха, до 3 взрослых и 1 ребёнка. У всех балкон или терраса к бассейну; заявлены два адаптированных номера. Уточните возраст ребёнка, дополнительные кровати и доступность перед бронированием."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Бассейны, пляж и спорт",
+                "detail": "Бассейн для взрослых подогревается зимой. Гости могут пользоваться объектами соседнего Mosaique, включая затенённый детский бассейн с зимним подогревом. Общий Marina Beach Club примерно в 400 м, вход заявлен бесплатным; пляж Moods, спортзал и водные виды спорта поблизости платные."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Континентальный завтрак в Mosaique при тарифе с завтраком. В As Sammak морепродукты, в MerBey при Mosaique ливанские блюда; бар Ozon предлагает закуски и напитки. Уточняйте выбранный тариф; питание и напитки не включаются автоматически."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Отдых у марины",
+                "detail": "New Marina у ресторанов и ночных развлечений Abu Tig Marina и кайт-центров. Заезд с 15:00, выезд до 12:00 в Mosaique. С животными нельзя. Уточняйте вместимость, расходы и наличие в Atlantis."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve erişilebilirlik",
+                "detail": "Dört yıldızlı butik otelde 17 oda. Deluxe: 35 m², king yatak veya iki tek yatak, en fazla 2 yetişkin ve 1 çocuk. Junior Suite: 40 m², king yatak ve oturma alanı, en fazla 3 yetişkin ve 1 çocuk. Tüm odalarda havuza bakan balkon veya teras; iki erişilebilir oda ilan edilmiştir. Çocuk yaşı, ilave yatak ve erişilebilirliği önceden doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Havuz, plaj ve spor",
+                "detail": "Yetişkin havuzu kışın ısıtılır. Komşu Mosaique tesisleri, gölgeli ve kışın ısıtılan çocuk havuzu dahil kullanılabilir. Yaklaşık 400 m uzaklıktaki ortak Marina Beach Club erişimi ücretsiz olarak belirtilir; Moods plajı, yakın spor salonu ve su sporları ücretlidir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek",
+                "detail": "Oda-kahvaltı tarifinde Mosaique’te kontinental kahvaltı. As Sammak deniz ürünleri, Mosaique’teki MerBey Lübnan yemekleri, Ozon havuz barı atıştırmalık ve içecek sunar. Seçilen tarifeyi doğrulayın; yemek ve içecekler otomatik olarak dahil değildir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Marinada konaklama",
+                "detail": "New Marina, Abu Tig Marina restoranlarına, gece eğlencesine ve kite merkezlerine yakın. Mosaique’te giriş 15:00 sonrası, çıkış 12:00 öncesi. Evcil hayvan kabul edilmez. Kapasite, ücretler ve müsaitliği Atlantis ile doğrulayın."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-29",
         "sources": [
-          "https://www.booking.com/hotel/eg/fanadir-el-gouna.html"
-        ]
+          "https://www.booking.com/hotel/eg/fanadir-el-gouna.html",
+          "https://www.elgouna.com/hotels/fanadir-hotel/rooms",
+          "https://www.elgouna.com/hotels/fanadir-hotel/facilities",
+          "https://www.elgouna.com/hotels/fanadir-hotel/dining"
+        ],
+        "official": "https://www.elgouna.com/hotels/fanadir-hotel"
       }
     },
     {
