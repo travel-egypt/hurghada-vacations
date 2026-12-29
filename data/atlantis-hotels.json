@@ -5317,18 +5317,26 @@
       "features": [
         "adult",
         "spa",
-        "adult16"
+        "adult16",
+        "beach",
+        "pool",
+        "sport",
+        "suites"
       ],
-      "rooms": 0,
+      "rooms": 129,
       "airport": 0,
       "source": "https://www.elgouna.com/hotels/casa-cook",
       "details": {
         "official": "https://www.elgouna.com/hotels/casa-cook",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-28",
         "policy": "adult16",
         "sources": [
-          "https://www.booking.com/hotel/eg/casa-cook.html"
-        ]
+          "https://www.booking.com/hotel/eg/casa-cook.html",
+          "https://www.elgouna.com/hotels/casa-cook/rooms",
+          "https://www.elgouna.com/hotels/casa-cook/dining"
+        ],
+        "meals": "meals-confirmed",
+        "beach": "private"
       },
       "photos": [
         {
@@ -5355,60 +5363,260 @@
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe and Premium Terrace",
-            "detail": "Deluxe comes in standard and sea-view versions; Premium Terrace includes a king-labeled sea-view option and a twin option."
-          },
-          {
-            "name": "Junior suites and villas",
-            "detail": "The listing includes king and twin junior suites, sea-view and swim-up options, and two-bedroom villas with or without a sea view."
+            "name": "Accommodation",
+            "detail": "39 m² Deluxe and 48 m² rooftop terrace rooms for two; 42–48 m² junior suites with shared pools, and 83 m² two-bedroom villas with private pools. Confirm exact bedding and occupancy."
           }
         ],
         "facilities": [
           {
-            "name": "Outdoor pool",
-            "detail": "An outdoor swimming pool with a pool bar is listed."
+            "name": "Beach and wellness",
+            "detail": "Private coastal beach, pools, hammam, spa, gym and yoga. Some rooms are temporarily closed during improvements; treatments and kite activities may cost extra."
           }
         ],
         "dining": [
           {
-            "name": "Two restaurants",
-            "detail": "The Kitchen Club and Arabesque Restaurant are listed; check the meal plan for your stay."
+            "name": "Dining",
+            "detail": "Breakfast or half board is advertised. Kitchen Club serves meals; beach food service has moved, and Arabesque is temporarily closed for improvements. Confirm the current outlets and included drinks."
           }
         ],
         "tips": [
           {
-            "name": "Adults-only and arrival",
-            "detail": "Check-in from 15:00 and checkout by 12:00. The listing is adults-only and does not allow pets; no cots or extra beds."
+            "name": "Age and booking",
+            "detail": "16+ only. The villa listing inconsistently mentions a child; do not assume an exception. Confirm every guest's age and room allocation through Atlantis before booking."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "ديلوكس وبريميوم بتراس",
-                "detail": "ديلوكس عادية أو بإطلالة بحر. بريميوم بتراس تشمل اختيار بإطلالة بحر باسم كينج واختيار بسريرين منفصلين."
-              },
-              {
-                "name": "أجنحة جونيور وفيلات",
-                "detail": "جونيور كينج أو توين، مع اختيارات بإطلالة بحر أو دخول للمسبح، وفيلات بغرفتي نوم بإطلالة بحر أو من غيرها."
+                "name": "الغرف والإقامة",
+                "detail": "ديلوكس 39 م² وغرف بتراس على السطح 48 م² لشخصين؛ أجنحة جونيور 42–48 م² بمسابح مشتركة وفيلات بغرفتي نوم 83 م² بمسابح خاصة. تأكد من الأسرة والإشغال."
               }
             ],
             "facilities": [
               {
-                "name": "المسبح الخارجي",
-                "detail": "مسبح خارجي وبار عند المسبح."
+                "name": "الشاطئ والاسترخاء",
+                "detail": "شاطئ ساحلي خاص ومسابح وحمام تركي وسبا وجيم ويوغا. بعض الغرف مغلقة مؤقتًا للتطوير؛ قد تُفرض رسوم على العلاجات والكايت سيرف."
               }
             ],
             "dining": [
               {
-                "name": "مطعمان",
-                "detail": "ذا كيتشن كلوب ومطعم أرابيسك. اتأكد من نظام الوجبات عند الحجز."
+                "name": "الوجبات",
+                "detail": "يتوفر الإفطار أو نصف الإقامة حسب العرض. يقدم Kitchen Club الوجبات؛ نُقلت خدمة الطعام على الشاطئ ومطعم Arabesque مغلق مؤقتًا للتطوير. تأكد من المنافذ العاملة والمشروبات المشمولة."
               }
             ],
             "tips": [
               {
-                "name": "للكبار ومواعيد الوصول",
-                "detail": "الدخول من ٣ عصرًا والمغادرة لحد الظهر. للكبار فقط وممنوع الحيوانات الأليفة. مفيش أسرّة أطفال أو إضافية."
+                "name": "العمر والحجز",
+                "detail": "للضيوف من 16 عامًا فقط. يذكر وصف الفيلا طفلًا بشكل متعارض؛ لا تفترض وجود استثناء. أكد أعمار جميع الضيوف وتخصيص الغرفة عبر أتلانتس قبل الحجز."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Unterkunft",
+                "detail": "Deluxe-Zimmer 39 m² und Dachterrassenzimmer 48 m² für zwei Personen; Junior-Suiten 42–48 m² mit Gemeinschaftspool, Villen mit zwei Schlafzimmern 83 m² und Privatpool. Betten und Belegung bestätigen lassen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Wellness",
+                "detail": "Privater Meeresstrand, Pools, Hammam, Spa, Fitness und Yoga. Einige Zimmer sind wegen Verbesserungsarbeiten vorübergehend geschlossen; Anwendungen und Kitesport können extra kosten."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "Frühstück oder Halbpension wird angeboten. Kitchen Club serviert Mahlzeiten; der Strandservice wurde verlegt und Arabesque ist wegen Umbauarbeiten vorübergehend geschlossen. Geöffnete Restaurants und enthaltene Getränke bestätigen lassen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Alter und Buchung",
+                "detail": "Nur ab 16 Jahren. Die Villenbeschreibung nennt widersprüchlich ein Kind; keine Ausnahme voraussetzen. Alter aller Gäste und Zimmerbelegung vor der Buchung über Atlantis bestätigen lassen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Hébergement",
+                "detail": "Chambres Deluxe de 39 m² et chambres avec terrasse sur le toit de 48 m² pour deux ; suites junior de 42–48 m² avec piscine partagée et villas de 83 m² à deux chambres avec piscine privée. Confirmer la literie et l'occupation."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et bien-être",
+                "detail": "Plage privée en bord de mer, piscines, hammam, spa, salle de sport et yoga. Certaines chambres sont fermées temporairement pour travaux ; soins et kitesurf peuvent être payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Petit-déjeuner ou demi-pension proposés. Kitchen Club sert les repas ; le service de plage a été déplacé et Arabesque est temporairement fermé pour travaux. Confirmer les restaurants ouverts et boissons incluses."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Âge et réservation",
+                "detail": "Séjour réservé aux 16 ans et plus. La description de la villa mentionne contradictoirement un enfant ; ne pas présumer d'exception. Confirmer l'âge de tous les voyageurs et l'occupation via Atlantis avant réservation."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Alojamiento",
+                "detail": "Habitaciones Deluxe de 39 m² y con terraza en la azotea de 48 m² para dos; suites júnior de 42–48 m² con piscina compartida y villas de dos dormitorios de 83 m² con piscina privada. Confirma camas y ocupación."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y bienestar",
+                "detail": "Playa privada junto al mar, piscinas, hammam, spa, gimnasio y yoga. Algunas habitaciones están temporalmente cerradas por mejoras; tratamientos y kitesurf pueden tener coste adicional."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas",
+                "detail": "Se ofrece desayuno o media pensión. Kitchen Club sirve comidas; el servicio de playa se ha trasladado y Arabesque está cerrado temporalmente por obras. Confirma los locales abiertos y bebidas incluidas."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Edad y reserva",
+                "detail": "Solo mayores de 16 años inclusive. La ficha de la villa menciona contradictoriamente a un niño; no presupongas excepciones. Confirma la edad de todos y la ocupación con Atlantis antes de reservar."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Sistemazione",
+                "detail": "Camere Deluxe di 39 m² e con terrazza sul tetto di 48 m² per due; junior suite di 42–48 m² con piscina condivisa e ville di 83 m² con due camere e piscina privata. Confermare letti e occupazione."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e benessere",
+                "detail": "Spiaggia privata sul mare, piscine, hammam, spa, palestra e yoga. Alcune camere sono temporaneamente chiuse per lavori; trattamenti e kitesurf possono essere a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Disponibili colazione o mezza pensione. Kitchen Club serve i pasti; il servizio in spiaggia è stato trasferito e Arabesque è temporaneamente chiuso per lavori. Confermare locali aperti e bevande incluse."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Età e prenotazione",
+                "detail": "Solo ospiti dai 16 anni in su. La descrizione della villa cita in modo contraddittorio un bambino; non presumere eccezioni. Confermare età di tutti e occupazione tramite Atlantis prima della prenotazione."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Zakwaterowanie",
+                "detail": "Pokoje Deluxe 39 m² i z tarasem na dachu 48 m² dla dwóch osób; apartamenty junior 42–48 m² ze wspólnym basenem oraz wille 83 m² z dwiema sypialniami i prywatnym basenem. Potwierdź łóżka i liczbę gości."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i relaks",
+                "detail": "Prywatna plaża nad morzem, baseny, hammam, spa, siłownia i joga. Część pokoi jest czasowo zamknięta z powodu modernizacji; zabiegi i kitesurfing mogą być dodatkowo płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Oferowane śniadanie lub śniadanie z obiadokolacją. Posiłki serwuje Kitchen Club; obsługa przy plaży została przeniesiona, a Arabesque jest czasowo zamknięta z powodu prac. Potwierdź czynne lokale i napoje w cenie."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Wiek i rezerwacja",
+                "detail": "Tylko goście od 16 lat. Opis willi sprzecznie wspomina o dziecku; nie zakładaj wyjątku. Przed rezerwacją potwierdź wiek wszystkich oraz zakwaterowanie za pośrednictwem Atlantis."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Ubytování",
+                "detail": "Pokoje Deluxe 39 m² a pokoje se střešní terasou 48 m² pro dva; junior suity 42–48 m² se sdíleným bazénem a vily 83 m² se dvěma ložnicemi a soukromým bazénem. Ověřte lůžka a obsazenost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a wellness",
+                "detail": "Soukromá mořská pláž, bazény, hammam, spa, posilovna a jóga. Některé pokoje jsou dočasně uzavřené kvůli úpravám; procedury a kitesurfing mohou být za příplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Nabízí se snídaně nebo polopenze. Kitchen Club podává jídla; plážové občerstvení bylo přesunuto a Arabesque je dočasně zavřený kvůli úpravám. Ověřte otevřené podniky a zahrnuté nápoje."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Věk a rezervace",
+                "detail": "Pouze hosté od 16 let. Popis vily v rozporu s tím uvádí dítě; nepředpokládejte výjimku. Před rezervací ověřte věk všech hostů a obsazenost přes Atlantis."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Размещение",
+                "detail": "Номера Deluxe 39 м² и с террасой на крыше 48 м² для двоих; полулюксы 42–48 м² с общим бассейном и виллы 83 м² с двумя спальнями и собственным бассейном. Уточните кровати и размещение."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и отдых",
+                "detail": "Частный пляж у моря, бассейны, хаммам, спа, тренажёрный зал и йога. Некоторые номера временно закрыты на обновление; процедуры и кайтсёрфинг могут оплачиваться отдельно."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Предлагается завтрак или полупансион. Kitchen Club подаёт блюда; обслуживание на пляже перенесено, а Arabesque временно закрыт на обновление. Уточните работающие заведения и включённые напитки."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Возраст и бронирование",
+                "detail": "Только гости от 16 лет. Описание виллы противоречиво упоминает ребёнка; не рассчитывайте на исключение. До бронирования уточните возраст всех гостей и размещение через Atlantis."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Konaklama",
+                "detail": "İki kişilik 39 m² Deluxe ve 48 m² çatı teraslı odalar; ortak havuzlu 42–48 m² junior süitler ve iki yatak odalı, özel havuzlu 83 m² villalar. Yatakları ve kişi sayısını teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve wellness",
+                "detail": "Deniz kıyısında özel plaj, havuzlar, hamam, spa, spor salonu ve yoga. Bazı odalar yenileme nedeniyle geçici olarak kapalıdır; bakımlar ve uçurtma sörfü ek ücretli olabilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "Kahvaltı veya yarım pansiyon sunulur. Kitchen Club yemek servisi yapar; plaj servisi taşınmış, Arabesque yenileme nedeniyle geçici olarak kapalıdır. Açık mekânları ve dâhil içecekleri teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Yaş ve rezervasyon",
+                "detail": "Yalnızca 16 yaş ve üzeri. Villa açıklamasında çelişkili biçimde bir çocuktan söz edilir; istisna varsaymayın. Rezervasyondan önce tüm konukların yaşını ve yerleşimi Atlantis üzerinden teyit edin."
               }
             ]
           }
@@ -10966,82 +11174,291 @@
       "name": "Cook's Club El Gouna",
       "area": "gouna",
       "district": "Downtown",
-      "stars": 0,
+      "stars": 4,
       "features": [
         "adult",
         "boutique",
-        "entertainment"
+        "entertainment",
+        "adult16",
+        "beach",
+        "pool",
+        "sport"
       ],
-      "rooms": 0,
-      "airport": 0,
-      "source": "https://www.elgouna.com/hotels",
+      "rooms": 144,
+      "airport": 27,
+      "source": "https://www.elgouna.com/hotels/cooks-club",
       "profile": {
         "rooms": [
           {
-            "name": "Standard King or Twin",
-            "detail": "Choose a king-bed or twin-bed category. A Superior Terrace category is also listed."
+            "name": "Rooms",
+            "detail": "144 rooms; approximately 19 m² for up to two guests, with garden, pool or lagoon views. A balcony or terrace is category-dependent. One accessible room is advertised; confirm its suitability."
           }
         ],
         "facilities": [
           {
-            "name": "Lagoon and pool",
-            "detail": "The property lists direct lagoon access, a private beach area, a jetty and an outdoor pool."
+            "name": "Lagoon and activities",
+            "detail": "Private lagoon beach, outdoor pool, resident DJ and outdoor gym. It is a social, music-oriented hotel; water sports and yoga may cost extra. Confirm the event schedule."
           }
         ],
         "dining": [
           {
-            "name": "Cantina",
-            "detail": "The on-site restaurant lists breakfast, lunch and dinner plus halal and vegan choices."
+            "name": "Dining",
+            "detail": "La Cantina serves local and international meals. Breakfast and half-board packages are advertised; half board includes breakfast and dinner. Confirm included drinks and any supplements."
           }
         ],
         "tips": [
           {
-            "name": "Adults-only stay",
-            "detail": "Children and pets are not admitted; cots and extra beds are not provided."
-          },
-          {
-            "name": "Arrival and departure",
-            "detail": "Check-in 14:00–00:00; checkout by 12:00."
+            "name": "Age and arrival",
+            "detail": "Guests aged 16+ only. About 27 km by road from Hurghada airport; check-in from 14:00, checkout by 12:00. Early or late arrangements and transfers depend on availability and charges."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "ستاندرد كينج أو توين",
-                "detail": "تقدر تختار فئة بسرير كينج أو سريرين منفصلين. فيه كمان فئة سوبيريور بتراس."
+                "name": "الغرف",
+                "detail": "144 غرفة؛ نحو 19 م² لشخصين بحد أقصى، بإطلالة على الحديقة أو المسبح أو اللاجون. الشرفة حسب الفئة. توجد غرفة واحدة مجهزة لذوي الإعاقة؛ تأكد من ملاءمتها."
               }
             ],
             "facilities": [
               {
-                "name": "اللاجون والمسبح",
-                "detail": "دخول مباشر للاجون مع منطقة شاطئ خاصة ورصيف ومسبح خارجي."
+                "name": "اللاجون والأنشطة",
+                "detail": "شاطئ لاجون خاص ومسبح خارجي ودي جي وجيم مفتوح. الفندق بطابع اجتماعي وموسيقي؛ الرياضات المائية واليوغا قد تكون برسوم إضافية. تأكد من جدول الفعاليات."
               }
             ],
             "dining": [
               {
-                "name": "كانتينا",
-                "detail": "مطعم الفندق بيقدم الفطار والغدا والعشا، وفيه اختيارات حلال ونباتية بالكامل."
+                "name": "الوجبات",
+                "detail": "يقدم La Cantina أطباقًا محلية وعالمية. يتوفر الإفطار ونصف الإقامة، ويشمل الأخير الإفطار والعشاء. أكد المشروبات المشمولة وأي رسوم إضافية."
               }
             ],
             "tips": [
               {
-                "name": "إقامة للكبار فقط",
-                "detail": "الإقامة للكبار فقط، والحيوانات الأليفة غير مسموح بيها. مفيش أسرّة أطفال أو أسرّة إضافية."
-              },
+                "name": "العمر والوصول",
+                "detail": "للضيوف من 16 عامًا فقط. يبعد نحو 27 كم بالسيارة عن مطار الغردقة؛ الدخول من 14:00 والمغادرة حتى 12:00. التقديم أو التأخير والنقل حسب التوافر والرسوم."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الدخول من ٢ ظهرًا لحد منتصف الليل، والمغادرة قبل الظهر."
+                "name": "Zimmer",
+                "detail": "144 Zimmer, etwa 19 m² für höchstens zwei Gäste, mit Garten-, Pool- oder Lagunenblick. Balkon oder Terrasse je nach Kategorie. Ein barrierefreies Zimmer wird angeboten; Eignung bestätigen lassen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Lagune und Aktivitäten",
+                "detail": "Privater Lagunenstrand, Außenpool, Resident-DJ und Fitnessbereich im Freien. Geselliges, musikorientiertes Hotel; Wassersport und Yoga können extra kosten. Veranstaltungsplan prüfen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "La Cantina serviert lokale und internationale Küche. Frühstück und Halbpension werden angeboten; Halbpension umfasst Frühstück und Abendessen. Enthaltene Getränke und Zuschläge bestätigen lassen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Alter und Anreise",
+                "detail": "Nur ab 16 Jahren. Rund 27 Straßenkilometer vom Flughafen Hurghada; Anreise ab 14:00, Abreise bis 12:00. Abweichende Zeiten und Transfer nach Verfügbarkeit und gegen mögliche Gebühr."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres",
+                "detail": "144 chambres, environ 19 m² pour deux personnes maximum, vue jardin, piscine ou lagune. Balcon ou terrasse selon catégorie. Une chambre accessible est annoncée ; confirmer son adéquation."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Lagune et activités",
+                "detail": "Plage privée sur la lagune, piscine extérieure, DJ résident et salle de sport en plein air. Hôtel convivial axé sur la musique ; sports nautiques et yoga peuvent coûter en supplément. Vérifier le programme."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "La Cantina sert des plats locaux et internationaux. Petit-déjeuner et demi-pension proposés ; cette dernière comprend petit-déjeuner et dîner. Confirmer les boissons incluses et suppléments."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Âge et arrivée",
+                "detail": "Réservé aux 16 ans et plus. Environ 27 km par la route depuis l'aéroport d'Hurghada ; arrivée dès 14:00, départ avant 12:00. Horaires dérogatoires et transferts selon disponibilité et frais."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones",
+                "detail": "144 habitaciones, unos 19 m² para dos huéspedes como máximo, con vistas al jardín, piscina o laguna. Balcón o terraza según categoría. Se anuncia una habitación accesible; confirma su idoneidad."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Laguna y actividades",
+                "detail": "Playa privada en la laguna, piscina exterior, DJ residente y gimnasio al aire libre. Hotel social y musical; deportes acuáticos y yoga pueden tener coste adicional. Confirma el programa."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas",
+                "detail": "La Cantina sirve cocina local e internacional. Se ofrecen desayuno y media pensión, que incluye desayuno y cena. Confirma bebidas incluidas y suplementos."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Edad y llegada",
+                "detail": "Solo huéspedes de 16 años o más. A unos 27 km por carretera del aeropuerto de Hurghada; entrada desde las 14:00 y salida hasta las 12:00. Horarios especiales y traslados sujetos a disponibilidad y posibles cargos."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere",
+                "detail": "144 camere, circa 19 m² per massimo due ospiti, con vista giardino, piscina o laguna. Balcone o terrazza secondo la categoria. È indicata una camera accessibile; verificarne l'idoneità."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Laguna e attività",
+                "detail": "Spiaggia privata sulla laguna, piscina esterna, DJ residente e palestra all'aperto. Hotel conviviale e musicale; sport acquatici e yoga possono essere a pagamento. Verificare il programma."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "La Cantina propone cucina locale e internazionale. Disponibili colazione e mezza pensione, con colazione e cena. Confermare bevande incluse e supplementi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Età e arrivo",
+                "detail": "Solo ospiti dai 16 anni. Circa 27 km su strada dall'aeroporto di Hurghada; check-in dalle 14:00, check-out entro le 12:00. Orari speciali e trasferimenti secondo disponibilità e possibili costi."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "144 pokoje, około 19 m² dla maksymalnie dwóch gości, widok na ogród, basen lub lagunę. Balkon lub taras zależy od kategorii. Dostępny jest jeden pokój przystosowany; potwierdź jego odpowiednie wyposażenie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Laguna i atrakcje",
+                "detail": "Prywatna plaża przy lagunie, odkryty basen, DJ i siłownia na świeżym powietrzu. Towarzyski hotel nastawiony na muzykę; sporty wodne i joga mogą być dodatkowo płatne. Sprawdź program wydarzeń."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "La Cantina podaje dania lokalne i międzynarodowe. Oferowane śniadanie lub śniadanie z obiadokolacją. Potwierdź napoje w cenie i ewentualne dopłaty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Wiek i przyjazd",
+                "detail": "Tylko goście od 16 lat. Około 27 km drogą od lotniska w Hurghadzie; zameldowanie od 14:00, wymeldowanie do 12:00. Inne godziny i transfer zależą od dostępności i opłat."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "144 pokojů, přibližně 19 m² pro nejvýše dva hosty, s výhledem na zahradu, bazén nebo lagunu. Balkon či terasa podle kategorie. Uvádí se jeden bezbariérový pokoj; ověřte jeho vhodnost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Laguna a aktivity",
+                "detail": "Soukromá pláž u laguny, venkovní bazén, rezidentní DJ a venkovní posilovna. Společenský hotel zaměřený na hudbu; vodní sporty a jóga mohou být za příplatek. Ověřte program akcí."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "La Cantina podává místní a mezinárodní pokrmy. Nabízí se snídaně nebo polopenze, tedy snídaně a večeře. Ověřte zahrnuté nápoje a příplatky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Věk a příjezd",
+                "detail": "Pouze hosté od 16 let. Přibližně 27 km po silnici od letiště v Hurghadě; příjezd od 14:00, odjezd do 12:00. Jiné časy a transfer podle dostupnosti a případných poplatků."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера",
+                "detail": "144 номера, около 19 м² максимум для двоих, вид на сад, бассейн или лагуну. Балкон либо терраса зависят от категории. Заявлен один доступный номер; уточните его пригодность."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Лагуна и развлечения",
+                "detail": "Частный пляж у лагуны, открытый бассейн, диджей и спортзал на воздухе. Отель с активной музыкальной атмосферой; водные виды спорта и йога могут стоить дополнительно. Уточните программу событий."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "La Cantina предлагает местную и международную кухню. Доступны завтрак и полупансион, включающий завтрак и ужин. Уточните включённые напитки и доплаты."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Возраст и прибытие",
+                "detail": "Только гости от 16 лет. Около 27 км по дороге от аэропорта Хургады; заезд с 14:00, выезд до 12:00. Особое время и трансфер зависят от наличия и возможной оплаты."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar",
+                "detail": "144 oda, en fazla iki misafir için yaklaşık 19 m², bahçe, havuz veya lagün manzaralı. Balkon veya teras kategoriye bağlıdır. Bir erişilebilir oda belirtilmiştir; uygunluğunu teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Lagün ve etkinlikler",
+                "detail": "Özel lagün plajı, açık havuz, DJ ve açık hava spor alanı. Sosyal ve müzik odaklı otel; su sporları ve yoga ek ücretli olabilir. Etkinlik programını teyit edin."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "La Cantina yerel ve uluslararası yemekler sunar. Kahvaltı veya kahvaltı ve akşam yemeği içeren yarım pansiyon mevcuttur. Dâhil içecekleri ve ek ücretleri teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Yaş ve varış",
+                "detail": "Yalnızca 16 yaş ve üzeri. Hurgada havalimanından kara yoluyla yaklaşık 27 km; giriş 14:00'ten itibaren, çıkış 12:00'ye kadar. Farklı saatler ve transfer uygunluk ve ücretlere bağlıdır."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-28",
         "sources": [
-          "https://www.booking.com/hotel/eg/cooks-club-el-gouna.html"
-        ]
+          "https://www.booking.com/hotel/eg/cooks-club-el-gouna.html",
+          "https://www.elgouna.com/hotels/cooks-club"
+        ],
+        "policy": "adult16",
+        "meals": "meals-confirmed",
+        "beach": "private-lagoon",
+        "official": "https://www.elgouna.com/hotels/cooks-club"
       }
     },
     {
