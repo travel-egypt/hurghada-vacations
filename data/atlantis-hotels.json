@@ -1349,83 +1349,282 @@
       "features": [
         "family",
         "golf",
-        "accessible"
+        "accessible",
+        "beachaccess",
+        "pool",
+        "suites"
       ],
       "rooms": 0,
       "airport": 0,
       "source": "https://www.elgouna.com/hotels/ancient-sands",
       "details": {
         "official": "https://www.elgouna.com/hotels/ancient-sands",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-29",
         "sources": [
-          "https://www.booking.com/hotel/eg/ancient-sands-resort.html"
+          "https://www.booking.com/hotel/eg/ancient-sands-resort.html",
+          "https://www.elgouna.com/hotels/ancient-sands/rooms",
+          "https://www.elgouna.com/hotels/ancient-sands/facilities",
+          "https://www.elgouna.com/hotels/ancient-sands/dining",
+          "https://www.elgouna.com/things-to-do/golf/ancient-sands-golf-club"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe and Ancient Sands Suite",
-            "detail": "Deluxe lists king or twin beds; the signature suite lists a king. The property describes suites with kitchens and balconies or terraces."
-          },
-          {
-            "name": "Apartments, townhouses and villas",
-            "detail": "One- to three-bedroom apartments are listed, as well as a two-bedroom townhouse and two- or three-bedroom golf-and-lagoon-view villas."
+            "name": "Rooms and residences",
+            "detail": "Five-star resort with Deluxe rooms (33 m²), suites (56 m²) and apartments (77–152 m²). Larger townhouses and two- or three-bedroom villas are also listed. Some Deluxe rooms are adapted for mobility needs; confirm exact size, occupancy, child ages and extra bedding when requesting a quote. Official pages give different totals for accommodation units."
           }
         ],
         "facilities": [
           {
-            "name": "Golf, pools and wellness",
-            "detail": "The listing describes an 18-hole golf course, outdoor pools with infinity edges, a gym and spa services."
+            "name": "Golf, pools and beach",
+            "detail": "Five outdoor pools, including two infinity pools and three heated in winter. The current golf club advertises an 18-hole course; confirm tee times and fees. The 7 Ciel spa is paid; World Gym access is advertised as complimentary. The shared Marina Beach Club is off-site, with complimentary beach access and an hourly shuttle advertised."
           }
         ],
         "dining": [
           {
-            "name": "Dunes and Piazza",
-            "detail": "Dunes is listed for breakfast. Piazza is listed for international dinner."
+            "name": "Dining and meal plans",
+            "detail": "Breakfast rates and selected all-inclusive packages are advertised. The latter usually cover meals at Dunes plus selected Piazza dishes and beverages; confirm the exact plan, alcohol, restaurant access and extras. Crumbs café and Marina Beach Bar are other dining venues."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and transfer",
-            "detail": "Check-in 15:00–23:30 and checkout 02:00–12:00. Request an airport transfer at least 24 hours before arrival."
-          },
-          {
-            "name": "Families and pets",
-            "detail": "Children are welcome; the listing says cots and extra beds are unavailable and pets are not allowed."
+            "name": "Family stay",
+            "detail": "The elevated resort welcomes families; certain residences have kitchens and private plunge pools. The beach is not directly at the hotel. Ask Atlantis to confirm available accommodation, mobility requirements, transfer, meal inclusions and price for your dates."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "ديلوكس وجناح أنشنت ساندز",
-                "detail": "ديلوكس بسرير كينج أو سريرين منفصلين، والجناح المميز بسرير كينج. الفندق يذكر أجنحة بمطابخ وبلكونات أو تراسات."
-              },
-              {
-                "name": "شقق وتاون هاوس وفيلات",
-                "detail": "شقق من غرفة نوم لحد ٣ غرف، وتاون هاوس بغرفتين وفيلات بغرفتين أو تلاتة بإطلالة على ملعب الجولف واللاجون."
+                "name": "الغرف والإقامات",
+                "detail": "منتجع خمس نجوم يضم ديلوكس (33 م²)، أجنحة (56 م²)، وشققًا (77–152 م²)، بالإضافة إلى تاون هاوس وفيلات بغرفتين أو ثلاث. بعض الديلوكس مجهزة لذوي احتياجات الحركة؛ أكد المساحة والسعة وأعمار الأطفال والأسرّة الإضافية عند طلب العرض. الصفحات الرسمية تختلف في إجمالي عدد الوحدات."
               }
             ],
             "facilities": [
               {
-                "name": "الجولف والمسابح والاسترخاء",
-                "detail": "ملعب جولف ١٨ حفرة ومسابح خارجية منها إنفينيتي، وجيم وخدمات سبا."
+                "name": "الجولف والمسابح والشاطئ",
+                "detail": "خمسة مسابح خارجية، منها اثنان إنفينيتي وثلاثة مدفأة شتاءً. نادي الجولف الحالي يعلن ملعب 18 حفرة؛ أكد المواعيد والرسوم. سبا 7 Ciel بمقابل، ودخول World Gym معلن مجانًا. نادي شاطئ المارينا المشترك خارج الفندق ويعلن دخولًا مجانيًا وانتقالًا كل ساعة."
               }
             ],
             "dining": [
               {
-                "name": "ديونز وبياتزا",
-                "detail": "ديونز مذكور للفطار، وبياتزا مذكور للعشا بأطباق عالمية."
+                "name": "المطاعم ونظام الوجبات",
+                "detail": "تتوفر أسعار مع الإفطار وباقات شاملة محددة. الباقات الشاملة تضم عادةً وجبات Dunes وأصنافًا مختارة من Piazza ومشروبات؛ أكد النظام والكحول والمطاعم والتكاليف الإضافية. كذلك Crumbs وMarina Beach Bar."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والانتقال",
-                "detail": "الدخول من ٣ عصرًا لحد ١١:٣٠ مساءً، والمغادرة من ٢ صباحًا لحد الظهر. اطلب انتقال المطار قبل الوصول بـ٢٤ ساعة على الأقل."
-              },
+                "name": "إقامة عائلية",
+                "detail": "المنتجع على مرتفع ويرحب بالعائلات؛ بعض الوحدات مزودة بمطابخ ومسابح غطس خاصة. الشاطئ ليس أمام الفندق مباشرة. أكد مع أتلانتس الوحدة ومتطلبات الحركة والانتقال والوجبات والسعر لتواريخك."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "العائلات والحيوانات الأليفة",
-                "detail": "الأطفال مرحب بيهم، لكن حسب الإدراج مفيش أسرّة أطفال أو أسرّة إضافية والحيوانات الأليفة غير مسموح بيها."
+                "name": "Zimmer und Residenzen",
+                "detail": "Fünf-Sterne-Resort mit Deluxe-Zimmern (33 m²), Suiten (56 m²) und Apartments (77–152 m²), außerdem größere Reihenhäuser und Villen mit zwei oder drei Schlafzimmern. Einige Deluxe-Zimmer sind barrierearm; Größe, Belegung, Kindesalter und Zustellbetten vor Angebot bestätigen. Offizielle Seiten nennen unterschiedliche Gesamtzahlen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Golf, Pools und Strand",
+                "detail": "Fünf Außenpools, davon zwei Infinitypools und drei im Winter beheizt. Der aktuelle Golfclub nennt einen 18-Loch-Platz; Startzeiten und Gebühren klären. 7 Ciel Spa kostet extra, World Gym ist laut Angebot kostenlos. Gemeinsamer Marina Beach Club außerhalb des Hotels, kostenloser Strandzugang und stündlicher Shuttle laut Angebot."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants und Verpflegung",
+                "detail": "Frühstückstarife und ausgewählte All-inclusive-Pakete verfügbar. Letztere umfassen gewöhnlich Mahlzeiten im Dunes sowie ausgewählte Piazza-Gerichte und Getränke. Genaue Leistungen, Alkohol, Restaurants und Extras prüfen. Weitere Lokale: Crumbs und Marina Beach Bar."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Familienaufenthalt",
+                "detail": "Das höher gelegene Resort heißt Familien willkommen; einige Residenzen verfügen über Küchen und private kleine Pools. Kein direkter Hotelstrand. Unterkunft, Barrierefreiheit, Transfer, Verpflegung und Preis für Ihre Daten mit Atlantis klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et résidences",
+                "detail": "Complexe cinq étoiles : chambres Deluxe (33 m²), suites (56 m²), appartements (77–152 m²), grandes maisons et villas de deux ou trois chambres. Certaines Deluxe sont adaptées à la mobilité réduite. Confirmer surface, capacité, âge des enfants et lits d’appoint. Les pages officielles indiquent des totaux différents."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Golf, piscines et plage",
+                "detail": "Cinq piscines extérieures, dont deux à débordement et trois chauffées en hiver. Le club de golf annonce actuellement 18 trous ; confirmer horaires et tarifs. Spa 7 Ciel payant, accès World Gym annoncé gratuit. Marina Beach Club partagé hors du complexe, accès plage gratuit et navette horaire annoncés."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants et pension",
+                "detail": "Tarifs avec petit-déjeuner et certaines formules tout compris. Ces dernières incluent habituellement les repas au Dunes et une sélection de plats au Piazza et de boissons. Vérifier alcool, restaurants, prestations et suppléments. Autres adresses : Crumbs et Marina Beach Bar."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Séjour familial",
+                "detail": "Complexe en hauteur accueillant les familles ; certaines résidences ont une cuisine et un petit bassin privé. Plage hors site. Confirmer logement, accessibilité, transfert, pension et prix pour vos dates auprès d’Atlantis."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y residencias",
+                "detail": "Resort de cinco estrellas con habitaciones Deluxe (33 m²), suites (56 m²) y apartamentos (77–152 m²), además de casas adosadas y villas de dos o tres dormitorios. Algunas Deluxe están adaptadas; confirmar tamaño, ocupación, edades y camas extra. Las páginas oficiales dan distintos totales de unidades."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Golf, piscinas y playa",
+                "detail": "Cinco piscinas exteriores, dos infinitas y tres climatizadas en invierno. El club de golf anuncia 18 hoyos; confirmar horarios y tarifas. Spa 7 Ciel de pago y acceso a World Gym anunciado gratuito. Marina Beach Club compartido fuera del complejo; acceso a la playa gratuito y traslado cada hora anunciado."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes y régimen",
+                "detail": "Tarifas con desayuno y ciertos paquetes todo incluido, que normalmente incluyen comidas en Dunes y platos seleccionados de Piazza y bebidas. Confirmar alcohol, restaurantes, prestaciones y extras. También Crumbs y Marina Beach Bar."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Estancia familiar",
+                "detail": "Complejo elevado que acoge familias; algunas residencias tienen cocina y piscina pequeña privada. Playa fuera del hotel. Confirmar alojamiento, accesibilidad, traslado, comidas y precio para las fechas con Atlantis."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e residenze",
+                "detail": "Resort cinque stelle con camere Deluxe (33 m²), suite (56 m²) e appartamenti (77–152 m²), oltre a case a schiera e ville con due o tre camere. Alcune Deluxe sono accessibili; confermare superficie, occupazione, età e letti aggiuntivi. Le pagine ufficiali riportano totali diversi delle unità."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Golf, piscine e spiaggia",
+                "detail": "Cinque piscine esterne, due a sfioro e tre riscaldate in inverno. Il golf club indica attualmente 18 buche; confermare orari e prezzi. Spa 7 Ciel a pagamento, accesso al World Gym dichiarato gratuito. Marina Beach Club condiviso esterno, accesso spiaggia gratuito e navetta oraria indicati."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti e trattamento",
+                "detail": "Tariffe con colazione e pacchetti all-inclusive selezionati. In genere includono pasti al Dunes, piatti selezionati al Piazza e bevande. Verificare alcolici, ristoranti, inclusioni ed extra. Altri locali: Crumbs e Marina Beach Bar."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Soggiorno in famiglia",
+                "detail": "Resort in posizione elevata adatto alle famiglie; alcune residenze hanno cucina e piccola piscina privata. Spiaggia esterna. Confermare alloggio, accessibilità, trasferimento, pasti e prezzo per le date con Atlantis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i rezydencje",
+                "detail": "Pięciogwiazdkowy resort z pokojami Deluxe (33 m²), apartamentami typu suite (56 m²) i mieszkaniami (77–152 m²), także domami szeregowymi oraz willami z dwiema lub trzema sypialniami. Niektóre Deluxe przystosowane do ograniczonej mobilności; potwierdzić powierzchnię, obłożenie, wiek dzieci i dostawki. Oficjalne strony różnie podają liczbę jednostek."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Golf, baseny i plaża",
+                "detail": "Pięć basenów zewnętrznych, dwa infinity i trzy ogrzewane zimą. Aktualny klub golfowy podaje 18 dołków; sprawdzić godziny i opłaty. Spa 7 Ciel płatne, World Gym według oferty bezpłatne. Wspólny Marina Beach Club poza hotelem; deklarowane bezpłatne wejście na plażę i transfer co godzinę."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i wyżywienie",
+                "detail": "Taryfy ze śniadaniem i wybrane pakiety all inclusive, zwykle posiłki w Dunes oraz wybrane dania w Piazza i napoje. Potwierdzić alkohol, restauracje, zakres i dopłaty. Inne lokale: Crumbs i Marina Beach Bar."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pobyt rodzinny",
+                "detail": "Resort na wzniesieniu przyjmuje rodziny; niektóre rezydencje mają kuchnię i prywatny mały basen. Plaża poza hotelem. Potwierdź zakwaterowanie, dostępność, transfer, posiłki i cenę na dany termin z Atlantis."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a rezidence",
+                "detail": "Pětihvězdičkový resort s pokoji Deluxe (33 m²), apartmá (56 m²) a apartmány (77–152 m²), také řadovými domy a vilami se dvěma či třemi ložnicemi. Některé Deluxe jsou přístupné při omezené mobilitě; potvrďte rozlohu, obsazení, věk dětí a přistýlky. Oficiální stránky uvádějí různé celkové počty."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Golf, bazény a pláž",
+                "detail": "Pět venkovních bazénů, dva s nekonečným okrajem a tři v zimě vyhřívané. Aktuální golfový klub uvádí 18 jamek; potvrďte časy a poplatky. Spa 7 Ciel za poplatek, World Gym dle nabídky zdarma. Sdílený Marina Beach Club mimo resort; uveden bezplatný vstup a hodinová kyvadlová doprava."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace a stravování",
+                "detail": "Tarify se snídaní a vybrané all-inclusive balíčky, obvykle jídla v Dunes a vybrané pokrmy Piazza a nápoje. Potvrďte alkohol, restaurace, rozsah a příplatky. Další podniky: Crumbs a Marina Beach Bar."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rodinný pobyt",
+                "detail": "Resort na vyvýšeném místě vítá rodiny; některé rezidence mají kuchyň a vlastní malý bazén. Pláž mimo hotel. Ubytování, přístupnost, přepravu, stravování a cenu pro vaše termíny potvrďte u Atlantis."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и резиденции",
+                "detail": "Пятизвёздочный курорт: Deluxe (33 м²), люксы (56 м²), апартаменты (77–152 м²), таунхаусы и виллы с двумя или тремя спальнями. Некоторые Deluxe адаптированы для маломобильных гостей; уточняйте площадь, размещение, возраст детей и дополнительные кровати. Официальные страницы указывают разные общие числа объектов."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Гольф, бассейны и пляж",
+                "detail": "Пять открытых бассейнов: два инфинити и три с зимним подогревом. Действующий гольф-клуб указывает 18 лунок; уточняйте время и оплату. Спа 7 Ciel платный, World Gym заявлен бесплатным. Общий Marina Beach Club вне отеля; заявлены бесплатный доступ на пляж и шаттл каждый час."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и питание",
+                "detail": "Тарифы с завтраком и отдельные пакеты «всё включено»: обычно питание в Dunes и выбранные блюда Piazza и напитки. Уточняйте алкоголь, рестораны, состав услуг и доплаты. Также Crumbs и Marina Beach Bar."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Семейный отдых",
+                "detail": "Курорт на возвышенности принимает семьи; некоторые резиденции с кухней и небольшим частным бассейном. Пляж за пределами отеля. Подтвердите жильё, доступность, трансфер, питание и цену на нужные даты через Atlantis."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve rezidanslar",
+                "detail": "Beş yıldızlı tesis: Deluxe odalar (33 m²), süitler (56 m²) ve daireler (77–152 m²); ayrıca sıra evler ile iki veya üç yatak odalı villalar. Bazı Deluxe odalar hareket kısıtlılığına uygun; alanı, kapasiteyi, çocuk yaşını ve ek yatakları doğrulayın. Resmî sayfalarda toplam konaklama birimi sayıları farklıdır."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Golf, havuz ve plaj",
+                "detail": "Beş açık havuz; ikisi sonsuzluk havuzu, üçü kışın ısıtılır. Güncel golf kulübü 18 delikli sahayı belirtir; saat ve ücreti doğrulayın. 7 Ciel Spa ücretli, World Gym erişimi ücretsiz olarak ilan edilir. Ortak Marina Beach Club tesis dışındadır; ücretsiz plaj erişimi ve saatlik servis ilan edilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar ve yemek planı",
+                "detail": "Kahvaltılı tarifeler ve seçili her şey dahil paketler; genellikle Dunes öğünleri, seçili Piazza yemekleri ve içecekler. Alkol, restoran, kapsam ve ek ücretleri doğrulayın. Diğer mekânlar: Crumbs ve Marina Beach Bar."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Aile konaklaması",
+                "detail": "Yüksek konumdaki tesis aileleri kabul eder; bazı rezidanslarda mutfak ve özel küçük havuz bulunur. Plaj otel dışındadır. Tarihleriniz için konaklama, erişilebilirlik, transfer, yemek ve fiyatı Atlantis ile doğrulayın."
               }
             ]
           }
