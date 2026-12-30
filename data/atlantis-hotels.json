@@ -28354,18 +28354,22 @@
         "beach",
         "kitesurf",
         "pool",
-        "spa"
+        "spa",
+        "suites",
+        "accessible"
       ],
       "rooms": 420,
-      "airport": 35,
+      "airport": 30,
       "source": "https://all.accor.com/hotel/B4L7/index.en.shtml",
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-30",
         "official": "https://all.accor.com/hotel/B4L7/index.en.shtml",
         "sources": [
           "https://www.elgouna.com/hotels/movenpick-resort-and-spa-el-gouna/facilities",
           "https://movenpick.accor.com/en/hotels/el-gouna/B4L7.html",
-          "https://www.booking.com/hotel/eg/moevenpick-resort-spa-el-gouna.html"
+          "https://www.booking.com/hotel/eg/moevenpick-resort-spa-el-gouna.html",
+          "https://www.elgouna.com/hotels/movenpick-resort-and-spa-el-gouna",
+          "https://www.elgouna.com/hotels/movenpick-resort-and-spa-el-gouna/rooms"
         ],
         "beach": "private",
         "policy": "family",
@@ -28386,60 +28390,260 @@
       "profile": {
         "rooms": [
           {
-            "name": "Classic and Deluxe",
-            "detail": "Classic king and twin rooms and Deluxe lagoon- and sea-view rooms are listed."
-          },
-          {
-            "name": "Family room and suites",
-            "detail": "The Family Lagoon View lists one king and one single; sea-view Deluxe, Family and Presidential suites are also listed."
+            "name": "Rooms and suites",
+            "detail": "The resort has 420 rooms and suites. Classic Garden and Deluxe Lagoon rooms measure 40 m²; the split-level Family Lagoon room measures 50 m² and accommodates two adults and two children. Deluxe Suites measure 72 m². Confirm child ages, beds and occupancy for the exact category; connecting rooms can be requested."
           }
         ],
         "facilities": [
           {
-            "name": "Pools and accessible units",
-            "detail": "Two outdoor pools include a children’s pool. Wheelchair access is listed for some units; confirm room layout directly."
+            "name": "Beach, pools and activities",
+            "detail": "Private sea and lagoon waterfront extends about 1.5 km. There are three main pools, partly heated in winter, and two children’s pools. Kids’ club is listed for ages 6–12. Diving, kitesurfing and spa are available, often at extra cost with separate providers; confirm gym fees and seasonal operation."
           }
         ],
         "dining": [
           {
-            "name": "Palavrion and Um Kulthum Nights",
-            "detail": "Palavrion is listed for international breakfast and dinner; Um Kulthum Nights is listed for local dinner."
+            "name": "Dining and meal plans",
+            "detail": "Palavrion offers buffet meals, El Sayadin seafood and Middle Eastern dishes, and Gallery Italian cuisine. Oasis and Lagoon have poolside dining. The official destination FAQ lists breakfast or half board by season, not a standard all-inclusive plan. Confirm the exact rate, drinks and extras; do not assume all-inclusive or alcohol is included."
           }
         ],
         "tips": [
           {
-            "name": "Hours, children and pets",
-            "detail": "Check-in from 14:00; checkout by noon. Children are welcome, but ages 12 and up are counted as adults by the listing. No pets."
+            "name": "Families and arrival",
+            "detail": "Five-star, family-friendly property; Accor lists 15 adapted rooms and 42 connecting rooms. Confirm accessibility and child rate before booking. The destination website places the airport about 30 km away; road distance may vary. Accor lists check-in 15:00 and checkout 12:00, no pets. Ask Atlantis to confirm the current rate and availability."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "كلاسيك وديلوكس",
-                "detail": "غرف كلاسيك كينج وتوين وديلوكس بإطلالة على اللاجون أو البحر."
-              },
-              {
-                "name": "غرفة عائلية وأجنحة",
-                "detail": "الغرفة العائلية بإطلالة لاجون بسرير كينج وسرير مفرد. فيه أجنحة ديلوكس وعائلية ورئاسية بإطلالة بحر."
+                "name": "الغرف والأجنحة",
+                "detail": "يضم المنتجع 420 غرفة وجناحًا. الكلاسيك بإطلالة حديقة والديلوكس بإطلالة لاجون 40 م²، والغرفة العائلية ذات الطابقين 50 م² لاثنين بالغين وطفلين. جناح ديلوكس 72 م². أكد أعمار الأطفال والأسرة والسعة حسب الفئة؛ يمكن طلب غرف متصلة."
               }
             ],
             "facilities": [
               {
-                "name": "المسابح والغرف المهيأة",
-                "detail": "مسبحان خارجيان، منهم مسبح للأطفال. بعض الوحدات مذكورة كمهيأة للكراسي المتحركة؛ اتأكد من ترتيب الغرفة مباشرة."
+                "name": "الشاطئ والمسابح والأنشطة",
+                "detail": "شواطئ خاصة على البحر واللاجون بطول نحو 1.5 كم، ثلاثة مسابح رئيسية تُدفأ جزئيًا شتاءً ومسبحان للأطفال. نادي الأطفال للفئة 6–12 عامًا. الغوص والكايت سيرف والسبا متاحة وقد تُحسب برسوم إضافية لدى جهات مستقلة؛ أكد تكاليف الجيم والتشغيل الموسمي."
               }
             ],
             "dining": [
               {
-                "name": "بالافريون وليالي أم كلثوم",
-                "detail": "بالافريون للفطار والعشا العالمي، وليالي أم كلثوم للعشا المحلي."
+                "name": "المطاعم وأنظمة الإقامة",
+                "detail": "بالافريون للبوفيه، والصيادين للمأكولات البحرية والشرق أوسطية، وجاليري للأطباق الإيطالية، وأواسيس ولاجون بجوار المسابح. تذكر الأسئلة الشائعة الرسمية للجونة الإفطار أو نصف الإقامة حسب الموسم، وليس نظامًا شاملًا اعتياديًا. أكد النظام المحدد والمشروبات والإضافات؛ لا تفترض شمول الكحول أو الإقامة الشاملة."
               }
             ],
             "tips": [
               {
-                "name": "المواعيد والأطفال والحيوانات الأليفة",
-                "detail": "الدخول من ٢ ظهرًا والمغادرة لحد الظهر. الأطفال مرحب بيهم والإدراج بيحسب سن ١٢ أو أكبر كبالغ. الحيوانات الأليفة غير مسموح بيها."
+                "name": "العائلات والوصول",
+                "detail": "منتجع 5 نجوم مناسب للعائلات، وتذكر أكور 15 غرفة مهيأة و42 غرفة متصلة. أكد احتياجات الوصول وسعر الطفل قبل الحجز. يذكر موقع الجونة نحو 30 كم للمطار وقد تختلف المسافة الفعلية بالطريق. تسجيل الوصول 15:00 والمغادرة 12:00 وفق أكور، دون حيوانات أليفة. اطلب من أتلانتس تأكيد السعر والتوافر."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "420 Zimmer und Suiten; Classic Garten- und Deluxe Lagunenblick 40 m², Maisonette-Familienzimmer 50 m² für zwei Erwachsene und zwei Kinder, Deluxe-Suite 72 m². Kinderalter, Betten und Belegung je Kategorie bestätigen. Zimmer mit Verbindungstür auf Anfrage."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pools und Aktivitäten",
+                "detail": "Rund 1,5 km privater Meer- und Lagunenstrand, drei Hauptpools, im Winter teilweise beheizt, und zwei Kinderpools. Kinderclub laut Accor 6–12 Jahre. Tauchen, Kitesurfen und Spa können separat kosten; Fitnessgebühren und saisonalen Betrieb bestätigen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Gastronomie und Verpflegung",
+                "detail": "Palavrion bietet Buffet, El Sayadin Meeresfrüchte und orientalische Küche, Gallery italienische Gerichte, Oasis und Lagoon Gastronomie am Pool. Das offizielle Destinationsportal nennt saisonal Frühstück oder Halbpension, nicht regulär All-inclusive. Tarif, Getränke und Extras bestätigen; Alkohol nicht automatisch inklusive."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Familien und Anreise",
+                "detail": "Fünf Sterne; familienfreundlich. Accor nennt 15 angepasste Zimmer und 42 Verbindungszimmer. Barrierefreiheit und Kinderpreise bestätigen. Laut El Gouna rund 30 km zum Flughafen; Fahrstrecke kann abweichen. Check-in 15 Uhr, Check-out 12 Uhr, keine Haustiere. Atlantis für Preis und Verfügbarkeit anfragen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "420 chambres et suites. Classic jardin et Deluxe lagon : 40 m² ; chambre familiale en duplex 50 m² pour deux adultes et deux enfants ; suite Deluxe 72 m². Vérifier âge des enfants, lits et capacité de la catégorie ; chambres communicantes sur demande."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscines et loisirs",
+                "detail": "Environ 1,5 km de plages privées côté mer et lagon ; trois piscines principales partiellement chauffées en hiver et deux pour enfants. Club enfants 6–12 ans selon Accor. Plongée, kitesurf et spa peuvent être payants ; confirmer frais de fitness et ouverture saisonnière."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants et formules",
+                "detail": "Buffet au Palavrion, fruits de mer et cuisine orientale à El Sayadin, cuisine italienne au Gallery, restauration au bord des piscines Oasis et Lagoon. Le portail officiel d’El Gouna indique petit-déjeuner ou demi-pension selon la saison, pas de tout compris standard. Confirmer formule, boissons et suppléments."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Familles et arrivée",
+                "detail": "Hôtel cinq étoiles familial ; Accor indique 15 chambres adaptées et 42 communicantes. Confirmer accessibilité et tarif enfants. Aéroport à environ 30 km selon El Gouna, trajet routier variable. Arrivée 15 h, départ midi, animaux non admis. Demander à Atlantis prix et disponibilité."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "420 camere e suite. Classic giardino e Deluxe laguna 40 m²; camera familiare su due livelli 50 m² per due adulti e due bambini; Deluxe Suite 72 m². Verificare età, letti e capienza della categoria; camere comunicanti su richiesta."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscine e attività",
+                "detail": "Circa 1,5 km di spiagge private sul mare e laguna; tre piscine principali parzialmente riscaldate in inverno e due per bambini. Miniclub 6–12 anni secondo Accor. Immersioni, kitesurf e spa possono essere a pagamento; confermare costi palestra e apertura stagionale."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti e pasti",
+                "detail": "Buffet Palavrion, pesce e cucina orientale El Sayadin, cucina italiana Gallery, ristorazione a bordo piscina Oasis e Lagoon. Il portale ufficiale indica colazione o mezza pensione secondo stagione, non all-inclusive standard. Confermare trattamento, bevande e supplementi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Famiglie e arrivo",
+                "detail": "Cinque stelle, adatto alle famiglie; Accor indica 15 camere accessibili e 42 comunicanti. Confermare accessibilità e tariffe bambini. Aeroporto circa 30 km secondo El Gouna, percorso variabile. Check-in 15:00, check-out 12:00, niente animali. Chiedere ad Atlantis prezzo e disponibilità."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "420 habitaciones y suites. Classic jardín y Deluxe laguna 40 m²; habitación familiar dúplex 50 m² para dos adultos y dos niños; suite Deluxe 72 m². Confirmar edades, camas y ocupación según categoría; habitaciones comunicadas a petición."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscinas y actividades",
+                "detail": "Cerca de 1,5 km de playas privadas de mar y laguna, tres piscinas principales parcialmente climatizadas en invierno y dos infantiles. Club infantil 6–12 años según Accor. Buceo, kitesurf y spa pueden tener coste adicional; confirmar gimnasio y temporada."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración y comidas",
+                "detail": "Bufé Palavrion, mariscos y cocina oriental El Sayadin, italiana Gallery, restauración junto a piscinas Oasis y Lagoon. El destino oficial anuncia desayuno o media pensión según temporada, no todo incluido estándar. Confirmar régimen, bebidas y extras."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Familias y llegada",
+                "detail": "Cinco estrellas, familiar; Accor indica 15 habitaciones adaptadas y 42 comunicadas. Confirmar accesibilidad y tarifa infantil. Aeropuerto a unos 30 km según El Gouna, distancia por carretera variable. Entrada 15:00, salida 12:00, sin mascotas. Consultar precio y disponibilidad con Atlantis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "420 pokoi i apartamentów. Classic ogród i Deluxe laguna 40 m²; dwupoziomowy rodzinny 50 m² dla dwojga dorosłych i dwojga dzieci; Deluxe Suite 72 m². Potwierdzić wiek dzieci, łóżka i obłożenie kategorii; pokoje łączone na życzenie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, baseny i atrakcje",
+                "detail": "Około 1,5 km prywatnych plaż nad morzem i lagunami; trzy główne baseny częściowo ogrzewane zimą oraz dwa dziecięce. Klub dziecięcy 6–12 lat wg Accor. Nurkowanie, kitesurfing i spa mogą być płatne; sprawdzić siłownię i dostępność sezonową."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i wyżywienie",
+                "detail": "Bufet Palavrion, owoce morza i kuchnia orientalna El Sayadin, włoska Gallery, lokale przy basenach Oasis i Lagoon. Oficjalny portal El Gouny podaje śniadanie lub niepełne wyżywienie zależnie od sezonu, nie standardowe all inclusive. Potwierdzić taryfę, napoje i dopłaty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rodziny i przyjazd",
+                "detail": "Pięć gwiazdek, przyjazny rodzinom; Accor podaje 15 pokoi przystosowanych i 42 łączone. Potwierdzić dostępność i ceny dzieci. Lotnisko ok. 30 km wg El Gouny, trasa może się różnić. Meldunek 15:00, wymeldowanie 12:00, bez zwierząt. Atlantis potwierdzi cenę i dostępność."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "420 pokojů a apartmá. Classic zahrada a Deluxe laguna 40 m², mezonetový rodinný pokoj 50 m² pro dva dospělé a dvě děti, Deluxe Suite 72 m². Ověřte věk dětí, lůžka a obsazení dle kategorie; propojené pokoje na vyžádání."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazény a aktivity",
+                "detail": "Přibližně 1,5 km privátních pláží u moře a laguny; tři hlavní bazény částečně vyhřívané v zimě a dva dětské. Dětský klub 6–12 let dle Accor. Potápění, kitesurfing a spa mohou být placené; potvrďte poplatky a sezónní provoz."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace a stravování",
+                "detail": "Bufet Palavrion, mořské plody a orientální kuchyně El Sayadin, italská Gallery, občerstvení u bazénů Oasis a Lagoon. Oficiální portál uvádí snídani nebo polopenzi podle sezóny, nikoli běžné all inclusive. Ověřte tarif, nápoje a příplatky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rodiny a příjezd",
+                "detail": "Pět hvězd, pro rodiny; Accor uvádí 15 bezbariérových a 42 propojených pokojů. Potvrďte dostupnost a sazbu pro děti. Letiště dle El Gouny asi 30 km, jízdní vzdálenost se liší. Příjezd 15:00, odjezd 12:00, bez zvířat. Zeptejte se Atlantis na cenu a dostupnost."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "420 номеров и люксов. Classic с видом на сад и Deluxe на лагуну — 40 м²; двухуровневый семейный номер 50 м² для двух взрослых и двух детей; Deluxe Suite 72 м². Уточняйте возраст детей, кровати и вместимость категории; смежные номера по запросу."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейны и отдых",
+                "detail": "Около 1,5 км частных пляжей у моря и лагун; три основных бассейна, частично подогреваемые зимой, и два детских. Клуб 6–12 лет по Accor. Дайвинг, кайтсёрфинг и спа могут оплачиваться отдельно; уточните плату за фитнес и сезонную работу."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и питание",
+                "detail": "Шведский стол Palavrion, морепродукты и восточная кухня El Sayadin, итальянская Gallery, кафе у бассейнов Oasis и Lagoon. Официальный портал указывает завтрак или полупансион в зависимости от сезона, не стандартное «всё включено». Уточняйте тариф, напитки и доплаты."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Семьи и прибытие",
+                "detail": "Пять звёзд, семейный отель; Accor указывает 15 адаптированных и 42 смежных номера. Уточнить доступность и детский тариф. По El Gouna аэропорт около 30 км, расстояние по дороге может отличаться. Заезд 15:00, выезд 12:00, без животных. Запросите у Atlantis цену и наличие."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "420 oda ve süit. Classic bahçe ve Deluxe lagün odaları 40 m², iki katlı aile odası 50 m² (iki yetişkin ve iki çocuk), Deluxe Suite 72 m². Çocuk yaşını, yatakları ve kategori kapasitesini teyit edin; bağlantılı odalar talep edilebilir."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuzlar ve aktiviteler",
+                "detail": "Deniz ve lagünde yaklaşık 1,5 km özel plaj; kışın kısmen ısıtılan üç ana havuz ve iki çocuk havuzu. Accor çocuk kulübü 6–12 yaş belirtir. Dalış, kitesurf ve spa ek ücretli olabilir; spor salonu ücretini ve sezonluk hizmeti teyit edin."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar ve yemek planları",
+                "detail": "Palavrion büfe, El Sayadin deniz ürünleri ve Doğu mutfağı, Gallery İtalyan yemekleri, Oasis ve Lagoon havuz başı restoranları. Resmi destinasyon sitesi sezona göre kahvaltı veya yarım pansiyon sunulduğunu, standart her şey dahil olmadığını belirtir. Tarifeyi, içecekleri ve ek ücretleri teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Aileler ve varış",
+                "detail": "Beş yıldızlı aile oteli; Accor 15 erişilebilir ve 42 bağlantılı oda listeler. Erişilebilirliği ve çocuk ücretini teyit edin. El Gouna’ya göre havalimanı yaklaşık 30 km; yol mesafesi değişebilir. Giriş 15:00, çıkış 12:00, evcil hayvan kabul edilmez. Fiyat ve müsaitlik için Atlantis’e danışın."
               }
             ]
           }
