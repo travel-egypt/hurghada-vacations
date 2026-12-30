@@ -38846,10 +38846,12 @@
         "golf",
         "kidsclub",
         "pool",
-        "spa"
+        "spa",
+        "suites",
+        "accessible"
       ],
-      "rooms": 0,
-      "airport": 0,
+      "rooms": 339,
+      "airport": 41,
       "source": "https://www.marriott.com/en-us/hotels/hrgsi-sheraton-miramar-resort-el-gouna/overview/",
       "photos": [
         {
@@ -38864,11 +38866,18 @@
         }
       ],
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-29",
         "official": "https://www.marriott.com/en-us/hotels/hrgsi-sheraton-miramar-resort-el-gouna/overview/",
         "sources": [
           "https://www.elgouna.com/hotels/sheraton-miramar-resort-el-gouna",
-          "https://www.booking.com/hotel/eg/sheraton-miramar-resort-el-gouna.html"
+          "https://www.booking.com/hotel/eg/sheraton-miramar-resort-el-gouna.html",
+          "https://www.elgouna.com/hotels/sheraton-miramar-resort-el-gouna/rooms",
+          "https://www.elgouna.com/hotels/sheraton-miramar-resort-el-gouna/facilities",
+          "https://www.elgouna.com/hotels/sheraton-miramar-resort-el-gouna/dining",
+          "https://www.marriott.com/en-us/hotels/hrgsi-sheraton-miramar-resort-el-gouna/rooms/",
+          "https://www.marriott.com/en-us/hotels/hrgsi-sheraton-miramar-resort-el-gouna/experiences/",
+          "https://www.marriott.com/en-us/hotels/hrgsi-sheraton-miramar-resort-el-gouna/dining/",
+          "https://www.marriott.com/offers/seafood-night-OFF-96820/hrgsi-sheraton-miramar-resort-el-gouna"
         ],
         "beach": "sandy-private",
         "policy": "family"
@@ -38876,60 +38885,260 @@
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe and Superior rooms",
-            "detail": "Deluxe beachfront king and twin categories are listed, along with Superior king and twin categories and partial-sea-view options."
-          },
-          {
-            "name": "One- and three-bedroom suites",
-            "detail": "Listings include one-bedroom Junior and Executive suites, a Superior King Suite overlooking the lagoon, and a three-bedroom beachfront Presidential Suite."
+            "name": "Rooms and suites",
+            "detail": "The five-star resort has 339 rooms and suites. Lagoon-view Superior and beachfront Deluxe rooms are 35–38 m²; Partial Sea View rooms are 38–42 m². These categories are listed for up to three guests. Junior Suites are 48–52 m² and Executive Suites 58–60 m², listed for up to three adults and one child. The 250 m² three-bedroom Presidential/Palace Suite has a private pool; occupancy limits differ between official booking sources. Confirm beds, child ages and exact capacity."
           }
         ],
         "facilities": [
           {
-            "name": "Pools and access",
-            "detail": "Three outdoor pools are listed, including a children’s pool. Wheelchair access is listed; confirm individual room accessibility directly."
+            "name": "Beaches, pools and activities",
+            "detail": "The property occupies nine connected islands with private sand beach areas on lagoon and sea shores. Marriott currently lists main, exercise and kids’ pools; the destination website lists additional pools and seasonal heating. Marriott reports ongoing refurbishment and an operating sports pool and beach access: confirm which facilities are open for your dates. Kids’ club is for ages 5–12; younger children need parental supervision. Fitness is advertised as complimentary; spa treatments, diving and golf may cost extra."
           }
         ],
         "dining": [
           {
-            "name": "Three dining venues",
-            "detail": "Miramar serves international meals, La Piscina lists Italian dinner, and the beach bar lists lunch and snacks."
+            "name": "Dining and meal plans",
+            "detail": "Miramar offers buffet meals, Orient 1001 serves Middle Eastern dishes, and La Piscina specialises in Italian cuisine. The beach, pool and boat bars serve drinks and snacks. Breakfast, half-board and selected all-inclusive packages are advertised; confirm the exact meal plan, restaurant reservations, drinks (including alcohol) and paid extras. Do not assume every outlet or beverage is included."
           }
         ],
         "tips": [
           {
-            "name": "Hours, children and pets",
-            "detail": "Check-in from 15:00 and checkout by noon. Children are welcome; cots and extra beds depend on category and availability. Pets are not allowed."
+            "name": "Families, accessibility and arrival",
+            "detail": "Children are welcome; the stated minimum check-in age of 16 refers to the person checking in, not an adults-only policy. Accessible facilities are advertised; request specific room adaptations and routes in advance. Marriott lists Hurghada airport about 41 km away, check-in 15:00, departure by 12:00, no pets. Ask Atlantis to confirm room availability, rate, transfer and current facility status."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف ديلوكس وسوبيريور",
-                "detail": "ديلوكس على الشاطئ بسرير كينج أو سريرين منفصلين، وسوبيريور كينج وتوين، واختيارات بإطلالة جزئية على البحر."
-              },
-              {
-                "name": "أجنحة بغرفة أو ٣ غرف نوم",
-                "detail": "أجنحة جونيور وتنفيذي بغرفة واحدة، وسوبيريور كينج بإطلالة لاجون، وجناح رئاسي على الشاطئ بـ٣ غرف نوم."
+                "name": "الغرف والأجنحة",
+                "detail": "منتجع 5 نجوم يضم 339 غرفة وجناحًا. السوبيريور بإطلالة لاجون والديلوكس على الشاطئ 35–38 م²؛ الغرف بإطلالة جزئية على البحر 38–42 م²، حتى 3 ضيوف وفق الفئة. جونيور 48–52 م² وتنفيذي 58–60 م² حتى 3 بالغين وطفل حسب الفئة. الجناح الرئاسي/القصر 250 م² بثلاث غرف نوم ومسبح خاص؛ توجد اختلافات بين مصادر الحجز الرسمية في الحد الأقصى للإشغال. أكد نوع السرير وأعمار الأطفال والسعة قبل الحجز."
               }
             ],
             "facilities": [
               {
-                "name": "المسابح وسهولة الوصول",
-                "detail": "٣ مسابح خارجية منها مسبح أطفال. الدخول بالكراسي المتحركة مذكور؛ اتأكد من تجهيز الغرفة المطلوبة مباشرة."
+                "name": "الشواطئ والمسابح والأنشطة",
+                "detail": "يقع المنتجع على تسع جزر متصلة، بشواطئ رملية خاصة على اللاجون والبحر. تذكر ماريوت المسبح الرئيسي والرياضي ومسبح الأطفال، بينما يذكر موقع الجونة مسابح إضافية وتدفئة موسمية. توضح ماريوت استمرار أعمال تجديد مع تشغيل المسبح الرياضي وإتاحة الشاطئ؛ تأكد من المرافق العاملة حسب تواريخك. نادي الأطفال 5–12 عامًا والأصغر بإشراف الوالدين. الجيم مجاني حسب الإعلان، وقد تُحسب تكلفة إضافية للسبا والغوص والجولف."
               }
             ],
             "dining": [
               {
-                "name": "٣ أماكن للأكل",
-                "detail": "ميرامار بيقدم وجبات عالمية، ولا بيسكينا عشا إيطالي، وبار الشاطئ فيه غدا ووجبات خفيفة."
+                "name": "المطاعم وأنظمة الوجبات",
+                "detail": "ميرامار يقدم البوفيه، أورينت 1001 أطباق شرق أوسطية ولا بيسكينا أطباق إيطالية، إضافة إلى بارات الشاطئ والمسبح والمركب. توجد عروض إفطار ونصف إقامة وباقات شاملة مختارة؛ أكد تفاصيل النظام والمطاعم والمشروبات بما فيها الكحول وأي إضافات مدفوعة. لا تفترض أن جميع المطاعم والمشروبات مشمولة."
               }
             ],
             "tips": [
               {
-                "name": "المواعيد والأطفال والحيوانات الأليفة",
-                "detail": "الدخول من ٣ عصرًا والمغادرة لحد الظهر. الأطفال مرحب بيهم، وأسرّة الأطفال والإضافية حسب الفئة والتوافر. الحيوانات الأليفة غير مسموح بيها."
+                "name": "العائلات والوصول",
+                "detail": "الفندق يستقبل الأطفال؛ شرط 16 سنة لتسجيل الوصول يخص من يقوم بالتسجيل وليس سياسة للبالغين فقط. توجد مرافق لسهولة الوصول، ويرجى تأكيد تجهيزات الغرفة ومسارات الحركة مسبقًا. المطار على بعد نحو 41 كم بحسب ماريوت، الدخول 15:00 والمغادرة 12:00، لا حيوانات أليفة. اطلب من أتلانتس تأكيد الغرف والأسعار والانتقال والمرافق المتاحة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "Das Fünf-Sterne-Resort bietet 339 Zimmer und Suiten. Superior mit Lagunenblick und Deluxe am Strand: 35–38 m²; seitlicher Meerblick: 38–42 m², jeweils bis zu drei Gäste laut Kategorie. Junior-Suiten sind 48–52 m², Executive-Suiten 58–60 m² und für bis zu drei Erwachsene und ein Kind gelistet. Die Presidential-/Palace-Suite (250 m², drei Schlafzimmer) hat einen Privatpool; offizielle Buchungsquellen nennen unterschiedliche Maximalbelegungen. Betten, Kinderalter und Belegung bestätigen lassen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strände, Pools und Aktivitäten",
+                "detail": "Neun verbundene Inseln mit privaten Sandstränden an Lagune und Meer. Marriott nennt Haupt-, Sport- und Kinderpool; das Destinationsportal nennt weitere Pools und saisonale Beheizung. Marriott meldet laufende Renovierungsarbeiten, geöffneten Sportpool und Strandzugang; aktuelle Öffnungszeiten für den Reisezeitraum bestätigen lassen. Kinderclub 5–12 Jahre, jüngere Kinder in Begleitung. Fitness wird kostenlos angeboten; Spa, Tauchen und Golf können extra kosten."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Gastronomie und Verpflegung",
+                "detail": "Miramar bietet Buffetgerichte, Orient 1001 Küche aus dem Nahen Osten und La Piscina italienische Küche. Strand-, Pool- und Bootsbar bieten Getränke und Snacks. Frühstück, Halbpension und ausgewählte All-inclusive-Tarife werden angeboten. Restaurants, Reservierungen, Getränke einschließlich Alkohol und kostenpflichtige Extras hängen vom Tarif ab; nicht pauschal als inklusive annehmen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Familien und Anreise",
+                "detail": "Kinder sind willkommen: Mindest-Check-in-Alter 16 bezieht sich auf die eincheckende Person, nicht auf ein Adults-only-Hotel. Barrierearme Ausstattung wird angeboten; konkretes Zimmer und Wege vorher bestätigen. Marriott nennt etwa 41 km zum Flughafen Hurghada, Check-in 15 Uhr, Check-out 12 Uhr, keine Haustiere. Atlantis bestätigt Zimmer, Tarif, Transfer und aktuell verfügbare Einrichtungen gerne für Ihre Reisedaten."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "Ce complexe cinq étoiles compte 339 chambres et suites. Superior avec vue lagon et Deluxe en bord de plage : 35–38 m² ; vue mer partielle : 38–42 m², jusqu’à trois personnes selon la catégorie. Junior 48–52 m² et Executive 58–60 m², annoncées pour trois adultes et un enfant. Suite Presidential/Palace de 250 m² avec trois chambres et piscine privée : les plafonds d’occupation varient selon les sources officielles. Confirmer lits, âge des enfants et capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plages, piscines et loisirs",
+                "detail": "Neuf îles reliées, plages privées de sable côté lagon et mer. Marriott répertorie piscine principale, sportive et enfants ; le site de la destination indique d’autres piscines et un chauffage saisonnier. Des travaux sont toujours annoncés par Marriott, avec piscine sportive ouverte et accès à la plage : vérifier les équipements disponibles aux dates du séjour. Club enfants 5–12 ans, plus jeunes accompagnés. Salle de sport annoncée gratuite ; spa, plongée et golf peuvent être payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants et formules",
+                "detail": "Buffets au Miramar, cuisine moyen-orientale à Orient 1001, cuisine italienne à La Piscina, bars de plage, piscine et bateau. Petit déjeuner, demi-pension et certaines formules tout compris sont proposés. Vérifier le plan repas, réservations, boissons alcoolisées ou non et suppléments selon le tarif. Tous les établissements ne sont pas nécessairement inclus."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Familles et arrivée",
+                "detail": "Les enfants sont acceptés ; l’âge minimum de 16 ans pour enregistrer le séjour ne signifie pas hôtel réservé aux adultes. Demander à l’avance les équipements accessibles et les cheminements adaptés. Marriott indique environ 41 km de l’aéroport d’Hurghada, arrivée 15 h, départ midi, animaux non acceptés. Demandez à Atlantis de confirmer disponibilité, tarif, transfert et équipements ouverts."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "Il resort a cinque stelle dispone di 339 camere e suite. Superior vista laguna e Deluxe fronte spiaggia: 35–38 m²; vista mare parziale: 38–42 m²; fino a tre ospiti per categoria. Junior Suite 48–52 m² ed Executive Suite 58–60 m², fino a tre adulti e un bambino. Presidential/Palace Suite di 250 m² con tre camere da letto e piscina privata: le fonti ufficiali indicano capienze massime diverse. Confermare letti, età dei bambini e occupazione."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiagge, piscine e attività",
+                "detail": "Nove isole collegate con spiagge private sabbiose sulla laguna e sul mare. Marriott elenca piscine principale, sportiva e bambini; il sito della destinazione riporta altre piscine e riscaldamento stagionale. Marriott segnala lavori in corso, piscina sportiva funzionante e accesso alla spiaggia: verificare i servizi aperti per le proprie date. Miniclub 5–12 anni; i più piccoli con genitori. Palestra indicata gratuita; spa, immersioni e golf possono costare extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti e pasti",
+                "detail": "Buffet al Miramar, cucina mediorientale a Orient 1001, cucina italiana a La Piscina, bar sulla spiaggia, piscina e barca. Sono pubblicizzate colazione, mezza pensione e alcune formule all-inclusive. Verificare ristoranti, prenotazioni, bevande alcoliche e non, supplementi e inclusioni della tariffa. Non tutti i locali o le bevande sono necessariamente inclusi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Famiglie e arrivo",
+                "detail": "I bambini sono benvenuti: l’età minima di 16 anni per il check-in non significa resort solo adulti. Per esigenze di accessibilità confermare in anticipo camera e percorsi. Marriott indica circa 41 km dall’aeroporto di Hurghada, check-in 15:00, check-out 12:00, animali non ammessi. Chiedere ad Atlantis conferma di camere, tariffa, transfer e servizi disponibili."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "Resort de cinco estrellas con 339 habitaciones y suites. Superior con vistas a la laguna y Deluxe frente a la playa: 35–38 m²; vista parcial al mar: 38–42 m², hasta tres huéspedes según categoría. Junior Suite 48–52 m² y Executive Suite 58–60 m², para hasta tres adultos y un niño. La suite Presidential/Palace de 250 m² tiene tres dormitorios y piscina privada; las fuentes oficiales discrepan sobre la ocupación máxima. Confirmar camas, edades y capacidad."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playas, piscinas y actividades",
+                "detail": "Nueve islas conectadas con playas privadas de arena en la laguna y el mar. Marriott enumera piscina principal, deportiva e infantil; el portal del destino indica otras piscinas y climatización estacional. Marriott anuncia reformas en curso, piscina deportiva operativa y acceso a la playa: confirmar instalaciones abiertas según las fechas. Club infantil de 5 a 12 años; menores acompañados. Gimnasio anunciado gratuito; spa, buceo y golf pueden ser de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración y comidas",
+                "detail": "Bufé en Miramar, cocina de Oriente Medio en Orient 1001, italiana en La Piscina; bares de playa, piscina y barco. Se anuncian desayuno, media pensión y determinadas tarifas todo incluido. Confirmar restaurantes, reservas, bebidas alcohólicas y no alcohólicas, y suplementos según tarifa; no asumir que todo está incluido."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Familias y llegada",
+                "detail": "Se admiten niños; la edad mínima de 16 años para registrarse no convierte el hotel en solo adultos. Confirmar habitación adaptada y recorridos accesibles previamente. Marriott indica unos 41 km al aeropuerto de Hurghada, entrada 15:00, salida 12:00, no se admiten mascotas. Atlantis puede confirmar habitaciones, tarifa, traslados y servicios disponibles para las fechas."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "Pięciogwiazdkowy resort ma 339 pokoi i apartamentów. Superior z widokiem na lagunę i Deluxe przy plaży: 35–38 m²; boczny widok na morze: 38–42 m², do trzech gości zależnie od kategorii. Junior Suite 48–52 m², Executive Suite 58–60 m², do trzech dorosłych i dziecka. Presidential/Palace Suite 250 m² z trzema sypialniami i prywatnym basenem: źródła oficjalne różnią się co do maksymalnego obłożenia. Potwierdzić łóżka, wiek dzieci i liczbę gości."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaże, baseny i atrakcje",
+                "detail": "Dziewięć połączonych wysp, prywatne piaszczyste plaże przy lagunie i morzu. Marriott wymienia baseny główny, sportowy i dziecięcy; portal El Gouny dodatkowe baseny i sezonowe podgrzewanie. Marriott informuje o trwającym remoncie, działającym basenie sportowym i dostępie do plaży. Potwierdzić dostępność obiektów w terminie pobytu. Klub dziecięcy 5–12 lat; młodsze dzieci z rodzicem. Siłownia deklarowana bezpłatna, spa, nurkowanie i golf mogą być płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i wyżywienie",
+                "detail": "Bufet Miramar, kuchnia Bliskiego Wschodu w Orient 1001, włoska w La Piscina oraz bary przy plaży, basenie i na łodzi. Oferowane są śniadania, niepełne wyżywienie i wybrane pakiety all inclusive. Potwierdzić dokładny plan, rezerwacje restauracji, napoje w tym alkohol i dopłaty; nie zakładać, że wszystko jest w cenie."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rodziny i przyjazd",
+                "detail": "Dzieci są mile widziane; minimalny wiek meldunku 16 lat nie oznacza hotelu tylko dla dorosłych. Dostępność pokoju i udogodnienia dla osób z ograniczoną mobilnością potwierdzić wcześniej. Marriott podaje około 41 km do lotniska w Hurghadzie, meldunek 15:00, wymeldowanie 12:00, zwierzęta niedozwolone. Poproś Atlantis o potwierdzenie pokojów, ceny, transferu i czynnych obiektów."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "Pětihvězdičkový resort má 339 pokojů a apartmá. Superior s výhledem na lagunu a Deluxe u pláže 35–38 m², částečný výhled na moře 38–42 m², podle kategorie až tři hosté. Junior Suite 48–52 m², Executive Suite 58–60 m², až tři dospělí a dítě. Presidential/Palace Suite 250 m² má tři ložnice a privátní bazén; oficiální zdroje uvádějí rozdílnou maximální kapacitu. Potvrďte lůžka, věk dětí a obsazení."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláže, bazény a aktivity",
+                "detail": "Devět propojených ostrovů s privátními písečnými plážemi u laguny a moře. Marriott uvádí hlavní, sportovní a dětský bazén; portál destinace další bazény a sezónní vyhřívání. Marriott informuje o probíhající rekonstrukci, funkčním sportovním bazénu a přístupu na pláž. Ověřte otevřená zařízení pro termín pobytu. Dětský klub 5–12 let, mladší s rodiči; fitness je uváděno zdarma, spa, potápění a golf mohou být placené."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace a stravování",
+                "detail": "Bufet Miramar, blízkovýchodní kuchyně Orient 1001, italská La Piscina a bary na pláži, u bazénu a na lodi. Inzerují se snídaně, polopenze i vybrané balíčky all inclusive. Ověřte konkrétní tarif, restaurace, rezervace, alkoholické i nealkoholické nápoje a příplatky. Ne vše je automaticky zahrnuto."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rodiny a příjezd",
+                "detail": "Děti jsou vítány; minimální věk 16 let pro přihlášení neznamená hotel jen pro dospělé. Přístupnost konkrétního pokoje a tras potvrďte předem. Marriott uvádí přibližně 41 km od letiště v Hurghadě, příjezd 15:00, odjezd 12:00, zvířata nepovolena. Atlantis potvrdí pokoje, cenu, transfer a otevřené služby pro váš termín."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "Пятизвёздочный курорт располагает 339 номерами и люксами. Superior с видом на лагуну и Deluxe у пляжа — 35–38 м², с частичным видом на море — 38–42 м², до трёх гостей в зависимости от категории. Junior Suite 48–52 м² и Executive Suite 58–60 м² заявлены для трёх взрослых и ребёнка. Presidential/Palace Suite 250 м² с тремя спальнями и частным бассейном; официальные источники расходятся в максимальной вместимости. Уточняйте кровати, возраст детей и размещение."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляжи, бассейны и досуг",
+                "detail": "Девять соединённых островов с частными песчаными пляжами у лагуны и моря. Marriott перечисляет основной, спортивный и детский бассейны; портал курорта указывает дополнительные бассейны и сезонный подогрев. Marriott сообщает о продолжающемся ремонте, работающем спортивном бассейне и доступе к пляжу. Уточняйте открытые объекты на даты поездки. Детский клуб 5–12 лет, младшие с родителями. Фитнес заявлен бесплатным; спа, дайвинг и гольф могут оплачиваться отдельно."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и питание",
+                "detail": "Шведский стол Miramar, ближневосточная кухня Orient 1001 и итальянская La Piscina, бары у пляжа, бассейна и на лодке. Предлагаются завтраки, полупансион и отдельные тарифы «всё включено». Уточняйте рестораны, бронирование, напитки в том числе алкоголь и доплаты; не все услуги автоматически включены."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Семьи и заезд",
+                "detail": "Дети принимаются; минимальный возраст самостоятельной регистрации 16 лет не означает отель только для взрослых. Доступность номера и маршрутов уточняйте заранее. Marriott указывает около 41 км до аэропорта Хургады, заезд с 15:00, выезд к 12:00, без домашних животных. Atlantis подтвердит наличие номера, тариф, трансфер и доступные объекты."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "Beş yıldızlı tesiste 339 oda ve süit bulunur. Lagün manzaralı Superior ve sahil önü Deluxe 35–38 m², kısmi deniz manzaralı oda 38–42 m²; kategoriye göre üç kişiye kadar. Junior Suite 48–52 m² ve Executive Suite 58–60 m², en fazla üç yetişkin ve bir çocuk şeklinde listelenir. Üç yatak odalı 250 m² Presidential/Palace Suite özel havuzludur; resmi kaynaklar maksimum kapasitede farklılık gösterir. Yatak, çocuk yaşı ve kapasiteyi teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plajlar, havuzlar ve aktiviteler",
+                "detail": "Dokuz bağlantılı ada, lagün ve deniz kıyısında özel kum plajları. Marriott ana, spor ve çocuk havuzlarını listeler; destinasyon sitesi başka havuzlar ve mevsimsel ısıtma belirtir. Marriott devam eden yenileme, açık spor havuzu ve plaj erişimini bildiriyor: tarihleriniz için açık tesisleri teyit edin. Çocuk kulübü 5–12 yaş; küçük çocuklar ebeveynleriyle. Fitness ücretsiz olarak ilan edilir; spa, dalış ve golf ücretli olabilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar ve yemek planları",
+                "detail": "Miramar büfe, Orient 1001 Orta Doğu mutfağı, La Piscina İtalyan mutfağı; plaj, havuz ve tekne barları bulunur. Kahvaltı, yarım pansiyon ve seçili her şey dahil paketler ilan edilir. Yemek planını, restoran rezervasyonlarını, alkollü/alkolsüz içecekleri ve ek ücretleri teyit edin; her şey otomatik olarak dahil değildir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Aileler ve giriş",
+                "detail": "Çocuklar kabul edilir; 16 yaş minimum giriş işlemi yaşı, yetişkinlere özel otel anlamına gelmez. Erişilebilir oda ve güzergâhı önceden doğrulayın. Marriott Hurgada havaalanına yaklaşık 41 km, giriş 15:00, çıkış 12:00, evcil hayvan kabul edilmediğini bildirir. Atlantis’ten tarihleriniz için oda, fiyat, transfer ve açık tesisleri teyit etmesini isteyin."
               }
             ]
           }
