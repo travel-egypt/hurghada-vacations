@@ -6967,19 +6967,26 @@
         "beach",
         "family",
         "watersport",
-        "allinclusive"
+        "allinclusive",
+        "pool",
+        "suites",
+        "accessible"
       ],
-      "rooms": 0,
-      "airport": 0,
+      "rooms": 239,
+      "airport": 30,
       "source": "https://www.elgouna.com/hotels/club-paradisio-el-gouna",
       "details": {
         "official": "https://www.elgouna.com/hotels/club-paradisio-el-gouna",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-30",
         "beach": "sandy",
         "meals": "all-inclusive",
         "policy": "family",
         "sources": [
-          "https://www.booking.com/hotel/eg/club-paradisio-el-gouna.html"
+          "https://www.booking.com/hotel/eg/club-paradisio-el-gouna.html",
+          "https://www.elgouna.com/hotels/club-paradisio-el-gouna",
+          "https://www.elgouna.com/hotels/club-paradisio-el-gouna/rooms",
+          "https://www.elgouna.com/hotels/club-paradisio-el-gouna/facilities",
+          "https://www.elgouna.com/hotels/club-paradisio-el-gouna/dining"
         ]
       },
       "photos": [
@@ -6997,60 +7004,260 @@
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe and Premium rooms",
-            "detail": "Deluxe and Premium Sea View have double or twin options. Premium Pool View is listed with twins."
-          },
-          {
-            "name": "Three suite types",
-            "detail": "The listing distinguishes Junior, Family and Paradiso suites."
+            "name": "Rooms and suites",
+            "detail": "239 rooms and suites. Deluxe and Premium Pool/Sea View: 40 m², up to three guests; Junior Suite: 46 m², up to three; Family Suite: 64 m² and Paradisio Suite: 80 m², each up to three adults and one child. Request accessible or connecting rooms in advance; confirm beds and occupancy."
           }
         ],
         "facilities": [
           {
-            "name": "Swimming pools",
-            "detail": "Three outdoor pools are listed, including children’s and heated options, with a pool bar."
+            "name": "Beach, pools and activities",
+            "detail": "Private sandy beach with shallow water near shore. Three main pools and a separate children's pool; two heated in winter according to the official hotel FAQ. Health-club pool is adults-only. Kids club ages 4–10; spa, gym, watersports and diving are available, with charges to be confirmed."
           }
         ],
         "dining": [
           {
-            "name": "Dinner dress code",
-            "detail": "An on-site restaurant is listed. Smart-casual clothing applies at dinner; beachwear is excluded."
+            "name": "Dining and meal plans",
+            "detail": "Breakfast-only and all-inclusive plans are offered. All-inclusive includes Marco Polo buffet meals, snacks and selected local alcoholic and non-alcoholic drinks; some Morgan's dinner menus require reservation, and the seafood buffet has a surcharge. Exact inclusions depend on the selected rate."
           }
         ],
         "tips": [
           {
-            "name": "Family and arrival",
-            "detail": "Check-in from 14:00; checkout by noon. Children are welcome, cots depend on the booked category and availability, and pets are not allowed."
+            "name": "Arrival and family arrangements",
+            "detail": "About 30 km from Hurghada airport. Baby beds on request, subject to confirmation. Confirm arrival and departure times, age limits, room allocation and any extras with Atlantis before booking."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "ديلوكس وبريميوم",
-                "detail": "ديلوكس وبريميوم بإطلالة بحر بسرير مزدوج أو سريرين منفصلين، وبريميوم إطلالة مسبح بسريرين منفصلين."
-              },
-              {
-                "name": "٣ أنواع أجنحة",
-                "detail": "الإدراج بيفرق بين جناح جونيور، جناح عائلي وجناح باراديسو."
+                "name": "الغرف والأجنحة",
+                "detail": "239 غرفة وجناحًا. ديلوكس وبريميوم بإطلالة المسبح أو البحر: 40 م²، حتى 3 ضيوف؛ جونيور سويت 46 م² لثلاثة ضيوف؛ جناح عائلي 64 م² وجناح باراديسيو 80 م²، كل منهما حتى 3 بالغين وطفل. تُطلب الغرف المهيأة لذوي الإعاقة والمتصلة مسبقًا، ويُؤكد نوع الأسرّة والإشغال."
               }
             ],
             "facilities": [
               {
-                "name": "المسابح",
-                "detail": "٣ مسابح خارجية، منها اختيارات للأطفال ومدفّأة، وبار عند المسبح."
+                "name": "الشاطئ والمسابح والأنشطة",
+                "detail": "شاطئ رملي خاص ومياه ضحلة قرب الشاطئ. ثلاثة مسابح رئيسية ومسبح منفصل للأطفال؛ اثنان مدفآن شتاءً حسب الأسئلة الشائعة الرسمية للفندق. مسبح النادي الصحي للبالغين فقط. نادي الأطفال من 4 إلى 10 سنوات، وسبا وجيم ورياضات مائية وغوص مع تأكيد رسومها."
               }
             ],
             "dining": [
               {
-                "name": "اللبس وقت العشا",
-                "detail": "فيه مطعم داخل الفندق. وقت العشا اللبس كاجوال أنيق وممنوع لبس الشاطئ."
+                "name": "المطاعم وأنظمة الإقامة",
+                "detail": "تتوفر إقامة بالإفطار أو شاملة كليًا. الشاملة تضم بوفيهات ماركو بولو ووجبات خفيفة ومشروبات محلية مختارة كحولية وغير كحولية. بعض قوائم عشاء مورجان تتطلب حجزًا، وبوفيه المأكولات البحرية برسوم إضافية. تُؤكد المشمولات وفق السعر المختار."
               }
             ],
             "tips": [
               {
-                "name": "العائلة والوصول",
-                "detail": "الدخول من ٢ ظهرًا والمغادرة لحد الظهر. الأطفال مرحب بيهم وأسرّة الأطفال حسب الفئة والتوافر، والحيوانات الأليفة غير مسموح بيها."
+                "name": "الوصول وترتيبات العائلة",
+                "detail": "يبعد نحو 30 كم عن مطار الغردقة. أسرّة الرضع بالطلب ورهن التأكيد. يُرجى تأكيد مواعيد الوصول والمغادرة والأعمار وتوزيع الغرف وأي رسوم مع أتلانتس قبل الحجز."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "239 Zimmer und Suiten. Deluxe und Premium mit Pool- oder Meerblick: 40 m², bis zu drei Gäste; Junior Suite: 46 m², bis zu drei Gäste; Family Suite: 64 m² und Paradisio Suite: 80 m², jeweils bis zu drei Erwachsene und ein Kind. Barrierefreie Zimmer und Verbindungszimmer vorher anfragen; Betten und Belegung bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pools und Aktivitäten",
+                "detail": "Privater Sandstrand mit flachem Ufer. Drei Hauptpools und ein separates Kinderbecken; laut offizieller FAQ zwei im Winter beheizt. Der Pool des Health Clubs ist Erwachsenen vorbehalten. Kinderclub für 4–10 Jahre; Spa, Fitness, Wassersport und Tauchen, mögliche Zusatzkosten prüfen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants und Verpflegung",
+                "detail": "Frühstück oder All-inclusive buchbar. All-inclusive umfasst Buffets im Marco Polo, Snacks und ausgewählte lokale alkoholische und alkoholfreie Getränke; einige Morgan's-Dinnermenüs erfordern Reservierung, das Meeresfrüchtebuffet kostet extra. Leistungen hängen vom Tarif ab."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Anreise und Familie",
+                "detail": "Etwa 30 km vom Flughafen Hurghada. Babybetten auf Anfrage und nach Bestätigung. An- und Abreisezeiten, Altersgrenzen, Zimmerzuteilung und Extras vor Buchung mit Atlantis bestätigen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "239 chambres et suites. Deluxe et Premium vue piscine ou mer : 40 m², jusqu’à trois personnes ; Junior Suite : 46 m², jusqu’à trois ; Family Suite : 64 m² et Paradisio Suite : 80 m², jusqu’à trois adultes et un enfant chacune. Demander les chambres accessibles ou communicantes à l’avance ; confirmer lits et capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscines et activités",
+                "detail": "Plage privée de sable avec eau peu profonde près du rivage. Trois piscines principales et une piscine séparée pour enfants ; deux chauffées en hiver selon la FAQ officielle. Piscine du centre de bien-être réservée aux adultes. Club enfants de 4 à 10 ans ; spa, salle de sport, plongée et sports nautiques, frais à confirmer."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants et formules",
+                "detail": "Petit-déjeuner ou tout compris. Le tout compris inclut les buffets de Marco Polo, collations et une sélection de boissons locales alcoolisées et non alcoolisées ; certains dîners chez Morgan's exigent une réservation, le buffet de fruits de mer est payant. Prestations selon le tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Arrivée et famille",
+                "detail": "Environ 30 km de l’aéroport d’Hurghada. Lit bébé sur demande et sous réserve de confirmation. Confirmer avec Atlantis horaires, âges, répartition des chambres et suppléments avant réservation."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "239 camere e suite. Deluxe e Premium vista piscina o mare: 40 m², fino a tre ospiti; Junior Suite: 46 m², fino a tre; Family Suite: 64 m² e Paradisio Suite: 80 m², ciascuna fino a tre adulti e un bambino. Richiedere prima camere accessibili o comunicanti; confermare letti e occupazione."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscine e attività",
+                "detail": "Spiaggia privata sabbiosa con acqua bassa vicino alla riva. Tre piscine principali e una separata per bambini; due riscaldate in inverno secondo le FAQ ufficiali. Piscina del centro benessere solo per adulti. Miniclub 4–10 anni; spa, palestra, sport acquatici e immersioni, costi da confermare."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti e trattamento",
+                "detail": "Colazione o all-inclusive. Il tutto incluso prevede buffet al Marco Polo, spuntini e bevande locali alcoliche e analcoliche selezionate; alcuni menu serali da Morgan's richiedono prenotazione e il buffet di pesce ha un supplemento. Inclusioni secondo tariffa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Arrivo e famiglia",
+                "detail": "Circa 30 km dall’aeroporto di Hurghada. Lettini su richiesta e previa conferma. Verificare con Atlantis orari, limiti di età, assegnazione camere ed extra prima di prenotare."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "239 habitaciones y suites. Deluxe y Premium con vistas a piscina o mar: 40 m², hasta tres huéspedes; Junior Suite: 46 m², hasta tres; Family Suite: 64 m² y Paradisio Suite: 80 m², cada una hasta tres adultos y un niño. Solicitar antes habitaciones accesibles o comunicadas; confirmar camas y ocupación."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscinas y actividades",
+                "detail": "Playa privada de arena con poca profundidad cerca de la orilla. Tres piscinas principales y una infantil separada; dos climatizadas en invierno según las preguntas frecuentes oficiales. Piscina del centro de bienestar solo para adultos. Club infantil de 4 a 10 años; spa, gimnasio, buceo y deportes acuáticos, costes por confirmar."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes y régimen",
+                "detail": "Desayuno o todo incluido. El todo incluido incluye bufés en Marco Polo, aperitivos y bebidas locales seleccionadas con y sin alcohol; algunos menús de cena en Morgan's requieren reserva y el bufé de marisco tiene suplemento. Servicios según tarifa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Llegada y familia",
+                "detail": "A unos 30 km del aeropuerto de Hurghada. Cunas bajo petición y confirmación. Confirmar horarios, edades, distribución de habitaciones y suplementos con Atlantis antes de reservar."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "239 pokoi i apartamentów. Deluxe i Premium z widokiem na basen lub morze: 40 m², do trzech gości; Junior Suite: 46 m², do trzech; Family Suite: 64 m² oraz Paradisio Suite: 80 m², każdy do trzech dorosłych i jednego dziecka. Pokoje dostosowane i połączone wymagają wcześniejszego zgłoszenia; potwierdzić łóżka i liczbę osób."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, baseny i aktywności",
+                "detail": "Prywatna piaszczysta plaża z płytką wodą przy brzegu. Trzy główne baseny i osobny dziecięcy; według oficjalnego FAQ dwa podgrzewane zimą. Basen klubu zdrowia wyłącznie dla dorosłych. Klub dziecięcy 4–10 lat; spa, siłownia, sporty wodne i nurkowanie, opłaty do potwierdzenia."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i wyżywienie",
+                "detail": "Śniadania lub all inclusive. All inclusive obejmuje bufety Marco Polo, przekąski oraz wybrane lokalne napoje alkoholowe i bezalkoholowe; wybrane kolacje w Morgan's wymagają rezerwacji, a bufet owoców morza jest dodatkowo płatny. Zakres zależy od taryfy."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przyjazd i rodzina",
+                "detail": "Około 30 km od lotniska w Hurghadzie. Łóżeczka na życzenie i po potwierdzeniu. Przed rezerwacją ustalić z Atlantis godziny, limity wieku, przydział pokoi i dopłaty."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "239 pokojů a apartmá. Deluxe a Premium s výhledem na bazén nebo moře: 40 m², až tři hosté; Junior Suite: 46 m², až tři; Family Suite: 64 m² a Paradisio Suite: 80 m², každé až tři dospělí a jedno dítě. Bezbariérové a propojené pokoje vyžádejte předem; potvrďte lůžka a obsazenost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazény a aktivity",
+                "detail": "Soukromá písečná pláž s mělkou vodou u břehu. Tři hlavní bazény a samostatný dětský; podle oficiálních FAQ dva v zimě vyhřívané. Bazén wellness klubu pouze pro dospělé. Dětský klub 4–10 let; wellness, fitness, vodní sporty a potápění, poplatky k potvrzení."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace a stravování",
+                "detail": "Snídaně nebo all inclusive. All inclusive zahrnuje bufety Marco Polo, občerstvení a vybrané místní alkoholické i nealkoholické nápoje; některé večeře v Morgan's vyžadují rezervaci, mořské plody formou bufetu jsou za příplatek. Služby dle tarifu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Příjezd a rodina",
+                "detail": "Asi 30 km od letiště Hurghada. Dětské postýlky na vyžádání a po potvrzení. Před rezervací potvrďte s Atlantis časy, věk, přidělení pokojů a příplatky."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "239 номеров и люксов. Deluxe и Premium с видом на бассейн или море: 40 м², до трёх гостей; Junior Suite: 46 м², до трёх; Family Suite: 64 м² и Paradisio Suite: 80 м², каждый до трёх взрослых и одного ребёнка. Доступные и смежные номера запрашивайте заранее; подтвердите кровати и размещение."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейны и занятия",
+                "detail": "Частный песчаный пляж с мелководьем у берега. Три основных бассейна и отдельный детский; по официальным FAQ два подогреваются зимой. Бассейн оздоровительного клуба только для взрослых. Детский клуб 4–10 лет; спа, тренажёрный зал, водные виды спорта и дайвинг, стоимость уточняется."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и питание",
+                "detail": "Завтрак или всё включено. Всё включено предусматривает буфеты Marco Polo, закуски и выбранные местные алкогольные и безалкогольные напитки; некоторые ужины в Morgan's требуют бронирования, буфет морепродуктов оплачивается отдельно. Условия зависят от тарифа."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Приезд и семья",
+                "detail": "Около 30 км от аэропорта Хургады. Детские кроватки по запросу и подтверждению. Уточните время заезда и выезда, возраст, распределение номеров и доплаты с Atlantis до бронирования."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "239 oda ve süit. Deluxe ve Premium havuz veya deniz manzaralı: 40 m², en fazla üç konuk; Junior Suite: 46 m², en fazla üç; Family Suite: 64 m² ve Paradisio Suite: 80 m², her biri en fazla üç yetişkin ve bir çocuk. Erişilebilir ve bağlantılı odaları önceden isteyin; yatak ve kapasiteyi teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuzlar ve aktiviteler",
+                "detail": "Kıyıda sığ suya sahip özel kum plaj. Üç ana havuz ve ayrı çocuk havuzu; resmi SSS'ye göre ikisi kışın ısıtılır. Sağlık kulübü havuzu yalnızca yetişkinlere açık. Çocuk kulübü 4–10 yaş; spa, spor salonu, su sporları ve dalış, ücretleri teyit edilmeli."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar ve yemek planı",
+                "detail": "Kahvaltı veya her şey dahil. Her şey dahil Marco Polo açık büfeleri, atıştırmalıklar ve seçili yerel alkollü ve alkolsüz içecekleri kapsar; Morgan's bazı akşam menüleri rezervasyon gerektirir, deniz ürünleri büfesi ek ücretlidir. Kapsam tarifeye bağlıdır."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Varış ve aile düzeni",
+                "detail": "Hurghada Havalimanı'na yaklaşık 30 km. Bebek karyolası talep ve teyide bağlı. Rezervasyon öncesi giriş-çıkış saatleri, yaş sınırları, oda dağılımı ve ek ücretleri Atlantis ile teyit edin."
               }
             ]
           }
