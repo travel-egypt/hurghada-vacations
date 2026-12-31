@@ -3845,7 +3845,7 @@
       "id": "baron-palace-sahl-hasheesh",
       "name": "Baron Palace Sahl Hasheesh",
       "area": "sahl",
-      "district": "",
+      "district": "Sahl Hasheesh",
       "stars": 0,
       "features": [
         "beach",
@@ -3853,22 +3853,30 @@
         "allinclusive",
         "family",
         "kidsclub",
-        "pool"
+        "pool",
+        "spa"
       ],
-      "rooms": 0,
-      "airport": 0,
-      "source": "https://baronhotels.com/baron-palace-sahl-hasheesh/",
+      "rooms": 619,
+      "airport": 17,
+      "source": "https://www.booking.com/hotel/eg/baron-palace-sahl-hasheesh.html",
       "details": {
         "official": "https://baronhotels.com/baron-palace-sahl-hasheesh/",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-31",
         "beach": "sandy-private",
         "meals": "all-inclusive",
         "policy": "family",
         "heated": "kids",
         "sources": [
+          "https://www.booking.com/hotel/eg/baron-palace-sahl-hasheesh.html",
+          "https://baronhotels.com/baron-palace-sahl-hasheesh/",
+          "https://baronhotels.com/baron-palace-sahl-hasheesh-ltur-travco-travel/",
           "https://baronhotels.com/baron-palace-sahl-hasheesh/family-kids/",
-          "https://baronhotels.com/wp-content/uploads/2024/10/Palace-Premium-All-Inclusive-Concept.pdf",
-          "https://www.booking.com/hotel/eg/baron-palace-sahl-hasheesh.html"
+          "https://baronhotels.com/to_book/deluxe-sea-view-room-2/",
+          "https://baronhotels.com/to_book/family-sea-view-suite-2/",
+          "https://baronhotels.com/to_book/swim-up-suite/",
+          "https://baronhotels.com/to_book/presidential-swim-up-suite-1-bedroom-2/",
+          "https://baronhotels.com/wp-content/uploads/2025/02/Baron-Palace-Room-Directory.pdf",
+          "https://baronhotels.com/wp-content/uploads/2024/10/Palace-Premium-All-Inclusive-Concept.pdf"
         ]
       },
       "photos": [
@@ -3886,116 +3894,262 @@
       "profile": {
         "rooms": [
           {
-            "name": "Family Suite",
-            "detail": "Listed with a queen bed and two sofa beds."
-          },
-          {
-            "name": "Baron Club Deluxe",
-            "detail": "Sea-facing room in a category reserved for adults."
-          },
-          {
-            "name": "Presidential Swim-up Suite",
-            "detail": "One-bedroom adults-only suite with direct pool access."
+            "name": "Rooms",
+            "detail": "The 45 m² Deluxe and 52 m² Family Suite list 2 adults + 2 children. The 52 m² Swim-Up Suite is for two adults with access to a shared pool; the 145 m² one-bedroom Presidential Swim-Up Suite is adults-only."
           }
         ],
         "facilities": [
           {
-            "name": "Beach",
-            "detail": "Private sandy beach."
-          },
-          {
-            "name": "Pools",
-            "detail": "Infinity pools are listed as heated during winter."
+            "name": "Beach and families",
+            "detail": "600 m of private sandy beach, seven pools and a heated children's pool with slides. Clubs are advertised for ages 4–7, 8–12 and 13–17; children under 4 remain with parents. Confirm slide restrictions and other pool heating."
           }
         ],
         "dining": [
           {
-            "name": "Seafood dining",
-            "detail": "The listing names the Infinity Pool seafood restaurant."
+            "name": "Meal plans",
+            "detail": "Premium All-Inclusive includes selected alcoholic drinks and eligible à la carte dinners; advance reservations, room-category restrictions and extra charges apply. Confirm your exact tariff, including Mikado, before booking."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00; check-out by 12:00."
-          },
-          {
-            "name": "Children",
-            "detail": "The resort welcomes children, but some room categories are adults-only."
-          },
-          {
-            "name": "Pets",
-            "detail": "The listing does not allow pets."
+            "name": "Before booking",
+            "detail": "The hotel reports 619 rooms and suites, and its guest directory lists the airport 17 km away. Check-in 14:00, check-out by noon, main guest 18+. Confirm adult-only age rules, child ages, transfers and occupancy with Atlantis."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "جناح عائلي",
-                "detail": "مدرج بسرير مزدوج كبير وسريرَي أريكة."
-              },
-              {
-                "name": "بارون كلوب ديلوكس",
-                "detail": "غرفة بإطلالة بحرية ضمن فئة مخصصة للكبار."
-              },
-              {
-                "name": "جناح رئاسي متصل بالمسبح",
-                "detail": "جناح بغرفة نوم واحدة للكبار فقط مع وصول مباشر للمسبح."
+                "name": "الغرف",
+                "detail": "غرفة ديلوكس 45 م² والجناح العائلي 52 م² مخصصان لشخصين بالغين وطفلين. جناح سويم أب 52 م² لشخصين بالغين مع مسبح مشترك، والجناح الرئاسي سويم أب بغرفة نوم واحدة 145 م² للكبار فقط."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ",
-                "detail": "شاطئ رملي خاص."
-              },
-              {
-                "name": "المسابح",
-                "detail": "تذكر القائمة تدفئة المسابح ذات الحافة الممتدة في الشتاء."
+                "name": "الشاطئ والعائلات",
+                "detail": "شاطئ رملي خاص بطول 600 متر وسبعة مسابح، منها مسبح أطفال مُدفّأ بزحاليق. أندية للأطفال من 4–7 و8–12 و13–17 سنة؛ من هم دون 4 سنوات تحت مسؤولية الوالدين. تأكد من قيود الزحاليق وتدفئة بقية المسابح."
               }
             ],
             "dining": [
               {
-                "name": "مأكولات بحرية",
-                "detail": "تذكر القائمة مطعم المأكولات البحرية عند المسبح."
+                "name": "أنظمة الإقامة",
+                "detail": "يتضمن بريميوم أول إنكلوسيف مشروبات كحولية مختارة وعشاء حسب الطلب في المطاعم المؤهلة، مع حجز مسبق وقيود الفئات ورسوم إضافية لبعض الخيارات. تأكد من السعر المشمول ومطعم ميكادو قبل الحجز."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "تسجيل الوصول من ١٤:٠٠ والمغادرة حتى ١٢:٠٠."
-              },
-              {
-                "name": "الأطفال",
-                "detail": "المنتجع يستقبل الأطفال، لكن بعض فئات الغرف مخصصة للكبار."
-              },
-              {
-                "name": "الحيوانات الأليفة",
-                "detail": "لا يُسمح بالحيوانات الأليفة."
+                "name": "قبل الحجز",
+                "detail": "الفندق يعلن 619 غرفة وجناحًا، ودليل النزلاء يذكر 17 كم من المطار. الوصول 14:00 والمغادرة حتى الظهر، وعمر النزيل المسؤول 18 سنة فأكثر. تأكد من سن دخول مناطق الكبار وأعمار الأطفال والنقل والسعة مع أتلانتس."
               }
             ]
-          }
-        }
-      },
-      "bookingComparison": {
-        "source": "https://www.booking.com/hotel/eg/baron-palace-sahl-hasheesh.html",
-        "reviewed": "2026-12-16",
-        "fields": {
-          "beach": {
-            "en": "Private sandy beach",
-            "ar": "شاطئ رملي خاص"
           },
-          "pools": {
-            "en": "Infinity pools heated in winter",
-            "ar": "مسابح إنفينيتي بتتدفّى شتاءً"
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer",
+                "detail": "Deluxe (45 m²) und Familiensuite (52 m²) sind für 2 Erwachsene + 2 Kinder angegeben. Swim-up-Suite (52 m²) für zwei Erwachsene mit Gemeinschaftspool; Presidential Swim-up Suite mit einem Schlafzimmer (145 m²) nur für Erwachsene."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Familien",
+                "detail": "600 m privater Sandstrand, sieben Pools, beheizter Kinderpool mit Rutschen. Clubs für 4–7, 8–12 und 13–17 Jahre; unter 4 Jahren bleiben Kinder in elterlicher Verantwortung. Rutschengrenzen und weitere Poolheizung bitte bestätigen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "Premium All Inclusive umfasst ausgewählte alkoholische Getränke und berechtigte À-la-carte-Abendessen; Reservierung, Zimmerkategorie und Aufpreise beachten. Leistungen einschließlich Mikado tarifbezogen bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Das Hotel meldet 619 Zimmer und Suiten; das Hotelverzeichnis nennt 17 km zum Flughafen. Check-in ab 14 Uhr, Check-out bis 12 Uhr, Hauptgast ab 18. Altersgrenzen, Transfer und Belegung bei Atlantis bestätigen."
+              }
+            ]
           },
-          "kids": {
-            "en": "Kids’ club with supervised activities",
-            "ar": "نادي أطفال بأنشطة تحت إشراف"
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера",
+                "detail": "Deluxe 45 м² и семейный люкс 52 м² рассчитаны на 2 взрослых и 2 детей. Swim-up 52 м² — для 2 взрослых с общим бассейном; президентский swim-up с одной спальней 145 м² — только для взрослых."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и семьи",
+                "detail": "Частный песчаный пляж 600 м, семь бассейнов, детский бассейн с подогревом и горками. Клубы для 4–7, 8–12 и 13–17 лет; дети до 4 лет остаются под присмотром родителей. Уточните ограничения горок и подогрев других бассейнов."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Premium All Inclusive включает выбранные алкогольные напитки и соответствующие ужины à la carte; действуют предварительное бронирование, ограничения по категории номера и доплаты. Уточните тариф, включая Mikado."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Отель сообщает о 619 номерах и люксах, в справочнике указано 17 км до аэропорта. Заезд с 14:00, выезд до полудня, основной гость от 18 лет. Уточните у Atlantis возрастные ограничения, трансфер и размещение."
+              }
+            ]
           },
-          "dining": {
-            "en": "Infinity Pool Seafood Restaurant is among the options",
-            "ar": "من الاختيارات مطعم مأكولات بحرية عند مسبح الإنفينيتي"
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres",
+                "detail": "Deluxe 45 m² et suite familiale 52 m² : 2 adultes + 2 enfants. Suite Swim-up 52 m² pour deux adultes avec piscine partagée ; suite présidentielle Swim-up une chambre 145 m² réservée aux adultes."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et familles",
+                "detail": "Plage privée de sable de 600 m, sept piscines, bassin enfants chauffé avec toboggans. Clubs pour 4–7, 8–12 et 13–17 ans ; les moins de 4 ans restent sous la responsabilité des parents. Vérifier les restrictions des toboggans et le chauffage des autres piscines."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Le Premium All Inclusive comprend certaines boissons alcoolisées et les dîners à la carte éligibles ; réservation, catégorie de chambre et suppléments peuvent s’appliquer. Confirmer le tarif, notamment Mikado."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "L’hôtel annonce 619 chambres et suites ; son guide indique 17 km de l’aéroport. Arrivée 14 h, départ avant midi, responsable du séjour âgé de 18 ans minimum. Confirmer avec Atlantis les limites d’âge, transferts et capacité."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "Deluxe 45 m² i apartament rodzinny 52 m²: 2 dorosłych + 2 dzieci. Swim-up 52 m² dla dwóch dorosłych ze wspólnym basenem; apartament prezydencki swim-up z jedną sypialnią 145 m² tylko dla dorosłych."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i rodziny",
+                "detail": "Prywatna piaszczysta plaża 600 m, siedem basenów, podgrzewany basen dziecięcy ze zjeżdżalniami. Kluby dla wieku 4–7, 8–12 i 13–17 lat; poniżej 4 lat opieka rodziców. Potwierdź ograniczenia zjeżdżalni i ogrzewanie innych basenów."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Premium All Inclusive obejmuje wybrane alkohole i kwalifikujące się kolacje à la carte; obowiązują rezerwacje, ograniczenia kategorii i dopłaty. Potwierdź taryfę, w tym Mikado."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Hotel podaje 619 pokoi i apartamentów, a przewodnik hotelowy 17 km od lotniska. Zameldowanie 14:00, wymeldowanie do południa; główny gość min. 18 lat. Potwierdź z Atlantis limity wieku, transfer i liczbę osób."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere",
+                "detail": "Deluxe 45 m² e suite familiare 52 m²: 2 adulti + 2 bambini. Swim-up 52 m² per due adulti con piscina condivisa; suite presidenziale swim-up con una camera 145 m² solo adulti."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e famiglie",
+                "detail": "Spiaggia privata sabbiosa di 600 m, sette piscine e piscina per bambini riscaldata con scivoli. Club 4–7, 8–12 e 13–17 anni; sotto i 4 anni sotto la responsabilità dei genitori. Verificare limiti degli scivoli e riscaldamento delle altre piscine."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Premium All Inclusive include alcune bevande alcoliche e cene à la carte ammesse; valgono prenotazioni, restrizioni per categoria e supplementi. Confermare la tariffa, incluso Mikado."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "L’hotel dichiara 619 camere e suite; la guida indica 17 km dall’aeroporto. Check-in alle 14, check-out entro mezzogiorno; ospite principale dai 18 anni. Confermare con Atlantis limiti di età, transfer e occupazione."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones",
+                "detail": "Deluxe de 45 m² y suite familiar de 52 m²: 2 adultos + 2 niños. Swim-up de 52 m² para dos adultos con piscina compartida; suite presidencial swim-up de un dormitorio de 145 m² solo adultos."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y familias",
+                "detail": "Playa privada de arena de 600 m, siete piscinas y piscina infantil climatizada con toboganes. Clubes de 4–7, 8–12 y 13–17 años; menores de 4 a cargo de sus padres. Verificar límites de toboganes y climatización de otras piscinas."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Régimen",
+                "detail": "Premium All Inclusive incluye bebidas alcohólicas seleccionadas y cenas à la carte elegibles; se aplican reservas, restricciones según categoría y suplementos. Confirmar tarifa, incluido Mikado."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "El hotel declara 619 habitaciones y suites y su guía indica 17 km del aeropuerto. Entrada 14:00, salida hasta mediodía; huésped principal de 18 años como mínimo. Confirmar con Atlantis edades, traslados y ocupación."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "Deluxe 45 m² a rodinné apartmá 52 m²: 2 dospělí + 2 děti. Swim-up 52 m² pro dva dospělé se sdíleným bazénem; prezidentské swim-up apartmá s jednou ložnicí 145 m² pouze pro dospělé."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a rodiny",
+                "detail": "Soukromá písečná pláž 600 m, sedm bazénů a vyhřívaný dětský bazén se skluzavkami. Kluby pro věk 4–7, 8–12 a 13–17 let; děti do 4 let v péči rodičů. Ověřte omezení skluzavek a vyhřívání dalších bazénů."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Premium All Inclusive zahrnuje vybrané alkoholické nápoje a příslušné večeře à la carte; rezervace, omezení kategorie a příplatky platí. Ověřte tarif včetně Mikado."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Hotel uvádí 619 pokojů a apartmá, průvodce uvádí 17 km od letiště. Příjezd 14:00, odjezd do poledne; hlavní host od 18 let. Ověřte u Atlantis věkové limity, transfer a obsazenost."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar",
+                "detail": "Deluxe 45 m² ve aile süiti 52 m²: 2 yetişkin + 2 çocuk. Swim-up süit 52 m² iki yetişkin için ortak havuzlu; tek yatak odalı Presidential Swim-up süit 145 m² sadece yetişkinlere özel."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve aileler",
+                "detail": "600 m özel kum plajı, yedi havuz ve kaydıraklı ısıtmalı çocuk havuzu. 4–7, 8–12 ve 13–17 yaş kulüpleri; 4 yaş altı ebeveyn sorumluluğundadır. Kaydırak sınırlarını ve diğer havuzların ısıtmasını teyit edin."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "Premium Her Şey Dahil seçili alkollü içecekleri ve uygun alakart akşam yemeklerini kapsar; rezervasyon, oda kategorisi kısıtları ve ek ücretler geçerlidir. Mikado dahil tarifeyi teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Otel 619 oda ve süit bildiriyor, otel rehberinde havalimanına 17 km belirtiliyor. Giriş 14:00, çıkış öğlene kadar, ana misafir en az 18 yaşında. Yaş sınırlarını, transferi ve kapasiteyi Atlantis ile teyit edin."
+              }
+            ]
           }
         }
       }
