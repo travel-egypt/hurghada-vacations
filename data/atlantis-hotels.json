@@ -50212,77 +50212,331 @@
       "stars": 0,
       "features": [
         "spa",
-        "beach"
+        "beach",
+        "pool",
+        "family",
+        "seaview",
+        "accessible",
+        "suites",
+        "breakfast"
       ],
-      "rooms": 0,
+      "rooms": 82,
       "airport": 0,
-      "source": "https://www.thechedielgouna.com/amenities",
+      "source": "https://www.thechedielgouna.com/",
       "details": {
-        "reviewed": "2026-12-16",
-        "official": "https://www.thechedielgouna.com/amenities",
+        "reviewed": "2026-12-31",
+        "official": "https://www.thechedielgouna.com/",
         "sources": [
           "https://www.elgouna.com/hotels/the-chedi-el-gouna-hotel",
-          "https://www.booking.com/hotel/eg/the-chedi-elgouna.html"
+          "https://www.booking.com/hotel/eg/the-chedi-elgouna.html",
+          "https://www.thechedielgouna.com/rooms-suites",
+          "https://www.thechedielgouna.com/amenities",
+          "https://www.thechedielgouna.com/faq",
+          "https://www.elgouna.com/hotels/the-chedi-el-gouna-hotel/dining",
+          "https://www.thechedielgouna.com/rooms-suites/chedi-suite",
+          "https://www.thechedielgouna.com/rooms-suites/premium-beachfront-rooms"
         ],
-        "beach": "private"
+        "beach": "private",
+        "heated": "winter",
+        "policy": "family"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe and Premium rooms",
-            "detail": "Deluxe and Premium Sea View list king or twin setups. Premium Beachfront is listed with separate terrace and balcony options."
+            "name": "Guest rooms",
+            "detail": "Deluxe garden rooms 35–44 m² and Premium Sea View/Beachfront rooms 35 m² accommodate up to two guests. Beachfront choices include a ground-floor terrace or an upper-floor balcony."
           },
           {
-            "name": "Junior and Chedi suites",
-            "detail": "Junior suites include a separate sea-view option; the Chedi Suite is listed with a king."
+            "name": "Suites",
+            "detail": "Junior Garden Suite 64 m² and Chedi Suite 78 m² accommodate up to three; Junior Sea View Suite size differs between published sources, so confirm the exact category. Connecting and accessible rooms are available on request."
           }
         ],
         "facilities": [
           {
-            "name": "Pools and spa",
-            "detail": "Two outdoor pools including a children’s pool are listed, alongside spa services, sauna and steam room."
+            "name": "Pools, beach and wellness",
+            "detail": "Three pools: main, social and toddler; the main and toddler pools are heated in winter. Private natural Red Sea cove, gym, sauna, steam rooms and spa. Treatments, yoga and some water sports may cost extra."
           }
         ],
         "dining": [
           {
-            "name": "The Restaurant and Nihon",
-            "detail": "The Restaurant lists international breakfast and dinner; Nihon lists Japanese and Asian dinner."
+            "name": "Dining",
+            "detail": "Main restaurant serves breakfast and dinner, Nihon serves Japanese food on the rooftop, and Beach House offers beachside meals and drinks. Confirm the meal plan, inclusions and restaurant reservations for your stay."
           }
         ],
         "tips": [
           {
-            "name": "Arrival, children and pets",
-            "detail": "Check-in from 15:00 and checkout by noon. Children are welcome, but check-in requires an adult aged 18 or over. Pets are not allowed."
+            "name": "Arrival and family policy",
+            "detail": "Check-in 15:00, check-out 12:00; lead guest must be 18 or over. Children are welcome; pets are not permitted. One accessible accommodation is listed. Airport transfer is extra; the destination website indicates about 45 minutes from HRG."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "ديلوكس وبريميوم",
-                "detail": "ديلوكس وبريميوم بإطلالة بحر بسرير كينج أو سريرين منفصلين. بريميوم على الشاطئ فيه اختيار تراس أو بلكونة."
+                "name": "الغرف",
+                "detail": "غرف ديلوكس بإطلالة الحديقة 35–44 م²، وبريميوم بإطلالة البحر أو على الشاطئ 35 م²، وتتسع لضيفين. غرف الشاطئ إما بتراس أرضي أو شرفة علوية."
               },
               {
-                "name": "جونيور وجناح تشيدي",
-                "detail": "جونيور فيه فئة منفصلة بإطلالة بحر، وجناح تشيدي بسرير كينج."
+                "name": "الأجنحة",
+                "detail": "جونيور حديقة 64 م² وتشيدي 78 م² يتسعان لثلاثة ضيوف؛ مساحة جونيور بإطلالة البحر تختلف بين المصادر المنشورة، لذا أكد الفئة المحددة. غرف متصلة ومهيأة حسب الطلب."
               }
             ],
             "facilities": [
               {
-                "name": "المسابح والسبا",
-                "detail": "مسبحان خارجيان منهم مسبح للأطفال، مع خدمات سبا وساونا وغرفة بخار."
+                "name": "المسابح والشاطئ والسبا",
+                "detail": "ثلاثة مسابح: الرئيسي والاجتماعي والأطفال؛ الرئيسي والأطفال مدفآن شتاءً. خليج طبيعي خاص على البحر الأحمر، وجيم وساونا وبخار وسبا. العلاجات واليوجا وبعض الرياضات المائية بتكلفة إضافية محتملة."
               }
             ],
             "dining": [
               {
-                "name": "ذا ريستورانت ونيهون",
-                "detail": "ذا ريستورانت للفطار والعشا العالمي، ونيهون للعشا الياباني والآسيوي."
+                "name": "المطاعم",
+                "detail": "المطعم الرئيسي يقدم الإفطار والعشاء، ونيهون يقدم المأكولات اليابانية على السطح، وبيتش هاوس يقدم الطعام والمشروبات على الشاطئ. أكد نظام الإقامة والوجبات والحجز بالمطاعم قبل الوصول."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والأطفال والحيوانات الأليفة",
-                "detail": "الدخول من ٣ عصرًا والمغادرة لحد الظهر. الأطفال مرحب بيهم، لكن تسجيل الدخول عن طريق بالغ ١٨ سنة أو أكبر. الحيوانات الأليفة غير مسموح بيها."
+                "name": "الوصول والعائلات",
+                "detail": "الدخول 15:00 والمغادرة 12:00؛ مسؤول تسجيل الدخول عمره 18 سنة فأكثر. الأطفال مرحب بهم والحيوانات الأليفة غير مسموح بها. تتوفر وحدة مهيأة واحدة. ترانسفير المطار إضافي، وحوالي 45 دقيقة من مطار الغردقة حسب موقع الجونة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer",
+                "detail": "Deluxe-Gartenzimmer 35–44 m², Premium-Zimmer mit Meerblick oder am Strand 35 m², jeweils für bis zu zwei Gäste. Strandzimmer mit Erdgeschossterrasse oder Balkon im Obergeschoss."
+              },
+              {
+                "name": "Suiten",
+                "detail": "Junior-Gartensuite 64 m² und Chedi Suite 78 m² für bis zu drei Gäste; Angaben zur Junior Suite mit Meerblick unterscheiden sich je nach Quelle, Kategorie bestätigen. Verbindungszimmer und barrierearme Zimmer auf Anfrage."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pools, Strand und Wellness",
+                "detail": "Drei Pools: Haupt-, Social- und Kleinkinderpool; Haupt- und Kinderpool im Winter beheizt. Private Naturbucht, Fitnessraum, Sauna, Dampfbad und Spa. Behandlungen, Yoga und manche Wassersportarten ggf. gegen Gebühr."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Gastronomie",
+                "detail": "Im Hauptrestaurant Frühstück und Abendessen, im Nihon japanische Küche auf der Dachterrasse, im Beach House Speisen und Getränke am Strand. Verpflegung, Leistungen und Tischreservierung vorab bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Anreise und Familien",
+                "detail": "Check-in ab 15:00, Check-out bis 12:00; Hauptgast mindestens 18 Jahre. Kinder willkommen, keine Haustiere. Eine barrierearme Unterkunft ausgewiesen. Flughafentransfer gegen Aufpreis; laut El Gouna etwa 45 Minuten ab HRG."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres",
+                "detail": "Deluxe jardin 35–44 m² et Premium vue mer ou front de mer 35 m², pour deux personnes. Les chambres en front de mer disposent d’une terrasse au rez-de-chaussée ou d’un balcon en étage."
+              },
+              {
+                "name": "Suites",
+                "detail": "Junior jardin 64 m² et Chedi Suite 78 m², jusqu’à trois personnes. La superficie de la Junior vue mer varie selon les sources : confirmer la catégorie. Chambres communicantes et adaptées sur demande."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscines, plage et bien-être",
+                "detail": "Trois piscines : principale, détente et enfants ; principale et enfants chauffées en hiver. Crique naturelle privée, salle de sport, sauna, hammam et spa. Soins, yoga et certains sports nautiques peuvent être payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Petit-déjeuner et dîner au restaurant principal, cuisine japonaise au Nihon sur le toit, repas et boissons au Beach House. Confirmer la formule, les prestations et les réservations de table."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Arrivée et familles",
+                "detail": "Arrivée 15 h, départ 12 h ; voyageur principal âgé d’au moins 18 ans. Enfants acceptés, animaux non admis. Un hébergement adapté est indiqué. Transfert aéroport payant, trajet d’environ 45 minutes selon El Gouna."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones",
+                "detail": "Deluxe jardín de 35–44 m² y Premium vista al mar o frente a la playa de 35 m², para dos huéspedes. Frente a la playa, terraza en planta baja o balcón superior."
+              },
+              {
+                "name": "Suites",
+                "detail": "Junior jardín 64 m² y Chedi Suite 78 m², hasta tres huéspedes. La superficie de la Junior vista al mar difiere entre fuentes; confirmar categoría. Habitaciones comunicadas y accesibles bajo petición."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscinas, playa y bienestar",
+                "detail": "Tres piscinas: principal, social e infantil; principal e infantil climatizadas en invierno. Cala natural privada, gimnasio, sauna, vapor y spa. Tratamientos, yoga y algunos deportes acuáticos pueden tener coste adicional."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración",
+                "detail": "Desayuno y cena en el restaurante principal, cocina japonesa en Nihon en la azotea y comidas y bebidas en Beach House. Confirmar régimen, inclusiones y reserva de mesa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Llegada y familias",
+                "detail": "Entrada 15:00, salida 12:00; huésped principal de al menos 18 años. Se admiten niños, no mascotas. Una unidad adaptada anunciada. Traslado al aeropuerto de pago; unos 45 minutos desde HRG según El Gouna."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere",
+                "detail": "Deluxe giardino 35–44 m², Premium vista mare o fronte spiaggia 35 m², per due ospiti. Le camere fronte spiaggia hanno terrazza al piano terra o balcone al piano superiore."
+              },
+              {
+                "name": "Suite",
+                "detail": "Junior giardino 64 m² e Chedi Suite 78 m², fino a tre ospiti. Le fonti indicano metrature diverse per Junior vista mare; confermare la categoria. Camere comunicanti e accessibili su richiesta."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscine, spiaggia e benessere",
+                "detail": "Tre piscine: principale, relax e bambini; principale e bambini riscaldate in inverno. Baia naturale privata, palestra, sauna, bagno turco e spa. Trattamenti, yoga e alcuni sport acquatici possono essere a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Colazione e cena al ristorante principale, cucina giapponese al Nihon sul tetto e pasti e bevande al Beach House. Confermare trattamento, inclusioni e prenotazione del tavolo."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Arrivo e famiglie",
+                "detail": "Check-in 15:00, check-out 12:00; ospite principale di almeno 18 anni. Bambini ammessi, animali non ammessi. Un alloggio accessibile indicato. Transfer a pagamento; circa 45 minuti da HRG secondo El Gouna."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "Deluxe z widokiem na ogród 35–44 m², Premium z widokiem na morze lub przy plaży 35 m², dla dwóch gości. Przy plaży taras na parterze lub balkon na piętrze."
+              },
+              {
+                "name": "Apartamenty",
+                "detail": "Junior Garden 64 m² i Chedi Suite 78 m² dla maksymalnie trzech gości. Dane o powierzchni Junior Sea View różnią się, potwierdź kategorię. Pokoje łączone oraz dostępne na życzenie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Baseny, plaża i wellness",
+                "detail": "Trzy baseny: główny, rekreacyjny i dziecięcy; główny i dziecięcy ogrzewane zimą. Prywatna zatoczka, siłownia, sauna, łaźnia parowa i spa. Zabiegi, joga i niektóre sporty wodne mogą być płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Gastronomia",
+                "detail": "Śniadanie i kolacja w restauracji głównej, japońska kuchnia w Nihon na dachu, posiłki i napoje w Beach House. Potwierdź wyżywienie, zakres świadczeń i rezerwację stolika."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przyjazd i rodziny",
+                "detail": "Zameldowanie 15:00, wymeldowanie 12:00; główny gość minimum 18 lat. Dzieci mile widziane, zwierzęta niedozwolone. Jeden dostosowany pokój. Transfer płatny, około 45 minut z HRG według El Gouna."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "Deluxe s výhledem do zahrady 35–44 m², Premium s výhledem na moře nebo přímo u pláže 35 m², pro dva hosty. U pláže terasa v přízemí nebo balkon v patře."
+              },
+              {
+                "name": "Apartmá",
+                "detail": "Junior Garden 64 m² a Chedi Suite 78 m² až pro tři hosty. Údaje o ploše Junior Sea View se mezi zdroji liší, potvrďte kategorii. Propojené a bezbariérové pokoje na vyžádání."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Bazény, pláž a wellness",
+                "detail": "Tři bazény: hlavní, relaxační a dětský; hlavní a dětský v zimě vyhřívané. Soukromá přírodní zátoka, posilovna, sauna, pára a spa. Procedury, jóga a některé vodní sporty mohou být zpoplatněny."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Snídaně a večeře v hlavní restauraci, japonská kuchyně v Nihon na střeše a jídla a nápoje v Beach House. Potvrďte stravovací tarif, služby a rezervaci stolu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Příjezd a rodiny",
+                "detail": "Příjezd od 15:00, odjezd do 12:00; hlavní host nejméně 18 let. Děti vítány, zvířata nepovolena. Jedna bezbariérová jednotka. Transfer za poplatek, dle El Gouna z HRG asi 45 minut."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера",
+                "detail": "Deluxe с видом на сад 35–44 м² и Premium с видом на море или у пляжа 35 м², на двоих. Номера у пляжа с террасой на первом этаже или балконом выше."
+              },
+              {
+                "name": "Люксы",
+                "detail": "Junior Garden 64 м² и Chedi Suite 78 м² до трёх гостей. Площадь Junior Sea View в источниках различается — уточните категорию. Смежные и адаптированные номера по запросу."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Бассейны, пляж и спа",
+                "detail": "Три бассейна: главный, для отдыха и детский; главный и детский подогреваются зимой. Частная природная бухта, тренажёрный зал, сауна, парная и спа. Процедуры, йога и некоторые водные виды спорта могут оплачиваться отдельно."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Завтрак и ужин в главном ресторане, японская кухня в Nihon на крыше, еда и напитки в Beach House. Уточните тип питания, включённые услуги и бронирование столика."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Заезд и семьи",
+                "detail": "Заезд с 15:00, выезд до 12:00; главный гость не младше 18 лет. Дети приветствуются, животные не допускаются. Указан один адаптированный номер. Трансфер платный, около 45 минут из HRG по данным El Gouna."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar",
+                "detail": "Bahçe manzaralı Deluxe 35–44 m², deniz manzaralı veya sahilde Premium 35 m², iki misafire kadar. Sahil odalarında zemin kat terası veya üst kat balkonu bulunur."
+              },
+              {
+                "name": "Süitler",
+                "detail": "Junior Garden 64 m² ve Chedi Suite 78 m², üç misafire kadar. Junior Sea View alanı kaynaklarda farklıdır, kategoriyi teyit edin. Bağlantılı ve erişilebilir odalar talep üzerine."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Havuzlar, plaj ve wellness",
+                "detail": "Ana, sosyal ve çocuk havuzları; ana ve çocuk havuzları kışın ısıtılır. Özel doğal koy, spor salonu, sauna, buhar ve spa. Bakımlar, yoga ve bazı su sporları ücretli olabilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "Ana restoranda kahvaltı ve akşam yemeği, çatıdaki Nihon’da Japon mutfağı, Beach House’da yemek ve içecekler. Konaklama planını, dahil hizmetleri ve masa rezervasyonunu teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Giriş ve aileler",
+                "detail": "Giriş 15:00, çıkış 12:00; ana misafir en az 18 yaşında olmalı. Çocuklar kabul edilir, evcil hayvan kabul edilmez. Bir erişilebilir konaklama birimi belirtilir. Havaalanı transferi ücretli, El Gouna’ya göre HRG’den yaklaşık 45 dakika."
               }
             ]
           }
