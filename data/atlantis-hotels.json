@@ -12927,86 +12927,294 @@
       "district": "Mangroovy",
       "stars": 0,
       "features": [
-        "pool"
+        "pool",
+        "beach",
+        "family",
+        "spa",
+        "suites",
+        "accessible"
       ],
-      "rooms": 0,
-      "airport": 0,
-      "source": "https://www.hilton.com/en/locations/egypt/hurghada/",
+      "rooms": 381,
+      "airport": 40,
+      "source": "https://www.hilton.com/en/hotels/hrgegdi-doubletree-mangroovy-el-gouna-resort/",
       "profile": {
         "rooms": [
           {
-            "name": "King and double-bed rooms",
-            "detail": "King and two-double-bed categories are listed. Some Superior rooms offer pool access rather than just a pool view."
-          },
-          {
-            "name": "Suites and connecting rooms",
-            "detail": "One- and two-bedroom suites are listed, plus connecting family rooms with two singles and a king."
-          },
-          {
-            "name": "Mobility-access king",
-            "detail": "A king room designed for mobility access is listed. Confirm exact clearances and bathroom setup directly."
+            "name": "Rooms, suites and access",
+            "detail": "Hilton’s 2025 materials describe 381 rooms and suites. Standard and Superior rooms are 37 m² with king or two double beds; Deluxe is 52 m². Selected Superior categories give plunge-pool access, not just a view. One-bedroom suites are 78 or 92 m² with a kitchenette. Accessible rooms and connecting family rooms can be requested. Verify configuration, occupancy and operational availability."
           }
         ],
         "facilities": [
           {
-            "name": "Pools, beach and family",
-            "detail": "Two outdoor pools, a private beach area, a gym, spa services and a kids’ club are listed."
+            "name": "Beach, pools and family facilities",
+            "detail": "The Mangroovy property has a private sandy beach, outdoor swimming pools, a playground, free standard Wi-Fi, fitness facilities and a spa. Its earlier fact sheet lists a children's club and separate child/adult pools; confirm current arrangements and opening times, and whether spa treatments cost extra."
           }
         ],
         "dining": [
           {
-            "name": "The Kitchen",
-            "detail": "The main restaurant serves all three meals. Halal, vegetarian, vegan, gluten-free and dairy-free options are listed."
+            "name": "Dining and breakfast",
+            "detail": "The Kitchen serves all three meals with regional and international cooking. Dryp Coffee Hub offers coffee and snacks, while Social Creatures Cocktail Bar serves drinks, including alcohol-free options. Hilton lists a buffet breakfast but the pricing text is inconsistent: breakfast inclusion depends on the booked rate. Confirm meal plan and any extra charges."
           }
         ],
         "tips": [
           {
-            "name": "Arrival, departure and pets",
-            "detail": "Check-in from 15:00; checkout by 12:00. Children are welcome; pets are not allowed."
+            "name": "Location and hotel policies",
+            "detail": "Hilton gives Hurghada Airport as 40 km, about 45 minutes away; no hotel airport shuttle is listed. The Kite Center is within 1 km and Festival Plaza about five minutes by car. Check-in from 15:00, checkout by noon; no pets. Cancellation depends on rate and dates. The current Hilton page does not establish an official star rating."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف كينج وغرف بسريرين مزدوجين",
-                "detail": "فيه غرف بسرير كينج وغرف بسريرين مزدوجين. بعض فئات سوبيريور بتوفر دخول للمسبح، مش مجرد إطلالة عليه."
-              },
-              {
-                "name": "أجنحة وغرف متصلة",
-                "detail": "أجنحة بغرفة نوم أو غرفتين، وغرف عائلية متصلة بسريرين منفصلين وسرير كينج."
-              },
-              {
-                "name": "غرفة كينج مهيأة للحركة",
-                "detail": "فيه فئة كينج مهيأة لسهولة الحركة. اتأكد مباشرة من عرض الأبواب وتجهيز الحمام."
+                "name": "الغرف والأجنحة وسهولة الوصول",
+                "detail": "تشير مواد هيلتون لعام 2025 إلى 381 غرفة وجناحًا. مساحة الغرف العادية والسوبيريور 37 م² بسرير كينج أو سريرين مزدوجين، والديلوكس 52 م². بعض فئات السوبيريور تتيح الوصول إلى مسبح صغير وليس مجرد الإطلالة عليه. الأجنحة بغرفة نوم واحدة مساحتها 78 أو 92 م² ومزودة بمطبخ صغير. تتوفر غرف مهيأة وغرف عائلية متصلة بالطلب. يُؤكد التوزيع والسعة والتوافر الفعلي."
               }
             ],
             "facilities": [
               {
-                "name": "المسابح والشاطئ والعائلات",
-                "detail": "مسبحان خارجيان ومنطقة شاطئ خاصة وجيم وخدمات سبا ونادي أطفال."
+                "name": "الشاطئ والمسابح ومرافق العائلات",
+                "detail": "للمنتجع في مانجروفي شاطئ رملي خاص ومسابح خارجية وملعب أطفال وواي فاي أساسي مجاني وجيم وسبا. تذكر نشرة الفندق السابقة ناديًا للأطفال ومسابح منفصلة لهم وللبالغين؛ تُراجع مواعيد التشغيل والترتيبات الحالية ورسوم جلسات السبا."
               }
             ],
             "dining": [
               {
-                "name": "ذا كيتشن",
-                "detail": "المطعم الرئيسي بيقدم التلات وجبات. فيه اختيارات حلال ونباتية وبلا جلوتين أو ألبان."
+                "name": "المطاعم والإفطار",
+                "detail": "يقدم The Kitchen الوجبات الثلاث بأطباق إقليمية وعالمية. ويقدم Dryp Coffee Hub القهوة والوجبات الخفيفة، وSocial Creatures المشروبات بما فيها اختيارات دون كحول. يذكر هيلتون بوفيه إفطار لكن نص السعر متباين؛ شمول الإفطار حسب الحجز، ويُؤكد نظام الوجبات وأي رسوم إضافية."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة والحيوانات الأليفة",
-                "detail": "الدخول من ٣ عصرًا والمغادرة لحد الظهر. الأطفال مرحب بيهم والحيوانات الأليفة غير مسموح بيها."
+                "name": "الموقع وسياسات الفندق",
+                "detail": "يذكر هيلتون أن مطار الغردقة على بعد 40 كم، أي نحو 45 دقيقة؛ لا توجد خدمة نقل مطار من الفندق بحسب الموقع. مركز الكايت على مسافة أقل من كيلومتر وفستيفال بلازا نحو خمس دقائق بالسيارة. الوصول من 15:00 والمغادرة حتى الظهر، والحيوانات الأليفة غير مسموحة. الإلغاء حسب السعر والتواريخ. تصنيف النجوم الرسمي غير مؤكد لدى هيلتون."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer, Suiten und Barrierefreiheit",
+                "detail": "Hiltons Unterlagen von 2025 nennen 381 Zimmer und Suiten. Standard- und Superior-Zimmer messen 37 m² mit King- oder zwei Doppelbetten, Deluxe 52 m². Einige Superior-Kategorien haben Zugang zum Tauchbecken statt nur Ausblick. Suiten mit einem Schlafzimmer sind 78 oder 92 m² groß und haben eine Küchenzeile. Barrierefreie und verbundene Familienzimmer auf Anfrage. Belegung, Ausstattung und aktuelle Verfügbarkeit bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pools und Familien",
+                "detail": "Das Resort in Mangroovy bietet einen privaten Sandstrand, Außenpools, Spielplatz, kostenloses Standard-WLAN, Fitnessbereich und Spa. Ein früheres Faktenblatt nennt Kinderclub und separate Kinder- und Erwachsenenbecken; aktuelle Regelungen, Öffnungszeiten und Spa-Kosten erfragen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Gastronomie und Frühstück",
+                "detail": "The Kitchen serviert drei Mahlzeiten mit regionalen und internationalen Speisen. Dryp Coffee Hub bietet Kaffee und Snacks, Social Creatures Drinks und alkoholfreie Alternativen. Hilton nennt ein Frühstücksbuffet, doch die Preisangaben widersprechen sich; Frühstück ist tarifabhängig. Verpflegung und Zusatzkosten vor Buchung bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Hotelregeln",
+                "detail": "Laut Hilton liegt der Flughafen Hurghada 40 km beziehungsweise etwa 45 Minuten entfernt; kein eigener Flughafenshuttle ist angegeben. Kite Center weniger als 1 km und Festival Plaza etwa fünf Autominuten. Anreise ab 15 Uhr, Abreise bis 12 Uhr; keine Haustiere. Stornierung abhängig von Tarif und Reisedaten. Eine offizielle Sternekategorie ist auf Hiltons Seite nicht belegt."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres, suites et accessibilité",
+                "detail": "Les documents Hilton de 2025 indiquent 381 chambres et suites. Les chambres Standard et Superior font 37 m² avec lit king ou deux lits doubles, les Deluxe 52 m². Certaines Superior donnent accès à un petit bassin et non une simple vue. Les suites à une chambre font 78 ou 92 m² avec kitchenette. Chambres accessibles et familiales communicantes sur demande. Confirmer configuration, capacité et disponibilité réelle."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscines et familles",
+                "detail": "Le resort de Mangroovy propose plage privée de sable, piscines extérieures, aire de jeux, Wi-Fi standard gratuit, salle de sport et spa. Une ancienne fiche mentionne club enfants et bassins séparés enfants/adultes ; vérifier les dispositions, horaires et éventuels frais de soins actuels."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration et petit-déjeuner",
+                "detail": "The Kitchen propose trois repas, avec plats régionaux et internationaux. Dryp Coffee Hub sert cafés et snacks, Social Creatures des boissons dont des options sans alcool. Hilton mentionne un buffet de petit-déjeuner, mais les indications tarifaires divergent ; inclusion selon le tarif réservé. Confirmer repas et éventuels suppléments."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et conditions de séjour",
+                "detail": "Selon Hilton, l’aéroport d’Hurghada est à 40 km, environ 45 minutes ; aucune navette d’aéroport de l’hôtel n’est indiquée. Kite Center à moins de 1 km et Festival Plaza à cinq minutes en voiture environ. Arrivée à partir de 15 h, départ à midi ; animaux non admis. Annulation selon tarif et dates. Le site Hilton ne confirme pas de classement officiel en étoiles."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера, люксы и доступность",
+                "detail": "В материалах Hilton 2025 года указаны 381 номер и люкс. Стандартные номера и Superior — 37 м², кровать king-size или две двуспальные; Deluxe — 52 м². В некоторых Superior предусмотрен выход к небольшому бассейну, а не только вид. Люксы с одной спальней — 78 или 92 м² с мини-кухней. Доступные и смежные семейные номера по запросу. Уточняйте планировку, вместимость и фактическое наличие."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейны и семейная инфраструктура",
+                "detail": "Курорт в Mangroovy предлагает частный песчаный пляж, открытые бассейны, детскую площадку, бесплатный стандартный Wi-Fi, фитнес-зал и спа. В прежнем описании указаны детский клуб и отдельные бассейны для детей/взрослых; уточняйте текущие правила, часы работы и оплату спа-процедур."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание и завтрак",
+                "detail": "The Kitchen подаёт три основных приёма пищи, региональные и международные блюда. Dryp Coffee Hub предлагает кофе и закуски, Social Creatures — напитки, в том числе безалкогольные. Hilton указывает завтрак-буфет, но условия цены противоречивы; включение зависит от тарифа. Уточняйте питание и доплаты."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и правила",
+                "detail": "По данным Hilton, аэропорт Хургады в 40 км, примерно 45 минут езды; трансфер-шаттл отеля не указан. Kite Center менее чем в 1 км, Festival Plaza примерно в пяти минутах на машине. Заезд с 15:00, выезд до полудня; животные не допускаются. Отмена зависит от тарифа и дат. Сайт Hilton не подтверждает официальную категорию звёзд."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje, apartamenty i dostępność",
+                "detail": "Materiały Hilton z 2025 r. wymieniają 381 pokoi i apartamentów. Standard i Superior mają 37 m², łóżko king lub dwa podwójne; Deluxe 52 m². Niektóre Superior zapewniają dostęp do małego basenu, nie tylko widok. Apartamenty z jedną sypialnią mają 78 lub 92 m² oraz aneks kuchenny. Pokoje dostępne dla osób z niepełnosprawnościami i pokoje rodzinne łączone na życzenie. Potwierdzić układ, liczbę gości i dostępność."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, baseny i rodziny",
+                "detail": "Resort w Mangroovy oferuje prywatną piaszczystą plażę, baseny zewnętrzne, plac zabaw, bezpłatne standardowe Wi-Fi, siłownię i spa. Starsza karta informacyjna podaje klub dziecięcy i oddzielne baseny dla dzieci/dorosłych; sprawdzić aktualne zasady, godziny i opłaty za zabiegi."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie i śniadanie",
+                "detail": "The Kitchen podaje trzy posiłki, z kuchnią regionalną i międzynarodową. Dryp Coffee Hub oferuje kawę i przekąski, Social Creatures napoje, w tym bezalkoholowe. Hilton wymienia śniadanie w formie bufetu, lecz informacje o cenie są niespójne; wliczenie zależy od taryfy. Potwierdzić posiłki i dopłaty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lokalizacja i zasady hotelu",
+                "detail": "Według Hilton lotnisko Hurghada leży 40 km, około 45 minut jazdy; hotel nie podaje własnego transferu lotniskowego. Kite Center poniżej 1 km, Festival Plaza około pięciu minut autem. Zameldowanie od 15:00, wymeldowanie do południa; bez zwierząt. Anulowanie według taryfy i dat. Hilton nie potwierdza oficjalnej kategorii gwiazdek."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere, suite e accessibilità",
+                "detail": "I materiali Hilton del 2025 indicano 381 camere e suite. Standard e Superior sono di 37 m² con letto king o due matrimoniali; Deluxe 52 m². Alcune Superior danno accesso a una piccola piscina anziché offrire solo una vista. Suite con una camera da 78 o 92 m² e angolo cottura. Camere accessibili e familiari comunicanti su richiesta. Confermare disposizione, capienza e disponibilità effettiva."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscine e famiglie",
+                "detail": "Il resort a Mangroovy propone spiaggia privata sabbiosa, piscine all’aperto, area giochi, Wi-Fi standard gratuito, palestra e spa. Una scheda precedente indica miniclub e vasche separate per bambini e adulti: verificare regole, orari e costi dei trattamenti."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione e colazione",
+                "detail": "The Kitchen serve tre pasti con cucina regionale e internazionale. Dryp Coffee Hub offre caffè e snack, Social Creatures bevande anche analcoliche. Hilton indica un buffet di colazione, ma il testo del prezzo è incoerente; l’inclusione dipende dalla tariffa. Confermare pasti ed eventuali supplementi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e condizioni",
+                "detail": "Secondo Hilton l’aeroporto di Hurghada dista 40 km, circa 45 minuti; non è indicata una navetta aeroportuale dell’hotel. Kite Center entro 1 km e Festival Plaza a circa cinque minuti in auto. Check-in dalle 15, check-out entro mezzogiorno; animali non ammessi. Cancellazione secondo tariffa e date. Il sito Hilton non conferma la categoria ufficiale in stelle."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones, suites y accesibilidad",
+                "detail": "El material de Hilton de 2025 indica 381 habitaciones y suites. Las Standard y Superior son de 37 m² con cama king o dos dobles; Deluxe de 52 m². Algunas Superior tienen acceso a una pequeña piscina, no solo vistas. Suites de un dormitorio de 78 o 92 m² con cocina pequeña. Habitaciones accesibles y familiares comunicadas bajo petición. Confirmar distribución, ocupación y disponibilidad efectiva."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscinas y familias",
+                "detail": "El resort en Mangroovy dispone de playa privada de arena, piscinas al aire libre, parque infantil, Wi-Fi estándar gratuito, gimnasio y spa. Una ficha anterior señala club infantil y piscinas separadas para niños y adultos; consultar normas actuales, horarios y costes de tratamientos."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración y desayuno",
+                "detail": "The Kitchen sirve las tres comidas con platos regionales e internacionales. Dryp Coffee Hub ofrece café y aperitivos; Social Creatures, bebidas también sin alcohol. Hilton anuncia desayuno bufé, pero las indicaciones de precio son contradictorias; su inclusión depende de la tarifa. Confirmar comidas y suplementos."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y condiciones",
+                "detail": "Según Hilton, el aeropuerto de Hurghada está a 40 km, unos 45 minutos; no figura un servicio de traslado propio al aeropuerto. Kite Center a menos de 1 km y Festival Plaza a unos cinco minutos en coche. Entrada desde las 15:00, salida a mediodía; no admite mascotas. Cancelación según tarifa y fechas. Hilton no confirma la categoría oficial de estrellas."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje, apartmá a přístupnost",
+                "detail": "Materiály Hiltonu z roku 2025 uvádějí 381 pokojů a apartmá. Standard a Superior mají 37 m² s postelí king nebo dvěma dvoulůžky; Deluxe 52 m². Některé Superior umožňují vstup do malého bazénu, ne pouze výhled. Apartmá s jednou ložnicí mají 78 nebo 92 m² a kuchyňský kout. Bezbariérové a propojené rodinné pokoje na vyžádání. Ověřte dispozici, kapacitu a skutečnou dostupnost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazény a rodiny",
+                "detail": "Resort v Mangroovy nabízí soukromou písečnou pláž, venkovní bazény, hřiště, bezplatné standardní Wi-Fi, fitness a spa. Starší informační list uvádí dětský klub a oddělené bazény pro děti a dospělé; ověřte aktuální pravidla, otevírací dobu a cenu procedur."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování a snídaně",
+                "detail": "The Kitchen podává tři jídla s regionální a mezinárodní kuchyní. Dryp Coffee Hub nabízí kávu a občerstvení, Social Creatures i nealkoholické nápoje. Hilton uvádí bufetovou snídani, avšak informace o ceně si odporují; zahrnutí závisí na tarifu. Ověřte stravování a příplatky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a hotelové podmínky",
+                "detail": "Podle Hiltonu je letiště Hurghada 40 km, přibližně 45 minut jízdy; vlastní letištní shuttle hotel neuvádí. Kite Center do 1 km, Festival Plaza asi pět minut autem. Příjezd od 15:00, odjezd do poledne; zvířata nejsou povolena. Storno dle tarifu a termínu. Hilton na webu nepotvrzuje oficiální počet hvězdiček."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar, süitler ve erişilebilirlik",
+                "detail": "Hilton'un 2025 belgelerinde 381 oda ve süit belirtiliyor. Standart ve Superior odalar 37 m², king veya iki çift kişilik yataklı; Deluxe 52 m². Bazı Superior odalarda sadece manzara değil küçük havuza erişim vardır. Tek yatak odalı süitler 78 veya 92 m² ve mini mutfaklıdır. Erişilebilir ve bağlantılı aile odaları talep edilebilir. Düzen, kapasite ve fiili müsaitliği teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuzlar ve aileler",
+                "detail": "Mangroovy'deki tesis özel kumlu plaj, açık havuzlar, çocuk oyun alanı, ücretsiz standart Wi-Fi, spor salonu ve spa sunuyor. Eski bilgi formunda çocuk kulübü ve ayrı çocuk/yetişkin havuzları belirtiliyor; güncel kuralları, çalışma saatlerini ve spa ücretlerini kontrol edin."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme ve kahvaltı",
+                "detail": "The Kitchen üç öğünde bölgesel ve uluslararası yemekler sunuyor. Dryp Coffee Hub kahve ve atıştırmalıklar, Social Creatures alkolsüz seçenekler dahil içecekler sunuyor. Hilton açık büfe kahvaltı belirtiyor ancak ücret bilgisi tutarsız; kahvaltının dahil olup olmadığı tarifeye bağlı. Öğünleri ve ek ücretleri teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve otel kuralları",
+                "detail": "Hilton’a göre Hurghada Havalimanı 40 km, yaklaşık 45 dakika; otelin havalimanı servisi belirtilmiyor. Kite Center 1 km içinde, Festival Plaza arabayla yaklaşık beş dakika. Giriş 15:00'ten, çıkış öğlene kadar; evcil hayvan kabul edilmez. İptal tarifeye ve tarihlere bağlıdır. Hilton sitesinde resmi yıldız sayısı doğrulanmıyor."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-31",
         "sources": [
-          "https://www.booking.com/hotel/eg/doubletree-by-hilton-mangroovy-el-gouna-resort.html"
-        ]
+          "https://www.booking.com/hotel/eg/doubletree-by-hilton-mangroovy-el-gouna-resort.html",
+          "https://www.hilton.com/en/hotels/hrgegdi-doubletree-mangroovy-el-gouna-resort/",
+          "https://www.hilton.com/en/hotels/hrgegdi-doubletree-mangroovy-el-gouna-resort/rooms/",
+          "https://www.hilton.com/en/hotels/hrgegdi-doubletree-mangroovy-el-gouna-resort/dining/",
+          "https://www.hilton.com/en/hotels/hrgegdi-doubletree-mangroovy-el-gouna-resort/hotel-info/",
+          "https://hiltoncontenthub.com/uploads/2025/04/2025_Hilton-March-Global-Openings-and-Pipeline-Report_TA.pdf#page=14",
+          "https://kompastour.com/useruploads/tiny_MCE/egypt/hurghada_elgouna/doubletree_by_hilton_mangroovy_elgouna/Fact_Sheet.pdf",
+          "https://joinup.cz/en/hotel/66085",
+          "https://stories.hilton.com/releases/where-hilton-is-opening-and-renovating-this-season-2025-q3"
+        ],
+        "official": "https://www.hilton.com/en/hotels/hrgegdi-doubletree-mangroovy-el-gouna-resort/",
+        "policy": "family",
+        "beach": "private"
       }
     },
     {
