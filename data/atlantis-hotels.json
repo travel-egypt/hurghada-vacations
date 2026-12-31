@@ -1141,79 +1141,287 @@
       "name": "AMC Royal Hotel & Spa",
       "area": "ahyaa",
       "district": "Al Ahyaa",
-      "stars": 0,
+      "stars": 5,
       "features": [
+        "pool",
+        "beach",
+        "family",
         "spa"
       ],
       "rooms": 0,
-      "airport": 0,
-      "source": "https://www.thomascook.com/holidays/egypt/red-sea/hurghada-region/hotels",
+      "airport": 13,
+      "source": "https://www.booking.com/hotel/eg/amc-royal.html",
       "profile": {
         "rooms": [
           {
-            "name": "Standard and triple rooms",
-            "detail": "Garden, pool and side sea views are listed for both Standard and Triple categories."
-          },
-          {
-            "name": "Junior and Honeymoon suites",
-            "detail": "Junior Suite lists a king bed and sofa bed; Honeymoon Suite lists a queen bed."
+            "name": "Rooms",
+            "detail": "The hotel's information lists 34 m² standard/premium rooms, 45 m² family rooms, 90 m² connected family rooms and 55 m² junior suites (including balcony and bathroom); confirm the exact category and occupancy."
           }
         ],
         "facilities": [
           {
-            "name": "Beach, pools and mobility",
-            "detail": "Private beach and two outdoor pools including a children’s pool. Wheelchair access and a bathroom emergency cord are listed; confirm your unit’s layout directly."
+            "name": "Beach and leisure",
+            "detail": "Private sandy beach, swimming pools, aqua park, children's facilities, gym and spa. Slide age/height limits, seasonal heating and paid treatments or water sports should be confirmed."
           }
         ],
         "dining": [
           {
-            "name": "Four restaurants",
-            "detail": "The listing names Blue Lagoon, Palm Island and Kona Kai among four dining venues; check your plan’s inclusions."
+            "name": "Dining and meal plans",
+            "detail": "Main buffet, Italian and Asian dining are advertised. All-inclusive inclusions, alcohol and à la carte charges vary by booked rate; confirm before booking."
           }
         ],
         "tips": [
           {
-            "name": "Reception and families",
-            "detail": "Check-in 14:00–21:00; checkout 07:30–12:00. Children are welcome; cot and extra-bed availability depends on the room. Pets are not accepted."
+            "name": "Planning your stay",
+            "detail": "Approximately 13 km from the airport per the hotel fact sheet. Ask Atlantis about transfer, accessibility, cot availability and current check-in/out and child policies."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف ستاندرد وتريبل",
-                "detail": "فئات ستاندرد وتريبل بإطلالات على الحديقة أو المسبح أو إطلالة بحر جانبية."
-              },
-              {
-                "name": "جناح جونيور وشهر العسل",
-                "detail": "جناح جونيور بسرير كينج وكنبة سرير، وجناح شهر العسل بسرير كوين."
+                "name": "الغرف",
+                "detail": "تذكر ورقة معلومات الفندق غرف ستاندرد وبريميوم 34 م² وغرف عائلية 45 م² وغرف عائلية متصلة 90 م² وجناح جونيور 55 م² (شامل الشرفة والحمام). يرجى تأكيد الفئة والسعة."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسابح وسهولة الحركة",
-                "detail": "شاطئ خاص ومسبحان خارجيان، منهم مسبح أطفال. الدخول بالكراسي المتحركة وحبل طوارئ في الحمام مذكورين؛ اتأكد من تجهيز وحدتك مباشرة."
+                "name": "الشاطئ والترفيه",
+                "detail": "شاطئ رملي خاص ومسابح وأكوا بارك ومرافق للأطفال وصالة رياضية وسبا. يرجى التأكد من قيود السن والطول للزحاليق والتدفئة الموسمية ورسوم العلاجات والرياضات المائية."
               }
             ],
             "dining": [
               {
-                "name": "أربع مطاعم",
-                "detail": "بلو لاجون وبالم آيلاند وكونا كاي من ضمن أربعة مطاعم مذكورة. اتأكد من المشمول في نظام الإقامة."
+                "name": "المطاعم وأنظمة الإقامة",
+                "detail": "بوفيه رئيسي ومأكولات إيطالية وآسيوية. المشمول في الإقامة الشاملة والمشروبات الكحولية ورسوم المطاعم حسب الطلب تختلف باختلاف السعر المحجوز؛ يرجى التأكد قبل الحجز."
               }
             ],
             "tips": [
               {
-                "name": "الاستقبال والعائلات",
-                "detail": "الدخول من ٢ لـ٩ مساءً والمغادرة من ٧:٣٠ صباحًا لحد الظهر. الأطفال مرحب بيهم، والأسرة الإضافية وأسرّة الأطفال حسب الغرفة والتوافر. الحيوانات الأليفة غير مسموح بيها."
+                "name": "ترتيب الإقامة",
+                "detail": "يبعد نحو 13 كم عن المطار وفق ورقة معلومات الفندق. اسأل أتلانتس عن الانتقال وتجهيزات الوصول وأسرّة الأطفال ومواعيد الدخول والمغادرة وسياسة الأطفال الحالية."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer",
+                "detail": "Das Hotel-Datenblatt nennt Standard-/Premiumzimmer mit 34 m², Familienzimmer mit 45 m², verbundene Familienzimmer mit 90 m² und Juniorsuiten mit 55 m² (inkl. Balkon und Bad); Kategorie und Belegung bitte bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Freizeit",
+                "detail": "Privater Sandstrand, Pools, Aquapark, Kinderangebote, Fitness und Spa. Alters-/Größenlimits der Rutschen, saisonale Beheizung und Kosten für Anwendungen oder Wassersport bitte bestätigen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants und Verpflegung",
+                "detail": "Hauptbuffet sowie italienische und asiatische Küche. All-inclusive-Leistungen, Alkohol und À-la-carte-Zuschläge hängen vom gebuchten Tarif ab; vor Buchung bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Aufenthalt planen",
+                "detail": "Laut Hotel-Datenblatt ca. 13 km vom Flughafen. Fragen Sie Atlantis nach Transfer, Barrierefreiheit, Babybetten, aktuellen Check-in/-out-Zeiten und Kinderregeln."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера",
+                "detail": "В информационном листе отеля указаны стандартные и премиум-номера 34 м², семейные 45 м², смежные семейные 90 м² и полулюксы 55 м² (с балконом и ванной); уточняйте категорию и вместимость."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и отдых",
+                "detail": "Частный песчаный пляж, бассейны, аквапарк, детские зоны, тренажёрный зал и спа. Уточняйте ограничения по возрасту/росту для горок, сезонный подогрев и платные услуги."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Основной шведский стол, итальянская и азиатская кухня. Состав all inclusive, алкоголь и доплаты за à la carte зависят от тарифа; уточняйте перед бронированием."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Планирование поездки",
+                "detail": "Около 13 км от аэропорта по информационному листу отеля. Уточняйте у Atlantis трансфер, доступность, детские кроватки, время заезда/выезда и детские правила."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres",
+                "detail": "La fiche de l’hôtel indique des chambres standard/premium de 34 m², familiales de 45 m², communicantes de 90 m² et suites junior de 55 m² (balcon et salle de bains compris) ; confirmer catégorie et capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et loisirs",
+                "detail": "Plage privée de sable, piscines, parc aquatique, espaces enfants, salle de sport et spa. Vérifier les limites d’âge/de taille des toboggans, le chauffage saisonnier et les activités payantes."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration et formules",
+                "detail": "Buffet principal, cuisine italienne et asiatique. Les prestations tout compris, l’alcool et les suppléments à la carte dépendent du tarif réservé ; vérifier avant réservation."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Préparer le séjour",
+                "detail": "À environ 13 km de l’aéroport selon la fiche de l’hôtel. Demandez à Atlantis le transfert, l’accessibilité, les lits bébé, les horaires d’arrivée/départ et la politique enfants."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "Karta hotelu podaje pokoje standard/premium 34 m², rodzinne 45 m², połączone rodzinne 90 m² i apartamenty junior 55 m² (z balkonem i łazienką); potwierdź kategorię i liczbę osób."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i rekreacja",
+                "detail": "Prywatna piaszczysta plaża, baseny, aquapark, atrakcje dla dzieci, siłownia i spa. Potwierdź limity wieku/wzrostu na zjeżdżalniach, sezonowe ogrzewanie i płatne usługi."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Bufet główny, kuchnia włoska i azjatycka. Zakres all inclusive, alkohol i dopłaty à la carte zależą od taryfy; potwierdź przed rezerwacją."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Planowanie pobytu",
+                "detail": "Według karty hotelu ok. 13 km od lotniska. Zapytaj Atlantis o transfer, dostępność, łóżeczka, godziny przyjazdu/wyjazdu i zasady dotyczące dzieci."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere",
+                "detail": "La scheda dell’hotel indica camere standard/premium da 34 m², familiari da 45 m², familiari comunicanti da 90 m² e junior suite da 55 m² (balcone e bagno inclusi); confermare categoria e occupazione."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e svago",
+                "detail": "Spiaggia privata di sabbia, piscine, parco acquatico, spazi per bambini, palestra e spa. Verificare limiti di età/altezza degli scivoli, riscaldamento stagionale e servizi a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione e trattamento",
+                "detail": "Buffet principale, cucina italiana e asiatica. I servizi all inclusive, gli alcolici e i supplementi à la carte dipendono dalla tariffa; verificare prima della prenotazione."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Organizzare il soggiorno",
+                "detail": "Circa 13 km dall’aeroporto secondo la scheda dell’hotel. Chiedere ad Atlantis informazioni su transfer, accessibilità, culle, orari di arrivo/partenza e condizioni per bambini."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones",
+                "detail": "La ficha del hotel indica habitaciones estándar/premium de 34 m², familiares de 45 m², familiares comunicadas de 90 m² y suites junior de 55 m² (balcón y baño incluidos); confirmar categoría y ocupación."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y ocio",
+                "detail": "Playa privada de arena, piscinas, parque acuático, zonas infantiles, gimnasio y spa. Confirmar límites de edad/altura de toboganes, calefacción estacional y servicios de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración y régimen",
+                "detail": "Bufé principal, cocina italiana y asiática. Las prestaciones de todo incluido, bebidas alcohólicas y suplementos a la carta dependen de la tarifa; confirmar antes de reservar."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Planificar la estancia",
+                "detail": "A unos 13 km del aeropuerto según la ficha del hotel. Consultar a Atlantis sobre traslado, accesibilidad, cunas, horarios de entrada/salida y política infantil."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje",
+                "detail": "Hotelový informační list uvádí standardní/premium pokoje 34 m², rodinné 45 m², propojené rodinné 90 m² a junior suite 55 m² (včetně balkonu a koupelny); potvrďte kategorii a obsazenost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a volný čas",
+                "detail": "Soukromá písečná pláž, bazény, aquapark, dětské zóny, posilovna a spa. Ověřte věkové/výškové limity skluzavek, sezónní vyhřívání a placené služby."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Hlavní bufet, italská a asijská kuchyně. Rozsah all inclusive, alkohol a příplatky à la carte závisí na tarifu; ověřte před rezervací."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Plánování pobytu",
+                "detail": "Podle informačního listu hotelu asi 13 km od letiště. Zeptejte se Atlantis na transfer, bezbariérovost, dětské postýlky, časy příjezdu/odjezdu a pravidla pro děti."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar",
+                "detail": "Otel bilgi föyünde standart/premium 34 m², aile 45 m², bağlantılı aile 90 m² ve junior süit 55 m² (balkon ve banyo dahil) belirtilir; kategori ve kişi kapasitesini teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve eğlence",
+                "detail": "Özel kum plajı, havuzlar, su parkı, çocuk alanları, spor salonu ve spa. Kaydırak yaş/boy sınırlarını, mevsimsel ısıtmayı ve ücretli hizmetleri teyit edin."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek ve konaklama konsepti",
+                "detail": "Ana açık büfe, İtalyan ve Asya mutfağı. Her şey dahil kapsamı, alkollü içecekler ve alakart ücretleri rezervasyon tarifesine bağlıdır; önceden teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konaklama planı",
+                "detail": "Otel bilgi föyüne göre havalimanına yaklaşık 13 km. Transfer, erişilebilirlik, bebek yatağı, giriş/çıkış saatleri ve çocuk kuralları için Atlantis'e danışın."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "official": "https://www.amcroyalhotelandspa.com/",
+        "reviewed": "2026-12-31",
+        "beach": "sandy-private",
+        "policy": "family",
         "sources": [
-          "https://www.booking.com/hotel/eg/amc-royal.html"
+          "https://www.amcroyalhotelandspa.com/",
+          "https://www.booking.com/hotel/eg/amc-royal.html",
+          "https://cms.joinup.travel/storage/hotel/30454/files_en/AMC-Royal-Hotel-%26-SPA-Fact-Sheet-Eng.pdf"
         ]
       }
     },
