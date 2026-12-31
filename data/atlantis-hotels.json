@@ -12420,93 +12420,296 @@
       "area": "gouna",
       "district": "",
       "stars": 0,
-      "features": [],
-      "rooms": 0,
-      "airport": 0,
-      "source": "https://www.booking.com/city/eg/el-gouna.html",
+      "features": [
+        "lagoon",
+        "pool",
+        "family",
+        "spa",
+        "suites",
+        "accessible"
+      ],
+      "rooms": 132,
+      "airport": 36,
+      "source": "https://www.creekelgouna.com/",
       "profile": {
         "rooms": [
           {
-            "name": "Creek rooms",
-            "detail": "Lagoon- and mountain-view categories are listed, including Premium Lagoon View with a plunge pool."
-          },
-          {
-            "name": "Suites and studios",
-            "detail": "Junior, Deluxe and Executive suites and studios are listed. Selected categories have rooftop space or a plunge pool."
+            "name": "Rooms, studios and suites",
+            "detail": "132 accommodation units ranging from 28 to 94 m². Creek Room: 28 m²; Premium Room and Premium Studio: 35 m². Two-bedroom Executive Suite: 56–65 m², advertised for up to four adults and two children. Studios and suites have kitchenettes. A plunge pool or rooftop hot tub is category-dependent and may cost extra; confirm exact occupancy and configuration."
           }
         ],
         "facilities": [
           {
-            "name": "Sea and pool",
-            "detail": "Private beach area, indoor and outdoor pools including an infinity pool, and a fitness centre."
-          },
-          {
-            "name": "Accessibility and wellness",
-            "detail": "Wheelchair access and toilets with grab rails are listed, alongside a spa and sauna. Confirm the room layout directly."
+            "name": "Lagoon, pools and wellness",
+            "detail": "The property is on a sandy lagoon rather than an open-sea beachfront. Separate adult infinity and children’s pools are heated in winter. There is an outdoor playground and a gym. Spa treatments, sauna, steam room and indoor spa pool are extra; the health-club page specifies age 14 and above."
           }
         ],
         "dining": [
           {
-            "name": "The Butler",
-            "detail": "The main restaurant lists breakfast and dinner, with halal, vegetarian and other dietary options."
+            "name": "Dining",
+            "detail": "The Butler offers breakfast and themed evening dining, with à la carte choices as well as buffets. Lobby, pool and lagoon bars serve refreshments; room service is available. Breakfast/dinner inclusion depends on the booked rate; the rooftop restaurant is not confirmed open."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in 14:00–23:00; checkout 11:30–12:00. The listing asks for photo ID and a credit card at check-in."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "Children of any age are welcome. Cots are on request; pets are not accepted."
+            "name": "Location and family arrangements",
+            "detail": "The hotel advertises a location about five minutes from Downtown and eight from Abu Tig Marina; El Gouna is about 36 km from Hurghada Airport. Accessible and connecting rooms and baby cots are by request, subject to availability. Confirm transfer time, exact rate inclusions and check-in/out before booking."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف كريك",
-                "detail": "فئات بإطلالة على اللاجون أو الجبال، ومنها بريميوم بإطلالة على اللاجون ومسبح غطس صغير."
-              },
-              {
-                "name": "الأجنحة والاستوديوهات",
-                "detail": "تتوفر أجنحة جونيور وديلوكس وتنفيذية واستوديوهات. بعض الفئات فيها مساحة على السطح أو مسبح غطس صغير."
+                "name": "الغرف والاستوديوهات والأجنحة",
+                "detail": "132 وحدة إقامة تتراوح مساحتها بين 28 و94 م². غرفة كريك 28 م²، وغرف واستوديوهات بريميوم 35 م². الجناح التنفيذي بغرفتي نوم 56–65 م²، ومذكور أنه يتسع حتى 4 بالغين وطفلين. الاستوديوهات والأجنحة بمطبخ صغير؛ مسبح الغطس الخاص أو الجاكوزي على السطح حسب الفئة وقد يتطلب رسومًا إضافية. يُؤكد الإشغال والتجهيز."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسابح",
-                "detail": "منطقة شاطئ خاصة ومسابح داخلية وخارجية منها مسبح إنفينيتي، ومركز لياقة."
-              },
-              {
-                "name": "إتاحة الحركة والاسترخاء",
-                "detail": "الإدراج يذكر دخول الكراسي المتحركة ومراحيض بمقابض دعم، بجانب سبا وساونا. اتأكد من تجهيز الغرفة مباشرة."
+                "name": "اللاجون والمسابح والسبا",
+                "detail": "الفندق على لاجون رملي وليس شاطئًا مفتوحًا على البحر. مسبح إنفينيتي للبالغين ومسبح منفصل للأطفال، وكلاهما مدفأ شتاءً. ملعب أطفال خارجي وجيم. علاجات السبا والساونا وغرفة البخار والمسبح الداخلي بالسبا برسوم إضافية؛ يذكر النادي الصحي حدًا عمريًا 14 سنة فأكثر."
               }
             ],
             "dining": [
               {
-                "name": "ذا باتلر",
-                "detail": "المطعم الرئيسي بيقدم الفطار والعشا، مع اختيارات حلال ونباتية وبدائل لأنظمة غذائية مختلفة."
+                "name": "المطاعم",
+                "detail": "مطعم ذا باتلر يقدم الإفطار وعشاء بموضوعات متنوعة مع بوفيه واختيارات من القائمة، بجانب بارات اللوبي والمسبح واللاجون وخدمة الغرف. شمول الوجبات حسب سعر الإقامة؛ افتتاح مطعم السطح غير مؤكد."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الدخول من ٢ لـ١١ مساءً والمغادرة من ١١:٣٠ صباحًا لحد الظهر. عند الدخول مطلوب إثبات شخصية بصورة وبطاقة ائتمان."
-              },
+                "name": "الموقع وترتيبات العائلة",
+                "detail": "يذكر الفندق أنه على بعد نحو خمس دقائق من الداون تاون وثماني دقائق من مارينا أبو تيج. الجونة تبعد نحو 36 كم عن مطار الغردقة. الغرف المهيأة والمتصلة وأسرّة الرضع بالطلب ورهن التوافر. يُرجى تأكيد وقت الترانسفير ومشمولات السعر ومواعيد الوصول والمغادرة قبل الحجز."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "الأطفال والحيوانات الأليفة",
-                "detail": "الأطفال من كل الأعمار مرحب بيهم. أسرّة الأطفال عند الطلب، والحيوانات الأليفة غير مسموح بيها."
+                "name": "Zimmer, Studios und Suiten",
+                "detail": "132 Wohneinheiten von 28 bis 94 m². Creek Room: 28 m²; Premium Room und Premium Studio: 35 m². Executive Suite mit zwei Schlafzimmern: 56–65 m², laut Hotel für bis zu vier Erwachsene und zwei Kinder. Studios und Suiten mit Küchenzeile. Kleines Privatbecken oder Whirlpool auf dem Dach je nach Kategorie und eventuell gegen Aufpreis; Belegung und Ausstattung bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Lagune, Pools und Wellness",
+                "detail": "Das Hotel liegt an einer Sandlagune, nicht direkt am offenen Meer. Infinity-Pool für Erwachsene und separates Kinderbecken, beide im Winter beheizt. Außenspielplatz und Fitnessraum. Spa-Behandlungen, Sauna, Dampfbad und Spa-Innenpool gegen Aufpreis; das Health Club-Angebot nennt ein Mindestalter von 14 Jahren."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Gastronomie",
+                "detail": "The Butler bietet Frühstück und wechselnde Themenabende mit Buffet und À-la-carte-Gerichten. Lobby-, Pool- und Lagunenbar sowie Zimmerservice stehen zur Verfügung. Ob Frühstück oder Abendessen enthalten sind, hängt vom Tarif ab; die Eröffnung des Dachrestaurants ist nicht bestätigt."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Familien",
+                "detail": "Laut Hotel etwa fünf Minuten nach Downtown und acht zur Abu Tig Marina. El Gouna liegt rund 36 km vom Flughafen Hurghada entfernt. Barrierefreie und verbundene Zimmer sowie Babybetten auf Anfrage und nach Verfügbarkeit. Transferdauer, Tarifleistungen und An-/Abreisezeiten vor Buchung bestätigen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres, studios et suites",
+                "detail": "132 hébergements de 28 à 94 m². Creek Room : 28 m² ; Premium Room et Premium Studio : 35 m². Suite Executive à deux chambres : 56–65 m², annoncée pour quatre adultes et deux enfants au maximum. Studios et suites avec kitchenette. Petit bassin privé ou bain à remous sur le toit selon la catégorie, éventuellement payant ; confirmer capacité et configuration."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Lagune, piscines et bien-être",
+                "detail": "L’hôtel borde une lagune de sable, et non directement la pleine mer. Piscine à débordement pour adultes et bassin enfants séparé, chauffés en hiver. Aire de jeux extérieure et salle de sport. Soins, sauna, hammam et piscine intérieure du spa en supplément ; le centre de bien-être indique un âge minimum de 14 ans."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "The Butler propose petits-déjeuners et soirées à thème, buffet et plats à la carte. Bars du hall, de la piscine et de la lagune, ainsi que service en chambre. Les repas compris dépendent du tarif ; l’ouverture du restaurant sur le toit n’est pas confirmée."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et familles",
+                "detail": "Selon l’hôtel, environ cinq minutes du centre et huit d’Abu Tig Marina. El Gouna se trouve à environ 36 km de l’aéroport d’Hurghada. Chambres accessibles ou communicantes et lits bébé sur demande et disponibilité. Confirmer durée du transfert, prestations du tarif et horaires d’arrivée/départ."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere, monolocali e suite",
+                "detail": "132 alloggi da 28 a 94 m². Creek Room: 28 m²; Premium Room e Premium Studio: 35 m². Executive Suite con due camere: 56–65 m², indicata per un massimo di quattro adulti e due bambini. Monolocali e suite con angolo cottura. Piccola piscina privata o idromassaggio sul tetto secondo categoria, anche a pagamento; confermare capienza e dotazioni."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Laguna, piscine e benessere",
+                "detail": "L’hotel si affaccia su una laguna sabbiosa, non direttamente sul mare aperto. Piscina a sfioro per adulti e piscina separata per bambini, entrambe riscaldate in inverno. Area giochi esterna e palestra. Trattamenti spa, sauna, bagno turco e piscina interna della spa a pagamento; il centro benessere indica 14 anni come età minima."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "The Butler offre colazione e cene a tema, con buffet e piatti alla carta. Bar nella hall, in piscina e presso la laguna, oltre al servizio in camera. I pasti inclusi dipendono dalla tariffa; l’apertura del ristorante sul tetto non è confermata."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e famiglie",
+                "detail": "Secondo l’hotel, circa cinque minuti dal centro e otto da Abu Tig Marina. El Gouna dista circa 36 km dall’aeroporto di Hurghada. Camere accessibili, comunicanti e lettini su richiesta e disponibilità. Confermare durata del trasferimento, servizi inclusi e orari di arrivo/partenza."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones, estudios y suites",
+                "detail": "132 alojamientos de 28 a 94 m². Creek Room: 28 m²; Premium Room y Premium Studio: 35 m². Executive Suite con dos dormitorios: 56–65 m², anunciada para un máximo de cuatro adultos y dos niños. Estudios y suites con cocina pequeña. Piscina privada pequeña o jacuzzi en la azotea según categoría, con posible suplemento; confirmar ocupación y equipamiento."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Laguna, piscinas y bienestar",
+                "detail": "El hotel está junto a una laguna arenosa, no frente al mar abierto. Piscina infinita para adultos y piscina infantil separada, ambas climatizadas en invierno. Parque infantil exterior y gimnasio. Tratamientos de spa, sauna, vapor y piscina interior del spa de pago; el centro de bienestar indica una edad mínima de 14 años."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración",
+                "detail": "The Butler ofrece desayunos y cenas temáticas, con bufé y platos a la carta. Bares en el vestíbulo, la piscina y la laguna, y servicio de habitaciones. Las comidas incluidas dependen de la tarifa; no está confirmada la apertura del restaurante de la azotea."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y familias",
+                "detail": "Según el hotel, unos cinco minutos del centro y ocho de Abu Tig Marina. El Gouna está a unos 36 km del aeropuerto de Hurghada. Habitaciones accesibles o comunicadas y cunas bajo petición y disponibilidad. Confirmar duración del traslado, servicios incluidos y horarios de entrada/salida."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje, studia i apartamenty",
+                "detail": "132 jednostki o powierzchni 28–94 m². Creek Room: 28 m²; Premium Room i Premium Studio: 35 m². Executive Suite z dwiema sypialniami: 56–65 m², według hotelu maksymalnie dla czterech dorosłych i dwojga dzieci. Studia i apartamenty mają aneks kuchenny. Prywatny mały basen lub jacuzzi na dachu zależnie od kategorii, możliwa dopłata; potwierdzić wyposażenie i liczbę osób."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Laguna, baseny i wellness",
+                "detail": "Hotel położony nad piaszczystą laguną, nie bezpośrednio nad otwartym morzem. Basen infinity dla dorosłych i oddzielny basen dziecięcy, oba ogrzewane zimą. Plac zabaw na zewnątrz i siłownia. Zabiegi spa, sauna, łaźnia parowa i kryty basen spa płatne; centrum wellness podaje minimalny wiek 14 lat."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "The Butler serwuje śniadania i kolacje tematyczne w formie bufetu oraz à la carte. Bary w lobby, przy basenie i lagunie oraz obsługa pokojowa. Posiłki w cenie zależą od taryfy; otwarcie restauracji na dachu nie jest potwierdzone."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Położenie i rodziny",
+                "detail": "Według hotelu około pięciu minut do centrum i ośmiu do Abu Tig Marina. El Gouna leży około 36 km od lotniska w Hurghadzie. Pokoje dostępne i połączone oraz łóżeczka na życzenie, zależnie od dostępności. Potwierdzić czas transferu, zakres usług i godziny przyjazdu/wyjazdu."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje, studia a apartmá",
+                "detail": "132 ubytovacích jednotek o rozloze 28–94 m². Creek Room: 28 m²; Premium Room a Premium Studio: 35 m². Executive Suite se dvěma ložnicemi: 56–65 m², podle hotelu až pro čtyři dospělé a dvě děti. Studia a apartmá mají kuchyňský kout. Malý soukromý bazének či vířivka na střeše podle kategorie, případně za příplatek; potvrďte vybavení a obsazenost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Laguna, bazény a wellness",
+                "detail": "Hotel stojí u písečné laguny, nikoli přímo u otevřeného moře. Nekonečný bazén pro dospělé a samostatný dětský bazén, oba v zimě vyhřívané. Venkovní hřiště a fitness. Lázeňské procedury, sauna, pára a krytý bazén spa za poplatek; wellness centrum uvádí věkovou hranici 14 let."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "The Butler nabízí snídaně a tematické večeře formou bufetu i à la carte. Bary v hale, u bazénu a laguny, pokojová služba. Strava zahrnutá v ceně závisí na tarifu; otevření střešní restaurace není potvrzeno."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a rodiny",
+                "detail": "Podle hotelu asi pět minut do centra a osm do Abu Tig Marina. El Gouna leží přibližně 36 km od letiště Hurghada. Bezbariérové a propojené pokoje i dětské postýlky na vyžádání dle dostupnosti. Před rezervací potvrďte dobu transferu, zahrnuté služby a časy příjezdu/odjezdu."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера, студии и люксы",
+                "detail": "132 варианта размещения площадью 28–94 м². Creek Room: 28 м²; Premium Room и Premium Studio: 35 м². Executive Suite с двумя спальнями: 56–65 м², по данным отеля до четырёх взрослых и двух детей. В студиях и люксах есть мини-кухня. Маленький частный бассейн или джакузи на крыше зависят от категории и могут оплачиваться отдельно; уточните оснащение и вместимость."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Лагуна, бассейны и спа",
+                "detail": "Отель расположен у песчаной лагуны, а не на берегу открытого моря. Бассейн инфинити для взрослых и отдельный детский бассейн подогреваются зимой. Открытая детская площадка и тренажёрный зал. Спа-процедуры, сауна, парная и крытый спа-бассейн платные; оздоровительный центр указывает возраст от 14 лет."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "The Butler предлагает завтраки и тематические ужины, буфет и блюда по меню. Есть бары в лобби, у бассейна и лагуны, а также обслуживание в номерах. Включённое питание зависит от тарифа; открытие ресторана на крыше не подтверждено."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и семьи",
+                "detail": "По данным отеля, около пяти минут до центра и восьми до Abu Tig Marina. Эль-Гуна находится примерно в 36 км от аэропорта Хургады. Доступные и смежные номера и детские кроватки по запросу при наличии. Уточните время трансфера, включённые услуги и часы заезда/выезда."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar, stüdyolar ve süitler",
+                "detail": "28–94 m² aralığında 132 konaklama birimi. Creek Room: 28 m²; Premium Room ve Premium Studio: 35 m². İki yatak odalı Executive Suite: 56–65 m², otelin belirttiği kapasite en fazla dört yetişkin ve iki çocuk. Stüdyo ve süitlerde mini mutfak var. Küçük özel havuz veya çatı jakuzisi kategoriye bağlı ve ücretli olabilir; donanımı ve kapasiteyi teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Lagün, havuzlar ve spa",
+                "detail": "Otel açık deniz kıyısında değil, kumlu lagün kenarında. Yetişkinler için sonsuzluk havuzu ve ayrı çocuk havuzu kışın ısıtılıyor. Açık çocuk oyun alanı ve spor salonu var. Spa uygulamaları, sauna, buhar odası ve kapalı spa havuzu ücretli; sağlık kulübü en az 14 yaş belirtiyor."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "The Butler kahvaltı ve temalı akşam yemeklerinde açık büfe ve alakart seçenekler sunuyor. Lobi, havuz ve lagün barları ve oda servisi var. Dahil öğünler tarifeye bağlı; çatı restoranının açılışı teyit edilmedi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve aileler",
+                "detail": "Otele göre şehir merkezi yaklaşık beş, Abu Tig Marina sekiz dakika uzaklıkta. El Gouna, Hurghada Havalimanı’na yaklaşık 36 km. Erişilebilir ve bağlantılı odalar ile bebek karyolası müsaitlik durumunda talep üzerine. Transfer süresi, tarifede dahil hizmetler ve giriş/çıkış saatlerini teyit edin."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-30",
         "sources": [
-          "https://www.booking.com/hotel/eg/creek-and-residence-el-gouna.html"
-        ]
+          "https://www.booking.com/hotel/eg/creek-and-residence-el-gouna.html",
+          "https://www.creekelgouna.com/",
+          "https://www.creekelgouna.com/rooms",
+          "https://www.creekelgouna.com/creek-room",
+          "https://www.creekelgouna.com/creek-premium-room",
+          "https://www.creekelgouna.com/creek-executive-suite",
+          "https://www.creekelgouna.com/services",
+          "https://www.creekelgouna.com/swimming-pool",
+          "https://www.creekelgouna.com/health-club",
+          "https://www.creekelgouna.com/the-butler-restaurant"
+        ],
+        "official": "https://www.creekelgouna.com/",
+        "heated": "winter",
+        "policy": "family"
       }
     },
     {
