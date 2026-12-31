@@ -14015,122 +14015,282 @@
       "source": "https://www.fortarabesque.com/",
       "details": {
         "official": "https://www.fortarabesque.com/",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-31",
         "beach": "sandy",
         "sources": [
+          "https://www.fortarabesque.com/",
           "https://www.fortarabesque.com/about-us",
+          "https://www.fortarabesque.com/resorts",
+          "https://www.fortarabesque.com/resorts/the-west-bay",
+          "https://www.fortarabesque.com/accommodation",
           "https://www.fortarabesque.com/experiences/pools-and-beach",
+          "https://fortarabesque.book-onlinenow.net/mobile/index.aspx?page=15",
+          "https://www.fortarabesque.com/dining/pool-bar",
           "https://www.fortarabesque.com/premium-all-inclusive",
+          "https://kompastour.com/useruploads/tiny_MCE/egypt/hurghada_makadi_bay/fort_arabesque_resort_spavillas/Fort_Arabesque_Factsheet.pdf",
           "https://www.booking.com/hotel/eg/fort-arabesque-resort-spa-amp-villas.en-gb.html"
         ],
         "meals": "all-inclusive",
-        "policy": "family"
+        "policy": "family",
+        "heated": "winter"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Beach Resort rooms",
-            "detail": "Garden-view Family Room, Deluxe Family Room with bunk bed, Superior Sea View and Deluxe Side Sea View."
-          },
-          {
-            "name": "Family and apartment suites",
-            "detail": "Grand Family Suite and Apartment Suite listed."
-          },
-          {
-            "name": "West Bay",
-            "detail": "Adults-only 16+ selection includes Comfort Room and Premium, Junior and Elite suites."
-          },
-          {
-            "name": "Villas",
-            "detail": "Adults-only 16+ options include swim-up, sea-view swim-up, two-bedroom swim-up and private-pool villas."
+            "name": "Rooms and zones",
+            "detail": "Beach Resort welcomes families: Deluxe 43 m² (up to 3), Family Room 43 m² and family suites 45–51 m² (up to 4, age mix varies). West Bay and Villas are 16+; Comfort 30–48 m², one-bedroom swim-up villa 55–61 m² (2), two-bedroom 91 m² (4)."
           }
         ],
         "facilities": [
           {
             "name": "Beach and pools",
-            "detail": "A private beachfront, multiple pools, some heated, and a children’s pool."
-          },
-          {
-            "name": "Wellness and recreation",
-            "detail": "Spa, fitness centre, tennis court, games room and water-sports options."
-          },
-          {
-            "name": "Accessibility",
-            "detail": "Wheelchair accessibility, lowered bathroom sink and toilet grab rails are listed. Confirm specific room and route details directly."
-          },
-          {
-            "name": "Practical facilities",
-            "detail": "Free Wi-Fi and private parking are listed."
+            "detail": "Sandy beach and house reef; six resort pools, Kids Jungle slide, adults-only Jungle and Sunset pools. Winter heating: main pool bar zone, Kids Jungle, Sunset and Relaxing. Forte Kids Club 4–12; spa and water sports can cost extra."
           }
         ],
         "dining": [
           {
-            "name": "Restaurants and bars",
-            "detail": "Options listed include the main restaurant, Beach Bar Restaurant, Club 159 and Pavilion à la carte. Bar options include Red Rocks, Luuma and the Pool Bar. Restaurant access can differ by resort section."
+            "name": "Meals and drinks",
+            "detail": "All Inclusive and Premium All Inclusive are distinct plans; selected local alcoholic drinks are advertised. Premium adds enhanced dining, beverages and beach services. Confirm exact inclusions, age restrictions, bookings and extras."
           }
         ],
         "tips": [
           {
-            "name": "Children and pets",
-            "detail": "Children welcome in family accommodation; West Bay and The Villas are restricted to guests aged 16+. Pets not allowed."
-          },
-          {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00; checkout by 12:00. Bring photo ID and credit card on arrival."
+            "name": "Practical information",
+            "detail": "Airport 32 km, paid advance transfer, check-in 14:00/out 12:00, no pets. Child pricing and occupancy are category- and age-dependent; confirm before booking."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف منتجع الشاطئ",
-                "detail": "تتوفر غرفة عائلية بإطلالة حديقة، وغرفة ديلوكس عائلية بسرير بطابقين، وغرفة سوبيريور بإطلالة بحرية وغرفة ديلوكس بإطلالة جانبية على البحر."
-              },
-              {
-                "name": "الأجنحة العائلية والشقق",
-                "detail": "جناح عائلي كبير وجناح بنظام الشقة من الخيارات المذكورة."
-              },
-              {
-                "name": "قسم ويست باي",
-                "detail": "قسم من عمر ١٦ سنة فأكثر؛ تشمل الخيارات غرفة كومفورت وأجنحة بريميوم وجونيور وإيليت."
-              },
-              {
-                "name": "الفيلات",
-                "detail": "من عمر ١٦ سنة فأكثر. توجد فيلات بمدخل مباشر للمسبح، وأخرى بإطلالة بحرية، وخيار بغرفتي نوم، وفيلات بمسبح خاص."
+                "name": "الغرف والأقسام",
+                "detail": "منتجع الشاطئ للعائلات: ديلوكس 43 م² (حتى 3)، غرفة عائلية 43 م² وأجنحة عائلية 45–51 م² (حتى 4 حسب الأعمار). ويست باي والفيلات من 16 سنة؛ كومفورت 30–48 م²، فيلا بغرفة نوم 55–61 م² (ضيفان) وغرفتين 91 م² (4)."
               }
             ],
             "facilities": [
               {
                 "name": "الشاطئ والمسابح",
-                "detail": "واجهة بحرية خاصة وعدة مسابح، بعضها مُدفّأ، ومسبح للأطفال."
-              },
-              {
-                "name": "الاسترخاء والرياضة",
-                "detail": "سبا وجيم وملعب تنس وغرفة ألعاب وخيارات رياضات مائية."
-              },
-              {
-                "name": "إمكانية الوصول",
-                "detail": "إتاحة للكراسي المتحركة، ومغسلة منخفضة ومقابض دعم في الحمّام بحسب الإعلان. تأكّد من تجهيزات الغرفة والمسار المناسبين مباشرةً."
-              },
-              {
-                "name": "خدمات عملية",
-                "detail": "واي فاي مجاني وموقف سيارات خاص بحسب الإعلان."
+                "detail": "شاطئ رملي وشعاب؛ ستة مسابح بالمنتجع، زحليقة Kids Jungle، ومسبحا Jungle وSunset للكبار. شتاءً تدفأ منطقة بار المسبح الرئيسي وKids Jungle وSunset وRelaxing. نادي Forte 4–12 سنة؛ السبا والرياضات المائية قد تكون برسوم."
               }
             ],
             "dining": [
               {
-                "name": "المطاعم والبارات",
-                "detail": "من الخيارات: المطعم الرئيسي، ومطعم الشاطئ، وكلوب ١٥٩، وبافيليون حسب الطلب. تشمل البارات ريد روكس ولوما وبار المسبح. قد تتغير إمكانية الدخول حسب قسم الإقامة."
+                "name": "الوجبات والمشروبات",
+                "detail": "الشاملة والشاملة بريميوم نظامان مختلفان؛ تتوفر مشروبات كحولية محلية مختارة. البريميوم يضيف مزايا المطاعم والمشروبات والشاطئ. أكد التفاصيل والقيود العمرية والحجز والإضافات."
               }
             ],
             "tips": [
               {
-                "name": "الأطفال والحيوانات",
-                "detail": "الأطفال مرحّب بهم في الإقامة العائلية. قسم ويست باي والفيلات من عمر ١٦ سنة فأكثر فقط. لا يُسمح بالحيوانات الأليفة."
-              },
+                "name": "معلومات عملية",
+                "detail": "المطار 32 كم؛ ترانسفير مدفوع بالحجز المسبق، الدخول 14:00 والمغادرة 12:00؛ لا حيوانات أليفة. تسعير الأطفال والإشغال حسب الفئة والأعمار."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. أحضر إثبات هوية بصورة وبطاقة ائتمان."
+                "name": "Zimmer und Bereiche",
+                "detail": "Beach Resort für Familien: Deluxe 43 m² (bis 3), Family Room 43 m², Familiensuiten 45–51 m² (bis 4, je nach Alter). West Bay und Villen ab 16; Comfort 30–48 m², Swim-up-Villa 55–61 m² (2) bzw. 91 m² mit zwei Schlafzimmern (4)."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Sandstrand und Hausriff; sechs öffentliche Pools, Kids-Jungle-Rutsche, Jungle und Sunset nur für Erwachsene. Winterbeheizt: Barzone Hauptpool, Kids Jungle, Sunset und Relaxing. Forte-Kinderclub 4–12; Spa und Wassersport ggf. extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung und Getränke",
+                "detail": "All Inclusive und Premium All Inclusive sind unterschiedliche Tarife; ausgewählte lokale alkoholische Getränke angeboten. Premium ergänzt Gastronomie, Getränke und Strandservice. Umfang, Altersgrenzen, Reservierungen und Aufpreise bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Praktische Hinweise",
+                "detail": "Flughafen 32 km, vorab buchbarer kostenpflichtiger Transfer, Check-in 14:00, Check-out 12:00, keine Haustiere. Kinderpreise und Belegung je Alter und Kategorie."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et secteurs",
+                "detail": "Beach Resort familial : Deluxe 43 m² (3 max.), Family Room 43 m² et suites familiales 45–51 m² (4 max. selon âge). West Bay et villas 16+ ; Comfort 30–48 m², villa swim-up 55–61 m² (2) ou deux chambres 91 m² (4)."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Plage de sable et récif ; six piscines du complexe, toboggan Kids Jungle, Jungle et Sunset pour adultes. Chauffage hivernal : zone bar piscine principale, Kids Jungle, Sunset et Relaxing. Club Forte 4–12 ans ; spa et sports nautiques éventuellement payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Repas et boissons",
+                "detail": "All Inclusive et Premium All Inclusive distincts ; boissons alcoolisées locales sélectionnées annoncées. Premium ajoute restauration, boissons et services plage. Confirmer inclusions, âges, réservations et suppléments."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Infos pratiques",
+                "detail": "Aéroport 32 km, transfert payant sur réservation, arrivée 14 h, départ 12 h, animaux non admis. Tarifs enfants et capacité selon âge et catégorie."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y zonas",
+                "detail": "Beach Resort familiar: Deluxe 43 m² (hasta 3), Family Room 43 m² y suites familiares 45–51 m² (hasta 4 según edades). West Bay y villas 16+; Comfort 30–48 m², villa swim-up 55–61 m² (2) o dos dormitorios 91 m² (4)."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Playa de arena y arrecife; seis piscinas del complejo, tobogán Kids Jungle, Jungle y Sunset solo adultos. Climatizadas en invierno: zona bar piscina principal, Kids Jungle, Sunset y Relaxing. Club Forte 4–12 años; spa y deportes acuáticos pueden ser de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas y bebidas",
+                "detail": "Todo Incluido y Premium son diferentes; se anuncian bebidas alcohólicas locales seleccionadas. Premium añade servicios gastronómicos, bebidas y playa. Confirme inclusiones, edades, reservas y suplementos."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Datos prácticos",
+                "detail": "Aeropuerto 32 km, traslado de pago reservado, entrada 14:00, salida 12:00, no mascotas. Precio infantil y ocupación según edad y categoría."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e zone",
+                "detail": "Beach Resort per famiglie: Deluxe 43 m² (fino a 3), Family Room 43 m² e suite familiari 45–51 m² (fino a 4 secondo età). West Bay e ville 16+; Comfort 30–48 m², villa swim-up 55–61 m² (2) o due camere 91 m² (4)."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Spiaggia sabbiosa e barriera; sei piscine del resort, scivolo Kids Jungle, Jungle e Sunset solo adulti. Riscaldate in inverno: zona bar piscina principale, Kids Jungle, Sunset e Relaxing. Club Forte 4–12 anni; spa e sport acquatici eventualmente extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Pasti e bevande",
+                "detail": "All Inclusive e Premium All Inclusive distinti; alcune bevande alcoliche locali previste. Premium aggiunge servizi di ristorazione, bevande e spiaggia. Confermare inclusioni, limiti di età, prenotazioni e supplementi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Informazioni pratiche",
+                "detail": "Aeroporto 32 km, transfer a pagamento prenotabile, check-in 14:00, check-out 12:00, niente animali. Prezzi bambini e capienza secondo età e categoria."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i strefy",
+                "detail": "Beach Resort dla rodzin: Deluxe 43 m² (do 3), Family Room 43 m² i apartamenty rodzinne 45–51 m² (do 4 wg wieku). West Bay i wille 16+; Comfort 30–48 m², willa swim-up 55–61 m² (2) lub dwie sypialnie 91 m² (4)."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Piaszczysta plaża i rafa; sześć basenów w ośrodku, zjeżdżalnia Kids Jungle, Jungle i Sunset dla dorosłych. Zimą ogrzewane: strefa baru basenu głównego, Kids Jungle, Sunset i Relaxing. Klub Forte 4–12 lat; spa i sporty wodne mogą być płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki i napoje",
+                "detail": "All Inclusive i Premium All Inclusive to różne taryfy; wybrane lokalne napoje alkoholowe. Premium rozszerza wyżywienie, napoje i plażę. Potwierdź zakres, wiek, rezerwacje i dopłaty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Praktyczne informacje",
+                "detail": "Lotnisko 32 km, płatny transfer po rezerwacji, zameldowanie 14:00, wymeldowanie 12:00, zwierzęta niedozwolone. Cena dzieci i obłożenie zależą od wieku i kategorii."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a části",
+                "detail": "Beach Resort pro rodiny: Deluxe 43 m² (až 3), Family Room 43 m² a rodinná apartmá 45–51 m² (až 4 dle věku). West Bay a vily 16+; Comfort 30–48 m², swim-up vila 55–61 m² (2) nebo dvě ložnice 91 m² (4)."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Písečná pláž a útes; šest bazénů resortu, skluzavka Kids Jungle, Jungle a Sunset pro dospělé. V zimě vyhřívané: barová část hlavního bazénu, Kids Jungle, Sunset a Relaxing. Klub Forte 4–12 let; spa a vodní sporty mohou stát navíc."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování a nápoje",
+                "detail": "All Inclusive a Premium All Inclusive jsou různé tarify; nabízeny vybrané místní alkoholické nápoje. Premium rozšiřuje jídlo, nápoje a plážové služby. Ověřte rozsah, věk, rezervace a příplatky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Praktické informace",
+                "detail": "Letiště 32 km, placený transfer na rezervaci, příjezd 14:00, odjezd 12:00, domácí zvířata nepovolena. Cena dětí a obsazení dle věku a kategorie."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и зоны",
+                "detail": "Beach Resort для семей: Deluxe 43 м² (до 3), Family Room 43 м² и семейные люксы 45–51 м² (до 4 в зависимости от возраста). West Bay и виллы 16+; Comfort 30–48 м², swim-up вилла 55–61 м² (2) или две спальни 91 м² (4)."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Песчаный пляж и риф; шесть общих бассейнов, горка Kids Jungle, Jungle и Sunset для взрослых. Зимой подогрев: зона бара главного бассейна, Kids Jungle, Sunset и Relaxing. Клуб Forte 4–12 лет; спа и водный спорт могут быть платными."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание и напитки",
+                "detail": "All Inclusive и Premium All Inclusive различаются; заявлены отдельные местные алкогольные напитки. Premium расширяет питание, напитки и пляжные услуги. Уточняйте состав, возраст, бронирование и доплаты."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Практические сведения",
+                "detail": "Аэропорт 32 км, платный трансфер заранее, заезд 14:00, выезд 12:00, без животных. Детский тариф и размещение зависят от возраста и категории."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve bölümler",
+                "detail": "Beach Resort ailelere: Deluxe 43 m² (en fazla 3), Family Room 43 m², aile süitleri 45–51 m² (yaşa göre 4). West Bay ve villalar 16+; Comfort 30–48 m², swim-up villa 55–61 m² (2) veya iki yatak odalı 91 m² (4)."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Kum plaj ve resif; altı ortak havuz, Kids Jungle kaydırağı, Jungle ve Sunset yetişkinlere özel. Kışın ana havuz bar bölümü, Kids Jungle, Sunset ve Relaxing ısıtılır. Forte kulübü 4–12 yaş; spa ve su sporları ücretli olabilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek ve içecekler",
+                "detail": "Her Şey Dahil ve Premium Her Şey Dahil farklıdır; seçili yerel alkollü içecekler sunulur. Premium ek yemek, içecek ve plaj hizmetleri sağlar. Kapsamı, yaş kurallarını, rezervasyonu ve ücretleri teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pratik bilgiler",
+                "detail": "Havalimanı 32 km, ücretli ön rezervasyonlu transfer, giriş 14:00, çıkış 12:00, evcil hayvan kabul edilmez. Çocuk ücreti ve yerleşim yaşa ve kategoriye bağlı."
               }
             ]
           }
@@ -14143,10 +14303,6 @@
           "beach": {
             "en": "Long private beachfront",
             "ar": "واجهة طويلة على شاطئ خاص"
-          },
-          "pools": {
-            "en": "Six pools; two heated and a children’s pool listed",
-            "ar": "٦ مسابح، منها ٢ مدفّيين؛ وفيه مسبح أطفال"
           },
           "kids": {
             "en": "Children’s pool; West Bay and the Villas are adults-only sections",
@@ -26555,18 +26711,25 @@
         "kidsclub",
         "spa"
       ],
-      "rooms": 0,
-      "airport": 0,
+      "rooms": 325,
+      "airport": 45,
       "source": "https://www.kempinski.com/en/hotel-soma-bay",
       "details": {
         "official": "https://www.kempinski.com/en/hotel-soma-bay",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-31",
         "beach": "sandy-private",
         "policy": "family",
         "heated": "winter",
         "sources": [
+          "https://www.kempinski.com/en/hotel-soma-bay",
+          "https://www.kempinski.com/en/hotel-soma-bay/overview/hotel-information/our-hotel",
+          "https://www.kempinski.com/en/hotel-soma-bay/rooms-suites",
+          "https://www.kempinski.com/en/hotel-soma-bay/rooms-suites/suites/junior-suite-side-sea-view",
           "https://www.kempinski.com/en/hotel-soma-bay/overview/services-and-facilities/beach-and-pools",
-          "https://www.kempinski.com/en/hotel-soma-bay/overview/destination/welcome-to-soma-bay",
+          "https://www.kempinski.com/en/hotel-soma-bay/overview/services-and-facilities/kid-friendly",
+          "https://www.kempinski.com/en/hotel-soma-bay/overview/services-and-facilities/transportation-and-parking",
+          "https://www.kempinski.com/en/hotel-soma-bay/overview/hotel-information/location",
+          "https://www.kempinski.com/en/hotel-soma-bay/restaurants-bars/the-view-restaurant",
           "https://www.booking.com/hotel/eg/kempinski-soma-bay.html"
         ]
       },
@@ -26595,60 +26758,260 @@
       "profile": {
         "rooms": [
           {
-            "name": "Resort, Sea and Side Sea View",
-            "detail": "The room table separates these three views. Some same-view variants are explicitly reserved for Egyptians and residents; verify eligibility for the selected option."
-          },
-          {
-            "name": "Laguna Club and suite categories",
-            "detail": "Laguna Club King and Twin, Junior Suite and Deluxe Suite options specify lounge access."
+            "name": "Rooms and suites",
+            "detail": "Resort, Side Sea and Sea View rooms plus Laguna Club are 39 m² (up to 3 guests). Junior Side Sea View suite is 55 m² (up to 3); connecting and adapted Resort/Side Sea rooms are subject to availability."
           }
         ],
         "facilities": [
           {
-            "name": "Four swimming pools",
-            "detail": "The listing identifies four outdoor pools including a children’s pool and heated options, with a pool bar."
+            "name": "Beach, pools and children",
+            "detail": "400 m private sandy beach, outdoor pools, family lazy river, children's pool and Jacuzzi. One pool is heated in winter. Turtle Kids Club ages 3–12; babysitting by request at extra cost."
           }
         ],
         "dining": [
           {
-            "name": "Four on-site restaurants",
-            "detail": "The View, Al Mar and Bamboo Shoot are among the dining venues listed. Check which meals or venues your plan covers."
+            "name": "Dining",
+            "detail": "The View buffet serves breakfast and dinner; Al Mar and Bamboo Shoot offer additional dining. Exact meal and beverage inclusions depend on the booked rate; Laguna Club includes lounge access on eligible categories."
           }
         ],
         "tips": [
           {
-            "name": "Arrival, children and pets",
-            "detail": "Check-in from 15:00 and checkout by noon. Ages 13+ count as adults in the listing; pets are not accepted."
+            "name": "Practical details",
+            "detail": "325 rooms and suites; airport about 45 km/45 minutes, transfer can be arranged. Check-in 15:00, check-out 12:00. Confirm adult/child mix, resident-only rates and extra charges before booking."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "إطلالات المنتجع والبحر والبحر الجانبية",
-                "detail": "ثلاث فئات منفصلة حسب الإطلالة. بعض الاختيارات بنفس الإطلالة مخصصة للمصريين والمقيمين؛ اتأكد من أهلية الفئة وقت الحجز."
-              },
-              {
-                "name": "لاجونا كلوب والأجنحة",
-                "detail": "لاجونا كلوب كينج وتوين، وجناح جونيور وديلوكس، فيهم دخول اللاونج حسب الفئة."
+                "name": "الغرف والأجنحة",
+                "detail": "غرف إطلالة المنتجع والبحر الجانبية والبحر ولاجونا كلوب 39 م² (حتى 3 ضيوف). جناح جونيور بإطلالة جانبية 55 م² (حتى 3). الغرف المتصلة والمهيأة في فئتي المنتجع والبحر الجانبية حسب التوفر."
               }
             ],
             "facilities": [
               {
-                "name": "أربعة مسابح",
-                "detail": "الإدراج بيذكر أربعة مسابح خارجية منها للأطفال واختيارات مدفّأة، وبار عند المسبح."
+                "name": "الشاطئ والمسابح والأطفال",
+                "detail": "شاطئ رملي خاص بطول 400 متر، مسابح خارجية ونهر كسول ومسبح أطفال وجاكوزي. مسبح واحد مدفأ شتاءً. نادي تيرتل للأطفال 3–12 سنة؛ جليسة أطفال بالطلب بتكلفة إضافية."
               }
             ],
             "dining": [
               {
-                "name": "أربعة مطاعم",
-                "detail": "ذا فيو وآل مار وبامبو شوت من ضمن المطاعم المذكورة. اتأكد من المطاعم والوجبات المشمولة في إقامتك."
+                "name": "المطاعم",
+                "detail": "بوفيه ذا فيو للإفطار والعشاء، وآل مار وبامبو شوت خيارات أخرى. الوجبات والمشروبات حسب السعر المحجوز؛ لاونج لاجونا كلوب للفئات المؤهلة."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والأطفال والحيوانات الأليفة",
-                "detail": "الدخول من ٣ عصرًا والمغادرة لحد الظهر. سن ١٣ وأكبر بيتحسب كبالغ في الإدراج، والحيوانات الأليفة غير مسموح بيها."
+                "name": "معلومات عملية",
+                "detail": "325 غرفة وجناحًا؛ المطار نحو 45 كم/45 دقيقة ويمكن ترتيب الترانسفير. الدخول 15:00 والمغادرة 12:00. أكد توزيع البالغين والأطفال وأهلية أسعار المقيمين والرسوم قبل الحجز."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "Resort View, Side Sea View, Sea View und Laguna Club je 39 m² (bis 3 Gäste); Junior Suite Side Sea View 55 m² (bis 3). Verbindungszimmer sowie barrierearme Resort- und Side-Sea-Zimmer nach Verfügbarkeit."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pools und Kinder",
+                "detail": "400 m privater Sandstrand, Außenpools, Lazy River, Kinderpool und Whirlpool. Ein Pool ist im Winter beheizt. Turtle Kids Club 3–12 Jahre; Babysitting auf Anfrage gegen Gebühr."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "The View bietet Frühstücks- und Abendbuffet; Al Mar und Bamboo Shoot ergänzen das Angebot. Mahlzeiten und Getränke hängen vom Tarif ab; Laguna-Club-Lounge bei berechtigten Kategorien."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Praktische Hinweise",
+                "detail": "325 Zimmer und Suiten; Flughafen rund 45 km/45 Minuten, Transfer organisierbar. Check-in 15:00, Check-out 12:00. Kinderbelegung, Wohnsitz-Tarife und Aufpreise bestätigen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "Chambres Resort View, Side Sea View, Sea View et Laguna Club de 39 m² (3 personnes max.) ; suite Junior Side Sea View de 55 m² (3 max.). Chambres communicantes et Resort/Side Sea accessibles selon disponibilité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscines et enfants",
+                "detail": "Plage privée de sable de 400 m, piscines extérieures, rivière lente, bassin enfants et jacuzzi. Une piscine chauffée en hiver. Turtle Kids Club 3–12 ans ; garde d’enfants sur demande et payante."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "The View propose un buffet au petit-déjeuner et au dîner ; Al Mar et Bamboo Shoot complètent l’offre. Repas et boissons selon le tarif ; accès au salon Laguna Club pour les catégories éligibles."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Infos pratiques",
+                "detail": "325 chambres et suites ; aéroport à environ 45 km/45 min, transfert possible. Arrivée 15 h, départ 12 h. Confirmer composition adultes/enfants, tarifs réservés aux résidents et suppléments."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "Habitaciones Resort View, Side Sea View, Sea View y Laguna Club de 39 m² (hasta 3 personas); Junior Suite Side Sea View de 55 m² (hasta 3). Habitaciones comunicadas y Resort/Side Sea accesibles según disponibilidad."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscinas y niños",
+                "detail": "Playa privada de arena de 400 m, piscinas exteriores, río lento, piscina infantil y jacuzzi. Una piscina climatizada en invierno. Turtle Kids Club de 3–12 años; niñera a petición y con cargo."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas",
+                "detail": "The View ofrece bufé de desayuno y cena; Al Mar y Bamboo Shoot son otras opciones. Comidas y bebidas según tarifa; acceso al salón Laguna Club en categorías elegibles."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Datos prácticos",
+                "detail": "325 habitaciones y suites; aeropuerto a unos 45 km/45 min, traslado organizable. Entrada 15:00, salida 12:00. Confirmar ocupación de adultos/niños, tarifas para residentes y suplementos."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "Camere Resort View, Side Sea View, Sea View e Laguna Club da 39 m² (fino a 3 ospiti); Junior Suite Side Sea View da 55 m² (fino a 3). Camere comunicanti e Resort/Side Sea accessibili secondo disponibilità."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscine e bambini",
+                "detail": "Spiaggia privata sabbiosa di 400 m, piscine esterne, lazy river, piscina per bambini e jacuzzi. Una piscina riscaldata in inverno. Turtle Kids Club 3–12 anni; babysitter su richiesta a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "The View offre buffet di colazione e cena; Al Mar e Bamboo Shoot altre opzioni. Pasti e bevande secondo tariffa; lounge Laguna Club per categorie idonee."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Informazioni pratiche",
+                "detail": "325 camere e suite; aeroporto a circa 45 km/45 minuti, transfer organizzabile. Check-in 15:00, check-out 12:00. Confermare occupazione adulti/bambini, tariffe residenti e supplementi."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "Pokoje Resort View, Side Sea View, Sea View i Laguna Club po 39 m² (do 3 osób); Junior Suite Side Sea View 55 m² (do 3). Pokoje łączone i dostępne Resort/Side Sea zależnie od dostępności."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, baseny i dzieci",
+                "detail": "Prywatna piaszczysta plaża 400 m, baseny zewnętrzne, leniwa rzeka, basen dziecięcy i jacuzzi. Jeden basen podgrzewany zimą. Turtle Kids Club 3–12 lat; opieka nad dziećmi na życzenie za opłatą."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki",
+                "detail": "The View: bufet śniadaniowy i kolacyjny; dodatkowo Al Mar i Bamboo Shoot. Posiłki i napoje zależne od taryfy; salon Laguna Club w odpowiednich kategoriach."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Praktyczne informacje",
+                "detail": "325 pokoi i apartamentów; lotnisko około 45 km/45 min, transfer do uzgodnienia. Zameldowanie 15:00, wymeldowanie 12:00. Potwierdź liczbę dorosłych/dzieci, taryfy dla rezydentów i dopłaty."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "Pokoje Resort View, Side Sea View, Sea View a Laguna Club 39 m² (až 3 hosté); Junior Suite Side Sea View 55 m² (až 3). Propojené pokoje a bezbariérové Resort/Side Sea dle dostupnosti."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazény a děti",
+                "detail": "Soukromá písečná pláž 400 m, venkovní bazény, líná řeka, dětský bazén a vířivka. Jeden bazén v zimě vyhřívaný. Turtle Kids Club 3–12 let; hlídání dětí na vyžádání za poplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "The View nabízí snídaňový a večerní bufet; další možnosti Al Mar a Bamboo Shoot. Jídlo a nápoje dle tarifu; salonek Laguna Club u příslušných kategorií."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Praktické informace",
+                "detail": "325 pokojů a apartmá; letiště asi 45 km/45 minut, transfer lze sjednat. Příjezd 15:00, odjezd 12:00. Potvrďte obsazení dospělých/dětí, rezidentské tarify a příplatky."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "Номера Resort View, Side Sea View, Sea View и Laguna Club 39 м² (до 3 гостей); Junior Suite Side Sea View 55 м² (до 3). Смежные и адаптированные Resort/Side Sea номера при наличии."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейны и дети",
+                "detail": "Частный песчаный пляж 400 м, открытые бассейны, ленивая река, детский бассейн и джакузи. Один бассейн подогревается зимой. Turtle Kids Club 3–12 лет; няня по запросу за плату."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "The View: шведский стол на завтрак и ужин; также Al Mar и Bamboo Shoot. Питание и напитки зависят от тарифа; доступ в Laguna Club для подходящих категорий."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Практические сведения",
+                "detail": "325 номеров и люксов; аэропорт примерно 45 км/45 мин, возможен трансфер. Заезд 15:00, выезд 12:00. Уточняйте размещение взрослых/детей, тарифы для резидентов и доплаты."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "Resort View, Side Sea View, Sea View ve Laguna Club odaları 39 m² (en fazla 3 kişi); Junior Suite Side Sea View 55 m² (en fazla 3). Bağlantılı ve erişilebilir Resort/Side Sea odaları müsaitliğe bağlı."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuzlar ve çocuklar",
+                "detail": "400 m özel kum plaj, açık havuzlar, tembel nehir, çocuk havuzu ve jakuzi. Bir havuz kışın ısıtılır. Turtle Kids Club 3–12 yaş; çocuk bakımı talep üzerine ücretli."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek",
+                "detail": "The View kahvaltı ve akşam büfesi sunar; Al Mar ve Bamboo Shoot diğer seçeneklerdir. Yemek ve içecekler tarifeye bağlı; uygun kategorilerde Laguna Club lounge erişimi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pratik bilgiler",
+                "detail": "325 oda ve süit; havalimanı yaklaşık 45 km/45 dakika, transfer ayarlanabilir. Giriş 15:00, çıkış 12:00. Yetişkin/çocuk dağılımını, yerleşik tarifelerini ve ek ücretleri teyit edin."
               }
             ]
           }
@@ -26663,8 +27026,8 @@
             "ar": "شاطئ خاص لنزلاء الفندق"
           },
           "pools": {
-            "en": "Lagoon pools and a lazy river; heated children’s pool listed",
-            "ar": "مسابح وسط اللاجون ونهر كسول؛ مدرج مسبح مدفّى للأطفال"
+            "en": "Lagoon pools and a lazy river; hotel confirms one pool is heated in winter",
+            "ar": "مسابح اللاجون ونهر كسول؛ الفندق يؤكد تدفئة مسبح واحد شتاءً"
           },
           "kids": {
             "en": "Kids’ club and children’s pool",
@@ -57659,7 +58022,7 @@
       "airport": 0,
       "source": "https://www.booking.com/hotel/eg/fhouse-el-gouna.html",
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-31",
         "sources": [
           "https://www.booking.com/hotel/eg/fhouse-el-gouna.html",
           "https://www.qantas.com/hotels/properties/1149730-fox-house-beach"
@@ -57668,40 +58031,260 @@
       "profile": {
         "rooms": [
           {
-            "name": "Room features",
-            "detail": "The property listing shows air-conditioned family rooms with balconies and private bathrooms. Some options overlook the pool."
+            "name": "Room options",
+            "detail": "The booking listing advertises single, double, triple and family rooms, suites and four-person rooms. Confirm room layout and bedding when enquiring."
           }
         ],
         "facilities": [
           {
-            "name": "Swimming pool and parking",
-            "detail": "The listing identifies a swimming pool and private parking on site."
+            "name": "Pool and wellness",
+            "detail": "Booking listings advertise a swimming pool, garden, terrace and spa. Check opening times, access and possible extra costs for each service."
+          }
+        ],
+        "dining": [
+          {
+            "name": "Dining",
+            "detail": "A restaurant, bar and breakfast options are advertised. Check the meal plan included in the selected offer."
           }
         ],
         "tips": [
           {
-            "name": "Location",
-            "detail": "On Al Ahyaa Road in Hurghada, near El Gouna; the name alone does not mean it is inside El Gouna."
+            "name": "Location and arrival",
+            "detail": "The property is on Al Ahyaa Road in Hurghada, outside El Gouna itself. Confirm transfers, parking and arrival times with your booking enquiry."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "تجهيزات الغرف",
-                "detail": "صفحة الفندق بتذكر غرف عائلية مكيّفة، فيها بلكونة وحمام خاص، وفيه اختيارات بإطلالة على المسبح."
+                "name": "خيارات الغرف",
+                "detail": "تذكر صفحة الحجز غرفًا فردية ومزدوجة وثلاثية وعائلية وأجنحة وغرفًا لأربعة أشخاص. يُرجى تأكيد توزيع الغرفة والأسرّة عند الاستفسار."
               }
             ],
             "facilities": [
               {
-                "name": "المسبح وموقف العربيات",
-                "detail": "صفحة الفندق بتذكر مسبح وموقف سيارات خاص في الموقع."
+                "name": "المسبح والعناية الصحية",
+                "detail": "تذكر صفحات الحجز مسبحًا وحديقة وتراسًا وسبا. يُرجى تأكيد أوقات التشغيل وشروط الاستخدام وأي رسوم إضافية."
+              }
+            ],
+            "dining": [
+              {
+                "name": "الطعام",
+                "detail": "تذكر صفحات الحجز مطعمًا وبارًا وخيارات إفطار. يُرجى التأكد من نظام الوجبات المشمول في العرض المختار."
               }
             ],
             "tips": [
               {
-                "name": "الموقع",
-                "detail": "على طريق الأحياء في الغردقة بالقرب من الجونة، مش داخل الجونة لمجرد إن الاسم فيه الجونة."
+                "name": "الموقع والوصول",
+                "detail": "يقع مكان الإقامة على طريق الأحياء في الغردقة خارج الجونة نفسها. يُرجى تأكيد الانتقالات ومواقف السيارات ومواعيد الوصول عند الاستفسار."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmeroptionen",
+                "detail": "Die Buchungsseite nennt Einzel-, Doppel-, Dreibett- und Familienzimmer sowie Suiten und Vierbettzimmer. Zimmeraufteilung und Betten bitte bei der Anfrage bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pool und Wellness",
+                "detail": "Buchungsseiten nennen einen Pool, Garten, Terrasse und Spa. Öffnungszeiten, Zugang und eventuelle Zusatzkosten bitte prüfen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung",
+                "detail": "Restaurant, Bar und Frühstücksoptionen werden angeboten. Welche Verpflegung im ausgewählten Angebot enthalten ist, bitte bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Anreise",
+                "detail": "Die Unterkunft liegt an der Al-Ahyaa-Straße in Hurghada, außerhalb von El Gouna. Transfers, Parkmöglichkeiten und Anreisezeiten bei der Buchungsanfrage klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Types de chambres",
+                "detail": "La fiche de réservation mentionne des chambres simples, doubles, triples et familiales, des suites et des chambres pour quatre personnes. Confirmez la configuration et la literie lors de votre demande."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscine et bien-être",
+                "detail": "Les fiches de réservation annoncent une piscine, un jardin, une terrasse et un spa. Vérifiez les horaires, l’accès et les éventuels suppléments."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Un restaurant, un bar et des options de petit-déjeuner sont annoncés. Vérifiez les repas inclus dans l’offre choisie."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et arrivée",
+                "detail": "L’établissement se trouve sur la route d’Al Ahyaa à Hurghada, en dehors d’El Gouna. Confirmez les transferts, le stationnement et les horaires d’arrivée lors de votre demande."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Tipos de habitaciones",
+                "detail": "La ficha de reserva anuncia habitaciones individuales, dobles, triples y familiares, suites y habitaciones para cuatro personas. Confirma la distribución y las camas al consultar."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscina y bienestar",
+                "detail": "Las fichas anuncian piscina, jardín, terraza y spa. Consulta los horarios, el acceso y los posibles suplementos de cada servicio."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración",
+                "detail": "Se anuncian restaurante, bar y opciones de desayuno. Consulta qué comidas incluye la oferta seleccionada."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y llegada",
+                "detail": "El alojamiento se sitúa en la carretera de Al Ahyaa, en Hurghada, fuera de El Gouna. Confirma traslados, aparcamiento y horarios de llegada al consultar."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Tipologie di camere",
+                "detail": "La scheda di prenotazione indica camere singole, doppie, triple e familiari, suite e camere per quattro persone. Conferma disposizione e letti al momento della richiesta."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Piscina e benessere",
+                "detail": "Le schede di prenotazione indicano piscina, giardino, terrazza e spa. Verifica orari, accesso ed eventuali supplementi per ciascun servizio."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Sono indicati ristorante, bar e opzioni per la colazione. Verifica i pasti inclusi nell’offerta selezionata."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e arrivo",
+                "detail": "La struttura si trova sulla strada di Al Ahyaa a Hurghada, fuori da El Gouna. Conferma trasferimenti, parcheggio e orari di arrivo al momento della richiesta."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Rodzaje pokoi",
+                "detail": "Oferta rezerwacyjna wymienia pokoje jedno-, dwu-, trzyosobowe i rodzinne, apartamenty typu suite oraz pokoje czteroosobowe. Układ pokoju i łóżka należy potwierdzić przy zapytaniu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Basen i wellness",
+                "detail": "Oferty rezerwacyjne wymieniają basen, ogród, taras i spa. Należy sprawdzić godziny, warunki dostępu i ewentualne dodatkowe opłaty."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "W ofertach wymieniono restaurację, bar i opcje śniadaniowe. Należy potwierdzić wyżywienie wliczone w wybraną ofertę."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Położenie i przyjazd",
+                "detail": "Obiekt leży przy drodze Al Ahyaa w Hurghadzie, poza samą El Gouną. Transfery, parking i godziny przyjazdu należy potwierdzić przy zapytaniu."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Typy pokojů",
+                "detail": "Rezervační nabídka uvádí jednolůžkové, dvoulůžkové, třílůžkové a rodinné pokoje, apartmá a čtyřlůžkové pokoje. Při poptávce potvrďte uspořádání pokoje a lůžek."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Bazén a wellness",
+                "detail": "Rezervační nabídky uvádějí bazén, zahradu, terasu a wellness. Ověřte provozní dobu, podmínky vstupu a případné příplatky."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Nabídky uvádějí restauraci, bar a možnosti snídaně. Ověřte stravování zahrnuté ve vybrané nabídce."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a příjezd",
+                "detail": "Ubytování leží u silnice Al Ahyaa v Hurghadě, mimo samotnou El Gounu. Při poptávce potvrďte transfery, parkování a čas příjezdu."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Категории номеров",
+                "detail": "В предложении бронирования указаны одноместные, двухместные, трёхместные и семейные номера, люксы и четырёхместные номера. Уточните планировку и тип кроватей при запросе."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Бассейн и спа",
+                "detail": "В предложениях бронирования указаны бассейн, сад, терраса и спа-центр. Уточните часы работы, условия доступа и возможные доплаты."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "В предложениях указаны ресторан, бар и варианты завтрака. Уточните, какое питание включено в выбранный пакет."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и заезд",
+                "detail": "Объект находится на дороге Аль-Ахья в Хургаде, за пределами самой Эль-Гуны. Уточните трансфер, парковку и время заезда при запросе."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Oda seçenekleri",
+                "detail": "Rezervasyon ilanında tek, çift, üç kişilik ve aile odaları, süitler ve dört kişilik odalar belirtiliyor. Oda düzenini ve yatakları talep sırasında doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Havuz ve spa",
+                "detail": "Rezervasyon ilanlarında havuz, bahçe, teras ve spa belirtiliyor. Hizmetlerin çalışma saatlerini, erişim koşullarını ve ek ücretlerini doğrulayın."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "İlanlarda restoran, bar ve kahvaltı seçenekleri belirtiliyor. Seçilen teklife dahil öğünleri doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve varış",
+                "detail": "Tesis Hurgada’da Al Ahyaa yolu üzerinde, El Gouna’nın dışında yer alıyor. Transfer, otopark ve varış saatlerini rezervasyon talebinde doğrulayın."
               }
             ]
           }
