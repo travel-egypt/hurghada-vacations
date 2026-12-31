@@ -26331,77 +26331,287 @@
       "name": "La Maison Bleue",
       "area": "gouna",
       "district": "",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "adult",
         "spa",
         "boutique",
         "beach"
       ],
-      "rooms": 0,
+      "rooms": 13,
       "airport": 0,
       "source": "https://www.elgouna.com/hotels/la-maison-bleue",
       "details": {
         "official": "https://www.elgouna.com/hotels/la-maison-bleue",
-        "reviewed": "2026-12-16",
+        "reviewed": "2026-12-31",
         "policy": "adult",
         "sources": [
-          "https://www.booking.com/hotel/eg/la-maison-bleue-el-gouna.html"
-        ]
+          "https://www.booking.com/hotel/eg/la-maison-bleue-el-gouna.html",
+          "https://www.elgouna.com/hotels/la-maison-bleue",
+          "https://www.elgouna.com/hotels/la-maison-bleue/rooms",
+          "https://www.elgouna.com/hotels/la-maison-bleue/facilities",
+          "https://www.elgouna.com/hotels/la-maison-bleue/dining",
+          "https://www.elgouna.com/hotels/la-maison-bleue/weddings"
+        ],
+        "beach": "private"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Four listed suite categories",
-            "detail": "Garden View, Sea View, Beachfront and Tower; each is listed with a king bed."
+            "name": "Suites and views",
+            "detail": "Only 13 suites: six garden-view, four sea-view, two lagoonfront and one Tower Suite. Categories reach up to 120 m². Garden suites offer king or twin beds; the others list king beds. The ground-floor lagoon suites open to a private terrace, while the Tower has its own rooftop terrace and separate lounge. Confirm exact layout and occupancy before booking."
           }
         ],
         "facilities": [
           {
-            "name": "Outdoor swimming",
-            "detail": "The listing identifies an outdoor pool."
+            "name": "Beach, pool and wellness",
+            "detail": "This quiet Mangroovy Beach boutique has a private swimming lagoon and an outdoor infinity pool heated in winter. The spa offers hammam, sauna, steam room and hot/cold plunge pools. Treatments and reservations should be checked separately; the official pages differ on beach treatments."
           }
         ],
         "dining": [
           {
-            "name": "On-site dining",
-            "detail": "One restaurant is listed on the property."
+            "name": "Dining and meal plan",
+            "detail": "Le Restaurant serves international and Egyptian-inspired dishes and advertises flexible meal times for residents. The hotel offers B&B; other meals, drinks, pool bar and Botanica dining are subject to the chosen rate and availability. Evening restaurant attire is smart casual."
           }
         ],
         "tips": [
           {
-            "name": "Check-in and checkout",
-            "detail": "Arrivals from 15:00; departures by noon."
+            "name": "Who should stay and practical details",
+            "detail": "A five-star boutique for guests aged 16 or over, particularly couples seeking quiet, not a family resort for young children. Check-in from 15:00, checkout by noon; no pets. Airport transfer is chargeable. Ask about accessibility, exact suite arrangements and private dining or wedding arrangements before committing."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "أربع فئات أجنحة",
-                "detail": "جناح بإطلالة حديقة، إطلالة بحر، على الشاطئ أو جناح البرج. كلها مدرجة بسرير كينج."
+                "name": "الأجنحة والإطلالات",
+                "detail": "يضم الفندق 13 جناحًا فقط: 6 بإطلالة الحديقة، و4 على البحر، و2 على اللاجون وجناح البرج. تصل المساحة إلى 120 م². أجنحة الحديقة بسرير كبير أو سريرين منفصلين حسب الفئة، والباقي بسرير كبير. أجنحة اللاجون الأرضية بها تراس خاص، وجناح البرج به صالة وتراس على السطح. يُرجى تأكيد التوزيع والسعة قبل الحجز."
               }
             ],
             "facilities": [
               {
-                "name": "المسبح الخارجي",
-                "detail": "الإدراج بيذكر مسبح خارجي."
+                "name": "الشاطئ والمسبح والسبا",
+                "detail": "فندق بوتيك هادئ بمنطقة مانجروفي، به لاجون خاص للسباحة ومسبح إنفينيتي خارجي مدفأ شتاءً. يوفر السبا الحمام التقليدي والساونا والبخار وأحواض المياه الساخنة والباردة. تُراجع أسعار الجلسات والحجز المسبق؛ وتتباين المعلومات الرسمية عن الجلسات على الشاطئ."
               }
             ],
             "dining": [
               {
-                "name": "مطعم الفندق",
-                "detail": "فيه مطعم واحد مدرج داخل الفندق."
+                "name": "المطاعم والإقامة",
+                "detail": "يقدم Le Restaurant أطباقًا عالمية ومصرية مع مواعيد مرنة لنزلاء الفندق. تتوفر إقامة بالإفطار؛ الوجبات الأخرى والمشروبات وبار المسبح ومطعم Botanica حسب السعر المختار والتوافر. اللباس المسائي بالمطعم أنيق وغير رسمي."
               }
             ],
             "tips": [
               {
-                "name": "الدخول والمغادرة",
-                "detail": "الدخول من ٣ عصرًا والمغادرة لحد الظهر."
-              },
+                "name": "لمن يناسب الفندق؟",
+                "detail": "فندق بوتيك خمس نجوم للنزلاء من سن 16 عامًا، مناسب للأزواج الباحثين عن الهدوء وليس للعائلات التي لديها أطفال صغار. الوصول من 15:00 والمغادرة حتى الظهر، والحيوانات الأليفة غير مسموحة. ترانسفير المطار برسوم. تُؤكد سهولة الوصول وتوزيع الجناح وترتيبات العشاء الخاص والمناسبات قبل الحجز."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "السن والحيوانات الأليفة",
-                "detail": "القواعد وشروط الإدراج بتختلف بخصوص سن المراهقين الأكبر. اتأكد من السن المسموح قبل الحجز. مفيش حيوانات أليفة أو أسرّة أطفال أو إضافية."
+                "name": "Suiten und Ausblick",
+                "detail": "Das Haus verfügt über 13 Suiten: sechs mit Gartenblick, vier mit Meerblick, zwei an der Lagune und eine Tower Suite. Je nach Kategorie bis zu 120 m². Gartensuiten bieten King- oder Einzelbetten; die übrigen ein King-Bett. Die Suiten im Erdgeschoss besitzen eine private Lagunenterrasse, die Tower Suite eine eigene Dachterrasse und einen Salon. Belegung und Grundriss vor Buchung bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pool und Spa",
+                "detail": "Ruhiges Boutiquehotel am Mangroovy Beach mit privater Badelagune und im Winter beheiztem Infinity-Außenpool. Hammam, Sauna, Dampfbad sowie warme und kalte Tauchbecken gehören zum Spa. Behandlungen und Preise separat anfragen; die Angaben zu Strandbehandlungen sind widersprüchlich."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Gastronomie und Verpflegung",
+                "detail": "Le Restaurant bietet internationale und ägyptisch inspirierte Gerichte und flexible Essenszeiten für Hausgäste. Frühstückstarife sind verfügbar; weitere Mahlzeiten, Getränke, Poolbar und Botanica richten sich nach Tarif und Verfügbarkeit. Abends gilt gepflegte Freizeitkleidung."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Für wen und praktische Hinweise",
+                "detail": "Fünf-Sterne-Boutiquehotel ab 16 Jahren, insbesondere für ruhesuchende Paare, nicht für Familien mit kleinen Kindern. Check-in ab 15 Uhr, Check-out bis 12 Uhr; keine Haustiere. Flughafentransfer gegen Gebühr. Barrierefreiheit, genaue Suite und private Feiern vor Buchung klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Suites et vues",
+                "detail": "Seulement 13 suites : six vue jardin, quatre vue mer, deux au bord du lagon et une Tower Suite. Selon la catégorie, jusqu’à 120 m². Les suites jardin proposent un lit king ou des lits jumeaux; les autres un king. Les suites en rez-de-chaussée s’ouvrent sur une terrasse privée au lagon; la Tower Suite possède un salon et une terrasse sur le toit. Confirmer la configuration et la capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscine et spa",
+                "detail": "Hôtel boutique paisible à Mangroovy Beach, avec lagon de baignade privé et piscine extérieure à débordement chauffée en hiver. Hammam, sauna, vapeur et bassins chauds/froids au spa. Vérifier séparément les soins et leurs tarifs, les informations officielles sur les soins à la plage divergent."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Le Restaurant propose une cuisine internationale et d'inspiration égyptienne, avec des horaires souples pour les résidents. Formule petit-déjeuner disponible; autres repas, boissons, bar de piscine et Botanica selon tarif et disponibilité. Tenue chic décontractée le soir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Clientèle et informations pratiques",
+                "detail": "Boutique cinq étoiles à partir de 16 ans, adaptée aux couples recherchant le calme, non aux familles avec de jeunes enfants. Arrivée dès 15 h, départ avant midi; animaux non admis. Transfert aéroport payant. Vérifier l’accessibilité, la suite et les événements privés avant réservation."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Люксы и виды",
+                "detail": "Всего 13 люксов: шесть с видом на сад, четыре на море, два у лагуны и Tower Suite. Площадь до 120 м² в зависимости от категории. В садовых люксах — большая двуспальная или две отдельные кровати, в остальных — king-size. Люксы у лагуны имеют частную террасу, Tower Suite — гостиную и террасу на крыше. Уточните планировку и вместимость."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейн и спа",
+                "detail": "Тихий бутик-отель у Mangroovy Beach с собственной лагуной для купания и открытым инфинити-бассейном с зимним подогревом. Хаммам, сауна, парная, горячие и холодные купели. Уточняйте стоимость процедур и запись; официальные сведения о процедурах на пляже расходятся."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Le Restaurant предлагает международные блюда и блюда в египетском стиле, гибкое время питания для проживающих. Доступен тариф с завтраком; другие блюда, напитки, бар у бассейна и Botanica зависят от тарифа и наличия мест. Вечером необходима элегантная повседневная одежда."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Кому подойдёт и условия",
+                "detail": "Пятизвёздочный бутик-отель с минимальным возрастом 16 лет, особенно для пар, ищущих спокойствия; не для маленьких детей. Заселение с 15:00, выезд до 12:00; животные запрещены. Трансфер платный. До бронирования уточните доступность для маломобильных гостей, планировку и частные мероприятия."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Apartamenty i widoki",
+                "detail": "Zaledwie 13 apartamentów: sześć z widokiem na ogród, cztery na morze, dwa nad laguną i Tower Suite. Powierzchnia do 120 m² zależnie od kategorii. W apartamentach ogrodowych łóżko king lub dwa pojedyncze, pozostałe z king. Pokoje przy lagunie mają prywatny taras, Tower Suite salon i taras na dachu. Potwierdź układ i liczbę gości."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, basen i spa",
+                "detail": "Spokojny hotel butikowy przy Mangroovy Beach z prywatną laguną kąpielową i odkrytym basenem infinity, podgrzewanym zimą. W spa hammam, sauna, łaźnia parowa oraz ciepłe i zimne baseny zanurzeniowe. Osobno sprawdź zabiegi i ceny; informacje o zabiegach na plaży są rozbieżne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie",
+                "detail": "Le Restaurant serwuje dania międzynarodowe i inspirowane Egiptem, z elastycznymi porami posiłków dla gości. Dostępna opcja ze śniadaniem; pozostałe posiłki, napoje, bar basenowy i Botanica zależą od taryfy i dostępności. Wieczorem obowiązuje elegancki strój swobodny."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Dla kogo i warunki",
+                "detail": "Pięciogwiazdkowy butik od 16 lat, zwłaszcza dla par szukających ciszy; nie dla rodzin z małymi dziećmi. Zameldowanie od 15:00, wymeldowanie do 12:00; bez zwierząt. Transfer lotniskowy płatny. Przed rezerwacją potwierdź dostępność dla osób z ograniczoną mobilnością, apartament i prywatne uroczystości."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Suite e panorami",
+                "detail": "Solo 13 suite: sei vista giardino, quattro vista mare, due sulla laguna e una Tower Suite. Fino a 120 m² secondo la categoria. Le suite giardino hanno letto king o due singoli; le altre un king. Quelle al piano terra sulla laguna hanno terrazza privata, la Tower un salone e terrazza sul tetto. Confermare disposizione e occupazione."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscina e spa",
+                "detail": "Boutique tranquillo a Mangroovy Beach, con laguna privata balneabile e piscina a sfioro esterna riscaldata in inverno. Spa con hammam, sauna, bagno turco e vasche calde e fredde. Verificare trattamenti e prezzi separatamente; le fonti ufficiali divergono sui trattamenti in spiaggia."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione",
+                "detail": "Le Restaurant serve cucina internazionale e di ispirazione egiziana, con orari flessibili per gli ospiti. Disponibile pernottamento con colazione; altri pasti, bevande, bar piscina e Botanica secondo tariffa e disponibilità. Di sera abbigliamento elegante informale."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ospiti e informazioni pratiche",
+                "detail": "Boutique a cinque stelle dai 16 anni, adatto soprattutto a coppie in cerca di tranquillità, non a famiglie con bambini piccoli. Check-in dalle 15, check-out entro mezzogiorno; animali non ammessi. Transfer aeroportuale a pagamento. Chiedere conferma di accessibilità, suite e celebrazioni private."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Suites y vistas",
+                "detail": "Solo 13 suites: seis con vistas al jardín, cuatro al mar, dos junto a la laguna y una Tower Suite. Hasta 120 m² según categoría. Las suites jardín disponen de cama king o dos individuales; las demás, king. Las de planta baja junto a la laguna tienen terraza privada; la Tower incluye salón y terraza en la azotea. Confirmar distribución y ocupación."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscina y spa",
+                "detail": "Boutique tranquilo en Mangroovy Beach con laguna privada para bañarse y piscina exterior infinita climatizada en invierno. Spa con hammam, sauna, vapor y piscinas de inmersión fría y caliente. Consultar tratamientos, reservas y precios; la información oficial sobre tratamientos en la playa difiere."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración",
+                "detail": "Le Restaurant ofrece cocina internacional y de inspiración egipcia con horarios flexibles para huéspedes. Hay alojamiento con desayuno; otras comidas, bebidas, bar de piscina y Botanica dependen de la tarifa y disponibilidad. Vestimenta informal elegante por la noche."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Para quién y condiciones",
+                "detail": "Boutique de cinco estrellas desde los 16 años, ideal para parejas que buscan tranquilidad, no para familias con niños pequeños. Entrada desde las 15:00, salida hasta mediodía; no admite mascotas. Traslado al aeropuerto de pago. Confirmar accesibilidad, suite y celebraciones privadas antes de reservar."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Apartmá a výhledy",
+                "detail": "Pouze 13 apartmá: šest s výhledem do zahrady, čtyři na moře, dvě u laguny a Tower Suite. Podle kategorie až 120 m². Zahradní apartmá mají manželskou postel king nebo dvě samostatné; ostatní king. Apartmá u laguny v přízemí mají soukromou terasu, Tower obývací prostor a střešní terasu. Ověřte dispozici a kapacitu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazén a wellness",
+                "detail": "Klidný butikový hotel u Mangroovy Beach s vlastní koupací lagunou a venkovním nekonečným bazénem vyhřívaným v zimě. Wellness zahrnuje hammam, saunu, parní lázeň a teplé i studené bazénky. Procedury, rezervace a ceny ověřte; oficiální údaje o procedurách na pláži se rozcházejí."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Le Restaurant nabízí mezinárodní a egyptsky laděnou kuchyni a pružné časy jídel pro ubytované. K dispozici je pobyt se snídaní; další jídla, nápoje, bazénový bar a Botanica dle tarifu a dostupnosti. Večer platí elegantní neformální oděv."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pro koho a praktické údaje",
+                "detail": "Pětihvězdičkový butik od 16 let, zejména pro páry hledající klid, nikoli rodiny s malými dětmi. Příjezd od 15:00, odjezd do 12:00; zvířata nejsou povolena. Letištní transfer za poplatek. Před rezervací ověřte bezbariérovost, apartmá a soukromé akce."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Süitler ve manzara",
+                "detail": "Yalnızca 13 süit: altı bahçe, dört deniz manzaralı, iki lagün kıyısında ve bir Tower Suite. Kategoriye göre 120 m²'ye kadar. Bahçe süitlerinde king veya iki tek kişilik yatak, diğerlerinde king yatak bulunur. Zemin kattaki lagün süitlerinde özel teras, Tower'da salon ve çatı terası vardır. Yerleşim ve kapasiteyi doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuz ve spa",
+                "detail": "Mangroovy Beach'te sakin butik otel, özel yüzme lagünü ve kışın ısıtılan açık sonsuzluk havuzuna sahiptir. Spa'da hamam, sauna, buhar odası, sıcak ve soğuk dalma havuzları bulunur. Bakım, rezervasyon ve ücretleri ayrıca sorun; plajdaki bakımlara ilişkin resmî bilgiler farklıdır."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "Le Restaurant uluslararası ve Mısır esintili yemekler, konuklar için esnek yemek saatleri sunar. Oda-kahvaltı seçeneği vardır; diğer öğünler, içecekler, havuz barı ve Botanica seçilen tarifeye ve müsaitliğe bağlıdır. Akşam şık günlük kıyafet tercih edilir."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Kimler için ve pratik bilgiler",
+                "detail": "16 yaş ve üzeri misafirler için beş yıldızlı butik otel; özellikle sakinlik arayan çiftlere uygun, küçük çocuklu ailelere değil. Giriş 15:00'ten, çıkış 12:00'ye kadar; evcil hayvan kabul edilmez. Havalimanı transferi ücretlidir. Rezervasyon öncesinde erişilebilirlik, süit yerleşimi ve özel etkinlikleri doğrulayın."
               }
             ]
           }
