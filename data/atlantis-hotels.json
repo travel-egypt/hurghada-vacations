@@ -14772,8 +14772,8 @@
         "beach",
         "family"
       ],
-      "rooms": 0,
-      "airport": 0,
+      "rooms": 531,
+      "airport": 13,
       "source": "https://www.hilton.com/en/hotels/hrghitw-hilton-hurghada-plaza/",
       "photos": [
         {
@@ -14789,136 +14789,275 @@
       ],
       "details": {
         "official": "https://www.hilton.com/en/hotels/hrghitw-hilton-hurghada-plaza/",
-        "reviewed": "2026-12-16",
-        "beach": "private",
+        "reviewed": "2026-12-31",
+        "beach": "sandy-private",
         "policy": "family",
         "sources": [
+          "https://www.hilton.com/en/hotels/hrghitw-hilton-hurghada-plaza/",
           "https://www.booking.com/hotel/eg/hilton-hurghada-plaza.html",
           "https://www.hilton.com/en/hotels/hrghitw-hilton-hurghada-plaza/hotel-info/",
-          "https://www.hilton.com/en/hotels/hrghitw-hilton-hurghada-plaza/dining/"
+          "https://www.hilton.com/en/hotels/hrghitw-hilton-hurghada-plaza/dining/",
+          "https://www.hilton.com/en/hotels/hrghitw-hilton-hurghada-plaza/rooms/",
+          "https://hiltoncontenthub.com/uploads/2025/09/Hilton-Hurghada-Plaza-Fact-Sheet-2025.pdf"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "King or twin guest room",
-            "detail": "King bed or two singles depending on room type."
-          },
-          {
-            "name": "Deluxe sea-view king or twin",
-            "detail": "Sea view; superior sea-view room types specify a balcony."
-          },
-          {
-            "name": "Premium garden view",
-            "detail": "King and twin categories listed."
-          },
-          {
-            "name": "Junior, Plaza and Infinity suites",
-            "detail": "Sea-view suite categories; a duplex sea-view king room is also listed."
-          },
-          {
-            "name": "Family connecting rooms",
-            "detail": "One king and two single beds."
-          },
-          {
-            "name": "Accessible king room",
-            "detail": "Mobility-access category; confirm exact access requirements."
-          },
-          {
-            "name": "Apartments and royal villa",
-            "detail": "One- and two-bedroom apartments and a royal villa are listed."
+            "name": "Rooms and suites",
+            "detail": "Deluxe sea-view (French balcony) and Superior sea-view (full balcony) are both 33 m². Junior Family Suite 48 m², Blue Bay 70 m², Plaza 73 m² and Duplex Premium 74 m²; accessible rooms and one- or two-bedroom apartments are also listed."
           }
         ],
         "facilities": [
           {
-            "name": "Beach, pools and fitness",
-            "detail": "Private sandy beach with a marina, outdoor swimming pools and a health club."
-          },
-          {
-            "name": "For families",
-            "detail": "The resort lists a kids’ club."
+            "name": "Beach and family facilities",
+            "detail": "The resort has a private beach, marina, outdoor pools, kids’ pool and playground, spa, gym and tennis. Cots and connecting rooms are available; childcare is not advertised as available."
           }
         ],
         "dining": [
           {
-            "name": "Rostrata",
-            "detail": "The main restaurant serves breakfast."
-          },
-          {
-            "name": "Lophelia and Turkuaz",
-            "detail": "Lophelia is the marina seafood restaurant. Turkuaz serves Turkish food beside the beach."
-          },
-          {
-            "name": "Café and bars",
-            "detail": "Poseidon Café plus lobby, pool and beach bars are listed."
+            "name": "Restaurants and meal plans",
+            "detail": "Rostrata offers buffet breakfast; Lophelia serves seafood and Turkuaz Turkish cuisine. Hai.Pai, Poseidon Café and pool and beach bars provide other options. Confirm dining inclusions and children’s charges for your chosen rate."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 15:00; check-out by 12:00. Hilton lists a no-pets policy."
+            "name": "Location and booking",
+            "detail": "Hilton’s 2025 fact sheet lists 531 accommodation units and 13 km to the airport (around 25 minutes). Direct access to City Center mall; downtown is 3 km away. Check-in 15:00, checkout 12:00, minimum registration age 18. No pets or hotel airport shuttle."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرفة كينج أو توأم",
-                "detail": "سرير كينج أو سريران منفردان حسب الفئة."
-              },
-              {
-                "name": "غرفة ديلوكس بحرية كينج أو توأم",
-                "detail": "إطلالة بحرية؛ فئات سوبيريور البحرية المذكورة تضم شرفة."
-              },
-              {
-                "name": "غرفة بريميوم بإطلالة على الحديقة",
-                "detail": "تتوفر فئتا كينج وتوأم."
-              },
-              {
-                "name": "أجنحة جونيور وبلازا وإنفينيتي",
-                "detail": "فئات أجنحة بإطلالة بحرية، وتوجد أيضًا غرفة كينج دوبلكس بإطلالة بحرية."
-              },
-              {
-                "name": "غرف عائلية متصلة",
-                "detail": "سرير كينج وسريران منفردان."
-              },
-              {
-                "name": "غرفة كينج مهيأة للحركة",
-                "detail": "تحقق من تفاصيل التهيئة المناسبة لاحتياجاتك."
-              },
-              {
-                "name": "شقق وفيلا ملكية",
-                "detail": "تذكر الصفحة شققًا بغرفة نوم أو غرفتين وفيلا ملكية."
+                "name": "الغرف والأجنحة",
+                "detail": "الديلوكس بإطلالة بحرية وشرفة فرنسية والسوبيريور بشرفة كاملة مساحتهما 33 م². جناح جونيور العائلي 48 م²، بلو باي 70 م²، بلازا 73 م²، ودوبلكس بريميوم 74 م². توجد غرف مهيأة وشقق بغرفة نوم أو غرفتين."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسابح واللياقة",
-                "detail": "شاطئ رملي خاص ومارينا، ومسابح خارجية ونادٍ صحي."
-              },
-              {
-                "name": "للأسر",
-                "detail": "المنتجع فيه نادي أطفال."
+                "name": "الشاطئ والمرافق العائلية",
+                "detail": "شاطئ خاص ومارينا، مسابح خارجية ومسبح أطفال وملعب، سبا وجيم وتنس. أسرّة أطفال وغرف متصلة متوفرة؛ لا يعلن الفندق توفر خدمة رعاية الأطفال."
               }
             ],
             "dining": [
               {
-                "name": "روستراتا",
-                "detail": "المطعم الرئيسي يقدم الإفطار."
-              },
-              {
-                "name": "لوفيليا وتوركواز",
-                "detail": "لوفيليا مطعم مأكولات بحرية في المارينا، وتوركواز مطعم تركي بجانب الشاطئ."
-              },
-              {
-                "name": "كافيه وبارات",
-                "detail": "يوجد كافيه بوسيدون وبارات في اللوبي وعند المسبح والشاطئ."
+                "name": "المطاعم ونظام الإقامة",
+                "detail": "يقدم روستراتا إفطار بوفيه، ولوفيليا المأكولات البحرية وتوركواز الطعام التركي. توجد خيارات أخرى في Hai.Pai وكافيه بوسيدون وبارات المسبح والشاطئ. تحقق من المشمول في السعر ورسوم الأطفال."
               }
             ],
             "tips": [
               {
-                "name": "الدخول والمغادرة",
-                "detail": "الدخول من ٣ عصرًا والمغادرة لحد ١٢ ظهرًا. الفندق لا يسمح بالحيوانات الأليفة."
+                "name": "الموقع والحجز",
+                "detail": "تذكر نشرة هيلتون 2025 وجود 531 وحدة إقامة، والمطار على بعد 13 كم، حوالي 25 دقيقة. وصول مباشر إلى سيتي سنتر، ووسط المدينة يبعد 3 كم. الدخول 15:00 والمغادرة 12:00، الحد الأدنى للتسجيل 18 سنة. لا حيوانات أليفة أو حافلة مطار للفندق."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "Deluxe mit Meerblick und französischem Balkon sowie Superior mit Meerblick und vollwertigem Balkon sind je 33 m² groß. Junior Familiensuite 48 m², Blue Bay 70 m², Plaza 73 m² und Duplex Premium 74 m². Barrierearme Zimmer und Apartments mit ein oder zwei Schlafzimmern sind gelistet."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Familienangebote",
+                "detail": "Privatstrand, Marina, Außenpools, Kinderpool und Spielplatz, Spa, Fitnessraum und Tennis. Babybetten und verbundene Zimmer sind verfügbar; eine Kinderbetreuung wird nicht angeboten."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants und Verpflegung",
+                "detail": "Bei Rostrata gibt es Frühstück vom Buffet, bei Lophelia Meeresfrüchte und bei Turkuaz türkische Küche. Weitere Optionen sind Hai.Pai, Poseidon Café sowie Pool- und Strandbars. Verpflegung und Kinderzuschläge je Tarif prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Buchung",
+                "detail": "Das Hilton-Factsheet 2025 nennt 531 Wohneinheiten und 13 km zum Flughafen (etwa 25 Minuten). Direkter Zugang zum City Center, Innenstadt 3 km entfernt. Check-in 15:00, Check-out 12:00, Mindestalter 18 Jahre. Keine Haustiere und kein Flughafenshuttle."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "Les Deluxe vue mer (balcon français) et Superior vue mer (vrai balcon) font 33 m². Suite Junior familiale 48 m², Blue Bay 70 m², Plaza 73 m² et Duplex Premium 74 m². Chambres accessibles et appartements à une ou deux chambres également proposés."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et équipements familiaux",
+                "detail": "Plage privée, marina, piscines extérieures, bassin et aire de jeux pour enfants, spa, salle de sport et tennis. Lits bébé et chambres communicantes disponibles ; pas de service de garde d’enfants annoncé."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants et formules",
+                "detail": "Rostrata propose le petit-déjeuner buffet, Lophelia les fruits de mer et Turkuaz la cuisine turque. Hai.Pai, le café Poseidon et les bars piscine et plage complètent l’offre. Vérifier les repas inclus et les frais enfants selon le tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et réservation",
+                "detail": "La fiche Hilton 2025 indique 531 hébergements et 13 km jusqu’à l’aéroport (environ 25 minutes). Accès direct au City Center, centre-ville à 3 km. Arrivée 15 h, départ 12 h, âge minimal 18 ans. Pas d’animaux ni de navette aéroport de l’hôtel."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "Deluxe vista mare con balcone alla francese e Superior vista mare con balcone completo misurano 33 m². Junior Family Suite 48 m², Blue Bay 70 m², Plaza 73 m² e Duplex Premium 74 m². Sono disponibili categorie accessibili e appartamenti con una o due camere."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e servizi per famiglie",
+                "detail": "Spiaggia privata, marina, piscine esterne, piscina e area giochi per bambini, spa, palestra e tennis. Culle e camere comunicanti disponibili; non è indicato un servizio di babysitting."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti e trattamento",
+                "detail": "Rostrata offre la colazione a buffet, Lophelia pesce e Turkuaz cucina turca. Altri locali includono Hai.Pai, Poseidon Café e bar in piscina e sulla spiaggia. Verificare pasti inclusi e supplementi per bambini secondo la tariffa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e prenotazione",
+                "detail": "La scheda Hilton 2025 riporta 531 unità e 13 km dall'aeroporto (circa 25 minuti). Accesso diretto al City Center, centro città a 3 km. Check-in 15:00, check-out 12:00, età minima 18 anni. Animali e navetta aeroportuale dell'hotel non disponibili."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "Las Deluxe con vista al mar y balcón francés y Superior con vista al mar y balcón completo tienen 33 m². Junior Family Suite 48 m², Blue Bay 70 m², Plaza 73 m² y Duplex Premium 74 m². También hay categorías accesibles y apartamentos de uno o dos dormitorios."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y servicios familiares",
+                "detail": "Playa privada, marina, piscinas exteriores, piscina infantil y zona de juegos, spa, gimnasio y tenis. Hay cunas y habitaciones comunicadas; no se anuncia servicio de cuidado infantil."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes y régimen",
+                "detail": "Rostrata sirve desayuno bufé, Lophelia marisco y Turkuaz platos turcos. Hai.Pai, Poseidon Café y bares de piscina y playa amplían las opciones. Confirma las comidas y cargos infantiles incluidos en la tarifa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y reserva",
+                "detail": "La ficha Hilton de 2025 indica 531 alojamientos y 13 km al aeropuerto (unos 25 min). Acceso directo a City Center, centro urbano a 3 km. Entrada 15:00, salida 12:00, edad mínima 18 años. No se admiten mascotas ni hay traslado al aeropuerto del hotel."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "Deluxe с видом на море и французским балконом и Superior с полноценным балконом — по 33 м². Junior Family Suite 48 м², Blue Bay 70 м², Plaza 73 м², Duplex Premium 74 м². Есть доступные номера и апартаменты с одной или двумя спальнями."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и семейный отдых",
+                "detail": "Частный пляж, марина, открытые бассейны, детский бассейн и площадка, спа, тренажёрный зал и теннис. Доступны детские кроватки и смежные номера; присмотр за детьми не заявлен."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и питание",
+                "detail": "Rostrata предлагает завтрак-буфет, Lophelia — морепродукты, Turkuaz — турецкую кухню. Также есть Hai.Pai, Poseidon Café и бары у бассейна и пляжа. Уточняйте состав питания и доплаты за детей по тарифу."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и бронирование",
+                "detail": "В справочнике Hilton 2025 указано 531 единица размещения и 13 км до аэропорта (около 25 минут). Прямой доступ к City Center, центр города в 3 км. Заезд 15:00, выезд 12:00, регистрация с 18 лет. Без питомцев и гостиничного трансфера в аэропорт."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "Deluxe z widokiem na morze i balkonem francuskim oraz Superior z pełnym balkonem mają po 33 m². Junior Family Suite 48 m², Blue Bay 70 m², Plaza 73 m² i Duplex Premium 74 m². Dostępne są także pokoje przystosowane i apartamenty z jedną lub dwiema sypialniami."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i udogodnienia rodzinne",
+                "detail": "Prywatna plaża, marina, baseny zewnętrzne, basen i plac zabaw dla dzieci, spa, siłownia i tenis. Dostępne łóżeczka i pokoje łączone; hotel nie deklaruje opieki nad dziećmi."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i wyżywienie",
+                "detail": "Rostrata serwuje śniadanie w formie bufetu, Lophelia owoce morza, a Turkuaz kuchnię turecką. Są też Hai.Pai, Poseidon Café oraz bary przy basenie i plaży. Sprawdź posiłki i opłaty za dzieci w wybranej taryfie."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Położenie i rezerwacja",
+                "detail": "Karta Hilton 2025 podaje 531 jednostek i 13 km do lotniska (ok. 25 minut). Bezpośrednie przejście do City Center, centrum miasta 3 km. Zameldowanie 15:00, wymeldowanie 12:00, minimum 18 lat. Bez zwierząt i hotelowego transferu lotniskowego."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "Deluxe s výhledem na moře a francouzským balkonem a Superior s plným balkonem mají 33 m². Junior Family Suite 48 m², Blue Bay 70 m², Plaza 73 m² a Duplex Premium 74 m². Nabízeny jsou i bezbariérové pokoje a apartmány s jednou či dvěma ložnicemi."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a rodinné zázemí",
+                "detail": "Soukromá pláž, marina, venkovní bazény, dětský bazén a hřiště, spa, posilovna a tenis. Dětské postýlky a propojené pokoje jsou k dispozici; hlídání dětí není uváděno."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace a stravování",
+                "detail": "Rostrata nabízí snídaňový bufet, Lophelia mořské plody a Turkuaz tureckou kuchyni. Dále Hai.Pai, Poseidon Café a bary u bazénu a pláže. Ověřte zahrnuté stravování a poplatky za děti podle tarifu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a rezervace",
+                "detail": "Hilton v přehledu 2025 uvádí 531 ubytovacích jednotek a 13 km k letišti (asi 25 minut). Přímý přístup do City Center, centrum města 3 km. Příjezd 15:00, odjezd 12:00, registrace od 18 let. Bez mazlíčků a hotelového letištního transferu."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "Deniz manzaralı Fransız balkonlu Deluxe ve tam balkonlu Superior odalar 33 m². Junior Family Suite 48 m², Blue Bay 70 m², Plaza 73 m² ve Duplex Premium 74 m². Erişilebilir odalar ile bir veya iki yatak odalı daireler de listeleniyor."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve aile olanakları",
+                "detail": "Özel plaj, marina, açık havuzlar, çocuk havuzu ve oyun alanı, spa, spor salonu ve tenis. Bebek karyolası ve bağlantılı odalar mevcut; çocuk bakımı sunulduğu belirtilmiyor."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar ve yemek planı",
+                "detail": "Rostrata açık büfe kahvaltı, Lophelia deniz ürünleri, Turkuaz Türk mutfağı sunar. Hai.Pai, Poseidon Café ve havuz ile plaj barları diğer seçeneklerdir. Seçilen tarifede yemekler ve çocuk ücretlerini kontrol edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve rezervasyon",
+                "detail": "Hilton 2025 bilgi formunda 531 konaklama birimi ve havaalanına 13 km (yaklaşık 25 dakika) belirtiliyor. City Center’a doğrudan erişim, şehir merkezi 3 km. Giriş 15:00, çıkış 12:00, kayıt yaşı en az 18. Evcil hayvan ve otel havaalanı servisi yok."
               }
             ]
           }
