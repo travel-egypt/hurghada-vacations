@@ -51469,20 +51469,33 @@
         "allinclusive",
         "kidsclub",
         "lagoon",
-        "pool"
+        "pool",
+        "accessible",
+        "breakfast",
+        "beachaccess",
+        "spa",
+        "diving"
       ],
-      "rooms": 0,
+      "rooms": 434,
       "airport": 0,
-      "source": "https://www.elgouna.com/hotels/the-three-corners-rihana-resort",
+      "source": "https://threecorners.com/red-sea/rihana-resort/",
       "details": {
-        "official": "https://www.elgouna.com/hotels/the-three-corners-rihana-resort",
-        "reviewed": "2026-12-16",
+        "official": "https://threecorners.com/red-sea/rihana-resort/",
+        "reviewed": "2026-12-31",
         "beach": "sandy",
         "meals": "all-inclusive",
         "policy": "family",
         "sources": [
-          "https://www.booking.com/hotel/eg/the-three-corners-rihana-resort.html"
-        ]
+          "https://www.booking.com/hotel/eg/the-three-corners-rihana-resort.html",
+          "https://www.elgouna.com/hotels/the-three-corners-rihana-resort",
+          "https://threecorners.com/red-sea/rihana-resort/faq/",
+          "https://threecorners.com/red-sea/rihana-resort/dining/restaurants/",
+          "https://threecorners.com/red-sea/rihana-resort/rooms/superior-room/",
+          "https://threecorners.com/red-sea/rihana-resort/rooms/grand-room/",
+          "https://threecorners.com/red-sea/rihana-resort/rooms/premium-connecting-room/",
+          "https://threecorners.com/red-sea/rihana-resort/rooms/comfort-connecting-room/"
+        ],
+        "heated": "winter"
       },
       "photos": [
         {
@@ -51499,58 +51512,260 @@
       "profile": {
         "rooms": [
           {
-            "name": "Comfort, Premium and Superior",
-            "detail": "Comfort is listed with double or twin options. The Premium and Superior range also has Triple and Plus variants."
-          },
-          {
-            "name": "Family bed layouts",
-            "detail": "Premium Family lists two double-sized beds; Superior Plus lists a queen bed and a bunk bed."
+            "name": "Rooms and family options",
+            "detail": "Superior 28 m² (up to 2 guests), Premium Family 35 m² (up to 4), Premium Connecting 56 m² (up to 5), Comfort Connecting 2 × 21 m² (up to 4). Adapted rooms available; confirm the adults/children mix."
           }
         ],
-        "facilities": [],
+        "facilities": [
+          {
+            "name": "Beach, pools and children",
+            "detail": "Sandy lagoon beach on site; complimentary boat to Zeytouna on the Red Sea. Three main and three kids’ pools, plus AquaSplash slide pool and toddler pool. Fitness, Sunset and AquaSplash pools and their children's pools are heated in winter; Dolphin pools are not. Confirm slide restrictions and Trixie Kids Club ages."
+          }
+        ],
         "dining": [
           {
-            "name": "On-site dining",
-            "detail": "A restaurant is listed; check the meal plan offered with the selected room."
+            "name": "Meals and drinks",
+            "detail": "Bed & Breakfast or All Inclusive. AI includes meals, snacks, selected local alcoholic and non-alcoholic drinks. Sunny buffet, Dolce Vita Italian, Chez Pascal Belgian and Nicole’s Greenhouse vegetarian/vegan. Some à la carte items are extra; confirm reservations and exact inclusions."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in 14:00–00:00; checkout 06:00–11:30."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "Children are welcome; age 12+ is counted as adult. Cots and extra beds are not offered, and pets are not allowed."
+            "name": "Practical details",
+            "detail": "Check-in from 14:00, check-out by 11:30. Hotel room pages list infant cots under 2 on request and extra beds in selected categories; confirm occupancy and availability in advance. Airport transfer can be arranged, and treatment or sports charges depend on service."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "كومفورت وبريميوم وسوبيريور",
-                "detail": "كومفورت بسرير مزدوج أو سريرين منفصلين. مجموعة بريميوم وسوبيريور فيها كمان اختيارات تريبل وبلس."
-              },
-              {
-                "name": "ترتيب سراير العائلات",
-                "detail": "بريميوم عائلي مذكور بسريرين مزدوجين، وسوبيريور بلس بسرير كوين وسرير بدورين."
+                "name": "الغرف والعائلات",
+                "detail": "سوبيريور 28 م² (ضيفان)، بريميوم عائلية 35 م² (حتى 4)، بريميوم متصلة 56 م² (حتى 5)، كومفورت متصلة 2 × 21 م² (حتى 4). تتوفر غرف مهيأة؛ أكد توزيع البالغين والأطفال."
               }
             ],
-            "facilities": [],
+            "facilities": [
+              {
+                "name": "الشاطئ والمسابح والأطفال",
+                "detail": "شاطئ رملي على اللاجون داخل المنتجع وقارب مجاني لشاطئ زيتونة على البحر الأحمر. ثلاثة مسابح رئيسية وثلاثة للأطفال بالإضافة لمسبح زحاليق أكوا سبلاش ومسبح الصغار. في الشتاء تُدفأ مسابح فيتنس وصن ست وسبلاش ومسابح أطفالها، وليس دولفين. أكد قيود الزحاليق وأعمار نادي تريكسي."
+              }
+            ],
             "dining": [
               {
-                "name": "الأكل جوه الفندق",
-                "detail": "فيه مطعم مذكور في الإدراج. اتأكد من نظام الوجبات للغرفة اللي اخترتها."
+                "name": "الوجبات والمشروبات",
+                "detail": "إقامة وإفطار أو شاملة. الشاملة تشمل وجبات وسناكس ومشروبات محلية كحولية وغير كحولية مختارة. بوفيه صني، دولتشي فيتا إيطالي، شي باسكال بلجيكي ونيكولز جرينهاوس نباتي. بعض الأصناف بتكلفة إضافية؛ أكد الحجز وما يشمله السعر."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الدخول من ٢ ظهرًا لحد منتصف الليل، والمغادرة من ٦ لـ١١:٣٠ صباحًا."
-              },
+                "name": "معلومات عملية",
+                "detail": "الدخول من 14:00 والمغادرة حتى 11:30. أسرّة أطفال تحت سنتين بالطلب، وأسرّة إضافية في فئات محددة وفق صفحات الفندق. أكد الإشغال والتوفر. ترانسفير المطار قابل للترتيب، والعلاجات والرياضات حسب رسوم الخدمة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "الأطفال والحيوانات الأليفة",
-                "detail": "الأطفال مرحب بيهم، وسن ١٢ أو أكبر بيتحسب كبالغ. لا توجد أسرّة أطفال أو إضافية، والحيوانات الأليفة غير مسموح بيها."
+                "name": "Zimmer und Familien",
+                "detail": "Superior 28 m² (2 Gäste), Premium Family 35 m² (bis 4), Premium Connecting 56 m² (bis 5), Comfort Connecting 2 × 21 m² (bis 4). Barrierearme Zimmer verfügbar; Zusammensetzung aus Erwachsenen und Kindern bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pools und Kinder",
+                "detail": "Sandiger Lagunenstrand im Resort, kostenloses Boot zum Zeytouna-Strand am Roten Meer. Drei Haupt- und drei Kinderpools, zusätzlich AquaSplash-Rutschenpool und Kleinkinderpool. Fitness-, Sunset- und AquaSplash-Pools samt Kinderpools im Winter beheizt, Dolphin nicht. Rutschenregeln und Alter im Trixie Kids Club bestätigen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Essen und Getränke",
+                "detail": "Frühstück oder All Inclusive. AI umfasst Mahlzeiten, Snacks und ausgewählte lokale alkoholische und alkoholfreie Getränke. Sunny-Buffet, Dolce Vita italienisch, Chez Pascal belgisch und Nicole’s Greenhouse vegetarisch/vegan. Manche À-la-carte-Gerichte kosten extra; Reservierung und Umfang bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Praktische Hinweise",
+                "detail": "Check-in ab 14:00, Check-out bis 11:30. Laut Hotel Babybetten unter zwei Jahren auf Anfrage, Zustellbetten in ausgewählten Kategorien. Belegung und Verfügbarkeit bestätigen. Flughafentransfer organisierbar; Behandlungen und Sport ggf. gegen Gebühr."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et familles",
+                "detail": "Superior 28 m² (2 personnes), Premium Family 35 m² (4 max.), Premium Connecting 56 m² (5 max.), Comfort Connecting 2 × 21 m² (4 max.). Chambres adaptées disponibles ; confirmer la répartition adultes/enfants."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscines et enfants",
+                "detail": "Plage de sable sur le lagon et bateau gratuit pour Zeytouna sur la mer Rouge. Trois piscines principales et trois pour enfants, plus bassin AquaSplash à toboggans et pataugeoire. Fitness, Sunset, AquaSplash et leurs bassins enfants chauffés en hiver, pas Dolphin. Confirmer les restrictions des toboggans et l’âge du club Trixie."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration",
+                "detail": "Petit-déjeuner ou tout compris. Cette formule inclut repas, collations, boissons locales alcoolisées et non alcoolisées sélectionnées. Buffet Sunny, italien Dolce Vita, belge Chez Pascal et Nicole’s Greenhouse végétarien/végétalien. Certains plats à la carte sont payants ; confirmer les réservations et inclusions."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Informations pratiques",
+                "detail": "Arrivée dès 14 h, départ avant 11 h 30. Lits bébé pour moins de deux ans sur demande et lits supplémentaires dans certaines catégories selon l’hôtel. Confirmer l’occupation et les disponibilités. Transfert aéroport possible ; soins et sports selon tarifs."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y familias",
+                "detail": "Superior 28 m² (2 huéspedes), Premium Family 35 m² (hasta 4), Premium Connecting 56 m² (hasta 5), Comfort Connecting 2 × 21 m² (hasta 4). Habitaciones adaptadas; confirmar composición de adultos y niños."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscinas y niños",
+                "detail": "Playa de arena en la laguna y barco gratuito a Zeytouna en el mar Rojo. Tres piscinas principales y tres infantiles, además de piscina de toboganes AquaSplash y piscina para pequeños. Fitness, Sunset, AquaSplash y sus piscinas infantiles se climatizan en invierno; Dolphin no. Confirmar restricciones y edades del club Trixie."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas y bebidas",
+                "detail": "Alojamiento y desayuno o todo incluido. Esta opción incluye comidas, aperitivos y bebidas locales alcohólicas y sin alcohol seleccionadas. Bufé Sunny, italiano Dolce Vita, belga Chez Pascal y Nicole’s Greenhouse vegetariano/vegano. Algunos platos se pagan aparte; confirmar reservas e inclusiones."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Datos prácticos",
+                "detail": "Entrada desde 14:00, salida hasta 11:30. Cunas para menores de dos años a petición y camas supletorias en categorías concretas según el hotel. Confirmar ocupación y disponibilidad. Traslado de aeropuerto organizable; tratamientos y deportes según tarifa."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e famiglie",
+                "detail": "Superior 28 m² (2 ospiti), Premium Family 35 m² (fino a 4), Premium Connecting 56 m² (fino a 5), Comfort Connecting 2 × 21 m² (fino a 4). Camere accessibili; confermare la composizione adulti/bambini."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscine e bambini",
+                "detail": "Spiaggia sabbiosa in laguna e barca gratuita per Zeytouna sul Mar Rosso. Tre piscine principali e tre per bambini, più piscina AquaSplash con scivoli e vasca per piccoli. Fitness, Sunset, AquaSplash e relative vasche bambini riscaldate in inverno; Dolphin no. Confermare restrizioni e età del Trixie Kids Club."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Pasti e bevande",
+                "detail": "Pernottamento e colazione oppure all inclusive, con pasti, snack e bevande locali alcoliche e analcoliche selezionate. Buffet Sunny, italiano Dolce Vita, belga Chez Pascal e Nicole’s Greenhouse vegetariano/vegano. Alcuni piatti à la carte sono extra; confermare prenotazione e inclusioni."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Informazioni pratiche",
+                "detail": "Check-in dalle 14:00 e check-out entro 11:30. Culle sotto i due anni su richiesta e letti aggiuntivi in categorie selezionate. Confermare occupazione e disponibilità. Transfer aeroporto organizzabile, trattamenti e sport secondo tariffa."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i rodziny",
+                "detail": "Superior 28 m² (2 gości), Premium Family 35 m² (do 4), Premium Connecting 56 m² (do 5), Comfort Connecting 2 × 21 m² (do 4). Pokoje dostosowane dostępne; potwierdź liczbę dorosłych i dzieci."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, baseny i dzieci",
+                "detail": "Piaszczysta plaża przy lagunie i bezpłatna łódź na Zeytouna nad Morzem Czerwonym. Trzy baseny główne i trzy dziecięce, dodatkowo AquaSplash i brodzik. Fitness, Sunset i AquaSplash wraz z basenami dziecięcymi podgrzewane zimą; Dolphin nie. Potwierdź ograniczenia zjeżdżalni i wiek w klubie Trixie."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki i napoje",
+                "detail": "Śniadanie lub all inclusive z posiłkami, przekąskami i wybranymi lokalnymi napojami alkoholowymi i bezalkoholowymi. Sunny bufet, włoska Dolce Vita, belgijska Chez Pascal i wegetariańska/wegańska Nicole’s Greenhouse. Niektóre dania à la carte dodatkowo płatne; potwierdź rezerwację i zakres."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Praktyczne informacje",
+                "detail": "Zameldowanie od 14:00, wymeldowanie do 11:30. Łóżeczka poniżej dwóch lat na życzenie i dostawki w wybranych kategoriach według hotelu. Potwierdź obłożenie i dostępność. Transfer lotniskowy możliwy, zabiegi i sport wg taryfy."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a rodiny",
+                "detail": "Superior 28 m² (2 hosté), Premium Family 35 m² (až 4), Premium Connecting 56 m² (až 5), Comfort Connecting 2 × 21 m² (až 4). Bezbariérové pokoje dostupné; potvrďte počet dospělých a dětí."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazény a děti",
+                "detail": "Písečná lagunová pláž a bezplatná loď na Zeytounu u Rudého moře. Tři hlavní a tři dětské bazény, navíc skluzavkový bazén AquaSplash a brouzdaliště. Fitness, Sunset a AquaSplash i jejich dětské bazény v zimě vyhřívané; Dolphin ne. Potvrďte omezení skluzavek i věk pro klub Trixie."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování",
+                "detail": "Snídaně nebo all inclusive včetně jídel, svačin a vybraných místních alkoholických a nealkoholických nápojů. Bufet Sunny, italská Dolce Vita, belgická Chez Pascal a vegetariánská/veganská Nicole’s Greenhouse. Některá jídla à la carte za příplatek; potvrďte rezervaci a rozsah."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Praktické informace",
+                "detail": "Příjezd od 14:00, odjezd do 11:30. Dětská postýlka do dvou let na vyžádání a přistýlky ve vybraných kategoriích dle hotelu. Potvrďte obsazenost a dostupnost. Transfer lze sjednat; procedury a sporty dle ceny."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и семьи",
+                "detail": "Superior 28 м² (2 гостя), Premium Family 35 м² (до 4), Premium Connecting 56 м² (до 5), Comfort Connecting 2 × 21 м² (до 4). Адаптированные номера доступны; уточните состав взрослых и детей."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейны и дети",
+                "detail": "Песчаный пляж у лагуны и бесплатная лодка до Zeytouna на Красном море. Три главных и три детских бассейна плюс AquaSplash и бассейн малышей. Fitness, Sunset, AquaSplash и их детские бассейны зимой с подогревом, Dolphin без. Уточните ограничения горок и возраст клуба Trixie."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание и напитки",
+                "detail": "Завтрак либо всё включено: питание, закуски, выбранные местные алкогольные и безалкогольные напитки. Буфет Sunny, итальянский Dolce Vita, бельгийский Chez Pascal и вегетарианский/веганский Nicole’s Greenhouse. Некоторые блюда платные; подтвердите бронирование и услуги."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Практические сведения",
+                "detail": "Заезд с 14:00, выезд до 11:30. Детская кроватка до двух лет по запросу и дополнительные кровати в отдельных категориях по данным отеля. Уточните размещение и наличие. Трансфер можно заказать, процедуры и спорт по тарифам."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve aileler",
+                "detail": "Superior 28 m² (2 kişi), Premium Family 35 m² (4 kişiye kadar), Premium Connecting 56 m² (5), Comfort Connecting 2 × 21 m² (4). Erişilebilir odalar mevcut; yetişkin ve çocuk dağılımını teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuzlar ve çocuklar",
+                "detail": "Kumlu lagün plajı ve Kızıldeniz’deki Zeytouna plajına ücretsiz tekne. Üç ana ve üç çocuk havuzu, ayrıca AquaSplash kaydırak havuzu ve küçük çocuk havuzu. Fitness, Sunset, AquaSplash ve çocuk havuzları kışın ısıtılır; Dolphin ısıtılmaz. Kaydırak kuralları ve Trixie çocuk kulübünün yaş sınırını teyit edin."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek ve içecekler",
+                "detail": "Oda kahvaltı veya her şey dahil: öğünler, atıştırmalıklar, seçili yerel alkollü ve alkolsüz içecekler. Sunny büfe, İtalyan Dolce Vita, Belçika Chez Pascal ve vejetaryen/vegan Nicole’s Greenhouse. Bazı alakart ürünler ücretli; rezervasyon ve kapsamı teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Pratik bilgiler",
+                "detail": "Giriş 14:00’ten itibaren, çıkış 11:30’a kadar. Otel sayfalarına göre iki yaş altı bebek yatağı talep üzerine, ek yatak seçili kategorilerde. Kapasite ve müsaitliği teyit edin. Havalimanı transferi düzenlenebilir; bakım ve spor tarifeye bağlıdır."
               }
             ]
           }
