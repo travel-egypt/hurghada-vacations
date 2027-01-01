@@ -2038,104 +2038,339 @@
       "name": "Amwaj Beach Club Abu Soma",
       "area": "safaga",
       "district": "Abu Soma",
-      "stars": 0,
+      "stars": 4,
       "features": [
-        "allinclusive"
+        "family",
+        "beach",
+        "pool",
+        "suites",
+        "allinclusive",
+        "waterpark",
+        "kidsclub",
+        "sport",
+        "spa"
       ],
-      "rooms": 0,
-      "airport": 0,
-      "source": "https://www.thomascook.com/holidays/egypt/red-sea/hurghada-region/hotels",
+      "rooms": 479,
+      "airport": 45,
+      "source": "https://amwajbeachclub.com/",
       "profile": {
         "rooms": [
           {
-            "name": "Standard rooms",
-            "detail": "Pool-view and sea-view options with queen or twin beds."
-          },
-          {
-            "name": "Two-bedroom family room",
-            "detail": "Queen bed and two singles."
+            "name": "Standard and family rooms",
+            "detail": "The official room site lists Standard and Deluxe at 35 m², Family Large at 45 m², connecting rooms at 70 m² and aquapark bunk-bed rooms at 51 m². The 2026 fact sheet has different sizes and capacities for some categories; confirm the exact room and children's ages."
           }
         ],
         "facilities": [
           {
-            "name": "Beach and pools",
-            "detail": "Direct access to the private beach; an outdoor heated pool and a children’s pool are listed."
+            "name": "Beach, pools and aquapark",
+            "detail": "The 2026 fact sheet lists a 180 m private beach, six pools including one winter-heated freshwater pool, 11 slides (six adult and five children's) and four splash units. Confirm operating times and height restrictions."
           },
           {
-            "name": "Accessibility and transfers",
-            "detail": "Wheelchair access, raised toilets and grab rails listed; airport shuttle available. Ask about room-level access and transfer charges."
+            "name": "Family and recreation",
+            "detail": "Kids' club ages 5–12; adults must supervise children in pools and sea. Adults-only gym and spa areas; spa treatments and third-party diving, kite and other sea activities cost extra."
           }
         ],
         "dining": [
           {
-            "name": "Restaurants",
-            "detail": "Three restaurants, including Paparazzi Italian Restaurant."
+            "name": "All-inclusive dining",
+            "detail": "Soprano buffet and aquapark restaurant, plus Italian Oregano, Greek Kavos and Lebanese Babylon. The fact sheet lists a specialty dinner for stays of a week or longer with reservation, selected drinks and aquapark access; imported drinks, alcohol after midnight and other extras cost more. Confirm the booked meal plan."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00; check-out by noon. The main guest must be at least 18."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "All ages welcome; cot on request for ages 0–1; bring birth certificates for children. Pets not allowed."
-          },
-          {
-            "name": "Documentation",
-            "detail": "The listing asks couples for a marriage certificate. Egyptian resident rates require eligible ID."
+            "name": "Location and practical details",
+            "detail": "The hotel-linked 2026 fact sheet states four stars, 479 rooms and suites and 45 km to Hurghada airport. Official website check-in 15:00 and check-out 12:00. Confirm transport, accessibility and room inventory for your dates."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "الغرف القياسية",
-                "detail": "تتوفر بإطلالة على المسبح أو البحر وبسرير كبير أو سريرين منفصلين."
-              },
-              {
-                "name": "غرفة عائلية بغرفتي نوم",
-                "detail": "سرير كبير وسريران منفصلان."
+                "name": "الغرف القياسية والعائلية",
+                "detail": "الموقع الرسمي يذكر 35 م² للستاندرد والديلوكس و45 م² للعائلية الكبيرة و70 م² للغرف المتصلة و51 م² لغرف الأسرة بطابقين المطلة على الأكوا بارك. تختلف بعض المساحات والسعات في نشرة 2026؛ أكد الفئة وأعمار الأطفال."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسابح",
-                "detail": "دخول مباشر إلى الشاطئ الخاص، ومسبح خارجي مُدفأ ومسبح للأطفال بحسب الإعلان."
+                "name": "الشاطئ والمسابح والأكوا بارك",
+                "detail": "نشرة 2026 تذكر شاطئًا خاصًا بطول 180 مترًا وستة مسابح بينها مسبح مياه عذبة مدفأ شتاءً، و11 زحليقة (6 للكبار و5 للأطفال) و4 مناطق رش مياه. تحقق من المواعيد وقيود الطول."
               },
               {
-                "name": "سهولة الوصول والنقل",
-                "detail": "يذكر الإعلان إمكانية الوصول بالكراسي المتحركة، ومراحيض مرتفعة ومقابض دعم، وخدمة نقل للمطار. تحقّق من تجهيز الغرفة وتكلفة النقل."
+                "name": "العائلات والأنشطة",
+                "detail": "نادي أطفال من 5 إلى 12 عامًا، وإشراف الكبار ضروري للأطفال بالمسبح والبحر. الجيم والسبا للبالغين فقط، وعلاجات السبا والغوص والكايت والأنشطة البحرية الخارجية برسوم إضافية."
               }
             ],
             "dining": [
               {
-                "name": "المطاعم",
-                "detail": "ثلاثة مطاعم منها مطعم باباراتزي الإيطالي."
+                "name": "الإقامة الشاملة والمطاعم",
+                "detail": "بوفيه Soprano ومطعم الأكوا بارك ومطاعم Oregano الإيطالي وKavos اليوناني وBabylon اللبناني. تذكر النشرة عشاءً تخصصيًا للإقامة أسبوعًا فأكثر بالحجز المسبق، ومشروبات مختارة ودخول الأكوا بارك؛ المستوردة والكحول بعد منتصف الليل وبعض الخدمات برسوم. أكد نظام وجباتك."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. الحد الأدنى لسن النزيل المسؤول ١٨ سنة."
+                "name": "الموقع والمعلومات العملية",
+                "detail": "النشرة الرسمية المرتبطة بالفندق لعام 2026 تذكر 4 نجوم و479 غرفة وجناحًا ومسافة 45 كم إلى مطار الغردقة. الوصول 15:00 والمغادرة 12:00 حسب الموقع الرسمي. أكد النقل وتجهيزات الوصول وتوافر الفئة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Standard- und Familienzimmer",
+                "detail": "Offizielle Zimmerseite: Standard und Deluxe 35 m², Family Large 45 m², Verbindungszimmer 70 m² und Aquapark-Etagenbettzimmer 51 m². Das Faktenblatt 2026 nennt teilweise andere Größen und Belegungen; Kategorie und Kinderalter bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pools und Aquapark",
+                "detail": "Das Faktenblatt nennt 180 m Privatstrand, sechs Pools inklusive einem im Winter beheizten Süßwasserpool, elf Rutschen (sechs für Erwachsene, fünf für Kinder) und vier Wasserspielbereiche. Zeiten und Größenbeschränkungen klären."
               },
               {
-                "name": "الأطفال والحيوانات",
-                "detail": "يرحّب بالأطفال من كل الأعمار، وسرير رضّع عند الطلب حتى عمر سنة. يُطلب إحضار شهادات ميلاد الأطفال. لا تُقبل الحيوانات الأليفة."
+                "name": "Familie und Freizeit",
+                "detail": "Kinderclub von 5 bis 12 Jahren; Kinder im Pool und Meer beaufsichtigen. Fitness und Spa für Erwachsene; Spa-Anwendungen sowie Tauchen, Kiten und weitere Drittanbieter-Aktivitäten kosten extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive und Restaurants",
+                "detail": "Soprano-Buffet, Aquapark-Restaurant, italienisches Oregano, griechisches Kavos und libanesisches Babylon. Laut Faktenblatt ein Spezialitätenabend ab einer Woche mit Reservierung, ausgewählte Getränke und Aquapark-Zugang; Importgetränke, Alkohol nach Mitternacht und Extras kosten zusätzlich. Tarif prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und praktische Hinweise",
+                "detail": "Das verlinkte Faktenblatt 2026 nennt vier Sterne, 479 Zimmer und Suiten sowie 45 km zum Flughafen Hurghada. Hotelwebsite: Check-in 15 Uhr, Check-out 12 Uhr. Transfer, Barrierefreiheit und Zimmerverfügbarkeit bestätigen."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Стандартные и семейные номера",
+                "detail": "На сайте указаны Standard и Deluxe 35 м², Family Large 45 м², смежные номера 70 м² и номера с двухъярусными кроватями у аквапарка 51 м². В описании 2026 есть различия в площади и вместимости; уточняйте категорию и возраст детей."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейны и аквапарк",
+                "detail": "В описании 2026 — частный пляж 180 м, шесть бассейнов, один пресноводный с зимним подогревом, 11 горок (6 взрослых и 5 детских) и 4 водные игровые зоны. Уточняйте часы и ограничения роста."
               },
               {
-                "name": "المستندات",
-                "detail": "يذكر الإعلان طلب وثيقة زواج للأزواج وإثبات الأهلية لأسعار المصريين والمقيمين."
+                "name": "Семья и досуг",
+                "detail": "Детский клуб 5–12 лет; дети в бассейне и море под присмотром взрослых. Тренажёрный зал и спа для взрослых; спа-процедуры, дайвинг, кайтинг и иные морские услуги сторонних компаний оплачиваются отдельно."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Всё включено и рестораны",
+                "detail": "Буфет Soprano, ресторан аквапарка, итальянский Oregano, греческий Kavos и ливанский Babylon. По описанию один тематический ужин при проживании от недели по записи, отдельные напитки и аквапарк включены; импортные напитки и алкоголь после полуночи за доплату. Уточняйте тариф."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и условия",
+                "detail": "В официальном описании 2026 указаны 4 звезды, 479 номеров и сьютов, 45 км до аэропорта Хургады. Заезд 15:00, выезд 12:00 по сайту. Уточняйте трансфер, доступность и категорию номера."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres standard et familiales",
+                "detail": "Le site officiel annonce 35 m² en Standard et Deluxe, 45 m² en Family Large, 70 m² en chambres communicantes et 51 m² pour les lits superposés côté aquaparc. Certaines tailles et capacités diffèrent sur la fiche 2026 ; confirmer la catégorie et l’âge des enfants."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscines et aquaparc",
+                "detail": "La fiche 2026 indique 180 m de plage privée, six piscines dont une d’eau douce chauffée en hiver, 11 toboggans (6 adultes, 5 enfants) et 4 jeux d’eau. Vérifier horaires et taille minimale."
+              },
+              {
+                "name": "Familles et loisirs",
+                "detail": "Club enfants de 5 à 12 ans ; surveillance adulte en mer et piscine. Salle de sport et spa réservés aux adultes ; soins spa, plongée, kite et autres activités nautiques de prestataires externes en supplément."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Tout compris et restaurants",
+                "detail": "Buffet Soprano, restaurant de l’aquaparc, Oregano italien, Kavos grec et Babylon libanais. Selon la fiche : dîner de spécialité sur réservation dès une semaine, boissons sélectionnées et accès aquaparc ; importations, alcool après minuit et extras payants. Confirmer la formule."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et informations pratiques",
+                "detail": "La fiche officielle 2026 indique quatre étoiles, 479 chambres et suites et 45 km de l’aéroport d’Hurghada. Arrivée 15 h, départ 12 h sur le site officiel. Confirmer transfert, accessibilité et disponibilité."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje standardowe i rodzinne",
+                "detail": "Oficjalna strona podaje 35 m² Standard i Deluxe, 45 m² Family Large, 70 m² pokoje łączone oraz 51 m² z łóżkami piętrowymi przy aquaparku. W karcie 2026 niektóre metraże i limity różnią się; potwierdź kategorię i wiek dzieci."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, baseny i aquapark",
+                "detail": "Karta 2026 podaje 180 m prywatnej plaży, sześć basenów, w tym jeden słodkowodny podgrzewany zimą, 11 zjeżdżalni (6 dla dorosłych, 5 dla dzieci) i 4 strefy zabaw wodnych. Sprawdź godziny i ograniczenia wzrostu."
+              },
+              {
+                "name": "Rodzina i rekreacja",
+                "detail": "Klub dziecięcy 5–12 lat; dzieci pod opieką dorosłych w basenie i morzu. Siłownia i spa dla dorosłych; zabiegi spa, nurkowanie, kitesurfing oraz inne usługi zewnętrzne dodatkowo płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive i restauracje",
+                "detail": "Bufet Soprano, restauracja aquaparku, włoska Oregano, grecka Kavos i libańska Babylon. Karta przewiduje kolację tematyczną przy pobycie od tygodnia po rezerwacji, wybrane napoje i aquapark; importowane napoje, alkohol po północy i dodatkowe usługi płatne. Potwierdź taryfę."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Położenie i informacje praktyczne",
+                "detail": "Oficjalna karta 2026 podaje 4 gwiazdki, 479 pokoi i apartamentów oraz 45 km od lotniska Hurghada. Zameldowanie 15:00 i wymeldowanie 12:00 według strony. Potwierdź transfer, dostępność i udogodnienia."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere standard e familiari",
+                "detail": "Il sito indica Standard e Deluxe 35 m², Family Large 45 m², comunicanti 70 m² e camere con letti a castello vista aquapark 51 m². Alcune superfici e capienze differiscono nella scheda 2026; confermare categoria ed età dei bambini."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscine e aquapark",
+                "detail": "La scheda 2026 indica 180 m di spiaggia privata, sei piscine di cui una d’acqua dolce riscaldata in inverno, 11 scivoli (6 adulti, 5 bambini) e 4 aree giochi d’acqua. Verificare orari e limiti di altezza."
+              },
+              {
+                "name": "Famiglie e attività",
+                "detail": "Miniclub 5–12 anni; bambini sorvegliati da adulti in piscina e mare. Palestra e spa per adulti; trattamenti spa, immersioni, kite e altre attività di terzi a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive e ristoranti",
+                "detail": "Buffet Soprano, ristorante aquapark, italiano Oregano, greco Kavos e libanese Babylon. La scheda prevede una cena di specialità da una settimana su prenotazione, bevande selezionate e aquapark; importazioni, alcol dopo mezzanotte ed extra a pagamento. Verificare il trattamento."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e informazioni",
+                "detail": "La scheda ufficiale 2026 indica quattro stelle, 479 camere e suite e 45 km dall’aeroporto di Hurghada. Check-in 15:00 e check-out 12:00 sul sito. Confermare trasferimento, accessibilità e disponibilità."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones estándar y familiares",
+                "detail": "La web oficial indica Standard y Deluxe 35 m², Family Large 45 m², comunicadas 70 m² y literas con vistas al parque acuático 51 m². Algunas superficies y capacidades difieren en la ficha 2026; confirmar categoría y edades."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscinas y parque acuático",
+                "detail": "La ficha 2026 indica playa privada de 180 m, seis piscinas incluida una de agua dulce climatizada en invierno, 11 toboganes (6 adultos, 5 niños) y 4 zonas de juegos de agua. Confirmar horarios y límites de altura."
+              },
+              {
+                "name": "Familias y actividades",
+                "detail": "Club infantil 5–12 años; los menores requieren supervisión en mar y piscinas. Gimnasio y spa para adultos; tratamientos, buceo, kite y otras actividades de terceros de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Todo incluido y restaurantes",
+                "detail": "Bufé Soprano, restaurante del parque, Oregano italiano, Kavos griego y Babylon libanés. La ficha indica una cena temática por estancia de una semana o más con reserva, bebidas seleccionadas y acceso al parque; importadas, alcohol tras medianoche y extras de pago. Confirmar régimen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación e información práctica",
+                "detail": "La ficha oficial 2026 indica cuatro estrellas, 479 habitaciones y suites y 45 km del aeropuerto de Hurghada. Entrada 15:00 y salida 12:00 según la web. Confirmar traslado, accesibilidad y disponibilidad."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Standardní a rodinné pokoje",
+                "detail": "Oficiální web uvádí Standard a Deluxe 35 m², Family Large 45 m², propojené pokoje 70 m² a palandy u aquaparku 51 m². Některé velikosti a obsazenosti se v přehledu 2026 liší; ověřte kategorii a věk dětí."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazény a aquapark",
+                "detail": "Přehled 2026 uvádí 180 m soukromé pláže, šest bazénů včetně jednoho sladkovodního vyhřívaného v zimě, 11 skluzavek (6 pro dospělé, 5 pro děti) a 4 vodní herní zóny. Ověřte provoz a výškové limity."
+              },
+              {
+                "name": "Rodiny a volný čas",
+                "detail": "Dětský klub 5–12 let; děti musí být pod dohledem dospělých v bazénu i moři. Fitness a spa pro dospělé; procedury, potápění, kitesurfing a další aktivity třetích stran za poplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive a restaurace",
+                "detail": "Bufet Soprano, restaurace aquaparku, italská Oregano, řecká Kavos, libanonská Babylon. Přehled uvádí tematickou večeři při pobytu od týdne s rezervací, vybrané nápoje a aquapark; dovážené nápoje, alkohol po půlnoci a extra služby za poplatek. Ověřte tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a praktické údaje",
+                "detail": "Oficiální přehled 2026 uvádí čtyři hvězdy, 479 pokojů a apartmá a 45 km od letiště Hurghada. Příjezd 15:00, odjezd 12:00 podle webu. Ověřte transfer, bezbariérovost a dostupnost."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Standart ve aile odaları",
+                "detail": "Resmi site Standard ve Deluxe 35 m², Family Large 45 m², bağlantılı odalar 70 m² ve su parkına bakan ranzalı odalar 51 m² belirtir. 2026 bilgi formunda bazı boyutlar ve kapasiteler farklıdır; oda tipini ve çocuk yaşlarını teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuzlar ve su parkı",
+                "detail": "2026 bilgi formunda 180 m özel plaj, altı havuz (biri kışın ısıtılan tatlı su havuzu), 11 kaydırak (6 yetişkin, 5 çocuk) ve 4 su oyun alanı bulunur. Saatleri ve boy sınırlarını teyit edin."
+              },
+              {
+                "name": "Aile ve aktiviteler",
+                "detail": "5–12 yaş çocuk kulübü; çocuklar denizde ve havuzda yetişkin gözetiminde olmalıdır. Spor salonu ve spa yetişkinlere özeldir; spa uygulamaları, dalış, kite ve üçüncü taraf deniz aktiviteleri ücretlidir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Her şey dahil ve restoranlar",
+                "detail": "Soprano büfe, su parkı restoranı, İtalyan Oregano, Yunan Kavos ve Lübnan mutfağı Babylon. Bilgi formunda bir hafta ve üzeri konaklamada rezervasyonlu özel akşam yemeği, seçili içecekler ve su parkı yer alır; ithal içecekler, gece yarısından sonra alkol ve ekstralar ücretli. Paketi teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve pratik bilgiler",
+                "detail": "Resmi 2026 bilgi formunda dört yıldız, 479 oda ve süit, Hurghada havalimanına 45 km belirtilir. Resmi sitede giriş 15:00, çıkış 12:00. Transfer, erişilebilirlik ve müsaitliği teyit edin."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-01",
         "sources": [
-          "https://www.booking.com/hotel/eg/amwaj-blue-beach-resort-spa.html"
-        ]
+          "https://www.booking.com/hotel/eg/amwaj-blue-beach-resort-spa.html",
+          "https://amwajbeachclub.com/rooms",
+          "https://amwajbeachclub.com/facilities",
+          "https://amwajbeachclub.com/aquapark",
+          "https://amwajbeachclub.com/services",
+          "https://amwajbeachclub.com/factsheet",
+          "https://amwajbeachdigitalfachseet.lovable.app/"
+        ],
+        "official": "https://amwajbeachclub.com/",
+        "beach": "private",
+        "heated": "seasonal",
+        "meals": "all-inclusive",
+        "policy": "family"
       },
       "bookingComparison": {
         "source": "https://www.booking.com/hotel/eg/amwaj-blue-beach-resort-spa.html",
@@ -2148,10 +2383,6 @@
           "kids": {
             "en": "Children’s pool and bunk-bed family rooms",
             "ar": "مسبح أطفال وغرف عائلية فيها سراير بطابقين"
-          },
-          "dining": {
-            "en": "Culina restaurant",
-            "ar": "مطعم Culina"
           }
         }
       }
