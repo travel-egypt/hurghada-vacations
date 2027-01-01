@@ -171,3 +171,12 @@ html[data-atl-home-appearance="day"] .ht .ht-profile-has-photo .ht-kicker{color:
 .ht-source-link,.ht-credit-legal{font-size:inherit;font-weight:400;text-decoration:underline;text-underline-offset:.12em}
 @media(max-width:740px){.ht-profile .ht-hotel-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}}
 @media(max-width:340px){.ht-profile .ht-hotel-gallery{gap:.3rem}}
+
+/* Hotel quote: a single existing stay planner, with an early, clear enquiry step. */
+.ht .ht-quote-step{border:1px solid var(--ht-gold);border-inline-start-width:4px;scroll-margin-top:100px}
+.ht .ht-quote-step h2{margin-bottom:.55rem}
+.ht .ht-quote-summary{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ht .ht-quote-note{color:var(--ht-muted);margin:.75rem 0 0;font-size:.82rem;max-width:74ch}
+.ht .ht-quote-hint{margin:.4rem 0 1rem;color:var(--ht-text);font-size:.9rem}
+.ht .ht-quote-hint a{text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:550px){.ht .ht-quote-step .ht-actions a,.ht #ht-plan-search{flex:1 1 100%;min-height:44px;overflow-wrap:anywhere}}
