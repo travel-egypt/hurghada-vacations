@@ -6927,73 +6927,295 @@
       "district": "Sheraton Road",
       "stars": 0,
       "features": [
-        "allinclusive"
+        "allinclusive",
+        "beach",
+        "family",
+        "pool",
+        "kidsclub",
+        "sport",
+        "spa",
+        "suites"
       ],
-      "rooms": 0,
+      "rooms": 270,
       "airport": 0,
       "source": "https://bellavista-hurghada.com/about-us/",
       "details": {
         "official": "https://bellavista-hurghada.com/about-us/",
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-01",
         "sources": [
           "https://bellavista-hurghada.com/room/",
           "https://bellavista-hurghada.com/beach-pools/",
-          "https://bellavista-hurghada.com/sultana-restaurant/"
-        ]
+          "https://bellavista-hurghada.com/sultana-restaurant/",
+          "https://bellavista-hurghada.com/childrens-activities/",
+          "https://www.bgoperator.ru/pr_img/1000512/20250528/26665090/All_Inclusive_Program_2025_UPDATE.pdf",
+          "https://www.1atravel.rs/wp-content/uploads/2024/11/Bella-Vista-Hotel-FS-2022_100.file_.28012022.1749.61f41d09a28949.60555139.063.pdf",
+          "https://www.coral.ge/en/hotels/egypt/bella-vista-resort-hurghada/"
+        ],
+        "beach": "sandy-private",
+        "meals": "all-inclusive",
+        "policy": "family"
       },
       "profile": {
+        "rooms": [
+          {
+            "name": "Rooms and suites",
+            "detail": "The hotel lists 270 rooms and suites, including standard, family and accessible rooms. Each has a balcony or patio and individual air conditioning. Exact layouts, sizes and occupancy require confirmation."
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Beach and family facilities",
+            "detail": "The hotel describes a private sandy beach of 150 m (published lengths elsewhere differ), a heated pool adjoining a children's pool, a playground, indoor kids club and mini disco. Confirm usable beach length, heating dates and age rules."
+          }
+        ],
+        "dining": [
+          {
+            "name": "Meals and extra charges",
+            "detail": "Sultana serves buffet meals; the pool bar offers snacks. The hotel's 2025 all-inclusive programme lists selected local alcoholic drinks and soft drinks at set times. Imported drinks, fresh juices, most minibar items and specialty venues may cost extra; confirm your actual rate."
+          }
+        ],
+        "tips": [
+          {
+            "name": "Location and arrival",
+            "detail": "Sheraton Road, central Sakkala; the hotel estimates ten minutes from Hurghada airport, depending on traffic. Its 2022 fact sheet lists arrival from 14:00 and departure by 12:00. Confirm timings, room and meal plan for your dates."
+          }
+        ],
         "translations": {
           "ar": {
             "rooms": [
               {
                 "name": "الغرف والأجنحة",
-                "detail": "بيلا فيستا بيذكر ٢٧٠ غرفة وجناح، منهم غرف عائلية وغرف مهيأة. الغرف فيها بلكونة أو تراس."
+                "detail": "يذكر الفندق 270 غرفة وجناحاً، منها ستاندرد وعائلية وغرف مجهزة لذوي الإعاقة. لكل غرفة شرفة أو تراس وتكييف مستقل. تأكد من المساحة والتوزيع والسعة حسب الفئة."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسابح",
-                "detail": "الموقع الرسمي بيذكر شاطئ رملي خاص بطول ١٥٠ متر ومسبح مدفّأ متصل بمسبح أطفال."
+                "name": "الشاطئ ومرافق الأسرة",
+                "detail": "يصف الفندق شاطئاً رملياً خاصاً بطول 150 م (أطوال منشورة أخرى تختلف)، ومسبحاً مدفأ متصلاً بمسبح أطفال، وملعباً ونادي أطفال داخلياً وميني ديسكو. تأكد من الجزء المتاح من الشاطئ ومواعيد التدفئة والأعمار."
               }
             ],
             "dining": [
               {
-                "name": "سلطانة ومطعم المسبح",
-                "detail": "الفندق بيذكر مطعم سلطانة ومطعم عند المسبح وبار كاريبيان."
+                "name": "الوجبات والتكاليف الإضافية",
+                "detail": "يقدم Sultana بوفيهات وبار المسبح وجبات خفيفة. يذكر برنامج الفندق الشامل لعام 2025 مشروبات كحولية محلية مختارة ومشروبات غير كحولية في أوقات محددة. المستورد والعصير الطازج ومعظم الميني بار والأماكن الخاصة قد تكون برسوم؛ تأكد من العرض المحدد."
               }
             ],
             "tips": [
               {
-                "name": "الموقع",
-                "detail": "شارع الشيراتون بمنطقة السقالة في الغردقة."
+                "name": "الموقع والوصول",
+                "detail": "شارع شيراتون وسط السقالة؛ يقدّر الفندق زمن الوصول من المطار بعشر دقائق حسب المرور. نشرة 2022 تذكر الدخول من 14:00 والمغادرة حتى 12:00. تأكد من المواعيد والغرفة والوجبات لإقامتك."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "Das Hotel nennt 270 Zimmer und Suiten, darunter Standard-, Familien- und barrierearme Zimmer mit Balkon oder Terrasse und individuell regelbarer Klimaanlage. Größe, Aufteilung und Belegung bestätigen lassen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Familienangebote",
+                "detail": "Laut Hotel privater Sandstrand von 150 m (andere Angaben weichen ab), beheizter Pool mit Kinderbecken, Spielplatz, Kinderclub und Minidisco. Nutzbare Strandlänge, Heizzeiten und Altersregeln prüfen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung und Extras",
+                "detail": "Sultana bietet Buffets, die Poolbar Snacks. Das All-inclusive-Programm 2025 nennt ausgewählte lokale alkoholische und alkoholfreie Getränke zu festen Zeiten. Importgetränke, frische Säfte, die meisten Minibarartikel und Speziallokale können extra kosten; Tarif prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Anreise",
+                "detail": "Sheraton Road im Zentrum von Sakkala; das Hotel schätzt etwa zehn Minuten ab Flughafen, je nach Verkehr. Das Infoblatt 2022 nennt Check-in ab 14 Uhr und Check-out bis 12 Uhr. Zeiten, Zimmer und Verpflegung bestätigen."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "Отель указывает 270 номеров и люксов, включая стандартные, семейные и адаптированные номера. Балкон или терраса и индивидуальный кондиционер. Площадь, планировку и вместимость уточняйте."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и отдых с детьми",
+                "detail": "Отель сообщает о частном песчаном пляже длиной 150 м (другие данные отличаются), бассейне с подогревом и детским бассейном, площадке, детском клубе и мини-диско. Уточняйте доступную длину пляжа, сезон подогрева и возрастные правила."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание и доплаты",
+                "detail": "Sultana предлагает шведский стол, бар у бассейна — закуски. Программа отеля 2025 включает отдельные местные алкогольные и безалкогольные напитки в определённые часы. Импортные напитки, свежие соки, большинство позиций мини-бара и специальные заведения могут стоить дополнительно; уточняйте тариф."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и заезд",
+                "detail": "Sheraton Road, центр Саккалы; по оценке отеля, около десяти минут от аэропорта в зависимости от движения. В справочнике 2022: заезд с 14:00, выезд до 12:00. Уточняйте время, номер и питание."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "L’hôtel indique 270 chambres et suites, dont des chambres standard, familiales et accessibles, avec balcon ou terrasse et climatisation individuelle. Confirmez superficie, configuration et capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et équipements familiaux",
+                "detail": "L’hôtel annonce une plage privée de sable de 150 m (d’autres chiffres diffèrent), une piscine chauffée reliée au bassin enfants, une aire de jeux, un club enfants intérieur et une mini-disco. Vérifiez la longueur utilisable, la période de chauffage et les âges."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration et suppléments",
+                "detail": "Sultana propose des buffets et le bar piscine des snacks. Le programme tout compris 2025 indique une sélection de boissons locales alcoolisées et sans alcool à des horaires définis. Boissons importées, jus frais, la plupart des articles du minibar et établissements spéciaux peuvent être payants ; confirmez le tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et arrivée",
+                "detail": "Sheraton Road, au centre de Sakkala ; l’hôtel estime le trajet depuis l’aéroport à dix minutes selon le trafic. La fiche 2022 annonce arrivée dès 14 h et départ avant midi. Confirmez horaires, chambre et formule."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "Hotel podaje 270 pokoi i apartamentów, w tym standardowe, rodzinne oraz dostępne dla osób z niepełnosprawnościami, z balkonem lub tarasem i indywidualną klimatyzacją. Potwierdź metraż, układ i liczbę gości."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i wypoczynek rodzinny",
+                "detail": "Hotel opisuje prywatną piaszczystą plażę 150 m (inne dane różnią się), ogrzewany basen połączony z basenem dziecięcym, plac zabaw, kryty klub dziecięcy i mini disco. Sprawdź długość dostępnej plaży, okres ogrzewania i zasady wieku."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie i dopłaty",
+                "detail": "Sultana serwuje bufety, bar przy basenie przekąski. Program all inclusive 2025 wymienia wybrane lokalne napoje alkoholowe i bezalkoholowe w określonych godzinach. Importowane napoje, świeże soki, większość minibaru i specjalne lokale mogą być płatne; potwierdź taryfę."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lokalizacja i przyjazd",
+                "detail": "Sheraton Road w centrum Sakkali; według hotelu około dziesięciu minut z lotniska, zależnie od ruchu. Informator 2022 podaje zameldowanie od 14:00 i wymeldowanie do 12:00. Potwierdź godziny, pokój i wyżywienie."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "L’hotel indica 270 camere e suite, incluse standard, familiari e accessibili, con balcone o patio e aria condizionata individuale. Confermare metratura, disposizione e occupazione."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e servizi per famiglie",
+                "detail": "L’hotel descrive una spiaggia sabbiosa privata di 150 m (altre fonti riportano misure diverse), piscina riscaldata collegata a quella per bambini, parco giochi, miniclub al coperto e minidisco. Verificare lunghezza fruibile, riscaldamento e limiti di età."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione e supplementi",
+                "detail": "Sultana offre buffet e il bar piscina spuntini. Il programma all inclusive 2025 indica bevande locali alcoliche e analcoliche selezionate in orari definiti. Bevande importate, succhi freschi, gran parte del minibar e locali speciali possono essere a pagamento; confermare la tariffa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e arrivo",
+                "detail": "Sheraton Road nel centro di Sakkala; l’hotel stima dieci minuti dall’aeroporto secondo il traffico. La scheda 2022 indica check-in dalle 14 e check-out entro le 12. Confermare orari, camera e trattamento."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "El hotel indica 270 habitaciones y suites, incluidas estándar, familiares y accesibles, con balcón o patio y aire acondicionado individual. Confirme superficie, distribución y ocupación."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y servicios familiares",
+                "detail": "El hotel indica playa privada de arena de 150 m (otras cifras difieren), piscina climatizada junto a piscina infantil, zona de juegos, club infantil cubierto y minidisco. Consulte la longitud utilizable, temporada de climatización y edades."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas y suplementos",
+                "detail": "Sultana ofrece bufés y el bar de piscina aperitivos. El programa todo incluido de 2025 indica bebidas locales alcohólicas y sin alcohol seleccionadas en determinados horarios. Bebidas importadas, zumos frescos, la mayoría del minibar y locales especiales pueden tener suplemento; confirme la tarifa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y llegada",
+                "detail": "Sheraton Road, centro de Sakkala; el hotel estima diez minutos desde el aeropuerto según el tráfico. La ficha de 2022 indica entrada desde las 14:00 y salida hasta las 12:00. Confirme horarios, habitación y régimen."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "Hotel uvádí 270 pokojů a apartmá včetně standardních, rodinných a bezbariérových, s balkonem či terasou a individuální klimatizací. Ověřte rozměry, dispozici a obsazenost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a rodinné zázemí",
+                "detail": "Hotel uvádí soukromou písečnou pláž dlouhou 150 m (jiné údaje se liší), vyhřívaný bazén propojený s dětským, hřiště, vnitřní dětský klub a minidiskotéku. Ověřte využitelnou délku, termíny vyhřívání a věkové podmínky."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování a příplatky",
+                "detail": "Sultana nabízí bufety, bar u bazénu občerstvení. Program all inclusive 2025 uvádí vybrané místní alkoholické a nealkoholické nápoje v určených časech. Dovozové nápoje, čerstvé šťávy, většina minibaru a speciální podniky mohou být zpoplatněné; ověřte tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a příjezd",
+                "detail": "Sheraton Road v centru Sakkaly; hotel odhaduje cestu z letiště na deset minut podle provozu. Leták 2022 uvádí příjezd od 14:00 a odjezd do 12:00. Ověřte časy, pokoj a stravování."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "Otel; standart, aile ve erişilebilir odalar dahil 270 oda ve süit bildiriyor. Balkon veya veranda ve bireysel klima mevcut. Oda boyutu, düzeni ve kapasiteyi doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve aile olanakları",
+                "detail": "Otel 150 m özel kum plaj (diğer kaynaklarda farklı ölçüler), çocuk havuzuna bağlı ısıtmalı havuz, oyun alanı, kapalı çocuk kulübü ve mini disko bildiriyor. Kullanılabilir plaj uzunluğu, ısıtma dönemi ve yaş kurallarını doğrulayın."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek ve ek ücretler",
+                "detail": "Sultana açık büfe, havuz barı atıştırmalık sunar. 2025 her şey dahil programında belirli saatlerde seçili yerel alkollü ve alkolsüz içecekler yer alıyor. İthal içecekler, taze meyve suyu, çoğu minibar ürünü ve özel mekânlar ücretli olabilir; tarifenizi doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve varış",
+                "detail": "Sakkala merkezinde Sheraton Road; otele göre havalimanından trafiğe bağlı yaklaşık on dakika. 2022 bilgi formunda giriş 14:00, çıkış 12:00 olarak belirtilir. Saatleri, odayı ve yemek planını doğrulayın."
               }
             ]
           }
-        },
-        "rooms": [
-          {
-            "name": "Rooms and suites",
-            "detail": "Bella Vista reports 270 rooms and suites, including family and accessible rooms. Rooms have a balcony or patio."
-          }
-        ],
-        "facilities": [
-          {
-            "name": "Beach and pools",
-            "detail": "The hotel lists a 150 m private sandy beach and a heated pool connected to a children’s pool."
-          }
-        ],
-        "dining": [
-          {
-            "name": "Sultana and the pool restaurant",
-            "detail": "The resort lists Sultana Restaurant, a poolside restaurant and Caribbean Bar."
-          }
-        ],
-        "tips": [
-          {
-            "name": "Location",
-            "detail": "Sheraton Road in the Sakkala district of Hurghada."
-          }
-        ]
+        }
       }
     },
     {
