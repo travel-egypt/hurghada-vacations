@@ -56,6 +56,13 @@ function comparisonURL(dataURL,ids,lang="en") {
  url.hash="ht-comparison";
  return url.href;
 }
+// The hotel quote handoff carries only a public catalog ID, never guest data.
+const HOTEL_QUOTE_UI={"en":["Request a hotel quote","Add dates and guests to prepare your enquiry.","Add dates & guests","Prepare WhatsApp enquiry","Edit stay details","Save stay details","Choose a hotel first","Save your dates and guest details to enable the enquiry.","Review your saved details before opening WhatsApp.","No booking or payment is made. You choose whether to send the message."],"ar":["اطلب عرض سعر للفندق","أضف التواريخ وبيانات الضيوف لتجهيز الاستفسار.","أضف التواريخ والضيوف","جهّز الاستفسار على واتساب","عدّل تفاصيل الإقامة","احفظ تفاصيل الإقامة","اختار فندق الأول","احفظ التواريخ وبيانات الضيوف لتفعيل الاستفسار.","راجع التفاصيل المحفوظة قبل فتح واتساب.","ده مش حجز أو دفع. إنت اللي بتختار إذا كنت هتبعت الرسالة."],"de":["Hotelangebot anfragen","Reisedaten und Gäste angeben, um Ihre Anfrage vorzubereiten.","Reisedaten & Gäste angeben","WhatsApp-Anfrage vorbereiten","Aufenthaltsdaten ändern","Aufenthaltsdaten speichern","Zuerst ein Hotel auswählen","Speichern Sie Reisedaten und Gäste, um die Anfrage zu aktivieren.","Prüfen Sie Ihre gespeicherten Daten, bevor Sie WhatsApp öffnen.","Keine Buchung oder Zahlung. Sie entscheiden, ob Sie die Nachricht senden."],"fr":["Demander un devis hôtel","Ajoutez dates et voyageurs pour préparer votre demande.","Ajouter dates et voyageurs","Préparer la demande WhatsApp","Modifier le séjour","Enregistrer le séjour","Choisir d’abord un hôtel","Enregistrez les dates et voyageurs pour activer la demande.","Vérifiez les détails enregistrés avant d’ouvrir WhatsApp.","Aucune réservation ni paiement. Vous choisissez si vous envoyez le message."],"ru":["Запросить стоимость отеля","Укажите даты и гостей для подготовки запроса.","Указать даты и гостей","Подготовить запрос в WhatsApp","Изменить параметры проживания","Сохранить параметры","Сначала выберите отель","Сохраните даты и данные гостей, чтобы активировать запрос.","Проверьте сохранённые параметры перед открытием WhatsApp.","Бронирование и оплата не выполняются. Вы сами решаете, отправлять ли сообщение."],"pl":["Poproś o wycenę hotelu","Dodaj daty i gości, aby przygotować zapytanie.","Dodaj daty i gości","Przygotuj zapytanie WhatsApp","Zmień szczegóły pobytu","Zapisz szczegóły pobytu","Najpierw wybierz hotel","Zapisz daty i dane gości, by aktywować zapytanie.","Sprawdź zapisane dane pobytu przed otwarciem WhatsApp.","Bez rezerwacji ani płatności. Sam decydujesz, czy wysłać wiadomość."],"it":["Richiedi un preventivo hotel","Aggiungi date e ospiti per preparare la richiesta.","Aggiungi date e ospiti","Prepara richiesta WhatsApp","Modifica il soggiorno","Salva i dettagli del soggiorno","Scegli prima un hotel","Salva le date e i dati degli ospiti per attivare la richiesta.","Controlla i dati salvati prima di aprire WhatsApp.","Nessuna prenotazione o pagamento. Sei tu a scegliere se inviare il messaggio."],"es":["Solicita un presupuesto de hotel","Añade fechas y huéspedes para preparar la solicitud.","Añadir fechas y huéspedes","Preparar consulta por WhatsApp","Editar estancia","Guardar datos de estancia","Elige primero un hotel","Guarda las fechas y huéspedes para activar la consulta.","Revisa los datos guardados antes de abrir WhatsApp.","No se realiza ninguna reserva ni pago. Tú decides si envías el mensaje."],"cs":["Požádat o nabídku hotelu","Přidejte termín a hosty pro přípravu poptávky.","Přidat termín a hosty","Připravit dotaz přes WhatsApp","Upravit pobyt","Uložit údaje o pobytu","Nejprve vyberte hotel","Uložte termín a hosty pro aktivaci poptávky.","Před otevřením WhatsApp zkontrolujte uložené údaje.","Nejde o rezervaci ani platbu. Sami rozhodnete, zda zprávu pošlete."],"tr":["Otel için fiyat teklifi iste","Talep hazırlamak üzere tarih ve misafirleri ekleyin.","Tarih ve misafirleri ekle","WhatsApp talebini hazırla","Konaklamayı düzenle","Konaklama bilgilerini kaydet","Önce otel seçin","Talebi etkinleştirmek için tarih ve misafir bilgilerini kaydedin.","WhatsApp’ı açmadan önce kayıtlı konaklama bilgilerini kontrol edin.","Rezervasyon veya ödeme yapılmaz. Mesajı gönderip göndermemeye siz karar verirsiniz."]};
+function quoteHotelFromURL(url){try{const id=new URL(url).searchParams.get("quoteHotel")||"";return /^[a-z0-9-]+$/.test(id)?id:"";}catch(_){return "";}}
+function hotelQuotePlanURL(dataURL,id,lang="en"){const prefix=lang!=="en"&&Object.hasOwn(UI,lang)?lang+"/":"";const url=new URL("../"+prefix+"hotels/index.html",dataURL);if(/^[a-z0-9-]+$/.test(id||""))url.searchParams.set("quoteHotel",id);url.hash="ht-plan";return url.href;}
+function localDay(now=new Date()){return String(now.getFullYear()).padStart(4,"0")+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");}
+function validQuotePlan(p,today=localDay()){return valid(p)&&p.arrival>=today;}
+function sameStayPlan(a,b){return valid(a)&&valid(b)&&["arrival","departure","adults","children","rooms","currency"].every(k=>a[k]===b[k])&&a.ages.every((n,i)=>n===b.ages[i]);}
 function matches(h,filters){return (!filters.query||normalize(h.search).includes(normalize(filters.query)))&&(!filters.area||h.area===filters.area)&&(!filters.district||h.district===filters.district)&&(!filters.stars||String(h.stars)===filters.stars)&&(!filters.feature||h.features.includes(filters.feature))&&(!filters.features||filters.features.every(f=>h.features.includes(f)))&&(!filters.savedOnly||filters.saved.includes(h.id));}
 function districtOptions(hotels,area,collator){
  return [...new Set(hotels.filter(h=>!area||h.area===area).map(h=>h.district).filter(Boolean))].sort(collator.compare);
@@ -166,6 +173,8 @@ function boot(doc,store,fetcher){
  const ui=UI[c.lang]||UI.en, share=SHARE[c.lang]||SHARE.en, detail=DETAILS[c.lang]||DETAILS.en;
  const precise=PRECISION[c.lang]||PRECISION.en;
  const profileUI=PROFILE_UI[c.lang]||PROFILE_UI.en, contact=HOTEL_CONTACT[c.lang]||HOTEL_CONTACT.en;
+ const quote=HOTEL_QUOTE_UI[c.lang]||HOTEL_QUOTE_UI.en;
+ let planDirty=false,planHint,detailQuote,detailSummary,detailEdit,detailSend,heroQuote;
  const bookingSources=new Set();
  let onlyDifferences=false, differencesToggle;
  let state=sanitize(null),db=new Map(),visible=24,savedOnly=false,storageError=false;
@@ -189,6 +198,12 @@ function boot(doc,store,fetcher){
  const requested=$("ht-comparison")?sharedComparison(doc.location.href):null;
  if(requested?.length){const available=requested.filter(id=>db.has(id));if(available.length)state.compare=available;}
  if(c.hotel){const h=root.querySelector("h1");if(h)db.set(c.hotel,{id:c.hotel,name:h.textContent.trim(),area:"",stars:0,features:[]});}
+ const quoteRequested=$("ht-form")?quoteHotelFromURL(doc.location.href):"";
+ const quoteEntry=!!quoteRequested&&db.has(quoteRequested);
+ if(quoteEntry){state.hotel=quoteRequested;persist();}
+ function quotePlanURL(id){return hotelQuotePlanURL(new URL(c.dataPath,doc.location.href),id,c.lang);}
+ function savedQuotePlan(){return validQuotePlan(state.plan)?state.plan:null;}
+ function clearQuoteParam(){try{const url=new URL(doc.location.href);if(url.searchParams.has("quoteHotel")){url.searchParams.delete("quoteHotel");doc.defaultView.history.replaceState(null,"",url.href);}}catch(_){}}
  const href=id=>c.prefix+"hotels/"+id+".html";
  function make(tag,s,cls){const el=doc.createElement(tag);if(s!==undefined)el.textContent=s;if(cls)el.className=cls;return el;}
  function anchor(id,label){const a=make("a",label,"ht-btn");a.href=href(id);return a;}
@@ -200,7 +215,7 @@ function boot(doc,store,fetcher){
    const raw=a.getAttribute("href");if(!/^https?:\/\//i.test(raw||""))continue;
    let url;try{url=new URL(raw);}catch(_){continue;}
    if(a.id==="ht-booking"){
-    a.href=hotelInquiryURL(hotelName,state.plan,c.lang);a.textContent=contact[0];a.dataset.atlHotelEnquiry="1";a.classList.add("ht-wa");continue;
+    a.href=hotelInquiryURL(hotelName,savedQuotePlan(),c.lang);a.textContent=contact[0];a.dataset.atlHotelEnquiry="1";a.classList.add("ht-wa");continue;
    }
    if(url.hostname===doc.location.hostname||url.hostname==="atlantistoursegypt.com"||url.hostname==="wa.me"&&url.pathname==="/201557745501")continue;
    if(url.hostname==="commons.wikimedia.org"||url.hostname==="creativecommons.org")continue;
@@ -342,14 +357,6 @@ function boot(doc,store,fetcher){
   hero.querySelector(".ht-kicker").textContent=profileUI[0];
   const disclosure=make("p",profileUI[9],"ht-profile-disclosure");
   hero.append(disclosure);
-  const wa=root.querySelector('a[href^="https://wa.me/201557745501?"]');
-  if(wa&&actions){
-   const copy=wa.cloneNode(false);
-   copy.textContent=profileUI[6];
-   copy.className="ht-btn ht-wa";
-   copy.href=hotelInquiryURL(h.name,state.plan,c.lang);copy.dataset.atlHotelEnquiry="1";
-   actions.prepend(copy);
-  }
   const nav=make("nav",undefined,"ht-profile-nav");
   nav.setAttribute("aria-label",profileUI[12]);
   const link=(id,label)=>{
@@ -498,6 +505,8 @@ function boot(doc,store,fetcher){
   panel.before(sections);
   link(panel.id,panel.querySelector("h2")?.textContent||profileUI[5]);
   hero.after(nav);
+  // Keep the quote ahead of the photo gallery and navigation.
+  if(detailQuote)hero.after(detailQuote);
  }
  function showHotelDetail(){
   if(!c.hotel)return;
@@ -536,9 +545,7 @@ function boot(doc,store,fetcher){
   specialFacts(h).forEach((value,i)=>{if(value!==t.unknown)addFact(detail[i+2],value);});
   for(const url of [h.source,h.details?.official,...(h.details?.sources||[]),h.bookingComparison?.source])keepBookingSource(url);
   if(list.children.length){section.append(make("h2",t.facts),list);$("ht-overview")?.after(section);}
-  // The same plan link already appears in the hero. Distinguish selection from opening comparison.
-  const heroPlan=root.querySelector(".ht-hotel .ht-actions a[href$='#ht-plan']");
-  if(heroPlan)for(const a of panel.querySelectorAll("a[href$='#ht-plan']")){if(a.href===heroPlan.href)a.remove();}
+  for(const a of panel.querySelectorAll("a[href$='#ht-plan']")){a.href=quotePlanURL(c.hotel);a.textContent=quote[4];}
   const comparisonLabel=({en:"Open comparison",ar:"افتح المقارنة",de:"Vergleich öffnen",fr:"Ouvrir la comparaison",es:"Abrir comparación",it:"Apri il confronto",pl:"Otwórz porównanie",cs:"Otevřít porovnání",ru:"Открыть сравнение",tr:"Karşılaştırmayı aç"})[c.lang]||"Open comparison";
   const compareLink=root.querySelector(".ht-hotel > p > a[href$='#ht-comparison']");
   if(compareLink)compareLink.textContent=comparisonLabel;
@@ -604,6 +611,50 @@ function boot(doc,store,fetcher){
  const choose=make("tr");choose.append(make("th",t.plan));state.compare.forEach(id=>{const td=make("td");td.append(choiceButton(id));choose.append(td);});tbody.append(choose);
  const tr=make("tr");tr.append(make("th",t.remove));state.compare.forEach(id=>{const td=make("td"),b=make("button",t.remove,"ht-btn");b.type="button";b.dataset.compare=id;td.append(b);tr.append(td);});tbody.append(tr);table.append(tbody);wrap.append(table);box.append(make("p",precise[6],"ht-compare-note"),wrap);
  }
+ function mountDetailQuote(){
+  if(!c.hotel)return;const hero=root.querySelector(".ht-hero.ht-hotel");if(!hero)return;
+  heroQuote=hero.querySelector(".ht-actions a[href$='#ht-plan']");
+  if(heroQuote){heroQuote.textContent=quote[0];heroQuote.classList.add("ht-primary");}
+  detailQuote=make("section",undefined,"ht-panel ht-quote-step");detailQuote.id="ht-hotel-quote";
+  const title=make("h2",quote[0]);title.id="ht-hotel-quote-title";detailQuote.setAttribute("aria-labelledby",title.id);
+  detailSummary=make("p",quote[1],"ht-quote-summary");detailSummary.setAttribute("aria-live","polite");
+  const actions=make("div",undefined,"ht-actions");
+  detailSend=make("a",quote[3],"ht-btn ht-wa");detailSend.target="_blank";detailSend.rel="noopener noreferrer";detailSend.hidden=true;
+  detailEdit=make("a",quote[2],"ht-btn ht-primary");detailEdit.href=quotePlanURL(c.hotel);
+  actions.append(detailSend,detailEdit);detailQuote.append(title,detailSummary,actions,make("p",contact[11]+" "+quote[9],"ht-quote-note"));
+  hero.after(detailQuote);
+  for(const a of root.querySelectorAll("#ht-rates a[href$='#ht-plan']")){a.href=quotePlanURL(c.hotel);a.textContent=quote[4];}
+ }
+ function updateDetailQuote(){
+  if(!detailQuote)return;const plan=savedQuotePlan(),h=db.get(c.hotel);detailSend.hidden=!plan;
+  if(plan){
+   detailSummary.textContent=plan.arrival+" – "+plan.departure+" · "+dates(plan.arrival,plan.departure)+" "+t.nights+" · "+t.adults+": "+plan.adults+" · "+t.children+": "+plan.children+" · "+t.rooms+": "+plan.rooms+" · "+t.currency+": "+plan.currency+(plan.ages.length?" · "+t.age+": "+plan.ages.join(", "):"");
+   detailSend.href=hotelInquiryURL(h?.name||root.querySelector("h1")?.textContent||"",plan,c.lang);
+   detailEdit.textContent=quote[4];detailEdit.classList.remove("ht-primary");if(heroQuote)heroQuote.href="#ht-hotel-quote";
+  }else{
+   detailSummary.textContent=quote[1];detailSend.removeAttribute("href");
+   detailEdit.textContent=quote[2];detailEdit.classList.add("ht-primary");if(heroQuote)heroQuote.href=quotePlanURL(c.hotel);
+  }
+ }
+ function formStayPlan(){return {arrival:$("ht-in").value,departure:$("ht-out").value,adults:+$("ht-adults").value,children:+$("ht-children").value,rooms:+$("ht-rooms").value,currency:$("ht-currency").value,ages:Array.from($("ht-ages").querySelectorAll("input")).map(x=>x.value===""?NaN:+x.value)};}
+ function updateQuoteLink(){
+  const search=$("ht-plan-search");if(!search)return;
+  const h=db.get(state.hotel),plan=savedQuotePlan(),ready=!!h&&!!plan&&!planDirty;
+  search.hidden=!ready;search.textContent=quote[3];search.classList.add("ht-wa");
+  if(ready)search.href=hotelInquiryURL(h.name,plan,c.lang);else search.removeAttribute("href");
+  if(planHint){planHint.replaceChildren();if(!h){const link=make("a",quote[6]);link.href="#ht-filter";planHint.append(link);}else planHint.textContent=ready?quote[8]:quote[7];}
+ }
+ function trackPlanEdit(){planDirty=!sameStayPlan(formStayPlan(),state.plan);updateQuoteLink();}
+ function mountPlanQuote(){
+  const form=$("ht-form"),plan=$("ht-plan");if(!form||!plan)return;
+  const submit=form.querySelector('button[type="submit"]');if(submit)submit.textContent=quote[5];
+  const hero=root.querySelector(".ht-hero:not(.ht-hotel)"),link=hero?.querySelector('a[href="#ht-plan"]');if(link)link.textContent=quote[0];
+  planHint=make("p",undefined,"ht-quote-hint");planHint.setAttribute("aria-live","polite");form.before(planHint);
+  const search=$("ht-plan-search");if(search)search.parentElement.before(make("p",contact[11]+" "+quote[9],"ht-quote-note"));
+  if(quoteEntry&&hero){hero.after(plan);plan.classList.add("ht-quote-step");}
+  $("ht-in").min=localDay();$("ht-out").min=localDay();
+  form.addEventListener("input",trackPlanEdit);form.addEventListener("change",trackPlanEdit);
+ }
  function refresh(){
  if(hotelSelect){
   const available=[...db.values()].filter(h=>!state.compare.includes(h.id));
@@ -621,21 +672,21 @@ function boot(doc,store,fetcher){
  if(compareJump){compareJump.hidden=!state.compare.length;compareJump.textContent=t.compare+" ("+state.compare.length+"/"+LIMIT+")";}
  for(const card of cards){const a=card.querySelector(".ht-card-compare-link");if(a){a.hidden=!state.compare.includes(card.dataset.hotel);a.textContent=t.compare+" ("+state.compare.length+"/"+LIMIT+")";}}
  const selected=$("ht-chosen");if(selected){selected.replaceChildren();if(state.hotel)selected.append(anchor(state.hotel,db.get(state.hotel)?.name||state.hotel));else selected.textContent=t.none;}
- const search=$("ht-plan-search");if(search){const h=db.get(state.hotel);search.hidden=!(h&&state.plan);search.textContent=contact[0];search.classList.add("ht-wa");if(!search.hidden)search.href=hotelInquiryURL(h.name,state.plan,c.lang);else search.removeAttribute("href");}
- if($("ht-detail-dates"))$("ht-detail-dates").textContent=state.plan?state.plan.arrival+" – "+state.plan.departure+" · "+String(dates(state.plan.arrival,state.plan.departure))+" "+t.nights:"";
- if(c.hotel){const h=db.get(c.hotel);for(const a of root.querySelectorAll("[data-atl-hotel-enquiry]"))a.href=hotelInquiryURL(h?.name||root.querySelector("h1")?.textContent,state.plan,c.lang);}
+ updateQuoteLink();updateDetailQuote();
+ if($("ht-detail-dates")){const plan=savedQuotePlan();$("ht-detail-dates").textContent=plan?plan.arrival+" – "+plan.departure+" · "+String(dates(plan.arrival,plan.departure))+" "+t.nights:"";}
+ if(c.hotel){const h=db.get(c.hotel);for(const a of root.querySelectorAll("[data-atl-hotel-enquiry]"))a.href=hotelInquiryURL(h?.name||root.querySelector("h1")?.textContent,savedQuotePlan(),c.lang);}
  refreshCards(false);
  }
  function ageInputs(values){const target=$("ht-ages");if(!target)return;const amount=Math.min(8,Math.max(0,Math.floor(Number($("ht-children").value)||0)));const old=values||Array.from(target.querySelectorAll("input")).map(x=>x.value);
  target.replaceChildren();for(let i=0;i<amount;i++){const label=make("label",t.age+" "+String(i+1));const inp=make("input");inp.type="number";inp.min="0";inp.max="17";inp.required=true;inp.inputMode="numeric";inp.value=old[i]??"";label.append(inp);target.append(label);}
  }
- function restorePlan(){if(!$("ht-form"))return;const p=state.plan;$("ht-in").value=p?.arrival||"";$("ht-out").value=p?.departure||"";$("ht-adults").value=p?.adults??2;$("ht-children").value=p?.children??0;$("ht-rooms").value=p?.rooms??1;$("ht-currency").value=p?.currency||"EUR";ageInputs(p?.ages||[]);$("ht-nights").textContent=p?String(dates(p.arrival,p.departure))+" "+t.nights:"";}
+ function restorePlan(){if(!$("ht-form"))return;planDirty=false;const p=state.plan;$("ht-in").value=p?.arrival||"";$("ht-out").value=p?.departure||"";$("ht-adults").value=p?.adults??2;$("ht-children").value=p?.children??0;$("ht-rooms").value=p?.rooms??1;$("ht-currency").value=p?.currency||"EUR";ageInputs(p?.ages||[]);$("ht-nights").textContent=p?String(dates(p.arrival,p.departure))+" "+t.nights:"";}
  root.addEventListener("click",event=>{const b=event.target.closest("button");if(!b)return;
   if(b.dataset.removeFeature){selectedFeatures.delete(b.dataset.removeFeature);renderFeatureChips();refreshCards(true);$("ht-feature")?.focus();return;}
   const id=b.dataset.save||b.dataset.compare||b.dataset.choose;if(id&&!db.has(id)&&!state.compare.includes(id)&&!state.saved.includes(id))return;
   if(b.dataset.save){state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id].slice(0,500);persist();refresh();}
   if(b.dataset.compare){if(state.compare.includes(id))state.compare=state.compare.filter(x=>x!==id);else if(state.compare.length<LIMIT)state.compare.push(id);else{message(t.comparelimit);return;}persist();refresh();if(c.hotel&&!storageError)message(t.saved+" · "+t.compare);}
-  if(b.dataset.choose){state.hotel=id;persist();refresh();if(!storageError)message(t.chosen+" · "+t.plan);const plan=$("ht-plan");if(plan){plan.tabIndex=-1;plan.focus({preventScroll:true});plan.scrollIntoView({block:"start"});}}
+  if(b.dataset.choose){state.hotel=id;clearQuoteParam();persist();refresh();if(!storageError)message(t.chosen+" · "+t.plan);const plan=$("ht-plan");if(plan){plan.tabIndex=-1;plan.focus({preventScroll:true});plan.scrollIntoView({block:"start"});}}
  });
  for(const id of ["ht-search","ht-stars"])$(id)?.addEventListener(id==="ht-search"?"input":"change",()=>refreshCards(true));
  $("ht-area")?.addEventListener("change",()=>{updateDistricts();refreshCards(true);});
@@ -644,10 +695,13 @@ function boot(doc,store,fetcher){
  $("ht-reset")?.addEventListener("click",()=>{for(const id of ["ht-search","ht-area","ht-stars","ht-feature","ht-district"])if($(id)&&!$(id).disabled)$(id).value="";savedOnly=false;selectedFeatures.clear();renderFeatureChips();updateDistricts();sortMode="gallery";if($("ht-sort"))$("ht-sort").value="gallery";$("ht-saved-only").setAttribute("aria-pressed","false");refreshCards(true);});
  $("ht-clear-compare")?.addEventListener("click",()=>{state.compare=[];persist();refresh();});
  $("ht-children")?.addEventListener("change",()=>ageInputs());
- $("ht-clear-plan")?.addEventListener("click",()=>{state.plan=null;state.hotel="";persist();restorePlan();refresh();$("ht-plan-status").textContent=t.clear;});
- $("ht-form")?.addEventListener("submit",event=>{event.preventDefault();const p={arrival:$("ht-in").value,departure:$("ht-out").value,adults:+$("ht-adults").value,children:+$("ht-children").value,rooms:+$("ht-rooms").value,currency:$("ht-currency").value,ages:Array.from($("ht-ages").querySelectorAll("input")).map(x=>x.value===""?NaN:+x.value)};
- if(!valid(p)){$("ht-plan-status").textContent=t.invalid;return;}state.plan=p;persist();refresh();$("ht-plan-status").textContent=storageError?t.storage:t.saved;$("ht-nights").textContent=String(dates(p.arrival,p.departure))+" "+t.nights;});
- enhanceDirectory();comparisonControls();restorePlan();refresh();
+ $("ht-clear-plan")?.addEventListener("click",()=>{state.plan=null;state.hotel="";clearQuoteParam();persist();restorePlan();refresh();$("ht-plan-status").textContent=t.clear;});
+ $("ht-form")?.addEventListener("submit",event=>{event.preventDefault();const p=formStayPlan();
+ if(!validQuotePlan(p)){planDirty=true;updateQuoteLink();$("ht-plan-status").textContent=t.invalid;return;}
+ state.plan=p;planDirty=false;persist();refresh();$("ht-plan-status").textContent=storageError?t.storage:t.saved;$("ht-nights").textContent=String(dates(p.arrival,p.departure))+" "+t.nights;
+ const send=$("ht-plan-search");if(send&&!send.hidden)send.focus({preventScroll:true});
+ });
+ enhanceDirectory();comparisonControls();mountDetailQuote();mountPlanQuote();restorePlan();refresh();
  // Revalidate the hotel directory on navigation. An HTTP 304 reuses the local
  // representation; fresh metadata/photos arrive without waiting for max-age.
  if(fetcher)fetcher(c.dataPath,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1||!Array.isArray(data.hotels))throw Error();for(const h of data.hotels)if(h&&typeof h.id==="string"&&typeof h.name==="string")db.set(h.id,h);state.saved=state.saved.filter(id=>db.has(id));state.compare=state.compare.filter(id=>db.has(id));if(state.hotel&&!db.has(state.hotel))state.hotel="";
@@ -666,6 +720,6 @@ function boot(doc,store,fetcher){
  refreshCards(false);
  showHotelDetail();refresh();}).catch(()=>{if(c.hotel&&!$("ht-sources"))appendBookingSources();});
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI,DETAILS,visibleRows,isPropertyPhoto,profileEntries,bookingFacts,bookingCount,hotelInquiryURL,officialBookingSource,galleryPriority,GALLERY_SORT_LABEL};
+if(typeof module!=="undefined"&&module.exports)module.exports={normalize,matches,dates,valid,sanitize,bookingURL,compareHotels,districtOptions,sharedComparison,comparisonURL,UI,DETAILS,visibleRows,isPropertyPhoto,profileEntries,bookingFacts,bookingCount,hotelInquiryURL,officialBookingSource,galleryPriority,GALLERY_SORT_LABEL,hotelQuotePlanURL,quoteHotelFromURL,validQuotePlan,sameStayPlan,HOTEL_QUOTE_UI};
 if(typeof document!=="undefined"){let storage;try{storage=window.localStorage;}catch(_){}boot(document,storage,window.fetch?.bind(window));}
 })();
