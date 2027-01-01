@@ -1,1 +1,1 @@
-window.ATLANTIS_FX = {"source":"Frankfurter","rates":{"EUR":56.794,"USD":53.512},"dates":{"EUR":"2026-12-31","USD":"2026-12-31"}};
+window.ATLANTIS_FX = {"source":"Frankfurter","rates":{"EUR":56.698,"USD":53.473},"dates":{"EUR":"2027-01-02","USD":"2027-01-02"}};
