@@ -138,13 +138,21 @@
       "name": "Aladdin Beach Resort",
       "area": "hurghada",
       "district": "South Hurghada / Safaga Road",
-      "stars": 0,
+      "stars": 4,
       "features": [
-        "family"
+        "family",
+        "beach",
+        "pool",
+        "suites",
+        "allinclusive",
+        "waterparkaccess",
+        "kidsclub",
+        "sport",
+        "spa"
       ],
-      "rooms": 0,
-      "airport": 0,
-      "source": "https://www.thomascook.com/holidays/egypt/red-sea/hurghada-region/hotels",
+      "rooms": 489,
+      "airport": 8,
+      "source": "https://hwaidakhotels.com/en/aladdin-beach-resort",
       "photos": [
         {
           "path": "/assets/images/hotels/aladdin-beach-resort-cd3a812497.webp",
@@ -160,86 +168,403 @@
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe garden room",
-            "detail": "King or twin bedding."
+            "name": "Junior Suite Deluxe",
+            "detail": "40 m², garden outlook, king or twin beds with a sofa bed; confirm the children's ages and occupancy."
           },
           {
-            "name": "Deluxe family suite",
-            "detail": "One queen and two single beds."
+            "name": "Family Suite Deluxe",
+            "detail": "45 m², two bedrooms joined by a door, one bathroom and terrace; designed for four guests."
           },
           {
-            "name": "Garden junior suite",
-            "detail": "Queen and twin beds plus sofa-bed seating."
+            "name": "Other room options",
+            "detail": "Standard, superior and connecting categories are described in the hotel fact sheet. Confirm the current room name, bedding and size before reserving."
           }
         ],
         "facilities": [
           {
             "name": "Beach and pools",
-            "detail": "Private beach access and two pools are listed."
+            "detail": "Private Red Sea beach, outdoor pools and children's swimming areas. Selected pools are heated seasonally; confirm operating dates."
           },
           {
-            "name": "Wellness and sports",
-            "detail": "Spa, sauna, steam room, gym and tennis equipment."
+            "name": "Family activities and wellness",
+            "detail": "The neighbouring Ali Baba Palace water park is listed as accessible to Aladdin guests; check the current access and meal conditions. Kids' club, sports, tennis and wellness services are advertised; some cost extra."
           }
         ],
         "dining": [
           {
-            "name": "Dining",
-            "detail": "Three restaurants are listed, including Milano; Italian, Asian and international options."
+            "name": "Dining and drinks",
+            "detail": "All-inclusive plans normally cover meals, snacks and selected local drinks. Oriental and Dolphin seafood dinners use reservations; confirm the schedule, included venues and any supplementary fees."
           }
         ],
         "tips": [
           {
-            "name": "Times and rules",
-            "detail": "Check in 15:00, check out by noon; families and couples only, no pets."
+            "name": "Location and booking",
+            "detail": "Village Road, south Hurghada, approximately 8 km from the airport. The 2023 hotel fact sheet and current tour operator list 489 rooms and four stars. Confirm current inventory, access needs, 14:00 arrival and noon departure; no pets are listed."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرفة ديلوكس بإطلالة الحديقة",
-                "detail": "سرير كينغ أو سريران منفردان."
+                "name": "جناح جونيور ديلوكس",
+                "detail": "مساحة 40 م² وإطلالة على الحديقة مع سرير مزدوج كبير أو سريرين وأريكة سرير؛ يُرجى تأكيد أعمار الأطفال والسعة."
               },
               {
                 "name": "جناح عائلي ديلوكس",
-                "detail": "سرير كوين وسريران منفردان."
+                "detail": "45 م²، غرفتا نوم بينهما باب، حمّام واحد وتراس؛ يتسع لأربعة ضيوف."
               },
               {
-                "name": "جناح جونيور بإطلالة الحديقة",
-                "detail": "سرير كوين وسريران منفردان بالإضافة إلى أريكة سرير."
+                "name": "خيارات الإقامة الأخرى",
+                "detail": "تذكر نشرة الفندق غرف ستاندرد وسوبيريور وغرفًا متصلة؛ تأكد من اسم الغرفة الحالي ومساحتها وترتيب الأسرّة قبل الحجز."
               }
             ],
             "facilities": [
               {
                 "name": "الشاطئ والمسابح",
-                "detail": "شاطئ خاص ومسبحان."
+                "detail": "شاطئ خاص على البحر الأحمر ومسابح خارجية ومناطق سباحة للأطفال. تُدفّأ بعض المسابح موسميًا؛ تأكد من المواعيد."
               },
               {
-                "name": "الاستجمام والرياضة",
-                "detail": "سبا وساونا وغرفة بخار وصالة رياضية ومعدات تنس."
+                "name": "العائلات والأنشطة",
+                "detail": "تذكر المصادر إمكانية دخول ضيوف علاء الدين إلى أكوا بارك علي بابا بالاس المجاور؛ تأكد من شروط الدخول والوجبات. يتوفر نادي أطفال ورياضات وتنس وخدمات استجمام، وبعضها برسوم."
               }
             ],
             "dining": [
               {
-                "name": "المطاعم",
-                "detail": "ثلاثة مطاعم منها ميلانو، مع خيارات إيطالية وآسيوية وعالمية."
+                "name": "المطاعم والمشروبات",
+                "detail": "تشمل باقات الإقامة الشاملة عادةً الوجبات والوجبات الخفيفة ومشروبات محلية محددة. عشاء المطعم الشرقي ومطعم دولفين للأسماك يتطلب حجزًا؛ أكد المواعيد والمشمول وأي رسوم."
               }
             ],
             "tips": [
               {
-                "name": "المواعيد والقواعد",
-                "detail": "الوصول من ١٥:٠٠ والمغادرة حتى الظهر؛ للعائلات والأزواج فقط ولا تُسمح الحيوانات الأليفة."
+                "name": "الموقع والحجز",
+                "detail": "طريق القرى جنوب الغردقة، نحو 8 كم من المطار. تذكر نشرة الفندق لعام 2023 والوكيل السياحي 489 غرفة وأربع نجوم. تأكد من العدد الحالي ومتطلبات الإتاحة والوصول الساعة 14:00 والمغادرة ظهرًا؛ الحيوانات الأليفة غير مسموحة بحسب النشرة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Junior Suite Deluxe",
+                "detail": "40 m² mit Gartenblick, Doppel- oder Einzelbetten und Schlafsofa; Alter der Kinder und Belegung bestätigen lassen."
+              },
+              {
+                "name": "Family Suite Deluxe",
+                "detail": "45 m², zwei Schlafräume mit Verbindungstür, ein Bad und Terrasse; für vier Gäste vorgesehen."
+              },
+              {
+                "name": "Weitere Zimmer",
+                "detail": "Das Hotel-Factsheet nennt Standard-, Superior- und Verbindungszimmer. Aktuelle Zimmerbezeichnung, Betten und Fläche vor Buchung bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pools",
+                "detail": "Privater Rotmeerstrand, Außenpools und Kinderbereiche. Einige Pools werden saisonal beheizt; Betriebszeiten prüfen."
+              },
+              {
+                "name": "Familie und Freizeit",
+                "detail": "Der benachbarte Aquapark des Ali Baba Palace wird für Aladdin-Gäste angeboten; Zugang und Verpflegung bestätigen. Kinderclub, Sport, Tennis und Wellness werden angeboten, teilweise gegen Gebühr."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Essen und Getränke",
+                "detail": "All Inclusive umfasst üblicherweise Mahlzeiten, Snacks und ausgewählte lokale Getränke. Orientalisches und Dolphin-Fischrestaurant mit Reservierung; Zeiten, Leistungen und Aufpreise klären."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Buchung",
+                "detail": "Village Road im Süden Hurghadas, etwa 8 km vom Flughafen. Hotel-Factsheet 2023 und Reiseveranstalter nennen 489 Zimmer und vier Sterne. Aktuellen Bestand, Barrierefreiheit sowie Check-in 14 Uhr und Check-out 12 Uhr bestätigen; Haustiere nicht erlaubt laut Factsheet."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Junior Suite Deluxe",
+                "detail": "40 m², vue jardin, grand lit ou lits jumeaux et canapé-lit ; vérifier les âges des enfants et l'occupation."
+              },
+              {
+                "name": "Suite familiale Deluxe",
+                "detail": "45 m², deux chambres reliées par une porte, une salle de bains et terrasse ; prévue pour quatre personnes."
+              },
+              {
+                "name": "Autres chambres",
+                "detail": "La fiche de l'hôtel décrit des chambres standard, supérieures et communicantes. Confirmer le type actuel, les couchages et la superficie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscines",
+                "detail": "Plage privée sur la mer Rouge, piscines extérieures et espaces enfants. Certaines piscines sont chauffées selon la saison ; vérifier les dates."
+              },
+              {
+                "name": "Famille et loisirs",
+                "detail": "Le parc aquatique voisin d'Ali Baba Palace est annoncé comme accessible aux clients d'Aladdin ; vérifier les conditions. Club enfants, sports, tennis et bien-être, parfois payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Repas et boissons",
+                "detail": "La formule tout compris couvre généralement repas, collations et certaines boissons locales. Dîners oriental et poisson au Dolphin sur réservation ; vérifier les horaires, inclusions et suppléments."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et réservation",
+                "detail": "Village Road au sud d'Hurghada, à environ 8 km de l'aéroport. La fiche hôtelière 2023 et un voyagiste indiquent 489 chambres et quatre étoiles. Confirmer le nombre actuel, l'accessibilité, arrivée à 14 h et départ à midi ; animaux non admis selon la fiche."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Junior Suite Deluxe",
+                "detail": "40 м², вид на сад, двуспальная или две односпальные кровати и диван-кровать; уточните возраст детей и размещение."
+              },
+              {
+                "name": "Семейный люкс Deluxe",
+                "detail": "45 м², две спальни с соединительной дверью, одна ванная и терраса; рассчитан на четырёх гостей."
+              },
+              {
+                "name": "Другие номера",
+                "detail": "В справочнике указаны стандартные, улучшенные и смежные номера. Перед бронированием уточните актуальную категорию, кровати и площадь."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейны",
+                "detail": "Частный пляж на Красном море, открытые бассейны и детские зоны. Некоторые бассейны подогреваются сезонно; уточните даты."
+              },
+              {
+                "name": "Семья и досуг",
+                "detail": "Гостям Aladdin заявлен доступ в соседний аквапарк Ali Baba Palace; уточните условия доступа и питания. Детский клуб, спорт, теннис и спа, часть услуг платная."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание и напитки",
+                "detail": "Всё включено обычно охватывает питание, закуски и отдельные местные напитки. Восточный ресторан и рыбный Dolphin — ужины по записи; уточните график, включённые услуги и доплаты."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и бронирование",
+                "detail": "Village Road, юг Хургады, около 8 км от аэропорта. В справочнике отеля 2023 года и у туроператора указаны 489 номеров и 4 звезды. Уточните текущий номерной фонд, доступность, заезд в 14:00 и выезд в 12:00; животные не допускаются согласно справочнику."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Junior Suite Deluxe",
+                "detail": "40 m², widok na ogród, łóżko podwójne lub dwa pojedyncze i rozkładana sofa; potwierdź wiek dzieci i liczbę gości."
+              },
+              {
+                "name": "Rodzinny apartament Deluxe",
+                "detail": "45 m², dwie sypialnie z drzwiami łączącymi, jedna łazienka i taras; dla czterech gości."
+              },
+              {
+                "name": "Pozostałe pokoje",
+                "detail": "Karta hotelu wymienia pokoje standardowe, superior i połączone. Przed rezerwacją potwierdź nazwę, łóżka i metraż."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i baseny",
+                "detail": "Prywatna plaża nad Morzem Czerwonym, odkryte baseny i strefy dla dzieci. Wybrane baseny sezonowo podgrzewane; sprawdź terminy."
+              },
+              {
+                "name": "Rodzina i rekreacja",
+                "detail": "Goście Aladdin mają według opisów dostęp do sąsiedniego aquaparku Ali Baba Palace; sprawdź zasady. Klub dziecięcy, sport, tenis i wellness, niektóre usługi dodatkowo płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Posiłki i napoje",
+                "detail": "All inclusive zwykle obejmuje posiłki, przekąski i wybrane napoje lokalne. Kolacje orientalne i rybne w Dolphin po rezerwacji; sprawdź godziny, zakres i dopłaty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lokalizacja i rezerwacja",
+                "detail": "Village Road na południu Hurghady, około 8 km od lotniska. Karta hotelu z 2023 r. i touroperator podają 489 pokoi i cztery gwiazdki. Potwierdź aktualną liczbę, dostępność, zameldowanie 14:00 i wymeldowanie 12:00; według karty bez zwierząt."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Junior Suite Deluxe",
+                "detail": "40 m², vista giardino, letto matrimoniale o due singoli e divano letto; confermare età dei bambini e occupazione."
+              },
+              {
+                "name": "Suite familiare Deluxe",
+                "detail": "45 m², due camere collegate da una porta, un bagno e terrazza; pensata per quattro ospiti."
+              },
+              {
+                "name": "Altre camere",
+                "detail": "La scheda dell'hotel descrive camere standard, superior e comunicanti. Verificare categoria, letti e metratura prima di prenotare."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscine",
+                "detail": "Spiaggia privata sul Mar Rosso, piscine esterne e aree per bambini. Alcune piscine sono riscaldate stagionalmente; verificare le date."
+              },
+              {
+                "name": "Famiglie e tempo libero",
+                "detail": "È indicato l'accesso al vicino parco acquatico Ali Baba Palace per gli ospiti Aladdin; confermare le condizioni. Miniclub, sport, tennis e benessere, alcuni a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Pasti e bevande",
+                "detail": "L'all inclusive normalmente include pasti, snack e bevande locali selezionate. Cene orientali e di pesce al Dolphin su prenotazione; verificare orari, inclusioni e supplementi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e prenotazione",
+                "detail": "Village Road a sud di Hurghada, circa 8 km dall'aeroporto. La scheda del 2023 e un tour operator indicano 489 camere e quattro stelle. Confermare disponibilità attuale, accessibilità, check-in alle 14 e check-out a mezzogiorno; animali non ammessi secondo la scheda."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Junior Suite Deluxe",
+                "detail": "40 m², vistas al jardín, cama doble o dos individuales y sofá cama; confirmar edades de los niños y ocupación."
+              },
+              {
+                "name": "Suite familiar Deluxe",
+                "detail": "45 m², dos dormitorios comunicados por una puerta, un baño y terraza; prevista para cuatro huéspedes."
+              },
+              {
+                "name": "Otras habitaciones",
+                "detail": "La ficha del hotel describe habitaciones estándar, superiores y comunicadas. Confirma categoría, camas y tamaño antes de reservar."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscinas",
+                "detail": "Playa privada en el mar Rojo, piscinas exteriores y zonas infantiles. Algunas piscinas se climatizan según temporada; consulta las fechas."
+              },
+              {
+                "name": "Familia y ocio",
+                "detail": "Se anuncia acceso al parque acuático vecino Ali Baba Palace para huéspedes de Aladdin; confirma las condiciones. Club infantil, deportes, tenis y bienestar, algunos de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas y bebidas",
+                "detail": "Todo incluido suele cubrir comidas, aperitivos y bebidas locales seleccionadas. Cenas oriental y de pescado en Dolphin con reserva; confirma horarios, inclusiones y suplementos."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y reserva",
+                "detail": "Village Road al sur de Hurghada, a unos 8 km del aeropuerto. La ficha de 2023 y un operador indican 489 habitaciones y cuatro estrellas. Confirma inventario actual, accesibilidad, entrada 14:00 y salida 12:00; no se admiten mascotas según la ficha."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Junior Suite Deluxe",
+                "detail": "40 m², výhled do zahrady, manželská nebo dvě samostatná lůžka a rozkládací pohovka; potvrďte věk dětí a obsazenost."
+              },
+              {
+                "name": "Rodinné apartmá Deluxe",
+                "detail": "45 m², dvě ložnice spojené dveřmi, jedna koupelna a terasa; určeno pro čtyři hosty."
+              },
+              {
+                "name": "Další pokoje",
+                "detail": "Hotelový informační list uvádí standardní, superior a propojené pokoje. Před rezervací ověřte aktuální kategorii, lůžka a rozlohu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazény",
+                "detail": "Soukromá pláž u Rudého moře, venkovní bazény a dětské zóny. Některé bazény jsou sezónně vyhřívané; ověřte termíny."
+              },
+              {
+                "name": "Rodiny a volný čas",
+                "detail": "Pro hosty Aladdin se uvádí vstup do sousedního aquaparku Ali Baba Palace; ověřte podmínky. Dětský klub, sport, tenis a wellness, některé služby za poplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Jídlo a nápoje",
+                "detail": "All inclusive obvykle zahrnuje jídla, občerstvení a vybrané místní nápoje. Orientální a rybí večeře v Dolphin na rezervaci; ověřte časy, zahrnuté služby a příplatky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a rezervace",
+                "detail": "Village Road na jihu Hurghady, asi 8 km od letiště. Informační list z roku 2023 a cestovní kancelář uvádějí 489 pokojů a čtyři hvězdičky. Ověřte aktuální kapacitu, bezbariérovost, příjezd od 14:00 a odjezd do 12:00; zvířata dle listu nejsou povolena."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Junior Suite Deluxe",
+                "detail": "40 m², bahçe manzarası, çift veya iki tek kişilik yatak ve çekyat; çocukların yaşını ve kapasiteyi doğrulayın."
+              },
+              {
+                "name": "Deluxe aile süiti",
+                "detail": "45 m², kapıyla birbirine bağlanan iki yatak odası, bir banyo ve teras; dört misafir için tasarlanmıştır."
+              },
+              {
+                "name": "Diğer oda seçenekleri",
+                "detail": "Otel bilgi formunda standart, superior ve bağlantılı odalar yer alır. Rezervasyondan önce güncel oda tipi, yataklar ve büyüklüğü doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuzlar",
+                "detail": "Kızıldeniz kıyısında özel plaj, açık havuzlar ve çocuk alanları. Bazı havuzlar mevsimsel olarak ısıtılır; tarihleri kontrol edin."
+              },
+              {
+                "name": "Aile ve aktiviteler",
+                "detail": "Aladdin misafirleri için komşu Ali Baba Palace su parkına erişim belirtilir; koşulları doğrulayın. Çocuk kulübü, spor, tenis ve spa hizmetlerinin bazıları ücretlidir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "Her şey dahil paketler genellikle öğünler, atıştırmalıklar ve seçili yerel içecekleri kapsar. Doğu mutfağı ve Dolphin balık restoranı akşam yemekleri rezervasyonludur; saatleri, kapsamı ve ek ücretleri doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve rezervasyon",
+                "detail": "Hurghada'nın güneyinde Village Road, havalimanına yaklaşık 8 km. 2023 otel bilgi formu ve tur operatörü 489 oda ve dört yıldız belirtir. Güncel kapasiteyi, erişilebilirliği, 14:00 giriş ve 12:00 çıkışı doğrulayın; forma göre evcil hayvan kabul edilmez."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-01",
         "sources": [
-          "https://www.booking.com/hotel/eg/dessole-aladdin-beach-resort-hurghada20.html"
-        ]
+          "https://www.booking.com/hotel/eg/dessole-aladdin-beach-resort-hurghada20.html",
+          "https://hwaidakhotels.com/en/aladdin-beach-resort",
+          "https://hwaidakhotels.com/en/aladdin-beach-resort/accommodation/junior-suite-deluxe",
+          "https://hwaidakhotels.com/ru/aladdin-beach-resort/accommodation/family-suite-deluxe",
+          "https://hwaidakhotels.com/en/aladdin-beach-resort/dining/fish",
+          "https://hwaidakhotels.com/en/aladdin-beach-resort/dining/oriental",
+          "https://subagent.1atravel.rs/putovanje/aladdin-beach-resort/aladdin-beach-resort-fs-2023/",
+          "https://joinup.cz/en/hotel/26354",
+          "https://hwaidakhotels.com/en/aladdin-beach-resort/contact-us"
+        ],
+        "official": "https://hwaidakhotels.com/en/aladdin-beach-resort",
+        "beach": "private",
+        "heated": "seasonal",
+        "meals": "all-inclusive",
+        "policy": "family"
       }
     },
     {
