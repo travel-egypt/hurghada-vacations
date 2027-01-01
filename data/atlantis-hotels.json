@@ -2688,11 +2688,15 @@
         "allinclusive",
         "family",
         "beach",
-        "pool"
+        "pool",
+        "suites",
+        "kidsclub",
+        "sport",
+        "spa"
       ],
-      "rooms": 0,
+      "rooms": 296,
       "airport": 7,
-      "source": "https://www.azurhospitality.com/en/hurghada/hotel/arabella-azur",
+      "source": "https://www.azurhospitality.com/hurghada/arabella-azur-resort/",
       "photos": [
         {
           "path": "/assets/images/hotels/arabella-azur-69d5406ac1.webp",
@@ -2707,113 +2711,320 @@
       ],
       "details": {
         "official": "https://www.azurhospitality.com/hurghada/arabella-azur-resort/",
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-01",
         "beach": "private",
         "policy": "family",
         "heated": "winter",
         "sources": [
           "https://www.booking.com/hotel/eg/arabella-azur-resort.html",
-          "https://web.azurhospitality.com/hurghada/arabella-azur-resort/recreation-leisure/",
-          "https://www.azurhospitality.com/hurghada/arabella-azur-resort/dining/"
-        ]
+          "https://www.azurhospitality.com/hurghada/arabella-azur-resort/",
+          "https://www.azurhospitality.com/hurghada/arabella-azur-resort/accommodation/",
+          "https://www.azurhospitality.com/hurghada/arabella-azur-resort/recreation-leisure/",
+          "https://www.azurhospitality.com/hurghada/arabella-azur-resort/dining/",
+          "https://azurtoday.com/arabella/",
+          "https://azurtoday.com/wp-content/uploads/2026/11/ENGLISH-info-2026.pdf",
+          "https://azurtoday.com/wp-content/uploads/2026/03/Kids-Club-Rules-Regulations-Total.pdf",
+          "https://azurtoday.com/wp-content/uploads/2025/05/Arabella-Azur-Fact-Sheet-English.pdf"
+        ],
+        "meals": "all-inclusive"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Azur garden, pool or sea view",
-            "detail": "Queen bed or two sofa beds."
-          },
-          {
-            "name": "Deluxe suite",
-            "detail": "Queen bed."
-          },
-          {
-            "name": "Economy room without a view",
-            "detail": "Two single beds or one double bed."
-          },
-          {
-            "name": "Panorama or ocean view room",
-            "detail": "Double bed."
-          },
-          {
-            "name": "Family sea view room",
-            "detail": "Family category with a sea view."
+            "name": "Rooms: garden, pool and sea views",
+            "detail": "Official room list: 25 m², king or twin beds, up to 2 adults and 2 children under 12. Panorama 25 m² is for 2 adults; Deluxe Suite 48 m² has a living room and sofa bed, up to 2 adults and 2 children under 12. Confirm ages and room type; connecting and accessible rooms on request."
           }
         ],
         "facilities": [
           {
-            "name": "Swimming",
-            "detail": "Two main pools linked to children’s pools; one main pool is heated in winter."
+            "name": "Beach, pools and family",
+            "detail": "Beach and reef access, two main pools with one winter-heated and children's sections. Kids' club ages 4–12; younger children need an accompanying adult. Confirm hours; supervise children in water."
           },
           {
-            "name": "Sports",
-            "detail": "The resort lists tennis, squash, football and volleyball."
+            "name": "Sports and spa",
+            "detail": "Gym, tennis, squash, football and volleyball; floodlit courts, spa treatments and diving may cost extra."
           }
         ],
         "dining": [
           {
-            "name": "The Grill",
-            "detail": "Resort restaurant overlooking the Red Sea."
-          },
-          {
-            "name": "Pool and beach venues",
-            "detail": "Oasis Pool Restaurant & Bar and Reef Beach Bar are listed."
+            "name": "All-inclusive dining",
+            "detail": "The 2026 guest guide lists Grill and Il Duomo buffets, snacks and selected local alcoholic drinks for ages 18+. Fresh juice, drinks after midnight, Al Raouche à la carte and room service cost extra; one weekly single-course Bordiehn's meal requires booking, drinks extra. Confirm your tariff; resident-only rates have eligibility conditions."
           }
         ],
         "tips": [
           {
-            "name": "Location",
-            "detail": "The hotel lists 3 km to downtown Hurghada and 7 km to the airport."
+            "name": "Location and practical details",
+            "detail": "Official website lists 296 rooms and suites, 7 km to the airport and 3 km to downtown; older factsheet says 10 km and differs on classification, so verify transfer and current category. Guest guide check-in 14:00, check-out 12:00."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرفة أزور بإطلالة على الحديقة أو المسبح أو البحر",
-                "detail": "سرير كوين أو أريكتان سرير."
-              },
-              {
-                "name": "جناح ديلوكس",
-                "detail": "سرير كوين."
-              },
-              {
-                "name": "غرفة اقتصادية دون إطلالة",
-                "detail": "سريران منفردان أو سرير مزدوج."
-              },
-              {
-                "name": "غرفة بإطلالة بانورامية أو بحرية",
-                "detail": "سرير مزدوج."
-              },
-              {
-                "name": "غرفة عائلية بإطلالة بحرية",
-                "detail": "فئة عائلية بإطلالة على البحر."
+                "name": "الغرف بإطلالات الحديقة والمسبح والبحر",
+                "detail": "الموقع الرسمي يذكر مساحة 25 م² وسريرًا كينغ أو سريرين منفردين، حتى بالغين وطفلين دون 12 عامًا. البانوراما 25 م² لبالغين؛ جناح ديلوكس 48 م² بصالة وسرير أريكة حتى بالغين وطفلين دون 12. أكد الفئة والأعمار؛ الغرف المتصلة والمهيأة حسب الطلب."
               }
             ],
             "facilities": [
               {
-                "name": "المسابح",
-                "detail": "مسبحان رئيسيان متصلان بمسابح للأطفال، وأحد المسبحين الرئيسيين مُدفّأ في الشتاء."
+                "name": "الشاطئ والمسابح والعائلة",
+                "detail": "شاطئ وإمكانية الوصول للشعاب، مسبحان رئيسيان أحدهما مدفأ شتاءً وأقسام للأطفال. نادي الأطفال 4–12 عامًا؛ الأصغر يحتاج مرافقًا بالغًا. تحقق من المواعيد وراقب الأطفال في الماء."
               },
               {
-                "name": "الرياضة",
-                "detail": "المنتجع بيذكر التنس والإسكواش وكرة القدم والكرة الطائرة."
+                "name": "الرياضة والسبا",
+                "detail": "جيم وتنس وإسكواش وكرة قدم وطائرة؛ الإضاءة الليلية للملاعب وعلاجات السبا والغوص قد تتطلب رسومًا إضافية."
               }
             ],
             "dining": [
               {
-                "name": "ذا جريل",
-                "detail": "مطعم في المنتجع بإطلالة على البحر الأحمر."
-              },
-              {
-                "name": "أماكن الأكل عند المسبح والشاطئ",
-                "detail": "فيه مطعم وبار أواسيس عند المسبح، وريف بيتش بار على الشاطئ."
+                "name": "الإقامة الشاملة والمطاعم",
+                "detail": "دليل النزلاء 2026 يذكر بوفيه Grill وIl Duomo ووجبات خفيفة ومشروبات كحولية محلية مختارة لعمر 18+. العصائر الطازجة والمشروبات بعد منتصف الليل ومطعم Al Raouche وخدمة الغرف برسوم؛ وجبة واحدة أسبوعيًا من طبق واحد في Bordiehn’s بالحجز والمشروبات برسوم. أكد الباقة؛ أسعار المقيمين لها شروط أهلية."
               }
             ],
             "tips": [
               {
-                "name": "الموقع",
-                "detail": "الفندق بيذكر إنه يبعد ٣ كم عن وسط الغردقة و٧ كم عن المطار."
+                "name": "الموقع والمعلومات العملية",
+                "detail": "الموقع الرسمي يذكر 296 غرفة وجناحًا، و7 كم للمطار و3 كم لوسط المدينة. النشرة الأقدم تذكر 10 كم وتصنيفًا مختلفًا؛ أكد النقل والتصنيف الحالي. دليل النزلاء: الوصول 14:00 والمغادرة 12:00."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer mit Garten-, Pool- und Meerblick",
+                "detail": "Offizielle Zimmerliste: 25 m², King- oder Einzelbetten, maximal 2 Erwachsene und 2 Kinder unter 12. Panorama 25 m² für 2 Erwachsene; Deluxe Suite 48 m² mit Wohnraum und Schlafsofa für 2 Erwachsene und 2 Kinder unter 12. Alter, Kategorie und Verfügbarkeit bestätigen; Verbindungs- und barrierearme Zimmer auf Anfrage."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pools und Familie",
+                "detail": "Strand und Riffzugang, zwei Hauptpools (einer im Winter beheizt) und Kinderbereiche. Kinderclub 4–12; jüngere Kinder nur mit erwachsener Begleitung. Zeiten prüfen, Kinder im Wasser beaufsichtigen."
+              },
+              {
+                "name": "Sport und Spa",
+                "detail": "Fitness, Tennis, Squash, Fußball und Volleyball; Flutlicht, Spa-Behandlungen und Tauchen können extra kosten."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive und Restaurants",
+                "detail": "Gästeführer 2026: Buffets im Grill und Il Duomo, Snacks und ausgewählte lokale alkoholische Getränke ab 18. Frischer Saft, Getränke nach Mitternacht, Al Raouche à la carte und Zimmerservice extra; ein Bordiehn's Ein-Gang-Menü pro Woche mit Reservierung, Getränke extra. Tarif und Wohnsitzbedingungen prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Hinweise",
+                "detail": "Hotelwebsite: 296 Zimmer und Suiten, 7 km zum Flughafen, 3 km ins Zentrum. Älteres Faktenblatt nennt 10 km und abweichende Kategorie; Transfer und aktuelle Einstufung klären. Gästeführer: Check-in 14 Uhr, Check-out 12 Uhr."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера с видом на сад, бассейн и море",
+                "detail": "По сайту: 25 м², кровать king-size или две отдельные, до 2 взрослых и 2 детей младше 12. Панорама 25 м² для 2 взрослых; Deluxe Suite 48 м² с гостиной и диваном до 2 взрослых и 2 детей младше 12. Уточняйте возраст, категорию и доступность; смежные и адаптированные номера по запросу."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейны и семья",
+                "detail": "Пляж и доступ к рифу, два основных бассейна (один с зимним подогревом), детские зоны. Детский клуб 4–12 лет; младше 4 — со взрослым. Уточняйте часы; присматривайте за детьми у воды."
+              },
+              {
+                "name": "Спорт и спа",
+                "detail": "Фитнес, теннис, сквош, футбол и волейбол; вечернее освещение кортов, спа-процедуры и дайвинг могут оплачиваться отдельно."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Всё включено и рестораны",
+                "detail": "По справочнику 2026: буфеты Grill и Il Duomo, закуски, отдельные местные алкогольные напитки с 18 лет. Свежие соки, напитки после полуночи, Al Raouche à la carte и обслуживание в номере платные; одно блюдо Bordiehn's в неделю по записи, напитки отдельно. Уточняйте тариф и условия для резидентов."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и условия",
+                "detail": "На сайте 296 номеров и люксов, 7 км до аэропорта и 3 км до центра. Старый лист указывает 10 км и иную категорию; уточняйте трансфер и классификацию. Справочник: заезд 14:00, выезд 12:00."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres vue jardin, piscine et mer",
+                "detail": "Site officiel : 25 m², lit king ou deux lits séparés, jusqu’à 2 adultes et 2 enfants de moins de 12 ans. Panorama 25 m² pour 2 adultes ; suite Deluxe 48 m² avec salon et canapé-lit, jusqu’à 2 adultes et 2 enfants de moins de 12 ans. Confirmer catégorie, âge et disponibilité ; chambres communicantes et adaptées sur demande."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscines et familles",
+                "detail": "Plage et accès au récif, deux piscines principales dont une chauffée en hiver, zones enfants. Club 4–12 ans ; les plus jeunes doivent être accompagnés d’un adulte. Vérifier horaires et surveiller les enfants dans l’eau."
+              },
+              {
+                "name": "Sport et spa",
+                "detail": "Salle de sport, tennis, squash, football et volleyball ; éclairage nocturne des courts, soins spa et plongée peuvent être payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Tout compris et restaurants",
+                "detail": "Guide 2026 : buffets Grill et Il Duomo, collations et boissons alcoolisées locales sélectionnées dès 18 ans. Jus frais, boissons après minuit, Al Raouche à la carte et service en chambre en supplément ; un plat chez Bordiehn's par semaine sur réservation, boissons payantes. Confirmer formule et conditions des tarifs résidents."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et informations pratiques",
+                "detail": "Site officiel : 296 chambres et suites, 7 km de l’aéroport et 3 km du centre. Ancienne fiche : 10 km et catégorie différente ; confirmer transfert et classement actuel. Guide : arrivée 14 h, départ 12 h."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje z widokiem na ogród, basen i morze",
+                "detail": "Oficjalna strona: 25 m², łóżko king lub dwa osobne, maks. 2 dorosłych i 2 dzieci poniżej 12 lat. Panorama 25 m² dla 2 dorosłych; apartament Deluxe 48 m² z salonem i sofą, maks. 2 dorosłych i 2 dzieci poniżej 12 lat. Potwierdź wiek, kategorię i dostępność; pokoje łączone i dostępne na życzenie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, baseny i rodzina",
+                "detail": "Plaża i dostęp do rafy, dwa główne baseny (jeden podgrzewany zimą), strefy dla dzieci. Klub 4–12 lat; młodsze dzieci z dorosłym. Sprawdź godziny i nadzoruj dzieci w wodzie."
+              },
+              {
+                "name": "Sport i spa",
+                "detail": "Siłownia, tenis, squash, piłka nożna i siatkówka; oświetlenie kortów, zabiegi spa i nurkowanie mogą kosztować dodatkowo."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive i restauracje",
+                "detail": "Przewodnik 2026: bufety Grill i Il Duomo, przekąski i wybrane lokalne alkohole od 18 lat. Świeże soki, napoje po północy, Al Raouche à la carte i obsługa pokoju płatne; jedno danie w Bordiehn's tygodniowo po rezerwacji, napoje płatne. Potwierdź taryfę i warunki dla rezydentów."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Położenie i wskazówki",
+                "detail": "Strona hotelu: 296 pokoi i apartamentów, 7 km od lotniska, 3 km od centrum. Starsza karta podaje 10 km i inną kategorię; potwierdź transfer i klasyfikację. Przewodnik: zameldowanie 14:00, wymeldowanie 12:00."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere vista giardino, piscina e mare",
+                "detail": "Sito ufficiale: 25 m², letto king o due singoli, fino a 2 adulti e 2 bambini sotto i 12 anni. Panorama 25 m² per 2 adulti; suite Deluxe 48 m² con soggiorno e divano letto, fino a 2 adulti e 2 bambini sotto i 12 anni. Verificare età, categoria e disponibilità; camere comunicanti e accessibili su richiesta."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscine e famiglie",
+                "detail": "Spiaggia e accesso alla barriera, due piscine principali (una riscaldata d’inverno) e zone bambini. Miniclub 4–12 anni; più piccoli accompagnati da un adulto. Verificare orari e sorvegliare i bambini in acqua."
+              },
+              {
+                "name": "Sport e spa",
+                "detail": "Palestra, tennis, squash, calcio e pallavolo; illuminazione serale, spa e immersioni possono costare extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive e ristoranti",
+                "detail": "Guida 2026: buffet Grill e Il Duomo, snack e bevande alcoliche locali selezionate da 18 anni. Succhi freschi, bevande dopo mezzanotte, Al Raouche à la carte e servizio in camera a pagamento; un piatto a settimana da Bordiehn's su prenotazione, bevande extra. Verificare tariffa e requisiti per residenti."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e informazioni",
+                "detail": "Sito hotel: 296 camere e suite, 7 km dall’aeroporto e 3 km dal centro. Scheda precedente: 10 km e categoria diversa; verificare transfer e classificazione. Guida: check-in 14:00, check-out 12:00."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones con vistas al jardín, piscina y mar",
+                "detail": "Web oficial: 25 m², cama king o dos individuales, hasta 2 adultos y 2 niños menores de 12. Panorama 25 m² para 2 adultos; suite Deluxe 48 m² con salón y sofá cama, hasta 2 adultos y 2 menores de 12. Confirmar edades, categoría y disponibilidad; habitaciones comunicadas y adaptadas bajo petición."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscinas y familias",
+                "detail": "Playa y acceso al arrecife, dos piscinas principales (una climatizada en invierno) y zonas infantiles. Club de 4–12 años; menores de 4 acompañados por un adulto. Confirmar horarios y vigilar a los menores en el agua."
+              },
+              {
+                "name": "Deporte y spa",
+                "detail": "Gimnasio, tenis, squash, fútbol y voleibol; iluminación nocturna de pistas, spa y buceo pueden tener suplemento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Todo incluido y restaurantes",
+                "detail": "Guía 2026: bufés Grill e Il Duomo, aperitivos y bebidas alcohólicas locales seleccionadas desde 18 años. Zumos frescos, bebidas tras medianoche, Al Raouche a la carta y servicio de habitaciones de pago; un plato semanal en Bordiehn's con reserva, bebidas extra. Confirmar régimen y requisitos de tarifas para residentes."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación e información práctica",
+                "detail": "Web oficial: 296 habitaciones y suites, 7 km del aeropuerto y 3 km del centro. Ficha anterior: 10 km y categoría distinta; confirmar traslado y clasificación actual. Guía: entrada 14:00, salida 12:00."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje s výhledem do zahrady, na bazén a moře",
+                "detail": "Oficiální web: 25 m², manželské king nebo dvě samostatná lůžka, až 2 dospělí a 2 děti do 12 let. Panorama 25 m² pro 2 dospělé; Deluxe Suite 48 m² s obývacím pokojem a rozkládací pohovkou až pro 2 dospělé a 2 děti do 12 let. Potvrďte věk, kategorii a dostupnost; propojené a přístupné pokoje na vyžádání."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazény a rodina",
+                "detail": "Pláž a přístup k útesu, dva hlavní bazény (jeden v zimě vyhřívaný) a dětské zóny. Dětský klub 4–12 let; mladší děti s dospělým. Ověřte provoz, děti u vody dohlížejte."
+              },
+              {
+                "name": "Sport a spa",
+                "detail": "Fitness, tenis, squash, fotbal a volejbal; osvětlení kurtů, spa a potápění mohou být zpoplatněny."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive a restaurace",
+                "detail": "Průvodce 2026: bufety Grill a Il Duomo, občerstvení a vybrané místní alkoholické nápoje od 18 let. Čerstvé džusy, nápoje po půlnoci, Al Raouche à la carte a pokojová služba za poplatek; jeden chod týdně v Bordiehn's s rezervací, nápoje zvlášť. Ověřte tarif a podmínky pro rezidenty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a praktické údaje",
+                "detail": "Web hotelu uvádí 296 pokojů a apartmá, 7 km od letiště a 3 km od centra. Starší přehled uvádí 10 km a jinou kategorii; potvrďte transfer a aktuální klasifikaci. Příjezd 14:00, odjezd 12:00 dle průvodce."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Bahçe, havuz ve deniz manzaralı odalar",
+                "detail": "Resmi site: 25 m², king veya iki tek kişilik yatak, en fazla 2 yetişkin ve 12 yaş altı 2 çocuk. Panorama 25 m², 2 yetişkin; Deluxe Süit 48 m², oturma odası ve çekyat, en fazla 2 yetişkin ve 12 yaş altı 2 çocuk. Yaş, kategori ve müsaitliği teyit edin; bağlantılı ve erişilebilir odalar talep üzerine."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuzlar ve aile",
+                "detail": "Plaj ve resife erişim, biri kışın ısıtılan iki ana havuz ve çocuk alanları. Çocuk kulübü 4–12 yaş; daha küçük çocuklar yetişkinle katılabilir. Saatleri teyit edin, çocukları suda gözetin."
+              },
+              {
+                "name": "Spor ve spa",
+                "detail": "Spor salonu, tenis, squash, futbol ve voleybol; kort aydınlatması, spa ve dalış ek ücretli olabilir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Her şey dahil ve restoranlar",
+                "detail": "2026 misafir rehberi: Grill ve Il Duomo büfeleri, atıştırmalıklar ve 18 yaş üzeri seçili yerel alkollü içecekler. Taze meyve suyu, gece yarısı sonrası içecekler, Al Raouche à la carte ve oda servisi ücretli; Bordiehn's haftada bir tek yemek rezervasyonla, içecekler ücretli. Paket ve yerleşiklere özel tarife şartlarını teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve pratik bilgi",
+                "detail": "Resmi site 296 oda ve süit, havalimanına 7 km ve merkeze 3 km belirtir. Eski bilgi formu 10 km ve farklı kategori belirtir; transfer ve güncel sınıfı teyit edin. Rehber: giriş 14:00, çıkış 12:00."
               }
             ]
           }
