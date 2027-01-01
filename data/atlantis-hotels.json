@@ -5209,25 +5209,35 @@
       "name": "Beach Albatros Resort",
       "area": "hurghada",
       "district": "Hurghada–Safaga Road",
-      "stars": 0,
+      "stars": 4,
       "features": [
         "beach",
         "allinclusive",
         "family",
-        "pool"
+        "pool",
+        "waterpark",
+        "kidsclub",
+        "sport",
+        "spa",
+        "suites"
       ],
       "rooms": 673,
       "airport": 11,
       "source": "https://knowledge-hub.pickalbatros.com/hotel/beach-albatros-resort/",
       "details": {
         "official": "https://knowledge-hub.pickalbatros.com/hotel/beach-albatros-resort/",
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-01",
         "beach": "sandy-private",
         "meals": "all-inclusive",
         "policy": "family",
         "heated": "winter",
         "sources": [
-          "https://www.booking.com/hotel/eg/beach-albatros-resort.html"
+          "https://www.booking.com/hotel/eg/beach-albatros-resort.html",
+          "https://knowledge-hub.pickalbatros.com/hotel/beach-albatros-resort",
+          "https://www.pickalbatros.com/beach-albatros-resort-hurghada/",
+          "https://www.pickalbatros.com/beach-albatros-resort-hurghada/rooms-suites",
+          "https://www.pickalbatros.com/beach-albatros-resort-hurghada/restaurants-bars",
+          "https://www.pickalbatros.com/beach-albatros-resort-hurghada/aqua-park"
         ]
       },
       "photos": [
@@ -5245,68 +5255,302 @@
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe and Deluxe Triple rooms",
-            "detail": "The listing distinguishes garden, pool and sea-view options."
-          },
-          {
-            "name": "Family Rooms",
-            "detail": "Separate garden, pool and sea-view categories."
-          },
-          {
-            "name": "Superior sea-view suite",
-            "detail": "A king bed and sofa bed are listed."
+            "name": "Rooms and family stays",
+            "detail": "The hotel’s current guide lists 673 rooms. Standard 24 m² (2+1), superior 36 m² and bungalow 30 m² (2+2), and connecting family rooms 48 m² (3+2). Its direct booking site also lists a 28 m² garden deluxe and 70 m² Royal Suite. Confirm the exact category, ages and occupancy."
           }
         ],
         "facilities": [
           {
-            "name": "Beach and pools",
-            "detail": "Private sandy beach; the resort describes 11 outdoor pools, six heated, and a children's water park."
+            "name": "Private beach and water park",
+            "detail": "A 250 m sandy beach, nine adult pools including a surf pool (three heated in winter), a separate winter-heated kids pool, and 29 slides (20 adult, 9 child) after the November 2026 expansion. Check height and seasonal access restrictions."
           },
           {
-            "name": "Adults-only whirlpool",
-            "detail": "The property identifies an outdoor whirlpool reserved for adults."
+            "name": "Families and activities",
+            "detail": "Kids club ages 4–12, playground and mini disco; gym, mini golf, beach volleyball and evening entertainment. Spa, tennis, padel and diving generally cost extra."
           }
         ],
         "dining": [
           {
-            "name": "Moroccan restaurant",
-            "detail": "The property's description lists a Moroccan dining venue."
+            "name": "All-inclusive dining",
+            "detail": "Buffet choices include Le Marche, Sidi Ali, East & West and Culina; beach and aqua park snacks, bars and bakery. Selected local drinks are included; alcohol outside the published hours costs extra. Confirm specialty meals and show supplements."
           }
         ],
-        "tips": [],
+        "tips": [
+          {
+            "name": "Before booking",
+            "detail": "Safaga Road, about 11 km from HRG airport per the hotel guide. Check-in 14:00, check-out 12:00; five accessible rooms on request. Confirm precise room layout, winter pool schedule and all-inclusive terms."
+          }
+        ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف ديلوكس وديلوكس ثلاثية",
-                "detail": "تفرق القائمة بين فئات بإطلالة على الحديقة أو المسبح أو البحر."
-              },
-              {
-                "name": "غرف عائلية",
-                "detail": "فئات منفصلة بإطلالة على الحديقة أو المسبح أو البحر."
-              },
-              {
-                "name": "جناح سوبيريور بإطلالة بحرية",
-                "detail": "مدرج بسرير كبير وسرير أريكة."
+                "name": "الغرف والإقامة العائلية",
+                "detail": "يذكر دليل الفندق الحالي 673 غرفة؛ ستاندرد 24 م² (2+1)، سوبيريور 36 م² وبنغالو 30 م² (2+2)، وغرف عائلية متصلة 48 م² (3+2). يعرض موقع الحجز المباشر أيضاً ديلوكس حديقة 28 م² وجناح رويال 70 م². تأكد من الفئة والأعمار والسعة."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسابح",
-                "detail": "شاطئ رملي خاص. يذكر المنتجع ١١ مسبحًا خارجيًا منها ستة مدفأة، وأكوا بارك للأطفال."
+                "name": "الشاطئ والأكوا بارك",
+                "detail": "شاطئ رملي خاص بطول 250 م، وتسعة مسابح للكبار منها مسبح أمواج للتزلج وثلاثة مدفأة شتاءً، ومسبح أطفال منفصل مدفأ شتاءً. بعد توسعة نوفمبر 2026 توجد 29 زحليقة (20 للكبار و9 للأطفال). تحقق من قيود الطول والتشغيل الموسمي."
               },
               {
-                "name": "حوض دوامات للكبار",
-                "detail": "يذكر المنتجع وجود حوض دوامات خارجي مخصص للكبار."
+                "name": "العائلات والأنشطة",
+                "detail": "نادي أطفال 4–12 سنة وملعب وميني ديسكو؛ جيم وميني جولف وكرة طائرة شاطئية وترفيه مسائي. السبا والتنس والبادل والغوص عادة برسوم إضافية."
               }
             ],
             "dining": [
               {
-                "name": "مطعم مغربي",
-                "detail": "يذكر وصف المنتجع وجود مطعم يقدم المطبخ المغربي."
+                "name": "الإقامة الشاملة والمطاعم",
+                "detail": "بوفيهات Le Marche وSidi Ali وEast & West وCulina، ووجبات خفيفة عند الشاطئ والأكوا بارك وبارات ومخبز. تشمل الخطة مشروبات محلية محددة؛ الكحول خارج الساعات المحددة برسوم. تحقق من المطاعم الخاصة ورسوم العروض."
               }
             ],
-            "tips": []
+            "tips": [
+              {
+                "name": "قبل الحجز",
+                "detail": "طريق سفاجا، نحو 11 كم من مطار الغردقة وفق دليل الفندق. تسجيل الدخول 14:00 والمغادرة 12:00، وخمس غرف لذوي الإعاقة عند الطلب. تأكد من تخطيط الغرفة وتدفئة المسابح وشروط الإقامة الشاملة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Familienurlaub",
+                "detail": "Der aktuelle Hotelguide nennt 673 Zimmer: Standard 24 m² (2+1), Superior 36 m² und Bungalow 30 m² (2+2), Familienzimmer mit Verbindungstür 48 m² (3+2). Direkt buchbar sind auch Garten-Deluxe 28 m² und Royal Suite 70 m². Kategorie und Belegung bestätigen lassen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Aquapark",
+                "detail": "250 m privater Sandstrand, neun Erwachsenenpools mit Surfpool, davon drei im Winter beheizt, und ein separater beheizter Kinderpool. Seit November 2026 gibt es 29 Rutschen (20 für Erwachsene, 9 für Kinder). Größen- und Saisonregeln prüfen."
+              },
+              {
+                "name": "Familien und Freizeit",
+                "detail": "Kinderclub von 4–12 Jahren, Spielplatz, Minidisco; Fitness, Minigolf, Beachvolleyball und Abendprogramme. Spa, Tennis, Padel und Tauchen meist gegen Gebühr."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive-Verpflegung",
+                "detail": "Buffets bei Le Marche, Sidi Ali, East & West und Culina, Snacks am Strand und Aquapark, Bars und Bäckerei. Ausgewählte lokale Getränke inklusive; Alkohol außerhalb der angegebenen Zeiten kostet extra. Spezialrestaurants und Showkosten prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Vor der Buchung",
+                "detail": "Safaga Road, laut Hotelguide rund 11 km vom Flughafen HRG. Check-in 14 Uhr, Check-out 12 Uhr; fünf barrierearme Zimmer auf Anfrage. Zimmeraufteilung, Winterbeheizung und Tarifdetails bestätigen lassen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et séjours en famille",
+                "detail": "Le guide actuel indique 673 chambres : standard 24 m² (2+1), supérieure 36 m² et bungalow 30 m² (2+2), familiale communicante 48 m² (3+2). Le site de réservation directe propose aussi Deluxe jardin 28 m² et suite Royal 70 m². Confirmez catégorie, âges et capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et parc aquatique",
+                "detail": "Plage privée de sable sur 250 m, neuf piscines adultes dont une de surf, trois chauffées en hiver, et bassin enfants séparé chauffé. Depuis novembre 2026, 29 toboggans (20 adultes, 9 enfants). Vérifiez les restrictions de taille et de saison."
+              },
+              {
+                "name": "Familles et loisirs",
+                "detail": "Club enfants de 4 à 12 ans, aire de jeux, mini-disco ; salle de sport, mini-golf, volley de plage et animations du soir. Spa, tennis, padel et plongée généralement payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration tout compris",
+                "detail": "Buffets Le Marche, Sidi Ali, East & West et Culina ; snacks à la plage et au parc aquatique, bars et boulangerie. Sélection de boissons locales incluse ; alcool hors horaires affichés en supplément. Vérifiez restaurants spéciaux et spectacles."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Avant de réserver",
+                "detail": "Route de Safaga à environ 11 km de l’aéroport HRG selon le guide. Arrivée 14 h, départ 12 h ; cinq chambres accessibles sur demande. Confirmez l’agencement, le chauffage des piscines et la formule."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера для семей",
+                "detail": "По актуальному справочнику 673 номера: стандарт 24 м² (2+1), superior 36 м² и бунгало 30 м² (2+2), семейный двухкомнатный 48 м² (3+2). На сайте прямого бронирования также Deluxe сад 28 м² и Royal Suite 70 м². Уточняйте категорию, возраст и размещение."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и аквапарк",
+                "detail": "250 м частного песчаного пляжа; девять взрослых бассейнов, включая бассейн для сёрфинга, три с зимним подогревом, отдельный детский бассейн с подогревом. После расширения в ноябре 2026 — 29 горок (20 взрослых, 9 детских). Уточняйте ограничения по росту и сезону."
+              },
+              {
+                "name": "Семья и досуг",
+                "detail": "Детский клуб 4–12 лет, площадка, мини-диско; тренажёрный зал, мини-гольф, пляжный волейбол, вечерние программы. Спа, теннис, падел и дайвинг обычно платные."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание",
+                "detail": "Буфеты Le Marche, Sidi Ali, East & West и Culina, закуски у пляжа и аквапарка, бары и пекарня. Некоторые местные напитки включены; алкоголь вне указанных часов за доплату. Уточняйте условия специальных ресторанов и шоу."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Перед бронированием",
+                "detail": "Safaga Road, около 11 км от аэропорта HRG по данным отеля. Заезд 14:00, выезд 12:00; пять адаптированных номеров по запросу. Уточняйте планировку, подогрев и условия тарифа."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i pobyt rodzinny",
+                "detail": "Aktualny informator podaje 673 pokoje: standard 24 m² (2+1), superior 36 m² i bungalow 30 m² (2+2), rodzinny łączony 48 m² (3+2). Na stronie rezerwacji również deluxe ogród 28 m² i Royal Suite 70 m². Potwierdź kategorię, wiek i liczbę gości."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i aquapark",
+                "detail": "Prywatna piaszczysta plaża 250 m, dziewięć basenów dla dorosłych z basenem surfingowym, trzy ogrzewane zimą, osobny ogrzewany brodzik. Po rozbudowie w listopadzie 2026: 29 zjeżdżalni (20 dla dorosłych i 9 dla dzieci). Sprawdź ograniczenia wzrostu i sezonu."
+              },
+              {
+                "name": "Rodzina i rekreacja",
+                "detail": "Klub dziecięcy 4–12 lat, plac zabaw, mini disco; siłownia, minigolf, siatkówka plażowa i rozrywka wieczorna. Spa, tenis, padel i nurkowanie zwykle płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie all inclusive",
+                "detail": "Bufety Le Marche, Sidi Ali, East & West i Culina, przekąski na plaży i przy aquaparku, bary, piekarnia. Wybrane lokalne napoje w cenie; alkohol poza podanymi godzinami płatny. Sprawdź restauracje specjalne i opłaty za pokazy."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Przed rezerwacją",
+                "detail": "Safaga Road, około 11 km od lotniska HRG według hotelu. Zameldowanie 14:00, wymeldowanie 12:00; pięć pokojów dostępnych na życzenie dla osób z niepełnosprawnościami. Potwierdź układ, ogrzewanie i warunki taryfy."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e famiglie",
+                "detail": "La guida aggiornata indica 673 camere: standard 24 m² (2+1), superior 36 m² e bungalow 30 m² (2+2), familiare comunicante 48 m² (3+2). Il sito diretto propone anche Deluxe giardino 28 m² e Royal Suite 70 m². Verificate categoria, età e capienza."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e parco acquatico",
+                "detail": "Spiaggia sabbiosa privata di 250 m, nove piscine per adulti con piscina surf, tre riscaldate in inverno, piscina bimbi separata riscaldata. Dopo l’ampliamento di novembre 2026: 29 scivoli (20 per adulti e 9 per bambini). Verificate limiti di altezza e stagionalità."
+              },
+              {
+                "name": "Famiglie e attività",
+                "detail": "Miniclub 4–12 anni, area giochi, minidisco; palestra, minigolf, beach volley e intrattenimento serale. Spa, tennis, padel e immersioni normalmente a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione all inclusive",
+                "detail": "Buffet Le Marche, Sidi Ali, East & West e Culina, snack in spiaggia e al parco acquatico, bar e panetteria. Bevande locali selezionate incluse; alcolici fuori orario a pagamento. Verificate ristoranti speciali e spettacoli."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Prima di prenotare",
+                "detail": "Safaga Road, circa 11 km dall’aeroporto HRG secondo la guida. Check-in 14:00, check-out 12:00; cinque camere accessibili su richiesta. Confermate disposizione, riscaldamento piscine e condizioni della formula."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y familias",
+                "detail": "La guía actual indica 673 habitaciones: estándar 24 m² (2+1), superior 36 m² y bungalow 30 m² (2+2), familiar comunicada 48 m² (3+2). La web directa también ofrece Deluxe jardín 28 m² y Royal Suite 70 m². Confirme categoría, edades y ocupación."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y parque acuático",
+                "detail": "Playa privada de arena de 250 m, nueve piscinas de adultos incluida una de surf, tres climatizadas en invierno, y piscina infantil separada climatizada. Desde noviembre de 2026, 29 toboganes (20 adultos, 9 niños). Consulte restricciones de altura y temporada."
+              },
+              {
+                "name": "Familias y actividades",
+                "detail": "Club infantil de 4 a 12 años, zona de juegos y minidisco; gimnasio, minigolf, voleibol de playa y entretenimiento nocturno. Spa, tenis, pádel y buceo normalmente de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración todo incluido",
+                "detail": "Bufés Le Marche, Sidi Ali, East & West y Culina; aperitivos en playa y parque acuático, bares y panadería. Bebidas locales seleccionadas incluidas; alcohol fuera del horario indicado con suplemento. Consulte restaurantes especiales y espectáculos."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Antes de reservar",
+                "detail": "Carretera de Safaga, a unos 11 km del aeropuerto HRG según el hotel. Entrada 14:00, salida 12:00; cinco habitaciones accesibles bajo petición. Confirme distribución, climatización y condiciones de la tarifa."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a rodiny",
+                "detail": "Aktuální hotelový průvodce uvádí 673 pokojů: standard 24 m² (2+1), superior 36 m² a bungalov 30 m² (2+2), propojený rodinný 48 m² (3+2). Přímá rezervace nabízí i Deluxe zahrada 28 m² a Royal Suite 70 m². Ověřte kategorii, věk a obsazení."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a aquapark",
+                "detail": "Soukromá písečná pláž 250 m, devět bazénů pro dospělé včetně surfovacího, tři vyhřívané v zimě, samostatný vyhřívaný dětský bazén. Po rozšíření v listopadu 2026 je 29 skluzavek (20 pro dospělé, 9 pro děti). Ověřte výškové a sezónní omezení."
+              },
+              {
+                "name": "Rodiny a aktivity",
+                "detail": "Dětský klub 4–12 let, hřiště, minidiskotéka; posilovna, minigolf, plážový volejbal a večerní programy. Spa, tenis, padel a potápění obvykle za poplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování all inclusive",
+                "detail": "Bufety Le Marche, Sidi Ali, East & West a Culina, občerstvení na pláži a v aquaparku, bary a pekárna. Vybrané místní nápoje v ceně; alkohol mimo uvedenou dobu za poplatek. Ověřte speciální restaurace a programy."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Před rezervací",
+                "detail": "Safaga Road, podle hotelu asi 11 km od letiště HRG. Příjezd 14:00, odjezd 12:00; pět bezbariérových pokojů na vyžádání. Potvrďte dispozici, vyhřívání bazénů a tarif."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve aileler",
+                "detail": "Güncel otel rehberi 673 oda bildiriyor: standart 24 m² (2+1), superior 36 m² ve bungalov 30 m² (2+2), bağlantılı aile odası 48 m² (3+2). Doğrudan rezervasyonda 28 m² bahçe Deluxe ve 70 m² Royal Suite de var. Kategori, yaş ve kapasiteyi doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve su parkı",
+                "detail": "250 m özel kum plaj, sörf havuzu dahil dokuz yetişkin havuzu (üçü kışın ısıtılıyor), ayrı ısıtılan çocuk havuzu. Kasım 2026 genişlemesinden sonra 29 kaydırak (20 yetişkin, 9 çocuk). Boy ve sezon sınırlamalarını kontrol edin."
+              },
+              {
+                "name": "Aile ve etkinlikler",
+                "detail": "4–12 yaş çocuk kulübü, oyun alanı, mini disko; spor salonu, mini golf, plaj voleybolu ve akşam etkinlikleri. Spa, tenis, padel ve dalış genellikle ücretlidir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Her şey dahil yemek",
+                "detail": "Le Marche, Sidi Ali, East & West ve Culina büfeleri; plaj ve su parkında atıştırmalık, barlar ve fırın. Seçili yerel içecekler dahil; belirtilen saatler dışında alkol ücretli. Özel restoran ve gösteri koşullarını kontrol edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Rezervasyon öncesi",
+                "detail": "Safaga Road, rehbere göre HRG Havalimanı’na yaklaşık 11 km. Giriş 14:00, çıkış 12:00; talebe bağlı beş erişilebilir oda. Oda düzenini, havuz ısıtmasını ve paket koşullarını doğrulayın."
+              }
+            ]
           }
         }
       }
