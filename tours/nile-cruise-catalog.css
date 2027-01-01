@@ -6,3 +6,17 @@ header .langs>a[aria-current="page"]{border-color:#176b67;background:#176b67;col
 header .langs>a:is(:hover,:focus-visible):not([aria-current]){border-color:#176b67;background:#e4efec;color:#123a49}
 @media(max-width:760px){header .langs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:350px){header .langs{gap:4px}}
+
+/* Structured cruise enquiry: native inputs and responsive, explicit draft review. */
+.nile-quote{border-top:4px solid #176b67;padding:clamp(14px,3vw,24px);scroll-margin-block-start:18px}
+.nile-quote h2{color:#123a49;margin-block-end:5px}.nile-quote-note{color:#456775;font-size:.94rem;max-width:78ch}
+.nile-quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px 16px;margin-block:14px}
+.nile-quote-field{display:flex;flex-direction:column;gap:6px;font-weight:650;font-size:.95rem;min-width:0}
+.nile-quote :is(input,select,textarea){font:inherit;color:#123a49;background:#fff;min-width:0;width:100%;min-height:46px;padding:10px;border:1px solid #a4bcb9;border-radius:8px;box-sizing:border-box}
+.nile-quote :is(input,select,textarea):focus-visible{outline:3px solid #c88a34;outline-offset:2px}
+.nile-quote .primary{border:0;cursor:pointer;font:inherit;font-weight:750;margin-inline-end:0}
+.nile-quote :is(.nile-quote-ages,.nile-quote-review,.nile-quote-error)[hidden]{display:none!important}
+.nile-quote-review{background:#e4efec;border-radius:12px;padding:16px;margin-block-start:14px;border:1px solid #b5c9c6}
+.nile-quote-review h3{margin-block:0 8px}.nile-quote textarea{resize:vertical;display:block;margin-block:6px 10px;background:#fffdf5;min-height:160px;font-weight:400;line-height:1.5}
+.nile-quote-error{color:#9f2d13;font-weight:650}.nile-quote-jump{margin-inline-end:6px}
+@media(max-width:540px){.nile-quote-grid{grid-template-columns:1fr;gap:10px}.nile-quote .primary{width:100%;text-align:center}.nile-quote-review{padding:12px}.nile-quote-field{font-size:1rem}.nile-quote :is(input,select,textarea){font-size:16px}}
