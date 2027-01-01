@@ -1369,96 +1369,379 @@
       "name": "Amarina Abu Soma Resort & Aquapark",
       "area": "safaga",
       "district": "Abu Soma",
-      "stars": 0,
+      "stars": 5,
       "features": [
-        "waterpark"
+        "family",
+        "beach",
+        "pool",
+        "suites",
+        "allinclusive",
+        "waterpark",
+        "kidsclub",
+        "sport",
+        "spa"
       ],
-      "rooms": 0,
-      "airport": 0,
-      "source": "https://www.thomascook.com/holidays/egypt/red-sea/hurghada-region/hotels",
+      "rooms": 392,
+      "airport": 45,
+      "source": "https://www.amarinagroup.com/amarina-hotels-resorts/amarina-abu-soma-resort",
       "profile": {
         "rooms": [
           {
-            "name": "Standard and Superior rooms",
-            "detail": "Standard double or twin with garden, pool or sea view; Superior double or twin with garden or pool view."
+            "name": "Standard and Superior",
+            "detail": "Double/twin rooms 30–35 m², Superior 35–40 m²; garden, pool or sea views depend on category. Confirm beds and occupancy."
           },
           {
-            "name": "Balcony rooms and suites",
-            "detail": "Deluxe double and family rooms with balcony, plus Executive Suites. The listing has private bathrooms and air conditioning."
+            "name": "Deluxe, family and Royal Suite",
+            "detail": "Official room pages list Deluxe and family rooms at 36–42 m² and Royal Suite at 65–90 m². The fact sheet also describes smaller family rooms; confirm the children's ages, beds, layout and capacity."
           }
         ],
         "facilities": [
           {
-            "name": "Beach and pools",
-            "detail": "Private beach area, outdoor pool and aqua park."
+            "name": "Beach, pools and aquapark",
+            "detail": "Private sandy beach, freshwater pools with seasonal heating in selected pools, seven slides in the hotel fact sheet and a children's water-play area. Aquapark access is included in all-inclusive stays; check operating hours and height limits."
           },
           {
-            "name": "Practical facilities",
-            "detail": "Wi-Fi, fitness centre, spa, sauna, beauty services, bar and airport shuttle are listed."
+            "name": "Children and recreation",
+            "detail": "Hotel information lists a kids' club for ages 4–12, playground, gym and sports. Children require adult supervision; spa (16+ in the guest guide), diving and selected activities cost extra."
           }
         ],
         "dining": [
           {
-            "name": "Restaurant and breakfast",
-            "detail": "Italian and international dishes, halal options and buffet breakfast; themed dinners are listed."
+            "name": "All-inclusive and dining",
+            "detail": "Elements buffet plus Oriental, Italian and Asian restaurants. Selected local alcoholic drinks for adults 18+ and non-alcoholic drinks are listed; restaurant reservations, minimum stay, premium drinks and extras depend on the booked package."
           }
         ],
         "tips": [
           {
-            "name": "Check-in and departure",
-            "detail": "Check-in from 14:00; check-out by noon."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "Children of all ages welcome; cots for ages 0–2 on request. Cots and extra beds depend on room and availability. Pets not allowed."
+            "name": "Location and hotel policies",
+            "detail": "Hotel fact sheet lists 392 rooms; official airport guide puts Hurghada airport about 45 km away. Check-in starts 14:00; official room pages list noon checkout, but the guest guide notes key access may end at 11:00. Confirm departure arrangements, accessibility and transfer fees. No pets."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف ستاندرد وسوبيريور",
-                "detail": "ستاندرد مزدوجة أو بسريرين بإطلالة حديقة أو مسبح أو بحر، وسوبيريور مزدوجة أو بسريرين بإطلالة حديقة أو مسبح."
+                "name": "ستاندرد وسوبيريور",
+                "detail": "مساحة الغرف المزدوجة أو بسريرين 30–35 م²، وسوبيريور 35–40 م²؛ الإطلالة على الحديقة أو المسبح أو البحر حسب الفئة. أكد الأسرة والسعة."
               },
               {
-                "name": "غرف بشرفة وأجنحة",
-                "detail": "ديلوكس مزدوجة وغرف عائلية بشرفة، وأجنحة إكزكيوتيف. الصفحة تذكر حمّامات خاصة وتكييفًا."
+                "name": "ديلوكس وعائلية وجناح رويال",
+                "detail": "تعرض صفحات الفندق غرف ديلوكس وعائلية بمساحة 36–42 م² وجناح رويال 65–90 م². تذكر النشرة أيضًا غرفًا عائلية أصغر؛ أكد أعمار الأطفال والأسرة والتقسيم والسعة."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسابح",
-                "detail": "منطقة شاطئ خاصة ومسبح خارجي وأكوا بارك."
+                "name": "الشاطئ والمسابح والأكوا بارك",
+                "detail": "شاطئ رملي خاص ومسابح مياه عذبة يُدفأ بعضها موسميًا، و7 منزلقات في نشرة الفندق ومنطقة ألعاب مائية للأطفال. الأكوا بارك مشمولة بالإقامة الشاملة؛ تحقق من مواعيد التشغيل وقيود الطول."
               },
               {
-                "name": "مرافق الفندق",
-                "detail": "واي فاي وجيم وسبا وساونا وخدمات تجميل وبار وخدمة نقل للمطار."
+                "name": "الأطفال والترفيه",
+                "detail": "تذكر معلومات الفندق نادي أطفال لعمر 4–12 وملعبًا وجيم وأنشطة رياضية. الأطفال تحت إشراف بالغ؛ السبا (من 16 عامًا بحسب دليل الضيوف) والغوص وبعض الأنشطة برسوم."
               }
             ],
             "dining": [
               {
-                "name": "المطعم والإفطار",
-                "detail": "أكل إيطالي وعالمي وخيارات حلال، وإفطار بوفيه. الفندق يذكر أمسيات عشاء بموضوعات مختلفة."
+                "name": "الإقامة الشاملة والمطاعم",
+                "detail": "بوفيه Elements ومطاعم شرقي وإيطالي وآسيوي. تُذكر مشروبات محلية كحولية محددة للبالغين 18+ ومشروبات غير كحولية؛ الحجوزات والحد الأدنى للإقامة والمشروبات المميزة والرسوم حسب الباقة."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ١٤:٠٠ والمغادرة حتى ١٢ ظهرًا."
+                "name": "الموقع وشروط الفندق",
+                "detail": "تذكر نشرة الفندق 392 غرفة، ودليل المطار الرسمي نحو 45 كم من مطار الغردقة. الوصول من 14:00 والمغادرة ظهرًا بصفحات الغرف، لكن دليل الضيوف يذكر احتمال انتهاء صلاحية المفتاح الساعة 11:00. أكد ترتيبات المغادرة والإتاحة ورسوم النقل. الحيوانات الأليفة غير مسموحة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Standard und Superior",
+                "detail": "Doppel-/Twin-Zimmer 30–35 m², Superior 35–40 m²; Garten-, Pool- oder Meerblick je nach Kategorie. Betten und Belegung bestätigen."
               },
               {
-                "name": "الأطفال والحيوانات الأليفة",
-                "detail": "الأطفال من كل الأعمار مرحب بهم. سرير الرضيع من الولادة إلى عمر سنتين بالطلب، والأسرّة حسب الغرفة والتوافر. الحيوانات الأليفة غير مسموح بها."
+                "name": "Deluxe, Familie und Royal Suite",
+                "detail": "Offizielle Zimmerseiten nennen Deluxe- und Familienzimmer mit 36–42 m² sowie Royal Suite mit 65–90 m². Das Factsheet nennt auch kleinere Familienzimmer; Kinderalter, Betten, Grundriss und Belegung prüfen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pools und Aquapark",
+                "detail": "Privater Sandstrand, Süßwasserpools, einige saisonal beheizt, laut Factsheet sieben Rutschen und Kinderwasserbereich. Aquapark bei All Inclusive enthalten; Betriebszeiten und Größenbeschränkungen prüfen."
+              },
+              {
+                "name": "Kinder und Freizeit",
+                "detail": "Laut Hotel Kinderclub für 4–12 Jahre, Spielplatz, Fitnessraum und Sport. Kinder brauchen Aufsicht; Spa (ab 16 laut Gästeinformation), Tauchen und einige Aktivitäten kosten extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All Inclusive und Gastronomie",
+                "detail": "Buffet Elements sowie orientalische, italienische und asiatische Restaurants. Ausgewählte lokale alkoholische Getränke ab 18 und alkoholfreie Getränke; Reservierung, Mindestaufenthalt, Premiumgetränke und Aufpreise sind tarifabhängig."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Hotelregeln",
+                "detail": "Factsheet: 392 Zimmer; laut Flughafenführer ca. 45 km zum Flughafen Hurghada. Check-in ab 14 Uhr, Check-out laut Zimmerseiten 12 Uhr; Gästeinformation nennt mögliche Kartensperre ab 11 Uhr. Abreise, Barrierefreiheit und Transfers bestätigen. Keine Haustiere."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Стандарт и Superior",
+                "detail": "Двухместные номера 30–35 м², Superior 35–40 м²; вид на сад, бассейн или море зависит от категории. Уточните кровати и размещение."
+              },
+              {
+                "name": "Deluxe, семейные и Royal Suite",
+                "detail": "Официальные страницы указывают 36–42 м² для Deluxe и семейных номеров, 65–90 м² для Royal Suite. В справочнике также есть семейные номера меньшей площади; уточните возраст детей, кровати, планировку и вместимость."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейны и аквапарк",
+                "detail": "Частный песчаный пляж, пресноводные бассейны, некоторые с сезонным подогревом, семь горок по справочнику и детская водная зона. Аквапарк входит во «всё включено»; уточните часы и ограничения по росту."
+              },
+              {
+                "name": "Дети и досуг",
+                "detail": "В информации отеля указан клуб для детей 4–12 лет, площадка, спортзал и спорт. Дети под присмотром взрослого; спа (с 16 лет по памятке), дайвинг и отдельные занятия платные."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Всё включено и питание",
+                "detail": "Шведский стол Elements, восточный, итальянский и азиатский рестораны. Указаны отдельные местные алкогольные напитки с 18 лет и безалкогольные напитки; бронирование ресторанов, минимальный срок, премиальные напитки и доплаты зависят от тарифа."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Местоположение и правила",
+                "detail": "В справочнике 392 номера; официальный путеводитель указывает около 45 км до аэропорта Хургады. Заезд с 14:00, выезд по страницам номеров до 12:00, но карта может отключиться в 11:00 по памятке гостя. Уточните выезд, доступность и плату за трансфер. Без животных."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Standard et Superior",
+                "detail": "Chambres doubles ou twin de 30–35 m², Superior 35–40 m² ; vue jardin, piscine ou mer selon catégorie. Confirmer les lits et l'occupation."
+              },
+              {
+                "name": "Deluxe, famille et Royal Suite",
+                "detail": "Les pages officielles indiquent 36–42 m² pour Deluxe et famille, 65–90 m² pour Royal Suite. La fiche mentionne aussi des chambres familiales plus petites ; vérifier âges des enfants, couchages, agencement et capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscines et parc aquatique",
+                "detail": "Plage de sable privée, piscines d'eau douce dont certaines chauffées en saison, sept toboggans selon la fiche et zone aquatique enfants. Parc inclus en tout compris ; vérifier horaires et limites de taille."
+              },
+              {
+                "name": "Enfants et loisirs",
+                "detail": "L'hôtel indique club enfants de 4 à 12 ans, aire de jeux, salle de sport et activités. Surveillance par un adulte ; spa (16 ans et plus selon le guide), plongée et certaines activités payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Tout compris et restauration",
+                "detail": "Buffet Elements, restaurants oriental, italien et asiatique. Certaines boissons locales alcoolisées dès 18 ans et boissons sans alcool ; réservation, séjour minimum, boissons premium et suppléments dépendent du forfait."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et conditions",
+                "detail": "La fiche indique 392 chambres et le guide officiel environ 45 km de l'aéroport d'Hurghada. Arrivée dès 14 h, départ à midi d'après les pages des chambres ; le guide signale une possible désactivation de la carte à 11 h. Confirmer départ, accessibilité et frais de transfert. Animaux non admis."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Standard i Superior",
+                "detail": "Pokoje dwuosobowe 30–35 m², Superior 35–40 m²; widok na ogród, basen lub morze zależy od kategorii. Potwierdź łóżka i liczbę gości."
+              },
+              {
+                "name": "Deluxe, rodzinne i Royal Suite",
+                "detail": "Oficjalne strony podają 36–42 m² dla Deluxe i rodzinnych oraz 65–90 m² dla Royal Suite. Karta hotelu wymienia też mniejsze pokoje rodzinne; potwierdź wiek dzieci, łóżka, układ i pojemność."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, baseny i aquapark",
+                "detail": "Prywatna piaszczysta plaża, baseny z wodą słodką, niektóre sezonowo podgrzewane, siedem zjeżdżalni według karty i strefa wodna dla dzieci. Aquapark w all inclusive; sprawdź godziny i ograniczenia wzrostu."
+              },
+              {
+                "name": "Dzieci i rekreacja",
+                "detail": "Hotel podaje klub dla dzieci 4–12 lat, plac zabaw, siłownię i sport. Dzieci pod opieką dorosłego; spa (od 16 lat wg informatora), nurkowanie i część zajęć płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive i wyżywienie",
+                "detail": "Bufet Elements oraz restauracje orientalna, włoska i azjatycka. Wybrane lokalne napoje alkoholowe od 18 lat oraz bezalkoholowe; rezerwacje, minimalny pobyt, napoje premium i dopłaty zależą od pakietu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lokalizacja i zasady",
+                "detail": "Karta podaje 392 pokoje; oficjalny przewodnik ok. 45 km do lotniska Hurghada. Zameldowanie od 14:00, wymeldowanie wg stron pokojów do 12:00, ale karta-klucz może przestać działać o 11:00. Potwierdź wyjazd, dostępność i opłaty za transfer. Bez zwierząt."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Standard e Superior",
+                "detail": "Camere doppie o twin 30–35 m², Superior 35–40 m²; vista giardino, piscina o mare secondo categoria. Confermare letti e occupazione."
+              },
+              {
+                "name": "Deluxe, familiari e Royal Suite",
+                "detail": "Le pagine ufficiali indicano 36–42 m² per Deluxe e familiari, 65–90 m² per Royal Suite. La scheda cita anche camere familiari più piccole; confermare età dei bambini, letti, disposizione e capienza."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscine e parco acquatico",
+                "detail": "Spiaggia sabbiosa privata, piscine d'acqua dolce, alcune riscaldate in stagione, sette scivoli secondo la scheda e zona acquatica per bambini. Parco incluso nell'all inclusive; verificare orari e limiti di altezza."
+              },
+              {
+                "name": "Bambini e attività",
+                "detail": "L'hotel indica miniclub 4–12 anni, area giochi, palestra e sport. Bambini sotto supervisione adulta; spa (dai 16 anni secondo la guida), immersioni e alcune attività a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive e ristorazione",
+                "detail": "Buffet Elements, ristoranti orientale, italiano e asiatico. Bevande alcoliche locali selezionate dai 18 anni e analcoliche; prenotazione, soggiorno minimo, bevande premium e supplementi dipendono dal piano."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e regole",
+                "detail": "Scheda hotel: 392 camere; guida ufficiale: circa 45 km dall'aeroporto di Hurghada. Check-in dalle 14, check-out a mezzogiorno secondo le pagine camere, ma la tessera può disattivarsi alle 11. Confermare partenza, accessibilità e costi di trasferimento. Animali non ammessi."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Estándar y Superior",
+                "detail": "Habitaciones dobles o twin de 30–35 m², Superior 35–40 m²; vistas a jardín, piscina o mar según categoría. Confirmar camas y ocupación."
+              },
+              {
+                "name": "Deluxe, familiares y Royal Suite",
+                "detail": "Las páginas oficiales indican 36–42 m² para Deluxe y familiares, 65–90 m² para Royal Suite. La ficha también describe familiares más pequeñas; confirmar edades, camas, distribución y capacidad."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscinas y parque acuático",
+                "detail": "Playa privada de arena, piscinas de agua dulce, algunas climatizadas en temporada, siete toboganes según la ficha y zona acuática infantil. Parque incluido en todo incluido; consultar horarios y límites de altura."
+              },
+              {
+                "name": "Niños y ocio",
+                "detail": "El hotel indica club infantil de 4–12 años, zona de juegos, gimnasio y deportes. Menores bajo supervisión de un adulto; spa (a partir de 16 según la guía), buceo y algunas actividades de pago."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Todo incluido y restaurantes",
+                "detail": "Bufé Elements y restaurantes oriental, italiano y asiático. Bebidas locales alcohólicas seleccionadas desde 18 años y sin alcohol; reservas, estancia mínima, bebidas prémium y suplementos dependen de la tarifa."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y normas",
+                "detail": "Ficha: 392 habitaciones; guía oficial: unos 45 km al aeropuerto de Hurghada. Entrada desde las 14:00, salida al mediodía según páginas de habitaciones; la tarjeta puede desactivarse a las 11:00 según la guía. Confirmar salida, accesibilidad y coste del traslado. No admite mascotas."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Standard a Superior",
+                "detail": "Dvoulůžkové pokoje 30–35 m², Superior 35–40 m²; výhled na zahradu, bazén či moře podle kategorie. Ověřte lůžka a obsazenost."
+              },
+              {
+                "name": "Deluxe, rodinné a Royal Suite",
+                "detail": "Oficiální stránky uvádějí 36–42 m² pro Deluxe a rodinné pokoje, 65–90 m² pro Royal Suite. Informační list popisuje i menší rodinné pokoje; ověřte věk dětí, lůžka, uspořádání a kapacitu."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazény a aquapark",
+                "detail": "Soukromá písečná pláž, sladkovodní bazény, některé sezónně vyhřívané, sedm skluzavek dle listu a dětská vodní zóna. Aquapark je součástí all inclusive; ověřte hodiny a výškové limity."
+              },
+              {
+                "name": "Děti a volný čas",
+                "detail": "Hotel uvádí klub pro děti 4–12 let, hřiště, posilovnu a sport. Děti pod dohledem dospělého; spa (od 16 dle průvodce), potápění a některé aktivity za poplatek."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All inclusive a stravování",
+                "detail": "Bufet Elements, orientální, italská a asijská restaurace. Vybrané místní alkoholické nápoje od 18 let a nealkoholické nápoje; rezervace, minimální délka pobytu, prémiové nápoje a příplatky závisí na tarifu."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a pravidla",
+                "detail": "List uvádí 392 pokojů, oficiální průvodce cca 45 km od letiště Hurghada. Příjezd od 14:00, odjezd dle stránek pokojů do 12:00; karta však může přestat platit v 11:00. Ověřte odjezd, bezbariérovost a cenu transferu. Bez domácích zvířat."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Standart ve Superior",
+                "detail": "Çift kişilik veya ikiz yataklı odalar 30–35 m², Superior 35–40 m²; bahçe, havuz veya deniz manzarası kategoriye göre değişir. Yatakları ve kapasiteyi doğrulayın."
+              },
+              {
+                "name": "Deluxe, aile ve Royal Suite",
+                "detail": "Resmi oda sayfalarında Deluxe ve aile odaları 36–42 m², Royal Suite 65–90 m². Bilgi formunda daha küçük aile odaları da belirtilir; çocukların yaşı, yataklar, düzen ve kapasiteyi doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuzlar ve su parkı",
+                "detail": "Özel kum plajı, bazıları mevsimsel ısıtılan tatlı su havuzları, bilgi formuna göre yedi kaydırak ve çocuk su oyun alanı. Su parkı her şey dahil konaklamaya dahildir; saatleri ve boy sınırlarını doğrulayın."
+              },
+              {
+                "name": "Çocuklar ve aktiviteler",
+                "detail": "Otel 4–12 yaş çocuk kulübü, oyun alanı, spor salonu ve spor etkinlikleri belirtir. Çocuklar yetişkin gözetiminde olmalı; spa (rehbere göre 16+), dalış ve bazı aktiviteler ücretlidir."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Her şey dahil ve restoranlar",
+                "detail": "Elements büfe, Doğu, İtalyan ve Asya restoranları. 18+ yetişkinler için seçili yerel alkollü ve alkolsüz içecekler; rezervasyon, minimum konaklama, premium içecekler ve ek ücretler pakete bağlıdır."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve kurallar",
+                "detail": "Bilgi formunda 392 oda, resmi rehberde Hurgada Havalimanı'na yaklaşık 45 km belirtilir. Giriş 14:00, oda sayfalarında çıkış 12:00; rehbere göre anahtar kartı 11:00'de kapanabilir. Çıkış, erişilebilirlik ve transfer ücretlerini doğrulayın. Evcil hayvan kabul edilmez."
               }
             ]
           }
         }
       },
       "details": {
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-01",
         "sources": [
-          "https://www.booking.com/hotel/eg/amarina-group-abusoma-resort-and-aquapark.html"
-        ]
+          "https://www.booking.com/hotel/eg/amarina-group-abusoma-resort-and-aquapark.html",
+          "https://www.amarinagroup.com/amarina-hotels-resorts/amarina-abu-soma-resort",
+          "https://wa-uploads.profitroom.com/amarinahotels/1739795064492_Information%20and%20All-Inclusive%20Program%20-%20Amarina%20Abu%20Soma%20Hotel.pdf",
+          "https://www.amarinagroup.com/en/guides/airports-transfers",
+          "https://www.amarinagroup.com/rooms/amarina-abu-soma-resort/double-twin-pool-view-room",
+          "https://amarinagroup.com/en/experiences/aqua-parks",
+          "https://www.tui.com/hotels/amarina-abu-soma-resort-and-aqua-park-85/hotelinformation/"
+        ],
+        "official": "https://www.amarinagroup.com/amarina-hotels-resorts/amarina-abu-soma-resort",
+        "beach": "private",
+        "heated": "seasonal",
+        "meals": "all-inclusive",
+        "policy": "family"
       }
     },
     {
