@@ -4,6 +4,40 @@
   if (window.__ATLANTIS_LANGUAGE_V1__) return;
   window.__ATLANTIS_LANGUAGE_V1__ = true;
   const supported = new Set(["en","de","ru","fr","pl","it","es","ar","cs","tr"]);
+  // Customer-facing home links are directory URLs. Keep legacy files, canonical
+  // metadata, sitemaps and all detail/booking routes untouched during migration.
+  function cleanHomePath(path) {
+    return /^\/(?:index\.html|(?:de|ru|fr|pl|it|es|ar|cs|tr)\/index\.html)$/.test(path)
+      ? path.replace(/index\.html$/,"") : path;
+  }
+  function tidyHomeURL() {
+    const clean=cleanHomePath(location.pathname);
+    if(clean!==location.pathname) try { history.replaceState(history.state,"",clean+location.search+location.hash); } catch (_) {}
+  }
+  function tidyAnchor(anchor) {
+    if(!anchor||!anchor.hasAttribute("href"))return;
+    let target;try {target=new URL(anchor.getAttribute("href"),location.href);} catch (_) {return;}
+    if(target.origin!==location.origin||!/^https?:$/.test(target.protocol))return;
+    const clean=cleanHomePath(target.pathname);
+    if(clean!==target.pathname)anchor.setAttribute("href",clean+target.search+target.hash);
+  }
+  function tidyHomeLinks(node) {
+    if(!node||node.nodeType!==1)return;
+    if(node.matches("a[href]"))tidyAnchor(node);
+    node.querySelectorAll("a[href]").forEach(tidyAnchor);
+  }
+  // Relative resource paths have the same base directory with or without index.html.
+  tidyHomeURL();
+  function watchHomeLinks(){
+    tidyHomeLinks(document.documentElement);
+    if(typeof MutationObserver==="undefined")return;
+    const observer=new MutationObserver(changes=>{for(const change of changes){
+      if(change.type==="attributes"){if(change.target.matches("a[href]"))tidyAnchor(change.target);}
+      else for(const node of change.addedNodes)tidyHomeLinks(node);
+    }});
+    observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["href"]});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watchHomeLinks,{once:true});else watchHomeLinks();
   const preferenceKey = "atlantis_language_choice_v1";
   const attemptKey = "atlantis_language_redirect_v1";
   const normalise = value => String(value || "").toLowerCase().split(/[-_]/)[0];
@@ -73,6 +107,7 @@
     // Treat home-page URLs with and without index.html as equivalent.
     const pagePath = path => path.replace(/\/index\.html$/, "/");
     if (internal && pagePath(internal.pathname) === pagePath(destination.pathname)) return;
+    destination.pathname = cleanHomePath(destination.pathname);
     destination.search = location.search;
     destination.hash = location.hash;
     // Guard against a bad alternate or an unexpected server redirect loop.
