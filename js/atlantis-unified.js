@@ -57,12 +57,17 @@ const ATL_SHELL_ROUTES={"all-tours.html":{"en":"all-tours.html","de":"de/all-tou
    const markets={en:"Hurghada Markets",ar:"أسواق الغردقة",de:"Märkte in Hurghada",fr:"Marchés de Hurghada",it:"Mercati di Hurghada",es:"Mercados de Hurghada",pl:"Targi Hurghady",cs:"Trhy v Hurghadě",ru:"Рынки Хургады",tr:"Hurgada Pazarları"};
    const weather={en:"Hurghada Live",ar:"الغردقة مباشر",de:"Hurghada Live",fr:"Hurghada en direct",it:"Hurghada in diretta",es:"Hurghada en direct",pl:"Hurghada na żywo",cs:"Hurghada živě",ru:"Хургада онлайн",tr:"Hurgada Canlı"};
    const pocket={en:"Pocket Guide",ar:"دليل الجيب",de:"Taschenführer",fr:"Guide de poche",it:"Guida tascabile",es:"Guía de bolsillo",pl:"Przewodnik kieszonkowy",cs:"Kapesní průvodce",ru:"Карманный гид",tr:"Cep Rehberi"};
-   const main=[['siteHome','index.html'],['siteTours','all-tours.html'],['siteTransfer','tours/airport-and-private-transfers.html'],['siteHotels','hotels/index.html'],['sitePriceList','price-list.html'],['siteOffers','offers.html'],['siteStories','stories.html'],['siteGuide','hurghada.html'],['siteMarkets','hurghada-market.html',markets[lang]],['sitePrices','hurghada-price-guide.html'],['siteTools','index.html#digital-tools'],['siteCompanion','atlantis-companion.html'],['siteContact','contact.html'],['siteBook','booking.html']];
+   const cruiseNames={en:"Nile cruises",ar:"كروز النيل",de:"Nilkreuzfahrten",fr:"Croisières sur le Nil",it:"Crociere sul Nilo",es:"Cruceros por el Nilo",pl:"Rejsy po Nilu",cs:"Plavby po Nilu",ru:"Круизы по Нилу",tr:"Nil turları"};
+   const expectedBooking=prefix+suffix+"booking.html";
+   const detailBooking=isTour?[...document.querySelectorAll('a[href*="booking.html?tour="]')].map(a=>{try{return new URL(a.href)}catch(_){return null}}).find(u=>u&&u.origin===location.origin&&u.pathname===expectedBooking&&u.searchParams.get("tour")):null;
+   const hotelDetail=new RegExp("^"+prefix+suffix+"hotels/(?!index\\.html$|area-)[a-z0-9-]+\\.html$").test(location.pathname);
+   const bookHref=hotelDetail?"#ht-hotel-quote":detailBooking?detailBooking.pathname+detailBooking.search:expectedBooking;
+   const main=[['siteHome','index.html'],['siteTours','all-tours.html'],['siteTransfer','tours/airport-and-private-transfers.html'],['siteHotels','hotels/index.html'],['siteCruises','tours/nile-cruises-'+lang+'.html',cruiseNames[lang]],['sitePriceList','price-list.html'],['siteOffers','offers.html'],['siteStories','stories.html'],['siteGuide','hurghada.html'],['siteMarkets','hurghada-market.html',markets[lang]],['sitePrices','hurghada-price-guide.html'],['siteTools','index.html#digital-tools'],['siteCompanion','atlantis-companion.html'],['siteContact','contact.html'],['siteBook','booking.html']];
    const shortcuts=[['live','features/hurghada-live.html',weather[lang]],['pocket','features/pocket-guide.html',pocket[lang]]];
    const path=location.pathname.replace(/\/$/,"/index.html");
-   const currentKey=path.startsWith(prefix+suffix+'hotels/')?'siteHotels':path.startsWith(prefix+suffix+'tours/')&&path!==prefix+suffix+'tours/airport-and-private-transfers.html'?'siteTours':null;
+   const currentKey=/^\/tours\/nile-[a-z0-9-]+-[a-z]{2}\.html$/.test(path)?'siteCruises':path.startsWith(prefix+suffix+'hotels/')?'siteHotels':path.startsWith(prefix+suffix+'tours/')&&path!==prefix+suffix+'tours/airport-and-private-transfers.html'?'siteTours':null;
    const link=([key,route,label])=>{
-    const a=document.createElement('a');a.dataset.atlKey=key;a.href=prefix+suffix+route;a.textContent=label||labels[key];
+    const a=document.createElement('a');a.dataset.atlKey=key;a.href=key==="siteCruises"?prefix+route:key==="siteBook"&&(hotelDetail||detailBooking)?bookHref:prefix+suffix+route;a.textContent=label||labels[key];
     if(key==='siteBook')a.className='atl-book';
     if((key===currentKey)||(!currentKey&&(a.pathname===path&&((!a.hash&&(key!=='siteHome'||location.hash!=='#digital-tools'))||(a.hash&&a.hash===location.hash)))))a.setAttribute('aria-current','page');
     return a;
@@ -76,7 +81,10 @@ const ATL_SHELL_ROUTES={"all-tours.html":{"en":"all-tours.html","de":"de/all-tou
     function action(text,url,cls){const a=document.createElement("a");a.textContent=text;a.href=url;if(cls)a.className=cls;row.appendChild(a);return a;}
     const suffix=lang==="en"?"":lang+"/";
     action(labels.siteTours,prefix+suffix+"all-tours.html","");
-    action(labels.siteBook,prefix+suffix+"booking.html","atl-mobile-book");
+    const normalBook=prefix+suffix+"booking.html";
+    const direct=isTour?[...document.querySelectorAll('a[href*="booking.html?tour="]')].map(a=>{try{return new URL(a.href)}catch(_){return null}}).find(u=>u&&u.origin===location.origin&&u.pathname===normalBook&&u.searchParams.get("tour")):null;
+    const hotelPage=new RegExp("^"+prefix+suffix+"hotels/(?!index\\.html$|area-)[a-z0-9-]+\\.html$").test(location.pathname);
+    action(labels.siteBook,hotelPage?"#ht-hotel-quote":direct?direct.pathname+direct.search:normalBook,"atl-mobile-book");
     action("WhatsApp","https://wa.me/201557745501","atl-mobile-wa").setAttribute("aria-label",waLabels[lang]||"Chat on WhatsApp");
     const toggle=document.createElement("button");toggle.type="button";toggle.className="atl-menu-toggle";toggle.textContent="☰ "+(menuLabels[lang]||"Menu");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-controls",menu.id+" "+quick.id);row.appendChild(toggle);
     const setOpen=open=>{shell.classList.toggle("atl-nav-open",open);toggle.setAttribute("aria-expanded",String(open));toggle.textContent=(open?"× ":"☰ ")+(menuLabels[lang]||"Menu");};

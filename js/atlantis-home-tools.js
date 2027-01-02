@@ -289,8 +289,12 @@ html.atl-home-page .atl-shell.atl-compact-ready .atl-compact-actions > a:not(.at
       }
       panel.append(list);
       const actions=el("div","as-panel-actions");
-      if(d.inquiry)actions.append(linkButton(t[8],d.inquiry));
-      const shipsLabel={en:"View all Nile cruises",ar:"عرض كل مراكب النايل كروز",de:"Alle Nilkreuzfahrten",fr:"Toutes les croisières",es:"Todos los cruceros",it:"Tutte le crociere",ru:"Все круизы",pl:"Wszystkie rejsy",cs:"Všechny plavby",tr:"Tüm Nil turları"};actions.append(linkButton(idx===2?shipsLabel[key]:t[10][idx],idx===2?"/tours/nile-cruises-"+key+".html":d.more,!!d.inquiry));
+      function requestHere(value,fallback){const a=linkButton(t[8],fallback);a.addEventListener("click",event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;const form=document.querySelector("#atl-quick-book form[data-atl-inline]");if(!form)return;event.preventDefault();form.dispatchEvent(new CustomEvent("atl:quick-choice",{detail:value}));});return a;}
+      if(idx===2)actions.append(requestHere("Nile cruise enquiry",d.inquiry));
+      else if(idx===0)actions.append(requestHere("Hotel enquiry","booking.html?tour=Hotel+enquiry"));
+      else if(d.inquiry)actions.append(linkButton(t[8],d.inquiry));
+      const shipsLabel={en:"View all Nile cruises",ar:"عرض كل مراكب النايل كروز",de:"Alle Nilkreuzfahrten",fr:"Toutes les croisières",es:"Todos los cruceros",it:"Tutte le crociere",ru:"Все круизы",pl:"Wszystkie rejsy",cs:"Všechny plavby",tr:"Tüm Nil turları"};if(idx===5){const plan=requestHere("Tailor-made itinerary enquiry",d.more);plan.textContent=t[10][idx];actions.append(plan);}
+      else actions.append(linkButton(idx===2?shipsLabel[key]:t[10][idx],idx===2?"/tours/nile-cruises-"+key+".html":d.more,idx===0||!!d.inquiry));
       if(d.extra)actions.append(linkButton(t[10][10],d.extra,true));
       panel.append(actions);panel.hidden=false;
       // Do not jump the visitor if the preview is already visible. When needed,
@@ -1000,6 +1004,17 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       }catch(e){if(turn!==sequence)return;price.textContent=t[2];desc.textContent=t[18];}
     }
     tour.addEventListener("change",refresh);tour.addEventListener("focus",()=>catalog().catch(()=>{}),{once:true});
+    // Same-page service enquiries re-use the single existing form, never a second generic form.
+    function showQuick(){root.scrollIntoView({block:"start",behavior:"auto"});tour.focus({preventScroll:true});}
+    form.addEventListener("atl:quick-choice",event=>{const value=event.detail;if(!searchable.some(o=>o.value===value))return;search.f.value="";tour.replaceChildren(placeholder.cloneNode(true),...searchable.map(o=>o.cloneNode(true)));tour.value=value;status.textContent="";refresh();showQuick();});
+    document.addEventListener("click",event=>{
+      if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      const a=event.target.closest("a[href]");if(!a||a.target==="_blank")return;
+      let url;try{url=new URL(a.href,location.href)}catch(_){return}
+      const expected="/"+(lang==="en"?"":lang+"/")+"booking.html";
+      if(url.origin!==location.origin||url.pathname!==expected||url.search||url.hash)return;
+      event.preventDefault();showQuick();
+    });
     function message(){const label=tour.selectedOptions[0]?.textContent.trim()||tour.value, title=selected?.title||label,rate=window.ATLANTIS_PRICE?.summary(selected,"en")||"On request";return ["Hello Atlantis Tours and Experiences! I would like to make a travel enquiry.","Experience: "+title,"Preferred date: "+(date.value||"Flexible"),"Guests: "+people.value,"Estimated starting rate: "+rate,...(!service.wrap.hidden?["Service: "+service.f.value]:[]),"Name: "+name.f.value.trim(),method.f.value+": "+contact.f.value.trim(),"Preferred language: "+lang,"Hotel / ship / accommodation: "+(hotel.f.value.trim()||"Not provided"),"Special requests: "+(notes.f.value.trim()||"None"),"Please confirm availability and final price. Thank you!"].join("\n");}
     // Use the exact existing official enquiry destinations; no booking or database write.
     const destination=(method,text)=>method==="Email"?"mailto:info@atlantistoursegypt.com?subject="+encodeURIComponent("Travel enquiry | Atlantis Tours & Experiences")+"&body="+encodeURIComponent(text):"https://wa.me/201557745501?text="+encodeURIComponent(text);
