@@ -360,6 +360,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    the breadcrumb, gallery, quote form and all existing enquiry handlers. */
 ;(()=>{
  "use strict";
+ function bridge(){
  const root=document.documentElement;
  if(!/^\/tours\/nile-[a-z0-9-]+-(?:en|ar|de|fr|es|it|pl|cs|ru|tr)\.html$/.test(location.pathname))return;
  const old=document.querySelector("body>header"),brand=old?.querySelector(".brand"),legacy=old?.querySelector(".langs");
@@ -378,7 +379,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
  for(const a of links){const code=a.hreflang;a.textContent=words[code]||a.textContent;a.dataset.atlLang=code;const li=document.createElement("li");li.append(a);list.append(li);}
  details.append(summary,list);row.append(details);shell.append(quick,row,menu);
  old.before(shell);legacy.remove();old.classList.add("atl-nile-trail");
- if(!document.querySelector('script[src$="/js/atlantis-unified.js"]')){
-  const s=document.createElement("script");s.src="/js/atlantis-unified.js";s.async=false;document.head.append(s);
+ if(!document.querySelector('script[src*="/js/atlantis-unified.js"]')){
+  const s=document.createElement("script");s.src="/js/atlantis-unified.js?v=20270102-appearance-v2";s.async=false;document.head.append(s);
  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bridge,{once:true});else bridge();
+ window.addEventListener('pageshow',bridge);
 })();
