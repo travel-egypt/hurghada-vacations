@@ -33,31 +33,50 @@ html.atl-home-page #atl-quick-book p {margin:8px 0 0;color:#d0dfe2;font-size:12p
 }
 html[dir=rtl] #atl-quick-book button span {display:inline-block;transform:scaleX(-1);}
 
-/* Low-amplitude atmospheric motion lives behind the entire scrolling homepage.
-   Keep existing artwork and opaque cards; tint section surfaces rather than text. */
-html.atl-home-page body {isolation:isolate;}
+/* Flowing Red Sea light and Egyptian sand, behind every homepage section.
+   Two oversized, compositor-friendly layers move across a fixed viewport; no media, JS or layout work. */
+html.atl-home-page body {isolation:isolate;background:transparent!important;}
 html.atl-home-page .atl-home-ambient {
   position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
-  background:#061c29;
+  background:#082633;
+  --atl-flow-field:
+    radial-gradient(ellipse at 15% 20%,#1c5865 0%,transparent 52%),
+    radial-gradient(ellipse at 83% 75%,#225650 0%,transparent 53%),
+    linear-gradient(128deg,#102e40 14%,#1a5462 38%,#153d50 62%,#264e4d 80%,#0a2837);
+  --atl-flow-light:
+    radial-gradient(ellipse 92% 47% at 25% 78%,transparent 43%,#70c9bd29 49%,#32a7b31f 55%,transparent 65%),
+    radial-gradient(ellipse 83% 45% at 78% 23%,transparent 45%,#dbb76e22 50%,#d9b86312 56%,transparent 63%);
+}
+html.atl-home-page .atl-home-ambient::before,
+html.atl-home-page .atl-home-ambient::after {
+  content:"";position:absolute;pointer-events:none;
 }
 html.atl-home-page .atl-home-ambient::before {
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 19% 23%,#276e7866 0%,transparent 58%),
-             radial-gradient(ellipse at 78% 76%,#1f605a65 0%,transparent 61%),
-             radial-gradient(ellipse at 80% 15%,#9b794029 0%,transparent 43%);
-  animation:atl-ambient-drift 24s ease-in-out infinite alternate;
+  inset:-42%;background:var(--atl-flow-field);
+  animation:atl-ambient-drift 13s ease-in-out infinite alternate;
+}
+html.atl-home-page .atl-home-ambient::after {
+  inset:-55%;background:var(--atl-flow-light);
+  animation:atl-ambient-light 17s ease-in-out infinite alternate;
 }
 @keyframes atl-ambient-drift {
-  from {transform:scale(1.16) translate(-3%,-3%);opacity:.72}
-  to {transform:scale(1.2) translate(4%,3%);opacity:1}
+  from {transform:translate3d(-15%,-11%,0) rotate(-6deg)}
+  to {transform:translate3d(15%,11%,0) rotate(6deg)}
 }
-html.atl-home-page #atl-quick-book {background:#082633b8;}
-html.atl-home-page .section-alt {background:#0c2330a6!important;}
-html.atl-home-page .benefits {background:#062534bf!important;}
-html.atl-home-page .atl-discovery-links {background:#082a3ab8!important;}
-html.atl-home-page .atl-hear-egypt {background:#0e2030d4!important;}
-html.atl-home-page .cta {background:linear-gradient(120deg,#0c2734bb,#153d46bd)!important;}
-html.atl-home-page footer {background:#061720bb!important;}
+@keyframes atl-ambient-light {
+  from {transform:translate3d(14%,-8%,0) rotate(8deg)}
+  to {transform:translate3d(-13%,11%,0) rotate(-8deg)}
+}
+/* Tint the page-level sheets, not the cards, fields, buttons or their foreground text.
+   The selected-trip form stays legible but no longer hides the same flowing background. */
+html.atl-home-page #atl-quick-book {background:rgba(5,27,39,.22);}
+html.atl-home-page #atl-quick-book .atl-qb-inline-panel {background:rgba(5,27,39,.28)!important;}
+html.atl-home-page :is(.section,.section-alt,.atl-plan-feature,.benefits,.atl-discovery-links,.atl-hear-egypt,#atl-home-services,#atl-home-extra) {
+  background:rgba(5,27,39,.24)!important;
+}
+html.atl-home-page .cta {background:rgba(5,27,39,.28)!important;}
+html.atl-home-page :is(footer,.atl-footer-shell) {background:rgba(5,27,39,.48)!important;}
+html.atl-home-page > body > .atl-shell {background:rgba(5,27,39,.82);}
 html.atl-home-page .atl-brand-backdrop {animation:atl-brand-ambient 24s ease-in-out infinite alternate;}
 @keyframes atl-brand-ambient {from{transform:scale(1.02)}to{transform:scale(1.1) translate(1%,-1%)}}
 #atl-quick-book .atl-qb-foot {display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;}
@@ -67,20 +86,36 @@ html.atl-home-page #atl-motion-toggle {
 }
 html.atl-home-page #atl-motion-toggle[aria-pressed=true] {background:#274855;}
 html.atl-home-page.atl-motion-paused .atl-home-ambient::before,
+html.atl-home-page.atl-motion-paused .atl-home-ambient::after,
 html.atl-home-page.atl-motion-paused .atl-brand-backdrop{animation-play-state:paused;}
+
+/* Daylight keeps the same travel atmosphere in brighter Mediterranean / Red Sea colours. */
+html[data-atl-home-appearance="day"].atl-home-page body {background:transparent!important;}
+html[data-atl-home-appearance="day"].atl-home-page .atl-home-ambient {
+  background:#f5f3ea;
+  --atl-flow-field:
+    radial-gradient(ellipse at 17% 18%,#83c7c0 0%,transparent 53%),
+    radial-gradient(ellipse at 80% 76%,#e3c780 0%,transparent 52%),
+    linear-gradient(125deg,#f7f0d7 9%,#91cdc8 38%,#edecd9 59%,#e7d29c 78%,#b3ddd8);
+  --atl-flow-light:
+    radial-gradient(ellipse 92% 47% at 25% 78%,transparent 43%,#4c9e9f44 49%,#7dd9cb25 55%,transparent 65%),
+    radial-gradient(ellipse 83% 45% at 78% 23%,transparent 45%,#fffaf6ad 50%,#f9ebcb40 56%,transparent 63%);
+}
+html[data-atl-home-appearance="day"].atl-home-page :is(#atl-home-services,#atl-home-extra,.section,.section-alt,.atl-plan-feature,.benefits,.atl-discovery-links,.atl-hear-egypt) {background:rgba(253,249,239,.22)!important;}
+html[data-atl-home-appearance="day"].atl-home-page .cta {background:rgba(245,250,245,.28)!important;}
+html[data-atl-home-appearance="day"].atl-home-page :is(footer,.atl-footer-shell) {background:rgba(253,249,239,.48)!important;}
+html[data-atl-home-appearance="day"].atl-home-page > body > .atl-shell {background:rgba(253,249,239,.82);}
+html[data-atl-home-appearance="day"].atl-home-page #atl-quick-book {background:rgba(253,249,239,.40);color:#123846;border-color:#719c9b;}
+html[data-atl-home-appearance="day"].atl-home-page #atl-quick-book .atl-qb-inline-panel {background:rgba(253,249,239,.30)!important;color:#123846;border-color:#719c9b;}
+html[data-atl-home-appearance="day"].atl-home-page #atl-quick-book :is(h2,label,p,.atl-qb-inline-desc,.atl-qb-inline-note) {color:#163d49;}
+html[data-atl-home-appearance="day"].atl-home-page #atl-quick-book :is(.atl-qb-inline-price,.atl-qb-extras summary) {color:#624717;}
+html[data-atl-home-appearance="day"].atl-home-page #atl-quick-book :is(#atl-motion-toggle,.atl-qb-copy) {color:#123846;border-color:#527d80;}
+html[data-atl-home-appearance="day"].atl-home-page #atl-motion-toggle[aria-pressed=true] {background:#f0e6ce;}
+html[data-atl-home-appearance="day"].atl-home-page #atl-quick-book :is(select,input,button):focus-visible {outline-color:#125c70;}
+
 @media(prefers-reduced-motion:reduce){
- html.atl-home-page .atl-home-ambient::before,html.atl-home-page .atl-brand-backdrop{animation:none!important;transform:none!important;}
+ html.atl-home-page .atl-home-ambient::before,
+ html.atl-home-page .atl-home-ambient::after,
+ html.atl-home-page .atl-brand-backdrop{animation:none!important;transform:none!important;}
  html.atl-home-page #atl-motion-toggle{display:none!important;}
 }
-
-/* Keep the fixed atmosphere visible in the shared light/day theme as well. */
-html[data-atl-home-appearance="day"].atl-home-page body {background:transparent!important;}
-html[data-atl-home-appearance="day"].atl-home-page .atl-home-ambient {background:#f5f3ea;}
-html[data-atl-home-appearance="day"].atl-home-page .atl-home-ambient::before {
-  background:radial-gradient(ellipse at 18% 22%,#74bdbf66 0%,transparent 58%),
-             radial-gradient(ellipse at 79% 76%,#dcc58777 0%,transparent 61%),
-             radial-gradient(ellipse at 78% 15%,#9edbd033 0%,transparent 43%);
-}
-html[data-atl-home-appearance="day"].atl-home-page :is(#atl-home-services,#atl-home-extra,.section-alt,.benefits,.atl-discovery-links,.atl-hear-egypt) {background:rgba(253,249,239,.70)!important;}
-html[data-atl-home-appearance="day"].atl-home-page .cta {background:rgba(218,238,233,.76)!important;}
-html[data-atl-home-appearance="day"].atl-home-page footer:not(.atl-footer-shell) {background:rgba(253,249,239,.74)!important;}
