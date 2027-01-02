@@ -36142,19 +36142,31 @@
         "waterpark",
         "allinclusive",
         "family",
-        "pool"
+        "pool",
+        "waterparkaccess",
+        "kidsclub",
+        "suites",
+        "spa",
+        "accessible",
+        "sport",
+        "diving",
+        "watersport"
       ],
       "rooms": 621,
       "airport": 11,
       "source": "https://knowledge-hub.pickalbatros.com/hotel/pickalbatros-palace-resort/",
       "details": {
         "official": "https://knowledge-hub.pickalbatros.com/hotel/pickalbatros-palace-resort/",
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-02",
         "beach": "sandy-private",
         "meals": "all-inclusive",
         "policy": "family",
         "heated": "winter",
         "sources": [
+          "https://knowledge-hub.pickalbatros.com/hotel/pickalbatros-palace-resort",
+          "https://www.pickalbatros.com/palace-resort-hurghada/rooms-suites",
+          "https://www.pickalbatros.com/palace-resort-hurghada/restaurants-bars",
+          "https://www.pickalbatros.com/palace-resort-hurghada/hotel-policy",
           "https://www.booking.com/hotel/eg/albatros-palace.html"
         ]
       },
@@ -36173,58 +36185,340 @@
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe doubles",
-            "detail": "Standard, pool-view and sea-view listings are distinct."
+            "name": "Standard and family rooms",
+            "detail": "The current hotel catalogue gives Standard rooms as 36 m² (2 adults + 2 children or 3 adults + 1 child), with various views. Connecting two-bedroom Family rooms are 58 m² for up to 3 adults + 2 children."
           },
           {
-            "name": "Deluxe triple",
-            "detail": "Queen plus single, or king plus sofa bed."
-          },
-          {
-            "name": "Suite with sea and pool view",
-            "detail": "A king bed and sofa beds are shown."
+            "name": "Junior suites and access",
+            "detail": "The 70 m² sea-view Junior Suite has a separate living area; the catalogue lists four accessible Standard rooms, subject to availability. Confirm bed layout, child ages and room-category names for your rate."
           }
         ],
-        "facilities": [],
+        "facilities": [
+          {
+            "name": "Beach and water park",
+            "detail": "Private sandy beach and reef access via a jetty. The Palace has three outdoor pools and a children's pool with five slides; one adult pool and the children's pool are heated in winter. Its current 2026–27 guide lists access to 29 further slides (20 for adults, 9 for children) at neighboring Beach Albatros. Confirm operating hours and slide restrictions."
+          },
+          {
+            "name": "Family and leisure",
+            "detail": "Kids' club for ages 4–12, playground and daily entertainment. Gym available; adults-only spa and diving/water sports cost extra. Neighboring Beach Albatros permits selected sports; padel and billiards are extra."
+          }
+        ],
         "dining": [
           {
-            "name": "On-site dining",
-            "detail": "Eight restaurants are listed; names include Culina, Sky, Mediterranean, East & West and Tagine."
+            "name": "All-inclusive and extras",
+            "detail": "The current hotel guide lists four buffet and two à la carte restaurants, including Tagine and Roof Top, plus food court and bars. The hard all-inclusive programme includes local alcoholic drinks in designated hours (10:00–00:00); outside this window hard drinks cost extra and imported beverages are not listed as available. Confirm soft/hard plan, specialty dining and any supplements; do not assume the resident offer includes alcohol."
           }
         ],
         "tips": [
           {
-            "name": "Times",
-            "detail": "Check-in from 14:00; checkout by noon."
+            "name": "Stay requirements",
+            "detail": "Safaga Road, 11 km from HRG per the hotel. Standard arrival 14:00, departure 12:00; age 12+ counts as adult, child birth certificates required; no pets. The hotel's separate Egyptian/resident-only room rate requires valid Egyptian ID, passport or Egyptian residency. Other guests must use eligible rates; confirm nationality, residency and meal plan at enquiry."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف ديلوكس مزدوجة",
-                "detail": "فئات منفصلة للغرفة العادية وغرف إطلالة المسبح أو البحر."
+                "name": "الغرف العادية والعائلية",
+                "detail": "يعرض كتالوج الفندق غرفاً عادية 36 م² (بالغان وطفلان أو 3 بالغين وطفل)، بإطلالات مختلفة. الغرفة العائلية من غرفتي نوم متصلتين 58 م² حتى 3 بالغين وطفلين."
               },
               {
-                "name": "غرفة ديلوكس ثلاثية",
-                "detail": "سرير كوين مع سرير منفرد، أو سرير كينغ مع أريكة سرير."
-              },
-              {
-                "name": "جناح بإطلالة البحر والمسبح",
-                "detail": "سرير كينغ وأرائك تتحول لأسرّة."
+                "name": "الأجنحة وإمكانية الوصول",
+                "detail": "جناح جونيور بإطلالة البحر 70 م² وصالة منفصلة. يذكر الكتالوج أربع غرف عادية مهيأة لذوي الإعاقة حسب التوافر. تأكد من توزيع الأسرة وأعمار الأطفال واسم الفئة في عرضك."
               }
             ],
-            "facilities": [],
+            "facilities": [
+              {
+                "name": "الشاطئ والأكوابارك",
+                "detail": "شاطئ رملي خاص ورصيف للوصول إلى الشعاب. في البالاس ثلاثة مسابح خارجية ومسبح أطفال بخمس زحاليق؛ مسبح بالغين واحد ومسبح الأطفال مدفآن شتاءً. دليل 2026–27 يتيح 29 زحليقة أخرى (20 للكبار و9 للأطفال) في بيتش ألباتروس المجاور. تحقق من المواعيد وقيود الاستخدام."
+              },
+              {
+                "name": "العائلة والترفيه",
+                "detail": "نادي أطفال 4–12 سنة وملعب وترفيه يومي. توجد صالة لياقة؛ السبا للكبار فقط، والغوص والرياضات المائية برسوم إضافية. تتوفر رياضات مختارة بالفندق المجاور، والبِادل والبلياردو برسوم."
+              }
+            ],
             "dining": [
               {
-                "name": "المطاعم",
-                "detail": "ثمانية مطاعم مدرجة، منها كولينا وسكاي والمتوسطي وإيست آند ويست وطاجين."
+                "name": "الإقامة الشاملة والإضافات",
+                "detail": "يسجل دليل الفندق الحالي أربعة مطاعم بوفيه ومطعمين حسب القائمة، منها Tagine وRoof Top، مع ساحة طعام وبارات. يشمل النظام الشامل الكحولي المشروبات المحلية الكحولية خلال 10:00–00:00؛ خارجها برسوم ولا تُذكر المشروبات المستوردة كمتاحة. تأكد من نظام سوفت/هارد والمطاعم والإضافات، ولا تفترض أن عرض المقيمين يشمل الكحول."
               }
             ],
             "tips": [
               {
-                "name": "المواعيد",
-                "detail": "الوصول من ١٤:٠٠ والمغادرة حتى الظهر."
+                "name": "شروط الإقامة",
+                "detail": "طريق سفاجا، 11 كم من مطار الغردقة حسب الفندق. الدخول 14:00 والخروج 12:00؛ سن 12 فأكثر يُحسب بالغاً وتلزم شهادات ميلاد الأطفال؛ لا حيوانات أليفة. العرض الخاص للمصريين والمقيمين يحتاج هوية أو جوازاً مصرياً أو إقامة مصرية سارية. غير المؤهلين لهم الأسعار المناسبة؛ أكد الجنسية والإقامة ونظام الوجبات عند الطلب."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Standard- und Familienzimmer",
+                "detail": "Der aktuelle Hotelkatalog nennt Standardzimmer mit 36 m² (2 Erwachsene + 2 Kinder oder 3 Erwachsene + 1 Kind), mit unterschiedlichen Ausblicken. Familienzimmer mit zwei verbundenen Schlafräumen haben 58 m² für bis zu 3 Erwachsene + 2 Kinder."
+              },
+              {
+                "name": "Junior-Suiten und Barrierefreiheit",
+                "detail": "Die Junior-Suite mit Meerblick (70 m²) bietet einen separaten Wohnbereich; vier barrierearme Standardzimmer werden vorbehaltlich Verfügbarkeit gelistet. Betten, Kinderalter und Kategorienamen für den gewählten Tarif bestätigen lassen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Aquapark",
+                "detail": "Privater Sandstrand und Steg zum Riff. Drei Außenpools und ein Kinderpool mit fünf Rutschen; ein Erwachsenenpool und der Kinderpool sind im Winter beheizt. Die aktuelle Hotelinfo 2026–27 nennt weitere 29 Rutschen (20 für Erwachsene, 9 für Kinder) im Nachbarhotel Beach Albatros. Öffnungszeiten und Rutschenregeln prüfen."
+              },
+              {
+                "name": "Familie und Freizeit",
+                "detail": "Kinderclub für 4–12 Jahre, Spielplatz und tägliche Unterhaltung. Fitnessstudio vorhanden; Spa nur für Erwachsene, Tauchen und Wassersport kosten extra. Ausgewählte Sportangebote im Nachbarhotel, Padel und Billard gegen Gebühr."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive und Extras",
+                "detail": "Aktuelle Hotelinfo: vier Buffet- und zwei À-la-carte-Restaurants, darunter Tagine und Roof Top, dazu Foodcourt und Bars. Im Hard-All-inclusive sind lokale alkoholische Getränke von 10 bis 24 Uhr vorgesehen; außerhalb gegen Gebühr, Importgetränke nicht als verfügbar gelistet. Soft/Hard-Tarif, Spezialitätenrestaurants und Extras bestätigen; Alkohol im Residententarif nicht voraussetzen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Aufenthaltsbedingungen",
+                "detail": "Safaga Road, laut Hotel 11 km vom HRG. Regulär Anreise 14 Uhr, Abreise 12 Uhr; ab 12 Jahren als Erwachsene, Geburtsurkunden der Kinder erforderlich; keine Haustiere. Für den separaten Ägypter-/Residententarif ist ein gültiger ägyptischer Ausweis, Pass oder Aufenthaltstitel nötig. Andere Gäste benötigen berechtigte Tarife; Staatsangehörigkeit, Wohnsitz und Verpflegung bei der Anfrage bestätigen."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres standard et familiales",
+                "detail": "Le catalogue actuel indique des chambres standard de 36 m² (2 adultes + 2 enfants ou 3 adultes + 1 enfant), avec plusieurs vues. Les familiales de 58 m² ont deux chambres communicantes, jusqu’à 3 adultes + 2 enfants."
+              },
+              {
+                "name": "Junior suites et accessibilité",
+                "detail": "La Junior Suite vue mer de 70 m² possède un séjour séparé ; quatre chambres standard accessibles sont répertoriées, sous réserve de disponibilité. Confirmez couchages, âge des enfants et nom de catégorie pour votre tarif."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et parc aquatique",
+                "detail": "Plage de sable privée et ponton vers le récif. Trois piscines extérieures et une piscine enfants avec cinq toboggans ; une piscine adultes et celle des enfants sont chauffées en hiver. Le guide 2026–27 indique 29 autres toboggans (20 adultes, 9 enfants) au Beach Albatros voisin. Vérifiez horaires et restrictions."
+              },
+              {
+                "name": "Famille et loisirs",
+                "detail": "Club enfants de 4 à 12 ans, aire de jeux et animations quotidiennes. Salle de sport disponible ; spa réservé aux adultes, plongée et sports nautiques en supplément. Certains sports sont accessibles à l’hôtel voisin ; padel et billard payants."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Tout compris et suppléments",
+                "detail": "Le guide actuel répertorie quatre restaurants buffet, deux à la carte dont Tagine et Roof Top, plus espace restauration et bars. La formule avec alcool prévoit des boissons alcoolisées locales de 10 h à minuit ; payantes en dehors, boissons importées non indiquées comme disponibles. Confirmez formule avec/sans alcool, restaurants et suppléments ; ne présumez pas que le tarif résident inclut l’alcool."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Conditions du séjour",
+                "detail": "Route de Safaga, 11 km de HRG selon l’hôtel. Arrivée 14 h, départ midi ; dès 12 ans tarif adulte, acte de naissance des enfants obligatoire ; animaux non admis. Le tarif séparé Égyptiens/résidents exige une pièce d’identité ou un passeport égyptien, ou un titre de séjour égyptien valide. Pour les autres, tarif adapté ; confirmez nationalité, résidence et repas."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones estándar y familiares",
+                "detail": "El catálogo actual indica habitaciones estándar de 36 m² (2 adultos + 2 niños o 3 adultos + 1 niño), con distintas vistas. Las familiares tienen dos dormitorios comunicados y 58 m², hasta 3 adultos + 2 niños."
+              },
+              {
+                "name": "Junior suites y accesibilidad",
+                "detail": "La Junior Suite de 70 m² con vistas al mar tiene sala de estar separada; hay cuatro habitaciones estándar accesibles según disponibilidad. Confirme camas, edades infantiles y categoría de su tarifa."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y parque acuático",
+                "detail": "Playa privada de arena y embarcadero hacia el arrecife. Tres piscinas exteriores y una piscina infantil con cinco toboganes; una de adultos y la infantil se climatizan en invierno. La guía 2026–27 incluye acceso a otros 29 toboganes (20 adultos, 9 niños) en el vecino Beach Albatros. Consulte horarios y restricciones."
+              },
+              {
+                "name": "Familia y ocio",
+                "detail": "Club infantil de 4 a 12 años, parque infantil y animación diaria. Gimnasio disponible; spa solo para adultos, buceo y deportes acuáticos de pago. Algunos deportes en el hotel vecino; pádel y billar con suplemento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Todo incluido y suplementos",
+                "detail": "La guía actual enumera cuatro bufés, dos restaurantes a la carta (Tagine y Roof Top), zona de comidas y bares. El régimen con alcohol incluye bebidas alcohólicas locales de 10:00 a medianoche; fuera de ese horario se pagan, y no se indican bebidas importadas disponibles. Confirme modalidad con/sin alcohol, restaurantes y suplementos; no presuponga alcohol en la oferta de residentes."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Condiciones de estancia",
+                "detail": "Carretera de Safaga, a 11 km de HRG según el hotel. Entrada 14:00, salida 12:00; desde 12 años se considera adulto, certificado de nacimiento de menores obligatorio; sin mascotas. La tarifa específica para egipcios/residentes exige documento o pasaporte egipcio o residencia egipcia en vigor. Otros huéspedes necesitan tarifa aplicable; confirme nacionalidad, residencia y régimen."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere standard e familiari",
+                "detail": "Il catalogo attuale indica camere standard da 36 m² (2 adulti + 2 bambini o 3 adulti + 1 bambino), con diverse viste. Le familiari sono 58 m² con due camere comunicanti, fino a 3 adulti + 2 bambini."
+              },
+              {
+                "name": "Junior suite e accessibilità",
+                "detail": "La Junior Suite vista mare da 70 m² ha soggiorno separato; quattro camere standard accessibili sono indicate, soggette a disponibilità. Verificare letti, età dei bambini e nome categoria della tariffa."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e parco acquatico",
+                "detail": "Spiaggia privata sabbiosa e pontile per accedere alla barriera. Tre piscine esterne e una piscina bambini con cinque scivoli; una piscina adulti e quella bambini sono riscaldate in inverno. La guida 2026–27 indica 29 ulteriori scivoli (20 adulti, 9 bambini) al vicino Beach Albatros. Verificare orari e limiti."
+              },
+              {
+                "name": "Famiglia e svago",
+                "detail": "Mini club dai 4 ai 12 anni, area giochi e animazione quotidiana. Palestra disponibile; spa solo adulti, immersioni e sport acquatici a pagamento. Sport selezionati nel vicino hotel; padel e biliardo extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive e supplementi",
+                "detail": "La guida attuale indica quattro buffet, due ristoranti à la carte (Tagine e Roof Top), zona ristoro e bar. L’all-inclusive con alcol comprende bevande alcoliche locali dalle 10 a mezzanotte; fuori orario sono a pagamento, le importate non risultano disponibili. Confermare formula con/senza alcol, ristoranti e supplementi; non presumere alcol nella tariffa residenti."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Condizioni del soggiorno",
+                "detail": "Strada di Safaga, 11 km da HRG secondo l’hotel. Arrivo 14:00, partenza 12:00; dai 12 anni adulti, certificati di nascita dei minori obbligatori; animali non ammessi. La tariffa separata egiziani/residenti richiede documento d’identità, passaporto egiziano o residenza egiziana valida. Per gli altri occorre tariffa applicabile; confermare nazionalità, residenza e trattamento."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje standardowe i rodzinne",
+                "detail": "Aktualny katalog podaje pokoje standardowe 36 m² (2 dorosłych + 2 dzieci lub 3 dorosłych + 1 dziecko), z różnymi widokami. Rodzinne 58 m² mają dwie połączone sypialnie, dla maksymalnie 3 dorosłych + 2 dzieci."
+              },
+              {
+                "name": "Junior suite i dostępność",
+                "detail": "Junior Suite 70 m² z widokiem na morze ma osobny salon; hotel wymienia cztery przystosowane pokoje standardowe, zależnie od dostępności. Potwierdź łóżka, wiek dzieci i nazwę kategorii swojej taryfy."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i aquapark",
+                "detail": "Prywatna piaszczysta plaża i pomost do rafy. Trzy baseny zewnętrzne i basen dziecięcy z pięcioma zjeżdżalniami; jeden basen dorosłych i dziecięcy podgrzewane zimą. Informator 2026–27 podaje dostęp do dalszych 29 zjeżdżalni (20 dla dorosłych, 9 dla dzieci) w sąsiednim Beach Albatros. Sprawdź godziny i ograniczenia."
+              },
+              {
+                "name": "Rodzina i rekreacja",
+                "detail": "Klub dziecięcy 4–12 lat, plac zabaw i codzienne animacje. Siłownia dostępna; spa tylko dla dorosłych, nurkowanie i sporty wodne płatne. Wybrane sporty w sąsiednim hotelu; padel i bilard dodatkowo płatne."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive i dopłaty",
+                "detail": "Aktualny informator wymienia cztery bufety, dwie restauracje à la carte (Tagine i Roof Top), strefę gastronomiczną i bary. Hard all-inclusive obejmuje lokalny alkohol od 10:00 do północy; poza tym płatny, importowanych napojów nie wskazano jako dostępnych. Potwierdź wariant z/bez alkoholu, restauracje i dopłaty; nie zakładaj alkoholu w taryfie rezydentów."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Warunki pobytu",
+                "detail": "Droga Safaga, 11 km od HRG według hotelu. Zameldowanie 14:00, wymeldowanie 12:00; od 12 lat jak dorosły, wymagane akty urodzenia dzieci; bez zwierząt. Osobna taryfa egipska/rezydencka wymaga ważnego egipskiego dowodu, paszportu lub prawa pobytu. Inni goście potrzebują właściwej taryfy; potwierdź narodowość, rezydencję i wyżywienie."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Standardní a rodinné pokoje",
+                "detail": "Aktuální katalog uvádí standardní pokoje 36 m² (2 dospělí + 2 děti nebo 3 dospělí + 1 dítě), s různými výhledy. Rodinné pokoje 58 m² mají dvě propojené ložnice, až 3 dospělí + 2 děti."
+              },
+              {
+                "name": "Junior apartmá a přístupnost",
+                "detail": "Junior Suite 70 m² s výhledem na moře má samostatný obývací prostor; čtyři bezbariérové standardní pokoje dle dostupnosti. Ověřte lůžka, věk dětí a název kategorie u zvolené ceny."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a aquapark",
+                "detail": "Soukromá písečná pláž a molo k útesu. Tři venkovní bazény a dětský bazén s pěti skluzavkami; jeden bazén dospělých a dětský jsou v zimě vyhřívané. Průvodce 2026–27 uvádí dalších 29 skluzavek (20 pro dospělé, 9 pro děti) v sousedním Beach Albatros. Ověřte provozní dobu a omezení."
+              },
+              {
+                "name": "Rodina a volný čas",
+                "detail": "Dětský klub 4–12 let, hřiště a denní animace. Posilovna k dispozici; spa pouze pro dospělé, potápění a vodní sporty za příplatek. Vybrané sporty v sousedním hotelu; padel a kulečník zpoplatněny."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive a příplatky",
+                "detail": "Aktuální průvodce uvádí čtyři bufety, dvě à la carte restaurace (Tagine a Roof Top), občerstvení a bary. Hard all-inclusive zahrnuje místní alkohol od 10:00 do půlnoci; mimo tuto dobu za příplatek, dovážené nápoje nejsou uvedeny jako dostupné. Ověřte variantu s/bez alkoholu, restaurace a příplatky; alkohol u rezidentské nabídky nepředpokládejte."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Podmínky pobytu",
+                "detail": "Silnice Safaga, podle hotelu 11 km od HRG. Příjezd 14:00, odjezd 12:00; od 12 let jako dospělí, rodné listy dětí povinné; bez domácích zvířat. Samostatná nabídka pro Egypťany/rezidenty vyžaduje platný egyptský průkaz, pas nebo povolení k pobytu. Ostatní potřebují příslušnou cenu; potvrďte národnost, pobyt a stravu."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Стандартные и семейные номера",
+                "detail": "В актуальном каталоге Standard 36 м² (2 взрослых + 2 ребёнка или 3 взрослых + 1 ребёнок), с разными видами. Family 58 м² с двумя смежными спальнями вмещает до 3 взрослых + 2 детей."
+              },
+              {
+                "name": "Джуниор-сьюты и доступность",
+                "detail": "Junior Suite 70 м² с видом на море имеет отдельную гостиную; указаны четыре доступных стандартных номера при наличии. Уточняйте кровати, возраст детей и название категории в тарифе."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и аквапарк",
+                "detail": "Частный песчаный пляж, понтон к рифу. Три открытых бассейна и детский бассейн с пятью горками; один взрослый и детский подогреваются зимой. В справочнике 2026–27 указан доступ к ещё 29 горкам (20 взрослых, 9 детских) в соседнем Beach Albatros. Уточняйте часы и ограничения."
+              },
+              {
+                "name": "Семья и досуг",
+                "detail": "Детский клуб 4–12 лет, площадка и ежедневная анимация. Тренажёрный зал; спа только для взрослых, дайвинг и водные виды спорта платные. Некоторые спортивные услуги в соседнем отеле; падел и бильярд за доплату."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Всё включено и доплаты",
+                "detail": "Актуальный справочник указывает четыре ресторана-буфета, два à la carte (Tagine и Roof Top), фудкорт и бары. Тариф с алкоголем включает местные алкогольные напитки с 10:00 до полуночи; вне этого времени платно, импортные не указаны как доступные. Уточняйте Soft/Hard, рестораны и доплаты; не предполагайте алкоголь в тарифе для резидентов."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Условия проживания",
+                "detail": "Дорога Сафага, 11 км от HRG по данным отеля. Заезд 14:00, выезд 12:00; с 12 лет взрослый тариф, требуется свидетельство о рождении детей; без животных. Отдельный тариф для египтян/резидентов требует действующий египетский документ, паспорт или ВНЖ. Другим гостям нужен подходящий тариф; уточняйте гражданство, резидентство и питание."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Standart ve aile odaları",
+                "detail": "Güncel otel kataloğunda 36 m² standart odalar (2 yetişkin + 2 çocuk veya 3 yetişkin + 1 çocuk), çeşitli manzaralar yer alıyor. İki bağlantılı yatak odalı 58 m² aile odaları en fazla 3 yetişkin + 2 çocuk için."
+              },
+              {
+                "name": "Junior süitler ve erişilebilirlik",
+                "detail": "70 m² deniz manzaralı Junior Suite ayrı oturma alanına sahip; dört erişilebilir standart oda müsaitliğe bağlı. Yatak düzenini, çocuk yaşını ve tarife kapsamındaki oda adını teyit edin."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve aquapark",
+                "detail": "Özel kum plajı ve resife erişim için iskele. Üç açık havuz ve beş kaydıraklı çocuk havuzu; bir yetişkin havuzu ve çocuk havuzu kışın ısıtılıyor. 2026–27 rehberi komşu Beach Albatros'ta 29 ek kaydırağa erişim (20 yetişkin, 9 çocuk) bildiriyor. Saatleri ve kullanım kurallarını kontrol edin."
+              },
+              {
+                "name": "Aile ve eğlence",
+                "detail": "4–12 yaş için çocuk kulübü, oyun alanı ve günlük animasyon. Spor salonu var; spa sadece yetişkinler için, dalış ve su sporları ücretli. Komşu otelde bazı spor imkanları; padel ve bilardo ekstra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Her şey dahil ve ek ücretler",
+                "detail": "Güncel rehber dört büfe, iki alakart restoran (Tagine ve Roof Top), yemek alanı ve barları listeliyor. Alkollü her şey dahil pakette yerel alkollü içecekler 10:00–00:00 arasında; diğer saatlerde ek ücretli, ithal içecekler mevcut olarak belirtilmiyor. Alkollü/alkolsüz tarife, restoranlar ve ekleri teyit edin; ikamet edenlere özel paketin alkol içerdiğini varsaymayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konaklama koşulları",
+                "detail": "Safaga Yolu, otele göre HRG'ye 11 km. Giriş 14:00, çıkış 12:00; 12 yaş ve üzeri yetişkin sayılır, çocukların doğum belgesi gerekir; evcil hayvan yok. Mısır vatandaşları/ikamet edenlere özel tarife geçerli Mısır kimliği, pasaportu veya ikamet belgesi ister. Diğer konuklar uygun tarifeyi seçmeli; uyruk, ikamet ve yemek planını teyit edin."
               }
             ]
           }
@@ -52743,50 +53037,372 @@
         "waterpark",
         "diving",
         "kidsclub",
-        "allinclusive"
+        "allinclusive",
+        "pool",
+        "suites",
+        "spa",
+        "accessible",
+        "sport",
+        "central"
       ],
-      "rooms": 0,
+      "rooms": 476,
       "airport": 5,
       "source": "https://www.sunrise-resorts.com/aqua-joy-resort",
       "details": {
         "official": "https://www.sunrise-resorts.com/aqua-joy-resort",
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-02",
         "beach": "private",
         "meals": "all-inclusive",
         "policy": "family",
         "sources": [
+          "https://www.sunrise-resorts.com/aqua-joy-resort",
+          "https://d1wo7kaelp5eck.cloudfront.net/sunrise-resorts.com-1611976553/cms/pressroom/15_aj_factsheet_july_2025.pdf",
+          "https://www.sunrise-resorts.com/aqua-joy-resort/stay/rooms",
+          "https://www.sunrise-resorts.com/aqua-joy-resort/stay/deluxe-swim-up-room",
+          "https://www.sunrise-resorts.com/aqua-joy-resort/dining",
           "https://www.booking.com/hotel/eg/mirage-new-hawaii-resort-amp-spa.html"
-        ]
+        ],
+        "heated": "winter"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Guest rooms",
-            "detail": "Balcony or terrace, air conditioning and minibar"
+            "name": "Standard and family rooms",
+            "detail": "The hotel's July 2025 factsheet lists 476 rooms in total. Standard, Superior and Family Bunk Bed rooms are 32 m²; the bunk-bed category has twin beds and a bunk bed. Confirm the actual child ages, beds and occupancy."
           },
           {
-            "name": "Family rooms",
-            "detail": "Check bedding and occupancy at reservation"
+            "name": "Swim-up, family suites and accessibility",
+            "detail": "Deluxe Swim-Up 34 m² gives direct access to a shared pool. Mega Family Room and Family Jacuzzi Suite are both 52 m² with two bedrooms; the Jacuzzi category includes an outdoor jacuzzi. The July 2025 sheet lists two accessible rooms of 32 m²; confirm availability and swim-up rules."
           }
         ],
-        "facilities": [],
-        "dining": [],
-        "tips": [],
+        "facilities": [
+          {
+            "name": "Beach, pools and aquapark",
+            "detail": "The hotel's July 2025 sheet lists a 305 m beach and six pools with winter heating; its current English website also lists six pools. Confirm actual heating for your dates. The sheet specifies six main slides with a 120 cm minimum height, plus a separate children's play area."
+          },
+          {
+            "name": "Children and leisure",
+            "detail": "Kids Planet ages 3–12; babysitting extra. The July 2025 sheet specifies spa and gym 16+, Beats Club 18+; spa treatments, diving, snorkeling and boat activities are additional charges."
+          }
+        ],
+        "dining": [
+          {
+            "name": "All-inclusive and dining",
+            "detail": "SUNRISE advertises 24-hour all-inclusive service, including local alcoholic beverages in the applicable plan, meals, snacks, daily water and weekly soft-drink minibar refill. This does not mean all bars serve alcohol 24 hours. Heliodoro buffet plus specialty dining; the July 2025 sheet lists seven restaurants and marks El Marsa seafood dinner as chargeable. Confirm your actual soft/hard plan, dining reservations and supplements."
+          }
+        ],
+        "tips": [
+          {
+            "name": "Location and rate terms",
+            "detail": "On the El Mamsha promenade in Hurghada, 5 km from HRG according to SUNRISE. Direct website bonuses apply to bookings on the hotel's own site, not automatically to other rates. Confirm nationality and residency requirements, exact meals, room capacity, child policy and check-in/out conditions for the requested stay."
+          }
+        ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف النزلاء",
-                "detail": "شرفة أو تراس وتكييف وميني بار"
+                "name": "الغرف العادية والعائلية",
+                "detail": "يسجل دليل الفندق الصادر في يوليو 2025 إجمالي 476 غرفة. الغرف العادية والسوبيريور والعائلية بسرير طابقين مساحتها 32 م²؛ فئة الطابقين بها سريران منفردان وسرير طابقين. أكد الأعمار والأسرة والسعة."
               },
               {
-                "name": "الغرف العائلية",
-                "detail": "راجع عدد الضيوف وتوزيع الأسرّة عند الحجز"
+                "name": "غرف السباحة والأجنحة وإمكانية الوصول",
+                "detail": "ديلوكس سويم أب 34 م² يتيح دخولاً مباشراً إلى مسبح مشترك. ميجا فاميلي وفاميلي جاكوزي 52 م² لكل منهما غرفتا نوم؛ فئة الجاكوزي بها جاكوزي خارجي. دليل يوليو 2025 يذكر غرفتين مهيأتين 32 م²؛ تأكد من التوافر وشروط استخدام السويم أب."
               }
             ],
-            "facilities": [],
-            "dining": [],
-            "tips": []
+            "facilities": [
+              {
+                "name": "الشاطئ والمسابح والأكوابارك",
+                "detail": "يذكر دليل يوليو 2025 شاطئاً بطول 305 م وستة مسابح مدفأة شتاءً؛ الموقع الإنجليزي الحالي يذكر أيضاً ستة مسابح. أكد التدفئة الفعلية في مواعيدك. الدليل يحدد ست زحاليق رئيسية بحد أدنى للطول 120 سم، ومنطقة ألعاب منفصلة للأطفال."
+              },
+              {
+                "name": "الأطفال والترفيه",
+                "detail": "كيدز بلانيت من 3 إلى 12 سنة، وجليسة الأطفال برسوم. دليل يوليو 2025 يحدد 16+ للسبا والجيم و18+ لبييتس كلوب. السبا والغوص والسنوركلينج ورحلات القوارب برسوم إضافية."
+              }
+            ],
+            "dining": [
+              {
+                "name": "الشامل والمطاعم",
+                "detail": "تعلن صن رايز عن خدمات شاملة 24 ساعة مع مشروبات محلية كحولية في النظام المؤهل، ووجبات وسناكس ومياه يومية ومشروبات غازية أسبوعياً بالميني بار. لا يعني ذلك تقديم الكحول بكل البارات 24 ساعة. بوفيه Heliodoro ومطاعم متخصصة؛ دليل يوليو 2025 يسجل سبعة مطاعم وعشاء مأكولات El Marsa البحرية برسوم. أكد نظام السوفت/الهارد والحجز والإضافات."
+              }
+            ],
+            "tips": [
+              {
+                "name": "الموقع وشروط السعر",
+                "detail": "في ممشى الغردقة، 5 كم من المطار حسب صن رايز. مزايا الحجز على موقع الفندق مباشرة لا تشمل تلقائياً الأسعار الأخرى. أكد شروط الجنسية والإقامة والوجبات والسعة وسياسة الأطفال ومواعيد الدخول والخروج للإقامة المطلوبة."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Standard- und Familienzimmer",
+                "detail": "Das Hotel-Factsheet von Juli 2025 nennt insgesamt 476 Zimmer. Standard, Superior und Familienzimmer mit Etagenbett jeweils 32 m²; die Etagenbett-Kategorie hat Einzelbetten und ein Etagenbett. Kinderalter, Betten und Belegung bestätigen."
+              },
+              {
+                "name": "Swim-up, Familiensuiten und Barrierefreiheit",
+                "detail": "Deluxe Swim-Up 34 m² mit direktem Zugang zum Gemeinschaftspool. Mega Family und Family Jacuzzi Suite je 52 m² mit zwei Schlafräumen; Jacuzzi-Kategorie mit Außenwhirlpool. Im Factsheet Juli 2025 sind zwei barrierearme Zimmer à 32 m² genannt; Verfügbarkeit und Swim-up-Regeln prüfen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pools und Aquapark",
+                "detail": "Das Hotel-Factsheet Juli 2025 nennt 305 m Strand und sechs im Winter beheizte Pools; die aktuelle englische Hotelseite nennt ebenfalls sechs Pools. Tatsächliche Heizzeiten bestätigen. Im Factsheet sechs Hauptrutschen ab 120 cm Körpergröße sowie separater Kinderspielbereich."
+              },
+              {
+                "name": "Kinder und Freizeit",
+                "detail": "Kids Planet für 3–12 Jahre, Babysitting gegen Gebühr. Laut Factsheet Juli 2025 Spa und Fitness ab 16, Beats Club ab 18. Spa-Anwendungen, Tauchen, Schnorcheln und Bootsausflüge kosten extra."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive und Restaurants",
+                "detail": "SUNRISE bewirbt 24-Stunden-All-inclusive-Leistungen mit lokalen alkoholischen Getränken im entsprechenden Tarif, Mahlzeiten, Snacks, täglichem Wasser und wöchentlichem Softdrink-Nachfüllen der Minibar. Nicht jede Bar bietet rund um die Uhr Alkohol. Heliodoro-Buffet und Spezialitätenrestaurants; Factsheet Juli 2025 nennt sieben Restaurants und El-Marsa-Meeresfrüchteabendessen gegen Gebühr. Soft/Hard-Tarif und Tischreservierung sowie Extras klären."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Tarifbedingungen",
+                "detail": "An der El-Mamsha-Promenade in Hurghada, laut SUNRISE 5 km vom HRG. Vorteile der Hotel-Direktbuchung gelten nicht automatisch für andere Tarife. Staatsangehörigkeit, Wohnsitz, Verpflegung, Belegung, Kinderregeln sowie An-/Abreisebedingungen für den gewünschten Aufenthalt klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres standard et familiales",
+                "detail": "La fiche hôtelière de juillet 2025 indique 476 chambres. Standard, Superior et familiales à lits superposés mesurent 32 m² ; cette dernière catégorie comporte lits jumeaux et lit superposé. Confirmez âges, couchages et capacité."
+              },
+              {
+                "name": "Swim-up, suites familiales et accessibilité",
+                "detail": "Deluxe Swim-Up 34 m² avec accès direct à une piscine partagée. Mega Family et Family Jacuzzi Suite font 52 m² avec deux chambres ; catégorie Jacuzzi avec bain à remous extérieur. La fiche de juillet 2025 mentionne deux chambres accessibles de 32 m² ; confirmez disponibilité et règles swim-up."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscines et parc aquatique",
+                "detail": "La fiche de juillet 2025 indique 305 m de plage et six piscines chauffées en hiver ; le site anglais actuel indique également six piscines. Confirmez le chauffage aux dates voulues. La fiche prévoit six grands toboggans avec taille minimale de 120 cm, plus une zone de jeux enfants distincte."
+              },
+              {
+                "name": "Enfants et loisirs",
+                "detail": "Kids Planet pour les 3–12 ans ; garde d’enfants payante. Selon la fiche de juillet 2025, spa et salle de sport dès 16 ans, Beats Club dès 18 ans. Soins spa, plongée, snorkeling et excursions en bateau en supplément."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Tout compris et restauration",
+                "detail": "SUNRISE annonce des services tout compris 24 h/24, boissons alcoolisées locales dans la formule concernée, repas, snacks, eau renouvelée chaque jour et sodas chaque semaine au minibar. Les bars ne servent pas tous d’alcool 24 h/24. Buffet Heliodoro et restaurants de spécialités ; la fiche de juillet 2025 compte sept restaurants, dîner fruits de mer El Marsa payant. Confirmez formule avec/sans alcool, réservations et suppléments."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et conditions tarifaires",
+                "detail": "Sur la promenade El Mamsha à Hurghada, 5 km de HRG selon SUNRISE. Les avantages de réservation directe auprès de l’hôtel ne s’appliquent pas automatiquement aux autres tarifs. Confirmez conditions de nationalité/résidence, repas, capacité, règles enfants et arrivée/départ pour votre séjour."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones estándar y familiares",
+                "detail": "La ficha del hotel de julio de 2025 indica 476 habitaciones. Estándar, Superior y familiares con litera tienen 32 m²; esta última incluye camas individuales y litera. Confirme edades, camas y capacidad."
+              },
+              {
+                "name": "Swim-up, suites familiares y accesibilidad",
+                "detail": "Deluxe Swim-Up 34 m² con acceso directo a piscina compartida. Mega Family y Family Jacuzzi Suite tienen 52 m² con dos dormitorios; la opción Jacuzzi incorpora bañera de hidromasaje exterior. La ficha de julio de 2025 lista dos habitaciones accesibles de 32 m²; confirme disponibilidad y reglas swim-up."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscinas y parque acuático",
+                "detail": "La ficha de julio de 2025 indica 305 m de playa y seis piscinas climatizadas en invierno; la web inglesa actual también indica seis piscinas. Confirme climatización durante su estancia. La ficha señala seis toboganes principales con altura mínima de 120 cm, más una zona de juego infantil separada."
+              },
+              {
+                "name": "Niños y ocio",
+                "detail": "Kids Planet para 3–12 años; cuidado infantil con suplemento. Según la ficha de julio de 2025, spa y gimnasio desde 16 años, Beats Club desde 18. Tratamientos de spa, buceo, snorkel y excursiones en barco se pagan aparte."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Todo incluido y restauración",
+                "detail": "SUNRISE anuncia servicios todo incluido 24 horas, bebidas alcohólicas locales en la modalidad correspondiente, comidas, snacks, agua diaria y refrescos semanales en minibar. No todos los bares sirven alcohol 24 horas. Bufé Heliodoro y restaurantes de especialidades; la ficha de julio de 2025 enumera siete restaurantes e indica cena de marisco El Marsa de pago. Confirme régimen con/sin alcohol, reservas y suplementos."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y condiciones de tarifa",
+                "detail": "Paseo El Mamsha de Hurghada, a 5 km de HRG según SUNRISE. Los beneficios de reserva directa en la web del hotel no se aplican automáticamente a otras tarifas. Confirme nacionalidad, residencia, comidas, capacidad, condiciones infantiles y entrada/salida de su estancia."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere standard e familiari",
+                "detail": "La scheda del resort di luglio 2025 indica 476 camere. Standard, Superior e Family Bunk Bed misurano 32 m²; quest’ultima categoria ha letti singoli e un letto a castello. Confermare età, letti e occupazione."
+              },
+              {
+                "name": "Swim-up, suite familiari e accessibilità",
+                "detail": "Deluxe Swim-Up 34 m² con accesso diretto alla piscina condivisa. Mega Family e Family Jacuzzi Suite sono 52 m² con due camere da letto; la categoria Jacuzzi ha idromassaggio esterno. Scheda luglio 2025: due camere accessibili da 32 m²; verificare disponibilità e regole swim-up."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscine e aquapark",
+                "detail": "La scheda di luglio 2025 indica 305 m di spiaggia e sei piscine riscaldate in inverno; il sito inglese attuale indica anch’esso sei piscine. Confermare riscaldamento per le proprie date. La scheda indica sei scivoli principali con altezza minima 120 cm e un’area giochi bimbi separata."
+              },
+              {
+                "name": "Bambini e svago",
+                "detail": "Kids Planet 3–12 anni; baby sitter a pagamento. Secondo la scheda luglio 2025 spa e palestra dai 16 anni, Beats Club dai 18. Trattamenti spa, immersioni, snorkeling e gite in barca a pagamento."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive e ristorazione",
+                "detail": "SUNRISE pubblicizza servizi all-inclusive 24 ore, bevande alcoliche locali nella formula prevista, pasti, snack, acqua giornaliera e bibite settimanali nel minibar. Non tutti i bar servono alcol 24 ore. Buffet Heliodoro e ristoranti di specialità; scheda luglio 2025 indica sette ristoranti e cena di pesce El Marsa a pagamento. Confermare formula con/senza alcol, prenotazioni e supplementi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e condizioni tariffarie",
+                "detail": "Passeggiata El Mamsha a Hurghada, 5 km da HRG secondo SUNRISE. I vantaggi delle prenotazioni dirette sul sito dell’hotel non si applicano automaticamente ad altre tariffe. Confermare nazionalità, residenza, pasti, occupazione, condizioni bambini e check-in/out per il soggiorno."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje standardowe i rodzinne",
+                "detail": "Informator hotelu z lipca 2025 podaje 476 pokoi. Standardowe, Superior i rodzinne z łóżkiem piętrowym po 32 m²; ostatnia kategoria ma łóżka pojedyncze i piętrowe. Potwierdź wiek dzieci, łóżka i obłożenie."
+              },
+              {
+                "name": "Swim-up, apartamenty rodzinne i dostępność",
+                "detail": "Deluxe Swim-Up 34 m² z bezpośrednim dostępem do wspólnego basenu. Mega Family i Family Jacuzzi Suite po 52 m² z dwiema sypialniami; opcja Jacuzzi z zewnętrznym jacuzzi. Informator lipiec 2025: dwa przystosowane pokoje 32 m²; sprawdź dostępność i zasady swim-up."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, baseny i aquapark",
+                "detail": "Informator lipiec 2025 podaje 305 m plaży i sześć basenów podgrzewanych zimą; aktualna angielska strona również wymienia sześć basenów. Potwierdź podgrzewanie w terminie pobytu. Informator wymienia sześć głównych zjeżdżalni od 120 cm wzrostu oraz osobną strefę zabaw dzieci."
+              },
+              {
+                "name": "Dzieci i rekreacja",
+                "detail": "Kids Planet dla dzieci 3–12 lat; opiekunka płatna. Według informatora lipiec 2025 spa i siłownia od 16 lat, Beats Club od 18. Zabiegi spa, nurkowanie, snorkeling i rejsy za dopłatą."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive i gastronomia",
+                "detail": "SUNRISE oferuje całodobowe usługi all-inclusive z miejscowymi napojami alkoholowymi w odpowiedniej formule, posiłkami, przekąskami, codzienną wodą i cotygodniowym uzupełnianiem napojów gazowanych w minibarze. Nie wszystkie bary serwują alkohol całodobowo. Bufet Heliodoro i restauracje tematyczne; informator lipiec 2025 wskazuje siedem restauracji i płatną kolację z owocami morza El Marsa. Potwierdź formułę z/bez alkoholu, rezerwacje i dopłaty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lokalizacja i warunki taryfy",
+                "detail": "Promenada El Mamsha w Hurghadzie, według SUNRISE 5 km od HRG. Przywileje rezerwacji bezpośrednio na stronie hotelu nie dotyczą automatycznie innych taryf. Potwierdź narodowość, rezydencję, posiłki, obłożenie, zasady dla dzieci i zameldowanie/wymeldowanie."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Standardní a rodinné pokoje",
+                "detail": "Hotelový leták z července 2025 uvádí celkem 476 pokojů. Standard, Superior a rodinné s palandou mají 32 m²; poslední kategorie má jednolůžka i palandu. Ověřte věk dětí, lůžka a obsazenost."
+              },
+              {
+                "name": "Swim-up, rodinná apartmá a přístupnost",
+                "detail": "Deluxe Swim-Up 34 m² s přímým vstupem do společného bazénu. Mega Family a Family Jacuzzi Suite mají 52 m² a dvě ložnice; varianta Jacuzzi má venkovní vířivku. Leták červenec 2025 uvádí dva bezbariérové pokoje 32 m²; ověřte dostupnost a pravidla swim-up."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazény a aquapark",
+                "detail": "Leták červenec 2025 uvádí 305 m pláže a šest bazénů vyhřívaných v zimě; aktuální anglická stránka uvádí rovněž šest bazénů. Vyhřívání ověřte pro termín pobytu. Leták uvádí šest hlavních skluzavek od výšky 120 cm a samostatnou dětskou hrací zónu."
+              },
+              {
+                "name": "Děti a volný čas",
+                "detail": "Kids Planet pro 3–12 let; hlídání za příplatek. Dle letáku červenec 2025 spa a posilovna od 16 let, Beats Club od 18 let. Spa procedury, potápění, šnorchlování i lodní výlety jsou zpoplatněné."
+              }
+            ],
+            "dining": [
+              {
+                "name": "All-inclusive a stravování",
+                "detail": "SUNRISE uvádí služby all-inclusive 24 hodin, místní alkoholické nápoje v odpovídající variantě, jídlo, občerstvení, denní vodu a týdenní doplnění limonád v minibaru. Ne všechny bary podávají alkohol nonstop. Bufet Heliodoro a tematické restaurace; leták červenec 2025 uvádí sedm restaurací a placenou večeři z mořských plodů El Marsa. Ověřte variantu s/bez alkoholu, rezervace a příplatky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a podmínky ceny",
+                "detail": "Promenáda El Mamsha v Hurghadě, dle SUNRISE 5 km od HRG. Výhody přímé rezervace na webu hotelu automaticky neplatí pro jiné tarify. Ověřte národnost, rezidenci, stravu, obsazenost, dětská pravidla a podmínky příjezdu/odjezdu."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Стандартные и семейные номера",
+                "detail": "В буклете отеля за июль 2025 года указаны 476 номеров. Standard, Superior и Family с двухъярусной кроватью по 32 м²; в последнем односпальные кровати и двухъярусная кровать. Уточняйте возраст детей, кровати и вместимость."
+              },
+              {
+                "name": "Swim-up, семейные люксы и доступность",
+                "detail": "Deluxe Swim-Up 34 м² с прямым доступом к общему бассейну. Mega Family и Family Jacuzzi Suite по 52 м² с двумя спальнями; категория Jacuzzi с наружной джакузи. Буклет июля 2025 указывает два доступных номера 32 м²; уточняйте наличие и условия swim-up."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейны и аквапарк",
+                "detail": "Буклет июля 2025 указывает пляж 305 м и шесть бассейнов с зимним подогревом; текущий английский сайт также указывает шесть бассейнов. Уточняйте фактический подогрев на даты. В буклете шесть основных горок с минимальным ростом 120 см и отдельная детская игровая зона."
+              },
+              {
+                "name": "Дети и досуг",
+                "detail": "Kids Planet для детей 3–12 лет, няня платно. В буклете июля 2025 спа и зал от 16 лет, Beats Club от 18. Спа-процедуры, дайвинг, сноркелинг и морские экскурсии за доплату."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Всё включено и рестораны",
+                "detail": "SUNRISE заявляет услуги всё включено 24 часа, местный алкоголь в соответствующем тарифе, питание, закуски, ежедневную воду и еженедельное пополнение газировки в мини-баре. Не все бары подают алкоголь круглосуточно. Буфет Heliodoro и тематические рестораны; буклет июля 2025 указывает семь ресторанов и платный ужин с морепродуктами в El Marsa. Уточняйте Soft/Hard, бронь ресторанов и доплаты."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и условия тарифа",
+                "detail": "Променад Эль-Мамша в Хургаде, 5 км от HRG по данным SUNRISE. Бонусы прямого бронирования на сайте отеля автоматически не действуют для других тарифов. Уточняйте гражданство, резидентство, питание, вместимость, правила для детей и условия заезда/выезда."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Standart ve aile odaları",
+                "detail": "Temmuz 2025 tarihli otel bilgi formunda toplam 476 oda yer alıyor. Standart, Superior ve ranzalı Family odalar 32 m²; ranzalı kategoride tek kişilik yataklar ve ranza var. Çocuk yaşlarını, yatakları ve kapasiteyi teyit edin."
+              },
+              {
+                "name": "Swim-up, aile süitleri ve erişilebilirlik",
+                "detail": "34 m² Deluxe Swim-Up ortak havuza doğrudan erişim sağlar. Mega Family ve Family Jacuzzi Suite 52 m², iki yatak odalı; Jacuzzi kategorisinde açık jakuzili alan var. Temmuz 2025 formu iki erişilebilir 32 m² oda listeliyor; müsaitlik ve swim-up koşullarını sorun."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuzlar ve aquapark",
+                "detail": "Temmuz 2025 formuna göre 305 m plaj ve kışın ısıtılan altı havuz var; güncel İngilizce web sitesi de altı havuz bildiriyor. Tarihleriniz için gerçek ısıtmayı teyit edin. Form altı ana kaydırak için en az 120 cm boy ve ayrı çocuk oyun alanı belirtiyor."
+              },
+              {
+                "name": "Çocuklar ve eğlence",
+                "detail": "Kids Planet 3–12 yaş için, çocuk bakıcılığı ücretli. Temmuz 2025 formuna göre spa ve spor salonu 16+, Beats Club 18+. Spa uygulamaları, dalış, şnorkel ve tekne gezileri ekstra ücretli."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Her şey dahil ve yemek",
+                "detail": "SUNRISE 24 saat her şey dahil hizmet, uygun tarifede yerel alkollü içecekler, yemekler, atıştırmalıklar, minibarda günlük su ve haftalık alkolsüz gazlı içecek yenilemesi bildiriyor. Her bar 24 saat alkol sunmaz. Heliodoro büfe ve özel restoranlar; Temmuz 2025 formu yedi restoran ve ücretli El Marsa deniz ürünleri akşam yemeğini belirtiyor. Alkollü/alkolsüz paket, rezervasyonlar ve ek ücretleri teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve tarife koşulları",
+                "detail": "Hurgada El Mamsha yürüyüş yolu, SUNRISE'a göre HRG'ye 5 km. Otelin kendi sitesinden doğrudan rezervasyon avantajları diğer tarifelerde otomatik geçerli değildir. Uyruk, ikamet, yemek, kapasite, çocuk koşulları ve giriş/çıkış kurallarını teyit edin."
+              }
+            ]
           }
         }
       }
