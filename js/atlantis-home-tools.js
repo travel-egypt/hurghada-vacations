@@ -964,7 +964,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     const original=[...tour.options].map(o=>o.cloneNode(true)),placeholder=original[0];
     const searchable=original.slice(1);
     const status=el("p","atl-qb-search-status");status.setAttribute("role","status");
-    tour.closest(".atl-qb-field").prepend(search.wrap);tour.closest(".atl-qb-field").append(status);
+    search.wrap.classList.add("atl-qb-search-wrap");search.wrap.append(status);
+    form.insertBefore(search.wrap,tour.closest(".atl-qb-field"));
     const panel=el("section","atl-qb-inline-panel");panel.hidden=true;
     const price=el("strong","atl-qb-inline-price"), desc=el("p","atl-qb-inline-desc"), note=el("p","atl-qb-inline-note",t[3]);price.setAttribute("aria-live","polite");
     const service=field("atl-qb-service","", "select");service.wrap.hidden=true;
@@ -1021,7 +1022,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     form.addEventListener("submit",e=>{e.preventDefault();if(!tour.value||!form.reportValidity())return;const draft=message();copy.hidden=false;output.value=draft;feedback.textContent=t[14];const a=el("a");a.href=destination(method.f.value,draft);a.target="_blank";a.rel="noopener noreferrer";document.body.append(a);a.click();a.remove();});
     copy.addEventListener("click",async()=>{if(!form.reportValidity())return;const draft=message();try{await navigator.clipboard.writeText(draft);feedback.textContent=t[16]}catch(_){output.value=draft;output.hidden=false;output.focus();output.select();}});
     const style=el("style");style.textContent=`
-      html.atl-home-page #atl-quick-book form[data-atl-inline] {grid-template-columns:minmax(0,2.25fr) minmax(0,1.15fr) minmax(0,.7fr)}
+      html.atl-home-page #atl-quick-book form[data-atl-inline] {grid-template-columns:repeat(3,minmax(0,1fr))}
+      #atl-quick-book .atl-qb-search-wrap {grid-column:1/-1}
       #atl-quick-book .atl-qb-inline-panel {grid-column:1/-1;border:1px solid #66848b;border-radius:10px;padding:12px;background:#0b2936;color:#f5f1e7;min-width:0}
       #atl-quick-book .atl-qb-inline-panel[hidden],#atl-quick-book .atl-qb-inline-field[hidden],#atl-quick-book .atl-qb-copy[hidden],#atl-quick-book .atl-qb-copy-text[hidden]{display:none!important}
       #atl-quick-book .atl-qb-inline-price{font-size:20px;color:#f0c879;display:block}
@@ -1037,7 +1039,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       #atl-quick-book .atl-qb-search-status:empty{display:none}
       #atl-quick-book .atl-qb-inline-note{font-size:12px;line-height:1.4}
       #atl-quick-book #atl-qb-search{margin-bottom:5px!important}
-      @media(max-width:700px){html.atl-home-page #atl-quick-book form[data-atl-inline]{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr)}
+      @media(max-width:700px){html.atl-home-page #atl-quick-book form[data-atl-inline]{grid-template-columns:minmax(0,1fr)}
        #atl-quick-book .atl-qb-inline-contact{grid-template-columns:1fr}
        #atl-quick-book .atl-qb-inline-panel{padding:10px}
       }
