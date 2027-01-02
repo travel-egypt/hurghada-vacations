@@ -375,9 +375,12 @@
   );
 
   // Keep the verified search-intent hero from the canonical page for this
-  // explicitly reviewed EN/FR cohort. Other tours retain the existing renderer.
-  const reviewedSearchHero = ["en", "fr"].includes(lang) &&
-    ["orange-bay", "daily-diving", "intro-diving"].includes(t.id);
+  // explicitly reviewed localization cohorts. Other tours retain the existing renderer.
+  const reviewedSearchHero = (["en", "fr"].includes(lang) &&
+    ["orange-bay", "daily-diving", "intro-diving"].includes(t.id)) ||
+    (t.id === "luxor-day-trip" && ["fr","ar","it","es","pl","cs","ru","tr"].includes(lang)) ||
+    (t.id === "cairo-day-trip" && ["fr","ar","it","es","cs","ru","tr"].includes(lang)) ||
+    (t.id === "orange-bay" && ["ar","it","es","pl","cs","ru","tr"].includes(lang));
   const sourceHeading = reviewedSearchHero ? old.querySelector("h1") : null;
   const sourceIntro = sourceHeading?.nextElementSibling;
   const verifiedHeading = sourceHeading?.textContent?.trim();
