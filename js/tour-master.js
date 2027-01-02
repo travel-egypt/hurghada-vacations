@@ -374,9 +374,17 @@
     categoryLabels[lang]?.[t.category] || "Atlantis"
   );
 
-  add(master, "h1", null, displayTitle(t));
+  // Keep the verified search-intent hero from the canonical page for this
+  // explicitly reviewed EN/FR cohort. Other tours retain the existing renderer.
+  const reviewedSearchHero = ["en", "fr"].includes(lang) &&
+    ["orange-bay", "daily-diving", "intro-diving"].includes(t.id);
+  const sourceHeading = reviewedSearchHero ? old.querySelector("h1") : null;
+  const sourceIntro = sourceHeading?.nextElementSibling;
+  const verifiedHeading = sourceHeading?.textContent?.trim();
+  const verifiedIntro = sourceIntro?.tagName === "P" ? sourceIntro.textContent.trim() : "";
 
-  add(master, "p", null, localized?.summary || t.desc);
+  add(master, "h1", null, verifiedHeading || displayTitle(t));
+  add(master, "p", null, verifiedIntro || localized?.summary || t.desc);
 
   // =====================================
   // PHOTO LIGHTBOX
