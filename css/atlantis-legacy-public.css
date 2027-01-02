@@ -1,0 +1,50 @@
+/* Public legacy library/inspiration parity, scoped to the existing routes.
+   The reader paper and dark-reading mode deliberately remain independent. */
+html.atl-library .atl-shell .brand {color:var(--atl-text);}
+html.atl-library .atl-shell .brand small {color:var(--atl-muted);}
+html.atl-library .hero {background:var(--atl-page-sheet,var(--atl-panel));text-align:center;border-color:var(--atl-border);}
+html.atl-library .hero::before {opacity:.04;}
+html.atl-library .hero h1 {margin-inline:auto;color:var(--atl-text);}
+html.atl-library .hero .deck {margin-inline:auto;color:var(--atl-muted);text-align:center;}
+html.atl-library .hero-note,html.atl-library .kicker {text-align:center;}
+html.atl-library .actions,html.atl-library .meta {justify-content:center;}
+html.atl-library .sec-head {margin-inline:auto;text-align:center;}
+html.atl-library .strip {background:var(--atl-page-sheet,var(--atl-panel));text-align:center;}
+html.atl-library .strip .wrap {justify-content:center;}
+html.atl-library :is(.feature,.future,.reader-zone){background:var(--atl-page-card,var(--atl-panel));border-color:var(--atl-border);}
+html.atl-library :is(.feature,.future,.future-note,.reader-heading,.notebox){text-align:center;}
+html.atl-library .feature img {margin-inline:auto;}
+html.atl-library .feature p {margin-inline:auto;}
+html.atl-library .reader-top,html.atl-library .reader-bottom {justify-content:center;}
+html.atl-library .reader-top .group {justify-content:center;}
+html.atl-library .reader-heading {margin-inline:auto;}
+html.atl-library .chapter h3 {font-family:var(--serif);text-align:center;}
+html.atl-library .reading p:not(.kicker) {text-align:start;}
+html.atl-library .footer .wrap {justify-content:center;text-align:center;}
+html.atl-library .btn.primary,html.atl-inspiration .btn {background:var(--atl-page-cta,#dfb35e);color:#092432;border-color:#cda34f;}
+html.atl-library .btn.primary:hover,html.atl-inspiration .btn:hover{background:#f1cc83;}
+html.atl-library[data-atl-home-appearance="day"] {
+ --bg:var(--atl-bg);--panel:var(--atl-panel);--panel2:var(--atl-panel2);
+ --paper:var(--atl-text);--gold:var(--atl-gold);--soft:var(--atl-muted);--line:var(--atl-border);
+}
+html.atl-library[data-atl-home-appearance="day"] .hero-note,
+html.atl-library[data-atl-home-appearance="day"] :is(.future-note,.notebox) {color:var(--atl-muted);}
+html.atl-library[data-atl-home-appearance="day"] .pill {color:var(--atl-text);border-color:var(--atl-border);}
+html.atl-library[data-atl-home-appearance="day"] :is(.reader-top,.reader-bottom,.reader-sidebar) {background:var(--atl-panel);color:var(--atl-text);border-color:var(--atl-border);}
+html.atl-library[data-atl-home-appearance="day"] :is(.reader-top select,.smallbtn){background:var(--atl-panel2);color:var(--atl-text);border-color:var(--atl-border);}
+html.atl-library[data-atl-home-appearance="day"] .reader-sidebar h3 {color:var(--atl-gold);}
+html.atl-library[data-atl-home-appearance="day"] .reading.dark .chapter h3 {color:inherit;}
+/* English-only inspiration remains English-only; films and episode embeds stay untouched. */
+html.atl-inspiration main,html.atl-inspiration article>div {text-align:center;}
+html.atl-inspiration main>p,html.atl-inspiration article>div>p {margin-inline:auto;}
+html.atl-inspiration article{border-color:var(--atl-border);}
+html.atl-inspiration[data-atl-home-appearance="day"]{
+ --deep:var(--atl-bg);--gold:var(--atl-gold);--ink:var(--atl-text);--muted:var(--atl-muted);
+}
+html.atl-inspiration[data-atl-home-appearance="day"] .atl-shell nav a {color:var(--atl-text);}
+html.atl-inspiration[data-atl-home-appearance="day"] .atl-shell :is(.atl-mobile-book,.atl-book) {color:#092432;}
+html.atl-inspiration[data-atl-home-appearance="day"] .atl-shell .atl-mobile-wa {color:#fff;}
+@media(max-width:740px){
+ html.atl-library .reader-top .group{justify-content:center;}
+ html.atl-library .feature img{margin-inline:auto;}
+}

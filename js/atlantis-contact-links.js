@@ -80,3 +80,48 @@
 
 /* Site-wide watermark: keep media independent of the shared contact footer. */
 ;(function(){if(window.__ATLANTIS_MEDIA_WATERMARK__||document.getElementById("atl-media-watermark-loader"))return;const s=document.createElement("script");s.id="atl-media-watermark-loader";const cur=document.currentScript;s.src=cur&&cur.src?new URL("atlantis-watermark.js",cur.src).href:"/js/atlantis-watermark.js";s.async=true;document.head.appendChild(s);})();
+
+/* Keep the older public library and inspiration pages on the same customer shell.
+   Their actual reader/film logic is not touched. Only exact public routes opt in. */
+;(()=>{
+ "use strict";
+ const path=location.pathname.replace(/^\/(?:ar|de|ru|fr|pl|it|es|cs|tr)\//,"/");
+ const library=path==="/stories.html",inspiration=location.pathname==="/travel-inspiration.html";
+ if(!library&&!inspiration)return;
+ function init(){
+  if(document.querySelector("[data-atl-shell]"))return;
+  const root=document.documentElement,lang=(root.lang||"en").split("-")[0];
+  const old=library?document.querySelector("body>header.mast"):document.querySelector("body>header");
+  const brand=library?old?.querySelector(".brand"):old?.querySelector("nav b a");
+  const oldNav=library?document.querySelector("body>nav.nav"):null;
+  const links=library?[...(old?.querySelectorAll(".langs a[hreflang]")||[])]:[];
+  if(!old||!brand||(library&&links.length!==10))return;
+  root.classList.add("atl-unified",library?"atl-library":"atl-inspiration");
+  const names={en:"English",ar:"العربية",de:"Deutsch",fr:"Français",es:"Español",it:"Italiano",pl:"Polski",cs:"Čeština",ru:"Русский",tr:"Türkçe"};
+  const labels={en:"Choose language",ar:"اختر اللغة",de:"Sprache wählen",fr:"Choisir la langue",es:"Elegir idioma",it:"Scegli la lingua",pl:"Wybierz język",cs:"Zvolte jazyk",ru:"Выбрать язык",tr:"Dil seçin"};
+  const el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n;};
+  const shell=el("div","atl-shell");shell.dataset.atlShell="1";shell.setAttribute("role","banner");
+  const quick=el("div","atl-quick"),menu=el("nav","atl-menu"),row=el("div","atl-brand-row"),slot=el("div","atl-controls");slot.dataset.atlControls="1";
+  if(inspiration){
+   const title=brand.textContent;const logo=document.createElement("img");logo.src="/assets/images/atlantis-logo-ui-144-v1.webp";logo.alt="Atlantis";logo.width=46;logo.height=46;const span=document.createElement("span");span.textContent=title;brand.replaceChildren(logo,span);
+   // This page is genuinely English-only; no invented translated page URLs.
+   const a=document.createElement("a");a.href="/travel-inspiration.html";a.lang="en";a.hreflang="en";a.setAttribute("aria-current","page");links.push(a);
+  }
+  brand.classList.add("atl-brand-link");row.append(brand,slot);
+  const details=el("details","atl-language"),summary=document.createElement("summary"),list=document.createElement("ul");
+  summary.textContent=lang.toUpperCase();summary.setAttribute("aria-label",labels[lang]||labels.en);
+  for(const a of links){const code=a.hreflang;a.textContent=names[code]||a.textContent;a.dataset.atlLang=code;const li=document.createElement("li");li.append(a);list.append(li);}
+  details.append(summary,list);row.append(details);shell.append(quick,row,menu);
+  old.before(shell);old.hidden=true;if(oldNav)oldNav.hidden=true;
+  // Existing language hrefs and canonical metadata remain exactly as published.
+  for(const href of ["/css/atlantis-unified.css","/css/atlantis-legacy-public.css"]){
+   if(![...document.querySelectorAll('link[rel="stylesheet"]')].some(l=>l.getAttribute("href")===href)){
+    const l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.append(l);
+   }
+  }
+  if(!document.querySelector('script[src$="/js/atlantis-unified.js"]')){
+   const s=document.createElement("script");s.src="/js/atlantis-unified.js";s.async=false;document.head.append(s);
+  }
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
