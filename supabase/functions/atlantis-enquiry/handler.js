@@ -17,26 +17,25 @@ export function validate(input,today=todayInCairo()){
 }
 async function hmacContact(secret,value){const encoder=new TextEncoder(),key=await crypto.subtle.importKey("raw",encoder.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return Array.from(new Uint8Array(await crypto.subtle.sign("HMAC",key,encoder.encode(value))),b=>b.toString(16).padStart(2,"0")).join("");}
 async function boundedBody(request,max=12000){if(!request.body)throw Error("body");const reader=request.body.getReader();let size=0,chunks=[];try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error("size");}chunks.push(value);}}finally{reader.releaseLock();}let bytes=new Uint8Array(size),offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.byteLength;}return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));}
-export function createHandler({env,fetchImpl=fetch,hashContact=hmacContact,readBody=boundedBody,ResponseClass=Response,today=todayInCairo}){
+export function createHandler({env,storeEnquiry,fetchImpl=fetch,hashContact=hmacContact,readBody=boundedBody,ResponseClass=Response,today=todayInCairo}){
  return async function handler(request){
-  const origin=request.headers.get("origin"), allowed=env("ATLANTIS_ENQUIRY_ORIGIN")||"https://atlantistoursegypt.com";
+  const origin=request.headers.get("origin"), allowed="https://atlantistoursegypt.com";
   const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","Vary":"Origin","X-Content-Type-Options":"nosniff","Access-Control-Allow-Origin":allowed,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type"};
   const reply=(status,code)=>new ResponseClass(JSON.stringify({ok:status===200,code}),{status,headers});
   if(origin!==allowed)return reply(403,"origin");
   if(request.method==="OPTIONS")return new ResponseClass(null,{status:204,headers});
   if(request.method!=="POST")return reply(405,"method");
   if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get("content-type")||""))return reply(415,"content_type");
-  const owner=env("ATLANTIS_ENQUIRY_OWNER_ID"),secret=env("ATLANTIS_TURNSTILE_SECRET"),hashSecret=env("ATLANTIS_ENQUIRY_HMAC_SECRET"),base=env("SUPABASE_URL"),service=env("SUPABASE_SERVICE_ROLE_KEY"),hostname=env("ATLANTIS_ENQUIRY_HOSTNAME")||"atlantistoursegypt.com";
-  if(!UUID.test(owner||"")||!secret||!hashSecret||hashSecret.length<32||!base||!service)return reply(503,"unavailable");
+  const owner=env("ATLANTIS_ENQUIRY_OWNER_ID"),secret=env("ATLANTIS_TURNSTILE_SECRET"),hashSecret=env("ATLANTIS_ENQUIRY_HMAC_SECRET"),hostname="atlantistoursegypt.com";
+  if(!UUID.test(owner||"")||!secret||!hashSecret||hashSecret.length<32||typeof storeEnquiry!=="function"||/^[123]x0+AA$/.test(secret))return reply(503,"unavailable");
   let validated;try{validated=validate(await readBody(request),today())}catch(_){return reply(400,"invalid");}
-  if(!validated)return reply(400,"invalid");
+  if(!validated||validated.token==="XXXX.DUMMY.TOKEN.XXXX")return reply(400,"invalid");
   try{
-   const ct=await fetchImpl("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({secret,response:validated.token,idempotency_key:validated.requestId})});
+   const ct=await fetchImpl("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({secret,response:validated.token,idempotency_key:validated.requestId}),signal:AbortSignal.timeout(10000)});
    if(!ct.ok)return reply(503,"unavailable");const proof=await ct.json();
    if(proof.success!==true||proof.hostname!==hostname||proof.action!=="atl_enquiry")return reply(403,"verification");
    const hash=await hashContact(hashSecret,validated.hashInput);
-   const res=await fetchImpl(base.replace(/\/$/,"")+"/rest/v1/rpc/atl_accept_enquiry",{method:"POST",headers:{"Content-Type":"application/json",apikey:service,Authorization:"Bearer "+service},body:JSON.stringify({p_owner:owner,p_request:validated.requestId,p_contact_hash:hash,p_payload:validated.payload})});
-   if(!res.ok)return reply(503,"unavailable");const result=await res.json();
+   const result=await storeEnquiry({owner,requestId:validated.requestId,contactHash:hash,payload:validated.payload});
    if(result==="created"||result==="duplicate")return reply(200,"received");
    if(result==="limited")return reply(429,"rate_limited");
    if(result==="conflict")return reply(409,"conflict");
