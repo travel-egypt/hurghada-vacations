@@ -7226,77 +7226,329 @@
       "stars": 0,
       "features": [
         "allinclusive",
-        "family"
+        "family",
+        "beach",
+        "pool",
+        "waterpark",
+        "spa",
+        "suites",
+        "sport"
       ],
       "rooms": 0,
       "airport": 0,
       "source": "https://www.panorama-resorts.com/hotel/bellagio-beach-resort-spa",
       "details": {
         "official": "https://www.panorama-resorts.com/hotel/bellagio-beach-resort-spa",
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-02",
         "meals": "all-inclusive",
         "policy": "family",
         "sources": [
+          "https://www.panorama-resorts.com/hotel/bellagio-beach-resorts-spa",
+          "https://www.panorama-resorts.com/hotel/bellagio-beach-resort-spa/family-room",
+          "https://www.panorama-resorts.com/hotel/bellagio-beach-resort-spa/deluxe-room-pool-view-1",
+          "https://www.panorama-resorts.com/hotel/bellagio-beach-resorts-spa/retaurant-bellagio",
+          "https://joinup.ua/media/2023/02/Bellagio-Beach-Resort-Spa-Al-Eng-2023.pdf",
           "https://www.booking.com/hotel/eg/panorama-bungalows-resort.html"
-        ]
+        ],
+        "beach": "private"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Deluxe, Family and Bungalow",
-            "detail": "Deluxe includes mountain, pool or sea views and a Jacuzzi category. The Family Room lists a queen and two singles; bungalows are also listed."
+            "name": "Deluxe, family and bungalow",
+            "detail": "The current hotel room catalogue lists Deluxe rooms of 32 m² (resort, pool or sea view), Family Rooms of 50 m² and Bungalows of 22 m². Family rooms are near the children's facilities; confirm exact beds, child ages and occupancy for the selected room."
           },
           {
-            "name": "Suite options",
-            "detail": "Junior and Bellagio suites are listed, along with Deluxe suites with sea view or spa bath and Princess suites with sea view or swim-up access."
+            "name": "Suites",
+            "detail": "Premium Sea View 40 m², Premium Jacuzzi 42 m², Princess sea-view or swim-up 42 m², and Junior and Bellagio suites 100 m² are listed. Check access restrictions, especially for swim-up rooms, and the precise bathroom and bed layout."
           }
         ],
         "facilities": [
           {
-            "name": "Beach and pool",
-            "detail": "At kilometre 12 on Al Ahyaa Road; the listing shows a private beach area and a heated outdoor pool with a pool bar."
+            "name": "Beach, pools and aquapark",
+            "detail": "The hotel describes a private beach, outdoor pool, shallow children's area, hydromassage and an aquapark with slides and splash areas. The 2023 hotel guide listed five pools and twelve slides; the current count, heating dates and slide height/age rules need confirmation."
           }
         ],
         "dining": [
           {
-            "name": "Six restaurants",
-            "detail": "The listing states that an à la carte dinner once per stay is included on its all-inclusive plan; confirm the current inclusions and reservation rules."
+            "name": "Dining and supplements",
+            "detail": "The current restaurant list includes Rose and Jasmin buffets, Oriental Oasis, Asian Wazuzu and Italian Trattoria. The 2023 all-inclusive guide includes selected local alcoholic and non-alcoholic drinks by the glass at set times; imported drinks, minibar and room service are extras. Confirm reservations, included restaurants and actual meal plan."
           }
         ],
         "tips": [
           {
-            "name": "Arrival, children and pets",
-            "detail": "Check-in from 14:00; checkout by noon. Children are welcome; cots depend on category and availability. Pets are not allowed."
+            "name": "Location and stay",
+            "detail": "At km 12 on Al Ahyaa Road, north of Hurghada. The official room policy lists arrival from 14:00, departure by noon and no pets. Ask about seasonal beach access, wind, water shoes, transfer timing and the exact child policy for your dates."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "ديلوكس وعائلي وبنغالو",
-                "detail": "ديلوكس بإطلالات جبل أو مسبح أو بحر وفئة بجاكوزي. الغرفة العائلية فيها سرير كوين وسريرين منفصلين، وفيه بنغالو كمان."
+                "name": "ديلوكس وعائلية وبنغالو",
+                "detail": "يعرض كتالوج الفندق الحالي غرف ديلوكس 32 م² بإطلالة المنتجع أو المسبح أو البحر، وغرف عائلية 50 م² وبنغالو 22 م². العائلية قريبة من مرافق الأطفال؛ تأكد من الأسرة والأعمار والسعة للفئة المطلوبة."
               },
               {
-                "name": "اختيارات الأجنحة",
-                "detail": "أجنحة جونيور وبيلاجيو، وديلوكس بإطلالة بحر أو حوض سبا، وبرنسيس بإطلالة بحر أو دخول مباشر للمسبح."
+                "name": "الأجنحة",
+                "detail": "تتوفر فئات بريميوم بحر 40 م² وبريميوم جاكوزي 42 م² وبرنسيس بحر أو دخول مباشر للمسبح 42 م²، وجونيور وبيلاجيو 100 م². تأكد من قيود الدخول خاصة فئات المسبح وتوزيع الأسرة والحمام."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسبح",
-                "detail": "عند الكيلو ١٢ على طريق الأحياء. الإدراج بيذكر منطقة شاطئ خاصة ومسبح خارجي مدفّأ وبار عنده."
+                "name": "الشاطئ والمسابح والأكوابارك",
+                "detail": "يصف الفندق شاطئاً خاصاً ومسبحاً خارجياً ومنطقة ضحلة للأطفال وتدليكاً مائياً وأكوابارك بالزحاليق ومناطق الرش. نشرة الفندق 2023 ذكرت خمسة مسابح و12 زحليقة؛ تأكد من العدد الحالي والتدفئة وشروط طول وعمر الأطفال."
               }
             ],
             "dining": [
               {
-                "name": "ستة مطاعم",
-                "detail": "حسب الإدراج نظام الإقامة الشاملة بيضم عشا واحد من القائمة خلال الإقامة. اتأكد من المشمول حاليًا وطريقة الحجز."
+                "name": "الطعام والإضافات",
+                "detail": "تضم القائمة الحالية بوفيهات Rose وJasmin، وOasis الشرقي وWazuzu الآسيوي وTrattoria الإيطالي. شملت نشرة 2023 مشروبات محلية مختارة كحولية وغير كحولية بالكأس في أوقات محددة، والمستورد والميني بار وخدمة الغرف إضافية. تأكد من الحجز والمطاعم المشمولة ونظام وجباتك."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والأطفال والحيوانات الأليفة",
-                "detail": "الدخول من ٢ ظهرًا والمغادرة لحد الظهر. الأطفال مرحب بيهم وأسرّة الأطفال حسب الفئة والتوافر. الحيوانات الأليفة غير مسموح بيها."
+                "name": "الموقع والإقامة",
+                "detail": "الكيلو 12 طريق الأحياء شمال الغردقة. سياسة الفندق الرسمية: الدخول من 14:00 والمغادرة حتى 12:00 ولا يسمح بالحيوانات. اسأل عن الشاطئ والرياح وأحذية البحر والترانسفير وسياسة الأطفال لمواعيدك."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Deluxe-, Familienzimmer und Bungalows",
+                "detail": "Der Hotelkatalog nennt Deluxe-Zimmer mit 32 m² (Resort-, Pool- oder Meerblick), Familienzimmer mit 50 m² und Bungalows mit 22 m². Familienzimmer liegen bei den Kinderangeboten; Betten, Kinderalter und Belegung bestätigen lassen."
+              },
+              {
+                "name": "Suiten",
+                "detail": "Premium Meerblick 40 m², Premium Jacuzzi 42 m², Princess Meerblick oder Swim-up 42 m² sowie Junior- und Bellagio-Suiten 100 m². Zutrittsregeln insbesondere für Swim-up, Bad und Bettaufteilung prüfen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand, Pools und Aquapark",
+                "detail": "Das Hotel beschreibt Privatstrand, Außenpool, flachen Kinderbereich, Hydromassage und Aquapark mit Rutschen und Wasserspielbereichen. Die Hotelinfo 2023 nannte fünf Pools und zwölf Rutschen; aktuelle Anzahl, Heizzeiten und Größen-/Altersregeln prüfen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung und Extras",
+                "detail": "Aktuell gelistet: Buffets Rose und Jasmin, orientalisches Oasis, asiatisches Wazuzu und italienisches Trattoria. Die All-inclusive-Info 2023 führt ausgewählte lokale alkoholische und alkoholfreie Getränke glasweise zu festen Zeiten auf; Importgetränke, Minibar und Zimmerservice kosten extra. Reservierung, enthaltene Restaurants und Tarif prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Aufenthalt",
+                "detail": "Km 12 an der Al-Ahyaa-Straße nördlich von Hurghada. Offizielle Zimmerregeln: Check-in ab 14 Uhr, Check-out bis 12 Uhr, keine Haustiere. Strandzugang, Wind, Badeschuhe, Transfer und Kinderregeln für Ihre Reisedaten klären."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Deluxe, семейные номера и бунгало",
+                "detail": "Каталог отеля указывает Deluxe 32 м² с видом на курорт, бассейн или море, семейные номера 50 м² и бунгало 22 м². Семейные номера рядом с детской зоной; уточняйте кровати, возраст детей и вместимость выбранной категории."
+              },
+              {
+                "name": "Люксы",
+                "detail": "Premium Sea View 40 м², Premium Jacuzzi 42 м², Princess с видом на море или выходом к бассейну 42 м², Junior и Bellagio по 100 м². Уточняйте ограничения доступа, особенно для swim-up, санузел и расположение кроватей."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж, бассейны и аквапарк",
+                "detail": "Отель описывает частный пляж, открытый бассейн, мелководную детскую зону, гидромассаж и аквапарк с горками. В справочнике 2023 указаны пять бассейнов и 12 горок: уточняйте актуальное число, подогрев, ограничения роста и возраста."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание и доплаты",
+                "detail": "В актуальном списке буфеты Rose и Jasmin, восточный Oasis, азиатский Wazuzu и итальянский Trattoria. В программе 2023 отдельные местные алкогольные и безалкогольные напитки подавались по бокалам в определённые часы; импортные напитки, мини-бар и обслуживание номера за доплату. Уточняйте бронь ресторанов и тариф."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и проживание",
+                "detail": "12-й км дороги Аль-Ахья к северу от Хургады. Официальные правила: заезд с 14:00, выезд до 12:00, без питомцев. Уточняйте доступ к пляжу, ветер, обувь для воды, трансфер и детские условия на свои даты."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Deluxe, chambres familiales et bungalows",
+                "detail": "Le catalogue de l’hôtel indique des Deluxe de 32 m² (vue resort, piscine ou mer), des familiales de 50 m² et des bungalows de 22 m². Les familiales sont proches des espaces enfants ; vérifiez lits, âge des enfants et capacité de la catégorie."
+              },
+              {
+                "name": "Suites",
+                "detail": "Premium vue mer 40 m², Premium jacuzzi 42 m², Princess vue mer ou accès piscine 42 m², Junior et Bellagio 100 m². Vérifiez les restrictions d'accès, en particulier swim-up, la salle de bain et les couchages."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage, piscines et parc aquatique",
+                "detail": "L’hôtel présente une plage privée, une piscine extérieure, une zone peu profonde pour enfants, un hydromassage et un parc avec toboggans et jeux d’eau. La fiche 2023 comptait cinq piscines et douze toboggans ; vérifiez leur nombre actuel, le chauffage et les règles de taille/âge."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration et suppléments",
+                "detail": "La liste actuelle comprend les buffets Rose et Jasmin, Oasis oriental, Wazuzu asiatique et Trattoria italien. La formule 2023 incluait des boissons locales alcoolisées et sans alcool au verre à horaires définis ; boissons importées, minibar et room service en supplément. Confirmez réservations, restaurants inclus et formule."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et séjour",
+                "detail": "Km 12, route d’Al Ahyaa au nord de Hurghada. Règles officielles : arrivée dès 14 h, départ avant midi, animaux non admis. Vérifiez accès plage, vent, chaussures d’eau, transfert et conditions enfants pour vos dates."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Deluxe, pokoje rodzinne i bungalowy",
+                "detail": "Katalog hotelu podaje Deluxe 32 m² (widok na resort, basen lub morze), rodzinne 50 m² i bungalowy 22 m². Pokoje rodzinne są blisko strefy dziecięcej; potwierdź łóżka, wiek dzieci i liczbę osób w wybranej kategorii."
+              },
+              {
+                "name": "Apartamenty",
+                "detail": "Premium z widokiem na morze 40 m², Premium z jacuzzi 42 m², Princess z widokiem na morze lub swim-up 42 m², Junior i Bellagio 100 m². Sprawdź ograniczenia dostępu, zwłaszcza swim-up, łazienkę i układ łóżek."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża, baseny i aquapark",
+                "detail": "Hotel opisuje prywatną plażę, odkryty basen, płytką strefę dla dzieci, hydromasaż oraz aquapark ze zjeżdżalniami. Informator 2023 podawał pięć basenów i 12 zjeżdżalni; potwierdź aktualną liczbę, ogrzewanie i ograniczenia wieku/wzrostu."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie i dopłaty",
+                "detail": "Aktualna lista obejmuje bufety Rose i Jasmin, orientalny Oasis, azjatycki Wazuzu i włoski Trattoria. Program 2023 obejmował wybrane lokalne napoje alkoholowe i bezalkoholowe w szklankach w ustalonych godzinach; importowane napoje, minibar i room service za dopłatą. Potwierdź rezerwacje, restauracje i formułę."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lokalizacja i pobyt",
+                "detail": "12. km drogi Al Ahyaa na północ od Hurghady. Oficjalne zasady: zameldowanie od 14:00, wymeldowanie do południa, bez zwierząt. Sprawdź dostęp do plaży, wiatr, obuwie do wody, transfer i zasady dla dzieci."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Deluxe, camere familiari e bungalow",
+                "detail": "Il catalogo dell’hotel indica Deluxe da 32 m² (vista resort, piscina o mare), Family da 50 m² e bungalow da 22 m². Le Family sono vicino alle aree per bambini; confermare letti, età e occupazione della categoria scelta."
+              },
+              {
+                "name": "Suite",
+                "detail": "Premium vista mare 40 m², Premium Jacuzzi 42 m², Princess vista mare o swim-up 42 m², Junior e Bellagio 100 m². Verificare restrizioni di accesso, soprattutto swim-up, bagno e disposizione dei letti."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia, piscine e aquapark",
+                "detail": "L’hotel descrive spiaggia privata, piscina esterna, zona bassa per bambini, idromassaggio e aquapark con scivoli e giochi d’acqua. La scheda 2023 riportava cinque piscine e dodici scivoli; confermare numero attuale, riscaldamento e limiti di età/altezza."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Pasti e supplementi",
+                "detail": "La lista attuale comprende buffet Rose e Jasmin, Oasis orientale, Wazuzu asiatico e Trattoria italiana. Il programma 2023 includeva bevande locali selezionate alcoliche e analcoliche al bicchiere in orari definiti; importate, minibar e servizio in camera a pagamento. Confermare prenotazioni, ristoranti inclusi e trattamento."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e soggiorno",
+                "detail": "Km 12 della strada Al Ahyaa a nord di Hurghada. Regole ufficiali: check-in dalle 14, check-out entro mezzogiorno, animali non ammessi. Verificare accesso al mare, vento, scarpe da acqua, transfer e condizioni bambini."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Deluxe, familiares y bungalós",
+                "detail": "El catálogo del hotel indica Deluxe de 32 m² (vistas al resort, piscina o mar), familiares de 50 m² y bungalós de 22 m². Las familiares están cerca de las zonas infantiles; confirme camas, edades y ocupación de la categoría elegida."
+              },
+              {
+                "name": "Suites",
+                "detail": "Premium vista mar 40 m², Premium Jacuzzi 42 m², Princess vista mar o swim-up 42 m², Junior y Bellagio 100 m². Confirme restricciones de acceso, sobre todo swim-up, baño y distribución de camas."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa, piscinas y parque acuático",
+                "detail": "El hotel describe playa privada, piscina exterior, zona infantil poco profunda, hidromasaje y parque acuático con toboganes. La ficha de 2023 indicaba cinco piscinas y doce toboganes; consulte número actual, climatización y límites de edad/altura."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas y suplementos",
+                "detail": "La lista actual incluye bufés Rose y Jasmin, Oasis oriental, Wazuzu asiático y Trattoria italiano. El programa de 2023 incluía bebidas locales seleccionadas con y sin alcohol por vaso en horarios definidos; importadas, minibar y servicio de habitaciones con suplemento. Confirme reservas, restaurantes incluidos y régimen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y estancia",
+                "detail": "Km 12 de la carretera Al Ahyaa al norte de Hurghada. Normas oficiales: entrada desde las 14:00, salida antes de las 12:00, no se admiten mascotas. Consulte acceso a playa, viento, calzado de agua, traslados y condiciones infantiles."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Deluxe, rodinné pokoje a bungalovy",
+                "detail": "Hotelový katalog uvádí Deluxe 32 m² (výhled na resort, bazén či moře), rodinné pokoje 50 m² a bungalovy 22 m². Rodinné pokoje jsou u dětské zóny; ověřte lůžka, věk dětí a obsazenost kategorie."
+              },
+              {
+                "name": "Apartmá",
+                "detail": "Premium výhled na moře 40 m², Premium Jacuzzi 42 m², Princess výhled na moře nebo swim-up 42 m², Junior a Bellagio 100 m². Ověřte omezení vstupu zejména u swim-up, koupelnu a rozmístění lůžek."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž, bazény a aquapark",
+                "detail": "Hotel popisuje soukromou pláž, venkovní bazén, mělkou dětskou zónu, hydromasáž a aquapark se skluzavkami. Leták 2023 uváděl pět bazénů a dvanáct skluzavek; ověřte současný počet, vyhřívání a pravidla věku/výšky."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování a příplatky",
+                "detail": "Aktuální nabídka zahrnuje bufety Rose a Jasmin, orientální Oasis, asijský Wazuzu a italskou Trattorii. Program 2023 zahrnoval vybrané místní alkoholické i nealkoholické nápoje po sklenkách v daných časech; dovozové nápoje, minibar a pokojová služba za příplatek. Ověřte rezervace, restaurace a tarif."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a pobyt",
+                "detail": "12. km silnice Al Ahyaa severně od Hurghady. Oficiální pravidla: příjezd od 14:00, odjezd do poledne, bez zvířat. Zjistěte přístup na pláž, vítr, obuv do vody, transfer a podmínky pro děti."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Deluxe, aile odaları ve bungalovlar",
+                "detail": "Otel kataloğunda resort, havuz veya deniz manzaralı 32 m² Deluxe, 50 m² aile odası ve 22 m² bungalov yer alıyor. Aile odaları çocuk alanlarına yakın; yatak, çocuk yaşı ve kapasiteyi teyit edin."
+              },
+              {
+                "name": "Süitler",
+                "detail": "Premium deniz manzaralı 40 m², Premium Jacuzzi 42 m², Princess deniz manzaralı veya havuza doğrudan erişimli 42 m², Junior ve Bellagio 100 m². Özellikle swim-up erişim kurallarını, banyo ve yatak düzenini doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj, havuzlar ve aquapark",
+                "detail": "Otel özel plaj, dış havuz, sığ çocuk alanı, hidromasaj ve kaydıraklı aquapark bildiriyor. 2023 bilgi formunda beş havuz ve on iki kaydırak vardı; güncel sayı, ısıtma ve yaş/boy kurallarını teyit edin."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek ve ek ücretler",
+                "detail": "Güncel liste Rose ve Jasmin büfeleri, Doğu mutfağından Oasis, Asya mutfağından Wazuzu ve İtalyan Trattoria'yı içeriyor. 2023 programında belirli saatlerde bardakla seçili yerel alkollü/alkolsüz içecekler dahildi; ithal içecek, minibar ve oda servisi ek ücretli. Rezervasyon, dahil restoranlar ve yemek paketini doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve konaklama",
+                "detail": "Hurgada'nın kuzeyinde Al Ahyaa yolunun 12. km'si. Resmî kurallar giriş 14:00, çıkış 12:00, evcil hayvan kabul edilmez. Plaj erişimi, rüzgâr, deniz ayakkabısı, transfer ve çocuk koşullarını tarihleriniz için sorun."
               }
             ]
           }
