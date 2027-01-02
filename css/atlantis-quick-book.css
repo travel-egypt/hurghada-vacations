@@ -72,3 +72,15 @@ html.atl-home-page.atl-motion-paused .atl-brand-backdrop{animation-play-state:pa
  html.atl-home-page .atl-home-ambient::before,html.atl-home-page .atl-brand-backdrop{animation:none!important;transform:none!important;}
  html.atl-home-page #atl-motion-toggle{display:none!important;}
 }
+
+/* Keep the fixed atmosphere visible in the shared light/day theme as well. */
+html[data-atl-home-appearance="day"].atl-home-page body {background:transparent!important;}
+html[data-atl-home-appearance="day"].atl-home-page .atl-home-ambient {background:#f5f3ea;}
+html[data-atl-home-appearance="day"].atl-home-page .atl-home-ambient::before {
+  background:radial-gradient(ellipse at 18% 22%,#74bdbf66 0%,transparent 58%),
+             radial-gradient(ellipse at 79% 76%,#dcc58777 0%,transparent 61%),
+             radial-gradient(ellipse at 78% 15%,#9edbd033 0%,transparent 43%);
+}
+html[data-atl-home-appearance="day"].atl-home-page :is(#atl-home-services,#atl-home-extra,.section-alt,.benefits,.atl-discovery-links,.atl-hear-egypt) {background:rgba(253,249,239,.70)!important;}
+html[data-atl-home-appearance="day"].atl-home-page .cta {background:rgba(218,238,233,.76)!important;}
+html[data-atl-home-appearance="day"].atl-home-page footer:not(.atl-footer-shell) {background:rgba(253,249,239,.74)!important;}
