@@ -1,0 +1,123 @@
+/* Atlantis digital library: same travel-site shell, card language and ambient
+   background, with a deliberately separate stable reading page and theme. */
+html.atl-library {
+ --bg:var(--atl-bg);--panel:var(--atl-panel);--panel2:var(--atl-panel2);
+ --paper:var(--atl-text);--gold:var(--atl-gold);--soft:var(--atl-muted);--line:var(--atl-border);
+ --serif:"DM Serif Display","Playfair Display",Georgia,serif;
+ --sans:Manrope,Lato,Arial,sans-serif;
+ --library-reader-title:"Playfair Display",Georgia,serif;
+ --library-reader-prose:Georgia,"Times New Roman",serif;
+}
+html.atl-library[lang="ar"] {
+ --serif:Cairo,Manrope,Arial,sans-serif;--sans:Cairo,Manrope,Arial,sans-serif;
+ --library-reader-title:"Noto Naskh Arabic",Georgia,serif;
+ --library-reader-prose:"Noto Naskh Arabic",Tahoma,Arial,serif;
+}
+html.atl-library[lang="ar"] :is(body,.atl-shell,.atl-public-preferences,.footer) {font-family:var(--sans)!important;}
+html.atl-library .atl-brand-link {letter-spacing:normal;min-width:0;}
+html.atl-library .atl-brand-link img{flex:none;}
+html.atl-library .atl-brand-link span {min-width:0;overflow-wrap:anywhere;}
+html.atl-library .atl-brand-link small {display:block;color:var(--atl-muted);font-size:10px;letter-spacing:normal;}
+html.atl-library .atl-language ul {padding:6px;}
+html.atl-library .atl-language li {display:block;padding:0;}
+html.atl-library .atl-language a {min-height:44px;}
+html.atl-library main>.hero {
+ background:transparent!important;border-color:var(--atl-border);color:var(--atl-text);
+}
+html.atl-library .hero::before {display:none;}
+html.atl-library .hero-grid {align-items:center;gap:clamp(24px,6vw,76px);}
+html.atl-library .hero-grid>div {min-width:0;}
+html.atl-library .hero-grid>div:first-child {text-align:center;}
+html.atl-library .hero h1 {margin-inline:auto;color:var(--atl-text);font-family:var(--serif)!important;line-height:1.25;}
+html.atl-library .hero .deck {margin-inline:auto;color:var(--atl-muted);}
+html.atl-library :is(.hero-note,.future-note,.notebox,.reader-bottom p) {color:var(--atl-muted);}
+html.atl-library :is(.kicker,.future span,.resume) {color:var(--atl-gold);}
+html.atl-library .cover-shell {
+ width:min(85%,310px);max-width:none;transform:none!important;border:1.5px solid var(--atl-border);
+ border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgba(3,29,48,.2);
+}
+html.atl-library .cover-shell::after{display:none;}
+html.atl-library .cover-shell img {display:block;width:100%;height:auto;object-fit:contain;}
+html.atl-library :is(.actions,.meta,.strip .wrap) {justify-content:center;}
+html.atl-library .btn {border-radius:12px;min-height:44px;background:var(--atl-panel);color:var(--atl-text);border-color:var(--atl-border);}
+html.atl-library .btn.primary {background:var(--atl-page-cta,#dfb35e);color:#092432;border-color:var(--atl-page-cta,#dfb35e);}
+html.atl-library .btn:hover {border-color:var(--atl-sea);}
+html.atl-library .strip {background:var(--atl-page-sheet,var(--atl-panel));border-color:var(--atl-border);text-align:center;}
+html.atl-library .strip strong {color:var(--atl-gold);}
+html.atl-library .strip span {color:var(--atl-muted);}
+html.atl-library .sec-head {margin-inline:auto;text-align:center;}
+html.atl-library .sec-head p {margin-inline:auto;}
+html.atl-library .sec-head p:not(.kicker) {color:var(--atl-muted);}
+html.atl-library :is(.feature,.future,.atl-shorts-card) {
+ background:var(--atl-panel);color:var(--atl-text);border:1.5px solid var(--atl-border);
+ border-radius:20px;box-shadow:0 8px 24px rgba(3,29,48,.15);min-width:0;text-align:center;
+}
+html.atl-library .feature {grid-template-columns:minmax(160px,240px) minmax(0,1fr);}
+html.atl-library .feature img {display:block;width:min(100%,210px);height:auto;margin-inline:auto;border:1px solid var(--atl-border);border-radius:8px;box-shadow:none;}
+html.atl-library .feature p {margin-inline:auto;}
+html.atl-library :is(.feature h3,.future h3,.atl-shorts-section h2,.atl-shorts-section h3) {color:var(--atl-text);font-family:var(--serif);}
+html.atl-library :is(.feature p,.future p,.atl-shorts-card p,.atl-shorts-intro) {color:var(--atl-muted);}
+html.atl-library .feature .kicker {color:var(--atl-gold);}
+html.atl-library .pill {background:var(--atl-panel2);color:var(--atl-text);border-color:var(--atl-border);}
+html.atl-library .rail {gap:clamp(16px,2vw,24px);grid-template-columns:repeat(3,minmax(0,1fr));}
+html.atl-library .atl-shorts-section {background:var(--atl-page-sheet,var(--atl-panel));color:var(--atl-text);border-color:var(--atl-border);}
+html.atl-library .atl-shorts-grid {gap:clamp(16px,2vw,24px);}
+html.atl-library .atl-shorts-card {justify-items:center;}
+html.atl-library .atl-shorts-card .atl-shorts-audio,html.atl-library .atl-shorts-card a,html.atl-library .atl-shorts-credit summary {color:var(--atl-gold);}
+html.atl-library .atl-shorts-credit {border-color:var(--atl-border);color:var(--atl-muted);}
+html.atl-library .atl-shorts-credit ul {text-align:start;}
+/* Do not change the user's chapter selection, font size, reading progress,
+   local saved dark/light preference or the printed-book typography. */
+html.atl-library .reader-zone {background:var(--atl-page-sheet,var(--atl-panel));border-color:var(--atl-border);}
+html.atl-library .reader-heading {color:var(--atl-text);}
+html.atl-library :is(.reader-top,.reader-bottom,.reader-sidebar) {
+ background:var(--atl-panel);border-color:var(--atl-border);color:var(--atl-text);
+}
+html.atl-library .reader-top {border-radius:16px 16px 0 0;}
+html.atl-library .reader-bottom {border-radius:0 0 16px 16px;}
+html.atl-library .reader-grid {border-color:var(--atl-border);}
+html.atl-library .reader-sidebar h3 {color:var(--atl-gold);text-align:start;}
+html.atl-library .reader-sidebar a:is(:hover,.active) {color:var(--atl-gold);}
+html.atl-library .reader-zone :is(select,.smallbtn) {
+ min-height:44px;max-width:100%;background:var(--atl-panel2);color:var(--atl-text);border-color:var(--atl-border);border-radius:9px;
+}
+html.atl-library .reader-zone :is(select,.smallbtn):focus-visible {outline:3px solid var(--atl-sea);outline-offset:2px;}
+html.atl-library .track {background:var(--atl-panel2);}
+html.atl-library .track>div {background:var(--atl-gold);}
+html.atl-library .reading {background:#ede6d7;color:#263c41;}
+html.atl-library .reading.dark {background:#132830;color:#d6dfd5;}
+html.atl-library.atl-unified .reading .chapter h3 {
+ font-family:var(--library-reader-title)!important;
+ text-align:start;color:inherit;line-height:1.3;
+}
+html.atl-library.atl-unified .reading .chapter p:not(.kicker) {
+ font-family:var(--library-reader-prose)!important;
+ text-align:start;
+}
+html.atl-library[lang="ar"].atl-unified .reading .chapter h3{line-height:1.5;}
+html.atl-library .reading .chapter .kicker {color:#487e80;text-align:start;}
+html.atl-library .reading.dark .chapter .kicker {color:#d0b17b;}
+html.atl-library .footer .wrap {justify-content:center;text-align:center;}
+html.atl-library .footer :is(p,a) {color:var(--atl-muted);}
+html.atl-library .footer a {text-decoration:underline;text-underline-offset:.15em;}
+@media(max-width:740px){
+ html.atl-library .hero-grid,html.atl-library .feature,html.atl-library .rail,html.atl-library .atl-shorts-grid {grid-template-columns:minmax(0,1fr);}
+ html.atl-library .feature img {width:min(75%,210px);}
+ html.atl-library .hero h1 {font-size:clamp(30px,8vw,48px);}
+ html.atl-library .reader-zone select {font-size:16px;}
+ html.atl-library .cover-shell {width:min(77%,270px);}
+}
+
+/* Keep keyboard navigation available without the former off-canvas RTL overflow.
+   A one-pixel clipped fixed box stays inside the viewport in every writing direction. */
+html.atl-library .skip {
+ position:fixed;inset:auto;inset-block-start:8px;inset-inline-start:8px;
+ width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;
+ white-space:nowrap;clip:rect(0,0,0,0);clip-path:inset(50%);
+}
+html.atl-library .skip:focus {
+ width:auto;height:auto;max-width:calc(100vw - 16px);
+ padding:12px;overflow:visible;white-space:normal;overflow-wrap:anywhere;
+ clip:auto;clip-path:none;z-index:1000;
+ background:#ede6d7;color:#142b33;outline:2px solid #142b33;outline-offset:2px;
+}
