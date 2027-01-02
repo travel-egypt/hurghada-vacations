@@ -354,3 +354,31 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
+/* Bridge the 90 existing Nile catalogue/vessel pages into the same public shell.
+   Move the real language anchors (and keep their exact relative URLs), preserve
+   the breadcrumb, gallery, quote form and all existing enquiry handlers. */
+;(()=>{
+ "use strict";
+ const root=document.documentElement;
+ if(!/^\/tours\/nile-[a-z0-9-]+-(?:en|ar|de|fr|es|it|pl|cs|ru|tr)\.html$/.test(location.pathname))return;
+ const old=document.querySelector("body>header"),brand=old?.querySelector(".brand"),legacy=old?.querySelector(".langs");
+ const links=legacy?[...legacy.querySelectorAll("a[hreflang]")]:[];
+ if(!old||!brand||links.length!==10||document.querySelector("[data-atl-shell]"))return;
+ root.classList.add("atl-unified","atl-nile");
+ const words={en:"English",ar:"العربية",de:"Deutsch",fr:"Français",es:"Español",it:"Italiano",pl:"Polski",cs:"Čeština",ru:"Русский",tr:"Türkçe"};
+ const labels={en:"Choose language",ar:"اختر اللغة",de:"Sprache wählen",fr:"Choisir la langue",es:"Elegir idioma",it:"Scegli la lingua",pl:"Wybierz język",cs:"Zvolte jazyk",ru:"Выбрать язык",tr:"Dil seçin"};
+ const lang=(root.lang||"en").split("-")[0],el=(tag,cls)=>{const n=document.createElement(tag);n.className=cls;return n;};
+ const shell=el("div","atl-shell");shell.dataset.atlShell="1";shell.setAttribute("role","banner");
+ const quick=el("div","atl-quick"),menu=el("nav","atl-menu"),row=el("div","atl-brand-row"),slot=el("div","atl-controls");
+ slot.dataset.atlControls="1";
+ brand.classList.add("atl-brand-link");row.append(brand,slot);
+ const details=el("details","atl-language"),summary=document.createElement("summary"),list=document.createElement("ul");
+ summary.textContent=lang.toUpperCase();summary.setAttribute("aria-label",labels[lang]||labels.en);
+ for(const a of links){const code=a.hreflang;a.textContent=words[code]||a.textContent;a.dataset.atlLang=code;const li=document.createElement("li");li.append(a);list.append(li);}
+ details.append(summary,list);row.append(details);shell.append(quick,row,menu);
+ old.before(shell);legacy.remove();old.classList.add("atl-nile-trail");
+ if(!document.querySelector('script[src$="/js/atlantis-unified.js"]')){
+  const s=document.createElement("script");s.src="/js/atlantis-unified.js";s.async=false;document.head.append(s);
+ }
+})();

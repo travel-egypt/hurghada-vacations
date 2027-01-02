@@ -280,3 +280,46 @@ const ATL_SHELL_ROUTES={"all-tours.html":{"en":"all-tours.html","de":"de/all-tou
   if(document.readyState!=="complete")window.addEventListener("load",setup,{once:true});
   window.addEventListener("pageshow",setup);
 })();
+
+/* Presentation shared by public customer pages, independently of forms or data.
+   Home already has these controls and its own ambient layer. */
+;(()=>{
+ "use strict";
+ const root=document.documentElement;
+ if(root.classList.contains("atl-home-page"))return;
+ const page=location.pathname.replace(/^\/(?:ar|de|ru|fr|pl|it|es|cs|tr)\//,"/").replace(/\/hotels\/$/,"/hotels/index.html");
+ if(!/^\/(?:hotels|tours|features|guides)\/[a-z0-9-]+\.html$/.test(page)&&!/^\/(?:all-tours|booking|contact|stories|hurghada|hurghada-price-guide|hurghada-market|price-list|offers|atlantis-companion|travel-inspiration)\.html$/.test(page))return;
+ const COPY={
+ en:["Display","Night","Day","Pause background motion","Resume background motion"],
+ ar:["المظهر","ليلي","نهاري","إيقاف حركة الخلفية مؤقتًا","استئناف حركة الخلفية"],
+ de:["Darstellung","Nacht","Tag","Hintergrundbewegung pausieren","Hintergrundbewegung fortsetzen"],
+ fr:["Affichage","Nuit","Jour","Mettre le fond animé en pause","Reprendre le fond animé"],
+ it:["Aspetto","Notte","Giorno","Metti in pausa lo sfondo","Riprendi lo sfondo"],
+ es:["Apariencia","Noche","Día","Pausar el fondo animado","Reanudar el fondo animado"],
+ pl:["Wygląd","Noc","Dzień","Wstrzymaj ruch tła","Wznów ruch tła"],
+ ru:["Оформление","Ночь","День","Приостановить фон","Возобновить фон"],
+ cs:["Vzhled","Noc","Den","Pozastavit pohyb pozadí","Obnovit pohyb pozadí"],
+ tr:["Görünüm","Gece","Gündüz","Arka plan hareketini duraklat","Arka plan hareketini sürdür"]
+ };
+ function ready(){
+  const shell=document.querySelector("[data-atl-shell]");
+  if(!shell||root.classList.contains("atl-public-look"))return;
+  const lang=(root.lang||"en").split("-")[0],t=COPY[lang]||COPY.en;
+  root.classList.add("atl-public-look");
+  if(page==="/features/travel-wallet.html")root.classList.add("atl-public-wallet");
+  if(page==="/features/stay-navigator.html")root.classList.add("atl-public-stay");
+  if(/^\/guides\/(?:hurghada-airport-arrival|egypt-sim-esim-phone-registration)\.html$/.test(page))root.classList.add("atl-public-arrival");
+  const ambient=document.createElement("div");ambient.className="atl-public-ambient";ambient.setAttribute("aria-hidden","true");document.body.prepend(ambient);
+  const pref=document.createElement("div");pref.className="atl-public-preferences";pref.setAttribute("role","group");pref.setAttribute("aria-label",t[0]);
+  const mode=root.dataset.atlHomeAppearance==="day"?"day":"night";
+  for(const [value,label] of [["night",t[1]],["day",t[2]]]){
+   const b=document.createElement("button");b.type="button";b.dataset.atlHomeTheme=value;b.textContent=(value==="night"?"☾ ":"☀ ")+label;
+   b.setAttribute("aria-pressed",String(value===mode));pref.append(b);
+  }
+  const pause=document.createElement("button");pause.type="button";pause.className="atl-public-motion-toggle";pause.textContent=t[3];pause.setAttribute("aria-pressed","false");
+  pause.addEventListener("click",()=>{const stopped=!root.classList.contains("atl-public-motion-paused");root.classList.toggle("atl-public-motion-paused",stopped);pause.setAttribute("aria-pressed",String(stopped));pause.textContent=stopped?t[4]:t[3];});pref.append(pause);
+  const row=shell.querySelector(".atl-brand-row");
+  if(row)row.insertAdjacentElement("afterend",pref);else shell.append(pref);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ready,{once:true});else ready();
+})();

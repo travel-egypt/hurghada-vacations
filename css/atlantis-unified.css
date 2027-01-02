@@ -419,3 +419,166 @@ html :is(.hero#top,.atl-booking .hero)>.atl-wm-badge,
 html :has(>img):not(:has(>video,>iframe))>.atl-wm-badge {
   display:none!important;
 }
+
+/* Public appearance parity with the approved homepage (2027-01).
+   The runtime applies this only to customer pages which have the shared shell. */
+html.atl-public-look {
+ --atl-page-sheet:rgba(5,27,39,.30);--atl-page-card:rgba(5,27,39,.48);
+ --atl-page-header:rgba(5,27,39,.82);--atl-page-cta:#dfb35e;
+ background:var(--atl-bg)!important;color:var(--atl-text)!important;
+}
+html.atl-public-look[data-atl-home-appearance="day"]{
+ --atl-page-sheet:rgba(253,249,239,.30);--atl-page-card:rgba(253,249,239,.56);
+ --atl-page-header:rgba(253,249,239,.82);--atl-page-cta:#e6bd71;
+}
+html.atl-public-look.atl-unified body,html.atl-public-look.atl-transfer body,
+html.atl-public-look.atl-public-wallet body,html.atl-public-look.atl-public-stay body {
+ margin:0;background:transparent!important;color:var(--atl-text)!important;
+}
+/* Flowing Red Sea light and Egyptian sand, behind every homepage section.
+   Two oversized, compositor-friendly layers move across a fixed viewport; no media, JS or layout work. */
+html.atl-public-look body {isolation:isolate;background:transparent!important;}
+html.atl-public-look .atl-public-ambient {
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:#082633;
+  --atl-flow-field:
+    radial-gradient(ellipse at 15% 20%,#1e5b67 0%,transparent 52%),
+    radial-gradient(ellipse at 83% 75%,#245e56 0%,transparent 53%),
+    linear-gradient(128deg,#102e40 14%,#1a5462 38%,#153d50 62%,#264e4d 80%,#0a2837);
+  --atl-flow-light:
+    radial-gradient(ellipse 92% 47% at 25% 78%,transparent 43%,#70c9bd36 49%,#32a7b31f 55%,transparent 65%),
+    radial-gradient(ellipse 83% 45% at 78% 23%,transparent 45%,#dbb76e2b 50%,#d9b86312 56%,transparent 63%);
+}
+html.atl-public-look .atl-public-ambient::before,
+html.atl-public-look .atl-public-ambient::after {
+  content:"";position:absolute;pointer-events:none;
+}
+html.atl-public-look .atl-public-ambient::before {
+  inset:-42%;background:var(--atl-flow-field);
+  animation:atl-public-drift 11s ease-in-out infinite alternate;
+}
+html.atl-public-look .atl-public-ambient::after {
+  inset:-55%;background:var(--atl-flow-light);
+  animation:atl-public-light 15s ease-in-out infinite alternate;
+}
+@keyframes atl-public-drift {
+  from {transform:translate3d(-19%,-12%,0) rotate(-7deg)}
+  to {transform:translate3d(19%,12%,0) rotate(7deg)}
+}
+@keyframes atl-public-light {
+  from {transform:translate3d(17%,-10%,0) rotate(9deg)}
+  to {transform:translate3d(-17%,12%,0) rotate(-9deg)}
+}
+/* Daylight keeps the same travel atmosphere in brighter Mediterranean / Red Sea colours. */
+html[data-atl-home-appearance="day"].atl-public-look body {background:transparent!important;}
+html[data-atl-home-appearance="day"].atl-public-look .atl-public-ambient {
+  background:#f5f3ea;
+  --atl-flow-field:
+    radial-gradient(ellipse at 17% 18%,#65c1ba 0%,transparent 53%),
+    radial-gradient(ellipse at 80% 76%,#e2b95e 0%,transparent 52%),
+    linear-gradient(125deg,#f7ebc3 9%,#72c7bf 38%,#edecd9 59%,#e5c379 78%,#a0d6d0);
+  --atl-flow-light:
+    radial-gradient(ellipse 92% 47% at 25% 78%,transparent 43%,#398d9160 49%,#78cabc32 55%,transparent 65%),
+    radial-gradient(ellipse 83% 45% at 78% 23%,transparent 45%,#fffaf6d0 50%,#f9ebcb66 56%,transparent 63%);
+}
+
+html.atl-public-look.atl-public-motion-paused .atl-public-ambient::before,
+html.atl-public-look.atl-public-motion-paused .atl-public-ambient::after {animation-play-state:paused;}
+html.atl-public-look .atl-public-preferences {
+ display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;
+ padding:6px 12px 10px;
+}
+html.atl-public-look .atl-public-preferences button {
+ min-height:42px;max-width:100%;padding:6px 13px;border:1px solid var(--atl-border);
+ border-radius:8px;background:var(--atl-panel);color:var(--atl-text);font:700 13px/1.4 Manrope,Arial,sans-serif;
+ text-align:center;cursor:pointer;overflow-wrap:anywhere;
+}
+html.atl-public-look .atl-public-preferences button[aria-pressed="true"] {
+ background:var(--atl-page-cta);color:#092432;border-color:#bd9958;
+}
+html.atl-public-look .atl-public-preferences button:focus-visible {
+ outline:3px solid var(--atl-sea);outline-offset:2px;
+}
+html.atl-public-look .atl-public-motion-toggle{font-size:12px!important;font-weight:600!important;}
+@media(prefers-reduced-motion:reduce){
+ html.atl-public-look .atl-public-ambient::before,html.atl-public-look .atl-public-ambient::after{animation:none!important;transform:none!important;}
+ html.atl-public-look .atl-public-motion-toggle{display:none!important;}
+}
+html.atl-public-look .atl-shell {background:var(--atl-page-header);}
+html.atl-public-look .atl-brand-link span{text-align:center;}
+html.atl-public-look :is(footer,.atl-footer-shell){background:var(--atl-page-card)!important;text-align:center;color:var(--atl-text)!important;}
+html.atl-public-look .atl-footer-shell :is(.atl-footer-inner,.atl-footer-links){justify-content:center;text-align:center;}
+html.atl-public-look footer :is(.footer-grid,.footer-extras,.footer-bottom,.footer-links){text-align:center;}
+html.atl-public-look footer .footer-links{padding-inline-start:0;}
+html.atl-public-look footer .footer-social{justify-content:center;}
+html.atl-public-look body>main,
+html.atl-public-look.atl-tour .at-master,
+html.atl-public-look.atl-tour main[class$="-story"] {
+ background:transparent!important;
+}
+/* Center display typography, not comparative tables, narrative text, chat logs or menus. */
+html.atl-public-look:not(.atl-companion) main :is(h1,h2,h3) {text-align:center;}
+html.atl-public-look :is(.section-heading,.section-header,.hero-content,.hero-inner,.hero-pills,.form-heading,.ht-hero,.ht-kicker,.ht-crumb,.ht-count,.ht-card,.ht-quote-note,.ht-quote-hint,.ht-quote-summary,.at-kicker,.at-price,.at-book,.at-static-book,.tr-hero-new,.tr-hero-photo figcaption,.arr-hero,.wallet-hero,.stay-hero) {text-align:center;}
+html.atl-public-look :is(.section-heading,.section-header,.hero-content,.hero-inner,.ht-hero,.at-master) :is(h1,h2,p.intro,p.lead,.section-description,.hero-subtitle) {margin-inline:auto;}
+html.atl-public-look :is(.section-header,.section-heading,.hero-content,.hero-inner,.ht-hero) > p{margin-inline:auto;text-align:center;}
+html.atl-public-look :is(.ht-actions,.ht-filter-chips,.tr-actions,.hero-note,.hero-pills,.cta-actions) {justify-content:center;}
+html.atl-public-look :is(.ht-card,.tour-card) :is(.card-body,.card-bottom,.ht-card-top,.ht-tags,.ht-actions,.ht-hotel-photo figcaption,.ht-profile-item) {text-align:center;justify-content:center;}
+html.atl-public-look .ht .ht-tags {justify-content:center;}
+html.atl-public-look :is(.tour-card .card-body,.tour-card .card-bottom,.offer .card-body,.contact-grid .panel,.arr-panel figcaption,.at-master figcaption) {text-align:center;}
+/* Translucent page-level and summary panels; preserve high-contrast interactive fields,
+   photo/video artwork, read-only message drafts, map controls and comparative table cells. */
+html.atl-public-look.atl-booking .booking-shell{background:none!important;}
+html.atl-public-look.atl-booking :is(.form-card,.contact-card,.side-card),
+html.atl-public-look.atl-catalog :is(.panel,.tour-card,.editorial,.recommendations a,.cta),
+html.atl-public-look.atl-contact .contact-grid .panel,
+html.atl-public-look.atl-city :is(.content-section.soft,.facts,.tip),
+html.atl-public-look.atl-weather :is(.weather-card:not(.home),.hour-card,.sea-card,.comparison-result,.info-note,.cta-section),
+html.atl-public-look.atl-list .menu-section,
+html.atl-public-look.atl-offers .offer,
+html.atl-public-look.atl-price :is(.controls-bar,.rate-note,.ask-box,.tour-box),
+html.atl-public-look .ht :is(.ht-panel,.ht-card,.ht-hero:not(.ht-profile-has-photo)),
+html.atl-public-look .at-master :is(.at-book,.at-static-book:not(a)),
+html.atl-public-look.atl-transfer :is(.tr-panel,.tr-hero-new,.tr-photos),
+html.atl-public-look .arr-guide :is(.arr-hero,.arr-panel),
+html.atl-public-look :is(.wallet-hero,.wallet-panel,.wallet-offline,.stay-hero,.stay-panel) {
+ background:var(--atl-page-card)!important;
+}
+html.atl-public-look.atl-weather :is(.hourly-section,.sea-section) {background:var(--atl-page-sheet)!important;}
+html.atl-public-look.atl-booking :is(.form-card,.side-card,.contact-card) {text-align:center;}
+html.atl-public-look.atl-booking .form-heading{flex-direction:column;align-items:center;justify-content:center;}
+html.atl-public-look.atl-booking .hero>.hero-inner :is(h1,p) {margin-inline:auto;}
+html.atl-public-look.atl-booking .field-grid{align-items:end;gap:clamp(12px,2vw,18px);}
+html.atl-public-look .ht :is(.ht-hero,.ht-panel) > p {margin-inline:auto;text-align:center;}
+html.atl-public-look .ht .ht-fields {align-items:end;}
+html.atl-public-look .at-master :is(.at-book,.at-static-book) {text-align:center;}
+html.atl-public-look.atl-transfer .tr-panel>p {text-align:center;}
+html.atl-public-look.atl-transfer :is(.tr-filters,.tr-form-grid) {align-items:end;}
+html.atl-public-look :is(.arr-hero,.wallet-hero,.stay-hero)>p{margin-inline:auto;text-align:center;}
+html.atl-public-look.atl-nile :is(main,.atl-nile-trail){text-align:center;}
+/* Native input direction and validation remain unchanged. Read-only enquiry drafts,
+   chat input, calculator result tables and free-form editorial text keep natural alignment. */
+html.atl-public-look :is(.field,.ht-fields,.at-book,.tr-filters,.tr-form-grid,.nile-quote-grid) :is(label,span) {text-align:center;}
+html.atl-public-look :is(.field,.ht-fields,.at-book,.tr-filters,.tr-form-grid,.nile-quote-grid) :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea:not([readonly])) {
+ box-sizing:border-box;min-width:0;max-width:100%;text-align:center;
+}
+html.atl-public-look :is(.field,.ht-fields,.at-book,.tr-filters,.tr-form-grid,.nile-quote-grid) select{text-align-last:center;}
+html.atl-public-look :is(.field,.ht-fields,.at-book,.tr-filters,.tr-form-grid,.nile-quote-grid) textarea[readonly]{text-align:start;}
+html.atl-public-look :is(.field,.ht-fields,.at-book,.tr-filters,.tr-form-grid,.nile-quote-grid) :is(input,select,textarea):focus-visible{outline:3px solid var(--atl-sea);outline-offset:2px;}
+html.atl-public-look .ht :is(.ht-hero,.ht-card,.ht-panel) {min-width:0;}
+/* Utilities with independent legacy colour variables follow the global theme without
+   changing transactions, stored data, AI responses, navigation or calculations. */
+html.atl-public-look:is(.atl-public-wallet,.atl-public-stay)[data-atl-home-appearance="day"] {
+ --navy:var(--atl-bg);--panel:var(--atl-panel);--gold:var(--atl-gold);--ink:var(--atl-text);--muted:var(--atl-muted);--line:var(--atl-border);
+ color-scheme:light;
+}
+html.atl-public-look.atl-public-arrival[data-atl-home-appearance="day"] .arr-guide{
+ --arr-bg:var(--atl-bg);--arr-panel:var(--atl-panel);--arr-gold:var(--atl-gold);--arr-text:var(--atl-text);--arr-muted:var(--atl-muted);
+}
+@media(max-width:700px){
+ html.atl-public-look .atl-public-preferences{gap:6px;padding:5px 10px 9px;}
+ html.atl-public-look .atl-public-preferences button{min-height:44px;padding:6px 10px;}
+ html.atl-public-look .atl-public-motion-toggle{max-width:100%;}
+ html.atl-public-look.atl-booking .field-grid{grid-template-columns:minmax(0,1fr);}
+ html.atl-public-look :is(.ht .ht-fields,.tr-form-grid,.tr-filters){grid-template-columns:minmax(0,1fr);}
+ html.atl-public-look :is(.field,.ht-fields,.at-book,.tr-form-grid,.tr-filters,.nile-quote-grid) :is(input:not([type=hidden]),select,textarea){font-size:16px;}
+}
