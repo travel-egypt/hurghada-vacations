@@ -17064,7 +17064,7 @@
       "id": "grand-waterworld-makadi",
       "name": "Grand Waterworld Makadi",
       "area": "makadi",
-      "district": "",
+      "district": "Makadi Bay",
       "stars": 4,
       "features": [
         "family",
@@ -17074,104 +17074,280 @@
         "pool"
       ],
       "rooms": 0,
-      "airport": 0,
+      "airport": 25,
       "source": "https://redseahotels.com/resorts/makadi-bay/grand-waterworld-makadi/",
       "details": {
         "official": "https://redseahotels.com/resorts/makadi-bay/grand-waterworld-makadi/",
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-02",
         "beach": "sandy-private",
         "meals": "all-inclusive",
         "policy": "family",
         "heated": "seasonal",
         "sources": [
+          "https://redseahotels.com/resorts/makadi-bay/grand-waterworld-makadi/",
+          "https://www.onextour.bg/asset/hotel/3710/grand-waterworld-original-fact-sheet.pdf",
+          "https://www.redseaholidays.co.uk/en/destinations/egypt/makadi-bay/makadi-bay/grand-waterworld-makadi-hotel",
+          "https://www.eti.de/redseahotels/grand-waterworld-makadi/",
           "https://www.booking.com/hotel/eg/makadi-family-star.en-gb.html"
         ]
       },
       "profile": {
         "rooms": [
           {
-            "name": "Junior Suite",
-            "detail": "Private balcony, lounge area and garden, pool or sea-view options."
-          },
-          {
-            "name": "Grand Suite",
-            "detail": "The listing describes a separate living room and private balcony. Confirm available view, bedding and capacity."
+            "name": "Rooms and suites",
+            "detail": "The dated 19 Sep 2024 hotel fact sheet lists Junior Suites 52 m², Family Suites 53 or 62 m² and Royal Suites 53 m². The current hotel site also lists Happy Baby and Grand Suites. Confirm room layout, beds and occupancy; Family Star annex is a separate booking category."
           }
         ],
         "facilities": [
           {
             "name": "Water park and beach",
-            "detail": "Private sandy beach with an on-site water park. Listed attractions include slides, wave pool, Flow Rider and lazy river."
-          },
-          {
-            "name": "Pools and wellness",
-            "detail": "Several swimming pools, including a kids’ pool, plus a spa and fitness centre."
-          },
-          {
-            "name": "Other services",
-            "detail": "Free private parking and airport shuttle listed. The fine print limits Wi-Fi to the lobby."
+            "detail": "Private sandy beach, slides including Aqua Loop, wave pool, FlowRider and lazy river. Some pools are heated seasonally; confirm slide age/height limits, operating hours and any fees."
           }
         ],
         "dining": [
           {
-            "name": "Dining",
-            "detail": "Buffet meals and à la carte restaurants, including Italian, Mexican and international options. Vegetarian and halal breakfast options are listed."
+            "name": "Dining and drinks",
+            "detail": "Buffets and à la carte restaurants. The 2024 fact sheet and Red Sea Holidays list selected local alcoholic drinks 10:00–midnight; imports, fresh juices, minibar, selected dishes and some outlets cost extra. Confirm exact tariff and market."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00 and check-out by 12:00; notify the property of your arrival time."
-          },
-          {
-            "name": "Children and pets",
-            "detail": "Children are welcome; under-18s need a parent or guardian at check-in. Cots for ages 0–2 can be requested, subject to availability; no extra beds or pets are listed."
+            "name": "Location and eligibility",
+            "detail": "Airport approximately 25 km per hotel fact sheet and tour operator. Hotel markets itself as 4-star plus; some sellers list five stars. The 2024 sheet lists 563 rooms, not confirmed as current. Confirm family/couple eligibility, ages and nationality/residency terms before requesting availability."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "جناح جونيور",
-                "detail": "شرفة خاصة ومنطقة جلوس وخيارات إطلالة على الحديقة أو المسبح أو البحر."
-              },
-              {
-                "name": "جناح جراند",
-                "detail": "يذكر الإعلان غرفة معيشة منفصلة وشرفة خاصة. تأكّد من الإطلالة والأسرّة والسعة عند الحجز."
+                "name": "الغرف والأجنحة",
+                "detail": "نشرة الفندق بتاريخ 19 سبتمبر 2024 تذكر جونيور سويت 52 م²، العائلية 53 أو 62 م²، والملكية 53 م². الموقع الحالي يذكر Happy Baby وGrand Suite أيضًا. أكد توزيع الغرفة والأسرّة والإشغال؛ ملحق Family Star فئة حجز منفصلة."
               }
             ],
             "facilities": [
               {
                 "name": "الأكوا بارك والشاطئ",
-                "detail": "شاطئ رملي خاص وأكوا بارك داخل المنتجع، فيها منزلقات ومسبح أمواج وجهاز محاكاة ركوب الأمواج ونهر هادئ."
-              },
-              {
-                "name": "المسابح والاسترخاء",
-                "detail": "عدة مسابح من بينها مسبح أطفال، إلى جانب سبا وجيم."
-              },
-              {
-                "name": "خدمات أخرى",
-                "detail": "موقف خاص مجاني وخدمة نقل من وإلى المطار. الشروط التفصيلية تذكر أن الواي فاي في اللوبي فقط."
+                "detail": "شاطئ رملي خاص ومنزلقات منها Aqua Loop ومسبح أمواج وFlowRider ونهر هادئ. تُدفأ بعض المسابح موسميًا؛ أكد شروط السن والطول ومواعيد التشغيل والرسوم."
               }
             ],
             "dining": [
               {
-                "name": "المطاعم",
-                "detail": "بوفيهات ومطاعم حسب الطلب، منها إيطالي ومكسيكي وعالمي. خيارات إفطار نباتية وحلال بحسب الإعلان."
+                "name": "المطاعم والمشروبات",
+                "detail": "بوفيهات ومطاعم حسب الطلب. نشرة 2024 وRed Sea Holidays تذكران المشروبات الكحولية المحلية المختارة من 10 صباحًا حتى منتصف الليل؛ المستوردة والعصائر الطازجة والميني بار وبعض الأطباق والمنافذ برسوم إضافية. أكد السعر والسوق."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. يُطلب إبلاغ الفندق بموعد الوصول المتوقع."
-              },
+                "name": "الموقع والأهلية",
+                "detail": "المطار نحو 25 كم وفق نشرة الفندق ومنظم الرحلات. الفندق يعلن 4 نجوم بلس وبعض البائعين 5 نجوم. نشرة 2024 تذكر 563 غرفة، العدد الحالي غير مؤكد. أكد شروط العائلات والأزواج والأعمار والجنسية والإقامة قبل طلب التوافر."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "الأطفال والحيوانات",
-                "detail": "الأطفال مرحّب بهم؛ من هم دون ١٨ عامًا يسجلون الوصول مع ولي أمر. يمكن طلب سرير رضيع لعمر ٠–٢ سنة حسب التوافر. لا تتوفر أسرّة إضافية ولا يُسمح بالحيوانات الأليفة."
-              },
+                "name": "Zimmer und Suiten",
+                "detail": "Das Hotel-Faktenblatt vom 19.09.2024 nennt Junior-Suiten 52 m², Familiensuiten 53 oder 62 m² und Royal-Suiten 53 m². Die aktuelle Website nennt auch Happy Baby und Grand Suite. Aufteilung, Betten und Belegung klären; Family Star ist separat buchbar."
+              }
+            ],
+            "facilities": [
               {
-                "name": "شروط الحجز",
-                "detail": "عنوان الإعلان يذكر الأزواج والعائلات، لكن الشروط التفصيلية تذكر العائلات فقط. أكّد الأهلية مع الفندق قبل الدفع."
+                "name": "Aquapark und Strand",
+                "detail": "Privater Sandstrand, Rutschen inklusive Aqua Loop, Wellenpool, FlowRider und Strömungskanal. Einige Pools saisonal beheizt; Alters- und Größenregeln, Öffnungszeiten und Gebühren bestätigen."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants und Getränke",
+                "detail": "Buffets und À-la-carte. Faktenblatt 2024 und Red Sea Holidays nennen ausgewählte lokale alkoholische Getränke 10–24 Uhr; Importgetränke, Frischsäfte, Minibar, manche Speisen und Lokale extra. Tarif und Markt prüfen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Buchungsregeln",
+                "detail": "Flughafen etwa 25 km laut Faktenblatt und Veranstalter. Hotel vermarktet 4 Sterne plus, manche Anbieter 5. Die 563 Zimmer im Blatt 2024 sind aktuell nicht bestätigt. Familien-/Paarregeln, Alter, Nationalität und Wohnsitz klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "La fiche hôtel du 19 septembre 2024 indique Junior Suite 52 m², suites familiales 53 ou 62 m² et Royal Suite 53 m². Le site actuel présente aussi Happy Baby et Grand Suite. Confirmez agencement, lits et occupation ; Family Star est une catégorie distincte."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Parc aquatique et plage",
+                "detail": "Plage de sable privée, toboggans dont Aqua Loop, piscine à vagues, FlowRider et rivière lente. Certaines piscines sont chauffées en saison ; vérifiez âge, taille, horaires et frais."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurants et boissons",
+                "detail": "Buffets et à la carte. La fiche 2024 et Red Sea Holidays indiquent une sélection d’alcools locaux de 10 h à minuit ; importations, jus frais, minibar, certains plats et espaces en supplément. Confirmez tarif et marché."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et conditions",
+                "detail": "Aéroport à environ 25 km selon la fiche et le voyagiste. L’hôtel annonce 4 étoiles plus, certains vendeurs 5. Les 563 chambres de la fiche 2024 ne sont pas confirmées actuellement. Vérifiez conditions familles/couples, âge, nationalité et résidence."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "Паспорт отеля от 19.09.2024: Junior Suite 52 м², семейные люксы 53 или 62 м², Royal Suite 53 м². Сайт также указывает Happy Baby и Grand Suite. Уточните планировку, кровати и размещение; Family Star бронируется отдельно."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Аквапарк и пляж",
+                "detail": "Частный песчаный пляж, горки Aqua Loop, волновой бассейн, FlowRider и ленивая река. Некоторые бассейны подогреваются сезонно; уточните возраст, рост, часы и сборы."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и напитки",
+                "detail": "Буфеты и à la carte. Паспорт 2024 и Red Sea Holidays указывают местные алкогольные напитки 10:00–24:00; импортные, свежевыжатые соки, мини-бар, отдельные блюда и заведения за доплату. Уточните тариф и рынок."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Расположение и условия",
+                "detail": "Аэропорт около 25 км по паспорту и туроператору. Отель заявляет 4 звезды плюс, некоторые продавцы 5. Число 563 номера из паспорта 2024 ныне не подтверждено. Уточните правила для семей/пар, возраст, гражданство и резидентство."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "Karta hotelu z 19.09.2024 podaje Junior Suite 52 m², rodzinne 53 lub 62 m² i Royal Suite 53 m². Aktualna strona wymienia też Happy Baby i Grand Suite. Potwierdź układ, łóżka i obłożenie; Family Star to osobna kategoria."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Aquapark i plaża",
+                "detail": "Prywatna piaszczysta plaża, zjeżdżalnie z Aqua Loop, basen z falami, FlowRider i leniwa rzeka. Niektóre baseny ogrzewane sezonowo; sprawdź wiek, wzrost, godziny i opłaty."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i napoje",
+                "detail": "Bufety i à la carte. Karta 2024 oraz Red Sea Holidays podają wybrane lokalne alkohole 10–24; importowane, świeże soki, minibar, wybrane dania i lokale za dopłatą. Potwierdź taryfę i rynek."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Położenie i zasady",
+                "detail": "Lotnisko ok. 25 km według karty i organizatora. Hotel podaje 4 gwiazdki plus, część sprzedawców 5. Liczba 563 pokoi z karty 2024 wymaga aktualnego potwierdzenia. Sprawdź zasady dla rodzin/par, wiek, obywatelstwo i rezydencję."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "La scheda hotel del 19/09/2024 indica Junior Suite 52 m², familiari 53 o 62 m² e Royal Suite 53 m². Il sito attuale presenta anche Happy Baby e Grand Suite. Conferma disposizione, letti e occupazione; Family Star è una categoria separata."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Acquapark e spiaggia",
+                "detail": "Spiaggia privata sabbiosa, scivoli tra cui Aqua Loop, piscina a onde, FlowRider e fiume lento. Alcune piscine riscaldate stagionalmente; verifica età, altezza, orari e costi."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristoranti e bevande",
+                "detail": "Buffet e à la carte. Scheda 2024 e Red Sea Holidays indicano alcolici locali selezionati dalle 10 a mezzanotte; importati, succhi freschi, minibar, alcuni piatti e locali extra. Conferma tariffa e mercato."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e condizioni",
+                "detail": "Aeroporto circa 25 km da scheda e tour operator. L’hotel indica 4 stelle plus, alcuni venditori 5. Le 563 camere della scheda 2024 non sono confermate oggi. Verifica condizioni famiglie/coppie, età, nazionalità e residenza."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "La ficha del hotel del 19/09/2024 indica Junior Suite 52 m², familiares 53 o 62 m² y Royal Suite 53 m². La web actual también ofrece Happy Baby y Grand Suite. Confirma distribución, camas y ocupación; Family Star es una categoría separada."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Parque acuático y playa",
+                "detail": "Playa privada de arena, toboganes con Aqua Loop, piscina de olas, FlowRider y río lento. Algunas piscinas climatizadas en temporada; verifica edad, altura, horarios y suplementos."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurantes y bebidas",
+                "detail": "Bufés y a la carta. Ficha 2024 y Red Sea Holidays indican alcohol local seleccionado de 10 a medianoche; importados, zumos frescos, minibar, ciertos platos y locales con suplemento. Confirma tarifa y mercado."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y condiciones",
+                "detail": "Aeropuerto a unos 25 km según ficha y operador. Hotel anuncia 4 estrellas plus, algunos vendedores 5. Las 563 habitaciones de la ficha 2024 no están confirmadas actualmente. Verifica condiciones familias/parejas, edad, nacionalidad y residencia."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "Hotelový list z 19.09.2024 uvádí Junior Suite 52 m², rodinné 53 či 62 m² a Royal Suite 53 m². Současný web uvádí Happy Baby a Grand Suite. Ověřte dispozici, lůžka a obsazenost; Family Star je samostatná kategorie."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Aquapark a pláž",
+                "detail": "Soukromá písečná pláž, skluzavky včetně Aqua Loop, bazén s vlnami, FlowRider a líná řeka. Některé bazény sezoně vyhřívané; ověřte věk, výšku, provoz a poplatky."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restaurace a nápoje",
+                "detail": "Bufety a à la carte. List 2024 a Red Sea Holidays uvádějí vybrané místní alkoholické nápoje 10–24 h; dovozové, čerstvé džusy, minibar, některá jídla a podniky za poplatek. Ověřte tarif a trh."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a podmínky",
+                "detail": "Letiště asi 25 km dle listu a pořadatele. Hotel uvádí 4 hvězdy plus, někteří prodejci 5. Počet 563 pokojů z listu 2024 není aktuálně potvrzen. Ověřte podmínky rodin/párů, věk, státní příslušnost a pobyt."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "19 Eylül 2024 tarihli otel bilgi formu Junior Suite 52 m², aile süitleri 53 veya 62 m² ve Royal Suite 53 m² belirtir. Güncel site Happy Baby ve Grand Suite de sunar. Düzen, yatak ve kapasiteyi doğrulayın; Family Star ayrı kategoridir."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Su parkı ve plaj",
+                "detail": "Özel kumlu plaj, Aqua Loop dahil kaydıraklar, dalga havuzu, FlowRider ve tembel nehir. Bazı havuzlar sezonluk ısıtılır; yaş, boy, saat ve ücretleri doğrulayın."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restoranlar ve içecekler",
+                "detail": "Büfe ve alakart. 2024 formu ve Red Sea Holidays seçili yerel alkollü içecekleri 10–24 saatleri arasında belirtir; ithal içecek, taze meyve suyu, minibar, bazı yemek ve mekanlar ekstra. Tarife ve pazarı doğrulayın."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve koşullar",
+                "detail": "Bilgi formu ve operatöre göre havaalanı yaklaşık 25 km. Otel 4 yıldız plus, bazı satıcılar 5 belirtir. 2024 formundaki 563 oda güncel olarak doğrulanmadı. Aile/çift koşullarını, yaş, uyruk ve ikameti doğrulayın."
               }
             ]
           }
