@@ -1,0 +1,74 @@
+/* Compact public booking-request entry, independent of the existing booking form. */
+html.atl-home-page #atl-quick-book {
+  background:#082633;color:#f7f3ea;padding:16px 12px 14px;border-block-end:1px solid #54717a;
+}
+#atl-quick-book .atl-qb-inner {max-width:1180px;margin:0 auto;}
+html.atl-home-page #atl-quick-book h2 {
+  color:#f7f3ea;font-size:clamp(1.1rem,2.5vw,1.5rem);font-family:inherit;line-height:1.25;margin:0 0 10px;font-weight:700;
+}
+#atl-quick-book form {
+  display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.35fr) minmax(0,.8fr) minmax(0,1.45fr);
+  align-items:end;gap:10px;margin:0;padding:0;background:none;border:0;box-shadow:none;
+}
+#atl-quick-book .atl-qb-field {min-width:0;}
+#atl-quick-book label {display:block;margin:0 0 4px;color:#d7e5e7;font-size:12px;line-height:1.3;font-weight:600;}
+html.atl-home-page #atl-quick-book select,html.atl-home-page #atl-quick-book input:not([type=hidden]) {
+  box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px 9px;border:1px solid #a1b4b8;border-radius:8px;
+  background:#fff;color:#102d38;font:inherit;font-size:14px;margin:0;letter-spacing:normal;
+}
+html.atl-home-page #atl-quick-book button[type=submit] {
+  min-height:44px;width:100%;box-sizing:border-box;border:1px solid #dfb35e;border-radius:8px;background:#dfb35e;color:#092432;
+  font:inherit;font-size:14px;font-weight:800;text-transform:none;letter-spacing:normal;padding:9px;text-align:center;
+}
+#atl-quick-book button[type=submit]:hover {background:#f1cc83;}
+#atl-quick-book :is(select,input,button):focus-visible {outline:3px solid #bcecef;outline-offset:2px;}
+html.atl-home-page #atl-quick-book p {margin:8px 0 0;color:#d0dfe2;font-size:12px;line-height:1.35;}
+@media(max-width:700px){
+  html.atl-home-page #atl-quick-book {padding:11px 12px 10px;}
+  #atl-quick-book form {grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:8px;}
+  #atl-quick-book .atl-qb-trip,#atl-quick-book button[type=submit]{grid-column:1/-1;}
+  html.atl-home-page #atl-quick-book h2 {font-size:1.1rem;margin-block-end:8px;}
+  html.atl-home-page #atl-quick-book select,html.atl-home-page #atl-quick-book input:not([type=hidden]) {font-size:16px;}
+  html.atl-home-page #atl-quick-book p{font-size:11px;}
+}
+html[dir=rtl] #atl-quick-book button span {display:inline-block;transform:scaleX(-1);}
+
+/* Low-amplitude atmospheric motion lives behind the entire scrolling homepage.
+   Keep existing artwork and opaque cards; tint section surfaces rather than text. */
+html.atl-home-page body {isolation:isolate;}
+html.atl-home-page .atl-home-ambient {
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:#061c29;
+}
+html.atl-home-page .atl-home-ambient::before {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 19% 23%,#276e7866 0%,transparent 58%),
+             radial-gradient(ellipse at 78% 76%,#1f605a65 0%,transparent 61%),
+             radial-gradient(ellipse at 80% 15%,#9b794029 0%,transparent 43%);
+  animation:atl-ambient-drift 24s ease-in-out infinite alternate;
+}
+@keyframes atl-ambient-drift {
+  from {transform:scale(1.16) translate(-3%,-3%);opacity:.72}
+  to {transform:scale(1.2) translate(4%,3%);opacity:1}
+}
+html.atl-home-page #atl-quick-book {background:#082633b8;}
+html.atl-home-page .section-alt {background:#0c2330a6!important;}
+html.atl-home-page .benefits {background:#062534bf!important;}
+html.atl-home-page .atl-discovery-links {background:#082a3ab8!important;}
+html.atl-home-page .atl-hear-egypt {background:#0e2030d4!important;}
+html.atl-home-page .cta {background:linear-gradient(120deg,#0c2734bb,#153d46bd)!important;}
+html.atl-home-page footer {background:#061720bb!important;}
+html.atl-home-page .atl-brand-backdrop {animation:atl-brand-ambient 24s ease-in-out infinite alternate;}
+@keyframes atl-brand-ambient {from{transform:scale(1.02)}to{transform:scale(1.1) translate(1%,-1%)}}
+#atl-quick-book .atl-qb-foot {display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+html.atl-home-page #atl-motion-toggle {
+  color:#d5e7e9;background:transparent;border:1px solid #6a8991;border-radius:6px;
+  font:inherit;font-size:11px;letter-spacing:normal;text-transform:none;padding:5px 8px;min-height:32px;margin-block-start:5px;
+}
+html.atl-home-page #atl-motion-toggle[aria-pressed=true] {background:#274855;}
+html.atl-home-page.atl-motion-paused .atl-home-ambient::before,
+html.atl-home-page.atl-motion-paused .atl-brand-backdrop{animation-play-state:paused;}
+@media(prefers-reduced-motion:reduce){
+ html.atl-home-page .atl-home-ambient::before,html.atl-home-page .atl-brand-backdrop{animation:none!important;transform:none!important;}
+ html.atl-home-page #atl-motion-toggle{display:none!important;}
+}

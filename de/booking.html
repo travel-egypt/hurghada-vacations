@@ -594,6 +594,13 @@ button, .btn, a.button, .book-link, .main-button, .cta-button {
       lines.push(prefix+titles.join(', ')); notesInput.value=lines.join('\n').trim();
     }
     const params=new URLSearchParams(location.search);
+    // Only prefill the public trip preferences supplied by the home quick-book form.
+    if (params.get('quickBooking') === '1' && resolveTour(params.get('tour'))) {
+      const preferred = params.get('date') || '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(preferred) && preferred >= localToday) dateInput.value = preferred;
+      const count = params.get('people') || '';
+      if (/^(?:[1-9]|[1-9]\d|100)$/.test(count)) document.getElementById('people').value = count;
+    }
     const requestedTour=params.get('tour');
     const requestedTours=params.get('tours');
     const readList=key=>{try {const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[];}catch{return [];}};
