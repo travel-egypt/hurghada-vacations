@@ -28,9 +28,10 @@
     const params=new URLSearchParams(location.search);
     const tour=form.querySelector("#tour"), date=form.querySelector("#date"), people=form.querySelector("#people");
     const name=form.querySelector("#fullName"), hotel=form.querySelector("#hotel"), foot=form.querySelector(".form-foot");
-    if(params.get("quickBooking")!=="1" || !params.get("tour") || !tour?.value || !people?.checkValidity() || !date?.checkValidity()) return false;
-    if(!/^(?:[1-9]|[1-9]\d|100)$/.test(params.get("people")||"") || people.value!==params.get("people"))return false;
-    if(params.get("date") && date.value!==params.get("date"))return false;
+    const fromHome=params.get("quickBooking")==="1";
+    if(!params.get("tour") || !tour?.value || !people?.checkValidity() || !date?.checkValidity()) return false;
+    if(fromHome&&(!/^(?:[1-9]|[1-9]\d|100)$/.test(params.get("people")||"") || people.value!==params.get("people")))return false;
+    if(fromHome&&params.get("date") && date.value!==params.get("date"))return false;
     // Reject unmatched handoffs even where older favourite-selection logic provided a default.
     const chosen=tour.selectedOptions[0], norm=x=>String(x||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
     let aliases=[];try{aliases=JSON.parse(chosen.dataset.aliases||"[]");}catch{}
@@ -53,11 +54,15 @@
     form.insertBefore(details,foot);
     details.append(tripTitle,tripGrid);
     tripGrid.append(hotelField);
+    // A direct tour-detail link selects only the tour. Keep date and guests
+    // visible until the guest supplies them; never silently hide default party size.
+    if(!fromHome){const dateField=date.closest(".field"),peopleField=people.closest(".field");if(dateField&&peopleField)contactGrid.prepend(dateField,peopleField);}
     function syncSummary(){
       const option=tour.selectedOptions[0];
       selected.textContent=option?.value ? option.textContent.split(" · ")[0].trim():"";
       const label=form.querySelector('label[for="people"]')?.textContent.replace(/\s*\*\s*$/,"").trim()||"";
-      line.textContent=(date.value||t[3])+" · "+label+": "+people.value;
+      line.textContent=fromHome?(date.value||t[3])+" · "+label+": "+people.value:"";
+      line.hidden=!fromHome;
     }
     for(const field of [tour,date,people]){field.addEventListener("input",syncSummary);field.addEventListener("change",syncSummary);}
     // Native validation must be able to focus any invalid field inside closed details.
