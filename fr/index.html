@@ -732,6 +732,7 @@ html[dir="rtl"] .atl-flagship .atl-film-play-label{left:auto;right:12px}
 <link rel="stylesheet" href="../css/atlantis-site-tour.css"/><script defer src="../js/atlantis-site-tour.js"></script>
 <link rel="stylesheet" href="/css/atlantis-shorts.css">
 <link rel="stylesheet" href="/css/atlantis-hear-egypt-wide-v1.css">
+<link rel="stylesheet" href="/css/atlantis-quick-book.css">
 </head>
 <body>
 <div class="atl-shell" data-atl-shell="1" role="banner"><div class="atl-quick"><a data-atl-core="1" href="/fr/tours/airport-and-private-transfers.html">Transferts</a></div><div class="atl-brand-row"><a class="atl-brand-link" href="/fr/index.html"><img src="/assets/images/atlantis-logo-ui-144-v1.webp" alt="Atlantis" width="46" height="46" decoding="async"><span>Atlantis Tours and Experiences</span></a><div class="atl-controls" data-atl-controls="1"></div><details class="atl-language"><summary aria-label="Choisir la langue">FR</summary><ul><li><a href="/index.html" lang="en" data-atl-lang="en" hreflang="en">English</a></li><li><a href="/de/index.html" lang="de" data-atl-lang="de" hreflang="de">Deutsch</a></li><li><a href="/ru/index.html" lang="ru" data-atl-lang="ru" hreflang="ru">Русский</a></li><li><a href="/fr/index.html" lang="fr" data-atl-lang="fr" hreflang="fr" aria-current="page">Français</a></li><li><a href="/pl/index.html" lang="pl" data-atl-lang="pl" hreflang="pl">Polski</a></li><li><a href="/it/index.html" lang="it" data-atl-lang="it" hreflang="it">Italiano</a></li><li><a href="/es/index.html" lang="es" data-atl-lang="es" hreflang="es">Español</a></li><li><a href="/ar/index.html" lang="ar" data-atl-lang="ar" hreflang="ar">العربية</a></li><li><a href="/cs/index.html" lang="cs" data-atl-lang="cs" hreflang="cs">Čeština</a></li><li><a href="/tr/index.html" lang="tr" data-atl-lang="tr" hreflang="tr">Türkçe</a></li></ul></details><details class="atl-plan-tools" id="digital-tools"><summary><span aria-hidden="true">☰</span> Outils de voyage</summary><nav class="atl-plan-tools-panel" aria-label="Outils de voyage"><a href="/fr/hotels/index.html">Comparer les hôtels à Hurghada</a><a href="/fr/hurghada-price-guide.html">Prix à Hurghada et budget quotidien</a><a href="/fr/features/hurghada-live.html">Conditions à Hurghada</a><a href="/fr/features/pocket-guide.html">Guide de poche d’arabe</a><a href="/fr/features/stay-navigator.html">Navigateur de séjour</a><a href="/fr/features/travel-wallet.html">Budget de voyage</a><a href="/fr/hurghada-market.html">Marchés de Hurghada</a><a href="/fr/guides/hurghada-airport-arrival.html">Guide d’arrivée à l’aéroport</a><a href="/fr/guides/egypt-sim-esim-phone-registration.html">SIM, eSIM et enregistrement du téléphone</a><a href="/fr/atlantis-companion.html">Lancer Companion</a><a href="/fr/features/red-sea-live.html">Ouvrir Red Sea Live</a></nav></details></div><div class="atl-menu" role="navigation" aria-label="Accueil"><a href="/fr/index.html" data-atl-key="siteHome" data-atl-page="index.html" aria-current="page">Accueil</a><a href="/fr/all-tours.html" data-atl-key="siteTours" data-atl-page="all-tours.html">Excursions</a><a href="/fr/tours/airport-and-private-transfers.html" data-atl-key="siteTransfer" data-atl-page="tours/airport-and-private-transfers.html">Transferts</a><a href="/fr/hotels/index.html" data-atl-key="siteHotels" data-atl-page="hotels/index.html">Hôtels</a><a href="/fr/price-list.html" data-atl-key="sitePriceList" data-atl-page="price-list.html">Tarifs</a><a href="/fr/offers.html" data-atl-key="siteOffers" data-atl-page="offers.html">Offres spéciales</a><a href="/fr/stories.html" data-atl-key="siteStories" data-atl-page="stories.html">Récits</a><a href="/fr/hurghada.html" data-atl-key="siteGuide" data-atl-page="hurghada.html">Guide Hurghada</a><a href="/fr/hurghada-market.html">Marchés de Hurghada</a><a href="/fr/hurghada-price-guide.html" data-atl-key="sitePrices" data-atl-page="hurghada-price-guide.html">Guide des Prix</a><a href="/fr/atlantis-companion.html" data-atl-key="siteCompanion" data-atl-page="atlantis-companion.html">Compagnon</a><a href="/fr/contact.html" data-atl-key="siteContact" data-atl-page="contact.html">Contact</a><a href="/fr/booking.html" class="atl-book" data-atl-key="siteBook" data-atl-page="booking.html">Réserver</a></div></div>
@@ -771,6 +772,90 @@ html[dir="rtl"] .atl-flagship .atl-film-play-label{left:auto;right:12px}
 <a id="atl-thursday-teaser" href="/fr/stories.html"><strong>Chroniques de la mer Rouge</strong><span>Un nouveau récit chaque jeudi</span><span aria-hidden="true">↗</span></a>
 
 </header>
+<div class="atl-home-ambient" aria-hidden="true"></div>
+<!-- ATLANTIS_QUICK_BOOK_BEGIN -->
+<section id="atl-quick-book" aria-labelledby="atl-quick-book-title">
+  <div class="atl-qb-inner">
+    <h2 id="atl-quick-book-title">Commencez votre demande de réservation</h2>
+    <form action="/fr/booking.html#bookingForm" method="get" aria-describedby="atl-quick-book-note">
+      <input type="hidden" name="quickBooking" value="1">
+      <div class="atl-qb-field atl-qb-trip"><label for="atl-qb-tour">Choisissez votre expérience</label><select name="tour" id="atl-qb-tour" required>
+<option value="" disabled selected>Sélectionnez une expérience</option>
+<option value="Hotel enquiry">Demande d’hôtel</option>
+<option value="Nile cruise enquiry">Demande de croisière sur le Nil</option>
+<option value="Tailor-made itinerary enquiry">Demande de séjour sur mesure</option>
+<option value="orange-bay">Orange Bay</option>
+<option value="mahmya-island">Mahmya – Giftun</option>
+<option value="abu-dabbab-bay">Abu Dabbab</option>
+<option value="hula-hula-island">Hula Hula</option>
+<option value="eden-island">Eden</option>
+<option value="paradise-island">Paradise Island</option>
+<option value="quad-bike-safari">Safari en quad</option>
+<option value="cairo-day-trip">Excursion à la journée au Caire</option>
+<option value="airport-and-private-transfers">Transferts privés et aéroport</option>
+<option value="aswan-trip">Patrimoine d’Assouan</option>
+<option value="bedouin-village-experience">Village bédouin</option>
+<option value="dolphin-watching-boat-trip">Observation des dauphins</option>
+<option value="hurghada-city-tour">Visite de Hurghada</option>
+<option value="jeep-desert-safari">Safari en jeep</option>
+<option value="kitesurfing">Kitesurf</option>
+<option value="kitesurfing-and-windsurfing">Kitesurf et planche à voile</option>
+<option value="luxor-day-trip">Temples et tombeaux de Louxor</option>
+<option value="magawish-island">Magawish</option>
+<option value="parasailing">Parachute ascensionnel</option>
+<option value="private-boat---yacht-trips">Bateaux et yachts privés</option>
+<option value="semi-submarine-and-glass-bottom-boat">Bateau à fond de verre</option>
+<option value="spider-buggy-safari">Safari en buggy</option>
+<option value="bubble-maker">Première expérience sous-marine pour enfants</option>
+<option value="discover-scuba">Découverte du matériel et des gestes de base</option>
+<option value="scuba-diver">Formation initiale de plongeur</option>
+<option value="open-water-referral">Suite d'une formation déjà commencée</option>
+<option value="open-water">Formation initiale en milieu naturel</option>
+<option value="open-water-upgrade">Progression depuis une qualification existante</option>
+<option value="adventure-diver">Découverte de différentes activités de plongée</option>
+<option value="advanced-open-water">Développement des compétences avancées</option>
+<option value="emergency-first-response">Formation aux premiers secours</option>
+<option value="rescue-diver">Reconnaissance et gestion des urgences en plongée</option>
+<option value="divemaster">Formation professionnelle à l'encadrement</option>
+<option value="nitrox">Théorie du nitrox et planification sûre</option>
+<option value="drift-diver">Plongée en courant</option>
+<option value="buoyancy">Maîtrise de la flottabilité et des déplacements</option>
+<option value="deep-diver">Plongée profonde dans les limites de qualification</option>
+<option value="night-diver">Orientation et communication en plongée de nuit</option>
+<option value="wreck-diver">Formation à la plongée sur épave et aux risques</option>
+<option value="daily-diving">Plongées guidées sur récifs pour plongeurs certifiés</option>
+<option value="intro-diving">Baptême encadré depuis un bateau</option>
+<option value="wreck-trips">Visites guidées de sites d'épaves adaptés</option>
+<option value="special-dives">Sites particuliers adaptés à l'expérience</option>
+<option value="reef-snorkeling">Snorkeling sur récif</option>
+<option value="marsaalam-shark-diving">Plongée avec les requins à Marsa Alam</option>
+<option value="abu-simbel">Temples d’Abou Simbel</option>
+<option value="alexandria-city-tour">Alexandrie culturelle</option>
+<option value="giza-pyramids">Pyramides de Gizeh et Sphinx</option>
+<option value="cairo-museums">Musées du Caire</option>
+<option value="Dolphin House Snorkeling">Dolphin House Snorkeling</option>
+<option value="Windsurfing">Windsurfing</option>
+<option value="Banana Boat &amp; Sofa Ride">Banana Boat &amp; Sofa Ride</option>
+<option value="Jet Ski Adventure">Jet Ski Adventure</option>
+<option value="Stand-Up Paddleboarding &amp; Kayaking">Stand-Up Paddleboarding &amp; Kayaking</option>
+<option value="Desert Sunset &amp; Stargazing">Desert Sunset &amp; Stargazing</option>
+<option value="Horse Riding Experience">Horse Riding Experience</option>
+<option value="Hurghada Marina &amp; Waterfront">Hurghada Marina &amp; Waterfront</option>
+<option value="El Dahar Old Town &amp; Local Markets">El Dahar Old Town &amp; Local Markets</option>
+<option value="El Halaqa Fish Market Visit">El Halaqa Fish Market Visit</option>
+<option value="West Bank of Luxor">West Bank of Luxor</option>
+<option value="Dendera &amp; Abydos Temples">Dendera &amp; Abydos Temples</option>
+<option value="Other / Help me choose">Autre / aidez-moi à choisir</option>
+      </select></div>
+      <div class="atl-qb-field"><label for="atl-qb-date">Date souhaitée (facultatif)</label><input type="date" name="date" id="atl-qb-date" dir="ltr"></div>
+      <div class="atl-qb-field"><label for="atl-qb-people">Nombre de participants</label><input type="number" name="people" id="atl-qb-people" min="1" max="100" step="1" value="2" required inputmode="numeric" dir="ltr"></div>
+      <button type="submit">Continuer la réservation <span aria-hidden="true">›</span></button>
+    </form>
+    <div class="atl-qb-foot"><p id="atl-quick-book-note">Nous confirmons la disponibilité et le prix final avant la réservation.</p><button type="button" id="atl-motion-toggle" aria-pressed="false" hidden>Mettre le fond animé en pause</button></div>
+  </div>
+</section>
+<script>(function(){var field=document.getElementById('atl-qb-date'),today=new Date();field.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);var toggle=document.getElementById('atl-motion-toggle');toggle.hidden=false;toggle.addEventListener('click',function(){var paused=toggle.getAttribute('aria-pressed')!=='true';toggle.setAttribute('aria-pressed',String(paused));document.documentElement.classList.toggle('atl-motion-paused',paused);});})();</script>
+<!-- ATLANTIS_QUICK_BOOK_END -->
 <!-- ATLANTIS_BRAND_ENTRANCE_BEGIN -->
 <section class="atl-brand-hero" id="atlantis-brand-entrance" aria-labelledby="atl-brand-title">
 <div class="atl-brand-backdrop" aria-hidden="true"></div>
