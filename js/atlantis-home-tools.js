@@ -932,3 +932,101 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup,{once:true});else setup();
 })();
+
+/* Homepage enquiry: one visible journey, verified catalog and explicit manual draft.
+   The old GET form remains a non-JavaScript fallback; no anonymous DB write. */
+;(() => {
+  "use strict";
+  const W={
+   en:["Search for a trip","Type a trip name…","Price on request","Confirm programme, availability and final price before booking.","Your name","Preferred contact","WhatsApp / phone","Email","Open WhatsApp request","Open email draft","I agree Atlantis may use my details to reply to this enquiry.","Optional details","Hotel / ship / accommodation","Questions or special requests","Review and send the draft yourself. No enquiry has been sent or booking confirmed here.","Copy request","Copied","Loading details…","Details unavailable; please ask us.","No matching experience"],
+   ar:["ابحث عن رحلة","اكتب اسم الرحلة…","السعر عند الطلب","نؤكد البرنامج والتوفر والسعر النهائي قبل الحجز.","اسمك","طريقة التواصل","واتساب / الهاتف","البريد الإلكتروني","فتح طلب واتساب","فتح مسودة البريد","أوافق على استخدام أتلانتس بياناتي للرد على هذا الاستفسار.","تفاصيل اختيارية","الفندق / المركب / مكان الإقامة","أسئلة أو طلبات خاصة","راجع المسودة وأرسلها بنفسك. لم يُرسل أي طلب ولم يُؤكد أي حجز هنا.","نسخ الطلب","تم النسخ","جاري تحميل التفاصيل…","التفاصيل غير متاحة؛ اسألنا عنها.","لا توجد رحلة مطابقة"],
+   de:["Ausflug suchen","Ausflugsnamen eingeben…","Preis auf Anfrage","Programm, Verfügbarkeit und Endpreis vor Buchung bestätigen.","Ihr Name","Kontaktweg","WhatsApp / Telefon","E-Mail","WhatsApp-Anfrage öffnen","E-Mail-Entwurf öffnen","Ich stimme zu, dass Atlantis meine Daten zur Beantwortung dieser Anfrage nutzt.","Weitere Angaben","Hotel / Schiff / Unterkunft","Fragen oder Wünsche","Prüfen und senden Sie den Entwurf selbst. Hier wurde keine Anfrage gesendet oder Buchung bestätigt.","Anfrage kopieren","Kopiert","Details werden geladen…","Details nicht verfügbar; bitte anfragen.","Kein passendes Erlebnis"],
+   fr:["Rechercher une excursion","Saisissez le nom…","Prix sur demande","Programme, disponibilité et prix final à confirmer avant réservation.","Votre nom","Mode de contact","WhatsApp / téléphone","E-mail","Ouvrir la demande WhatsApp","Ouvrir le brouillon d’e-mail","J’accepte qu’Atlantis utilise mes coordonnées pour répondre à cette demande.","Détails facultatifs","Hôtel / bateau / hébergement","Questions ou souhaits","Vérifiez et envoyez vous-même le brouillon. Aucune demande n’a été envoyée ni réservation confirmée ici.","Copier la demande","Copié","Chargement des détails…","Détails indisponibles ; contactez-nous.","Aucune expérience correspondante"],
+   it:["Cerca un’esperienza","Digita il nome…","Prezzo su richiesta","Programma, disponibilità e prezzo finale da confermare prima di prenotare.","Il tuo nome","Contatto preferito","WhatsApp / telefono","E-mail","Apri richiesta WhatsApp","Apri bozza e-mail","Acconsento all’uso dei dati da parte di Atlantis per rispondere a questa richiesta.","Dettagli facoltativi","Hotel / nave / alloggio","Domande o richieste","Controlla e invia tu la bozza. Nessuna richiesta è stata inviata o prenotazione confermata qui.","Copia richiesta","Copiato","Caricamento dettagli…","Dettagli non disponibili; contattaci.","Nessuna esperienza corrispondente"],
+   es:["Buscar una excursión","Escribe el nombre…","Precio a consultar","Programa, disponibilidad y precio final a confirmar antes de reservar.","Tu nombre","Contacto preferido","WhatsApp / teléfono","Correo electrónico","Abrir consulta de WhatsApp","Abrir borrador de correo","Acepto que Atlantis use mis datos para responder a esta consulta.","Detalles opcionales","Hotel / barco / alojamiento","Preguntas o solicitudes","Revisa y envía tú el borrador. Aquí no se ha enviado ninguna consulta ni confirmado reserva.","Copiar consulta","Copiado","Cargando detalles…","Detalles no disponibles; consúltanos.","Ninguna experiencia coincide"],
+   pl:["Znajdź wycieczkę","Wpisz nazwę…","Cena na zapytanie","Program, dostępność i cenę końcową potwierdzimy przed rezerwacją.","Twoje imię i nazwisko","Preferowany kontakt","WhatsApp / telefon","E-mail","Otwórz zapytanie WhatsApp","Otwórz szkic e-maila","Zgadzam się na wykorzystanie danych przez Atlantis w celu odpowiedzi na zapytanie.","Szczegóły opcjonalne","Hotel / statek / zakwaterowanie","Pytania lub prośby","Sprawdź i samodzielnie wyślij szkic. Nie wysłano tutaj zapytania ani nie potwierdzono rezerwacji.","Kopiuj zapytanie","Skopiowano","Ładowanie szczegółów…","Szczegóły niedostępne; zapytaj nas.","Brak pasujących atrakcji"],
+   ru:["Найти экскурсию","Введите название…","Цена по запросу","Программа, доступность и окончательная цена подтверждаются до бронирования.","Ваше имя","Способ связи","WhatsApp / телефон","E-mail","Открыть запрос WhatsApp","Открыть черновик письма","Я согласен на использование моих данных Atlantis для ответа на запрос.","Дополнительные сведения","Отель / судно / размещение","Вопросы или пожелания","Проверьте и отправьте черновик сами. Здесь запрос не отправлен и бронирование не подтверждено.","Копировать запрос","Скопировано","Загрузка деталей…","Детали недоступны; свяжитесь с нами.","Нет подходящих вариантов"],
+   cs:["Najít výlet","Napište název…","Cena na vyžádání","Program, dostupnost a konečnou cenu potvrdíme před rezervací.","Vaše jméno","Způsob kontaktu","WhatsApp / telefon","E-mail","Otevřít poptávku WhatsApp","Otevřít koncept e-mailu","Souhlasím s použitím údajů společností Atlantis k odpovědi na poptávku.","Volitelné údaje","Hotel / loď / ubytování","Dotazy nebo přání","Zkontrolujte a odešlete koncept sami. Zde nebyla odeslána poptávka ani potvrzena rezervace.","Zkopírovat poptávku","Zkopírováno","Načítání detailů…","Detaily nejsou dostupné; kontaktujte nás.","Žádný odpovídající zážitek"],
+   tr:["Gezi ara","Gezi adını yazın…","Fiyat talep üzerine","Program, müsaitlik ve nihai fiyat rezervasyondan önce teyit edilir.","Adınız","İletişim tercihi","WhatsApp / telefon","E-posta","WhatsApp talebini aç","E-posta taslağını aç","Atlantis’in talebime yanıt vermek için bilgilerimi kullanmasını kabul ediyorum.","İsteğe bağlı ayrıntılar","Otel / gemi / konaklama","Sorular veya istekler","Taslağı kontrol edip kendiniz gönderin. Burada talep gönderilmedi veya rezervasyon onaylanmadı.","Talebi kopyala","Kopyalandı","Ayrıntılar yükleniyor…","Ayrıntılar mevcut değil; bize sorun.","Eşleşen deneyim yok"]
+  };
+  function setup(){
+    const root=document.querySelector("#atl-quick-book"),form=root?.querySelector("form"),tour=form?.querySelector("#atl-qb-tour"),date=form?.querySelector("#atl-qb-date"),people=form?.querySelector("#atl-qb-people"),submit=form?.querySelector('button[type="submit"]');
+    if(!root||!form||!tour||!date||!people||!submit||form.dataset.atlInline)return;
+    const lang=document.documentElement.lang||"en",t=W[lang]||W.en;
+    const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+    const field=(id,label,type)=>{const wrap=el("div","atl-qb-inline-field"),l=el("label","",label),f=el(type==="textarea"?"textarea":type==="select"?"select":"input");f.id=id;l.htmlFor=id;if(f.tagName==="INPUT")f.type=type;wrap.append(l,f);return {wrap,f}};
+    const search=field("atl-qb-search",t[0],"search");search.f.placeholder=t[1];search.f.autocomplete="off";
+    // Keep the native accessible select, with a search that filters its existing trusted options.
+    const original=[...tour.options].map(o=>o.cloneNode(true)),placeholder=original[0];
+    const searchable=original.slice(1);
+    const status=el("p","atl-qb-search-status");status.setAttribute("role","status");
+    tour.closest(".atl-qb-field").prepend(search.wrap);tour.closest(".atl-qb-field").append(status);
+    const panel=el("section","atl-qb-inline-panel");panel.hidden=true;
+    const price=el("strong","atl-qb-inline-price"), desc=el("p","atl-qb-inline-desc"), note=el("p","atl-qb-inline-note",t[3]);price.setAttribute("aria-live","polite");
+    const service=field("atl-qb-service","", "select");service.wrap.hidden=true;
+    const name=field("atl-qb-name",t[4],"text");name.f.autocomplete="name";name.f.maxLength=100;
+    const method=field("atl-qb-method",t[5],"select");method.f.add(new Option("WhatsApp","WhatsApp"));method.f.add(new Option(t[7],"Email"));
+    const contact=field("atl-qb-contact",t[6],"tel");contact.f.autocomplete="tel";contact.f.maxLength=180;
+    const extras=el("details","atl-qb-extras"),extraSummary=el("summary","",t[11]),hotel=field("atl-qb-hotel",t[12],"text"),notes=field("atl-qb-notes",t[13],"textarea");hotel.f.maxLength=150;notes.f.maxLength=1000;notes.f.rows=2;extras.append(extraSummary,hotel.wrap,notes.wrap);
+    const consentLabel=el("label","atl-qb-consent"),consent=el("input");consent.type="checkbox";consent.id="atl-qb-consent";consentLabel.htmlFor=consent.id;consentLabel.append(consent,el("span","",t[10]));
+    const details=el("div","atl-qb-inline-contact");details.append(name.wrap,method.wrap,contact.wrap);
+    const draftNote=el("p","atl-qb-inline-note",t[14]),copy=el("button","atl-qb-copy",t[15]);copy.type="button";copy.hidden=true;
+    const output=el("textarea","atl-qb-copy-text");output.readOnly=true;output.hidden=true;output.rows=6;output.setAttribute("aria-label",t[15]);
+    const feedback=el("p","atl-qb-inline-note");feedback.setAttribute("role","status");
+    panel.append(price,desc,service.wrap,note,details,extras,consentLabel,submit,draftNote,copy,output,feedback);
+    form.append(panel);form.dataset.atlInline="1";
+    let selected=null,loader,sequence=0;
+    const script=(path,ready)=>ready()?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement("script");s.src=path;s.async=true;s.onload=()=>ready()?res():rej(Error(path));s.onerror=()=>{s.remove();rej(Error(path))};document.head.append(s)});
+    function catalog(){if(!loader)loader=Promise.all([script("/js/tours-data.js",()=>Array.isArray(window.ATLANTIS_TOURS)),script("/js/tour-pricing-ui.js",()=>!!window.ATLANTIS_PRICE),lang==="en"?Promise.resolve():script("/js/atlantis-catalog-locales.js",()=>!!window.ATLANTIS_TOUR_LOCALES)]).catch(e=>{loader=null;throw e});return loader;}
+    const normalize=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+    search.f.addEventListener("input",()=>{const query=normalize(search.f.value),current=tour.value,items=searchable.filter(o=>normalize(o.text+" "+o.value).includes(query));tour.replaceChildren(placeholder.cloneNode(true),...items.map(o=>o.cloneNode(true)));if(items.some(o=>o.value===current))tour.value=current;else if(query&&items.length===1)tour.value=items[0].value;else tour.value="";status.textContent=items.length?"":t[19];if(tour.value!==current)refresh();});
+    function syncContact(){const email=method.f.value==="Email";contact.wrap.querySelector("label").textContent=email?t[7]:t[6];contact.f.type=email?"email":"tel";contact.f.autocomplete=email?"email":"tel";contact.f.value="";submit.textContent=email?t[9]:t[8];}
+    method.f.addEventListener("change",syncContact);syncContact();
+    async function refresh(){
+      const id=tour.value,turn=++sequence;selected=null;copy.hidden=true;output.hidden=true;feedback.textContent="";
+      panel.hidden=!id;name.f.required=contact.f.required=consent.required=!!id;service.wrap.hidden=true;service.f.replaceChildren();
+      if(!id)return;
+      price.textContent=t[17];desc.textContent="";note.textContent=t[3];
+      try{await catalog();if(turn!==sequence)return;
+        const api=window.ATLANTIS_PRICE,record=api.bookingGet(id,id);
+        selected=record||null;
+        price.textContent=api.summary(record,lang)||t[2];
+        const entry=window.ATLANTIS_TOUR_LOCALES?.[lang]?.[record?.id];
+        desc.textContent=(entry?.[1]||(lang==="en"?record?.desc:"")||"").trim()||t[18];
+        note.textContent=api.word("note",lang);
+        const choices=api.luxorBookingChoices(record,lang);
+        if(choices?.length){service.wrap.hidden=false;service.wrap.querySelector("label").textContent=api.word("heading",lang);for(const choice of choices)service.f.add(new Option(choice.label,choice.draft));}
+        else if(record?.pricing?.vip){service.wrap.hidden=false;service.wrap.querySelector("label").textContent=api.word("heading",lang);service.f.add(new Option(api.word("standard",lang),"Standard"));service.f.add(new Option(api.premium(record,lang),api.premium(record,"en")));}
+      }catch(e){if(turn!==sequence)return;price.textContent=t[2];desc.textContent=t[18];}
+    }
+    tour.addEventListener("change",refresh);tour.addEventListener("focus",()=>catalog().catch(()=>{}),{once:true});
+    function message(){const label=tour.selectedOptions[0]?.textContent.trim()||tour.value, title=selected?.title||label,rate=window.ATLANTIS_PRICE?.summary(selected,"en")||"On request";return ["Hello Atlantis Tours and Experiences! I would like to make a travel enquiry.","Experience: "+title,"Preferred date: "+(date.value||"Flexible"),"Guests: "+people.value,"Estimated starting rate: "+rate,...(!service.wrap.hidden?["Service: "+service.f.value]:[]),"Name: "+name.f.value.trim(),method.f.value+": "+contact.f.value.trim(),"Preferred language: "+lang,"Hotel / ship / accommodation: "+(hotel.f.value.trim()||"Not provided"),"Special requests: "+(notes.f.value.trim()||"None"),"Please confirm availability and final price. Thank you!"].join("\n");}
+    // Use the exact existing official enquiry destinations; no booking or database write.
+    const destination=(method,text)=>method==="Email"?"mailto:info@atlantistoursegypt.com?subject="+encodeURIComponent("Travel enquiry | Atlantis Tours & Experiences")+"&body="+encodeURIComponent(text):"https://wa.me/201557745501?text="+encodeURIComponent(text);
+    form.addEventListener("submit",e=>{e.preventDefault();if(!tour.value||!form.reportValidity())return;const draft=message();copy.hidden=false;output.value=draft;feedback.textContent=t[14];const a=el("a");a.href=destination(method.f.value,draft);a.target="_blank";a.rel="noopener noreferrer";document.body.append(a);a.click();a.remove();});
+    copy.addEventListener("click",async()=>{if(!form.reportValidity())return;const draft=message();try{await navigator.clipboard.writeText(draft);feedback.textContent=t[16]}catch(_){output.value=draft;output.hidden=false;output.focus();output.select();}});
+    const style=el("style");style.textContent=`
+      html.atl-home-page #atl-quick-book form[data-atl-inline] {grid-template-columns:minmax(0,2.25fr) minmax(0,1.15fr) minmax(0,.7fr)}
+      #atl-quick-book .atl-qb-inline-panel {grid-column:1/-1;border:1px solid #66848b;border-radius:10px;padding:12px;background:#0b2936;color:#f5f1e7;min-width:0}
+      #atl-quick-book .atl-qb-inline-panel[hidden],#atl-quick-book .atl-qb-inline-field[hidden],#atl-quick-book .atl-qb-copy[hidden],#atl-quick-book .atl-qb-copy-text[hidden]{display:none!important}
+      #atl-quick-book .atl-qb-inline-price{font-size:20px;color:#f0c879;display:block}
+      #atl-quick-book .atl-qb-inline-desc{line-height:1.45;margin:4px 0 8px;font-size:14px}
+      #atl-quick-book .atl-qb-inline-contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+      #atl-quick-book .atl-qb-inline-field{min-width:0}
+      #atl-quick-book .atl-qb-inline-field textarea,#atl-quick-book .atl-qb-copy-text{box-sizing:border-box;width:100%;min-width:0;border-radius:6px;padding:8px;resize:vertical;background:white;color:#102d38}
+      #atl-quick-book .atl-qb-extras{margin:8px 0;line-height:1.4}
+      #atl-quick-book .atl-qb-extras summary{cursor:pointer;font-weight:600;color:#dfcf9b;min-height:28px}
+      #atl-quick-book .atl-qb-consent{display:flex;align-items:flex-start;gap:8px;margin:9px 0;line-height:1.45}
+      html.atl-home-page #atl-quick-book .atl-qb-consent input{width:18px!important;height:18px!important;min-height:18px!important;flex:0 0 18px;padding:0!important;margin-top:2px!important}
+      #atl-quick-book .atl-qb-copy{border:1px solid #80989e;border-radius:6px;padding:7px 10px;background:transparent;color:#eff5f2;margin-top:8px}
+      #atl-quick-book .atl-qb-search-status:empty{display:none}
+      #atl-quick-book .atl-qb-inline-note{font-size:12px;line-height:1.4}
+      #atl-quick-book #atl-qb-search{margin-bottom:5px!important}
+      @media(max-width:700px){html.atl-home-page #atl-quick-book form[data-atl-inline]{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr)}
+       #atl-quick-book .atl-qb-inline-contact{grid-template-columns:1fr}
+       #atl-quick-book .atl-qb-inline-panel{padding:10px}
+      }
+    `;document.head.append(style);refresh();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup,{once:true});else setup();
+})();
