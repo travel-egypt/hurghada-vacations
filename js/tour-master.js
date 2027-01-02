@@ -385,6 +385,9 @@
 
   add(master, "h1", null, verifiedHeading || displayTitle(t));
   add(master, "p", null, verifiedIntro || localized?.summary || t.desc);
+  // Give a direct path to the already-existing on-page request, not another form.
+  const firstRequest=add(master,"a","at-static-book", (window.ATLANTIS_PRICE.summary(t,lang)||tr("Request a quote"))+" · "+tr("Plan your experience"));
+  firstRequest.href="#at-experience-request";
 
   // =====================================
   // PHOTO LIGHTBOX
@@ -595,6 +598,7 @@
     "aside",
     "at-book"
   );
+  book.id="at-experience-request";book.style.scrollMarginBlockStart="110px";
 
   add(
     left,
@@ -863,23 +867,14 @@
   ].join("-");
 
   const locale = ({en:'en-GB',de:'de-DE',ru:'ru-RU',fr:'fr-FR',it:'it-IT',es:'es-ES',pl:'pl-PL',ar:'ar-EG',cs:'cs-CZ',tr:'tr-TR'})[lang] || 'en-GB';
-  const fmt = new Intl.DateTimeFormat(locale,{month:'long',calendar:'gregory',numberingSystem:'latn'});
-  const dateLabels = ({en:['Day','Month','Year'],de:['Tag','Monat','Jahr'],ru:['День','Месяц','Год'],fr:['Jour','Mois','Année'],it:['Giorno','Mese','Anno'],es:['Día','Mes','Año'],pl:['Dzień','Miesiąc','Rok'],ar:['اليوم','الشهر','السنة'],cs:['Den','Měsíc','Rok'],tr:['Gün','Ay','Yıl']})[lang] || ['Day','Month','Year'];
-  const dateGroup = add(form,'fieldset','at-date-group');
-  add(dateGroup,'legend',null,tr('Travel date'));
-  const dateRow = add(dateGroup,'div','at-date-row');
+  const optionalDate={en:["Preferred date (optional)","Flexible"],de:["Wunschtermin (optional)","Flexibel"],ar:["التاريخ المفضل (اختياري)","مرن"],fr:["Date souhaitée (facultatif)","Flexible"],ru:["Желаемая дата (необязательно)","Гибкая дата"],it:["Data preferita (facoltativa)","Flessibile"],es:["Fecha preferida (opcional)","Flexible"],pl:["Preferowana data (opcjonalnie)","Elastyczny"],cs:["Preferovaný termín (nepovinné)","Flexibilní"],tr:["Tercih edilen tarih (isteğe bağlı)","Esnek"]};
+  const dateCopy=optionalDate[lang]||optionalDate.en;
+  const date=field(form,dateCopy[0],"date","date","",today);
+  date.required=false;date.lang=locale;date.dir="ltr";
+  const preferred=params.get("date")||"";
+  if(/^\d{4}-\d{2}-\d{2}$/.test(preferred)&&preferred>=today)date.value=preferred;
   function choice(parent,label,name){const l=add(parent,'label',null,label);const el=add(l,'select');el.name=name;el.required=true;el.lang=locale;el.dir='ltr';return el;}
-  const day=choice(dateRow,dateLabels[0],'day'), month=choice(dateRow,dateLabels[1],'month'), year=choice(dateRow,dateLabels[2],'year');
   function option(el,v,label){el.add(new Option(label??String(v),String(v)));}
-  for(let y=now.getFullYear();y<=now.getFullYear()+3;y++)option(year,y);
-  for(let m=1;m<=12;m++)option(month,m,fmt.format(new Date(2024,m-1,15)));
-  const requested=params.get('date')||today;
-  const initial=/^\d{4}-\d{2}-\d{2}$/.test(requested)&&requested>=today?requested:today;
-  const [iy,im,id]=initial.split('-').map(Number);
-  year.value=String(iy);if(!year.value)year.value=String(now.getFullYear());month.value=String(im);if(!month.value)month.value=String(now.getMonth()+1);
-  const date={value:''};
-  function syncDate(preferred){const y=Number(year.value),m=Number(month.value);const previous=Number(preferred)||Number(day.value)||1;day.replaceChildren();const count=new Date(y,m,0).getDate();for(let d=1;d<=count;d++){option(day,d);day.options[day.options.length-1].disabled=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`<today;}day.value=String(Math.min(previous,count));if(day.selectedOptions[0]?.disabled){const first=Array.from(day.options).find(o=>!o.disabled);day.value=first?first.value:'';}date.value=day.value?`${y}-${String(m).padStart(2,'0')}-${String(day.value).padStart(2,'0')}`:'';day.setCustomValidity(date.value&&date.value>=today?'':tr('Travel date'));}
-  year.addEventListener('change',()=>syncDate());month.addEventListener('change',()=>syncDate());day.addEventListener('change',()=>syncDate());syncDate(id);
   const pair=add(form,'div','at-pair');
   const adults=choice(pair,tr('Adults'),'adults'), children=choice(pair,tr('Children'),'children');
   for(let n=1;n<=99;n++)option(adults,n);for(let n=0;n<=99;n++)option(children,n);
@@ -939,6 +934,17 @@
   );
 
   submit.type = "submit";
+  const manualNote={en:"Review and send your draft in WhatsApp. No booking is confirmed yet.",ar:"راجع المسودة وأرسلها بنفسك عبر واتساب. لم يتم تأكيد أي حجز بعد.",de:"Prüfen und senden Sie den Entwurf in WhatsApp. Es ist noch keine Buchung bestätigt.",fr:"Vérifiez et envoyez votre brouillon dans WhatsApp. Aucune réservation n’est encore confirmée.",ru:"Проверьте и отправьте черновик в WhatsApp. Бронирование ещё не подтверждено.",it:"Controlla e invia la bozza in WhatsApp. Nessuna prenotazione è ancora confermata.",es:"Revisa y envía el borrador en WhatsApp. Aún no hay ninguna reserva confirmada.",pl:"Sprawdź i wyślij szkic w WhatsApp. Rezerwacja nie jest jeszcze potwierdzona.",cs:"Zkontrolujte a odešlete koncept v WhatsApp. Rezervace zatím není potvrzena.",tr:"Taslağı WhatsApp’ta kontrol edip gönderin. Henüz rezervasyon onaylanmadı."};
+  add(form,"small",null,manualNote[lang]||manualNote.en);
+  // Once this real form exists, all current-tour global Book controls jump here.
+  // The original direct booking route remains a fallback if the renderer fails.
+  function wireCurrentTourBook(){for(const a of document.querySelectorAll('a[data-atl-key="siteBook"],a[data-atl-key="book"],a.atl-mobile-book')){
+    if(a.origin===location.origin && /\/booking\.html$/.test(a.pathname))a.href="#at-experience-request";
+  }}
+  wireCurrentTourBook();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wireCurrentTourBook,{once:true});
+  else requestAnimationFrame(wireCurrentTourBook);
+  document.addEventListener("click",event=>{const a=event.target.closest?.('a[data-atl-key="siteBook"],a[data-atl-key="book"],a.atl-mobile-book');if(!a||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;if(a.origin===location.origin&&/\/booking\.html$/.test(a.pathname)){event.preventDefault();book.scrollIntoView({block:"start",behavior:"auto"});}});
 
   form.onsubmit = ev => {
     ev.preventDefault();
@@ -951,7 +957,7 @@
       "Experience: " + t.title,
       ...(!luxorChoices ? ["Estimated standard rate: " + price] : []),
       "Service: " + (luxorChoices?.find(o=>o.value===tier.value)?.draft || (tier?.value==="vip" ? priceApi.premium(t,"en") : "Standard")),
-      tr("Travel date") + ": " + date.value,
+      tr("Travel date") + ": " + (date.value || dateCopy[1]),
       tr("Adults") + ": " + adults.value,
       tr("Children") + ": " + children.value,
       tr("Hotel / pickup location") + ": " + (hotel.value || "—"),
@@ -959,7 +965,7 @@
       "Please confirm availability and final price."
     ].join("\n");
 
-    location.href = "https://wa.me/201557745501?text=" + encodeURIComponent(message);
+    const open=document.createElement("a");open.href="https://wa.me/201557745501?text="+encodeURIComponent(message);open.target="_blank";open.rel="noopener noreferrer";document.body.append(open);open.click();open.remove();
   };
 
   // =====================================
