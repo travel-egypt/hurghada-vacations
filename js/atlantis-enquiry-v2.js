@@ -9,6 +9,85 @@
       ? EMAIL+encodeURIComponent("Travel enquiry | Atlantis Tours & Experiences")+"&body="+encodeURIComponent(message)
       : WA+encodeURIComponent(message);
   }
+  // A homepage handoff is already a selected experience, not another blank form.
+  // Move (not clone) existing controls; their values, validation and listeners survive.
+  const shortCopy={
+    en:["Your selected experience","Edit trip or add optional details","More ways to contact us","Flexible date"],
+    ar:["الرحلة التي اخترتها","تعديل الرحلة أو إضافة تفاصيل اختيارية","طرق أخرى للتواصل معنا","تاريخ مرن"],
+    de:["Ihr gewähltes Erlebnis","Reise bearbeiten oder weitere Angaben ergänzen","Weitere Kontaktmöglichkeiten","Flexibles Datum"],
+    fr:["Votre expérience sélectionnée","Modifier le voyage ou ajouter des précisions","Autres moyens de nous contacter","Date flexible"],
+    it:["La tua esperienza selezionata","Modifica il viaggio o aggiungi dettagli","Altri modi per contattarci","Data flessibile"],
+    es:["Tu experiencia seleccionada","Editar el viaje o añadir detalles","Otras formas de contactarnos","Fecha flexible"],
+    pl:["Wybrane doświadczenie","Edytuj wyjazd lub dodaj szczegóły","Inne sposoby kontaktu","Elastyczny termin"],
+    ru:["Выбранная поездка","Изменить поездку или добавить детали","Другие способы связи","Гибкая дата"],
+    cs:["Váš vybraný zážitek","Upravit výlet nebo doplnit podrobnosti","Další možnosti kontaktu","Flexibilní termín"],
+    tr:["Seçtiğiniz deneyim","Geziyi düzenleyin veya ayrıntı ekleyin","Diğer iletişim yolları","Esnek tarih"]
+  };
+  function compactQuickForm(form) {
+    if(form.id!=="bookingForm" || form.dataset.atlCompactReady) return false;
+    const params=new URLSearchParams(location.search);
+    const tour=form.querySelector("#tour"), date=form.querySelector("#date"), people=form.querySelector("#people");
+    const name=form.querySelector("#fullName"), hotel=form.querySelector("#hotel"), foot=form.querySelector(".form-foot");
+    if(params.get("quickBooking")!=="1" || !params.get("tour") || !tour?.value || !people?.checkValidity() || !date?.checkValidity()) return false;
+    if(!/^(?:[1-9]|[1-9]\d|100)$/.test(params.get("people")||"") || people.value!==params.get("people"))return false;
+    if(params.get("date") && date.value!==params.get("date"))return false;
+    // Reject unmatched handoffs even where older favourite-selection logic provided a default.
+    const chosen=tour.selectedOptions[0], norm=x=>String(x||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
+    let aliases=[];try{aliases=JSON.parse(chosen.dataset.aliases||"[]");}catch{}
+    if(![chosen.value,chosen.text,chosen.dataset.atlTour,...aliases].some(x=>norm(x)===norm(params.get("tour"))))return false;
+    const tripGrid=tour.closest(".field-grid"), contactGrid=name?.closest(".field-grid"), hotelField=hotel?.closest(".field");
+    const tripTitle=tripGrid?.previousElementSibling, contactTitle=contactGrid?.previousElementSibling;
+    if(!tripGrid||!contactGrid||tripGrid===contactGrid||!hotelField||!foot||!tripTitle||!contactTitle||!tripTitle.matches(".section-label")||!contactTitle.matches(".section-label"))return false;
+    const t=shortCopy[document.documentElement.lang]||shortCopy.en;
+    const summary=document.createElement("section");summary.className="atl-quick-review";summary.setAttribute("aria-labelledby","atl-quick-review-title");
+    const heading=document.createElement("h3");heading.id="atl-quick-review-title";heading.textContent=t[0];
+    const selected=document.createElement("strong");selected.className="atl-quick-review-trip";
+    const line=document.createElement("p");line.className="atl-quick-review-line";
+    const originalIntro=document.querySelector("main>.hero .hero-inner>p");
+    summary.append(heading,selected,line);
+    if(originalIntro){const note=document.createElement("p");note.className="atl-quick-review-note";note.textContent=originalIntro.textContent;summary.append(note);}
+    const pricing=form.querySelector("#atl-book-price");if(pricing)summary.append(pricing);
+    form.insertBefore(summary,contactTitle);
+    const details=document.createElement("details");details.className="atl-quick-edit";
+    const toggle=document.createElement("summary");toggle.textContent=t[1];details.append(toggle);
+    form.insertBefore(details,foot);
+    details.append(tripTitle,tripGrid);
+    tripGrid.append(hotelField);
+    function syncSummary(){
+      const option=tour.selectedOptions[0];
+      selected.textContent=option?.value ? option.textContent.split(" · ")[0].trim():"";
+      const label=form.querySelector('label[for="people"]')?.textContent.replace(/\s*\*\s*$/,"").trim()||"";
+      line.textContent=(date.value||t[3])+" · "+label+": "+people.value;
+    }
+    for(const field of [tour,date,people]){field.addEventListener("input",syncSummary);field.addEventListener("change",syncSummary);}
+    // Native validation must be able to focus any invalid field inside closed details.
+    form.addEventListener("invalid",e=>{if(details.contains(e.target))details.open=true;},true);
+    syncSummary();
+    const shell=form.closest(".booking-shell"), aside=shell?.querySelector(".side-column");
+    if(aside){const methods=document.createElement("details");methods.className="atl-quick-more";const m=document.createElement("summary");m.textContent=t[2];methods.append(m);aside.before(methods);methods.append(aside);}
+    const style=document.createElement("style");style.textContent=`
+      html.atl-quick-booking-review main>.hero{display:none!important}
+      html.atl-quick-booking-review .booking-shell{display:block!important;width:min(100% - 24px,740px)!important;margin:14px auto 28px!important;padding:0!important}
+      html.atl-quick-booking-review .form-card{padding:clamp(14px,3vw,28px)!important}
+      html.atl-quick-booking-review .form-heading{margin-bottom:12px!important}
+      html.atl-quick-booking-review .secure-tag{display:none!important}
+      html.atl-quick-booking-review #bookingForm .section-label{margin-block:14px 8px!important}
+      html.atl-quick-booking-review #bookingForm .field-grid{gap:10px!important}
+      .atl-quick-review{padding:14px;border:1px solid #577781;border-radius:12px;background:#102f3b;color:#f5f2e9;margin-bottom:12px}
+      .atl-quick-review h3{margin:0 0 6px;color:#d8dede;font-size:13px}
+      .atl-quick-review-trip{display:block;font-size:18px;overflow-wrap:anywhere}
+      .atl-quick-review-line{margin:4px 0;color:#d7e6e8;font-size:14px}
+      .atl-quick-review-note{margin:7px 0;color:#d7e6e8;font-size:12px;line-height:1.45}
+      .atl-quick-review #atl-book-price{margin-top:8px!important}
+      .atl-quick-review #atl-book-price small{display:block;font-size:11px;line-height:1.35}
+      .atl-quick-edit,.atl-quick-more{margin:12px 0;border:1px solid #577781;border-radius:10px;padding:9px 12px}
+      .atl-quick-edit>summary,.atl-quick-more>summary{min-height:34px;cursor:pointer;line-height:1.45;font-size:14px;font-weight:700}
+      .atl-quick-more .side-column{margin-top:12px}
+    `;document.head.append(style);
+    document.documentElement.classList.add("atl-quick-booking-review");
+    form.dataset.atlCompactReady="1";
+    return true;
+  }
   function setup(form, buildMessage) {
     const t=copy[document.documentElement.lang] || copy.en;
     const email=form.querySelector("#email"), phone=form.querySelector("#phone");
@@ -40,6 +119,7 @@
     method.addEventListener("change",syncMethod);tour.addEventListener("change",syncType);
     window.addEventListener("pageshow",()=>{syncMethod();syncType();});
     syncMethod();syncType();
+    compactQuickForm(form);
     button.disabled=false;copyButton.disabled=false;
     form.addEventListener("submit",function(event){
       event.preventDefault();
