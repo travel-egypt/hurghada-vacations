@@ -8452,61 +8452,65 @@
       "id": "cleopatra-luxury-adults",
       "name": "Cleopatra Luxury Beach Resort Makadi Bay",
       "area": "makadi",
-      "district": "",
-      "stars": 0,
+      "district": "Makadi Bay",
+      "stars": 5,
       "features": [
         "adult",
         "allinclusive",
-        "beach"
+        "beach",
+        "pool",
+        "spa",
+        "sport",
+        "diving",
+        "watersport",
+        "seaview",
+        "suites"
       ],
       "rooms": 0,
       "airport": 0,
       "source": "https://www.cleopatraluxuryhotels.com/hotel/cleopatra-luxury-resort-makadi-bay-adults-only/",
       "details": {
         "official": "https://www.cleopatraluxuryhotels.com/hotel/cleopatra-luxury-resort-makadi-bay-adults-only/",
-        "reviewed": "2026-12-16",
+        "reviewed": "2027-01-02",
         "beach": "sandy-private",
         "meals": "all-inclusive",
         "policy": "adult",
         "sources": [
+          "https://www.cleopatraluxuryhotels.com/hotel/cleopatra-luxury-resort-makadi-bay-adults-only/",
+          "https://www.cleopatraluxuryhotels.com/hotel/accommodation/",
+          "https://www.cleopatraluxuryhotels.com/hotel/cleopatra-luxury-resort-makadi-bay/policies-terms/",
+          "https://www.tui.com/hotels/cleopatra-luxury-beach-resort-makadi-bay-adults-only-227727/hotelinformation/",
           "https://www.booking.com/hotel/eg/cleopatra-luxury-beach-resort-makadi-bay-adults-only.en-gb.html"
-        ]
+        ],
+        "heated": "winter"
       },
       "profile": {
         "rooms": [
           {
             "name": "Rooms and suites",
-            "detail": "The listing describes 82 rooms and suites in the adults-only property. Confirm the exact room and its view when booking."
+            "detail": "The hotel lists Premium Deluxe, Sea View and Beach Front rooms, plus Junior and Master suites. Confirm terrace or balcony, exact view and occupancy. TUI lists 80 rooms while Booking lists 82; the current total needs confirmation."
           }
         ],
         "facilities": [
           {
-            "name": "Beach and pools",
-            "detail": "Private beachfront and outdoor swimming pools."
+            "name": "Beach and pool",
+            "detail": "A dedicated private sandy beach and adults-only pool are advertised; the hotel states that this pool is heated in winter. Private Jacuzzi island is listed; confirm current access."
           },
           {
-            "name": "Wellness and sport",
-            "detail": "Spa, fitness centre and tennis court; check charges for individual treatments and activities."
-          },
-          {
-            "name": "Practical facilities",
-            "detail": "Wi-Fi in public areas, free parking, and an airport shuttle listed."
+            "name": "Wellness and activities",
+            "detail": "Cleo Spa, tennis, diving and water sports are listed within the wider resort. Access, seasonal operating hours and fees depend on the booked package."
           }
         ],
         "dining": [
           {
-            "name": "Food and drink",
-            "detail": "Four restaurants and a bar are listed. The restaurant dress code is smart casual."
+            "name": "Dining and drinks",
+            "detail": "Waterfront Restaurant and Sky Lounge serve the adults-only area. All-inclusive drinks are subject to market and rate; the resort’s published policy limits Egyptian guests, foreign residents and Gulf/Middle East market guests to non-alcoholic drinks. Confirm applicable terms."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 14:00, check-out by 12:00. Photo ID and credit card are required at check-in."
-          },
-          {
-            "name": "Guests and pets",
-            "detail": "Minimum check-in age 18; children and pets are not permitted."
+            "name": "Age and arrival",
+            "detail": "TUI lists 18+ only, check-in from 14:00 and check-out by 12:00; no pets. Confirm age, identification, room and transfer terms before requesting availability."
           }
         ],
         "translations": {
@@ -8514,37 +8518,269 @@
             "rooms": [
               {
                 "name": "الغرف والأجنحة",
-                "detail": "يذكر الإعلان ٨٢ غرفة وجناحًا في قسم الكبار فقط. تأكّد من نوع الغرفة والإطلالة عند الحجز."
+                "detail": "يعلن الفندق عن بريميوم ديلوكس وSea View وBeach Front، وأجنحة جونيور وماستر. تأكد من الشرفة والإطلالة والإشغال. يذكر TUI عدد 80 غرفة بينما Booking يذكر 82؛ العدد الحالي يحتاج تأكيدًا."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والمسابح",
-                "detail": "واجهة بحرية بشاطئ خاص ومسابح خارجية."
+                "name": "الشاطئ والمسبح",
+                "detail": "يذكر الفندق شاطئًا رمليًا خاصًا ومسبحًا للبالغين فقط يُدفأ شتاءً. توجد منطقة جاكوزي خاصة بحسب الفندق؛ تأكد من إمكانية استخدامها حاليًا."
               },
               {
-                "name": "الاسترخاء والرياضة",
-                "detail": "سبا وجيم وملعب تنس. اسأل عن تكلفة العلاجات والأنشطة."
-              },
-              {
-                "name": "خدمات عملية",
-                "detail": "واي فاي في المناطق العامة، وموقف مجاني، وخدمة نقل من وإلى المطار مذكورة."
+                "name": "العافية والأنشطة",
+                "detail": "سبا كليو والتنس والغوص والرياضات المائية بالمجمع الأكبر؛ الدخول والمواعيد الموسمية والرسوم تعتمد على الباقة."
               }
             ],
             "dining": [
               {
-                "name": "الأكل والمشروبات",
-                "detail": "أربعة مطاعم وبار بحسب الإعلان. الملابس الأنيقة غير الرسمية مطلوبة في المطاعم."
+                "name": "المطاعم والمشروبات",
+                "detail": "مطعم Waterfront وSky Lounge مخصصان لقسم البالغين. المشروبات في الشامل حسب السوق والسعر؛ تنص سياسة المنتجع المنشورة على مشروبات غير كحولية للمصريين والأجانب المقيمين وضيوف أسواق الخليج والشرق الأوسط. تأكد من الشروط."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "الوصول من ٢ ظهرًا والمغادرة حتى ١٢ ظهرًا. يلزم إثبات هوية بصورة وبطاقة ائتمان عند الوصول."
+                "name": "العمر والوصول",
+                "detail": "يحدد TUI العمر من 18 سنة، الوصول من 14:00 والمغادرة حتى 12:00؛ لا حيوانات أليفة. تأكد من العمر والهوية والغرفة والانتقال قبل طلب التوافر."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
+              {
+                "name": "Zimmer und Suiten",
+                "detail": "Das Hotel nennt Premium Deluxe, Sea View und Beach Front sowie Junior- und Master-Suiten. Terrasse/Balkon, Aussicht und Belegung klären. TUI nennt 80 Zimmer, Booking 82; aktuelle Zahl bestätigen lassen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Pool",
+                "detail": "Eigener Sandstrand und Erwachsenenpool; laut Hotel wird dieser im Winter beheizt. Eine private Whirlpool-Insel wird genannt; Zugang klären."
               },
               {
-                "name": "النزلاء والحيوانات",
-                "detail": "الحد الأدنى لتسجيل الوصول ١٨ سنة. لا يُسمح بالأطفال أو الحيوانات الأليفة."
+                "name": "Wellness und Aktivitäten",
+                "detail": "Cleo Spa, Tennis, Tauchen und Wassersport im Gesamtresort; Zugang, Saisonzeiten und Gebühren hängen vom gebuchten Paket ab."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Gastronomie und Getränke",
+                "detail": "Waterfront Restaurant und Sky Lounge gehören zum Erwachsenenbereich. Getränke im All-inclusive sind markt- und tarifabhängig. Die veröffentlichte Resortregel nennt nur alkoholfreie Getränke für ägyptische Gäste, ausländische Einwohner und Golf-/Nahostmärkte. Aktuelle Konditionen bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Alter und Anreise",
+                "detail": "TUI nennt Mindestalter 18, Check-in ab 14:00, Check-out bis 12:00 und keine Haustiere. Alter, Ausweis, Zimmer und Transfer vor Anfrage klären."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "L’hôtel présente les Premium Deluxe, Sea View, Beach Front, Junior Suite et Master Suite. Confirmez terrasse ou balcon, vue et occupation. TUI indique 80 chambres, Booking 82 ; total actuel à vérifier."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et piscine",
+                "detail": "Plage de sable privée et piscine réservée aux adultes, chauffée en hiver selon l’hôtel. Un espace jacuzzi privé est annoncé ; vérifiez son accès."
+              },
+              {
+                "name": "Bien-être et activités",
+                "detail": "Cleo Spa, tennis, plongée et sports nautiques sont proposés dans le complexe ; accès, horaires saisonniers et frais dépendent de la formule."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauration et boissons",
+                "detail": "Waterfront Restaurant et Sky Lounge desservent l’espace adultes. Les boissons dépendent du marché et du tarif ; les conditions publiées du complexe prévoient des boissons sans alcool pour les clients égyptiens, résidents étrangers et marchés du Golfe/Moyen-Orient. Confirmez les conditions."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Âge et arrivée",
+                "detail": "TUI indique 18 ans minimum, arrivée dès 14 h, départ avant midi et animaux non admis. Vérifiez âge, pièce d’identité, chambre et transfert avant toute demande."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "Hotel wymienia Premium Deluxe, Sea View i Beach Front oraz Junior i Master Suite. Potwierdź taras lub balkon, widok i obłożenie. TUI podaje 80 pokoi, Booking 82; aktualną liczbę trzeba potwierdzić."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i basen",
+                "detail": "Prywatna piaszczysta plaża i basen dla dorosłych, według hotelu podgrzewany zimą. Dostęp do prywatnej strefy jacuzzi należy potwierdzić."
+              },
+              {
+                "name": "Wellness i aktywności",
+                "detail": "Cleo Spa, tenis, nurkowanie i sporty wodne w kompleksie. Dostęp, godziny sezonowe i opłaty zależą od pakietu."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauracje i napoje",
+                "detail": "Waterfront Restaurant i Sky Lounge obsługują dorosłych. Napoje all inclusive zależą od rynku i taryfy; opublikowane warunki przewidują napoje bezalkoholowe dla Egipcjan, zagranicznych rezydentów i gości z rynków Zatoki/Bliskiego Wschodu. Potwierdź zasady."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Wiek i przyjazd",
+                "detail": "TUI podaje minimum 18 lat, zameldowanie od 14:00, wymeldowanie do 12:00; bez zwierząt. Potwierdź wiek, dokument, pokój i transfer."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "Hotel uvádí Premium Deluxe, Sea View, Beach Front a Junior a Master Suite. Ověřte terasu či balkon, výhled a obsazenost. TUI uvádí 80 pokojů, Booking 82; aktuální počet potvrďte."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a bazén",
+                "detail": "Soukromá písečná pláž a bazén pouze pro dospělé, podle hotelu v zimě vyhřívaný. Ověřte přístup do soukromé vířivkové zóny."
+              },
+              {
+                "name": "Wellness a aktivity",
+                "detail": "Cleo Spa, tenis, potápění a vodní sporty v širším areálu. Přístup, sezonní doba a poplatky závisí na balíčku."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování a nápoje",
+                "detail": "Waterfront Restaurant a Sky Lounge patří k části pro dospělé. Nápoje all inclusive závisí na trhu a tarifu; zveřejněné podmínky resortu uvádějí pouze nealkoholické nápoje pro egyptské hosty, zahraniční rezidenty a trhy Zálivu/Blízkého východu. Ověřte podmínky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Věk a příjezd",
+                "detail": "TUI uvádí věk 18+, příjezd od 14:00, odjezd do 12:00, bez zvířat. Před poptávkou ověřte věk, doklady, pokoj a transfer."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "Отель указывает Premium Deluxe, Sea View, Beach Front, Junior Suite и Master Suite. Уточните террасу или балкон, вид и размещение. TUI указывает 80 номеров, Booking 82; текущее число уточняйте."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и бассейн",
+                "detail": "Частный песчаный пляж и бассейн для взрослых, по данным отеля с зимним подогревом. Заявлена отдельная зона джакузи; уточните доступ."
+              },
+              {
+                "name": "Спа и активности",
+                "detail": "Cleo Spa, теннис, дайвинг и водный спорт в большом комплексе. Доступ, сезонные часы и стоимость зависят от тарифа."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Рестораны и напитки",
+                "detail": "Waterfront Restaurant и Sky Lounge относятся к зоне для взрослых. Напитки зависят от рынка и тарифа; опубликованные правила предусматривают безалкогольные напитки для египетских гостей, иностранных резидентов и рынков стран Залива/Ближнего Востока. Уточните условия."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Возраст и заезд",
+                "detail": "TUI указывает возраст от 18, заезд с 14:00 и выезд до 12:00, без животных. Уточните возраст, документы, номер и трансфер."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "L’hotel elenca Premium Deluxe, Sea View, Beach Front, Junior e Master Suite. Conferma terrazza o balcone, vista e occupazione. TUI indica 80 camere, Booking 82; totale attuale da verificare."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e piscina",
+                "detail": "Spiaggia privata di sabbia e piscina riservata agli adulti, riscaldata in inverno secondo l’hotel. È indicata una zona jacuzzi privata; verifica l’accesso."
+              },
+              {
+                "name": "Benessere e attività",
+                "detail": "Cleo Spa, tennis, immersioni e sport acquatici nel complesso. Accesso, orari stagionali e costi dipendono dal pacchetto."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Ristorazione e bevande",
+                "detail": "Waterfront Restaurant e Sky Lounge servono la sezione adulti. Le bevande all inclusive dipendono da mercato e tariffa; le condizioni pubblicate prevedono solo bevande analcoliche per egiziani, residenti stranieri e mercati del Golfo/Medio Oriente. Conferma i termini."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Età e arrivo",
+                "detail": "TUI indica minimo 18 anni, check-in dalle 14:00, check-out entro le 12:00, niente animali. Verifica età, documento, camera e transfer."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "El hotel ofrece Premium Deluxe, Sea View, Beach Front y suites Junior y Master. Confirma terraza o balcón, vistas y ocupación. TUI indica 80 habitaciones y Booking 82; confirma el total actual."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y piscina",
+                "detail": "Playa privada de arena y piscina solo para adultos, climatizada en invierno según el hotel. Se anuncia una zona jacuzzi privada; confirma acceso."
+              },
+              {
+                "name": "Bienestar y actividades",
+                "detail": "Cleo Spa, tenis, buceo y deportes acuáticos en el complejo. Acceso, horarios de temporada y suplementos dependen del paquete."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Restauración y bebidas",
+                "detail": "Waterfront Restaurant y Sky Lounge atienden la zona adultos. Bebidas todo incluido según mercado y tarifa; las condiciones publicadas indican solo bebidas sin alcohol para clientes egipcios, residentes extranjeros y mercados del Golfo/Oriente Medio. Confirma condiciones."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Edad y llegada",
+                "detail": "TUI indica mínimo 18 años, entrada desde las 14:00, salida hasta las 12:00 y no admite mascotas. Confirma edad, identificación, habitación y traslado."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "Otel Premium Deluxe, Sea View, Beach Front, Junior ve Master Suite seçenekleri belirtiyor. Teras/balkon, manzara ve kapasiteyi teyit edin. TUI 80, Booking 82 oda belirtir; güncel toplam teyit edilmeli."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve havuz",
+                "detail": "Özel kumlu plaj ve yetişkin havuzu, otele göre kışın ısıtılıyor. Özel jakuzi alanı belirtilmiştir; erişimi doğrulayın."
+              },
+              {
+                "name": "Sağlık ve aktiviteler",
+                "detail": "Geniş tesiste Cleo Spa, tenis, dalış ve su sporları var. Erişim, sezon saatleri ve ücretler pakete bağlıdır."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yeme içme",
+                "detail": "Waterfront Restaurant ve Sky Lounge yetişkin bölümüne hizmet verir. Her şey dahil içecekler pazar ve tarifeye bağlı; yayımlanan koşullar Mısırlılar, yabancı yerleşikler ve Körfez/Orta Doğu pazarları için yalnız alkolsüz içecek belirtir. Koşulları teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Yaş ve giriş",
+                "detail": "TUI en az 18 yaş, giriş 14:00, çıkış 12:00 ve evcil hayvan kabul edilmediğini belirtir. Yaş, kimlik, oda ve transferi teyit edin."
               }
             ]
           }
