@@ -685,3 +685,38 @@ html.atl-public-look.atl-pocket :is(.phrase-card,.info-card,.search-panel) :is(h
  html.atl-public-look.atl-topic tbody tr {border-color:var(--atl-border);}
  html.atl-public-look.atl-topic tbody td[data-label]::before {color:var(--atl-muted);}
 }
+
+/* Theme-safe contrast for legacy palettes on the same public travel shell. */
+html.atl-public-look:is(.atl-offers,.atl-list) main :is(p,small,del) {color:var(--atl-muted);}
+html.atl-public-look:is(.atl-offers,.atl-list) main :is(h2,h3) {color:var(--atl-text);}
+html.atl-public-look.atl-offers[data-atl-home-appearance="day"] .saving {color:#185940;}
+html.atl-public-look.atl-pocket .phrase-card :is(.arabic,.translation b) {color:var(--atl-text);}
+html.atl-public-look.atl-pocket :is(.phrase-card .translation,.search-panel .search-hint) {color:var(--atl-muted);}
+html.atl-public-look.atl-pocket .phrase-card .pron {color:var(--atl-gold);}
+html.atl-public-look.atl-transfer[data-atl-home-appearance="day"] .tr-wrap {
+ --tr-bg:var(--atl-bg);--tr-panel:var(--atl-panel);--tr-ink:var(--atl-text);
+ --tr-muted:var(--atl-muted);--tr-gold:var(--atl-gold);--tr-line:var(--atl-border);
+}
+html.atl-public-look.atl-transfer[data-atl-home-appearance="day"] :is(.tr-price-info,.tr-estimate,.tr-table thead,.tr-table tbody tr:nth-child(even),.tr-table tbody tr:hover) {
+ background:var(--atl-panel2);color:var(--atl-text);border-color:var(--atl-border);
+}
+html.atl-public-look.atl-transfer[data-atl-home-appearance="day"] .tr-table :is(th,td) {border-color:var(--atl-border);}
+html.atl-public-look.atl-transfer[data-atl-home-appearance="day"] .tr-wrap :is(input,select,textarea,option) {
+ background:var(--atl-panel);color:var(--atl-text);border-color:var(--atl-border);color-scheme:light;
+}
+html.atl-public-look.atl-transfer[data-atl-home-appearance="day"] .tr-wrap :is(input,textarea)::placeholder {color:var(--atl-muted);}
+html.atl-public-look.atl-transfer[data-atl-home-appearance="day"] .tr-wrap .tr-btn:not(.wa):not(.sec) {
+ background:var(--atl-page-cta);color:#092432!important;border-color:var(--atl-gold);
+}
+html.atl-public-look.atl-transfer[data-atl-home-appearance="day"] .tr-wrap .tr-btn.sec {
+ background:var(--atl-panel2);color:var(--atl-text)!important;border-color:var(--atl-border);
+}
+html.atl-public-look.atl-transfer[data-atl-home-appearance="day"] :is(.tr-direct h2,.tr-direct p,.tr-hero-photo a,.tr-source a) {color:var(--atl-text);}
+html.atl-public-look.atl-transfer[data-atl-home-appearance="day"] .tr-lang a[aria-current=page] {background:var(--atl-page-cta);}
+html.atl-public-look.atl-marine :is(.activity,.wind-card,.info-card,.forecast-card,.loading-message) {
+ background:var(--atl-panel);color:var(--atl-text);border-color:var(--atl-border);border-radius:16px;
+}
+html.atl-public-look.atl-marine :is(.forecast-section,.wind-section) {background:var(--atl-page-sheet);}
+html.atl-public-look.atl-marine :is(.section-intro,.data-stamp,.activity p,.wind-label,.wind-note,.forecast-time,.forecast-label,.info-card p,.direction-sub) {color:var(--atl-muted);}
+html.atl-public-look.atl-marine :is(.forecast-wind,.kicker:not(.cta .kicker)) {color:var(--atl-sea);}
+html.atl-public-look.atl-marine .compass {background:var(--atl-panel2);border-color:var(--atl-border);}
