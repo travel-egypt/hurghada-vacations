@@ -17,7 +17,17 @@ main{max-width:1090px;margin:auto;padding:32px clamp(14px,4vw,32px) 48px}.intro{
 @media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.intro{margin-bottom:22px}main{padding-top:23px}.day{grid-template-columns:62px 1fr}.bar{gap:8px}.brand strong{font-size:19px}.brand small{font-size:10px}}
 @media(max-width:360px){.fields{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.field.full{grid-column:auto}.top-actions{margin-inline-start:auto}.day{grid-template-columns:1fr}}
 @media print{header,.grid,.actions,.footer,.intro,.status{display:none!important}.result{display:block!important;border:0;box-shadow:none}body,main{background:white;color:#111}.day{break-inside:avoid}}
+/* Same Atlantis palette, panels and type; keep independent planner and consent controls. */
+:root{--ink:#113846;--mute:#365460;--bg:#f5f3ea;--panel:#fffaf0;--line:#9eb8b5;--accent:#e6bd71;--link:#17656a;--soft:#e7f1ee}
+:root[data-mode="dark"]{--ink:#f0ece2;--mute:#bcd0d4;--bg:#061c29;--panel:#0d2e3b;--line:#284955;--accent:#dfb35e;--link:#9ae8e4;--soft:#103746}
+body{font-family:Manrope,system-ui,Arial,sans-serif}
+html[lang="ar"] body{font-family:Cairo,Manrope,system-ui,Arial,sans-serif}
+.intro h1,.result h2{font-family:"DM Serif Display",Georgia,serif}
+html[lang="ar"] :is(.intro h1,.result h2,.brand strong){font-family:Cairo,Manrope,Arial,sans-serif;line-height:1.35;letter-spacing:normal}
+@media screen{body{background:radial-gradient(ellipse at 15% 0%,var(--soft),var(--bg) 60%)}.panel{border:1.5px solid var(--line);border-radius:20px;box-shadow:0 8px 24px rgba(3,29,48,.12)}.panel h2,.field>span,.interests legend{text-align:center}.field input,.field select{text-align:center}.tile,.day{border-radius:16px}.tile{justify-content:center;flex-wrap:wrap}.tile input{flex:none}.top-actions select{max-width:100%}.primary{color:#092432}:root[data-mode="dark"] .error{color:#ffd0be}}
+
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 </head>
 <body>
 <header><div class="bar"><a class="brand" id="home" href="/"><img src="/assets/images/atlantis-logo-ui-144-v1.webp" width="43" height="43" alt=""><div><strong>Atlantis</strong><small>Tours &amp; Experiences</small></div></a><div class="top-actions"><select id="language" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="ar">العربية</option></select><button type="button" id="mode" class="switch" aria-label="Switch appearance">☾</button></div></div></header>
