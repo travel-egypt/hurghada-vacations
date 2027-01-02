@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap");
 /* Atlantis shared identity — approved homepage palette, 2026-11-29 */
 :root{--atl-bg:#061c29;--atl-header:#041925;--atl-panel:#0d2e3b;--atl-panel2:#103746;--atl-text:#f0ece2;--atl-muted:#bcd0d4;--atl-border:#284955;--atl-gold:#dfb35e;--atl-sea:#16c5ce}
 html.atl-unified,html.atl-unified body{background:var(--atl-bg)!important;color:var(--atl-text)!important}
@@ -581,4 +582,106 @@ html.atl-public-look.atl-public-arrival[data-atl-home-appearance="day"] .arr-gui
  html.atl-public-look.atl-booking .field-grid{grid-template-columns:minmax(0,1fr);}
  html.atl-public-look :is(.ht .ht-fields,.tr-form-grid,.tr-filters){grid-template-columns:minmax(0,1fr);}
  html.atl-public-look :is(.field,.ht-fields,.at-book,.tr-form-grid,.tr-filters,.nile-quote-grid) :is(input:not([type=hidden]),select,textarea){font-size:16px;}
+}
+
+/* Public design parity: the approved photo-led catalogue surface, shape and
+   typography apply to equivalent travel cards, not form sheets or reader prose.
+   Keep native controls, inline enquiry flow, media credits and large galleries. */
+html:is(.atl-public-look,.atl-home-page)[lang="ar"] body,
+html:is(.atl-public-look,.atl-home-page)[lang="ar"] :is(main,header,footer,.atl-shell,.atl-footer-shell,.tr-wrap,.ht,.atl-public-preferences),
+html:is(.atl-public-look,.atl-home-page)[lang="ar"] :is(main,header,footer,.atl-shell,.atl-footer-shell,.tr-wrap,.ht,.atl-public-preferences) :is(h1,h2,h3,h4,p,label,a,button,input,select,textarea,small) {
+ font-family:Cairo,Manrope,Arial,sans-serif!important;
+}
+html:is(.atl-public-look,.atl-home-page)[lang="ar"] :is(main,header,footer,.atl-shell,.atl-footer-shell) :is(h1,h2,h3,h4) {
+ letter-spacing:normal!important;
+ line-height:1.4;
+}
+html.atl-public-look .ht .ht-grid,
+html.atl-public-look.atl-nile .cards,
+html.atl-public-look.atl-offers .offers {gap:clamp(16px,2vw,24px);}
+html.atl-public-look .ht .ht-grid>.ht-card,
+html.atl-public-look.atl-nile main .cards>article,
+html.atl-public-look.atl-offers main .offer {
+ background:var(--atl-panel)!important;
+ color:var(--atl-text)!important;
+ border:1.5px solid var(--atl-border)!important;
+ border-radius:20px!important;
+ box-shadow:0 8px 24px rgba(3,29,48,.15);
+ overflow:hidden;
+ min-width:0;
+}
+html.atl-public-look .ht .ht-grid>.ht-card {padding:18px;}
+html.atl-public-look .ht .ht-grid>.ht-card>.ht-hotel-photo {
+ margin:-18px -18px 16px;
+ background:var(--atl-panel2);
+}
+html.atl-public-look .ht .ht-grid>.ht-card>.ht-hotel-photo img {
+ display:block;width:100%;height:auto;aspect-ratio:4/3;
+ object-fit:contain;object-position:center;background:var(--atl-panel2);border-radius:0;
+}
+html.atl-public-look .ht .ht-grid>.ht-card>.ht-hotel-photo figcaption {
+ margin:0;padding:6px 12px;color:var(--atl-muted);text-align:center;
+}
+html.atl-public-look .ht .ht-grid>.ht-card h3 {
+ font-size:clamp(19px,2vw,22px);line-height:1.4;text-align:center;
+}
+html.atl-public-look .ht .ht-grid>.ht-card .ht-actions .ht-btn {min-height:44px;}
+html.atl-public-look .ht-profile .ht-hotel-gallery .ht-hotel-photo {
+ border:1px solid var(--atl-border);background:var(--atl-panel2);
+}
+html.atl-public-look.atl-nile .cards>article .photo-link img {
+ display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:contain;
+ object-position:center;background:var(--atl-panel2);
+}
+html.atl-public-look.atl-nile .cards>article .card-body {
+ flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+ gap:8px;padding:clamp(16px,2vw,22px);
+}
+html.atl-public-look.atl-nile .cards>article .card-body :is(.primary,.secondary) {margin-top:auto;min-height:44px;}
+html.atl-public-look.atl-offers main .offer {
+ padding:clamp(18px,3vw,30px)!important;text-align:center;gap:18px;
+}
+html.atl-public-look.atl-offers main .offer :is(button,.action,.cta) {min-height:44px;}
+html.atl-public-look.atl-transfer :is(.tr-vehicle,.tr-photos-tile) {
+ border:1.5px solid var(--atl-border);border-radius:16px;background:var(--atl-panel);
+ box-shadow:0 6px 18px rgba(3,29,48,.12);text-align:center;
+}
+html.atl-public-look.atl-transfer :is(.tr-hero-photo,.tr-photos-tile) img {
+ object-fit:contain!important;object-position:center!important;background:var(--atl-panel2);
+}
+html.atl-public-look.atl-transfer .tr-photos-tile img {aspect-ratio:4/3;}
+/* The guides previously used fixed navy/cream colors in day mode.
+   Match their table and search surfaces while retaining actual table alignment. */
+html.atl-public-look.atl-topic :is(.topic-intro,.topic-section p,.topic-rates,.brand-detail,.source small,.status,.atl-breadcrumbs) {
+ color:var(--atl-muted);
+}
+html.atl-public-look.atl-topic :is(h1,.topic-search label,.topic-section tbody th) {color:var(--atl-text);}
+html.atl-public-look.atl-topic :is(h2,.price-value,.topic-rates bdi,.atl-breadcrumbs a,main a:not(.topic-cta)) {color:var(--atl-gold);}
+html.atl-public-look.atl-topic :is(.topic-section,.topic-search,.topic-rates) {
+ background:var(--atl-panel);border-color:var(--atl-border);
+}
+html.atl-public-look.atl-topic .topic-search input {
+ background:var(--atl-panel2);color:var(--atl-text);border-color:var(--atl-border);
+}
+html.atl-public-look.atl-topic :is(th,td) {border-color:var(--atl-border);}
+html.atl-public-look.atl-topic :is(thead th,tbody tr:nth-child(even)) {background:var(--atl-panel2);}
+html.atl-public-look.atl-topic thead th {color:var(--atl-gold);}
+html.atl-public-look.atl-topic .atl-topic-related {border-color:var(--atl-border);}
+html.atl-public-look :is(.atl-topic-directory,.atl-topic-related) nav a {
+ background:var(--atl-panel);color:var(--atl-text);border-color:var(--atl-border);
+}
+html.atl-public-look .atl-topic-directory summary {
+ background:var(--atl-panel);color:var(--atl-gold);border-color:var(--atl-border);
+}
+html.atl-public-look.atl-pocket :is(.phrase-card,.info-card,.search-panel) {
+ border-color:var(--atl-border);background:var(--atl-panel);color:var(--atl-text);
+}
+html.atl-public-look.atl-pocket :is(.phrase-card,.info-card,.search-panel) :is(h3,p,li) {
+ color:var(--atl-text);
+}
+@media(max-width:640px) {
+ html.atl-public-look.atl-nile .cards {grid-template-columns:minmax(0,1fr);}
+ html.atl-public-look.atl-transfer .tr-photos-grid {grid-template-columns:minmax(0,1fr);}
+ html.atl-public-look.atl-topic tbody tr {border-color:var(--atl-border);}
+ html.atl-public-look.atl-topic tbody td[data-label]::before {color:var(--atl-muted);}
 }
