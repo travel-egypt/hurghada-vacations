@@ -14847,17 +14847,21 @@
       "name": "Desert Rose Resort",
       "area": "hurghada",
       "district": "South Hurghada / Safaga Road",
-      "stars": 0,
+      "stars": 5,
       "features": [
         "beach",
         "lagoon",
         "pool",
         "suites",
-        "family"
+        "family",
+        "allinclusive",
+        "waterpark",
+        "spa",
+        "sport"
       ],
-      "rooms": 909,
+      "rooms": 0,
       "airport": 0,
-      "source": "https://desertrose.com/",
+      "source": "https://www.desertrose.com/desert_rose/public/?lang=en",
       "photos": [
         {
           "path": "/assets/images/hotels/desert-rose-resort-18dd0492a7.webp",
@@ -14871,97 +14875,280 @@
         }
       ],
       "details": {
-        "official": "https://desertrose.com/",
-        "reviewed": "2026-12-16",
+        "official": "https://www.desertrose.com/desert_rose/public/?lang=en",
+        "reviewed": "2027-01-02",
         "beach": "sandy-private",
         "policy": "family",
         "heated": "winter",
         "sources": [
-          "https://desertrose.book-onlinenow.net/mobile/index.aspx?page=15",
+          "https://www.desertrose.com/desert_rose/public/?lang=en",
+          "https://www.desertrose.com/desert_rose/public/rooms",
+          "https://www.desertrose.com/desert_rose/public/activities",
+          "https://www.desertrose.com/desert_rose/public/about",
+          "https://www.desertrose.com/uploads/Sustainability%20Annual%20Report%202025.pdf",
+          "https://emerald.bg/web/files/hotels/Hotel/2794/files/Desert%20Rose%20Fact%20Sheet.pdf",
+          "https://www.tui.com/hotels/desert-rose-resort-31089/hotelinformation/",
           "https://www.booking.com/hotel/eg/the-desert-rose-resort.html"
-        ]
+        ],
+        "meals": "all-inclusive"
       },
       "profile": {
         "rooms": [
           {
-            "name": "Standard and Superior rooms",
-            "detail": "Standard doubles or twins and triples include pool and garden views; Superior rooms also have separately listed garden and pool categories."
-          },
-          {
-            "name": "Beachfront rooms and suites",
-            "detail": "The listing separates a beachfront Standard Room from beachfront suites for two or three adults."
+            "name": "Rooms and suites",
+            "detail": "The hotel lists Standard, Superior and beachfront rooms (32 m²), Premium (40 m²), Deluxe (45 m²), beachfront suites (64 m²), Deluxe suites (103 m²), Grand Deluxe suites (150 m²) and beachfront villas (300 m², three bedrooms). Accessible rooms are offered; confirm layout, ages and occupancy."
           }
         ],
         "facilities": [
           {
-            "name": "Beach, swimming and spa",
-            "detail": "Private beach area, three swimming pools and wellness facilities are listed."
-          },
-          {
-            "name": "Parking",
-            "detail": "Free private parking on the property is listed."
+            "name": "Beach and family activities",
+            "detail": "The hotel describes a sandy beach, lagoon, three pools, aquapark and family activities. The hotel guide lists a 4–12 kids club and a winter-heated activity pool; confirm current heating, slide restrictions and seasonal access."
           }
         ],
         "dining": [
           {
-            "name": "The Palm",
-            "detail": "The main restaurant."
-          },
-          {
-            "name": "Le Bistro, Ranchero and Del Mar",
-            "detail": "French, Mexican and seafood options respectively."
+            "name": "Meals and extras",
+            "detail": "The Palm is a buffet; Le Bistro, Ranchero and Del Mar serve French, Mexican and seafood dishes. The current TUI package lists selected local alcoholic and non-alcoholic drinks; its November 2026–April 2027 Ultra plan includes extra benefits. Confirm the exact plan, restaurant reservations and paid extras."
           }
         ],
         "tips": [
           {
-            "name": "Arrival and departure",
-            "detail": "Check-in from 15:00; check-out by 12:00."
-          },
-          {
-            "name": "Children",
-            "detail": "Children of all ages are accepted."
+            "name": "Location and stay",
+            "detail": "The hotel's website lists 870 rooms and 39 suites, but its 2025 report refers to 856 rooms; current operating inventory is not confirmed. The hotel estimates ten minutes from the airport. Published TUI policy lists arrival from 15:00 and departure by noon. Confirm actual transfer and renovation/room availability for your stay."
           }
         ],
         "translations": {
           "ar": {
             "rooms": [
               {
-                "name": "غرف ستاندرد وسوبيريور",
-                "detail": "توجد غرف ستاندرد مزدوجة وثنائية وثلاثية بإطلالات على الحديقة أو المسبح، وفئات سوبيريور منفصلة بهاتين الإطلالتين."
-              },
-              {
-                "name": "غرف وأجنحة على واجهة الشاطئ",
-                "detail": "تفرق القائمة بين الغرفة الستاندرد على واجهة الشاطئ والأجنحة الشاطئية المدرجة لشخصين أو ثلاثة بالغين."
+                "name": "الغرف والأجنحة",
+                "detail": "يعرض الفندق ستاندرد وسوبيريور وغرف شاطئية (32 م²)، بريميوم (40 م²)، ديلوكس (45 م²)، أجنحة شاطئية (64 م²)، ديلوكس (103 م²)، جراند ديلوكس (150 م²) وفيلات شاطئية (300 م²، ثلاث غرف نوم). توجد غرف مهيأة؛ تأكد من توزيع الأسرة والأعمار والسعة."
               }
             ],
             "facilities": [
               {
-                "name": "الشاطئ والسباحة والسبا",
-                "detail": "تذكر القائمة منطقة شاطئ خاص وثلاثة مسابح ومرافق للعافية."
-              },
-              {
-                "name": "مواقف السيارات",
-                "detail": "تذكر القائمة موقف سيارات خاصًا مجانيًا داخل المنتجع."
+                "name": "الشاطئ وأنشطة العائلات",
+                "detail": "يصف الفندق شاطئاً رملياً ولاجون وثلاثة مسابح وأكوابارك وأنشطة عائلية. تذكر نشرته نادي أطفال 4–12 ومسبح أنشطة مدفأ شتاءً؛ تأكد من التدفئة والقيود على الزحاليق والتشغيل الموسمي."
               }
             ],
             "dining": [
               {
-                "name": "ذا بالم",
-                "detail": "المطعم الرئيسي."
-              },
-              {
-                "name": "لو بيسترو ورانشيرو وديل مار",
-                "detail": "خيارات فرنسية ومكسيكية ومأكولات بحرية على التوالي."
+                "name": "الوجبات والإضافات",
+                "detail": "The Palm بوفيه، وLe Bistro وRanchero وDel Mar تقدم المطبخ الفرنسي والمكسيكي والمأكولات البحرية. عرض TUI الحالي يشمل مشروبات محلية مختارة كحولية وغير كحولية، وباقة Ultra من نوفمبر 2026 إلى أبريل 2027 لها مزايا إضافية. تأكد من نظامك والحجوزات والإضافات المدفوعة."
               }
             ],
             "tips": [
               {
-                "name": "الوصول والمغادرة",
-                "detail": "تسجيل الوصول من ١٥:٠٠ والمغادرة حتى ١٢:٠٠."
-              },
+                "name": "الموقع والإقامة",
+                "detail": "موقع الفندق يذكر 870 غرفة و39 جناحاً، بينما تقرير 2025 يذكر 856 غرفة؛ العدد الفعلي المتاح غير مؤكد. يقدّر الفندق المسافة الزمنية من المطار بعشر دقائق. سياسة TUI المنشورة: الوصول من 15:00 والمغادرة حتى الظهر. تأكد من الترانسفير والتجديدات والغرف المتاحة لمواعيدك."
+              }
+            ]
+          },
+          "de": {
+            "rooms": [
               {
-                "name": "الأطفال",
-                "detail": "يُستقبل الأطفال بجميع الأعمار."
+                "name": "Zimmer und Suiten",
+                "detail": "Laut Hotel: Standard, Superior und Strandzimmer 32 m², Premium 40 m², Deluxe 45 m², Strand-Suite 64 m², Deluxe-Suite 103 m², Grand Deluxe-Suite 150 m² und Strandvilla 300 m² (drei Schlafzimmer). Barrierearme Zimmer verfügbar; Ausstattung, Alter und Belegung bestätigen."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Strand und Familie",
+                "detail": "Das Hotel nennt Sandstrand, Lagune, drei Pools, Aquapark und Familienaktivitäten. Der Hotel-Flyer nennt Kinderclub 4–12 und einen im Winter beheizten Aktivitätenpool; Heizung, Rutschenregeln und saisonalen Zugang klären."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Verpflegung und Extras",
+                "detail": "The Palm bietet Buffet; Le Bistro, Ranchero und Del Mar französische, mexikanische und Meeresfrüchteküche. Das aktuelle TUI-Angebot umfasst ausgewählte lokale alkoholische und alkoholfreie Getränke; Ultra November 2026–April 2027 hat Extras. Tarif, Reservierung und Zusatzkosten bestätigen."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Lage und Aufenthalt",
+                "detail": "Die Hotelwebsite nennt 870 Zimmer und 39 Suiten, der Bericht 2025 aber 856 Zimmer; aktuelle Betriebskapazität unbestätigt. Laut Hotel etwa zehn Minuten vom Flughafen. TUI nennt Check-in ab 15 Uhr, Check-out bis mittags. Transfer, Renovierung und Verfügbarkeit für Ihre Daten klären."
+              }
+            ]
+          },
+          "ru": {
+            "rooms": [
+              {
+                "name": "Номера и люксы",
+                "detail": "Каталог отеля: Standard, Superior и пляжные номера 32 м², Premium 40 м², Deluxe 45 м², пляжные люксы 64 м², Deluxe 103 м², Grand Deluxe 150 м², пляжные виллы 300 м² (три спальни). Есть доступные номера; уточняйте планировку, возраст и вместимость."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Пляж и семейный отдых",
+                "detail": "Отель указывает песчаный пляж, лагуну, три бассейна, аквапарк, семейные занятия. В справочнике — детский клуб 4–12 лет и бассейн для занятий с зимним подогревом; уточняйте подогрев, правила горок и сезонный доступ."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Питание и доплаты",
+                "detail": "The Palm — буфет; Le Bistro, Ranchero и Del Mar предлагают французскую, мексиканскую кухню и морепродукты. В текущем пакете TUI предусмотрены отдельные местные алкогольные и безалкогольные напитки; Ultra в ноябре 2026–апреле 2027 даёт дополнительные услуги. Уточняйте тариф, бронь и доплаты."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Местоположение и проживание",
+                "detail": "Сайт отеля указывает 870 номеров и 39 люксов, отчёт 2025 — 856 номеров; текущая вместимость не подтверждена. По данным отеля, аэропорт примерно в десяти минутах. TUI указывает заезд с 15:00, выезд до полудня. Уточняйте трансфер, ремонт и наличие."
+              }
+            ]
+          },
+          "fr": {
+            "rooms": [
+              {
+                "name": "Chambres et suites",
+                "detail": "Catalogue de l'hôtel : Standard, Superior et bord de plage 32 m², Premium 40 m², Deluxe 45 m², suite bord de plage 64 m², Deluxe 103 m², Grand Deluxe 150 m² et villa bord de plage 300 m² (trois chambres). Chambres accessibles proposées ; confirmez couchages, âges et capacité."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plage et famille",
+                "detail": "L'hôtel présente plage de sable, lagon, trois piscines, parc aquatique et activités familiales. Sa fiche indique un club enfants 4–12 ans et une piscine d'activités chauffée en hiver ; vérifiez chauffage, règles des toboggans et accès saisonnier."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Repas et suppléments",
+                "detail": "The Palm est un buffet ; Le Bistro, Ranchero et Del Mar proposent cuisine française, mexicaine et fruits de mer. La formule actuelle TUI comprend une sélection de boissons locales avec et sans alcool ; Ultra de novembre 2026 à avril 2027 ajoute des avantages. Confirmez formule, réservations et suppléments."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Situation et séjour",
+                "detail": "Le site annonce 870 chambres et 39 suites, mais le rapport 2025 mentionne 856 chambres ; capacité réellement ouverte non confirmée. L'hôtel estime dix minutes depuis l'aéroport. TUI indique arrivée dès 15 h, départ avant midi. Confirmez transfert, travaux et disponibilités."
+              }
+            ]
+          },
+          "pl": {
+            "rooms": [
+              {
+                "name": "Pokoje i apartamenty",
+                "detail": "Katalog hotelu: Standard, Superior i przy plaży 32 m², Premium 40 m², Deluxe 45 m², apartament przy plaży 64 m², Deluxe 103 m², Grand Deluxe 150 m² i willa przy plaży 300 m² (trzy sypialnie). Dostępne pokoje przystosowane; potwierdź układ, wiek i liczbę gości."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaża i rodzina",
+                "detail": "Hotel podaje piaszczystą plażę, lagunę, trzy baseny, aquapark i zajęcia rodzinne. Informator podaje klub dzieci 4–12 lat oraz basen aktywności ogrzewany zimą; potwierdź ogrzewanie, zasady zjeżdżalni i sezonową dostępność."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Wyżywienie i dopłaty",
+                "detail": "The Palm to bufet; Le Bistro, Ranchero i Del Mar oferują kuchnię francuską, meksykańską i owoce morza. Aktualna oferta TUI obejmuje wybrane lokalne napoje alkoholowe i bezalkoholowe; Ultra listopad 2026–kwiecień 2027 dodaje świadczenia. Potwierdź pakiet, rezerwacje i dopłaty."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Położenie i pobyt",
+                "detail": "Strona hotelu podaje 870 pokoi i 39 apartamentów, raport 2025 — 856 pokoi; aktualna pojemność niepotwierdzona. Hotel szacuje dziesięć minut z lotniska. TUI podaje zameldowanie od 15:00, wymeldowanie do południa. Potwierdź transfer, remonty i dostępność."
+              }
+            ]
+          },
+          "it": {
+            "rooms": [
+              {
+                "name": "Camere e suite",
+                "detail": "Catalogo dell'hotel: Standard, Superior e fronte mare 32 m², Premium 40 m², Deluxe 45 m², suite fronte mare 64 m², Deluxe 103 m², Grand Deluxe 150 m² e villa fronte mare 300 m² (tre camere da letto). Camere accessibili disponibili; confermare disposizione, età e occupazione."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Spiaggia e famiglie",
+                "detail": "L'hotel presenta spiaggia sabbiosa, laguna, tre piscine, aquapark e attività per famiglie. La scheda indica miniclub 4–12 anni e piscina attività riscaldata in inverno; verificare riscaldamento, regole scivoli e accesso stagionale."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Pasti e supplementi",
+                "detail": "The Palm è a buffet; Le Bistro, Ranchero e Del Mar propongono cucina francese, messicana e pesce. L'offerta TUI attuale comprende bevande locali selezionate alcoliche e analcoliche; Ultra novembre 2026–aprile 2027 offre extra. Confermare formula, prenotazione e supplementi."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Posizione e soggiorno",
+                "detail": "Il sito indica 870 camere e 39 suite, il rapporto 2025 856 camere; capacità operativa attuale non confermata. L'hotel stima dieci minuti dall'aeroporto. TUI indica check-in dalle 15 e check-out entro mezzogiorno. Confermare transfer, lavori e disponibilità."
+              }
+            ]
+          },
+          "es": {
+            "rooms": [
+              {
+                "name": "Habitaciones y suites",
+                "detail": "Catálogo del hotel: Standard, Superior y frente a la playa 32 m², Premium 40 m², Deluxe 45 m², suite frente a la playa 64 m², Deluxe 103 m², Grand Deluxe 150 m² y villa frente a la playa 300 m² (tres dormitorios). Hay habitaciones accesibles; confirme distribución, edades y ocupación."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Playa y familias",
+                "detail": "El hotel indica playa de arena, laguna, tres piscinas, parque acuático y actividades familiares. Su ficha cita club infantil 4–12 años y piscina de actividades climatizada en invierno; confirme climatización, reglas de toboganes y acceso estacional."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Comidas y suplementos",
+                "detail": "The Palm es bufé; Le Bistro, Ranchero y Del Mar ofrecen cocina francesa, mexicana y marisco. El paquete actual TUI incluye determinadas bebidas locales con y sin alcohol; Ultra de noviembre 2026 a abril 2027 añade ventajas. Confirme régimen, reservas y suplementos."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Ubicación y estancia",
+                "detail": "La web del hotel anuncia 870 habitaciones y 39 suites, pero el informe 2025 cita 856 habitaciones; capacidad operativa actual sin confirmar. El hotel estima diez minutos desde el aeropuerto. TUI indica entrada desde las 15:00 y salida antes del mediodía. Confirme traslados, obras y disponibilidad."
+              }
+            ]
+          },
+          "cs": {
+            "rooms": [
+              {
+                "name": "Pokoje a apartmá",
+                "detail": "Katalog hotelu: Standard, Superior a u pláže 32 m², Premium 40 m², Deluxe 45 m², plážové apartmá 64 m², Deluxe 103 m², Grand Deluxe 150 m² a plážová vila 300 m² (tři ložnice). Přístupné pokoje v nabídce; ověřte uspořádání, věk a obsazenost."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Pláž a rodina",
+                "detail": "Hotel uvádí písečnou pláž, lagunu, tři bazény, aquapark a rodinné aktivity. Leták uvádí dětský klub 4–12 let a v zimě vyhřívaný bazén aktivit; ověřte vyhřívání, pravidla skluzavek a sezonní přístup."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Stravování a příplatky",
+                "detail": "The Palm je bufet; Le Bistro, Ranchero a Del Mar nabízejí francouzskou, mexickou kuchyni a mořské plody. Aktuální balíček TUI zahrnuje vybrané místní alkoholické a nealkoholické nápoje; Ultra listopad 2026–duben 2027 přidává výhody. Ověřte tarif, rezervace a příplatky."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Poloha a pobyt",
+                "detail": "Web hotelu uvádí 870 pokojů a 39 apartmá, zpráva 2025 uvádí 856 pokojů; aktuální provozní kapacita není potvrzena. Hotel odhaduje deset minut z letiště. TUI uvádí příjezd od 15:00, odjezd do poledne. Ověřte transfer, rekonstrukci a dostupnost."
+              }
+            ]
+          },
+          "tr": {
+            "rooms": [
+              {
+                "name": "Odalar ve süitler",
+                "detail": "Otel kataloğu: Standard, Superior ve sahil odası 32 m², Premium 40 m², Deluxe 45 m², sahil süiti 64 m², Deluxe 103 m², Grand Deluxe 150 m² ve sahil villası 300 m² (üç yatak odası). Erişilebilir odalar sunuluyor; düzeni, yaşları ve kapasiteyi doğrulayın."
+              }
+            ],
+            "facilities": [
+              {
+                "name": "Plaj ve aile",
+                "detail": "Otel kumlu plaj, lagün, üç havuz, aquapark ve aile etkinlikleri bildiriyor. Otel broşüründe 4–12 yaş çocuk kulübü ve kışın ısıtılan aktivite havuzu var; ısıtma, kaydırak kuralları ve mevsimsel erişimi doğrulayın."
+              }
+            ],
+            "dining": [
+              {
+                "name": "Yemek ve ek ücretler",
+                "detail": "The Palm açık büfe; Le Bistro, Ranchero ve Del Mar Fransız, Meksika ve deniz ürünleri mutfakları sunuyor. Güncel TUI paketi seçili yerel alkollü ve alkolsüz içecekleri kapsıyor; Kasım 2026–Nisan 2027 Ultra ek avantajlar içeriyor. Paketi, rezervasyonları ve ek ücretleri teyit edin."
+              }
+            ],
+            "tips": [
+              {
+                "name": "Konum ve konaklama",
+                "detail": "Otel web sitesi 870 oda ve 39 süit, 2025 raporu 856 oda bildiriyor; güncel işletme kapasitesi doğrulanmadı. Otel havaalanından yaklaşık on dakika belirtiyor. TUI giriş 15:00, çıkış öğleye kadar diyor. Transferi, tadilat ve müsaitliği doğrulayın."
               }
             ]
           }
