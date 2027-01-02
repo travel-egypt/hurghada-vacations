@@ -4,6 +4,7 @@ const ATL_OFFLINE_LABELS={"en":["Download both guides in 10 languages","Preparin
 const VERSION="atlantis-site-20261208-media-watermark-v1";
 const CACHE=VERSION+"-guides", RUNTIME=VERSION+"-runtime";
 const SCOPE=new URL(self.registration.scope);
+const APPEARANCE_RELEASE="20270102-appearance-v2";
 const LANGS=["en","de","ru","fr","pl","it","es","ar","cs","tr"];
 const prefix=(l)=>l==="en"?"":l+"/";
 const url=(p)=>new URL(p,SCOPE).href;
@@ -19,6 +20,9 @@ const walletOnly=new Set(WALLET_SPECIFIC.map(url)),walletURLs=new Set(WALLET_ALL
 const walletMarker=url("__atlantis_wallet_offline_v2_ready__");
 const essential=new Set([...ALL,...WALLET_ALL,"logo.png"].map(url));
 const previous=k=>k==="atlantis-price-guide-v1"||(k.startsWith("atlantis-site-")&&k!==CACHE&&k!==RUNTIME);
+const appearancePaths=["css/atlantis-unified.css","js/atlantis-unified.js","tours/nile-cruise-catalog.css","tours/nile-cruise-catalog.js","js/atlantis-contact-links.js","css/atlantis-legacy-public.css"];
+const appearanceNames=new Set(appearancePaths.map(p=>new URL(p,SCOPE).pathname));
+const appearanceVersioned=u=>appearanceNames.has(u.pathname)&&u.searchParams.get("v")===APPEARANCE_RELEASE;
 const valid=u=>u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)&&!u.pathname.includes("/atlantis-assistant/")&&!/\.(mp4|webm|mov|m4v)$/i.test(u.pathname);
 const isOK=r=>r&&r.ok&&r.status===200&&r.type!=="opaque"&&!r.redirected;
 function canonical(u){const r=new URL(u);r.hash="";r.search="";return r.href}
@@ -47,7 +51,9 @@ self.addEventListener("install",e=>e.waitUntil((async()=>{
  // Only small shared resources. A failed file does not prevent worker installation.
  await saveFiles(CORE);
  // Refresh the new router and its shared loaders without invalidating saved offline guides/wallets.
- await saveFiles(["js/atlantis-watermark.js","js/atlantis-language.js","js/main.js","js/atlantis-unified.js","js/atlantis-contact-links.js"],true);
+ await saveFiles(["js/atlantis-watermark.js","js/atlantis-language.js","js/main.js",...appearancePaths.filter(p=>p!=="css/atlantis-legacy-public.css")],true);
+ // Cache the exact appearance revisions separately, not under an older unversioned key.
+ await saveFiles(appearancePaths.slice(0,4).map(p=>p+"?v="+APPEARANCE_RELEASE),true);
  await self.skipWaiting();
 })()));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
@@ -159,15 +165,20 @@ self.addEventListener("fetch",e=>{
  const isNav=r.mode==="navigate";
  const isCode=/\.(html|js|css|webmanifest)$/i.test(u.pathname);
  if(!isNav&&!isCode&&!["document","script","style","image","manifest","font"].includes(r.destination))return;
- const key=canonical(r.url);
+ const versioned=appearanceVersioned(u),key=versioned?r.url:canonical(r.url);
  e.respondWith((async()=>{
-   const old=await cached(r,key);
+   // A versioned stylesheet/script may only fall back to that exact revision.
+   // Preserve the existing unversioned offline snapshots for all other requests.
+   const old=versioned?await (await caches.open(CACHE)).match(key):await cached(r,key);
    if(old&&walletURLs.has(key)&&self.navigator?.onLine===false)return old;
    try{
-     const response=await fetchTimed(r,old?4500:18000,isNav||isCode?"no-store":"no-cache");
+     const response=await fetchTimed(r,old?(appearanceNames.has(u.pathname)?13000:4500):18000,isNav||isCode?"no-store":"no-cache");
      if(response.status>=500&&old)return old;
      if(isOK(response)){
-       try{await retain(r,key,response)}catch(_){/* quota must not block navigation */}
+       try{
+        if(versioned)await (await caches.open(CACHE)).put(key,response.clone());
+        else await retain(r,key,response);
+       }catch(_){/* quota must not block navigation */}
      }
      return response;
    }catch(_){
