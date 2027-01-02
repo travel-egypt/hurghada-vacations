@@ -163,6 +163,7 @@ self.addEventListener("fetch",e=>{
    e.respondWith(fetch(r,{cache:"no-cache"}));return;
  }
  const isNav=r.mode==="navigate";
+ const nileNav=isNav&&/^\/tours\/nile-[a-z0-9-]+-(?:en|ar|de|fr|es|it|pl|cs|ru|tr)\.html$/.test(u.pathname);
  const isCode=/\.(html|js|css|webmanifest)$/i.test(u.pathname);
  if(!isNav&&!isCode&&!["document","script","style","image","manifest","font"].includes(r.destination))return;
  const versioned=appearanceVersioned(u),key=versioned?r.url:canonical(r.url);
@@ -172,7 +173,7 @@ self.addEventListener("fetch",e=>{
    const old=versioned?await (await caches.open(CACHE)).match(key):await cached(r,key);
    if(old&&walletURLs.has(key)&&self.navigator?.onLine===false)return old;
    try{
-     const response=await fetchTimed(r,old?(appearanceNames.has(u.pathname)?13000:4500):18000,isNav||isCode?"no-store":"no-cache");
+     const response=await fetchTimed(r,old?((appearanceNames.has(u.pathname)||nileNav)?13000:4500):18000,isNav||isCode?"no-store":"no-cache");
      if(response.status>=500&&old)return old;
      if(isOK(response)){
        try{
